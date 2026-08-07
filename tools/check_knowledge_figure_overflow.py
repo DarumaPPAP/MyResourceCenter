@@ -17,8 +17,23 @@ AUDIT_JS = r"""
   let changed = false;
   const eps = 0.75;
 
+  // getBBox() is local-space and ignores the element's own transform. Use the
+  // rendered Chromium rectangle and convert CSS pixels back to SVG viewBox units.
   const bbox = el => {
-    try { return el.getBBox(); } catch (_) { return null; }
+    try {
+      const r = el.getBoundingClientRect();
+      const sr = svg.getBoundingClientRect();
+      const sx = vb.width / Math.max(1, sr.width);
+      const sy = vb.height / Math.max(1, sr.height);
+      return {
+        x: vb.x + (r.left - sr.left) * sx,
+        y: vb.y + (r.top - sr.top) * sy,
+        width: r.width * sx,
+        height: r.height * sy,
+      };
+    } catch (_) {
+      return null;
+    }
   };
   const plain = b => b ? {x:b.x, y:b.y, width:b.width, height:b.height} : null;
   const outside = (b, box) => b && (
@@ -28,40 +43,39 @@ AUDIT_JS = r"""
   );
   const canvas = {x:vb.x, y:vb.y, width:vb.width, height:vb.height};
 
-  // Text groups know their intended inner rectangle. First reduce font size;
-  // if any residual overflow remains, fit the complete group with an SVG matrix.
   for (const group of svg.querySelectorAll('[data-fit="text"]')) {
     const box = (group.getAttribute('data-box') || '').split(',').map(Number);
     if (box.length !== 4 || box.some(Number.isNaN)) continue;
     const target = {x:box[0], y:box[1], width:box[2], height:box[3]};
+    const safe = {x:target.x+3, y:target.y+3, width:Math.max(1,target.width-6), height:Math.max(1,target.height-6)};
     let b = bbox(group);
     if (!outside(b, target)) continue;
 
     if (fix) {
-      for (let attempt=0; attempt<4; attempt++) {
+      // Generated groups do not carry semantic transforms. Reset any previous
+      // repair and solve from rendered geometry deterministically.
+      group.removeAttribute('transform');
+      for (let attempt=0; attempt<12; attempt++) {
         b = bbox(group);
-        if (!outside(b, target)) break;
-        const sx = target.width / Math.max(1, b.width);
-        const sy = target.height / Math.max(1, b.height);
-        const scale = Math.min(0.94, sx * 0.94, sy * 0.94);
-        if (scale >= 0.999) break;
+        if (!outside(b, safe)) break;
+        const sx = safe.width / Math.max(1, b.width);
+        const sy = safe.height / Math.max(1, b.height);
+        const scale = Math.min(0.93, sx * 0.93, sy * 0.93);
         for (const t of group.querySelectorAll('text')) {
           const fs = parseFloat(getComputedStyle(t).fontSize || '16');
-          t.style.fontSize = `${Math.max(10, fs * Math.max(0.55, scale))}px`;
+          t.style.fontSize = `${Math.max(8, fs * Math.max(0.48, scale))}px`;
         }
         changed = true;
       }
 
       b = bbox(group);
-      if (outside(b, target) && b && b.width > 0 && b.height > 0) {
-        const scale = Math.min(
-          1,
-          target.width / b.width,
-          target.height / b.height
-        ) * 0.94;
-        const tx = target.x + (target.width - b.width * scale) / 2 - b.x * scale;
-        const ty = target.y + (target.height - b.height * scale) / 2 - b.y * scale;
-        group.setAttribute('transform', `matrix(${scale.toFixed(5)} 0 0 ${scale.toFixed(5)} ${tx.toFixed(2)} ${ty.toFixed(2)})`);
+      let dx = 0, dy = 0;
+      if (b.x < safe.x) dx += safe.x - b.x;
+      if (b.x + b.width > safe.x + safe.width) dx -= (b.x + b.width) - (safe.x + safe.width);
+      if (b.y < safe.y) dy += safe.y - b.y;
+      if (b.y + b.height > safe.y + safe.height) dy -= (b.y + b.height) - (safe.y + safe.height);
+      if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
+        group.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
         changed = true;
       }
     }
@@ -72,19 +86,18 @@ AUDIT_JS = r"""
     }
   }
 
-  // Titles, subtitles, chart labels and footer text must stay inside the canvas.
   for (const t of svg.querySelectorAll('text')) {
     let b = bbox(t);
     if (!outside(b, canvas)) continue;
     if (fix && !t.closest('[data-fit="text"]')) {
-      for (let attempt=0; attempt<6; attempt++) {
+      for (let attempt=0; attempt<10; attempt++) {
         b = bbox(t);
         if (!outside(b, canvas)) break;
         if (b.width > canvas.width - 16 || b.height > canvas.height - 16) {
           const fs = parseFloat(getComputedStyle(t).fontSize || '16');
           const sx = (canvas.width - 16) / Math.max(1,b.width);
           const sy = (canvas.height - 16) / Math.max(1,b.height);
-          t.style.fontSize = `${Math.max(10, fs * Math.min(0.94, sx*0.94, sy*0.94))}px`;
+          t.style.fontSize = `${Math.max(8, fs * Math.min(0.93, sx*0.93, sy*0.93))}px`;
           changed = true;
         }
         b = bbox(t);
@@ -103,7 +116,6 @@ AUDIT_JS = r"""
     if (outside(b, canvas)) issues.push({kind:'text-canvas-overflow', text:t.textContent, bbox:plain(b)});
   }
 
-  // Strict geometry (frames/cards/diagram bounds) may never leave the canvas.
   for (const el of svg.querySelectorAll('[data-bounds="strict"]')) {
     if (el.tagName.toLowerCase() === 'text') continue;
     let b = bbox(el);
@@ -122,13 +134,6 @@ AUDIT_JS = r"""
       el.setAttribute('y', y.toFixed(2));
       el.setAttribute('width', Math.max(1,w).toFixed(2));
       el.setAttribute('height', Math.max(1,h).toFixed(2));
-      changed = true;
-    } else if (fix && b && b.width > 0 && b.height > 0) {
-      const target = {x:canvas.x+4, y:canvas.y+4, width:canvas.width-8, height:canvas.height-8};
-      const scale = Math.min(1, target.width/b.width, target.height/b.height) * 0.995;
-      const tx = target.x + (target.width - b.width*scale)/2 - b.x*scale;
-      const ty = target.y + (target.height - b.height*scale)/2 - b.y*scale;
-      el.setAttribute('transform', `matrix(${scale.toFixed(5)} 0 0 ${scale.toFixed(5)} ${tx.toFixed(2)} ${ty.toFixed(2)})`);
       changed = true;
     }
 
