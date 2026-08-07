@@ -17,8 +17,6 @@ AUDIT_JS = r"""
   let changed = false;
   const eps = 0.75;
 
-  // getBBox() is local-space and ignores the element's own transform. Use the
-  // rendered Chromium rectangle and convert CSS pixels back to SVG viewBox units.
   const bbox = el => {
     try {
       const r = el.getBoundingClientRect();
@@ -44,50 +42,61 @@ AUDIT_JS = r"""
   const canvas = {x:vb.x, y:vb.y, width:vb.width, height:vb.height};
 
   for (const group of svg.querySelectorAll('[data-fit="text"]')) {
-    const box = (group.getAttribute('data-box') || '').split(',').map(Number);
-    if (box.length !== 4 || box.some(Number.isNaN)) continue;
-    const target = {x:box[0], y:box[1], width:box[2], height:box[3]};
-    const safe = {x:target.x+3, y:target.y+3, width:Math.max(1,target.width-6), height:Math.max(1,target.height-6)};
-    let b = bbox(group);
-    if (!outside(b, target)) continue;
+    const rawBox = (group.getAttribute('data-box') || '').split(',').map(Number);
+    if (rawBox.length !== 4 || rawBox.some(Number.isNaN)) continue;
+
+    // data-box is authored around text baselines. Give glyph bearings and
+    // ascenders/descenders the actual card interior they belong to instead of
+    // treating the baseline box as the visible frame boundary.
+    const target = {
+      x: Math.max(canvas.x + 4, rawBox[0] - 8),
+      y: Math.max(canvas.y + 4, rawBox[1] - 12),
+      width: rawBox[2] + 16,
+      height: rawBox[3] + 24,
+    };
+    target.width = Math.min(target.width, canvas.x + canvas.width - 4 - target.x);
+    target.height = Math.min(target.height, canvas.y + canvas.height - 4 - target.y);
+    const safe = {
+      x: target.x + 2,
+      y: target.y + 2,
+      width: Math.max(1, target.width - 4),
+      height: Math.max(1, target.height - 4),
+    };
 
     if (fix) {
-      // Generated groups do not carry semantic transforms. Reset any previous
-      // repair and solve from rendered geometry deterministically.
-      group.removeAttribute('transform');
-      for (let attempt=0; attempt<12; attempt++) {
-        b = bbox(group);
-        if (!outside(b, safe)) break;
-        const sx = safe.width / Math.max(1, b.width);
-        const sy = safe.height / Math.max(1, b.height);
-        const scale = Math.min(0.93, sx * 0.93, sy * 0.93);
-        for (const t of group.querySelectorAll('text')) {
-          const fs = parseFloat(getComputedStyle(t).fontSize || '16');
-          t.style.fontSize = `${Math.max(8, fs * Math.max(0.48, scale))}px`;
+      // Undo any previous emergency shrink. The semantic generator's CSS is the
+      // readability source of truth: h=23px, body=17px, small=15px.
+      if (group.hasAttribute('transform')) {
+        group.removeAttribute('transform');
+        changed = true;
+      }
+      for (const t of group.querySelectorAll('text')) {
+        if (t.style && t.style.getPropertyValue('font-size')) {
+          t.style.removeProperty('font-size');
+          if (!t.getAttribute('style')?.trim()) t.removeAttribute('style');
+          changed = true;
         }
-        changed = true;
       }
+    }
 
-      // Font shrinking does not reduce the authored y-distance between separate
-      // <text> rows. For dense timeline cards, scale the complete rendered group
-      // around its visual center, then move that center into the safe rectangle.
-      b = bbox(group);
-      if (outside(b, safe) && b && b.width > 0 && b.height > 0) {
-        const scale = Math.min(1, safe.width / b.width, safe.height / b.height) * 0.93;
-        const bcx = b.x + b.width / 2;
-        const bcy = b.y + b.height / 2;
-        const tcx = safe.x + safe.width / 2;
-        const tcy = safe.y + safe.height / 2;
-        group.setAttribute(
-          'transform',
-          `translate(${tcx.toFixed(2)} ${tcy.toFixed(2)}) scale(${scale.toFixed(5)}) translate(${(-bcx).toFixed(2)} ${(-bcy).toFixed(2)})`
-        );
-        changed = true;
-      }
+    let b = bbox(group);
+    if (fix && outside(b, safe) && b && b.width > 0 && b.height > 0) {
+      // Preserve typography proportions. Only dense groups are scaled as one
+      // visual unit, which also reduces fixed y-spacing between separate rows.
+      const scale = Math.min(1, safe.width / b.width, safe.height / b.height) * 0.96;
+      const bcx = b.x + b.width / 2;
+      const bcy = b.y + b.height / 2;
+      const tcx = safe.x + safe.width / 2;
+      const tcy = safe.y + safe.height / 2;
+      group.setAttribute(
+        'transform',
+        `translate(${tcx.toFixed(2)} ${tcy.toFixed(2)}) scale(${scale.toFixed(5)}) translate(${(-bcx).toFixed(2)} ${(-bcy).toFixed(2)})`
+      );
+      changed = true;
+    }
 
-      // Resolve any sub-pixel glyph bearing left after scaling with a final
-      // global translation. Prefixing the translate applies it after scaling.
-      b = bbox(group);
+    b = bbox(group);
+    if (fix && b) {
       let dx = 0, dy = 0;
       if (b.x < safe.x) dx += safe.x - b.x;
       if (b.x + b.width > safe.x + safe.width) dx -= (b.x + b.width) - (safe.x + safe.width);
@@ -104,38 +113,39 @@ AUDIT_JS = r"""
     if (outside(b, target)) {
       issues.push({kind:'text-box-overflow', box:target, bbox:plain(b)});
     }
+
+    // Readability gate: ordinary body text must not become illegibly small.
+    for (const t of group.querySelectorAll('text.body')) {
+      const fs = parseFloat(getComputedStyle(t).fontSize || '17');
+      const ctm = t.getCTM();
+      const visualScale = ctm ? Math.sqrt(ctm.c * ctm.c + ctm.d * ctm.d) : 1;
+      const visualFont = fs * visualScale;
+      if (visualFont < 13.5) {
+        issues.push({kind:'body-text-too-small', text:t.textContent, visualFont:Number(visualFont.toFixed(2))});
+      }
+    }
   }
 
+  // Titles, subtitles, chart labels and footer text must stay inside the canvas.
   for (const t of svg.querySelectorAll('text')) {
     let b = bbox(t);
     if (!outside(b, canvas)) continue;
     if (fix && !t.closest('[data-fit="text"]')) {
-      for (let attempt=0; attempt<10; attempt++) {
-        b = bbox(t);
-        if (!outside(b, canvas)) break;
-        if (b.width > canvas.width - 16 || b.height > canvas.height - 16) {
-          const fs = parseFloat(getComputedStyle(t).fontSize || '16');
-          const sx = (canvas.width - 16) / Math.max(1,b.width);
-          const sy = (canvas.height - 16) / Math.max(1,b.height);
-          t.style.fontSize = `${Math.max(8, fs * Math.min(0.93, sx*0.93, sy*0.93))}px`;
-          changed = true;
-        }
-        b = bbox(t);
-        let x = parseFloat(t.getAttribute('x') || '0');
-        let y = parseFloat(t.getAttribute('y') || '0');
-        if (b.x < canvas.x + 4) x += (canvas.x + 4) - b.x;
-        if (b.x + b.width > canvas.x + canvas.width - 4) x -= (b.x + b.width) - (canvas.x + canvas.width - 4);
-        if (b.y < canvas.y + 4) y += (canvas.y + 4) - b.y;
-        if (b.y + b.height > canvas.y + canvas.height - 4) y -= (b.y + b.height) - (canvas.y + canvas.height - 4);
-        t.setAttribute('x', x.toFixed(2));
-        t.setAttribute('y', y.toFixed(2));
-        changed = true;
-      }
+      let x = parseFloat(t.getAttribute('x') || '0');
+      let y = parseFloat(t.getAttribute('y') || '0');
+      if (b.x < canvas.x + 4) x += (canvas.x + 4) - b.x;
+      if (b.x + b.width > canvas.x + canvas.width - 4) x -= (b.x + b.width) - (canvas.x + canvas.width - 4);
+      if (b.y < canvas.y + 4) y += (canvas.y + 4) - b.y;
+      if (b.y + b.height > canvas.y + canvas.height - 4) y -= (b.y + b.height) - (canvas.y + canvas.height - 4);
+      t.setAttribute('x', x.toFixed(2));
+      t.setAttribute('y', y.toFixed(2));
+      changed = true;
     }
     b = bbox(t);
     if (outside(b, canvas)) issues.push({kind:'text-canvas-overflow', text:t.textContent, bbox:plain(b)});
   }
 
+  // Frames and authored strict geometry may never leave the SVG canvas.
   for (const el of svg.querySelectorAll('[data-bounds="strict"]')) {
     if (el.tagName.toLowerCase() === 'text') continue;
     let b = bbox(el);
@@ -200,7 +210,7 @@ def main() -> int:
                 total_issues += len(issues)
         browser.close()
 
-    print(f"Checked {len(files)} localized SVGs; changed={changed_files}; overflow issues={total_issues}")
+    print(f"Checked {len(files)} localized SVGs; changed={changed_files}; overflow/readability issues={total_issues}")
     return 1 if total_issues else 0
 
 
