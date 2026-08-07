@@ -1,22 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Process -->
-<rect width="1600" height="900" fill="#111318"/>
-<style>
-text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.link{fill:none;stroke:#67a7ff;stroke-width:3}
-</style>
-<defs><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker><marker id="arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"/></marker></defs>
-<text x="72" y="70" class="eyebrow">PROCESS</text><text x="72" y="120" class="title">Skinned Mesh：Main Bone Space Bounds</text><text x="72" y="158" class="sub">Animation中の全Vertex Boundsを毎frame再計算せず、代表Bone空間の保守的Boundsを使う</text>
-<rect x="72" y="230" width="648" height="510" rx="12" fill="#181c23" stroke="#343c49"/><text x="104" y="270" class="eyebrow">OFFLINE PRECOMPUTE</text>
-<rect x="104" y="318" width="240" height="104" rx="8" class="node2"/><text x="136" y="360" class="h">Cluster + Weights</text><text x="136" y="392" class="small">Vertex Weightを集計</text>
-<rect x="448" y="318" width="240" height="104" rx="8" class="focal"/><text x="480" y="360" class="h">Main Bone</text><text x="480" y="392" class="small">最大影響Boneを選択</text>
-<rect x="448" y="512" width="240" height="128" rx="8" class="node2"/><text x="480" y="552" class="h">Conservative Bounds</text><text x="480" y="584" class="small">Main Bone Space</text><text x="480" y="614" class="small">全Animationを包含</text>
-<path d="M344 370 H448" class="primary" marker-end="url(#arrow-accent)"/><path d="M568 422 V512" class="edge" marker-end="url(#arrow-muted)"/>
-<rect x="784" y="230" width="744" height="510" rx="12" fill="#181c23" stroke="#343c49"/><text x="816" y="270" class="eyebrow">RUNTIME</text>
-<rect x="816" y="318" width="220" height="104" rx="8" class="node2"/><text x="848" y="360" class="h">Bone Transform</text><text x="848" y="392" class="small">CPU → GPU</text>
-<rect x="1100" y="318" width="396" height="104" rx="8" class="focal"/><text x="1132" y="360" class="h">BoundsをMesh Spaceへ変換</text><text x="1132" y="392" class="small">VertexごとのBounds再計算は不要</text>
-<rect x="1100" y="512" width="396" height="104" rx="8" class="node2"/><text x="1132" y="552" class="h">Cluster Culling</text><text x="1132" y="584" class="small">Frustum / Occlusion / Backface / LOD</text>
-<rect x="816" y="512" width="220" height="104" rx="8" class="node2"/><text x="848" y="552" class="h">Rasterization</text><text x="848" y="584" class="small">標準Skinning</text>
-<path d="M1036 370 H1100" class="primary" marker-end="url(#arrow-accent)"/><path d="M1298 422 V512" class="edge" marker-end="url(#arrow-muted)"/><path d="M1100 564 H1036" class="edge" marker-end="url(#arrow-muted)"/><path d="M720 576 H752 Q768 576 768 560 V386 Q768 370 784 370 H816" class="link" marker-end="url(#arrow-link)"/>
-<rect x="72" y="774" width="1456" height="48" rx="8" fill="#181c23" stroke="#343c49"/><text x="104" y="806" class="body">狙い：Skinned MeshでもCluster Cullingを維持しつつ、Runtime Bounds更新をBone Transform中心に抑える。</text>
-<text x="72" y="858" class="small">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"></rect>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
+<text x="72" y="54" class="eyebrow">PROCESS</text>
+<text x="72" y="100" class="title" data-bounds="strict">Skinned Mesh：Main Bone Space Bounds</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Animation中の全Vertex Boundsを毎frame再計算せず、代表Bone空間の保守的Boundsを使う</text>
+<path d="M 786 435 H 814" class="edge" marker-end="url(#arr)"></path>
+<rect x="72" y="240" width="714" height="390" rx="8" class="node" data-bounds="strict"></rect>
+<text x="96" y="274" class="eyebrow">STEP 01</text>
+<g data-fit="text" data-box="98.0,288,662.0,320" transform="translate(429.00 448.00) scale(0.93000) translate(-154.08 -369.00)">
+<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">OFFLINE PRECOMPUTE</text>
+<text x="98.0" y="341" class="body" style="font-size: 8px;">Cluster + Weights</text>
+<text x="98.0" y="366" class="body" style="font-size: 8px;">Main Bone</text>
+<text x="98.0" y="391" class="body" style="font-size: 8px;">Vertex Weightを集計</text>
+<text x="98.0" y="416" class="body" style="font-size: 8px;">最大影響Boneを選択</text>
+<text x="98.0" y="441" class="body" style="font-size: 8px;">Conservative Bounds</text>
+</g>
+<rect x="814" y="240" width="714" height="390" rx="8" class="focal" data-bounds="strict"></rect>
+<text x="838" y="274" class="eyebrow">STEP 02</text>
+<g data-fit="text" data-box="840.0,288,662.0,320" transform="translate(1171.00 448.00) scale(0.93000) translate(-900.91 -369.00)">
+<text x="840.0" y="304" class="h" style="font-size: 9.62773px;">RUNTIME</text>
+<text x="840.0" y="341" class="body" style="font-size: 8px;">Bone Transform</text>
+<text x="840.0" y="366" class="body" style="font-size: 8px;">BoundsをMesh Spaceへ変換</text>
+<text x="840.0" y="391" class="body" style="font-size: 8px;">CPU → GPU</text>
+<text x="840.0" y="416" class="body" style="font-size: 8px;">VertexごとのBounds再計算は不要</text>
+<text x="840.0" y="441" class="body" style="font-size: 8px;">Rasterization</text>
+</g>
+<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

@@ -1,11 +1,21 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Bar chart -->
-<rect width='1600' height='900' rx="8" fill='#111318'/><style>
-text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
-.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.metric{font-size:36px;font-weight:800}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.line{stroke:#a8b0bd;stroke-width:3;fill:none;marker-end:url(#m)}
-</style><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#a8b0bd'/></marker></defs>
-<text x='48' y='66' class='title'>STB Lighting — Performance Findings</text>
-<text x='48' y='104' class='sub'>Light数が増えてもsampling stageを小さく保ち、1〜4 sppでqualityをscaleする</text>
-<rect x='65' y='190' width='470' height='530' rx="8" fill='#19324a' stroke='#343c49' stroke-width='2'/><text x='91' y='238' class='h'>1 spp Local Light追加</text><text x='91' y='278' class='body'>Adreno 610: 約 +0.66 ms</text><text x='91' y='312' class='small'>Adreno 830 / RTX 4070: 約 +0.35 ms</text><text x='91' y='346' class='small'>Scene light countに対してFinal costを固定化</text><rect x='565' y='190' width='470' height='530' rx="8" fill='#203d55' stroke='#343c49' stroke-width='2'/><text x='591' y='238' class='h'>50 Local Lights Scene</text><text x='591' y='278' class='body'>Budget phone: 約 +1.5 ms</text><text x='591' y='312' class='small'>High-end phone/laptop: 約 +0.5 ms</text><text x='591' y='346' class='small'>4 sppはhigh-end向け</text><rect x='1065' y='190' width='470' height='530' rx="8" fill='#202631' stroke='#343c49' stroke-width='2'/><text x='1091' y='238' class='h'>500 Lights Test</text><text x='1091' y='278' class='body'>Big-Tile Sampling: 約0.02 ms</text><text x='1091' y='312' class='small'>各platformで非常に小さい</text><text x='1091' y='346' class='small'>ボトルネックはSampling後段へ移る</text>
-<text x='48' y='852' class='small'>MobileではALUだけでなくDRAM traffic・thermal・wave divergenceを同時にbudget化する。</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">BAR CHART</text>
+<text x="72" y="100" class="title" data-bounds="strict">STB Lighting — Performance Findings</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Light数が増えてもsampling stageを小さく保ち、1〜4 sppでqualityをscaleする</text>
+<line x1="470" y1="240" x2="470" y2="470" class="axis"/>
+<text x="72" y="290" class="body" data-bounds="strict">1 spp Local Light追加</text>
+<rect x="470" y="267" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
+<text x="1414" y="291" class="small" data-bounds="strict">Adreno 610: 約 +0.66 ms</text>
+<text x="72" y="360" class="body" data-bounds="strict">50 Local Lights Scene</text>
+<rect x="470" y="337" width="18" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="502" y="361" class="small" data-bounds="strict">Budget phone: 約 +1.5 ms</text>
+<text x="72" y="430" class="body" data-bounds="strict">500 Lights Test</text>
+<rect x="470" y="407" width="18" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="502" y="431" class="small" data-bounds="strict">Big-Tile Sampling: 約0.02 ms</text>
+<text x="72" y="846" class="small" data-bounds="strict">MobileではALUだけでなくDRAM traffic・thermal・wave divergenceを同時にbudget化する。</text>
 </svg>

@@ -1,27 +1,32 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Process -->
-<rect width="1600" height="900" fill="#111318"/>
-<style>
-text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.link{fill:none;stroke:#67a7ff;stroke-width:3}
-</style>
-<defs><marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker><marker id="arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"/></marker></defs>
-<text x="72" y="70" class="eyebrow">PROCESS</text>
-<text x="72" y="120" class="title">NanoMesh：Offline → Runtime Pipeline</text>
-<text x="72" y="158" class="sub">OfflineでCluster階層を作り、RuntimeではGPU判定に応じて必要な詳細だけStreamingする</text>
-<rect x="72" y="222" width="568" height="540" rx="12" fill="#181c23" stroke="#343c49"/><text x="104" y="260" class="eyebrow">OFFLINE</text>
-<rect x="104" y="304" width="216" height="100" rx="8" class="node2"/><text x="136" y="346" class="h">LOD0 Mesh</text><text x="136" y="376" class="small">高精度Assetは1種</text>
-<rect x="392" y="304" width="216" height="100" rx="8" class="node2"/><text x="424" y="346" class="h">Cluster分割</text><text x="424" y="376" class="small">最大128 triangles</text>
-<rect x="392" y="486" width="216" height="112" rx="8" class="focal"/><text x="424" y="528" class="h">階層化</text><text x="424" y="560" class="small">Merge Error保持</text>
-<rect x="104" y="486" width="216" height="112" rx="8" class="node2"/><text x="136" y="528" class="h">Mesh Storage</text><text x="136" y="560" class="small">Streaming用構造</text>
-<path d="M320 354 H392" class="edge" marker-end="url(#arrow-muted)"/><path d="M500 404 V486" class="primary" marker-end="url(#arrow-accent)"/><path d="M392 542 H320" class="edge" marker-end="url(#arrow-muted)"/>
-<rect x="704" y="222" width="824" height="540" rx="12" fill="#181c23" stroke="#343c49"/><text x="736" y="260" class="eyebrow">RUNTIME</text>
-<rect x="736" y="304" width="224" height="100" rx="8" class="node2"/><text x="768" y="346" class="h">Coarse Load</text><text x="768" y="376" class="small">最粗Clusterから開始</text>
-<rect x="1032" y="304" width="224" height="100" rx="8" class="node2"/><text x="1064" y="346" class="h">GPU Culling</text><text x="1064" y="376" class="small">Instance / Cluster</text>
-<rect x="1328" y="304" width="168" height="100" rx="8" class="focal"/><text x="1360" y="346" class="h">LOD判定</text><text x="1360" y="376" class="small">距離 + Error</text>
-<rect x="1032" y="486" width="224" height="100" rx="8" class="node2"/><text x="1064" y="528" class="h">Streaming</text><text x="1064" y="558" class="small">必要Fine Cluster</text>
-<rect x="736" y="486" width="224" height="100" rx="8" class="node2"/><text x="768" y="528" class="h">Rasterization</text><text x="768" y="558" class="small">32-bit VisBuffer</text>
-<rect x="736" y="646" width="520" height="76" rx="8" class="node2"/><text x="768" y="692" class="h">Material Tile Classification → Shading</text>
-<path d="M960 354 H1032" class="edge" marker-end="url(#arrow-muted)"/><path d="M1256 354 H1328" class="primary" marker-end="url(#arrow-accent)"/><path d="M1412 404 V446 H1144 V486" class="edge" marker-end="url(#arrow-muted)"/><path d="M1032 536 H960" class="edge" marker-end="url(#arrow-muted)"/><path d="M848 586 V646" class="link" marker-end="url(#arrow-link)"/>
-<path d="M640 542 H672 Q688 542 688 526 V370 Q688 354 704 354 H736" class="link" marker-end="url(#arrow-link)"/><rect x="654" y="424" width="68" height="28" rx="4" fill="#111318"/><text x="688" y="444" text-anchor="middle" class="small">data</text>
-<text x="72" y="858" class="small">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"></rect>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
+<text x="72" y="54" class="eyebrow">PROCESS</text>
+<text x="72" y="100" class="title" data-bounds="strict">NanoMesh：Offline → Runtime Pipeline</text>
+<text x="72" y="154" class="sub" data-bounds="strict">OfflineでCluster階層を作り、RuntimeではGPU判定に応じて必要な詳細だけStreamingする</text>
+<path d="M 786 435 H 814" class="edge" marker-end="url(#arr)"></path>
+<rect x="72" y="240" width="714" height="390" rx="8" class="node" data-bounds="strict"></rect>
+<text x="96" y="274" class="eyebrow">STEP 01</text>
+<g data-fit="text" data-box="98.0,288,662.0,320" transform="translate(429.00 448.00) scale(0.93000) translate(-130.23 -369.00)">
+<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">OFFLINE</text>
+<text x="98.0" y="341" class="body" style="font-size: 8px;">LOD0 Mesh</text>
+<text x="98.0" y="366" class="body" style="font-size: 8px;">Cluster分割</text>
+<text x="98.0" y="391" class="body" style="font-size: 8px;">高精度Assetは1種</text>
+<text x="98.0" y="416" class="body" style="font-size: 8px;">最大128 triangles</text>
+<text x="98.0" y="441" class="body" style="font-size: 8px;">Mesh Storage</text>
+</g>
+<rect x="814" y="240" width="714" height="390" rx="8" class="focal" data-bounds="strict"></rect>
+<text x="838" y="274" class="eyebrow">STEP 02</text>
+<g data-fit="text" data-box="840.0,288,662.0,320" transform="translate(1171.00 448.00) scale(0.93000) translate(-876.67 -369.00)">
+<text x="840.0" y="304" class="h" style="font-size: 9.62773px;">RUNTIME</text>
+<text x="840.0" y="341" class="body" style="font-size: 8px;">Coarse Load</text>
+<text x="840.0" y="366" class="body" style="font-size: 8px;">GPU Culling</text>
+<text x="840.0" y="391" class="body" style="font-size: 8px;">LOD判定</text>
+<text x="840.0" y="416" class="body" style="font-size: 8px;">最粗Clusterから開始</text>
+<text x="840.0" y="441" class="body" style="font-size: 8px;">Instance / Cluster</text>
+</g>
+<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

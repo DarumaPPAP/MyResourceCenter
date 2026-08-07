@@ -1,25 +1,31 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Bar chart -->
-<rect width='1600' height='900' rx="8" fill='#111318'/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.h{font-size:24px;font-weight:700}.body{font-size:18px}.metric{font-size:32px;font-weight:800;fill:#ff8a3d}.small{font-size:16px;fill:#a8b0bd}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.line{stroke:#a8b0bd;stroke-width:3;fill:none;marker-end:url(#m)}</style>
-<defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#a8b0bd'/></marker></defs>
-<text x="48" y="66" class="title">学園アイドルマスター — SSR + Planar Reflection</text>
-<text x="48" y="104" class="sub">SSRの苦手なCharacterを意図的に除外し、Planar Reflectionへ役割分担する</text>
-<rect x="48.0" y="190" width="485.3" height="520" rx="8" class="card"/>
-<text x="76.0" y="245" class="h">Hi-Z SSR</text>
-<text x="76.0" y="302" class="body">Depth + Face Normal</text>
-<text x="76.0" y="340" class="body">Hi-Z ray march</text>
-<text x="76.0" y="378" class="body">Scene complexity依存を抑制</text>
-<path d="M533.3 450.0L552.3 450.0" class="line"/>
-<rect x="557.3" y="190" width="485.3" height="520" rx="8" class="card"/>
-<text x="585.3333333333333" y="245" class="h">Character Exclusion</text>
-<text x="585.3333333333333" y="302" class="body">複雑geometryをtrace sceneから除外</text>
-<text x="585.3333333333333" y="340" class="body">Screen trace failureを削減</text>
-<path d="M1042.7 450.0L1061.7 450.0" class="line"/>
-<rect x="1066.7" y="190" width="485.3" height="520" rx="8" class="card"/>
-<text x="1094.6666666666665" y="245" class="h">Planar Reflection</text>
-<text x="1094.6666666666665" y="302" class="body">Character + Emissionのみ反転描画</text>
-<text x="1094.6666666666665" y="340" class="body">AlphaへPlanar mask</text>
-<text x="1094.6666666666665" y="378" class="body">SSR resolveで優先</text>
-<text x="48" y="835" class="small">Normal Map distortionはFace Normalとの差からpseudo offsetを作り、reflection detailを補う。</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"></rect>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
+<text x="72" y="54" class="eyebrow">COMPARISON</text>
+<text x="72" y="100" class="title" data-bounds="strict">学園アイドルマスター — SSR + Planar Reflection</text>
+<text x="72" y="154" class="sub" data-bounds="strict">SSRの苦手なCharacterを意図的に除外し、Planar Reflectionへ役割分担する</text>
+<rect x="72" y="290" width="464" height="350" rx="8" class="node" data-bounds="strict"></rect>
+<g data-fit="text" data-box="98.0,308,412.0,314" transform="translate(304.00 465.00) scale(0.93000) translate(-149.35 -364.00)">
+<text x="98.0" y="324" class="h" style="font-size: 9.62773px;">Hi-Z SSR</text>
+<text x="98.0" y="361" class="body" style="font-size: 8px;">Depth + Face Normal</text>
+<text x="98.0" y="386" class="body" style="font-size: 8px;">Hi-Z ray march</text>
+<text x="98.0" y="411" class="body" style="font-size: 8px;">Scene complexity依存を抑制</text>
+</g>
+<rect x="568" y="290" width="464" height="350" rx="8" class="node" data-bounds="strict"></rect>
+<g data-fit="text" data-box="594.0,308,412.0,314" transform="translate(800.00 465.00) scale(0.93000) translate(-659.35 -351.50)">
+<text x="594.0" y="324" class="h" style="font-size: 9.62773px;">Character Exclusion</text>
+<text x="594.0" y="361" class="body" style="font-size: 8px;">複雑geometryをtrace sceneから除外</text>
+<text x="594.0" y="386" class="body" style="font-size: 8px;">Screen trace failureを削減</text>
+</g>
+<rect x="1064" y="290" width="464" height="350" rx="8" class="focal" data-bounds="strict"></rect>
+<g data-fit="text" data-box="1090.0,308,412.0,314" transform="translate(1296.00 465.00) scale(0.93000) translate(-1152.35 -364.00)">
+<text x="1090.0" y="324" class="h" style="font-size: 9.62773px;">Planar Reflection</text>
+<text x="1090.0" y="361" class="body" style="font-size: 8px;">Character + Emissionのみ反転描画</text>
+<text x="1090.0" y="386" class="body" style="font-size: 8px;">AlphaへPlanar mask</text>
+<text x="1090.0" y="411" class="body" style="font-size: 8px;">SSR resolveで優先</text>
+</g>
+<text x="72" y="846" class="small" data-bounds="strict">Normal Map distortionはFace Normalとの差からpseudo offsetを作り、reflection detailを補う。</text>
 </svg>

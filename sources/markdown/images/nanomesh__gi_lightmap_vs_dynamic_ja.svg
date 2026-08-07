@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
 <rect width="1600" height="900" fill="#111318"/>
-<style>
-text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}
-</style>
-<text x="72" y="70" class="eyebrow">BAR CHART</text><text x="72" y="120" class="title">Lightmap と Brick GI：Memory Trade-off</text><text x="72" y="158" class="sub">原資料の比較値を1軸に絞り、採用判断に必要なMemory差とRuntime Costを分離して読む</text>
-<rect x="72" y="230" width="968" height="520" rx="12" fill="#181c23" stroke="#343c49"/><text x="104" y="272" class="eyebrow">MEMORY COMPARISON</text>
-<line x1="344" y1="666" x2="936" y2="666" stroke="#343c49" stroke-width="2"/><line x1="344" y1="322" x2="344" y2="666" stroke="#343c49" stroke-width="2"/>
-<text x="144" y="410" class="h">Lightmap</text><rect x="344" y="374" width="520" height="72" rx="4" fill="#a8b0bd"/><text x="888" y="420" class="h">160 MB+</text>
-<text x="144" y="554" class="h">Brick GI</text><rect x="344" y="518" width="98" height="72" rx="4" fill="#ff8a3d"/><text x="466" y="564" class="h">約30 MB</text>
-<text x="344" y="704" class="small">0</text><text x="620" y="704" class="small">80 MB</text><text x="842" y="704" class="small">160 MB</text>
-<rect x="1096" y="230" width="432" height="520" rx="12" fill="#181c23" stroke="#343c49"/><text x="1128" y="272" class="eyebrow">TEST / TRADE-OFF</text>
-<text x="1128" y="324" class="h">Test条件</text><text x="1128" y="362" class="body">Scene: 512 × 512 m</text><text x="1128" y="394" class="body">Object: 100+</text><text x="1128" y="426" class="body">Lightmap: 1024² / Object</text>
-<line x1="1128" y1="466" x2="1496" y2="466" stroke="#343c49" stroke-width="2"/><text x="1128" y="516" class="h">Brick GI GPU Cost</text><text x="1128" y="574" font-size="44" font-weight="700" fill="#ff8a3d">約 3 ms</text><text x="1128" y="614" class="small">LightmapよりGPU Costは増える</text><text x="1128" y="646" class="small">Mobileでは許容範囲と評価</text><text x="1128" y="706" class="body" fill="#78c995">Memory削減 + Fully Dynamic GI</text>
-<rect x="72" y="774" width="1456" height="48" rx="8" fill="#202631" stroke="#343c49"/><text x="104" y="806" class="body">採用判断：高密度GeometryではBake dataの巨大化を避け、Runtime GIへCostを移す。</text>
-<text x="72" y="858" class="small">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">BAR CHART</text>
+<text x="72" y="100" class="title" data-bounds="strict">Lightmap と Brick GI：Memory Trade-off</text>
+<text x="72" y="154" class="sub" data-bounds="strict">原資料の比較値を1軸に絞り、採用判断に必要なMemory差とRuntime Costを分離して読む</text>
+<line x1="470" y1="240" x2="470" y2="400" class="axis"/>
+<text x="72" y="290" class="body" data-bounds="strict">MEMORY COMPARISON</text>
+<rect x="470" y="267" width="291" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="775" y="291" class="small" data-bounds="strict">160 MB+</text>
+<text x="72" y="360" class="body" data-bounds="strict">TEST / TRADE-OFF</text>
+<rect x="470" y="337" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
+<text x="1414" y="361" class="small" data-bounds="strict">Scene: 512 × 512 m</text>
+<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>
