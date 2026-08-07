@@ -7,6 +7,8 @@ on:
       - 'tools/full_redesign_knowledge_figures_v2.py'
       - 'tools/check_knowledge_figure_overflow.py'
       - '.github/workflows/full-redesign-knowledge-figures-v2.yml'
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: write
