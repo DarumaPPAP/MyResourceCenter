@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" rx="24" fill="#0b1020"/>
+<style>text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}.title{font-size:42px;font-weight:700}.sub{font-size:22px;fill:#a9b8d0}.h{font-size:25px;font-weight:700}.body{font-size:20px}.small{font-size:17px;fill:#a9b8d0}.metric{font-size:34px;font-weight:800}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.line{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#48cae4"/></marker></defs>
+<text x="48" y="66" class="title">Adaptive Sampling Groups — Lightingだけを共有する</text>
+<text x="48" y="104" class="sub">sample costの80〜85%を占めるLightingをFull / Half / Quarter rateへ段階化し、Density integrationはper-pixel維持</text>
+<rect x="48.0" y="165" width="485.3333333333333" height="610" rx="18" fill="#19324a" stroke="#2a3855" stroke-width="2"/>
+<text x="76.0" y="220" class="h">Full Rate</text>
+<text x="78.0" y="275" class="body">• Camera近傍 / 低transmittance前</text>
+<text x="78.0" y="329" class="body">• per-pixel lighting</text>
+<text x="78.0" y="383" class="body">• 最も高品質</text>
+<rect x="557.3333333333333" y="165" width="485.3333333333333" height="610" rx="18" fill="#244a45" stroke="#2a3855" stroke-width="2"/>
+<text x="585.3333333333333" y="220" class="h">Half / Quarter</text>
+<text x="587.3333333333333" y="275" class="body">• Volume内部でrateを低下</text>
+<text x="587.3333333333333" y="329" class="body">• Group sampleをLDSへ保存</text>
+<text x="587.3333333333333" y="383" class="body">• Blue Noiseでper-pixel補間</text>
+<rect x="1066.6666666666665" y="165" width="485.3333333333333" height="610" rx="18" fill="#3d3c5c" stroke="#2a3855" stroke-width="2"/>
+<text x="1094.6666666666665" y="220" class="h">効果</text>
+<text x="1096.6666666666665" y="275" class="body">• Dense Smokeで最大約50% saving</text>
+<text x="1096.6666666666665" y="329" class="body">• Series S low mipでMemory 80〜85%削減</text>
+<text x="1096.6666666666665" y="383" class="body">• TAA用noise characteristicを維持</text>
+<text x="48" y="854" class="small">単純half-res renderingはblock artifact / TAA ghostingで不採用。『Lightingだけ共有』が品質と性能の妥協点。</text>
+</svg>

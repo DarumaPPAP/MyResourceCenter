@@ -33,6 +33,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元のWebPは比較・出典確認用に残しています。
+
 > **図版補足**: 元PPTXがGoogle Driveのraw-download上限（100 MB）を超えるため、本文・speaker notes・数値を保持して抽出した情報から、重要構造を図として再構成しています。図中の技術内容は原資料に基づきます。
 
 
@@ -138,7 +140,7 @@ Glacier側では:
 
 Log-spaceなのでmoment blendを加算として扱え、differentiableでfilterしやすい一方、memory/bandwidthは重い。
 
-![Volumetric ParticlesからSmolderへの設計転換](./images/smolder__attempts_reconstructed.webp)
+![Volumetric ParticlesからSmolderへの設計転換](./images/smolder__attempts_reconstructed_ja.svg)
 
 *図: Volumetric ParticlesからSmolderへの設計転換 — **原資料の記載内容・数値を基に再構成***
 
@@ -258,7 +260,7 @@ GPU runtime候補NanoVDBも試した。
 
 しかしregister pressureが高く、狙ったperformanceに届かなかったためcustom formatへ移行。
 
-![Custom Sparse Brick Runtime Format](./images/smolder__runtime_format_reconstructed.webp)
+![Custom Sparse Brick Runtime Format](./images/smolder__runtime_format_reconstructed_ja.svg)
 
 *図: Custom Sparse Brick Runtime Format — **原資料の記載内容・数値を基に再構成***
 
@@ -500,7 +502,7 @@ Raymarch sample depthをper-pixel Blue Noiseでjitterし、banding/structure art
 
 が大きく不採用。
 
-![Adaptive Sampling Groups / platform scaling](./images/smolder__adaptive_performance_reconstructed.webp)
+![Adaptive Sampling Groups / platform scaling](./images/smolder__adaptive_performance_reconstructed_ja.svg)
 
 *図: Adaptive Sampling Groups / platform scaling — **原資料の記載内容・数値を基に再構成***
 

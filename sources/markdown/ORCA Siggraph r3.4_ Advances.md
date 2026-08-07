@@ -33,6 +33,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元のWebPは比較・出典確認用に残しています。
+
 > **図版補足**: 元PPTXがGoogle Driveのraw-download上限（100 MB）を超えるため、本文・speaker notes・数値を保持して抽出した情報から、重要構造を図として再構成しています。図中の技術内容は原資料に基づきます。
 
 
@@ -135,7 +137,7 @@ SHARCのようなRadiance Cacheではvoxel sizeをcamera distance等から決め
 
 ORCAはここを**multi-scale voxel hierarchy**で解決する。
 
-![Multi-scale voxel radiance cache hierarchy](./images/orca__hierarchy_reconstructed.webp)
+![Multi-scale voxel radiance cache hierarchy](./images/orca__hierarchy_reconstructed_ja.svg)
 
 *図: Multi-scale voxel radiance cache hierarchy — **原資料の記載内容・数値を基に再構成***
 
@@ -199,7 +201,7 @@ small voxel → child voxelへradianceをatomic add。
 
 Coarse levelになるほどvoxel数が減るためpassは徐々に軽くなる。
 
-![Sparse Path / Reconstruction Path とpath budget](./images/orca__sparse_reconstruction_reconstructed.webp)
+![Sparse Path / Reconstruction Path とpath budget](./images/orca__sparse_reconstruction_reconstructed_ja.svg)
 
 *図: Sparse Path / Reconstruction Path とpath budget — **原資料の記載内容・数値を基に再構成***
 
@@ -288,7 +290,7 @@ Voxel positionだけでなく方向も分類することで異なるlobe間の�
 
 残り93.75%はReconstructionへ回す。
 
-![ORCA performance snapshot](./images/orca__performance_reconstructed.webp)
+![ORCA performance snapshot](./images/orca__performance_reconstructed_ja.svg)
 
 *図: ORCA performance snapshot — **原資料の記載内容・数値を基に再構成***
 

@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元のWebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx`
 - **講演者**: John Hable / Visible Threshold, LLC
@@ -49,9 +51,9 @@ language: ja (technical identifiers preserved in English)
 
 という方針を採る。
 
-![2×2 VRS mapping とQuad Utilization（slide/page 31）](./images/visibility_vrs__031.webp)
+![2×2 VRS mapping とQuad Utilization（slide/page 31）](./images/visibility_vrs__031_ja.svg)
 
-*図: 2×2 VRS mapping とQuad Utilization（slide/page 31） — **原資料スライド／ページから抽出***
+*図: 2×2 VRS mapping とQuad Utilization（slide/page 31） — **原資料の技術内容を基に日本語で再構成***
 
 ## 2. Quad Utilization と Helper Lane
 
@@ -79,9 +81,9 @@ Pixel Shaderは内部的に2×2の**quad**単位で実行される。三角形�
 
 つまりHardware VRSは大きな三角形には効くが、tiny triangleではquad生成コストを消せない。VBuffer + Software VRSは、この制約からシェーディングを切り離すことを狙う。
 
-![Visibility Buffer Rendering pipeline details（slide/page 45）](./images/visibility_vrs__045.webp)
+![Visibility Buffer Rendering pipeline details（slide/page 45）](./images/visibility_vrs__045_ja.svg)
 
-*図: Visibility Buffer Rendering pipeline details（slide/page 45） — **原資料スライド／ページから抽出***
+*図: Visibility Buffer Rendering pipeline details（slide/page 45） — **原資料の技術内容を基に日本語で再構成***
 
 ## 3. Forward / Deferred / Visibility Buffer
 
@@ -281,9 +283,9 @@ VBufferでもvertex fetchのbandwidth/cache missで多少増えるが、quad ove
 
 VBufferのMaterialはnon-VRS比0.42×、Lightingは0.32×まで低下した。
 
-![March of the Monkeys performance test（slide/page 145）](./images/visibility_vrs__145.webp)
+![March of the Monkeys performance test（slide/page 145）](./images/visibility_vrs__145_ja.svg)
 
-*図: March of the Monkeys performance test（slide/page 145） — **原資料スライド／ページから抽出***
+*図: March of the Monkeys performance test（slide/page 145） — **原資料の技術内容を基に日本語で再構成***
 
 ## 10. March of the Monkeys 実シーン性能
 
