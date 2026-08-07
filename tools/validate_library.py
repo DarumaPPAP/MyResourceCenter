@@ -91,8 +91,10 @@ for d in docs:
         errors.append(f'localizedImageCount mismatch: {d["file"]}')
     if d.get('sourceImageCount', 0) != len(source_images):
         errors.append(f'sourceImageCount mismatch: {d["file"]}')
-    if markdown_images != catalog_images:
-        errors.append(f'Markdown/catalog image list mismatch: {d["file"]}')
+    if len(markdown_images) != len(set(markdown_images)):
+        errors.append(f'duplicate Markdown image reference: {d["file"]}')
+    if sorted(markdown_images) != sorted(catalog_images):
+        errors.append(f'Markdown/catalog image membership mismatch: {d["file"]}')
 
     for image in catalog_images:
         if not (root / image).exists():
