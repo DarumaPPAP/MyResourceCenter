@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" rx="24" fill="#0b1020"/>
+  <style>
+    text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}.title{font-size:42px;font-weight:700}.sub{font-size:23px;fill:#a9b8d0}.h{font-size:26px;font-weight:700}.body{font-size:20px}.small{font-size:17px;fill:#a9b8d0}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.a{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}
+  </style><defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#48cae4"/></marker></defs>
+  <text x="48" y="66" class="title">Skinned Mesh：Main Bone SpaceでCluster Boundsを安く保つ</text>
+  <text x="48" y="104" class="sub">Animation中の全VertexからBoundsを毎frame再計算せず、代表Bone空間の保守的Boundsを利用する</text>
+
+  <rect x="48" y="150" width="705" height="620" rx="22" class="card"/>
+  <text x="80" y="198" class="h">Offline：各Clusterに代表Boneを決める</text>
+  <circle cx="265" cy="390" r="110" fill="#1a3143" stroke="#48cae4" stroke-width="4"/>
+  <line x1="265" y1="260" x2="265" y2="520" stroke="#80ed99" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="265" cy="330" r="18" fill="#80ed99"/><circle cx="265" cy="430" r="18" fill="#80ed99"/>
+  <g fill="#ffb703"><circle cx="180" cy="355" r="13"/><circle cx="205" cy="455" r="13"/><circle cx="320" cy="320" r="13"/><circle cx="345" cy="430" r="13"/><circle cx="290" cy="500" r="13"/></g>
+  <text x="160" y="555" class="small">Cluster内のVertex Weightを集計</text>
+  <path d="M405 390H474" class="a"/>
+  <rect x="492" y="284" width="210" height="214" rx="18" fill="#20334e"/>
+  <text x="520" y="325" class="body">Main Bone</text>
+  <text x="520" y="357" class="small">最も影響が大きいBone</text>
+  <text x="520" y="411" class="body">Normal Cone</text>
+  <text x="520" y="443" class="body">Conservative Bounds</text>
+  <text x="520" y="473" class="small">全Animationを包含</text>
+
+  <rect x="80" y="612" width="620" height="110" rx="16" fill="#101827" stroke="#2a3855"/>
+  <text x="108" y="651" class="body">保存するもの</text>
+  <text x="108" y="688" class="small">Main Bone / Normal Cone / Main Bone Space Bounding Box</text>
+
+  <rect x="787" y="150" width="765" height="620" rx="22" class="card"/>
+  <text x="819" y="198" class="h">Runtime：Bone TransformだけでBoundsを更新</text>
+  <rect x="842" y="246" width="620" height="70" rx="15" fill="#20334e"/>
+  <text x="874" y="290" class="body">CPU → GPU：Bone Transform</text>
+  <path d="M1152 316V360" class="a"/>
+  <rect x="842" y="372" width="620" height="86" rx="15" fill="#24415b"/>
+  <text x="874" y="407" class="body">Main Bone Space Bounds を Mesh Spaceへ変換</text>
+  <text x="874" y="439" class="small">VertexごとのBounds再計算は不要</text>
+  <path d="M1152 458V502" class="a"/>
+  <rect x="842" y="514" width="620" height="86" rx="15" fill="#315a48"/>
+  <text x="874" y="549" class="body">通常のCluster Culling</text>
+  <text x="874" y="581" class="small">Frustum / Occlusion / Backface / LOD</text>
+  <path d="M1152 600V644" class="a"/>
+  <rect x="842" y="656" width="620" height="74" rx="15" fill="#4c3a1c"/>
+  <text x="874" y="701" class="body">Rasterizationでは標準Skinningを実行</text>
+
+  <text x="48" y="840" class="small">狙い：Skinned MeshでもCluster Cullingを維持しつつ、Runtime Bounds更新コストを抑える。</text>
+</svg>
