@@ -1,49 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <rect width="1600" height="900" rx="24" fill="#0b1020"/>
-  <style>
-    text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}.title{font-size:42px;font-weight:700}.sub{font-size:23px;fill:#a9b8d0}.h{font-size:28px;font-weight:700}.body{font-size:21px}.big{font-size:42px;font-weight:700}.small{font-size:17px;fill:#a9b8d0}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}
-  </style>
-  <text x="48" y="66" class="title">高密度GeometryでLightmapが厳しい理由</text>
-  <text x="48" y="104" class="sub">NanoMeshではGeometry密度がPixel級まで上がるため、Lightmap容量よりDynamic GIのRuntime計算を選択</text>
-
-  <rect x="48" y="150" width="720" height="620" rx="22" class="card"/>
-  <text x="82" y="202" class="h">従来：Lightmap</text>
-  <rect x="88" y="246" width="300" height="265" rx="18" fill="#20334e"/>
-  <g fill="#50627e" stroke="#0b1020" stroke-width="3">
-    <rect x="112" y="270" width="62" height="62"/><rect x="178" y="270" width="62" height="62"/><rect x="244" y="270" width="62" height="62"/><rect x="310" y="270" width="54" height="62"/>
-    <rect x="112" y="336" width="62" height="62"/><rect x="178" y="336" width="62" height="62"/><rect x="244" y="336" width="62" height="62"/><rect x="310" y="336" width="54" height="62"/>
-    <rect x="112" y="402" width="62" height="62"/><rect x="178" y="402" width="62" height="62"/><rect x="244" y="402" width="62" height="62"/><rect x="310" y="402" width="54" height="62"/>
-  </g>
-  <text x="115" y="548" class="small">Objectごとに高解像度Lightmap</text>
-  <text x="430" y="286" class="body">Test条件</text>
-  <text x="430" y="327" class="small">Scene: 512 × 512 m</text>
-  <text x="430" y="360" class="small">Object: 100+</text>
-  <text x="430" y="393" class="small">Lightmap: 1024² / Object</text>
-  <text x="430" y="457" class="body">Memory</text>
-  <text x="430" y="507" class="big" fill="#ff8b8b">160 MB+</text>
-  <text x="86" y="620" class="body">問題</text>
-  <text x="86" y="660" class="small">・Geometry密度に合わせてLightmapも巨大化</text>
-  <text x="86" y="692" class="small">・Storage / Streaming / Bake運用が重い</text>
-  <text x="86" y="724" class="small">・動的Scene変更への追従が難しい</text>
-
-  <rect x="800" y="150" width="752" height="620" rx="22" class="card"/>
-  <text x="834" y="202" class="h">採用：Brick-based Dynamic GI</text>
-  <rect x="840" y="246" width="330" height="265" rx="18" fill="#173344"/>
-  <g fill="#48cae4" opacity="0.82" stroke="#0b1020" stroke-width="3">
-    <rect x="872" y="278" width="68" height="68"/><rect x="944" y="278" width="68" height="68"/><rect x="1016" y="278" width="68" height="68"/>
-    <rect x="908" y="350" width="68" height="68"/><rect x="980" y="350" width="68" height="68"/>
-    <rect x="944" y="422" width="68" height="50"/>
-  </g>
-  <text x="871" y="548" class="small">必要なVoxel/Brickだけ保持</text>
-  <text x="1215" y="286" class="body">Memory</text>
-  <text x="1215" y="338" class="big" fill="#80ed99">約30 MB</text>
-  <text x="1215" y="413" class="body">GPU Cost</text>
-  <text x="1215" y="465" class="big" fill="#ffcf5c">約3 ms</text>
-  <text x="834" y="620" class="body">判断</text>
-  <text x="834" y="660" class="small">・LightmapよりGPU costは増える</text>
-  <text x="834" y="692" class="small">・Mobileでも約3 msなら許容範囲</text>
-  <text x="834" y="724" class="small">・Memory削減とFully Dynamic GIを優先</text>
-
-  <rect x="48" y="802" width="1504" height="52" rx="14" fill="#111a2a" stroke="#2a3855"/>
-  <text x="80" y="836" class="body">結論：超高密度Geometryでは「Bake dataを増やす」より「粗いVoxel表現をRuntime評価する」方が総合的に扱いやすい。</text>
+<!-- knowledge-figure-design type: Bar chart -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}
+</style>
+<text x="72" y="70" class="eyebrow">BAR CHART</text><text x="72" y="120" class="title">Lightmap と Brick GI：Memory Trade-off</text><text x="72" y="158" class="sub">原資料の比較値を1軸に絞り、採用判断に必要なMemory差とRuntime Costを分離して読む</text>
+<rect x="72" y="230" width="968" height="520" rx="12" fill="#181c23" stroke="#343c49"/><text x="104" y="272" class="eyebrow">MEMORY COMPARISON</text>
+<line x1="344" y1="666" x2="936" y2="666" stroke="#343c49" stroke-width="2"/><line x1="344" y1="322" x2="344" y2="666" stroke="#343c49" stroke-width="2"/>
+<text x="144" y="410" class="h">Lightmap</text><rect x="344" y="374" width="520" height="72" rx="4" fill="#a8b0bd"/><text x="888" y="420" class="h">160 MB+</text>
+<text x="144" y="554" class="h">Brick GI</text><rect x="344" y="518" width="98" height="72" rx="4" fill="#ff8a3d"/><text x="466" y="564" class="h">約30 MB</text>
+<text x="344" y="704" class="small">0</text><text x="620" y="704" class="small">80 MB</text><text x="842" y="704" class="small">160 MB</text>
+<rect x="1096" y="230" width="432" height="520" rx="12" fill="#181c23" stroke="#343c49"/><text x="1128" y="272" class="eyebrow">TEST / TRADE-OFF</text>
+<text x="1128" y="324" class="h">Test条件</text><text x="1128" y="362" class="body">Scene: 512 × 512 m</text><text x="1128" y="394" class="body">Object: 100+</text><text x="1128" y="426" class="body">Lightmap: 1024² / Object</text>
+<line x1="1128" y1="466" x2="1496" y2="466" stroke="#343c49" stroke-width="2"/><text x="1128" y="516" class="h">Brick GI GPU Cost</text><text x="1128" y="574" font-size="44" font-weight="700" fill="#ff8a3d">約 3 ms</text><text x="1128" y="614" class="small">LightmapよりGPU Costは増える</text><text x="1128" y="646" class="small">Mobileでは許容範囲と評価</text><text x="1128" y="706" class="body" fill="#78c995">Memory削減 + Fully Dynamic GI</text>
+<rect x="72" y="774" width="1456" height="48" rx="8" fill="#202631" stroke="#343c49"/><text x="104" y="806" class="body">採用判断：高密度GeometryではBake dataの巨大化を避け、Runtime GIへCostを移す。</text>
+<text x="72" y="858" class="small">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

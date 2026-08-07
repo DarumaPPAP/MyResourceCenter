@@ -1,47 +1,60 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-  <rect width="1600" height="900" rx="24" fill="#0b1020"/>
-  <style>
-    text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}
-    .title{font-size:42px;font-weight:700}.sub{font-size:23px;fill:#a9b8d0}.h{font-size:27px;font-weight:700}.body{font-size:21px}.small{font-size:18px;fill:#a9b8d0}.mono{font-family:ui-monospace,Consolas,monospace;font-size:20px}
-    .card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.arrow{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}
-  </style>
-  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#48cae4"/></marker></defs>
-  <text x="48" y="66" class="title">Cluster-based Rendering と Visibility Buffer</text>
-  <text x="48" y="104" class="sub">巨大Meshを小さなClusterへ分解し、見える部分だけをGPUで処理する</text>
-
-  <rect x="48" y="145" width="460" height="595" rx="20" class="card"/>
-  <text x="78" y="193" class="h">従来：Object単位 Culling</text>
-  <rect x="103" y="238" width="350" height="250" rx="18" fill="#23304b" stroke="#64748b" stroke-width="2"/>
-  <g fill="#60708d"><rect x="130" y="265" width="75" height="75"/><rect x="212" y="265" width="75" height="75"/><rect x="294" y="265" width="75" height="75"/><rect x="130" y="347" width="75" height="75"/><rect x="212" y="347" width="75" height="75"/><rect x="294" y="347" width="75" height="75"/></g>
-  <rect x="115" y="250" width="210" height="200" rx="16" fill="none" stroke="#ff6b6b" stroke-width="5" stroke-dasharray="12 9"/>
-  <text x="82" y="540" class="body">一部しか見えていなくても</text>
-  <text x="82" y="574" class="body">Object全体を描きやすい</text>
-  <text x="82" y="622" class="body" fill="#ffb3b3">→ 無駄なTriangle / Bandwidth</text>
-  <text x="82" y="671" class="small">細かいGeometryほど非効率が増える</text>
-
-  <path d="M528 440H622" class="arrow"/>
-
-  <rect x="642" y="145" width="910" height="595" rx="20" class="card"/>
-  <text x="674" y="193" class="h">NanoMesh：Cluster単位 Culling</text>
-  <g>
-    <rect x="690" y="238" width="390" height="250" rx="18" fill="#18243a" stroke="#35506f" stroke-width="2"/>
-    <g stroke="#0b1020" stroke-width="5"><rect x="716" y="264" width="72" height="72" fill="#48cae4"/><rect x="792" y="264" width="72" height="72" fill="#48cae4"/><rect x="868" y="264" width="72" height="72" fill="#334155"/><rect x="944" y="264" width="72" height="72" fill="#334155"/><rect x="716" y="340" width="72" height="72" fill="#48cae4"/><rect x="792" y="340" width="72" height="72" fill="#80ed99"/><rect x="868" y="340" width="72" height="72" fill="#334155"/><rect x="944" y="340" width="72" height="72" fill="#334155"/></g>
-    <text x="702" y="523" class="small">最大 128 triangles / Cluster</text>
-    <text x="702" y="555" class="small">必要なClusterだけStreaming / Rasterize</text>
-  </g>
-
-  <path d="M1105 363H1195" class="arrow"/>
-  <rect x="1215" y="238" width="286" height="250" rx="18" fill="#101827" stroke="#48cae4" stroke-width="3"/>
-  <text x="1250" y="282" class="h">32-bit VisBuffer</text>
-  <rect x="1262" y="322" width="196" height="52" rx="10" fill="#24415b"/>
-  <text x="1292" y="356" class="mono">Cluster ID</text>
-  <rect x="1262" y="386" width="196" height="52" rx="10" fill="#315a48"/>
-  <text x="1286" y="420" class="mono">Triangle ID</text>
-  <text x="1240" y="468" class="small">重いMaterial情報は後段で評価</text>
-
-  <rect x="690" y="590" width="811" height="108" rx="16" fill="#101827" stroke="#2a3855"/>
-  <text x="720" y="628" class="body">✓ 早期にOccluded triangleを除外　　✓ GPU Memoryを必要Geometryへ集中</text>
-  <text x="720" y="666" class="body">✓ GBuffer帯域を削減　　　　　　 ✓ Visibility / LOD / StreamingをCluster単位で統一</text>
-
-  <text x="48" y="820" class="small">日本語再構成図｜原資料: Tencent Games “Seamless Rendering on Mobile”</text>
+<!-- knowledge-figure-design type: Architecture -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+  text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+  .title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace;font-size:17px}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.link{fill:none;stroke:#67a7ff;stroke-width:3}
+</style>
+<defs>
+  <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+  <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+  <marker id="arrow-link" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"/></marker>
+</defs>
+<text x="72" y="70" class="eyebrow">ARCHITECTURE</text>
+<text x="72" y="120" class="title">Cluster-based Rendering と Visibility Buffer</text>
+<text x="72" y="158" class="sub">巨大MeshをClusterへ分解し、見えるGeometryだけを32-bit VisBufferへ記録する</text>
+<path d="M 336 430 H 430" class="edge" marker-end="url(#arrow-muted)"/>
+<path d="M 690 430 H 782" class="edge" marker-end="url(#arrow-muted)"/>
+<path d="M 1042 430 H 1134" class="primary" marker-end="url(#arrow-accent)"/>
+<path d="M 1264 536 V 614" class="link" marker-end="url(#arrow-link)"/>
+<rect x="72" y="238" width="264" height="384" rx="8" class="node"/>
+<text x="104" y="278" class="eyebrow">INPUT</text>
+<text x="104" y="326" class="h">高密度 Mesh</text>
+<text x="104" y="366" class="body">Object単位では</text>
+<text x="104" y="396" class="body">見えないTriangleも</text>
+<text x="104" y="426" class="body">処理しやすい</text>
+<line x1="104" y1="462" x2="304" y2="462" stroke="#343c49" stroke-width="2"/>
+<text x="104" y="500" class="small">Mobile制約</text>
+<text x="104" y="532" class="small">Bandwidth / IO</text>
+<text x="104" y="564" class="small">Tile-based GPU</text>
+<rect x="430" y="286" width="260" height="288" rx="8" class="node2"/>
+<text x="462" y="326" class="eyebrow">GEOMETRY UNIT</text>
+<text x="462" y="372" class="h">Cluster 分割</text>
+<text x="462" y="410" class="body">最大 128 triangles</text>
+<text x="462" y="444" class="body">Bounding Box</text>
+<text x="462" y="478" class="body">Normal Cone</text>
+<text x="462" y="522" class="small">Visibility / LOD /</text>
+<text x="462" y="550" class="small">Streamingの共通単位</text>
+<rect x="782" y="286" width="260" height="288" rx="8" class="node2"/>
+<text x="814" y="326" class="eyebrow">GPU</text>
+<text x="814" y="372" class="h">Cluster Culling</text>
+<text x="814" y="410" class="body">Frustum</text>
+<text x="814" y="444" class="body">Occlusion / HZB</text>
+<text x="814" y="478" class="body">Backface / LOD</text>
+<text x="814" y="522" class="small">見えるClusterだけ</text>
+<text x="814" y="550" class="small">Rasterizationへ送る</text>
+<rect x="1134" y="270" width="260" height="266" rx="8" class="focal"/>
+<text x="1166" y="312" class="eyebrow" fill="#ff8a3d">FOCAL</text>
+<text x="1166" y="358" class="h">32-bit VisBuffer</text>
+<rect x="1166" y="394" width="196" height="48" rx="4" fill="#202631" stroke="#343c49"/>
+<text x="1190" y="425" class="mono">Cluster ID</text>
+<rect x="1166" y="454" width="196" height="48" rx="4" fill="#202631" stroke="#343c49"/>
+<text x="1187" y="485" class="mono">Triangle ID</text>
+<rect x="1112" y="614" width="304" height="144" rx="8" class="node"/>
+<text x="1144" y="654" class="eyebrow">LATE SHADING</text>
+<text x="1144" y="700" class="h">Material Shading</text>
+<text x="1144" y="734" class="small">必要なTileだけ後段評価</text>
+<rect x="72" y="688" width="864" height="70" rx="8" fill="#181c23" stroke="#343c49"/>
+<text x="104" y="730" class="body">要点：GeometryをClusterへ分解すると、Visibility / LOD / Streaming / Rasterizationを同じ粒度でGPU駆動できる。</text>
+<text x="72" y="858" class="small">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>
