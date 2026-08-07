@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<rect width='1600' height='900' rx='24' fill='#0b1020'/><style>
+text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}
+.title{font-size:42px;font-weight:700}.sub{font-size:22px;fill:#a9b8d0}.h{font-size:25px;font-weight:700}.body{font-size:20px}.small{font-size:17px;fill:#a9b8d0}.metric{font-size:36px;font-weight:800}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.line{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}
+</style><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#48cae4'/></marker></defs>
+<text x='48' y='66' class='title'>STB Lighting — Performance Findings</text>
+<text x='48' y='104' class='sub'>Light数が増えてもsampling stageを小さく保ち、1〜4 sppでqualityをscaleする</text>
+<rect x='65' y='190' width='470' height='530' rx='18' fill='#19324a' stroke='#2a3855' stroke-width='2'/><text x='91' y='238' class='h'>1 spp Local Light追加</text><text x='91' y='278' class='body'>Adreno 610: 約 +0.66 ms</text><text x='91' y='312' class='small'>Adreno 830 / RTX 4070: 約 +0.35 ms</text><text x='91' y='346' class='small'>Scene light countに対してFinal costを固定化</text><rect x='565' y='190' width='470' height='530' rx='18' fill='#203d55' stroke='#2a3855' stroke-width='2'/><text x='591' y='238' class='h'>50 Local Lights Scene</text><text x='591' y='278' class='body'>Budget phone: 約 +1.5 ms</text><text x='591' y='312' class='small'>High-end phone/laptop: 約 +0.5 ms</text><text x='591' y='346' class='small'>4 sppはhigh-end向け</text><rect x='1065' y='190' width='470' height='530' rx='18' fill='#315a48' stroke='#2a3855' stroke-width='2'/><text x='1091' y='238' class='h'>500 Lights Test</text><text x='1091' y='278' class='body'>Big-Tile Sampling: 約0.02 ms</text><text x='1091' y='312' class='small'>各platformで非常に小さい</text><text x='1091' y='346' class='small'>ボトルネックはSampling後段へ移る</text>
+<text x='48' y='852' class='small'>MobileではALUだけでなくDRAM traffic・thermal・wave divergenceを同時にbudget化する。</text>
+</svg>

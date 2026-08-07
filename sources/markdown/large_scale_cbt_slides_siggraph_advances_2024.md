@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `large_scale_cbt_slides_siggraph_advances_2024.pdf`
 - **イベント**: SIGGRAPH 2024 Advances in Real-Time Rendering in Games
@@ -60,9 +62,9 @@ CBT-V2 の利点は **単一表現で極端なスケール差を扱えること*
 
 資料のデモでは PS5 相当ハードウェア、Full HD で **250+ FPS** を示している。
 
-![Concurrent Binary Tree の基本構造（page 33）](./images/cbt__033.webp)
+![Concurrent Binary Tree の基本構造（page 33）](./images/cbt__033_ja.svg)
 
-*図: Concurrent Binary Tree の基本構造（page 33） — **原資料スライド／ページから抽出***
+*図: Concurrent Binary Tree の基本構造（page 33） — **原資料の技術内容を基に日本語で再構成***
 
 ## Concurrent Binary Tree の基本
 
@@ -84,9 +86,9 @@ uint32_t atomic_deallocation();
 
 Allocation では bit を `1`、deallocation では `0` に変更し、sum-reduction tree を更新する。
 
-![CBTをTriangulationへ適用するデータ表現（page 41）](./images/cbt__041.webp)
+![CBTをTriangulationへ適用するデータ表現（page 41）](./images/cbt__041_ja.svg)
 
-*図: CBTをTriangulationへ適用するデータ表現（page 41） — **原資料スライド／ページから抽出***
+*図: CBTをTriangulationへ適用するデータ表現（page 41） — **原資料の技術内容を基に日本語で再構成***
 
 ## Triangulation への適用
 
@@ -96,9 +98,9 @@ Allocation では bit を `1`、deallocation では `0` に変更し、sum-reduc
 
 デモの Memory Pool は **128K entries**、システム全体で約 **7 MB**。
 
-![CBT-V2のcompact GPU memory representation（page 56）](./images/cbt__056.webp)
+![CBT-V2のcompact GPU memory representation（page 56）](./images/cbt__056_ja.svg)
 
-*図: CBT-V2のcompact GPU memory representation（page 56） — **原資料スライド／ページから抽出***
+*図: CBT-V2のcompact GPU memory representation（page 56） — **原資料の技術内容を基に日本語で再構成***
 
 ## CBT-V2 のGPUメモリ表現
 

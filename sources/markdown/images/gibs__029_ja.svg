@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<rect width='1600' height='900' rx='24' fill='#0b1020'/><style>
+text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}
+.title{font-size:42px;font-weight:700}.sub{font-size:22px;fill:#a9b8d0}.h{font-size:25px;font-weight:700}.body{font-size:20px}.small{font-size:17px;fill:#a9b8d0}.metric{font-size:36px;font-weight:800}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.line{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}
+</style><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#48cae4'/></marker></defs>
+<text x='48' y='66' class='title'>Frostbite GIBS — Ray Traversalを「Scene側」から軽くする</text>
+<text x='48' y='104' class='sub'>Shader最適化だけでなく、BLAS入力・Ray長・fallback設計でworst-caseを縛る</text>
+<rect x='60' y='180' width='430' height='540' rx='18' fill='#19324a' stroke='#2a3855' stroke-width='2'/><text x='86' y='228' class='h'>Offline Geometry</text><text x='86' y='268' class='body'>Large geometryをsplit</text><text x='86' y='302' class='small'>Small geometryをmerge</text><text x='86' y='336' class='small'>Local axisへrotation</text><text x='86' y='370' class='small'>Static BLAS precompute</text><rect x='585' y='180' width='430' height='540' rx='18' fill='#203d55' stroke='#2a3855' stroke-width='2'/><text x='611' y='228' class='h'>Traversal最適化</text><text x='611' y='268' class='body'>Offline BLAS: 約15%改善</text><text x='611' y='302' class='small'>Selective rebraiding: さらに約5%</text><text x='611' y='336' class='small'>Opaque中心の簡略RT scene</text><rect x='1110' y='180' width='430' height='540' rx='18' fill='#315a48' stroke='#2a3855' stroke-width='2'/><text x='1136' y='228' class='h'>Ray Budget制御</text><text x='1136' y='268' class='body'>Primary ray例: 1000m → 20m</text><text x='1136' y='302' class='small'>MissはProbe irradianceへfallback</text><text x='1136' y='336' class='small'>Shadow Mapでshadow rayを代替</text>
+<text x='48' y='852' class='small'>Acceleration Structure品質はoffline mesh pipelineから作る。長いrayをcacheへ逃がし、waveの長時間laneを減らす。</text>
+</svg>

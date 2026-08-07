@@ -32,6 +32,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 > **図版補足**: 元PPTXがGoogle Driveのraw-download上限（100 MB）を超えるため、本文・speaker notes・数値を保持して抽出した情報から、重要構造を図として再構成しています。図中の技術内容は原資料に基づきます。
 
 
@@ -87,9 +89,9 @@ Mobileでの問題:
 
 そこで**sampling unitをpixelではなくtileへ移す**。
 
-![Stochastic Tile-Based Lighting algorithm overview](./images/stb__overview_reconstructed.webp)
+![Stochastic Tile-Based Lighting algorithm overview](./images/stb__overview_reconstructed_ja.svg)
 
-*図: Stochastic Tile-Based Lighting algorithm overview — **原資料の記載内容・数値を基に再構成***
+*図: Stochastic Tile-Based Lighting algorithm overview — **原資料の技術内容を基に日本語で再構成***
 
 ## 3. Algorithm Overview
 
@@ -148,9 +150,9 @@ Hierarchical MinMax DepthのLOD6からtile depth boundsを取得し、near/far�
 
 Uniform samplingよりnoiseを大きく低減できる。
 
-![Big-Tile / Small-Tile sampling hierarchy](./images/stb__tile_sampling_reconstructed.webp)
+![Big-Tile / Small-Tile sampling hierarchy](./images/stb__tile_sampling_reconstructed_ja.svg)
 
-*図: Big-Tile / Small-Tile sampling hierarchy — **原資料の記載内容・数値を基に再構成***
+*図: Big-Tile / Small-Tile sampling hierarchy — **原資料の技術内容を基に日本語で再構成***
 
 ## 6. Small-Tile Resampling
 
@@ -299,9 +301,9 @@ Noise-compatible ghosting suppressionは継続R&D。
 - Big-Tile reservoirを増やすとnoise/detail改善
 - reservoirを減らしすぎるとweight cap由来のdarkening biasが増える
 
-![Stochastic Tile-Based Lighting performance findings](./images/stb__performance_reconstructed.webp)
+![Stochastic Tile-Based Lighting performance findings](./images/stb__performance_reconstructed_ja.svg)
 
-*図: Stochastic Tile-Based Lighting performance findings — **原資料の記載内容・数値を基に再構成***
+*図: Stochastic Tile-Based Lighting performance findings — **原資料の技術内容を基に日本語で再構成***
 
 ## 14. Performance Findings
 

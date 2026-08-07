@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<rect width='1600' height='900' rx='24' fill='#0b1020'/><style>
+text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}
+.title{font-size:42px;font-weight:700}.sub{font-size:22px;fill:#a9b8d0}.h{font-size:25px;font-weight:700}.body{font-size:20px}.small{font-size:17px;fill:#a9b8d0}.metric{font-size:36px;font-weight:800}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.line{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}
+</style><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#48cae4'/></marker></defs>
+<text x='48' y='66' class='title'>Frostbite — PS4 900p Volumetric Performance</text>
+<text x='48' y='104' class='sub'>64 depth slices。XY Froxel Sizeが非常に強いQuality / Performance scaler</text>
+<rect x='70' y='180' width='680' height='560' rx='18' fill='#203d55' stroke='#2a3855' stroke-width='2'/><text x='96' y='228' class='h'>8×8 Froxel</text><text x='96' y='268' class='body'>Voxelization 0.45 ms</text><text x='96' y='302' class='small'>Scattering 2.00 ms</text><text x='96' y='336' class='small'>Final Integration 0.40 ms</text><text x='96' y='370' class='small'>Fog Apply +0.10 ms</text><text x='96' y='404' class='small'>TOTAL 2.95 ms</text><rect x='850' y='180' width='680' height='560' rx='18' fill='#315a48' stroke='#2a3855' stroke-width='2'/><text x='876' y='228' class='h'>16×16 Froxel</text><text x='876' y='268' class='body'>Voxelization 0.15 ms</text><text x='876' y='302' class='small'>Scattering 0.50 ms</text><text x='876' y='336' class='small'>Final Integration 0.08 ms</text><text x='876' y='370' class='small'>Fog Apply +0.10 ms</text><text x='876' y='404' class='small'>TOTAL 0.83 ms</text><text x='120' y='685' class='metric'>2.95 ms</text><text x='900' y='685' class='metric'>0.83 ms</text>
+<text x='48' y='852' class='small'>8×8 Scattering内訳：Local Lights 1.1 ms / Sun +0.5 ms / Temporal +0.4 ms。</text>
+</svg>
