@@ -1,0 +1,71 @@
+# 登録Webサイト一覧
+
+登録件数: **63**
+
+> 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
+
+| ID | タイトル | 公開元 | カテゴリ | 状態 | URL |
+|---|---|---|---|---|---|
+| RES-20260714-001 | Unity6の新機能 STPについての話 / CA.unity #9 | CyberAgent Developers Blog | RenderGraph関連 | Reviewed | [Open](https://developers.cyberagent.co.jp/blog/archives/54536/) |
+| RES-20260714-002 | 『学園アイドルマスター』モバイルでも“ライティングと反射”を描き切る！ライブの臨場感と迫力を追求したレンダリングパイプライン | ゲームメーカーズ | アイデア | ToTry | [Open](https://gamemakers.jp/article/2025_01_29_90729/) |
+| RES-20260714-003 | 「学園アイドルマスター」の3Dグラフィックについて語る | いんたーねっと☆えくすぷろーらー！ | アイデア | ToTry | [Open](https://blog.tachibanai.one/article/2025-02-11_01) |
+| RES-20260714-004 | 学園アイドルマスターのアイドルをより輝かせるライティング手法 | Unity Learning Materials | アイデア | ToTry | [Open](https://learning.unity3d.jp/10126/) |
+| RES-20260714-005 | 『学園アイドルマスター』はアイドルの新たな魅力をいかに引き出したか？ キャラクターモデリングや背景づくりなどその手法をあますことなく解説！ | CGWORLD | アイデア | ToTry | [Open](https://cgworld.jp/article/202410-cedec-imas.html) |
+| RES-20260714-006 | Unity ECSでスキンメッシュをアニメーションさせる | QualiArtsエンジニアブログ | アイデア | ToTry | [Open](https://technote.qualiarts.jp/article/108) |
+| RES-20260714-007 | IDOLY PRIDEが魅せる初音ミクコラボへのこだわり 2025年夏編 | QualiArtsエンジニアブログ | アイデア | ToTry | [Open](https://technote.qualiarts.jp/article/97) |
+| RES-20260714-008 | IDOLY PRIDE新機能360°ライブのこだわり | QualiArtsエンジニアブログ | アイデア | ToTry | [Open](https://technote.qualiarts.jp/article/93) |
+| RES-20260714-009 | Unity Timelineでポストエフェクト制作を効率化するテクニック | QualiArtsエンジニアブログ | アイデア | ToTry | [Open](https://technote.qualiarts.jp/article/89) |
+| RES-20260714-010 | QualiArts Article 84（詳細取得待ち） | QualiArtsエンジニアブログ | アイデア | Inbox | [Open](https://technote.qualiarts.jp/article/84) |
+| RES-20260714-011 | QualiArts Article 82（詳細取得待ち） | QualiArtsエンジニアブログ | アイデア | Inbox | [Open](https://technote.qualiarts.jp/article/82) |
+| RES-20260714-012 | QualiArts Article 77（詳細取得待ち） | QualiArtsエンジニアブログ | アイデア | Inbox | [Open](https://technote.qualiarts.jp/article/77) |
+| RES-20260714-013 | 「IDOLY PRIDE」の着替えのカメラ実装の紹介 | QualiArtsエンジニアブログ | アイデア | ToTry | [Open](https://technote.qualiarts.jp/article/71) |
+| RES-20260714-014 | QualiArts Article 65（詳細取得待ち） | QualiArtsエンジニアブログ | アイデア | Inbox | [Open](https://technote.qualiarts.jp/article/65) |
+| RES-20260714-015 | ライブ制作の課題を解決！Unityで高速化した画像比較ツール | QualiArtsエンジニアブログ | アイデア | ToTry | [Open](https://technote.qualiarts.jp/article/63) |
+| RES-20260714-016 | ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！ | ゲームメーカーズ | 有用資料 | Reviewed | [Open](https://gamemakers.jp/article/2024_10_04_77250/) |
+| RES-20260714-017 | ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか | ゲームメーカーズ | 有用資料 | Reviewed | [Open](https://gamemakers.jp/article/2024_08_09_75452/) |
+| RES-20260714-018 | 『IDOLY PRIDE』の安定運用を支える多機能管理ツール | QualiArtsエンジニアブログ | ツールシステム | ToTry | [Open](https://technote.qualiarts.jp/article/74) |
+| RES-20260715-001 | シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」 | CORETECH ENGINEER BLOG | 有用資料 | Reviewed | [Open](https://blog.sge-coretech.com/entry/2025/04/24/163531) |
+| RES-20260715-002 | DirectXの話 第122回 縮小深度バッファを利用したオクルージョンカリング | もんしょの巣穴 | アイデア | ToTry | [Open](https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC122%E5%9B%9E) |
+| RES-20260715-003 | DirectXの話 第168回 Variable Rate Shading | もんしょの巣穴 | アイデア | ToTry | [Open](https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC168%E5%9B%9E) |
+| RES-20260715-004 | 描画高速化のテクニック（2015年度 情報可視化論） | 神戸大学 | 有用資料 | Reviewed | [Open](https://www.research.kobe-u.ac.jp/csi-viz/members/kageyama/lectures/H27_FY2015_former/visualization/150609_note07.pdf) |
+| RES-20260715-005 | なぜなにリアルタイムレンダリング | Docswell | 有用資料 | Reviewed | [Open](https://www.docswell.com/s/2191436787/ZENEP7-2023-05-25-230031) |
+| RES-20260715-006 | メッシュシェーダカリング | Project Asura | アイデア | ToTry | [Open](https://www.project-asura.com/articles/d3d12/d3d12_022.html) |
+| RES-20260715-007 | メッシュレット圧縮 | Project Asura | アイデア | ToTry | [Open](https://www.project-asura.com/articles/d3d12/d3d12_028.html) |
+| RES-20260715-008 | メッシュレットの詳細度制御 (1) | Project Asura | アイデア | ToTry | [Open](https://www.project-asura.com/articles/d3d12/d3d12_029.html) |
+| RES-20260716-001 | Temporal Antialiasing Starter Pack | Alex Tardif | 有用資料 | Reviewed | [Open](https://alextardif.com/TAA.html) |
+| RES-20260716-002 | Rock-Solid Shading: Image Stability Without Sacrificing Detail | Ubisoft / Advances in Real-Time Rendering | 有用資料 | Reviewed | [Open](https://advances.realtimerendering.com/s2012/Ubisoft/Rock-Solid%20Shading.pdf) |
+| RES-20260716-003 | Improved Geometric Specular Antialiasing | SQUARE ENIX Technical Library | 有用資料 | Reviewed | [Open](https://www.jp.square-enix.com/tech/library/pdf/ImprovedGeometricSpecularAA.pdf) |
+| RES-20260716-004 | The Order: 1886 – Pushing the Boundaries of Real-Time Graphics | Ready At Dawn / Advances in Real-Time Rendering | 有用資料 | Reviewed | [Open](https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf) |
+| RES-20260716-005 | Temporal AA and the Quest for the Holy Trail | The Code Corsair | 有用資料 | Reviewed | [Open](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/) |
+| RES-20260716-006 | AMD FidelityFX Contrast Adaptive Sharpening (CAS) | AMD GPUOpen | 有用資料 | Reviewed | [Open](https://gpuopen.com/fidelityfx-cas/) |
+| RES-20260716-007 | FidelityFX-CAS GitHub Repository | AMD GPUOpen-Effects | 有用資料 | Reviewed | [Open](https://github.com/GPUOpen-Effects/FidelityFX-CAS) |
+| RES-20260716-008 | FidelityFX Super Resolution 2 (FSR2) GitHub Repository | AMD GPUOpen-Effects | 有用資料 | Reviewed | [Open](https://github.com/GPUOpen-Effects/FidelityFX-FSR2) |
+| RES-20260717-001 | FFT（高速フーリエ変換）を完全に理解する話 | Qiita | 有用資料 | Reviewed | [Open](https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79) |
+| RES-20260717-002 | 【Unity】高速フーリエ変換でやるガウシアンブラーとConvolution Bloom（レンズフレア）［URP］ | Qiita | アイデア | ToTry | [Open](https://qiita.com/Red_Black_GPGPU/items/5cb479f8a30f2065d543) |
+| RES-20260717-003 | ［Unity］海洋シミュレーションFFT Oceanを実装したい | Qiita | アイデア | ToTry | [Open](https://qiita.com/Red_Black_GPGPU/items/2652f5bfd6d311d2034b) |
+| RES-20260717-004 | Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】 | Cocone Engineering | 有用資料 | Reviewed | [Open](https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol1/) |
+| RES-20260717-005 | Unity、URP、RenderFeature を用いたマルチパスレンダリング【解説編】 | Cocone Engineering | 有用資料 | Reviewed | [Open](https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol2/) |
+| RES-20260717-006 | Unity、URP、RenderFeature を用いたマルチパスレンダリング【実践編】 | Cocone Engineering | アイデア | ToTry | [Open](https://engineering.cocone.io/2025/11/27/unity-urp-multipass-simple-implementation-vol3/) |
+| RES-20260723-001 | 【Unity】正式リリースされたばかりのECS Graphicsを触ってみた – DOTS Instancingとは？ | 株式会社ロジカルビート | 有用資料 | Reviewed | [Open](https://logicalbeat.co.jp/blog/15417/) |
+| RES-20260723-002 | Unity: ECSの性能を引き出すデータ設計の勘所 | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/ruccho/articles/unity-ecs-data-optimization) |
+| RES-20260723-003 | 【Unity】10万オブジェクトを回転させたらどこがボトルネックになるのか（後編：ISystemで一桁msへ） | Zenn | アイデア | Reviewed | [Open](https://zenn.dev/wuyukwi/articles/8577fbf1074840) |
+| RES-20260724-001 | 『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて | AUTOMATON | 有用資料 | Reviewed | [Open](https://automaton-media.com/articles/newsjp/endfield-20251112-365651/) |
+| RES-20260724-002 | 『アークナイツ：エンドフィールド』開発者、“きびきび美麗グラフィック”の秘訣を明かす。がっつり魔改造Unityによる、汎用基盤と独自技術の「いいとこどり」 | AUTOMATON | 有用資料 | ToTry | [Open](https://automaton-media.com/articles/newsjp/20260723-456355/) |
+| RES-20260724-017 | 千葉大学 CG関連研究ニュース（詳細取得待ち） | 千葉大学 | 未分類 | Inbox | [Open](https://www.chiba-u.ac.jp/news/research-collab/cg.html) |
+| RES-20260724-018 | A Field Guide to Rendering | 4rknova | 有用資料 | Inbox | [Open](https://www.4rknova.com/blog/2026/07/19/a-field-guide-to-rendering) |
+| RES-20260724-019 | 【Unity】より良い表現のためのライティング戦略 | SlideShare | 有用資料 | Reviewed | [Open](https://www.slideshare.net/slideshow/unity-196887851/196887851) |
+| RES-20260729-002 | Unity Knowledge Products 全Portal Coverage HTML群 | DarumaPPAP | AI知識基盤 | Reviewed | [Open](https://github.com/DarumaPPAP/Unity-Knowledge-Products) |
+| RES-20260730-001 | Voxel Smoothing using SurfaceNets in Unity | Reddit r/VoxelGameDev | アイデア | Inbox | [Open](https://www.reddit.com/r/VoxelGameDev/comments/831wuj/voxel_smoothing_using_surfacenets_in_unity/?tl=ja) |
+| RES-20260730-002 | Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets) | Qiita | 有用資料 | Reviewed | [Open](https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa) |
+| RES-20260730-003 | Implementing Surface Nets in Godot | Medium | 有用資料 | Reviewed | [Open](https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff) |
+| RES-20260730-004 | Voxels and Seamless LOD Transitions | dexyfex.com | 有用資料 | Reviewed | [Open](https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/) |
+| RES-20260730-005 | Smooth Voxel Terrain (Part 2) | 0 FPS | 有用資料 | Reviewed | [Open](https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/) |
+| RES-20260730-006 | Dual Contouring Tutorial | BorisTheBrave.Com | 有用資料 | Reviewed | [Open](https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/) |
+| RES-20260730-007 | I Wish I Found Surface Nets Sooner! | Reddit r/VoxelGameDev | アイデア | Inbox | [Open](https://www.reddit.com/r/VoxelGameDev/comments/pklhuo/i_wish_i_found_surface_nets_sooner/?tl=ja) |
+| RES-20260730-008 | Understanding Surface Nets | Cerbion.NET | 有用資料 | Reviewed | [Open](https://cerbion.net/blog/understanding-surface-nets/) |
+| RES-20260730-009 | チャンク化による高速ダウンロードを可能にするツールと最適化の考察 | Epic Games / Unreal Engine | 有用資料 | Reviewed | [Open](https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja) |
+| RES-20260730-010 | Git 研修【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git) |
+| RES-20260730-011 | セキュリティ研修【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security) |
+| RES-20260730-012 | AI研修 Day 1【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1) |
+| RES-20260730-013 | AI研修 Day 2【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2) |
+| RES-20260730-014 | データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building) |
