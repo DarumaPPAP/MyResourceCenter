@@ -1,1 +1,111 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MyResourceCenter</title><link rel="stylesheet" href="assets/site.css"></head><body><main class="wrap"><div class="top"><div class="brand">MyResourceCenter</div><div class="nav"><a href="index.html">Home</a><a href="websites.html">Websites</a><a href="documents.html">Markdown</a></div></div><section class="hero"><h1>Resource Library</h1><p>原資料・Webリソース・変換済みMarkdownを集約する正本リポジトリ。AIは <code>catalog/*.json</code> を参照し、人間は用途別HTMLページから閲覧します。Unity向けの実装解釈はここではなく <b>Unity-Knowledge-Products</b> に分離します。</p><div class="stats"><div class="stat"><b>63</b><span>Registered websites</span></div><div class="stat"><b>19</b><span>Converted Markdown</span></div><div class="stat"><b>60</b><span>Embedded figures</span></div><div class="stat"><b>19</b><span>Original PDF/PPTX</span></div></div></section><section class="grid"><article class="card"><h2>登録Webサイト</h2><p>技術ブログ・論文・公式ドキュメント・講演ページなどを一覧化。Unity固有の解釈を除いたSource Fact中心のカタログ。</p><a class="button" href="websites.html">Websitesを開く →</a></article><article class="card"><h2>変換済みMarkdown</h2><p>PDF/PPTXから日本語化・強化し、重要図を埋め込んだ19資料。GitHub上でそのまま検索・閲覧可能。</p><a class="button" href="documents.html">Markdown一覧を開く →</a></article><article class="card"><h2>AI用カタログ</h2><p><code>catalog/resources.json</code>、<code>websites.json</code>、<code>documents.json</code>を機械可読正本として使用します。</p></article><article class="card"><h2>登録フロー</h2><p>WebsiteはURL登録。資料はGoogle Driveの <code>Sources/未登録</code> を入口にし、変換・強化・画像抽出後にGitHubへpublishします。</p></article></section><div class="footer">Generated 2026-08-07 · MyResourceCenter</div></main></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="MyResourceCenter - Source Library & Knowledge Portal">
+  <title>MyResourceCenter</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="メインナビゲーション">
+      <div class="brand-lockup"><div class="brand-mark">M</div><div class="brand-name">MyResourceCenter</div></div>
+      <nav class="side-nav">
+        <a class="active" href="index.html"><span class="icon">⌂</span>ポータル TOP</a>
+        <a href="websites.html"><span class="icon">◎</span>Webサイト一覧</a>
+        <a href="documents.html"><span class="icon">▤</span>ドキュメント一覧</a>
+        <a href="#tags"><span class="icon">◇</span>タグから探す</a>
+        <a href="#flow"><span class="icon">⇄</span>登録フロー</a>
+      </nav>
+      <div class="sidebar-note">Source Library の人間向け入口。AIは <b>catalog/*.json</b> を正本として参照します。</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="breadcrumb">Human Portal / Home</div>
+        <div class="top-actions">
+          <a class="icon-button repo-link" href="https://github.com/DarumaPPAP/MyResourceCenter" target="_blank" rel="noreferrer">GitHub ↗</a>
+          <button class="icon-button" type="button" data-theme-toggle aria-label="ダークモードへ切替">☾</button>
+        </div>
+      </header>
+      <nav class="mobile-nav" aria-label="モバイルナビゲーション">
+        <a href="index.html">TOP</a><a href="websites.html">Websites</a><a href="documents.html">Documents</a>
+      </nav>
+
+      <main class="content">
+        <section class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow">Source Library & Knowledge Portal</div>
+            <h1>技術資料を、見つけやすく。<br>理解しやすく。</h1>
+            <p>Webサイト、PDF/PPTX由来の強化Markdown、重要図版をひとつの入口から探索できます。Unity固有の実装解釈は <b>Unity-Knowledge-Products</b> に分離し、ここではSource Factを明確に管理します。</p>
+            <div class="search-global">
+              <label class="sr-only" for="global-search">ドキュメントを検索</label>
+              <input id="global-search" data-global-search placeholder="例: GI / Visibility Buffer / Volumetric / Mobile">
+              <button class="primary-button" type="button" data-global-search-button>検索</button>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <div class="library-illustration"><div class="book"></div><div class="book"></div><div class="book"></div><div class="book"></div></div>
+          </div>
+        </section>
+
+        <section class="stats" aria-label="ライブラリ統計">
+          <div class="metric"><div class="value">81</div><div class="label">登録Source</div></div>
+          <div class="metric"><div class="value">63</div><div class="label">Webサイト</div></div>
+          <div class="metric"><div class="value">19</div><div class="label">強化Markdown</div></div>
+          <div class="metric"><div class="value">60</div><div class="label">重要図版</div></div>
+          <div class="metric"><div class="value">19</div><div class="label">原資料 PDF/PPTX</div></div>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><div><h2>クイックアクセス</h2><p>目的から直接ライブラリへ移動します。</p></div></div>
+          <div class="quick-grid">
+            <a class="quick-card" href="websites.html"><div class="kicker">63 Websites</div><h3>登録Webサイトを探す</h3><p>技術ブログ、論文、公式資料、講演ページを検索・フィルタ。</p></a>
+            <a class="quick-card" href="documents.html"><div class="kicker">19 Documents</div><h3>強化Markdownを読む</h3><p>日本語化、重要図、実装観点、性能値を保持したKnowledge Note。</p></a>
+            <a class="quick-card" href="catalog/resources.json"><div class="kicker">Machine Readable</div><h3>AI Catalogを確認</h3><p>LLMが使用するShard ManifestとSource Registryを直接確認。</p></a>
+          </div>
+        </section>
+
+        <section class="section two-col">
+          <article class="panel">
+            <div class="section-head"><div><h2>ドキュメント・ピックアップ</h2><p>登録済みKnowledge Noteから代表資料を表示。</p></div><a href="documents.html">すべて見る →</a></div>
+            <div id="doc-picks" class="doc-mini-list" aria-live="polite"></div>
+          </article>
+          <article class="panel" id="tags">
+            <div class="section-head"><div><h2>タグから探す</h2><p>現在のMarkdown群から主要タグを抽出。</p></div></div>
+            <div id="tag-cloud" class="tag-cloud" aria-live="polite"></div>
+          </article>
+        </section>
+
+        <section class="section panel" id="flow">
+          <div class="section-head"><div><h2>Source登録フロー</h2><p>登録から人間/AI向け公開までの責務を分離。</p></div></div>
+          <div class="flow">
+            <div class="flow-step"><b>1. Intake</b><span>Website URL または Google Drive「未登録」から資料を取得。</span></div>
+            <div class="flow-step"><b>2. Normalize</b><span>Markdown化、日本語化、強化、重要図抽出、Source metadata整理。</span></div>
+            <div class="flow-step"><b>3. Publish</b><span>MyResourceCenterへCatalog・HTML・Markdownを反映。Unity適用時だけ別Repositoryへ昇格。</span></div>
+          </div>
+        </section>
+      </main>
+      <footer class="footer">MyResourceCenter Human Portal · Source facts first, Unity context downstream.</footer>
+    </div>
+  </div>
+
+  <script src="assets/portal.js"></script>
+  <script>
+    fetch('catalog/documents.json').then(r => r.json()).then(docs => {
+      const picks = docs.slice(0, 5);
+      document.querySelector('#doc-picks').innerHTML = picks.map(doc => `
+        <div class="doc-mini">
+          <div class="doc-icon">MD</div>
+          <div><a href="https://github.com/DarumaPPAP/MyResourceCenter/blob/main/${encodeURI(doc.path)}" target="_blank" rel="noreferrer">${escapeHtml(doc.title)}</a><small>${escapeHtml(doc.engine)} · ${escapeHtml(doc.sourceFormat)}</small></div>
+        </div>`).join('');
+      const counts = new Map();
+      docs.flatMap(d => d.tags || []).forEach(tag => counts.set(tag, (counts.get(tag) || 0) + 1));
+      const tags = [...counts.entries()].sort((a,b) => b[1] - a[1]).slice(0, 18);
+      document.querySelector('#tag-cloud').innerHTML = tags.map(([tag,count]) => `<a class="tag accent" href="documents.html?q=${encodeURIComponent(tag)}">${escapeHtml(tag)} · ${count}</a>`).join('');
+    });
+    function escapeHtml(value){return String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));}
+  </script>
+</body>
+</html>
