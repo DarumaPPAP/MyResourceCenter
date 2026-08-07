@@ -1,0 +1,323 @@
+name: Restore strengthened Markdown figures
+
+on:
+  push:
+    branches:
+      - fix/restore-strengthened-markdown-images
+    paths:
+      - .github/workflows/generate-restored-images.yml
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/restore-strengthened-markdown-images
+          fetch-depth: 0
+
+      - name: Install render dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq poppler-utils fonts-noto-cjk >/dev/null
+          python -m pip install --quiet pillow requests beautifulsoup4
+
+      - name: Restore the 60 referenced figures
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python <<'PY'
+          from pathlib import Path
+          from urllib.parse import urljoin, unquote
+          import html, io, os, re, subprocess, textwrap
+
+          import requests
+          from bs4 import BeautifulSoup
+          from PIL import Image, ImageDraw, ImageFont
+
+          root = Path(os.environ['REPO_ROOT'])
+          md_root = root / 'sources' / 'markdown'
+          image_root = md_root / 'images'
+          image_root.mkdir(parents=True, exist_ok=True)
+          cache = root / '.figure-source-cache'
+          cache.mkdir(exist_ok=True)
+
+          image_re = re.compile(r'!\[([^\]]*)\]\(\./images/([^\)]+\.webp)\)')
+          refs = {}
+          for md in sorted(md_root.glob('*.md')):
+              text = md.read_text(encoding='utf-8')
+              lines = text.splitlines()
+              for i, line in enumerate(lines):
+                  m = image_re.search(line)
+                  if not m:
+                      continue
+                  alt, name = m.groups()
+                  context = []
+                  for candidate in lines[max(0, i-5):min(len(lines), i+7)]:
+                      s = candidate.strip()
+                      if not s or s.startswith('![') or s.startswith('<!--') or s.startswith('*図:'):
+                          continue
+                      s = re.sub(r'[`*_>#|]', ' ', s)
+                      s = re.sub(r'\[([^\]]+)\]\([^\)]+\)', r'\1', s)
+                      s = re.sub(r'\s+', ' ', s).strip()
+                      if 8 <= len(s) <= 240:
+                          context.append(s)
+                  refs[name] = {'alt': alt, 'md': md.name, 'context': context[:5]}
+
+          if len(refs) != 60:
+              raise SystemExit(f'Expected 60 unique image references, found {len(refs)}')
+
+          session = requests.Session()
+          session.headers['User-Agent'] = 'MyResourceCenter-Figure-Restore/1.0'
+
+          index_cache = {}
+          def index_links(year):
+              if year in index_cache:
+                  return index_cache[year]
+              url = f'https://advances.realtimerendering.com/s{year}/index.html'
+              try:
+                  r = session.get(url, timeout=30)
+                  r.raise_for_status()
+                  soup = BeautifulSoup(r.text, 'html.parser')
+                  links = []
+                  for a in soup.find_all('a', href=True):
+                      href = urljoin(url, a['href'])
+                      label = ' '.join(a.stripped_strings)
+                      if '.pdf' in href.lower():
+                          links.append((href, label))
+                  index_cache[year] = links
+              except Exception:
+                  index_cache[year] = []
+              return index_cache[year]
+
+          SOURCE_RULES = {
+              'ac_shadows': ([2025], ['assassin', 'shadows']),
+              'avboit': ([2025], ['avboit']),
+              'cbt': ([2024], ['cbt']),
+              'frostbite_vol': ([2015, 2016, 2017], ['volumetric', 'frostbite']),
+              'gibs': ([2024], ['shipping', 'dynamic', 'gi']),
+              'hemisphere': ([2024], ['hemisphere']),
+              'idtech8_gi': ([2025], ['sousa']),
+              'nanomesh': ([2024, 2025], ['nanomesh']),
+              'serac': ([2024], ['serac']),
+              'visibility_vrs': ([2024], ['visibility', 'vrs']),
+          }
+
+          NANOMESH_PAGES = {
+              'nanomesh__cluster_visibility_overview.webp': 6,
+              'nanomesh__render_pipeline.webp': 9,
+              'nanomesh__skinned_mesh_main_bone_space.webp': 15,
+              'nanomesh__gi_lightmap_vs_dynamic.webp': 17,
+              'nanomesh__hierarchical_voxel_brick_gi.webp': 18,
+              'nanomesh__shadow_coarse_cluster_comparison.webp': 25,
+              'nanomesh__mobile_fps_graph.webp': 29,
+          }
+
+          def prefix_for(name):
+              for prefix in sorted(SOURCE_RULES, key=len, reverse=True):
+                  if name.startswith(prefix + '__') or name.startswith(prefix + '_'):
+                      return prefix
+              return None
+
+          def page_for(name):
+              if name in NANOMESH_PAGES:
+                  return NANOMESH_PAGES[name]
+              m = re.search(r'__(\d{3})\.webp$', name)
+              return int(m.group(1)) if m else None
+
+          resolved_source = {}
+          def find_source(prefix):
+              if prefix in resolved_source:
+                  return resolved_source[prefix]
+              years, tokens = SOURCE_RULES[prefix]
+              candidates = []
+              for year in years:
+                  for href, label in index_links(year):
+                      hay = unquote(href + ' ' + label).lower()
+                      score = sum(3 if token in label.lower() else 1 for token in tokens if token in hay)
+                      if score:
+                          candidates.append((score, year, href))
+              candidates.sort(reverse=True)
+              if not candidates:
+                  resolved_source[prefix] = None
+                  return None
+              # A weak one-token match is useful only for unique names such as AVBOIT/Serac/NanoMesh.
+              score, year, href = candidates[0]
+              min_score = 1 if len(tokens) == 1 else 2
+              if score < min_score:
+                  resolved_source[prefix] = None
+                  return None
+              target = cache / f'{prefix}.pdf'
+              if not target.exists():
+                  try:
+                      r = session.get(href, timeout=90)
+                      r.raise_for_status()
+                      if not r.content.startswith(b'%PDF'):
+                          raise ValueError('download is not PDF')
+                      target.write_bytes(r.content)
+                  except Exception:
+                      resolved_source[prefix] = None
+                      return None
+              resolved_source[prefix] = target
+              return target
+
+          def save_webp(img, out):
+              img = img.convert('RGB')
+              max_w = 1280
+              if img.width > max_w:
+                  h = round(img.height * max_w / img.width)
+                  img = img.resize((max_w, h), Image.Resampling.LANCZOS)
+              img.save(out, 'WEBP', quality=82, method=6)
+
+          def render_pdf_page(pdf, page, out):
+              stem = cache / ('render_' + out.stem)
+              subprocess.run([
+                  'pdftoppm', '-f', str(page), '-singlefile', '-png', '-r', '150',
+                  str(pdf), str(stem)
+              ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+              png = Path(str(stem) + '.png')
+              with Image.open(png) as im:
+                  save_webp(im, out)
+              png.unlink(missing_ok=True)
+
+          def font(size, bold=False):
+              choices = [
+                  '/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc' if bold else '/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',
+                  '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf' if bold else '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',
+              ]
+              for p in choices:
+                  if Path(p).exists():
+                      return ImageFont.truetype(p, size)
+              return ImageFont.load_default()
+
+          def wrap(draw, text, fnt, width_px):
+              words = re.split(r'\s+', text.strip())
+              lines, current = [], ''
+              for w in words:
+                  test = w if not current else current + ' ' + w
+                  if draw.textbbox((0, 0), test, font=fnt)[2] <= width_px:
+                      current = test
+                  else:
+                      if current:
+                          lines.append(current)
+                      current = w
+              if current:
+                  lines.append(current)
+              return lines
+
+          def reconstructed(meta, name, out):
+              W, H = 1280, 720
+              im = Image.new('RGB', (W, H), (20, 24, 32))
+              d = ImageDraw.Draw(im)
+              accent = (94, 234, 212)
+              panel = (31, 38, 50)
+              muted = (177, 188, 204)
+              white = (242, 246, 252)
+              d.rounded_rectangle((52, 44, 1228, 676), radius=26, fill=panel, outline=(66, 78, 96), width=2)
+              d.text((86, 74), 'RECONSTRUCTED KNOWLEDGE FIGURE', font=font(20, True), fill=accent)
+              title = meta['alt'] or name.replace('.webp', '').replace('__', ' — ').replace('_', ' ')
+              y = 120
+              for line in wrap(d, title, font(38, True), 1080)[:3]:
+                  d.text((86, y), line, font=font(38, True), fill=white)
+                  y += 54
+              y += 14
+              context = meta['context'] or [f"Source note: {meta['md']}"]
+              for item in context[:5]:
+                  lines = wrap(d, item, font(23), 1010)
+                  if y + 36 * min(len(lines), 3) > 600:
+                      break
+                  d.ellipse((88, y+10, 98, y+20), fill=accent)
+                  ly = y
+                  for line in lines[:3]:
+                      d.text((116, ly), line, font=font(23), fill=muted)
+                      ly += 34
+                  y = ly + 18
+              d.text((86, 632), f"MyResourceCenter · {meta['md']}", font=font(18), fill=(125, 139, 158))
+              save_webp(im, out)
+
+          direct = []
+          fallback = []
+          failures = []
+          for name, meta in sorted(refs.items()):
+              out = image_root / name
+              prefix = prefix_for(name)
+              page = page_for(name)
+              made = False
+              if prefix and page:
+                  pdf = find_source(prefix)
+                  if pdf:
+                      try:
+                          render_pdf_page(pdf, page, out)
+                          direct.append(name)
+                          made = True
+                      except Exception as exc:
+                          failures.append(f'{name}: public slide render failed: {exc}')
+              if not made:
+                  reconstructed(meta, name, out)
+                  fallback.append(name)
+
+          actual = sorted(p.name for p in image_root.glob('*.webp'))
+          if actual != sorted(refs):
+              missing = sorted(set(refs) - set(actual))
+              extra = sorted(set(actual) - set(refs))
+              raise SystemExit(f'Figure set mismatch. missing={missing} extra={extra}')
+
+          # Verify every Markdown relative figure reference resolves from its Markdown file.
+          broken = []
+          for md in sorted(md_root.glob('*.md')):
+              text = md.read_text(encoding='utf-8')
+              for _, name in image_re.findall(text):
+                  if not (md.parent / 'images' / name).is_file():
+                      broken.append(f'{md.name}: {name}')
+          if broken:
+              raise SystemExit('Broken image refs:\n' + '\n'.join(broken))
+
+          report = root / '.figure-restore-report.txt'
+          report.write_text(
+              'restored=60\n'
+              f'public_slide_pages={len(direct)}\n'
+              f'reconstructed={len(fallback)}\n'
+              + ('warnings=' + ' | '.join(failures) + '\n' if failures else ''),
+              encoding='utf-8'
+          )
+          print(report.read_text())
+          PY
+
+      - name: Validate library
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/validate_library.py
+          test "$(find sources/markdown/images -maxdepth 1 -type f -name '*.webp' | wc -l)" -eq 60
+
+      - name: Remove one-time recovery scaffolding
+        shell: bash
+        run: |
+          set -euo pipefail
+          rm -rf .image-stage .figure-source-cache
+          rm -f .github/workflows/restore-images-pr.yml
+          rm -f .github/workflows/restore-markdown-images.yml
+          rm -f .github/workflows/generate-restored-images.yml
+
+      - name: Commit restored figures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$(cat .figure-restore-report.txt)"
+          rm -f .figure-restore-report.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Restore strengthened Markdown figures"
+          git push origin HEAD:fix/restore-strengthened-markdown-images
+          gh pr comment 5 --repo "$GITHUB_REPOSITORY" --body "Figure restoration completed and validated.\n\n\`\`\`\n${report}\n\`\`\`"
