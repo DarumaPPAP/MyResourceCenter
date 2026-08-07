@@ -32,13 +32,23 @@ PDF/PPTX等の資料を、原本を保持しながら検索可能な日本語Mar
 5. SourceのAgenda / headingを抽出し、Markdown化後に各主要章がcoverageされているか対応表として確認する。
 6. 英語資料は日本語へ翻訳する。ただしAPI、class、function、variable、Shader keyword、algorithm名等、翻訳すると検索性が下がるidentifierは英語のまま残す。
 7. `strengthen-markdown` Skillを適用する。
-8. 理解に重要なPipeline図、比較図、性能表、構造図を選定し `sources/markdown/images/` へ保存する。**図数は固定しない。必要なら5〜10枚以上でもよい。**
-9. 英語Label中心・余白過多の技術図はFigure Policyに従って日本語SVGへ再構成する。Screenshot / 写真 / Visual comparison等、原像保持が重要な図は無理に翻訳図へしない。
-10. Markdownの該当説明直下へ相対Pathで画像を埋め込む。再構成図は「原資料の技術内容を基に日本語で再構成」、外部補完図はそのSource境界を明記する。
-11. 完成Markdownを `sources/markdown/` へpublishし `catalog/documents.json` / `catalog/originals.json` / Resource Catalogを更新する。
-12. Human Portal更新が必要な場合は、公開可能なDocument metadataだけを `MyResourceCenter-Portal` へ同期する。Markdown本文・図版・原資料・private metadataをPortalへ複製しない。
-13. `tools/validate_library.py`を実行し、画像参照・Catalog整合だけでなくKnowledge Noteの最低Coverageを確認する。
-14. 原本をDriveの規格別フォルダへ移動し、`未登録`から取り除くのはGitHub側ValidationとMergeが完了した後に行う。
+8. 理解に重要なPipeline図、比較図、性能表、構造図を選定する。図数は固定しない。まず文章・表より図が有効か判定する。
+9. 再構成図が必要な場合は `knowledge-figure-design` Skillを適用する。27 Diagram Typeから適切なTypeを選び、Source Fact → Diagram Model → SVG → Figure Reviewの順で生成し `sources/markdown/images/` へ保存する。
+10. Screenshot / 写真 / Visual comparison等、原像保持が重要なfigureは無理にSVG化しない。英語Label中心・余白過多など再構成価値が高い図だけ日本語SVGへ変換する。
+11. Markdownの該当説明直下へ相対Pathで画像を埋め込む。再構成図は「原資料の技術内容を基に日本語で再構成」、外部補完図はそのSource境界を明記する。
+12. 完成Markdownを `sources/markdown/` へpublishし `catalog/documents.json` / `catalog/originals.json` / Resource Catalogを更新する。
+13. Human Portal更新が必要な場合は、公開可能なDocument metadataだけを `MyResourceCenter-Portal` へ同期する。Markdown本文・図版・原資料・private metadataをPortalへ複製しない。
+14. `tools/validate_library.py`を実行し、画像参照・Catalog整合だけでなくKnowledge Noteの最低CoverageとKnowledge Figure Skill構成を確認する。
+15. 原本をDriveの規格別フォルダへ移動し、`未登録`から取り除くのはGitHub側ValidationとMergeが完了した後に行う。
+
+## Figure acceptance
+- 図は装飾ではなく、本文理解を短縮する目的を持つ。
+- 1枚1メッセージを基本とし、複雑ならOverview + Detailへ分割する。
+- Sourceにないnode / edge / 数値 / ranking / causalityを追加しない。
+- Diagram Type固有のvisual grammarを使い、すべてを同じ箱矢印図へ潰さない。
+- GitHub Markdownの縮小表示でtitle / focal / main flowが判別できる。
+- connector貫通・線重複・label衝突を残さない。
+- `knowledge-figure-design/references/figure-review.md` を通過する。
 
 ## Content depth acceptance
 完成Markdownは少なくとも次を満たす。

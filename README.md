@@ -81,10 +81,33 @@ AIはHTMLをスクレイピングせず、原則JSON Catalogから対象を絞�
 - `.ai/skills/register-website/SKILL.md`
 - `.ai/skills/register-document/SKILL.md`
 - `.ai/skills/strengthen-markdown/SKILL.md`
+- `.ai/skills/knowledge-figure-design/SKILL.md` — Knowledge Note向け日本語SVG設計。Architecture / Flow / Sequence / State / ER / Timeline / Chart等27 Diagram Type対応。
 - `.ai/skills/library-maintenance/SKILL.md`
+
+### Knowledge Figure flow
+
+```text
+Source Fact
+   ↓
+strengthen-markdown
+   ↓ figure is useful?
+knowledge-figure-design
+   ↓
+Diagram Type selection (27 types)
+   ↓
+Diagram Model
+   ↓
+SVG layout / routing
+   ↓
+Source Integrity + Visual QA
+   ↓
+Markdown + catalog/documents.json
+```
+
+図は装飾目的で増やさず、文章・表より速く正確に理解できる場合だけ作成します。再構成図はSource Factを保持し、原資料にない数値・因果・性能差を追加しません。
 
 資料登録時は **Google Drive `KnowledgeLibrary/Sources/未登録` を最初に確認**し、対象が存在する場合にのみ変換を開始します。
 
 ## Validation
 
-`tools/validate_library.py` と `.github/workflows/validate-library.yml` がSource Library / Catalog / Markdown参照の整合性を検証します。
+`tools/validate_library.py` と `.github/workflows/validate-library.yml` がSource Library / Catalog / Markdown参照 / Knowledge Figure Skill構成の整合性を検証します。
