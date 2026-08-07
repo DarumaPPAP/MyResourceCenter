@@ -1,26 +1,22 @@
 name: Full Redesign Knowledge Figures V2
 
-# One-time runner: regenerate every localized Knowledge Figure on an unprotected
-# output branch, prove overflow=0, then merge the generated artifacts by PR.
-# Triggered for semantic full-redesign pass.
+# One-time runner: regenerate every localized Knowledge Figure on the PR head
+# branch, prove overflow=0, then merge the generated artifacts.
 on:
-  push:
-    branches: [feature/full-redesign-output-v2]
-    paths:
-      - 'tools/full_redesign_knowledge_figures_v2.py'
-      - 'tools/check_knowledge_figure_overflow.py'
-      - '.github/workflows/full-redesign-knowledge-figures-v2.yml'
+  pull_request:
+    branches: [main]
 
 permissions:
   contents: write
 
 jobs:
   redesign:
+    if: github.head_ref == 'feature/full-redesign-output-v2'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/full-redesign-output-v2
+          ref: ${{ github.head_ref }}
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -55,7 +51,7 @@ jobs:
           test "$total" -gt 0
           test "$v2" -eq "$total"
 
-      - name: Commit redesigned figures
+      - name: Commit redesigned figures to PR branch
         shell: bash
         run: |
           set -euo pipefail
@@ -67,4 +63,4 @@ jobs:
             exit 0
           fi
           git commit -m 'Full redesign all Knowledge Figures with zero overflow'
-          git push origin HEAD:feature/full-redesign-output-v2
+          git push origin HEAD:${{ github.head_ref }}
