@@ -2,6 +2,7 @@ name: Full Redesign Knowledge Figures V2
 
 # One-time runner: regenerate every localized Knowledge Figure on an unprotected
 # output branch, prove overflow=0, then merge the generated artifacts by PR.
+# Triggered for semantic full-redesign pass.
 on:
   push:
     branches: [feature/full-redesign-output-v2]
