@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `Apers_Advances-s2024_Shipping-Dynamic-GI.pdf`
 - **イベント**: SIGGRAPH 2024 Advances in Real-Time Rendering in Games
@@ -66,9 +68,9 @@ GIBS は Mesh移動、Material変更、Light追加を runtime で処理でき、
 - high-end: GIBS
 - UGC に対して lighting consistency を保ちやすい
 
-![GIBS system overview（page 7）](./images/gibs__007.webp)
+![GIBS system overview（page 7）](./images/gibs__007_ja.svg)
 
-*図: GIBS system overview（page 7） — **原資料スライド／ページから抽出***
+*図: GIBS system overview（page 7） — **原資料の技術内容を基に日本語で再構成***
 
 ## GIBS の基本フロー
 
@@ -148,9 +150,9 @@ RDNA での重要な最適化:
 - Persistent Surfel と newly spawned Surfel を acceleration structure へ binning
 - Screen tile を classify し、Surfel lighting / Probe lighting の必要な path だけ実行
 
-![Ray Tracing / Acceleration Structure quality strategy（page 29）](./images/gibs__029.webp)
+![Ray Tracing / Acceleration Structure quality strategy（page 29）](./images/gibs__029_ja.svg)
 
-*図: Ray Tracing / Acceleration Structure quality strategy（page 29） — **原資料スライド／ページから抽出***
+*図: Ray Tracing / Acceleration Structure quality strategy（page 29） — **原資料の技術内容を基に日本語で再構成***
 
 ## Ray Tracing Acceleration Structure の最適化
 
@@ -206,9 +208,9 @@ Primary hit 後、direct light candidate を reservoir sampling で選択。
 
 選択Lightが Shadow Map を持つ場合は shadow ray を発射せず **Shadow Map sample** で代替する。Ray数そのものを減らすことで高速化。
 
-![Skate におけるGIBS performance overview（page 53）](./images/gibs__053.webp)
+![Skate におけるGIBS performance overview（page 53）](./images/gibs__053_ja.svg)
 
-*図: Skate におけるGIBS performance overview（page 53） — **原資料スライド／ページから抽出***
+*図: Skate におけるGIBS performance overview（page 53） — **原資料の技術内容を基に日本語で再構成***
 
 ## Skate での Performance
 

@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 > **図版補足**: 元PPTXがGoogle Driveのraw-download上限（100 MB）を超えるため、本文・speaker notes・数値を保持して抽出した情報から、重要構造を図として再構成しています。図中の技術内容は原資料に基づきます。
 
 
@@ -110,9 +112,9 @@ Random Walkをbounce数ごとに見ると、典型的なassetでは**0 bounce + 
 
 > Geometry依存性が強い最初のscatterだけ正確にPath Traceし、高次scatterはDiffusionへ任せる。
 
-![Single / Multiple Scatteringを分離するHybrid SSS Pipeline](./images/sss__hybrid_pipeline_reconstructed.webp)
+![Single / Multiple Scatteringを分離するHybrid SSS Pipeline](./images/sss__hybrid_pipeline_reconstructed_ja.svg)
 
-*図: Single / Multiple Scatteringを分離するHybrid SSS Pipeline — **原資料の記載内容・数値を基に再構成***
+*図: Single / Multiple Scatteringを分離するHybrid SSS Pipeline — **原資料の技術内容を基に日本語で再構成***
 
 ## 6. Single Scatteringの分離
 
@@ -186,9 +188,9 @@ Ear、leaf、thin slabなどでover-scatteringを抑える。
 
 これは完全なgeometry thickness判定ではなくperformance-oriented heuristic。
 
-![ReSTIRによる内部Ray Direction reuse](./images/sss__restir_reconstructed.webp)
+![ReSTIRによる内部Ray Direction reuse](./images/sss__restir_reconstructed_ja.svg)
 
-*図: ReSTIRによる内部Ray Direction reuse — **原資料の記載内容・数値を基に再構成***
+*図: ReSTIRによる内部Ray Direction reuse — **原資料の技術内容を基に日本語で再構成***
 
 ## 10. ReSTIRによる内部Ray Directionの改善
 
@@ -227,9 +229,9 @@ Algorithm自体はlighting systemを固定しない。
 
 つまりunderlying light samplerが改善されるほどSSS品質も改善する。
 
-![Hybrid ReSTIR SSSのPerformance snapshot](./images/sss__performance_reconstructed.webp)
+![Hybrid ReSTIR SSSのPerformance snapshot](./images/sss__performance_reconstructed_ja.svg)
 
-*図: Hybrid ReSTIR SSSのPerformance snapshot — **原資料の記載内容・数値を基に再構成***
+*図: Hybrid ReSTIR SSSのPerformance snapshot — **原資料の技術内容を基に日本語で再構成***
 
 ## 12. Performance
 

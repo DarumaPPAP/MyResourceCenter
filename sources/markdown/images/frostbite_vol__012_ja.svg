@@ -1,0 +1,10 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<rect width='1600' height='900' rx='24' fill='#0b1020'/><style>
+text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}
+.title{font-size:42px;font-weight:700}.sub{font-size:22px;fill:#a9b8d0}.h{font-size:25px;font-weight:700}.body{font-size:20px}.small{font-size:17px;fill:#a9b8d0}.metric{font-size:36px;font-weight:800}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.line{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}
+</style><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#48cae4'/></marker></defs>
+<text x='48' y='66' class='title'>Frostbite — Froxel / Clip-Space Volume</text>
+<text x='48' y='104' class='sub'>Camera aligned 3D textureへParticipating MediaとLightingを集約</text>
+<rect x='60' y='180' width='390' height='520' rx='18' fill='#19324a' stroke='#2a3855' stroke-width='2'/><text x='86' y='228' class='h'>Camera Frustum</text><text x='86' y='268' class='body'>見える領域だけを3D Grid化</text><text x='86' y='302' class='small'>Froxel = Frustum Voxel</text><text x='86' y='336' class='small'>World-space全体を保持しない</text><path d='M450 440L520 440' class='line'/><rect x='540' y='180' width='470' height='520' rx='18' fill='#203d55' stroke='#2a3855' stroke-width='2'/><text x='566' y='228' class='h'>Froxel Grid</text><text x='566' y='268' class='body'>XY: 8×8 pixels / froxel</text><text x='566' y='302' class='small'>Z: 64 depth slices</text><text x='566' y='336' class='small'>Nearほどsample densityを高くする</text><path d='M1010 440L1080 440' class='line'/><rect x='1100' y='180' width='430' height='520' rx='18' fill='#244a45' stroke='#2a3855' stroke-width='2'/><text x='1126' y='228' class='h'>Lightingとの共有</text><text x='1126' y='268' class='body'>Tiled light listを再利用</text><text x='1126' y='302' class='small'>Visible regionへmemoryを集中</text><text x='1126' y='336' class='small'>Pixel→Froxel lookupが容易</text>
+<text x='48' y='852' class='small'>基本思想：画面に寄せた3D分割で、Volumeのsample数・memory・light cullingを同時に制御する。</text>
+</svg>

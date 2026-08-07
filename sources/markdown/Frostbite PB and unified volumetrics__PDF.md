@@ -29,6 +29,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `Frostbite PB and unified volumetrics.pdf`
 - **イベント**: SIGGRAPH 2015 Advances in Real-Time Rendering
@@ -50,9 +52,9 @@ Frostbiteの従来volumetricはdistance/height fog、screen-space light shaft、
 
 Artistは `{absorption, scattering}` または `{albedo, extinction}` でauthoring可能。
 
-![Froxel / clip-space volume の概念図（page 12）](./images/frostbite_vol__012.webp)
+![Froxel / clip-space volume の概念図（page 12）](./images/frostbite_vol__012_ja.svg)
 
-*図: Froxel / clip-space volume の概念図（page 12） — **原資料スライド／ページから抽出***
+*図: Froxel / clip-space volume の概念図（page 12） — **原資料の技術内容を基に日本語で再構成***
 
 ## Froxel / Clip-Space Volume
 
@@ -65,9 +67,9 @@ Default:
 - Volume tile: **8×8 pixels**
 - Depth slices: **64**
 
-![Participating Media voxelization / V-Buffer（page 16）](./images/frostbite_vol__016.webp)
+![Participating Media voxelization / V-Buffer（page 16）](./images/frostbite_vol__016_ja.svg)
 
-*図: Participating Media voxelization / V-Buffer（page 16） — **原資料スライド／ページから抽出***
+*図: Participating Media voxelization / V-Buffer（page 16） — **原資料の技術内容を基に日本語で再構成***
 
 ## V-Buffer
 
@@ -94,9 +96,9 @@ Froxelごとに1 sampleで:
 
 Tile light listを再利用し、materialにscatteringが無ければlocal-light loop自体をskipできる。
 
-![Temporal volumetric integration（page 21）](./images/frostbite_vol__021.webp)
+![Temporal volumetric integration（page 21）](./images/frostbite_vol__021_ja.svg)
 
-*図: Temporal volumetric integration（page 21） — **原資料スライド／ページから抽出***
+*図: Temporal volumetric integration（page 21） — **原資料の技術内容を基に日本語で再構成***
 
 ## Temporal Integration
 
@@ -129,9 +131,9 @@ Tile light listを再利用し、materialにscatteringが無ければlocal-light
 
 Mitsuba path tracerをsingle scattering / same exposure条件へ合わせて比較し、phase `g=0` / `g=0.9`等で近い結果を確認。
 
-![PS4 900p performance breakdown（page 35）](./images/frostbite_vol__035.webp)
+![PS4 900p performance breakdown（page 35）](./images/frostbite_vol__035_ja.svg)
 
-*図: PS4 900p performance breakdown（page 35） — **原資料スライド／ページから抽出***
+*図: PS4 900p performance breakdown（page 35） — **原資料の技術内容を基に日本語で再構成***
 
 ## PS4 900p Performance
 

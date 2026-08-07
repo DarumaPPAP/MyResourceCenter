@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `Frostbite PB and unified volumetrics.pptx`
 - **別source**: 同名PDFも`Sources/pdf`に存在するため、このPPTX由来版は`__PPTX`を付けて区別
@@ -91,9 +93,9 @@ Volume renderingではcamera rayに沿って:
 
 をintegrationする。
 
-![Froxel / clip-space volume の概念図（同一講演PDF page 12）](./images/frostbite_vol__012.webp)
+![Froxel / clip-space volume の概念図（同一講演PDF page 12）](./images/frostbite_vol__012_ja.svg)
 
-*図: Froxel / clip-space volume の概念図（同一講演PDF page 12） — **原資料スライド／ページから抽出***
+*図: Froxel / clip-space volume の概念図（同一講演PDF page 12） — **原資料の技術内容を基に日本語で再構成***
 
 ## 3. Froxel Grid
 
@@ -137,9 +139,9 @@ World-space voxelに比べてcamera viewへmemoryを集中できる。
 
 Volume materialとlighting calculationを分離し、各stageをcomputeで処理する。
 
-![Participating Media voxelization / V-Buffer（同一講演PDF page 16）](./images/frostbite_vol__016.webp)
+![Participating Media voxelization / V-Buffer（同一講演PDF page 16）](./images/frostbite_vol__016_ja.svg)
 
-*図: Participating Media voxelization / V-Buffer（同一講演PDF page 16） — **原資料スライド／ページから抽出***
+*図: Participating Media voxelization / V-Buffer（同一講演PDF page 16） — **原資料の技術内容を基に日本語で再構成***
 
 ## 6. Participating Media Voxelization
 
@@ -188,9 +190,9 @@ PS4 900p付近の例では8×8設定のScatteringが約**2.0 ms**で、その内
 - Sun: 約0.5 ms
 - Temporal処理: 約0.4 ms
 
-![Temporal volumetric integration（同一講演PDF page 21）](./images/frostbite_vol__021.webp)
+![Temporal volumetric integration（同一講演PDF page 21）](./images/frostbite_vol__021_ja.svg)
 
-*図: Temporal volumetric integration（同一講演PDF page 21） — **原資料スライド／ページから抽出***
+*図: Temporal volumetric integration（同一講演PDF page 21） — **原資料の技術内容を基に日本語で再構成***
 
 ## 8. Temporal Reprojection
 
@@ -328,9 +330,9 @@ Physically-based skyでは:
 
 Atmosphere結果をSky/Ambient Lightingへ接続し、volume全体のcolor consistencyを取る。
 
-![PS4 performance breakdown（同一講演PDF page 35）](./images/frostbite_vol__035.webp)
+![PS4 performance breakdown（同一講演PDF page 35）](./images/frostbite_vol__035_ja.svg)
 
-*図: PS4 performance breakdown（同一講演PDF page 35） — **原資料スライド／ページから抽出***
+*図: PS4 performance breakdown（同一講演PDF page 35） — **原資料の技術内容を基に日本語で再構成***
 
 ## 17. PS4 Performance例
 
