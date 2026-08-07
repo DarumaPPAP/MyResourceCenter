@@ -1,12 +1,12 @@
 {
   "schemaVersion": "1.0.0",
   "generatedAt": "2026-08-08",
-  "resourceCount": 81,
+  "resourceCount": 90,
   "websiteCount": 63,
-  "documentCount": 19,
-  "imageCount": 60,
-  "originalCount": 19,
-  "localizedImageCount": 60,
+  "documentCount": 28,
+  "imageCount": 87,
+  "originalCount": 28,
+  "localizedImageCount": 87,
   "sourceImageCount": 60,
-  "imageAssetCount": 120
+  "imageAssetCount": 147
 }
