@@ -30,6 +30,53 @@ PROHIBITED_PORTAL_FILES = [
     '.github/workflows/deploy-pages.yml',
 ]
 
+# Knowledge Figure generation is part of the document-registration contract.
+# Keep the package complete so future cleanup does not silently remove a type family,
+# quality gate, style source, or third-party attribution.
+REQUIRED_FIGURE_SKILL_FILES = [
+    '.ai/skills/knowledge-figure-design/SKILL.md',
+    '.ai/skills/knowledge-figure-design/references/style-guide.md',
+    '.ai/skills/knowledge-figure-design/references/svg-grammar.md',
+    '.ai/skills/knowledge-figure-design/references/types-system.md',
+    '.ai/skills/knowledge-figure-design/references/types-flow.md',
+    '.ai/skills/knowledge-figure-design/references/types-data.md',
+    '.ai/skills/knowledge-figure-design/references/types-time.md',
+    '.ai/skills/knowledge-figure-design/references/types-compare.md',
+    '.ai/skills/knowledge-figure-design/references/types-chart.md',
+    '.ai/skills/knowledge-figure-design/references/figure-review.md',
+    '.ai/skills/knowledge-figure-design/references/THIRD_PARTY_NOTICE.md',
+]
+
+EXPECTED_DIAGRAM_TYPES = [
+    'Architecture',
+    'IT current-state',
+    'High-Level',
+    'Layer stack',
+    'Nested',
+    'Tree',
+    'Org chart',
+    'Flowchart',
+    'Sequence',
+    'State machine',
+    'Swimlane',
+    'Process',
+    'Data flow',
+    'DP integration',
+    'ER / data model',
+    'Medallion',
+    'DP security matrix',
+    'Timeline',
+    'Gantt',
+    'Loop / flywheel',
+    'Quadrant',
+    'Radar / Spider',
+    'Venn',
+    'Pyramid / funnel',
+    'Bar chart',
+    'Line chart',
+    'Scatter plot',
+]
+
 
 def load_shards(manifest_name):
     manifest = json.loads((cat / manifest_name).read_text(encoding='utf-8'))
@@ -62,6 +109,23 @@ def validate_knowledge_depth(document, text, errors):
         errors.append(
             f'knowledge note has too few sections: {document["file"]}: '
             f'{heading_count} headings < {MIN_ENHANCED_HEADINGS}'
+        )
+
+
+def validate_figure_skill(errors):
+    for required in REQUIRED_FIGURE_SKILL_FILES:
+        if not (root / required).exists():
+            errors.append(f'missing knowledge figure skill file: {required}')
+
+    skill_path = root / '.ai/skills/knowledge-figure-design/SKILL.md'
+    if not skill_path.exists():
+        return
+
+    skill_text = skill_path.read_text(encoding='utf-8')
+    missing_types = [name for name in EXPECTED_DIAGRAM_TYPES if name not in skill_text]
+    if missing_types:
+        errors.append(
+            'knowledge figure skill missing diagram types: ' + ', '.join(missing_types)
         )
 
 
@@ -133,6 +197,8 @@ for prohibited in PROHIBITED_PORTAL_FILES:
     if (root / prohibited).exists():
         errors.append(f'public Portal artifact must live in MyResourceCenter-Portal: {prohibited}')
 
+validate_figure_skill(errors)
+
 if errors:
     print('FAILED')
     for e in errors:
@@ -144,5 +210,6 @@ print(
     f'{len(display_unique)} displayed figures, {len(localized_unique)} localized SVGs, '
     f'{len(source_unique)} source figures, {len(display_unique | source_unique)} image assets; '
     f'enhanced knowledge depth >= {MIN_ENHANCED_NONSPACE_CHARS} chars / '
-    f'{MIN_ENHANCED_HEADINGS} headings; public Portal artifacts separated'
+    f'{MIN_ENHANCED_HEADINGS} headings; 27 knowledge figure diagram types; '
+    f'public Portal artifacts separated'
 )
