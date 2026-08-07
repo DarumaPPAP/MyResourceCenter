@@ -35,9 +35,10 @@ PDF/PPTX等の資料を、原本を保持しながら検索可能な日本語Mar
 8. 理解に重要なPipeline図、比較図、性能表、構造図を選定し `sources/markdown/images/` へ保存する。**図数は固定しない。必要なら5〜10枚以上でもよい。**
 9. 英語Label中心・余白過多の技術図はFigure Policyに従って日本語SVGへ再構成する。Screenshot / 写真 / Visual comparison等、原像保持が重要な図は無理に翻訳図へしない。
 10. Markdownの該当説明直下へ相対Pathで画像を埋め込む。再構成図は「原資料の技術内容を基に日本語で再構成」、外部補完図はそのSource境界を明記する。
-11. 完成Markdownを `sources/markdown/` へpublishし `catalog/documents.json` / `catalog/originals.json` / Resource Catalog / Portal metadataを更新する。
-12. `tools/validate_library.py`を実行し、画像参照・Catalog整合だけでなくKnowledge Noteの最低Coverageを確認する。
-13. 原本をDriveの規格別フォルダへ移動し、`未登録`から取り除くのはGitHub側ValidationとMergeが完了した後に行う。
+11. 完成Markdownを `sources/markdown/` へpublishし `catalog/documents.json` / `catalog/originals.json` / Resource Catalogを更新する。
+12. Human Portal更新が必要な場合は、公開可能なDocument metadataだけを `MyResourceCenter-Portal` へ同期する。Markdown本文・図版・原資料・private metadataをPortalへ複製しない。
+13. `tools/validate_library.py`を実行し、画像参照・Catalog整合だけでなくKnowledge Noteの最低Coverageを確認する。
+14. 原本をDriveの規格別フォルダへ移動し、`未登録`から取り除くのはGitHub側ValidationとMergeが完了した後に行う。
 
 ## Content depth acceptance
 完成Markdownは少なくとも次を満たす。
@@ -51,6 +52,11 @@ PDF/PPTX等の資料を、原本を保持しながら検索可能な日本語Mar
 - Game Design資料ではConcept → Design Pillar → Concrete Rule → Iteration / Validationの流れを残す。
 - 「要約すれば同じ意味」という理由で具体的な数値・事例・失敗理由を削除しない。
 
+## Public boundary
+- `MyResourceCenter` がMarkdown本文・図版・原資料追跡情報の正本。
+- `MyResourceCenter-Portal` はHuman向けUIとpublic-safe metadataのみを保持する。
+- MyResourceCenterへ `index.html` / `documents.html` / `websites.html` / Portal assetsを生成しない。
+
 ## Acceptance
 - Markdownが日本語で読める。
 - Sourceの主要章・主要判断が追える十分な情報密度を持つ。
@@ -60,3 +66,4 @@ PDF/PPTX等の資料を、原本を保持しながら検索可能な日本語Mar
 - Source Factと再構成 / 解釈 / 外部補完が区別される。
 - 大容量等でSource全体を取得できなかった場合、その制約が明示される。
 - 図数やSection数を固定ノルマとして扱わず、Source coverageを優先している。
+- Portal同期対象にprivate-only情報が含まれていない。
