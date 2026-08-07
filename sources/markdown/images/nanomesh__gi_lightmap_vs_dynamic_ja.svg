@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" rx="24" fill="#0b1020"/>
+  <style>
+    text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}.title{font-size:42px;font-weight:700}.sub{font-size:23px;fill:#a9b8d0}.h{font-size:28px;font-weight:700}.body{font-size:21px}.big{font-size:42px;font-weight:700}.small{font-size:17px;fill:#a9b8d0}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}
+  </style>
+  <text x="48" y="66" class="title">高密度GeometryでLightmapが厳しい理由</text>
+  <text x="48" y="104" class="sub">NanoMeshではGeometry密度がPixel級まで上がるため、Lightmap容量よりDynamic GIのRuntime計算を選択</text>
+
+  <rect x="48" y="150" width="720" height="620" rx="22" class="card"/>
+  <text x="82" y="202" class="h">従来：Lightmap</text>
+  <rect x="88" y="246" width="300" height="265" rx="18" fill="#20334e"/>
+  <g fill="#50627e" stroke="#0b1020" stroke-width="3">
+    <rect x="112" y="270" width="62" height="62"/><rect x="178" y="270" width="62" height="62"/><rect x="244" y="270" width="62" height="62"/><rect x="310" y="270" width="54" height="62"/>
+    <rect x="112" y="336" width="62" height="62"/><rect x="178" y="336" width="62" height="62"/><rect x="244" y="336" width="62" height="62"/><rect x="310" y="336" width="54" height="62"/>
+    <rect x="112" y="402" width="62" height="62"/><rect x="178" y="402" width="62" height="62"/><rect x="244" y="402" width="62" height="62"/><rect x="310" y="402" width="54" height="62"/>
+  </g>
+  <text x="115" y="548" class="small">Objectごとに高解像度Lightmap</text>
+  <text x="430" y="286" class="body">Test条件</text>
+  <text x="430" y="327" class="small">Scene: 512 × 512 m</text>
+  <text x="430" y="360" class="small">Object: 100+</text>
+  <text x="430" y="393" class="small">Lightmap: 1024² / Object</text>
+  <text x="430" y="457" class="body">Memory</text>
+  <text x="430" y="507" class="big" fill="#ff8b8b">160 MB+</text>
+  <text x="86" y="620" class="body">問題</text>
+  <text x="86" y="660" class="small">・Geometry密度に合わせてLightmapも巨大化</text>
+  <text x="86" y="692" class="small">・Storage / Streaming / Bake運用が重い</text>
+  <text x="86" y="724" class="small">・動的Scene変更への追従が難しい</text>
+
+  <rect x="800" y="150" width="752" height="620" rx="22" class="card"/>
+  <text x="834" y="202" class="h">採用：Brick-based Dynamic GI</text>
+  <rect x="840" y="246" width="330" height="265" rx="18" fill="#173344"/>
+  <g fill="#48cae4" opacity="0.82" stroke="#0b1020" stroke-width="3">
+    <rect x="872" y="278" width="68" height="68"/><rect x="944" y="278" width="68" height="68"/><rect x="1016" y="278" width="68" height="68"/>
+    <rect x="908" y="350" width="68" height="68"/><rect x="980" y="350" width="68" height="68"/>
+    <rect x="944" y="422" width="68" height="50"/>
+  </g>
+  <text x="871" y="548" class="small">必要なVoxel/Brickだけ保持</text>
+  <text x="1215" y="286" class="body">Memory</text>
+  <text x="1215" y="338" class="big" fill="#80ed99">約30 MB</text>
+  <text x="1215" y="413" class="body">GPU Cost</text>
+  <text x="1215" y="465" class="big" fill="#ffcf5c">約3 ms</text>
+  <text x="834" y="620" class="body">判断</text>
+  <text x="834" y="660" class="small">・LightmapよりGPU costは増える</text>
+  <text x="834" y="692" class="small">・Mobileでも約3 msなら許容範囲</text>
+  <text x="834" y="724" class="small">・Memory削減とFully Dynamic GIを優先</text>
+
+  <rect x="48" y="802" width="1504" height="52" rx="14" fill="#111a2a" stroke="#2a3855"/>
+  <text x="80" y="836" class="body">結論：超高密度Geometryでは「Bake dataを増やす」より「粗いVoxel表現をRuntime評価する」方が総合的に扱いやすい。</text>
+</svg>
