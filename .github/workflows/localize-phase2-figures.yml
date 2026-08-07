@@ -1,0 +1,74 @@
+name: Localize Phase 2 figures
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+jobs:
+  localize:
+    if: github.event.pull_request.head.ref == 'feature/phase2-japanese-figures'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Generate Japanese SVG figures
+        run: python tools/localize_phase2_figures.py
+
+      - name: Validate library
+        run: python tools/validate_library.py
+
+      - name: Validate Phase 2 image references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          expected = [
+              'frostbite_vol__012_ja.svg','frostbite_vol__016_ja.svg','frostbite_vol__021_ja.svg','frostbite_vol__035_ja.svg',
+              'gibs__007_ja.svg','gibs__029_ja.svg','gibs__053_ja.svg',
+              'stb__overview_reconstructed_ja.svg','stb__tile_sampling_reconstructed_ja.svg','stb__performance_reconstructed_ja.svg',
+              'sss__hybrid_pipeline_reconstructed_ja.svg','sss__restir_reconstructed_ja.svg','sss__performance_reconstructed_ja.svg',
+              'cbt__033_ja.svg','cbt__041_ja.svg','cbt__056_ja.svg',
+          ]
+          root = Path('sources/markdown/images')
+          missing = [x for x in expected if not (root / x).exists()]
+          if missing:
+              raise SystemExit(f'Missing SVGs: {missing}')
+          for p in [
+              'sources/markdown/Frostbite PB and unified volumetrics__PDF.md',
+              'sources/markdown/Frostbite PB and unified volumetrics__PPTX.md',
+              'sources/markdown/Apers_Advances-s2024_Shipping-Dynamic-GI.md',
+              'sources/markdown/s2025_stb_lighting_v1.1.md',
+              'sources/markdown/sss-siggraph-2025-advances-published.md',
+              'sources/markdown/large_scale_cbt_slides_siggraph_advances_2024.md',
+          ]:
+              text = Path(p).read_text(encoding='utf-8')
+              if '_ja.svg' not in text:
+                  raise SystemExit(f'No Japanese SVG reference in {p}')
+          print('Phase 2 SVG validation passed.')
+          PY
+
+      - name: Commit generated Phase 2 figures
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/markdown
+          if git diff --cached --quiet; then
+            echo 'No generated changes.'
+          else
+            git commit -m 'Localize Phase 2 knowledge figures into Japanese SVGs'
+            git push origin HEAD:${{ github.event.pull_request.head.ref }}
+          fi
