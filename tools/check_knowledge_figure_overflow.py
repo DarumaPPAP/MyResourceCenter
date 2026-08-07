@@ -68,6 +68,25 @@ AUDIT_JS = r"""
         changed = true;
       }
 
+      // Font shrinking does not reduce the authored y-distance between separate
+      // <text> rows. For dense timeline cards, scale the complete rendered group
+      // around its visual center, then move that center into the safe rectangle.
+      b = bbox(group);
+      if (outside(b, safe) && b && b.width > 0 && b.height > 0) {
+        const scale = Math.min(1, safe.width / b.width, safe.height / b.height) * 0.93;
+        const bcx = b.x + b.width / 2;
+        const bcy = b.y + b.height / 2;
+        const tcx = safe.x + safe.width / 2;
+        const tcy = safe.y + safe.height / 2;
+        group.setAttribute(
+          'transform',
+          `translate(${tcx.toFixed(2)} ${tcy.toFixed(2)}) scale(${scale.toFixed(5)}) translate(${(-bcx).toFixed(2)} ${(-bcy).toFixed(2)})`
+        );
+        changed = true;
+      }
+
+      // Resolve any sub-pixel glyph bearing left after scaling with a final
+      // global translation. Prefixing the translate applies it after scaling.
       b = bbox(group);
       let dx = 0, dy = 0;
       if (b.x < safe.x) dx += safe.x - b.x;
@@ -75,7 +94,8 @@ AUDIT_JS = r"""
       if (b.y < safe.y) dy += safe.y - b.y;
       if (b.y + b.height > safe.y + safe.height) dy -= (b.y + b.height) - (safe.y + safe.height);
       if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
-        group.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)})`);
+        const prev = group.getAttribute('transform') || '';
+        group.setAttribute('transform', `translate(${dx.toFixed(2)} ${dy.toFixed(2)}) ${prev}`.trim());
         changed = true;
       }
     }
