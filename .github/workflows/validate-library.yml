@@ -6,62 +6,18 @@ on:
     branches: [main]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: feature/full-redesign-all-knowledge-figures-v2
-          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Install browser layout checker
-        run: |
-          python -m pip install --upgrade pip
-          python -m pip install playwright
-          python -m playwright install --with-deps chromium
-
-      - name: Full redesign all localized Knowledge Figures
-        run: python tools/full_redesign_knowledge_figures_v2.py
-
-      - name: Repair text and frame overflow
-        run: python tools/check_knowledge_figure_overflow.py --fix
-
-      - name: Require zero text and frame overflow
-        run: python tools/check_knowledge_figure_overflow.py
-
-      - name: Require full-redesign-v2 on every localized SVG
-        shell: bash
-        run: |
-          set -euo pipefail
-          total=$(find sources/markdown/images -maxdepth 1 -name '*_ja.svg' | wc -l)
-          v2=$(grep -l 'knowledge-figure-design generation: full-redesign-v2' sources/markdown/images/*_ja.svg | wc -l)
-          echo "full-redesign-v2: ${v2}/${total}"
-          test "$total" -gt 0
-          test "$v2" -eq "$total"
-
       - name: Validate catalogs and Markdown references
         run: python tools/validate_library.py
-
-      - name: Commit redesigned figures after all gates pass
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add sources/markdown/images
-          if git diff --cached --quiet; then
-            echo 'No figure changes to commit.'
-          else
-            git commit -m 'Full redesign all Knowledge Figures with zero overflow'
-            git push origin HEAD:feature/full-redesign-all-knowledge-figures-v2
-          fi
-
       - name: Reject oversized Git blobs intended for normal Git
         shell: bash
         run: |
