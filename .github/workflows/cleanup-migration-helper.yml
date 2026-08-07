@@ -1,0 +1,28 @@
+name: Cleanup one-time migration helper
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/cleanup-migration-helper.yml
+
+permissions:
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Remove one-time migration workflows
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -f .github/workflows/migrate-source-images.yml .github/workflows/cleanup-migration-helper.yml
+          git commit -m "Remove one-time migration workflow"
+          git push origin HEAD:main
