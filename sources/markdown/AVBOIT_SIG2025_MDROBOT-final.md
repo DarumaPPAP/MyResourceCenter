@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `AVBOIT_SIG2025_MDROBOT-final.pdf`
 - **イベント**: SIGGRAPH 2025 Advances in Real-Time Rendering in Games
@@ -114,9 +116,9 @@ Volumetric Fogと同様、camera frustumをdepth sliceへ分割し、transparent
 6. Transparencyを任意順序でrenderし、surface depthでintegrated extinctionをsample
 7. Backgroundとresolve
 
-![Adaptive voxel depth distribution（page 49）](./images/avboit__049.webp)
+![Adaptive voxel depth distribution（page 49）](./images/avboit__049_ja.svg)
 
-*図: Adaptive voxel depth distribution（page 49） — **原資料スライド／ページから抽出***
+*図: Adaptive voxel depth distribution（page 49） — **原資料の技術内容を基に日本語で再構成***
 
 ## Depth distribution
 
@@ -182,9 +184,9 @@ RGBを10-bit field等へpackして単一atomicで更新。Monochromeより少し
 | U8 Overflow Min | 0.91 ms |
 | RGB 10|10|10 Overflow Min | 0.95 ms |
 
-![AVBOIT integration process（page 61）](./images/avboit__061.webp)
+![AVBOIT integration process（page 61）](./images/avboit__061_ja.svg)
 
-*図: AVBOIT integration process（page 61） — **原資料スライド／ページから抽出***
+*図: AVBOIT integration process（page 61） — **原資料の技術内容を基に日本語で再構成***
 
 ## Integration
 
@@ -213,9 +215,9 @@ Point splatではsurface depthがslice境界を跨ぐとextinctionの配置が�
 
 VBOITはeventを直接sortするのではなく、**occlusion functionをview-space voxel gridへ集約**する。Depth complexityが増えても「同じvoxel内のextinctionが増える」だけなので、Moment/Waveletのglobal coefficient変形よりbehaviorが局所的で安定しやすい。
 
-![RGB AVBOIT performance results（page 100）](./images/avboit__100.webp)
+![RGB AVBOIT performance results（page 100）](./images/avboit__100_ja.svg)
 
-*図: RGB AVBOIT performance results（page 100） — **原資料スライド／ページから抽出***
+*図: RGB AVBOIT performance results（page 100） — **原資料の技術内容を基に日本語で再構成***
 
 ## Knowledge Library 向け要点
 

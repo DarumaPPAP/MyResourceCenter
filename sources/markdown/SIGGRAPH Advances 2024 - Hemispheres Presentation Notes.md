@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.pdf`
 - **イベント**: SIGGRAPH 2024 Advances in Real-Time Rendering in Games
@@ -98,9 +100,9 @@ Scalar irradiance lightmap は1 texel に1色の irradiance を持つため、No
 - H-Basis
 - AHD
 
-![Directional Lighting Model / AHD の比較（page 17）](./images/hemisphere__017.webp)
+![Directional Lighting Model / AHD の比較（page 17）](./images/hemisphere__017_ja.svg)
 
-*図: Directional Lighting Model / AHD の比較（page 17） — **原資料スライド／ページから抽出***
+*図: Directional Lighting Model / AHD の比較（page 17） — **原資料の技術内容を基に日本語で再構成***
 
 ## AHD — Ambient and Highlight Direction
 
@@ -132,9 +134,9 @@ Block encoding 込みで **2.5 bytes / texel**。
 
 そのため単純な constant ambient よりも hemisphere light が物理的挙動に近い。
 
-![HHD の表現とhemisphere encoding（page 26）](./images/hemisphere__026.webp)
+![HHD の表現とhemisphere encoding（page 26）](./images/hemisphere__026_ja.svg)
 
-*図: HHD の表現とhemisphere encoding（page 26） — **原資料スライド／ページから抽出***
+*図: HHD の表現とhemisphere encoding（page 26） — **原資料の技術内容を基に日本語で再構成***
 
 ## HHD — Hemisphere and Highlight Direction
 
@@ -233,9 +235,9 @@ HLSH(x,y,z) = [z, 1-z, x, y]
 
 資料には `SH_ProjectToHLSHConeMultiplyRGB` の実装例も示され、`cosAlpha = 0` なら hemisphere、値を変えることで cone multiply に拡張できる。
 
-![Hemisphere cone occlusion の見た目比較（page 61）](./images/hemisphere__061.webp)
+![Hemisphere cone occlusion の見た目比較（page 61）](./images/hemisphere__061_ja.svg)
 
-*図: Hemisphere cone occlusion の見た目比較（page 61） — **原資料スライド／ページから抽出***
+*図: Hemisphere cone occlusion の見た目比較（page 61） — **原資料の技術内容を基に日本語で再構成***
 
 ## Runtime AO を Cone Multiply として統合
 

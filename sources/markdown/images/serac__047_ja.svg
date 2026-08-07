@@ -1,0 +1,26 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<rect width='1600' height='900' rx='24' fill='#0b1020'/>
+<style>text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}.title{font-size:42px;font-weight:700}.sub{font-size:22px;fill:#a9b8d0}.h{font-size:25px;font-weight:700}.body{font-size:19px}.metric{font-size:32px;font-weight:800;fill:#7dd3fc}.small{font-size:16px;fill:#a9b8d0}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.line{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}</style>
+<defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#48cae4'/></marker></defs>
+<text x="48" y="66" class="title">Serac — Production Lessons</text>
+<text x="48" y="104" class="sub">巨大shader codebaseを長期運用するSoftware Engineeringとしての成果と課題</text>
+<rect x="48.0" y="190" width="485.3" height="520" rx="20" class="card"/>
+<text x="76.0" y="245" class="h">What Went Well</text>
+<text x="76.0" y="302" class="body">実際にshipping</text>
+<text x="76.0" y="340" class="body">Live edit</text>
+<text x="76.0" y="378" class="body">Node Graph双方向統合</text>
+<text x="76.0" y="416" class="small">直接shader logicを書ける</text>
+<path d="M533.3 450.0L552.3 450.0" class="line"/>
+<rect x="557.3" y="190" width="485.3" height="520" rx="20" class="card"/>
+<text x="585.3333333333333" y="245" class="h">Strongest Idea</text>
+<text x="585.3333333333333" y="302" class="metric">Component Replacement</text>
+<text x="585.3333333333333" y="356" class="body">Modularity / Extensibility</text>
+<text x="585.3333333333333" y="394" class="body">Game team固有実装をcoreから分離</text>
+<path d="M1042.7 450.0L1061.7 450.0" class="line"/>
+<rect x="1066.7" y="190" width="485.3" height="520" rx="20" class="card"/>
+<text x="1094.6666666666665" y="245" class="h">Trade-offs</text>
+<text x="1094.6666666666665" y="302" class="body">Generated HLSLがverbose</text>
+<text x="1094.6666666666665" y="340" class="body">Fake virtual callの限界</text>
+<text x="1094.6666666666665" y="378" class="body">Auto interpolationの見えづらさ</text>
+<text x="48" y="835" class="small">新しいshading modelより「composition・binding・toolingをlanguageで解く」ことがSeracの価値。</text>
+</svg>

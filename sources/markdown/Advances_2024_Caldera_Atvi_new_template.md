@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 > **図版補足**: 元PPTXがGoogle Driveのraw-download上限（100 MB）を超えるため、本文・speaker notes・数値を保持して抽出した情報から、重要構造を図として再構成しています。図中の技術内容は原資料に基づきます。
 
 
@@ -65,9 +67,9 @@ language: ja (technical identifiers preserved in English)
 
 Caldera は、こうした**環境ジオメトリの構築・解析・変更**に関する研究を促進することを狙っています。
 
-![Caldera dataset scale / node type statistics](./images/caldera__statistics_reconstructed.webp)
+![Caldera dataset scale / node type statistics](./images/caldera__statistics_reconstructed_ja.svg)
 
-*図: Caldera dataset scale / node type statistics — **原資料の記載内容・数値を基に再構成***
+*図: Caldera dataset scale / node type statistics — **原資料の技術内容を基に日本語で再構成***
 
 ## データセット規模
 
@@ -109,9 +111,9 @@ Caldera は、こうした**環境ジオメトリの構築・解析・変更**�
 - Player data の可視化
 - Player death location を密度 Heat Map として表示
 
-![Production data からOpenUSDへのConstruction / Conversion](./images/caldera__conversion_reconstructed.webp)
+![Production data からOpenUSDへのConstruction / Conversion](./images/caldera__conversion_reconstructed_ja.svg)
 
-*図: Production data からOpenUSDへのConstruction / Conversion — **原資料の記載内容・数値を基に再構成***
+*図: Production data からOpenUSDへのConstruction / Conversion — **原資料の技術内容を基に日本語で再構成***
 
 ## Construction — データセット構成
 
@@ -185,9 +187,9 @@ Branch 間では概ね backward compatibility が維持されていたため、�
 
 この公開によって、DCC Tool 側の large-scale data handling 改善も進むことが期待されています。
 
-![GeometryとPlayer telemetryの統合](./images/caldera__player_data_reconstructed.webp)
+![GeometryとPlayer telemetryの統合](./images/caldera__player_data_reconstructed_ja.svg)
 
-*図: GeometryとPlayer telemetryの統合 — **原資料の記載内容・数値を基に再構成***
+*図: GeometryとPlayer telemetryの統合 — **原資料の技術内容を基に日本語で再構成***
 
 ## Player Data
 

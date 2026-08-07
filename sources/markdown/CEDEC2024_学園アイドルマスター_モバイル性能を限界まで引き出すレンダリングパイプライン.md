@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf`
 - **発表**: QualiArts 渡邉俊光
@@ -75,9 +77,9 @@ Unity用語:
 - 無理に1 RenderPassへ統合するより、分割してtexture sampleした方が速いケースもある
 - URP14 NativeRenderPassは扱いづらく、URP17ではRenderGraphにより実装性が改善
 
-![学園アイドルマスターのRendering Pipeline / Feature overview（page 15）](./images/gakumas__015.webp)
+![学園アイドルマスターのRendering Pipeline / Feature overview（page 15）](./images/gakumas__015_ja.svg)
 
-*図: 学園アイドルマスターのRendering Pipeline / Feature overview（page 15） — **原資料スライド／ページから抽出***
+*図: 学園アイドルマスターのRendering Pipeline / Feature overview（page 15） — **原資料の技術内容を基に日本語で再構成***
 
 ## Pipeline overview
 
@@ -129,9 +131,9 @@ Albedo / EmissionだけでなくPBR parameter全体へ作用可能。
 
 DBuffer方式と異なりDecalが存在しないpixelのextra costを抑えやすく、base textureへdetailを焼き込む必要も減るためmobileのtexture容量節約にも効く。
 
-![Background / Environment Emission のDeferred構成（page 26）](./images/gakumas__026.webp)
+![Background / Environment Emission のDeferred構成（page 26）](./images/gakumas__026_ja.svg)
 
-*図: Background / Environment Emission のDeferred構成（page 26） — **原資料スライド／ページから抽出***
+*図: Background / Environment Emission のDeferred構成（page 26） — **原資料の技術内容を基に日本語で再構成***
 
 ## Background Deferred + Character Forward
 
@@ -174,9 +176,9 @@ if (((uint)materialID & 6u) > 0u)
 }
 ```
 
-![Screen Space Reflection の構成（page 37）](./images/gakumas__037.webp)
+![Screen Space Reflection の構成（page 37）](./images/gakumas__037_ja.svg)
 
-*図: Screen Space Reflection の構成（page 37） — **原資料スライド／ページから抽出***
+*図: Screen Space Reflection の構成（page 37） — **原資料の技術内容を基に日本語で再構成***
 
 ## SSR
 

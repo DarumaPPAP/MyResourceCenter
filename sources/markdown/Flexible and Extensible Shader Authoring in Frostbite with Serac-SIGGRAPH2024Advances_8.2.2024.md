@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx`
 - **講演者**: Simon Taylor / Senior Software Engineer, EA Frostbite
@@ -136,9 +138,9 @@ componentのHLSL function定義や依存関係を解析するため、自前pars
 
 これによりMicrosoftがHLSL languageを拡張しても、自前parser追従の負担を避けられる。
 
-![Serac Component Replacement のコード例（slide/page 29）](./images/serac__029.webp)
+![Serac Component Replacement のコード例（slide/page 29）](./images/serac__029_ja.svg)
 
-*図: Serac Component Replacement のコード例（slide/page 29） — **原資料スライド／ページから抽出***
+*図: Serac Component Replacement のコード例（slide/page 29） — **原資料の技術内容を基に日本語で再構成***
 
 ## 6. 最重要機能: Component Replacement
 
@@ -221,9 +223,9 @@ extern float3 InstanceTranslation;
 - global settingでbindless化やsoftware vertex fetchへ切替可能
 - platformごとにbinding implementationを変更してもuser shader codeは不変
 
-![Serac Automatic Interpolation の構造図（slide/page 38）](./images/serac__038.webp)
+![Serac Automatic Interpolation の構造図（slide/page 38）](./images/serac__038_ja.svg)
 
-*図: Serac Automatic Interpolation の構造図（slide/page 38） — **原資料スライド／ページから抽出***
+*図: Serac Automatic Interpolation の構造図（slide/page 38） — **原資料の技術内容を基に日本語で再構成***
 
 ## 8. Automatic Interpolation
 
@@ -293,9 +295,9 @@ Seracではcode generation前にDAG/ASTを解析し、実際に参照されて�
 - productionで使用され、後続titleへ展開
 - Pure handwritten HLSLすべてを移行済みという意味ではない
 
-![Serac — What Went Well（slide/page 47）](./images/serac__047.webp)
+![Serac — What Went Well（slide/page 47）](./images/serac__047_ja.svg)
 
-*図: Serac — What Went Well（slide/page 47） — **原資料スライド／ページから抽出***
+*図: Serac — What Went Well（slide/page 47） — **原資料の技術内容を基に日本語で再構成***
 
 ## 12. 良かった点
 
