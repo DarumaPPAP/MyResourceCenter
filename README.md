@@ -2,6 +2,14 @@
 
 技術資料・Webサイト・PDF/PPTXから変換したMarkdownを集約する **Source Library の正本** です。
 
+## Human Portal
+
+GitHub Pagesで人間向けPortalを公開します。
+
+- Portal: https://darumappap.github.io/MyResourceCenter/
+- Websites: https://darumappap.github.io/MyResourceCenter/websites.html
+- Documents: https://darumappap.github.io/MyResourceCenter/documents.html
+
 ## Repository responsibility
 
 ```text
