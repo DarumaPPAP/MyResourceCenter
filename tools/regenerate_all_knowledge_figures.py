@@ -89,7 +89,7 @@ FIGURE_TYPES = {
     "relink_battle__companion_ai_ja.svg": "State machine",
     "relink_battle__assist_mode_ja.svg": "Flowchart",
     "relink_vfx__support_information_ja.svg": "Layer stack",
-    "relink_vfx__three_axis_density_ja.svg": "Radar/Spider",
+    "relink_vfx__three_axis_density_ja.svg": "Radar / Spider",
     "relink_vfx__art_readability_ja.svg": "Quadrant",
 }
 
