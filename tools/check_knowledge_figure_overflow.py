@@ -2,7 +2,6 @@ from __future__ import annotations
 
 from pathlib import Path
 import argparse
-import sys
 
 from playwright.sync_api import sync_playwright
 
@@ -21,16 +20,16 @@ AUDIT_JS = r"""
   const bbox = el => {
     try { return el.getBBox(); } catch (_) { return null; }
   };
+  const plain = b => b ? {x:b.x, y:b.y, width:b.width, height:b.height} : null;
   const outside = (b, box) => b && (
     b.x < box.x - eps || b.y < box.y - eps ||
     b.x + b.width > box.x + box.width + eps ||
     b.y + b.height > box.y + box.height + eps
   );
-
   const canvas = {x:vb.x, y:vb.y, width:vb.width, height:vb.height};
 
-  // Fit text groups into their authored inner boxes. The generated SVG stores
-  // the intended text rectangle in data-box=x,y,w,h.
+  // Text groups know their intended inner rectangle. First reduce font size;
+  // if any residual overflow remains, fit the complete group with an SVG matrix.
   for (const group of svg.querySelectorAll('[data-fit="text"]')) {
     const box = (group.getAttribute('data-box') || '').split(',').map(Number);
     if (box.length !== 4 || box.some(Number.isNaN)) continue;
@@ -39,76 +38,102 @@ AUDIT_JS = r"""
     if (!outside(b, target)) continue;
 
     if (fix) {
-      for (let attempt=0; attempt<8; attempt++) {
+      for (let attempt=0; attempt<4; attempt++) {
         b = bbox(group);
         if (!outside(b, target)) break;
         const sx = target.width / Math.max(1, b.width);
         const sy = target.height / Math.max(1, b.height);
-        const scale = Math.min(0.96, sx * 0.96, sy * 0.96);
-        if (scale < 0.999) {
-          for (const t of group.querySelectorAll('text')) {
-            const fs = parseFloat(getComputedStyle(t).fontSize || '16');
-            t.style.fontSize = `${Math.max(12, fs * Math.max(0.72, scale))}px`;
-          }
-          changed = true;
+        const scale = Math.min(0.94, sx * 0.94, sy * 0.94);
+        if (scale >= 0.999) break;
+        for (const t of group.querySelectorAll('text')) {
+          const fs = parseFloat(getComputedStyle(t).fontSize || '16');
+          t.style.fontSize = `${Math.max(10, fs * Math.max(0.55, scale))}px`;
         }
-        b = bbox(group);
-        let dx = 0, dy = 0;
-        if (b.x < target.x) dx = target.x - b.x;
-        if (b.x + b.width > target.x + target.width) dx = (target.x + target.width) - (b.x + b.width);
-        if (b.y < target.y) dy = target.y - b.y;
-        if (b.y + b.height > target.y + target.height) dy = (target.y + target.height) - (b.y + b.height);
-        if (Math.abs(dx) > eps || Math.abs(dy) > eps) {
-          const prev = group.getAttribute('transform') || '';
-          group.setAttribute('transform', `${prev} translate(${dx.toFixed(2)} ${dy.toFixed(2)})`.trim());
-          changed = true;
-        }
+        changed = true;
+      }
+
+      b = bbox(group);
+      if (outside(b, target) && b && b.width > 0 && b.height > 0) {
+        const scale = Math.min(
+          1,
+          target.width / b.width,
+          target.height / b.height
+        ) * 0.94;
+        const tx = target.x + (target.width - b.width * scale) / 2 - b.x * scale;
+        const ty = target.y + (target.height - b.height * scale) / 2 - b.y * scale;
+        group.setAttribute('transform', `matrix(${scale.toFixed(5)} 0 0 ${scale.toFixed(5)} ${tx.toFixed(2)} ${ty.toFixed(2)})`);
+        changed = true;
       }
     }
 
     b = bbox(group);
     if (outside(b, target)) {
-      issues.push({kind:'text-box-overflow', tag:'g', box:target, bbox:b});
+      issues.push({kind:'text-box-overflow', box:target, bbox:plain(b)});
     }
   }
 
-  // Every text element must remain inside the SVG canvas. If it is not part of
-  // a data-fit group (titles, chart labels, footer, etc.), fix it individually.
+  // Titles, subtitles, chart labels and footer text must stay inside the canvas.
   for (const t of svg.querySelectorAll('text')) {
     let b = bbox(t);
     if (!outside(b, canvas)) continue;
     if (fix && !t.closest('[data-fit="text"]')) {
-      for (let attempt=0; attempt<8; attempt++) {
+      for (let attempt=0; attempt<6; attempt++) {
         b = bbox(t);
         if (!outside(b, canvas)) break;
-        const sx = canvas.width / Math.max(1,b.width);
-        const sy = canvas.height / Math.max(1,b.height);
-        if (b.width > canvas.width || b.height > canvas.height) {
+        if (b.width > canvas.width - 16 || b.height > canvas.height - 16) {
           const fs = parseFloat(getComputedStyle(t).fontSize || '16');
-          t.style.fontSize = `${Math.max(12, fs * Math.min(0.96, sx*0.96, sy*0.96))}px`;
+          const sx = (canvas.width - 16) / Math.max(1,b.width);
+          const sy = (canvas.height - 16) / Math.max(1,b.height);
+          t.style.fontSize = `${Math.max(10, fs * Math.min(0.94, sx*0.94, sy*0.94))}px`;
           changed = true;
         }
         b = bbox(t);
         let x = parseFloat(t.getAttribute('x') || '0');
         let y = parseFloat(t.getAttribute('y') || '0');
-        if (b.x < canvas.x) x += canvas.x - b.x + 2;
-        if (b.x + b.width > canvas.x + canvas.width) x -= (b.x + b.width) - (canvas.x + canvas.width) + 2;
-        if (b.y < canvas.y) y += canvas.y - b.y + 2;
-        if (b.y + b.height > canvas.y + canvas.height) y -= (b.y + b.height) - (canvas.y + canvas.height) + 2;
+        if (b.x < canvas.x + 4) x += (canvas.x + 4) - b.x;
+        if (b.x + b.width > canvas.x + canvas.width - 4) x -= (b.x + b.width) - (canvas.x + canvas.width - 4);
+        if (b.y < canvas.y + 4) y += (canvas.y + 4) - b.y;
+        if (b.y + b.height > canvas.y + canvas.height - 4) y -= (b.y + b.height) - (canvas.y + canvas.height - 4);
         t.setAttribute('x', x.toFixed(2));
         t.setAttribute('y', y.toFixed(2));
         changed = true;
       }
     }
     b = bbox(t);
-    if (outside(b, canvas)) issues.push({kind:'text-canvas-overflow', text:t.textContent, bbox:b});
+    if (outside(b, canvas)) issues.push({kind:'text-canvas-overflow', text:t.textContent, bbox:plain(b)});
   }
 
-  // Frames and authored strict geometry may not leave the canvas.
+  // Strict geometry (frames/cards/diagram bounds) may never leave the canvas.
   for (const el of svg.querySelectorAll('[data-bounds="strict"]')) {
     if (el.tagName.toLowerCase() === 'text') continue;
-    const b = bbox(el);
-    if (outside(b, canvas)) issues.push({kind:'frame-canvas-overflow', tag:el.tagName, bbox:b});
+    let b = bbox(el);
+    if (!outside(b, canvas)) continue;
+
+    if (fix && el.tagName.toLowerCase() === 'rect') {
+      let x = parseFloat(el.getAttribute('x') || '0');
+      let y = parseFloat(el.getAttribute('y') || '0');
+      let w = parseFloat(el.getAttribute('width') || '0');
+      let h = parseFloat(el.getAttribute('height') || '0');
+      x = Math.max(canvas.x + 4, x);
+      y = Math.max(canvas.y + 4, y);
+      w = Math.min(w, canvas.x + canvas.width - 4 - x);
+      h = Math.min(h, canvas.y + canvas.height - 4 - y);
+      el.setAttribute('x', x.toFixed(2));
+      el.setAttribute('y', y.toFixed(2));
+      el.setAttribute('width', Math.max(1,w).toFixed(2));
+      el.setAttribute('height', Math.max(1,h).toFixed(2));
+      changed = true;
+    } else if (fix && b && b.width > 0 && b.height > 0) {
+      const target = {x:canvas.x+4, y:canvas.y+4, width:canvas.width-8, height:canvas.height-8};
+      const scale = Math.min(1, target.width/b.width, target.height/b.height) * 0.995;
+      const tx = target.x + (target.width - b.width*scale)/2 - b.x*scale;
+      const ty = target.y + (target.height - b.height*scale)/2 - b.y*scale;
+      el.setAttribute('transform', `matrix(${scale.toFixed(5)} 0 0 ${scale.toFixed(5)} ${tx.toFixed(2)} ${ty.toFixed(2)})`);
+      changed = true;
+    }
+
+    b = bbox(el);
+    if (outside(b, canvas)) issues.push({kind:'frame-canvas-overflow', tag:el.tagName, bbox:plain(b)});
   }
 
   return {issues, changed, svg:svg.outerHTML};
@@ -123,7 +148,6 @@ def audit(path: Path, page, fix: bool) -> tuple[list[dict], bool]:
     changed = bool(result.get("changed"))
     if fix and changed:
         path.write_text(result["svg"] + "\n", encoding="utf-8")
-        # Re-load serialized SVG and verify the post-fix geometry, not only the DOM.
         raw = path.read_text(encoding="utf-8")
         page.set_content(f"<html><body style='margin:0;background:#111318'>{raw}</body></html>")
         result = page.evaluate(AUDIT_JS, {"fix": False})
@@ -132,7 +156,7 @@ def audit(path: Path, page, fix: bool) -> tuple[list[dict], bool]:
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--fix", action="store_true", help="shrink/reposition overflowing text before final audit")
+    parser.add_argument("--fix", action="store_true")
     args = parser.parse_args()
 
     files = sorted(IMAGE_DIR.glob("*_ja.svg"))
