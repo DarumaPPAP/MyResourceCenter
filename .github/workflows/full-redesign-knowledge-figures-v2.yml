@@ -1,9 +1,10 @@
 name: Full Redesign Knowledge Figures V2
 
-# One-time trigger: regenerate every localized Knowledge Figure, then prove overflow=0.
+# One-time runner: regenerate every localized Knowledge Figure on an unprotected
+# output branch, prove overflow=0, then merge the generated artifacts by PR.
 on:
   push:
-    branches: [main]
+    branches: [feature/full-redesign-output-v2]
     paths:
       - 'tools/full_redesign_knowledge_figures_v2.py'
       - 'tools/check_knowledge_figure_overflow.py'
@@ -18,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: feature/full-redesign-output-v2
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -65,4 +66,4 @@ jobs:
             exit 0
           fi
           git commit -m 'Full redesign all Knowledge Figures with zero overflow'
-          git push origin HEAD:main
+          git push origin HEAD:feature/full-redesign-output-v2
