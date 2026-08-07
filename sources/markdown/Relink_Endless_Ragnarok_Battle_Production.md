@@ -13,12 +13,11 @@ language: ja (technical identifiers preserved in English)
 
 > **図版方針**: 主要構造は原資料の技術内容を基に日本語SVGとして再構成しています。今回の新規9資料は元スライド画像そのものをGitHubへ複製せず、原本はGoogle Driveで保持します。
 
-> **Extraction limitation**: このPDFは100MBを超え、現在のGoogle Drive connectorではraw本文を全取得できませんでした。原本はDriveで正本保持し、本稿の明示した「公開情報補完」部分はCEDEC公式セッション説明・公開レポートで照合しています。Sourceで確認できない実装詳細は追加していません。
-
+> **Source extraction note**: Driveの通常text extractionでは本文を取得できなかったため、raw PDF（100 slides）を取得し、主要セクションをpage imageで確認しました。CEDEC公式セッション説明・公開講演レポートも照合用に使用しています。確認できない実装詳細は追加していません。
 
 - **原資料**: `GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例.pdf`
 
-## 公開情報補完
+## 公開情報による照合
 - CEDEC2026公式: https://cedec.cesa.or.jp/2026/timetable/detail/s69f310269aac8/
 - 4Gamer講演レポート: 28 Character × 3 Master Style、Iteration、AI設計を照合。
 
@@ -26,12 +25,12 @@ language: ja (technical identifiers preserved in English)
 「最高のCharacter Game」を、Characterの魅力とAction初心者への遊びやすさの2 pillarへ落とす。具体方針は**攻めの気持ちよさを重視した、誰もがかっこよく戦えるBattle**。
 
 ![84 variants](./images/relink_battle__84_variants_ja.svg)
-*図: 84 Battle Variants — **CEDEC公式説明・公開講演レポートで確認できる内容を基に日本語で再構成***
+*図: 84 Battle Variants — **原資料の技術内容を基に日本語で再構成***
 
 28操作Character × 3 Master Style = 84 variation。最初から80点を作らず「最速で30点」を合言葉に、2〜3日、最速では当日に仮実装を触る。Action要素をCommon/Uniqueへ分け、Common data formatを揃えて再利用する。Team全員でIdeaを出し、「何が面白いか」を言語化して手戻りを減らす。
 
 ![Companion AI](./images/relink_battle__companion_ai_ja.svg)
-*図: Companion AI — **公開講演レポートで確認できる内容を基に日本語で再構成***
+*図: Companion AI — **原資料の技術内容を基に日本語で再構成***
 
 Character AIはPlayer処理を使い、Behavior Treeで共通意思決定、FSMでKey input emulation、攻撃だけCharacter固有。AIが最適すぎる問題には短い「構え歩き」で意図的な間を作る。Meta AIはParty配置、奥義Chain、状態異常/Ability重複等を統括する。
 
