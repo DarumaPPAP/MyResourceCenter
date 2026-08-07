@@ -37,6 +37,8 @@ language: ja (technical identifiers preserved in English)
 > **テーマ**: Mobile 上での cluster-based seamless rendering、Visibility Buffer、Streaming、Dynamic GI  
 > **変換方針**: 技術用語、構造体名、変数名、アルゴリズム名は原則英語のまま保持し、説明部分を日本語化しています。
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出WebPは比較・出典確認用に残しています。
+
 ## 1. 目的
 
 このレンダリングパイプラインの目的は、Platform ごとに Mesh Resource を人手で作り分ける負担を減らし、特に Mobile でも高密度 Geometry を自然に描画できるようにすることです。
@@ -79,9 +81,9 @@ Desktop / Console と比較すると Mobile では以下が問題になります
 
 各 Cluster は最大 **128 triangles** とし、Index は 8 bit で保持できます。
 
-![Cluster-based Rendering と Visibility Buffer の背景図](./images/nanomesh__cluster_visibility_overview.webp)
+![Cluster-based Rendering と Visibility Buffer の背景図](./images/nanomesh__cluster_visibility_overview_ja.svg)
 
-*図: Cluster-based Rendering と Visibility Buffer の背景図 — **原資料ページから抽出***
+*図: Cluster-based Rendering と Visibility Buffer の背景図 — **原資料の技術内容を基に日本語で再構成***
 
 ## 4. Visibility Buffer
 
@@ -139,9 +141,9 @@ Streaming Request
 Fine Cluster を追加
 ```
 
-![Offline / Runtime を含む全体Render Pipeline](./images/nanomesh__render_pipeline.webp)
+![Offline / Runtime を含む全体Render Pipeline](./images/nanomesh__render_pipeline_ja.svg)
 
-*図: Offline / Runtime を含む全体Render Pipeline — **原資料ページから抽出***
+*図: Offline / Runtime を含む全体Render Pipeline — **原資料の技術内容を基に日本語で再構成***
 
 ## 7. GPU Culling
 
@@ -235,9 +237,9 @@ Runtime:
 4. 通常の Cluster Culling を実行
 5. Rasterization では標準 Skinning を実行
 
-![Skinned Mesh のMain Bone Space対応](./images/nanomesh__skinned_mesh_main_bone_space.webp)
+![Skinned Mesh のMain Bone Space対応](./images/nanomesh__skinned_mesh_main_bone_space_ja.svg)
 
-*図: Skinned Mesh のMain Bone Space対応 — **原資料ページから抽出***
+*図: Skinned Mesh のMain Bone Space対応 — **原資料の技術内容を基に日本語で再構成***
 
 ## 11. Seamless Rendering と Global Illumination
 
@@ -245,9 +247,9 @@ Pixel-level に近い微細 Geometry では、従来の Lightmap をそのまま
 
 そのため、この Pipeline では **Fully Dynamic GI** を採用しています。
 
-![LightmapとDynamic GIの採用判断](./images/nanomesh__gi_lightmap_vs_dynamic.webp)
+![LightmapとDynamic GIの採用判断](./images/nanomesh__gi_lightmap_vs_dynamic_ja.svg)
 
-*図: LightmapとDynamic GIの採用判断 — **原資料ページから抽出***
+*図: LightmapとDynamic GIの採用判断 — **原資料の技術内容を基に日本語で再構成***
 
 ### Hierarchical Voxel GI
 
@@ -279,9 +281,9 @@ VisFaceAtlas
 LightingData
 ```
 
-![Hierarchical Voxel / Brick GIのデータ構造](./images/nanomesh__hierarchical_voxel_brick_gi.webp)
+![Hierarchical Voxel / Brick GIのデータ構造](./images/nanomesh__hierarchical_voxel_brick_gi_ja.svg)
 
-*図: Hierarchical Voxel / Brick GIのデータ構造 — **原資料ページから抽出***
+*図: Hierarchical Voxel / Brick GIのデータ構造 — **原資料の技術内容を基に日本語で再構成***
 
 ## 12. Brick GI Lookup
 
@@ -336,9 +338,9 @@ Coarse Geometry を使っても Visual Difference は小さく、Draw Call を�
 
 さらに有効な最適化として **Shadow Caching** を挙げています。
 
-![Coarse Clusterを使ったShadow最適化](./images/nanomesh__shadow_coarse_cluster_comparison.webp)
+![Coarse Clusterを使ったShadow最適化](./images/nanomesh__shadow_coarse_cluster_comparison_ja.svg)
 
-*図: Coarse Clusterを使ったShadow最適化 — **原資料ページから抽出***
+*図: Coarse Clusterを使ったShadow最適化 — **原資料の技術内容を基に日本語で再構成***
 
 ## 15. Performance
 
@@ -362,9 +364,9 @@ Culling Cost は非常に小さく、主な Cost は Rasterization と Material 
 
 Low-end では特に Material Shading の比率が大きくなります。
 
-![Mobile実機のFPS推移](./images/nanomesh__mobile_fps_graph.webp)
+![Mobile GPU Performance まとめ](./images/nanomesh__mobile_performance_ja.svg)
 
-*図: Mobile実機のFPS推移 — **原資料ページから抽出***
+*図: Mobile GPU Performance まとめ — **原資料の技術内容を基に日本語で再構成***
 
 ## 16. Power Consumption
 
