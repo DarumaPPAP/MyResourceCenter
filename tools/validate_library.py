@@ -9,6 +9,14 @@ meta = json.loads((cat / 'meta.json').read_text(encoding='utf-8'))
 docs = json.loads((cat / 'documents.json').read_text(encoding='utf-8'))
 
 IMAGE_RE = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
+HEADING_RE = re.compile(r'^#{1,3}\s+\S+', re.MULTILINE)
+
+# KNOWLEDGE_ENHANCED_V1 documents are conference / technical knowledge notes,
+# not short abstracts. These checks intentionally remain modest: they catch
+# accidental "summary + a few figures" registrations without forcing every
+# source into the same chapter count or prose length.
+MIN_ENHANCED_NONSPACE_CHARS = 3500
+MIN_ENHANCED_HEADINGS = 8
 
 
 def load_shards(manifest_name):
@@ -22,6 +30,27 @@ def load_shards(manifest_name):
 def repo_image_path(markdown_path, ref):
     target = (markdown_path.parent / ref).resolve()
     return target.relative_to(root.resolve()).as_posix()
+
+
+def validate_knowledge_depth(document, text, errors):
+    if '<!-- KNOWLEDGE_ENHANCED_V1 -->' not in text:
+        return
+
+    nonspace_chars = len(re.sub(r'\s+', '', text))
+    heading_count = len(HEADING_RE.findall(text))
+
+    if '## この資料で分かること' not in text:
+        errors.append(f'missing knowledge overview section: {document["file"]}')
+    if nonspace_chars < MIN_ENHANCED_NONSPACE_CHARS:
+        errors.append(
+            f'knowledge note too thin: {document["file"]}: '
+            f'{nonspace_chars} non-space chars < {MIN_ENHANCED_NONSPACE_CHARS}'
+        )
+    if heading_count < MIN_ENHANCED_HEADINGS:
+        errors.append(
+            f'knowledge note has too few sections: {document["file"]}: '
+            f'{heading_count} headings < {MIN_ENHANCED_HEADINGS}'
+        )
 
 
 web_manifest, web = load_shards('websites.json')
@@ -50,6 +79,8 @@ for d in docs:
         continue
 
     txt = p.read_text(encoding='utf-8')
+    validate_knowledge_depth(d, txt, errors)
+
     markdown_images = [repo_image_path(p, ref) for ref in IMAGE_RE.findall(txt)]
     catalog_images = d.get('images', [])
     source_images = d.get('sourceImages', [])
@@ -97,5 +128,7 @@ if errors:
 print(
     f'OK: {len(resources)} resources, {len(web)} websites, {len(docs)} documents, '
     f'{len(display_unique)} displayed figures, {len(localized_unique)} localized SVGs, '
-    f'{len(source_unique)} source figures, {len(display_unique | source_unique)} image assets'
+    f'{len(source_unique)} source figures, {len(display_unique | source_unique)} image assets; '
+    f'enhanced knowledge depth >= {MIN_ENHANCED_NONSPACE_CHARS} chars / '
+    f'{MIN_ENHANCED_HEADINGS} headings'
 )
