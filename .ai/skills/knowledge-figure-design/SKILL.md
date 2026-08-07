@@ -25,6 +25,7 @@ PDF / PPTX / Web資料からKnowledge Noteを作る際、文章だけでは理�
 4. 文章・表の方が速く理解できるなら図を作らない。
 5. 複雑すぎる図はOverview + Detailへ分割する。
 6. Diagram Typeの文法を混ぜない。dominant axisを1つ選ぶ。
+7. **Diagram Typeはmetadataではなく構造で表現する。** `type: State machine` と書きながら横カード列を残すようなmarker-only migrationは禁止する。
 
 ## Output contract
 - Primary format: standalone SVG。
@@ -35,6 +36,22 @@ PDF / PPTX / Web資料からKnowledge Noteを作る際、文章だけでは理�
 - 黒基調のMyResourceCenter Figure Styleを使う。詳細は `references/style-guide.md`。
 - SVG connector / z-order / spacingは `references/svg-grammar.md` に従う。
 
+## Generation contract
+再構成SVGは最低限、次の2つのmetadata commentを持つ。
+
+```xml
+<!-- knowledge-figure-design type: Architecture -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+```
+
+- `type` は27種類の正式名のいずれかとし、実際のlayout grammarと一致させる。
+- `generation: full-redesign-v2` は「旧図のskin置換ではなく、伝える内容からDiagram Modelを作り直し、Type固有layoutへ再構成した」ことを示すcontract versionとして扱う。
+- 枠内text groupにはoverflow検証用の `data-fit="text"` / `data-box` を付ける。
+- canvas外へ出てはいけない主要frame / textには `data-bounds="strict"` を付ける。
+- 通常本文は17pxを基準にし、自動fit後の実表示本文も原則13.5px未満にしない。
+- SVG生成後は `python tools/check_knowledge_figure_overflow.py --fix` で修正し、その後 `python tools/check_knowledge_figure_overflow.py` が **0件** になるまで完了扱いにしない。
+- overflowを消すために全体をtiny text化してはいけない。先にwrap / layout / card size / information reductionを直す。
+
 ## Workflow
 1. Sourceの該当章・図・表・数値からFigure Factを抽出する。
 2. `Would a visual teach this faster than prose/table?` を判定する。Noなら図を作らない。
@@ -42,9 +59,11 @@ PDF / PPTX / Web資料からKnowledge Noteを作る際、文章だけでは理�
 4. Source FactをDiagram Modelへ変換する。いきなりSVGを書かない。
 5. 不要node / duplicate conceptを削除し、主メッセージを1つ決める。
 6. 対応するReferenceを読む。
-7. `style-guide.md` と `svg-grammar.md` に従ってSVGを生成する。
-8. `figure-review.md` のVisual QAを実施する。
-9. Markdownへ相対Pathで配置し、Catalog `images` と同期する。
+7. `style-guide.md` と `svg-grammar.md` に従い、Type固有の構造でSVGを生成する。
+8. `figure-review.md` のSource / Type / Layout / Visual QAを実施する。
+9. `tools/check_knowledge_figure_overflow.py --fix` → `tools/check_knowledge_figure_overflow.py` の順に実行し、overflow / readability issueを0件にする。
+10. Markdownへ相対Pathで配置し、Catalog `images` と同期する。
+11. `tools/validate_library.py` を通す。
 
 ## Diagram Model
 生成前に最低限この中間表現を作る。
@@ -153,6 +172,8 @@ Chart系は`series / values / units / conditions`を明示する。Timeline / Ga
 - arrow labelを線へ重ねない。
 - 同じattach pointへ複数connectorを集中させない。
 - Shadow / glow / rainbow palette / 意味のない巨大rounded boxを使わない。
+- `knowledge-figure-design type` を付けるだけの旧layout流用は禁止する。
+- overflow/readability checkerが1件以上ならpublishしない。
 
 ## Required review
 `references/figure-review.md`を必ず最後に実施する。Source integrity failureは見た目が良くても不合格。

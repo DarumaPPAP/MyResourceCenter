@@ -1,28 +1,21 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Bar chart -->
-<rect width='1600' height='900' rx="8" fill='#111318'/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.h{font-size:24px;font-weight:700}.body{font-size:18px}.metric{font-size:32px;font-weight:800;fill:#ff8a3d}.small{font-size:16px;fill:#a8b0bd}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.line{stroke:#a8b0bd;stroke-width:3;fill:none;marker-end:url(#m)}</style>
-<defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#a8b0bd'/></marker></defs>
-<text x="48" y="66" class="title">Caldera OpenUSD Dataset — Scale</text>
-<text x="48" y="104" class="sub">Production級game worldをScene Graph研究へ持ち込むための大規模公開dataset</text>
-<rect x="48.0" y="190" width="485.3" height="520" rx="8" class="card"/>
-<text x="76.0" y="245" class="h">World Scale</text>
-<text x="76.0" y="302" class="metric">約2 mile × 2 mile</text>
-<text x="76.0" y="356" class="body">Z-up / unit: inch</text>
-<text x="76.0" y="394" class="body">配布サイズ 約3 GB</text>
-<path d="M533.3 450.0L552.3 450.0" class="line"/>
-<rect x="557.3" y="190" width="485.3" height="520" rx="8" class="card"/>
-<text x="585.3333333333333" y="245" class="h">Geometry</text>
-<text x="585.3333333333333" y="302" class="metric">17.5M primitives</text>
-<text x="585.3333333333333" y="356" class="body">2B+ points</text>
-<text x="585.3333333333333" y="394" class="body">Mesh 5.47M</text>
-<text x="585.3333333333333" y="432" class="body">Instances 2.8M</text>
-<path d="M1042.7 450.0L1061.7 450.0" class="line"/>
-<rect x="1066.7" y="190" width="485.3" height="520" rx="8" class="card"/>
-<text x="1094.6666666666665" y="245" class="h">Scene Graph</text>
-<text x="1094.6666666666665" y="302" class="metric">XForm 3.99M</text>
-<text x="1094.6666666666665" y="356" class="body">GeomSubset 5.89M</text>
-<text x="1094.6666666666665" y="394" class="body">Scope 1.61M</text>
-<text x="1094.6666666666665" y="432" class="body">Skeleton 167.6K</text>
-<text x="48" y="835" class="small">特徴は単体model fidelityより、非常に高いScene Graph complexityにある。</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">BAR CHART</text>
+<text x="72" y="100" class="title" data-bounds="strict">Caldera OpenUSD Dataset — Scale</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Production級game worldをScene Graph研究へ持ち込むための大規模公開dataset</text>
+<line x1="470" y1="240" x2="470" y2="470" class="axis"/>
+<text x="72" y="290" class="body" data-bounds="strict">World Scale</text>
+<rect x="470" y="267" width="106" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="590" y="291" class="small" data-bounds="strict">約2 mile × 2 mile</text>
+<text x="72" y="360" class="body" data-bounds="strict">Geometry</text>
+<rect x="470" y="337" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
+<text x="1414" y="361" class="small" data-bounds="strict">17.5M primitives</text>
+<text x="72" y="430" class="body" data-bounds="strict">Scene Graph</text>
+<rect x="470" y="407" width="212" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="696" y="431" class="small" data-bounds="strict">XForm 3.99M</text>
+<text x="72" y="846" class="small" data-bounds="strict">特徴は単体model fidelityより、非常に高いScene Graph complexityにある。</text>
 </svg>

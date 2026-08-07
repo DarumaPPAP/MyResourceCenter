@@ -1,33 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Data flow -->
-<rect width="1600" height="900" rx="8" fill="#111318"/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.metric{font-size:34px;font-weight:800}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.line{stroke:#a8b0bd;stroke-width:3;fill:none;marker-end:url(#m)}</style>
-<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker></defs>
-<text x="48" y="66" class="title">Geometry-Aware Probe Weighting — Offline生成からTiny MLPへ</text>
-<text x="48" y="104" class="sub">Visibility-awareなweight functionをsupport points上で作り、3→8→8→1の極小MLPへ圧縮する</text>
-<rect x="70.0" y="270" width="274.4" height="300" rx="8" fill="#19324a" stroke="#343c49" stroke-width="2"/>
-<text x="92.0" y="322" class="h">Support Points</text>
-<text x="92.0" y="372" class="body">8192 points / probe</text>
-<text x="92.0" y="406" class="small">近傍visibilityを保持</text>
-<path d="M348.4 420.0L362.4 420.0" class="line"/>
-<rect x="366.4" y="270" width="274.4" height="300" rx="8" fill="#203d55" stroke="#343c49" stroke-width="2"/>
-<text x="388.4" y="322" class="h">Diffusion</text>
-<text x="388.4" y="372" class="body">Visible neighborへweight伝播</text>
-<text x="388.4" y="406" class="small">Wallで止まりfree-spaceで滑らか</text>
-<path d="M644.8 420.0L658.8 420.0" class="line"/>
-<rect x="662.8" y="270" width="274.4" height="300" rx="8" fill="#244a45" stroke="#343c49" stroke-width="2"/>
-<text x="684.8" y="322" class="h">Lighting</text>
-<text x="684.8" y="372" class="body">256 pointsを選択</text>
-<text x="684.8" y="406" class="small">Weighted integration</text>
-<path d="M941.1999999999999 420.0L955.1999999999999 420.0" class="line"/>
-<rect x="959.1999999999999" y="270" width="274.4" height="300" rx="8" fill="#3d3c5c" stroke="#343c49" stroke-width="2"/>
-<text x="981.1999999999999" y="322" class="h">Tiny MLP</text>
-<text x="981.1999999999999" y="372" class="body">3 → 8 → 8 → 1</text>
-<text x="981.1999999999999" y="406" class="small">LeakyReLU</text>
-<path d="M1237.6 420.0L1251.6 420.0" class="line"/>
-<rect x="1255.6" y="270" width="274.4" height="300" rx="8" fill="#4d3a2a" stroke="#343c49" stroke-width="2"/>
-<text x="1277.6" y="322" class="h">Adaptive Grid</text>
-<text x="1277.6" y="372" class="body">Factor 4 hierarchy</text>
-<text x="1277.6" y="406" class="small">最大3 levels</text>
-<text x="48" y="854" class="small">Hypernetworkで『小MLPを学習する処理』自体も近似し、bake時間を大きく短縮した。</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"></rect>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
+<text x="72" y="54" class="eyebrow">DATA FLOW</text>
+<text x="72" y="100" class="title" data-bounds="strict">Geometry-Aware Probe Weighting — Offline生成からTiny MLPへ</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Visibility-awareなweight functionをsupport points上で作り、3→8→8→1の極小MLPへ圧縮する</text>
+<path d="M 336 470 H 370" class="primary" marker-end="url(#arrA)"></path>
+<text x="335" y="454" class="small">data</text>
+<path d="M 634 470 H 668" class="primary" marker-end="url(#arrA)"></path>
+<text x="633" y="454" class="small">data</text>
+<path d="M 932 470 H 966" class="primary" marker-end="url(#arrA)"></path>
+<text x="931" y="454" class="small">data</text>
+<path d="M 1230 470 H 1264" class="primary" marker-end="url(#arrA)"></path>
+<text x="1229" y="454" class="small">data</text>
+<rect x="72" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
+<text x="94" y="354" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="98.0,364,212.0,238">
+<text x="98.0" y="380" class="h">Support Points</text>
+<text x="98.0" y="417" class="body">8192 points / probe</text>
+<text x="98.0" y="442" class="body">近傍visibilityを保持</text>
+</g>
+<rect x="370" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
+<text x="392" y="354" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="396.0,364,212.0,238">
+<text x="396.0" y="380" class="h">Diffusion</text>
+<text x="396.0" y="417" class="body">Visible</text>
+<text x="396.0" y="442" class="body">neighborへweight伝播</text>
+<text x="396.0" y="467" class="body">Wallで止まりfree-spaceで</text>
+<text x="396.0" y="492" class="body">滑らか</text>
+</g>
+<rect x="668" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
+<text x="690" y="354" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="694.0,364,212.0,238">
+<text x="694.0" y="380" class="h">Lighting</text>
+<text x="694.0" y="417" class="body">256 pointsを選択</text>
+<text x="694.0" y="442" class="body">Weighted integration</text>
+</g>
+<rect x="966" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
+<text x="988" y="354" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="992.0,364,212.0,238">
+<text x="992.0" y="380" class="h">Tiny MLP</text>
+<text x="992.0" y="417" class="body">3 → 8 → 8 → 1</text>
+<text x="992.0" y="442" class="body">LeakyReLU</text>
+</g>
+<rect x="1264" y="320" width="264" height="300" rx="8" class="focal" data-bounds="strict"></rect>
+<text x="1286" y="354" class="eyebrow">OUTPUT</text>
+<g data-fit="text" data-box="1290.0,364,212.0,238">
+<text x="1290.0" y="380" class="h">Adaptive Grid</text>
+<text x="1290.0" y="417" class="body">Factor 4 hierarchy</text>
+<text x="1290.0" y="442" class="body">最大3 levels</text>
+</g>
+<text x="72" y="846" class="small" data-bounds="strict">Hypernetworkで『小MLPを学習する処理』自体も近似し、bake時間を大きく短縮した。</text>
 </svg>

@@ -1,24 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Architecture -->
-<rect width="1600" height="900" rx="8" fill="#111318"/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.metric{font-size:34px;font-weight:800}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.line{stroke:#a8b0bd;stroke-width:3;fill:none;marker-end:url(#m)}</style>
-<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker></defs>
-<text x="48" y="66" class="title">Quad Utilization — Tiny Triangleで何が無駄になるか</text>
-<text x="48" y="104" class="sub">Pixel Shaderは2×2 quad単位で動くため、細いTriangleほどHelper Laneの無駄実行が増える</text>
-<rect x="48.0" y="165" width="485.3333333333333" height="610" rx="8" fill="#19324a" stroke="#343c49" stroke-width="2"/>
-<text x="76.0" y="220" class="h">Large Triangle</text>
-<text x="78.0" y="275" class="body">• 通常：約1×</text>
-<text x="78.0" y="329" class="body">• Hardware 2×2 VRS：約0.25×</text>
-<text x="78.0" y="383" class="body">• Software VRS理想：約0.25×</text>
-<rect x="557.3333333333333" y="165" width="485.3333333333333" height="610" rx="8" fill="#244a45" stroke="#343c49" stroke-width="2"/>
-<text x="585.3333333333333" y="220" class="h">約10 pixel</text>
-<text x="587.3333333333333" y="275" class="body">• 通常：約2×</text>
-<text x="587.3333333333333" y="329" class="body">• Hardware 2×2 VRS：約1×</text>
-<text x="587.3333333333333" y="383" class="body">• Software VRS理想：約0.25×</text>
-<rect x="1066.6666666666665" y="165" width="485.3333333333333" height="610" rx="8" fill="#4d3a2a" stroke="#343c49" stroke-width="2"/>
-<text x="1094.6666666666665" y="220" class="h">1 pixel Triangle</text>
-<text x="1096.6666666666665" y="275" class="body">• 通常：4×</text>
-<text x="1096.6666666666665" y="329" class="body">• Hardware 2×2 VRS：4×</text>
-<text x="1096.6666666666665" y="383" class="body">• Software VRS理想：約0.25×</text>
-<text x="48" y="854" class="small">Hardware VRSだけではtiny triangleのquad生成自体は消えない。重いShadingをRasterizationから分離することが鍵。</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"></rect>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
+<text x="72" y="54" class="eyebrow">ARCHITECTURE</text>
+<text x="72" y="100" class="title" data-bounds="strict">Quad Utilization — Tiny Triangleで何が無駄になるか</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Pixel Shaderは2×2 quad単位で動くため、細いTriangleほどHelper Laneの無駄実行が増える</text>
+<path d="M 432 345 H 506 V 445 H 580" class="edge" marker-end="url(#arr)"></path>
+<path d="M 1168 345 H 1094 V 445 H 1020" class="edge" marker-end="url(#arr)"></path>
+<rect x="580" y="330" width="440" height="230" rx="8" class="focal" data-bounds="strict"></rect>
+<text x="606" y="366" class="eyebrow">CORE</text>
+<g data-fit="text" data-box="606,374,388,168">
+<text x="606" y="390" class="h">約10 pixel</text>
+<text x="606" y="427" class="body">• 通常：約2×</text>
+<text x="606" y="452" class="body">• Hardware 2×2 VRS：約1×</text>
+</g>
+<rect x="72" y="250" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
+<g data-fit="text" data-box="98,268,308,154">
+<text x="98" y="284" class="h">Large Triangle</text>
+<text x="98" y="321" class="body">• 通常：約1×</text>
+<text x="98" y="346" class="body">• Hardware 2×2 VRS：約0.25×</text>
+<text x="98" y="371" class="body">• Software VRS理想：約0.25×</text>
+</g>
+<rect x="1168" y="250" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
+<g data-fit="text" data-box="1194,268,308,154">
+<text x="1194" y="284" class="h">1 pixel Triangle</text>
+<text x="1194" y="321" class="body">• 通常：4×</text>
+<text x="1194" y="346" class="body">• Hardware 2×2 VRS：4×</text>
+</g>
+<text x="72" y="846" class="small" data-bounds="strict">Hardware VRSだけではtiny triangleのquad生成自体は消えない。重いShadingをRasterizationから分離することが鍵。</text>
 </svg>

@@ -1,11 +1,49 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Data flow -->
-<rect width='1600' height='900' rx="8" fill='#111318'/><style>
-text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
-.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.metric{font-size:36px;font-weight:800}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.line{stroke:#a8b0bd;stroke-width:3;fill:none;marker-end:url(#m)}
-</style><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#a8b0bd'/></marker></defs>
-<text x='48' y='66' class='title'>Frostbite — Unified Volumetric V-Buffer</text>
-<text x='48' y='104' class='sub'>Density生成とLightingを分離し、同じFroxel表現へ統一</text>
-<rect x='55' y='230' width='270' height='360' rx="8" fill='#19324a' stroke='#343c49' stroke-width='2'/><text x='81' y='278' class='h'>Volume Sources</text><text x='81' y='318' class='body'>Height / Depth Fog</text><text x='81' y='352' class='small'>Local Fog / Particle</text><text x='81' y='386' class='small'>Density Texture</text><path d='M325 410L385 410' class='line'/><rect x='405' y='230' width='300' height='360' rx="8" fill='#203d55' stroke='#343c49' stroke-width='2'/><text x='431' y='278' class='h'>V-BufferへVoxelize</text><text x='431' y='318' class='body'>Scattering RGB + Extinction</text><text x='431' y='352' class='small'>Emissive RGB + Phase g</text><text x='431' y='386' class='small'>RGBA16F × 2</text><path d='M705 410L765 410' class='line'/><rect x='785' y='230' width='300' height='360' rx="8" fill='#244a45' stroke='#343c49' stroke-width='2'/><text x='811' y='278' class='h'>Froxel Lighting</text><text x='811' y='318' class='body'>Indirect SH / Sun</text><text x='811' y='352' class='small'>Local Lights / Shadows</text><text x='811' y='386' class='small'>1 sample / froxel</text><path d='M1085 410L1145 410' class='line'/><rect x='1165' y='230' width='370' height='360' rx="8" fill='#202631' stroke='#343c49' stroke-width='2'/><text x='1191' y='278' class='h'>Integration</text><text x='1191' y='318' class='body'>Temporal Reprojection</text><text x='1191' y='352' class='small'>Analytic Transmittance</text><text x='1191' y='386' class='small'>Scene ColorへApply</text>
-<text x='48' y='852' class='small'>Fog・Particle・Local Volumeを別systemにせず、同じextinction/scattering表現へ集約する。</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"></rect>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
+<text x="72" y="54" class="eyebrow">DATA FLOW</text>
+<text x="72" y="100" class="title" data-bounds="strict">Frostbite — Unified Volumetric V-Buffer</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Density生成とLightingを分離し、同じFroxel表現へ統一</text>
+<path d="M 410 470 H 444" class="primary" marker-end="url(#arrA)"></path>
+<text x="410" y="454" class="small">data</text>
+<path d="M 783 470 H 817" class="primary" marker-end="url(#arrA)"></path>
+<text x="782" y="454" class="small">data</text>
+<path d="M 1156 470 H 1190" class="primary" marker-end="url(#arrA)"></path>
+<text x="1154" y="454" class="small">data</text>
+<rect x="72" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
+<text x="94" y="354" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="98.0,364,286.5,238">
+<text x="98.0" y="380" class="h">Volume Sources</text>
+<text x="98.0" y="417" class="body">Height / Depth Fog</text>
+<text x="98.0" y="442" class="body">Local Fog / Particle</text>
+<text x="98.0" y="467" class="body">Density Texture</text>
+</g>
+<rect x="444" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
+<text x="466" y="354" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="470.5,364,286.5,238">
+<text x="470.5" y="380" class="h">V-BufferへVoxelize</text>
+<text x="470.5" y="417" class="body">Scattering RGB + Extinction</text>
+<text x="470.5" y="442" class="body">Emissive RGB + Phase g</text>
+<text x="470.5" y="467" class="body">RGBA16F × 2</text>
+</g>
+<rect x="817" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
+<text x="839" y="354" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="843.0,364,286.5,238">
+<text x="843.0" y="380" class="h">Froxel Lighting</text>
+<text x="843.0" y="417" class="body">Indirect SH / Sun</text>
+<text x="843.0" y="442" class="body">Local Lights / Shadows</text>
+<text x="843.0" y="467" class="body">1 sample / froxel</text>
+</g>
+<rect x="1190" y="320" width="338" height="300" rx="8" class="focal" data-bounds="strict"></rect>
+<text x="1212" y="354" class="eyebrow">OUTPUT</text>
+<g data-fit="text" data-box="1215.5,364,286.5,238">
+<text x="1215.5" y="380" class="h">Integration</text>
+<text x="1215.5" y="417" class="body">Temporal Reprojection</text>
+<text x="1215.5" y="442" class="body">Analytic Transmittance</text>
+<text x="1215.5" y="467" class="body">Scene ColorへApply</text>
+</g>
+<text x="72" y="846" class="small" data-bounds="strict">Fog・Particle・Local Volumeを別systemにせず、同じextinction/scattering表現へ集約する。</text>
 </svg>

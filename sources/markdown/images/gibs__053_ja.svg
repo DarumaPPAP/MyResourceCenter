@@ -1,11 +1,21 @@
-<svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900' viewBox='0 0 1600 900'>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Bar chart -->
-<rect width='1600' height='900' rx="8" fill='#111318'/><style>
-text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
-.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.metric{font-size:36px;font-weight:800}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.line{stroke:#a8b0bd;stroke-width:3;fill:none;marker-end:url(#m)}
-</style><defs><marker id='m' viewBox='0 0 10 10' refX='9' refY='5' markerWidth='8' markerHeight='8' orient='auto'><path d='M0 0L10 5L0 10Z' fill='#a8b0bd'/></marker></defs>
-<text x='48' y='66' class='title'>Frostbite GIBS — Shipping Performance</text>
-<text x='48' y='104' class='sub'>2021年 約6 msから、production最適化で約2.5 ms averageへ</text>
-<rect x='55' y='180' width='460' height='560' rx="8" fill='#19324a' stroke='#343c49' stroke-width='2'/><text x='81' y='228' class='h'>Skate 条件</text><text x='81' y='268' class='body'>Xbox Series X / 1440p</text><text x='81' y='302' class='small'>60 FPS target</text><text x='81' y='336' class='small'>最大200K rays/frame</text><text x='81' y='370' class='small'>約100K active Surfels</text><text x='81' y='404' class='small'>Probe: 3 clipmaps / 約25K</text><rect x='570' y='180' width='460' height='560' rx="8" fill='#203d55' stroke='#343c49' stroke-width='2'/><text x='596' y='228' class='h'>Baseline</text><text x='596' y='268' class='body'>Misc compute ~0.5 ms</text><text x='596' y='302' class='small'>Surfel apply ~0.5 ms</text><text x='596' y='336' class='small'>Probe update ~0.7 ms</text><text x='596' y='370' class='small'>Surfel spawn + RT ~1.64 ms</text><text x='596' y='404' class='small'>TOTAL ~3.2 ms avg / peak ~4 ms</text><rect x='1085' y='180' width='460' height='560' rx="8" fill='#202631' stroke='#343c49' stroke-width='2'/><text x='1111' y='228' class='h'>最終最適化</text><text x='1111' y='268' class='body'>Offline BLAS + rebraid: -0.35 ms</text><text x='1111' y='302' class='small'>Ray limiting + Shadow Map: -0.33 ms</text><text x='1111' y='336' class='small'>~2.5 ms average</text><text x='1111' y='370' class='small'>run全体で3 ms未満</text><text x='1111' y='404' class='small'>Probe tracing -34% / Surfel -60%</text>
-<text x='48' y='852' class='small'>新手法の追加より、Ray数・Traversal・fallback・Apply rateを個別に削る積み重ねがshipping budgetを作る。</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">BAR CHART</text>
+<text x="72" y="100" class="title" data-bounds="strict">Frostbite GIBS — Shipping Performance</text>
+<text x="72" y="154" class="sub" data-bounds="strict">2021年 約6 msから、production最適化で約2.5 ms averageへ</text>
+<line x1="470" y1="240" x2="470" y2="470" class="axis"/>
+<text x="72" y="290" class="body" data-bounds="strict">Skate 条件</text>
+<rect x="470" y="267" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
+<text x="1414" y="291" class="small" data-bounds="strict">Xbox Series X / 1440p</text>
+<text x="72" y="360" class="body" data-bounds="strict">Baseline</text>
+<rect x="470" y="337" width="18" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="502" y="361" class="small" data-bounds="strict">Misc compute ~0.5 ms</text>
+<text x="72" y="430" class="body" data-bounds="strict">最終最適化</text>
+<rect x="470" y="407" width="18" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="502" y="431" class="small" data-bounds="strict">Offline BLAS + rebraid: -0.35 ms</text>
+<text x="72" y="846" class="small" data-bounds="strict">新手法の追加より、Ray数・Traversal・fallback・Apply rateを個別に削る積み重ねがshipping budgetを作る。</text>
 </svg>

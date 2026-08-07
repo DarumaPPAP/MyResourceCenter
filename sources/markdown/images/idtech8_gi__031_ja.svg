@@ -1,29 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Bar chart -->
-<rect width="1600" height="900" rx="8" fill="#111318"/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}.metric{font-size:34px;font-weight:800}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.line{stroke:#a8b0bd;stroke-width:3;fill:none;marker-end:url(#m)}</style>
-<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker></defs>
-<text x="48" y="66" class="title">idTech 8 GI — Shipping Hotspot Performance</text>
-<text x="48" y="104" class="sub">Series SからPS5 Pro / PCまで同じ基本構造をresolution・ray数・cascade密度でscale</text>
-<rect x="70" y="170" width="1460" height="112" rx="8" fill="#181c23" stroke="#343c49" stroke-width="2"/>
-<text x="104" y="215" class="h">Series S 900p</text>
-<text x="640" y="235" class="metric" fill="#a8b0bd">~1.71 ms</text>
-<text x="920" y="218" class="body">Async effective / Serial total ~2.11 ms</text>
-<rect x="70" y="302" width="1460" height="112" rx="8" fill="#181c23" stroke="#343c49" stroke-width="2"/>
-<text x="104" y="347" class="h">Series X 1440p</text>
-<text x="640" y="367" class="metric" fill="#a8b0bd">~1.40 ms</text>
-<text x="920" y="350" class="body">Async effective / Serial total ~1.90 ms</text>
-<rect x="70" y="434" width="1460" height="112" rx="8" fill="#181c23" stroke="#343c49" stroke-width="2"/>
-<text x="104" y="479" class="h">PS5 1440p</text>
-<text x="640" y="499" class="metric" fill="#a8b0bd">~1.55 ms</text>
-<text x="920" y="482" class="body">Async effective / Serial total ~2.05 ms</text>
-<rect x="70" y="566" width="1460" height="112" rx="8" fill="#181c23" stroke="#343c49" stroke-width="2"/>
-<text x="104" y="611" class="h">PS5 Pro 1800p</text>
-<text x="640" y="631" class="metric" fill="#a8b0bd">~1.82 ms</text>
-<text x="920" y="614" class="body">Async effective / Serial total ~1.923 ms</text>
-<rect x="70" y="698" width="1460" height="112" rx="8" fill="#181c23" stroke="#343c49" stroke-width="2"/>
-<text x="104" y="743" class="h">PC 4K</text>
-<text x="640" y="763" class="metric" fill="#a8b0bd">~1.70 ms</text>
-<text x="920" y="746" class="body">Serial total（Async effective値は資料上N/A）</text>
-<text x="48" y="854" class="small">Series X / PS5では約0.5 ms、Series Sでは約0.4 msをAsync Computeで隠した例。</text>
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">BAR CHART</text>
+<text x="72" y="100" class="title" data-bounds="strict">idTech 8 GI — Shipping Hotspot Performance</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Series SからPS5 Pro / PCまで同じ基本構造をresolution・ray数・cascade密度でscale</text>
+<line x1="470" y1="240" x2="470" y2="610" class="axis"/>
+<text x="72" y="290" class="body" data-bounds="strict">Series S 900p</text>
+<rect x="470" y="267" width="874" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="1358" y="291" class="small" data-bounds="strict">~1.71 ms</text>
+<text x="72" y="360" class="body" data-bounds="strict">Series X 1440p</text>
+<rect x="470" y="337" width="715" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="1199" y="361" class="small" data-bounds="strict">~1.40 ms</text>
+<text x="72" y="430" class="body" data-bounds="strict">PS5 1440p</text>
+<rect x="470" y="407" width="792" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="1276" y="431" class="small" data-bounds="strict">~1.55 ms</text>
+<text x="72" y="500" class="body" data-bounds="strict">PS5 Pro 1800p</text>
+<rect x="470" y="477" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
+<text x="1414" y="501" class="small" data-bounds="strict">~1.82 ms</text>
+<text x="72" y="570" class="body" data-bounds="strict">PC 4K</text>
+<rect x="470" y="547" width="869" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="1353" y="571" class="small" data-bounds="strict">~1.70 ms</text>
+<text x="72" y="846" class="small" data-bounds="strict">Series X / PS5では約0.5 ms、Series Sでは約0.4 msをAsync Computeで隠した例。</text>
 </svg>

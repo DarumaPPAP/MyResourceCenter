@@ -1,22 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
 <rect width="1600" height="900" fill="#111318"/>
-<style>
-text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.title{font-size:40px;font-weight:700}.sub{font-size:20px;fill:#a8b0bd}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.h{font-size:24px;font-weight:700}.body{font-size:18px}.small{font-size:16px;fill:#a8b0bd}
-</style>
-<text x="72" y="70" class="eyebrow">BAR CHART</text><text x="72" y="120" class="title">NanoMesh Mobile GPU Performance</text><text x="72" y="158" class="sub">High-end MobileではCullingは小さく、Material Classification / Shadingが大きい</text>
-<rect x="72" y="230" width="1048" height="530" rx="12" fill="#181c23" stroke="#343c49"/><text x="104" y="272" class="eyebrow">HIGH-END MOBILE / GPU PASS BREAKDOWN</text>
-<text x="112" y="334" class="body">Instance Culling</text><rect x="390" y="306" width="63" height="42" rx="4" fill="#a8b0bd"/><text x="473" y="335" class="small">0.11 ms</text>
-<text x="112" y="406" class="body">Cluster Culling</text><rect x="390" y="378" width="40" height="42" rx="4" fill="#a8b0bd"/><text x="450" y="407" class="small">0.07 ms</text>
-<text x="112" y="478" class="body">Binning Pass</text><rect x="390" y="450" width="116" height="42" rx="4" fill="#a8b0bd"/><text x="526" y="479" class="small">0.20 ms</text>
-<text x="112" y="550" class="body">Rasterization</text><rect x="390" y="522" width="417" height="42" rx="4" fill="#a8b0bd"/><text x="827" y="551" class="small">0.72 ms</text>
-<text x="112" y="622" class="body">Material Classify</text><rect x="390" y="594" width="533" height="42" rx="4" fill="#ff8a3d"/><text x="943" y="623" class="small">0.92 ms</text>
-<text x="112" y="694" class="body">Material Shading</text><rect x="390" y="666" width="504" height="42" rx="4" fill="#ff8a3d"/><text x="914" y="695" class="small">0.87 ms</text>
-<line x1="390" y1="738" x2="970" y2="738" stroke="#343c49" stroke-width="2"/><text x="390" y="772" class="small">0</text><text x="660" y="772" class="small">0.5 ms</text><text x="930" y="772" class="small">1.0 ms</text>
-<rect x="1176" y="230" width="352" height="530" rx="12" fill="#181c23" stroke="#343c49"/><text x="1208" y="272" class="eyebrow">DEVICE TOTAL</text>
-<text x="1208" y="332" class="h">High-end Mobile</text><text x="1208" y="388" font-size="44" font-weight="700" fill="#78c995">約 3 ms</text><line x1="1208" y1="430" x2="1496" y2="430" stroke="#343c49" stroke-width="2"/>
-<text x="1208" y="486" class="h">約5年前のLow-end</text><text x="1208" y="542" font-size="44" font-weight="700" fill="#e2b85c">約 20 ms</text><text x="1208" y="590" class="small">Material Shading比率が増える</text><line x1="1208" y1="630" x2="1496" y2="630" stroke="#343c49" stroke-width="2"/>
-<text x="1208" y="684" class="body">Cullingは小さい</text><text x="1208" y="716" class="body" fill="#ff8a3d">Shading側が支配的</text>
-<rect x="72" y="792" width="1456" height="40" rx="8" fill="#202631" stroke="#343c49"/><text x="104" y="820" class="small">最適化優先度はCullingだけでなく Material Classification / Shading / Rasterization の実測から決める。</text>
-<text x="72" y="858" class="small">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">BAR CHART</text>
+<text x="72" y="100" class="title" data-bounds="strict">NanoMesh Mobile GPU Performance</text>
+<text x="72" y="154" class="sub" data-bounds="strict">High-end MobileではCullingは小さく、Material Classification / Shadingが大きい</text>
+<line x1="470" y1="240" x2="470" y2="400" class="axis"/>
+<text x="72" y="290" class="body" data-bounds="strict">HIGH-END MOBILE / GPU PASS BREAKDOWN</text>
+<rect x="470" y="267" width="34" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="518" y="291" class="small" data-bounds="strict">0.11 ms</text>
+<text x="72" y="360" class="body" data-bounds="strict">DEVICE TOTAL</text>
+<rect x="470" y="337" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
+<text x="1414" y="361" class="small" data-bounds="strict">約 3 ms</text>
+<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

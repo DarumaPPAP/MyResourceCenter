@@ -11,6 +11,7 @@ docs = json.loads((cat / 'documents.json').read_text(encoding='utf-8'))
 IMAGE_RE = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
 HEADING_RE = re.compile(r'^#{1,3}\s+\S+', re.MULTILINE)
 FIGURE_TYPE_RE = re.compile(r'knowledge-figure-design type:\s*(.+?)\s*-->')
+FIGURE_GENERATION_MARKER = 'knowledge-figure-design generation: full-redesign-v2'
 
 # KNOWLEDGE_ENHANCED_V1 documents are conference / technical knowledge notes,
 # not short abstracts. These checks intentionally remain modest: they catch
@@ -20,8 +21,6 @@ MIN_ENHANCED_NONSPACE_CHARS = 3500
 MIN_ENHANCED_HEADINGS = 8
 
 # Human Portal implementation belongs only to MyResourceCenter-Portal.
-# Keeping this deny-list here prevents later intake/migration helpers from
-# accidentally reintroducing the old duplicated Portal into the private source repo.
 PROHIBITED_PORTAL_FILES = [
     'index.html',
     'websites.html',
@@ -32,8 +31,6 @@ PROHIBITED_PORTAL_FILES = [
 ]
 
 # Knowledge Figure generation is part of the document-registration contract.
-# Keep the package complete so future cleanup does not silently remove a type family,
-# quality gate, style source, or third-party attribution.
 REQUIRED_FIGURE_SKILL_FILES = [
     '.ai/skills/knowledge-figure-design/SKILL.md',
     '.ai/skills/knowledge-figure-design/references/style-guide.md',
@@ -128,6 +125,8 @@ def validate_figure_skill(errors):
         errors.append(
             'knowledge figure skill missing diagram types: ' + ', '.join(missing_types)
         )
+    if FIGURE_GENERATION_MARKER not in skill_text:
+        errors.append('knowledge figure skill missing semantic generation contract marker')
 
 
 def validate_localized_figures(localized_paths, errors):
@@ -143,6 +142,8 @@ def validate_localized_figures(localized_paths, errors):
         figure_type = match.group(1).strip()
         if figure_type not in EXPECTED_DIAGRAM_TYPES:
             errors.append(f'unknown knowledge figure diagram type: {image}: {figure_type}')
+        if FIGURE_GENERATION_MARKER not in text:
+            errors.append(f'localized SVG missing semantic full-redesign contract: {image}')
         if '#0b1020' in text.lower():
             errors.append(f'legacy NanoMesh-era canvas token remains in localized SVG: {image}')
         if '<script' in text.lower() or '<foreignobject' in text.lower():
@@ -231,6 +232,6 @@ print(
     f'{len(display_unique)} displayed figures, {len(localized_unique)} localized SVGs, '
     f'{len(source_unique)} source figures, {len(display_unique | source_unique)} image assets; '
     f'enhanced knowledge depth >= {MIN_ENHANCED_NONSPACE_CHARS} chars / '
-    f'{MIN_ENHANCED_HEADINGS} headings; all localized SVGs use knowledge-figure-design; '
+    f'{MIN_ENHANCED_HEADINGS} headings; all localized SVGs use semantic full-redesign-v2; '
     f'27 knowledge figure diagram types; public Portal artifacts separated'
 )
