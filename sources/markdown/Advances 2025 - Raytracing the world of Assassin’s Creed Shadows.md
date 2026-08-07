@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `Advances 2025 - Raytracing the world of Assassin's Creed Shadows.pdf`
 - **イベント**: SIGGRAPH 2025 Advances in Real-Time Rendering in Games
@@ -68,9 +70,9 @@ Uniform probe distributionを単純外挿した例では、256 km²・44 baked k
 
 Screen-spaceを先に使う理由は、consoleで高速な場合があることに加え、RT sceneが高速化のためcoarseで、rasterized sceneに存在するobjectがBVHに無い場合を補えるため。
 
-![Coarse Ray Tracing Scene Description（page 28）](./images/ac_shadows__028.webp)
+![Coarse Ray Tracing Scene Description（page 28）](./images/ac_shadows__028_ja.svg)
 
-*図: Coarse Ray Tracing Scene Description（page 28） — **原資料スライド／ページから抽出***
+*図: Coarse Ray Tracing Scene Description（page 28） — **原資料の技術内容を基に日本語で再構成***
 
 ## Ray Tracing Scene Description
 
@@ -137,9 +139,9 @@ Probe metadata:
 - lighting scale
 - indoor / disabled / half-resolution flags
 
-![Probe data / texture atlas 構成（page 37）](./images/ac_shadows__037.webp)
+![Probe data / texture atlas 構成（page 37）](./images/ac_shadows__037_ja.svg)
 
-*図: Probe data / texture atlas 構成（page 37） — **原資料スライド／ページから抽出***
+*図: Probe data / texture atlas 構成（page 37） — **原資料の技術内容を基に日本語で再構成***
 
 ## Probe data
 
@@ -240,9 +242,9 @@ Snowdrop由来のModular Snowdrop Denoiser（NVIDIA NRDに近い構成）を改�
 
 Quarter-res resultはbilateral upscale。SHをfull-res normalで再評価することで、単純RGB upscaleよりdirectionalityを維持する。
 
-![RTGI shipping performance timings（page 129）](./images/ac_shadows__129.webp)
+![RTGI shipping performance timings（page 129）](./images/ac_shadows__129_ja.svg)
 
-*図: RTGI shipping performance timings（page 129） — **原資料スライド／ページから抽出***
+*図: RTGI shipping performance timings（page 129） — **原資料の技術内容を基に日本語で再構成***
 
 ## Knowledge Library 向け要点
 
