@@ -1,6 +1,12 @@
 name: Regenerate All Knowledge Figures
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'tools/regenerate_all_knowledge_figures.py'
+      - 'tools/validate_library.py'
+      - '.github/workflows/regenerate-all-knowledge-figures.yml'
   push:
     branches: [feature/regenerate-all-knowledge-figures]
     paths:
