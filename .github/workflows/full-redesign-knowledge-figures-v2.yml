@@ -1,5 +1,6 @@
 name: Full Redesign Knowledge Figures V2
 
+# One-time trigger: regenerate every localized Knowledge Figure, then prove overflow=0.
 on:
   push:
     branches: [main]
