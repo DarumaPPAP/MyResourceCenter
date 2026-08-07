@@ -22,6 +22,28 @@ jobs:
         with:
           python-version: '3.x'
 
+      - name: Normalize generator source
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path('tools/localize_phase2_figures.py')
+          lines = p.read_text(encoding='utf-8').splitlines()
+          fixed = []
+          skip_next_quote = False
+          for line in lines:
+              if skip_next_quote and line.strip() == '"':
+                  skip_next_quote = False
+                  continue
+              if line.strip().startswith('return f"<path d=') and "class='line'" in line:
+                  fixed.append("    return f\"<path d='M{x1} {y1}L{x2} {y2}' class='line'/>\"")
+                  skip_next_quote = True
+              else:
+                  fixed.append(line)
+                  skip_next_quote = False
+          p.write_text('\n'.join(fixed) + '\n', encoding='utf-8')
+          PY
+
       - name: Generate Japanese SVG figures
         run: python tools/localize_phase2_figures.py
 
