@@ -10,6 +10,7 @@ docs = json.loads((cat / 'documents.json').read_text(encoding='utf-8'))
 
 IMAGE_RE = re.compile(r'!\[[^\]]*\]\(([^)]+)\)')
 HEADING_RE = re.compile(r'^#{1,3}\s+\S+', re.MULTILINE)
+FIGURE_TYPE_RE = re.compile(r'knowledge-figure-design type:\s*(.+?)\s*-->')
 
 # KNOWLEDGE_ENHANCED_V1 documents are conference / technical knowledge notes,
 # not short abstracts. These checks intentionally remain modest: they catch
@@ -129,6 +130,25 @@ def validate_figure_skill(errors):
         )
 
 
+def validate_localized_figures(localized_paths, errors):
+    for image in sorted(localized_paths):
+        path = root / image
+        if not path.exists():
+            continue
+        text = path.read_text(encoding='utf-8')
+        match = FIGURE_TYPE_RE.search(text)
+        if not match:
+            errors.append(f'localized SVG not regenerated with knowledge-figure-design: {image}')
+            continue
+        figure_type = match.group(1).strip()
+        if figure_type not in EXPECTED_DIAGRAM_TYPES:
+            errors.append(f'unknown knowledge figure diagram type: {image}: {figure_type}')
+        if '#0b1020' in text.lower():
+            errors.append(f'legacy NanoMesh-era canvas token remains in localized SVG: {image}')
+        if '<script' in text.lower() or '<foreignobject' in text.lower():
+            errors.append(f'unsafe/non-portable SVG construct in localized figure: {image}')
+
+
 web_manifest, web = load_shards('websites.json')
 res_manifest, resources = load_shards('resources.json')
 errors = []
@@ -198,6 +218,7 @@ for prohibited in PROHIBITED_PORTAL_FILES:
         errors.append(f'public Portal artifact must live in MyResourceCenter-Portal: {prohibited}')
 
 validate_figure_skill(errors)
+validate_localized_figures(localized_unique, errors)
 
 if errors:
     print('FAILED')
@@ -210,6 +231,6 @@ print(
     f'{len(display_unique)} displayed figures, {len(localized_unique)} localized SVGs, '
     f'{len(source_unique)} source figures, {len(display_unique | source_unique)} image assets; '
     f'enhanced knowledge depth >= {MIN_ENHANCED_NONSPACE_CHARS} chars / '
-    f'{MIN_ENHANCED_HEADINGS} headings; 27 knowledge figure diagram types; '
-    f'public Portal artifacts separated'
+    f'{MIN_ENHANCED_HEADINGS} headings; all localized SVGs use knowledge-figure-design; '
+    f'27 knowledge figure diagram types; public Portal artifacts separated'
 )
