@@ -1,0 +1,54 @@
+name: Image repair watchdog
+
+on:
+  push:
+    branches:
+      - fix/restore-strengthened-markdown-images
+    paths:
+      - .github/workflows/image-repair-watchdog.yml
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/restore-strengthened-markdown-images
+          fetch-depth: 0
+
+      - name: Remove watchdog immediately
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/image-repair-watchdog.yml
+          git commit -m "Remove image repair watchdog"
+          git push origin HEAD:fix/restore-strengthened-markdown-images
+
+      - name: Ensure restore workflow completes on latest branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in {1..12}; do
+            data="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow generate-restored-images.yml --branch fix/restore-strengthened-markdown-images --limit 1 --json databaseId,status,conclusion 2>/dev/null || true)"
+            id="$(jq -r '.[0].databaseId // empty' <<<"$data")"
+            status="$(jq -r '.[0].status // empty' <<<"$data")"
+            conclusion="$(jq -r '.[0].conclusion // empty' <<<"$data")"
+            if [[ -n "$id" && "$status" == "completed" ]]; then
+              if [[ "$conclusion" == "success" ]]; then
+                exit 0
+              fi
+              gh run rerun "$id" --repo "$GITHUB_REPOSITORY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo 'Restore workflow did not reach a completed state in time.'
+          exit 1
