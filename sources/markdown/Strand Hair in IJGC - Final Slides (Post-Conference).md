@@ -33,6 +33,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元のWebPは比較・出典確認用に残しています。
+
 > **図版補足**: 元PPTXがGoogle Driveのraw-download上限（100 MB）を超えるため、本文・speaker notes・数値を保持して抽出した情報から、重要構造を図として再構成しています。図中の技術内容は原資料に基づきます。
 
 
@@ -70,7 +72,7 @@ Hair Card workflowではatlas作成、card配置、normal調整など技術的�
 
 犬など一部assetはHair Cardを継続使用した。
 
-![Strand Hair shipping rendering pipeline](./images/hair__pipeline_reconstructed.webp)
+![Strand Hair shipping rendering pipeline](./images/hair__pipeline_reconstructed_ja.svg)
 
 *図: Strand Hair shipping rendering pipeline — **原資料の記載内容・数値を基に再構成***
 
@@ -97,7 +99,7 @@ Hair pipeline:
 
 Simulationはgraphics queue、Rasterization/Shadingは主にAsync Computeへ移し、opaque forward lightingやDiffuse GIとoverlapさせる。
 
-![Shipping performance / LOD budget](./images/hair__performance_reconstructed.webp)
+![Shipping performance / LOD budget](./images/hair__performance_reconstructed_ja.svg)
 
 *図: Shipping performance / LOD budget — **原資料の記載内容・数値を基に再構成***
 
@@ -245,7 +247,7 @@ Hair segmentはpixelより細いことが多く、hardware rasterizationは効�
 
 そのため異なるhair modelを同じvisibility regionへ書き込まない設計にする。
 
-![Tiled Layered Visibility Atlas とWave-level optimization](./images/hair__visibility_wave_reconstructed.webp)
+![Tiled Layered Visibility Atlas とWave-level optimization](./images/hair__visibility_wave_reconstructed_ja.svg)
 
 *図: Tiled Layered Visibility Atlas とWave-level optimization — **原資料の記載内容・数値を基に再構成***
 

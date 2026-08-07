@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元のWebPは比較・出典確認用に残しています。
+
 
 - **原資料**: `SOUSA_SIGGRAPH_2025_Final.pptx`
 - **講演者**: Tiago Sousa / Rendering Technical Director
@@ -122,9 +124,9 @@ GIでは少数rayを最大限cache/reuseし、path tracingに近い結果へ寄�
 - ReSTIR GI
 - Spatial Hashing
 
-![idTech 8 Frame GI Pipeline overview（slide/page 11）](./images/idtech8_gi__011.webp)
+![idTech 8 Frame GI Pipeline overview（slide/page 11）](./images/idtech8_gi__011_ja.svg)
 
-*図: idTech 8 Frame GI Pipeline overview（slide/page 11） — **原資料スライド／ページから抽出***
+*図: idTech 8 Frame GI Pipeline overview（slide/page 11） — **原資料の技術内容を基に日本語で再構成***
 
 ## 5. Frame GI Pipeline
 
@@ -220,9 +222,9 @@ lod -> quantized xyz -> hash -> 1D cache index
 
 active cellをshader/dispatch indexごとにatomic appendし、次段のIndirect Dispatchへ使う。
 
-![World Radiance Cache Update（slide/page 19）](./images/idtech8_gi__019.webp)
+![World Radiance Cache Update（slide/page 19）](./images/idtech8_gi__019_ja.svg)
 
-*図: World Radiance Cache Update（slide/page 19） — **原資料スライド／ページから抽出***
+*図: World Radiance Cache Update（slide/page 19） — **原資料の技術内容を基に日本語で再構成***
 
 ## 10. Radiance Cache Update
 
@@ -238,9 +240,9 @@ active cellをshader/dispatch indexごとにatomic appendし、次段のIndirect
 
 つまりexpensive material + lightingを「rayごと毎frame」ではなくspatial cacheへ集約している。
 
-![Irradiance Volumes Update（slide/page 20）](./images/idtech8_gi__020.webp)
+![Irradiance Volumes Update（slide/page 20）](./images/idtech8_gi__020_ja.svg)
 
-*図: Irradiance Volumes Update（slide/page 20） — **原資料スライド／ページから抽出***
+*図: Irradiance Volumes Update（slide/page 20） — **原資料の技術内容を基に日本語で再構成***
 
 ## 11. Irradiance Volume Update
 
@@ -360,9 +362,9 @@ GI cache/BLASに全high-detail geometryが存在しないため、screen-space d
 - average unoccluded direction保存
 - spatial + temporal filter
 
-![Shipping hotspot performance（slide/page 31）](./images/idtech8_gi__031.webp)
+![Shipping hotspot performance（slide/page 31）](./images/idtech8_gi__031_ja.svg)
 
-*図: Shipping hotspot performance（slide/page 31） — **原資料スライド／ページから抽出***
+*図: Shipping hotspot performance（slide/page 31） — **原資料の技術内容を基に日本語で再構成***
 
 ## 17. Shipping Performance
 

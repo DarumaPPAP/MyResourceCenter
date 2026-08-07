@@ -31,6 +31,8 @@ language: ja (technical identifiers preserved in English)
 
 ---
 
+> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元のWebPは比較・出典確認用に残しています。
+
 > **図版補足**: 元PPTXがGoogle Driveのraw-download上限（100 MB）を超えるため、本文・speaker notes・数値を保持して抽出した情報から、重要構造を図として再構成しています。図中の技術内容は原資料に基づきます。
 
 
@@ -147,7 +149,7 @@ decoderを大型化すると品質は改善するがcostが破綻した。
 
 いずれも「少し有望に見えるところまで行くと、precompute / runtime / memoryの少なくとも1つが桁違いに高くなる」という傾向だった。
 
-![失敗したML案からNeural Light GridへのPivot](./images/neural_lightgrid__pivot_reconstructed.webp)
+![失敗したML案からNeural Light GridへのPivot](./images/neural_lightgrid__pivot_reconstructed_ja.svg)
 
 *図: 失敗したML案からNeural Light GridへのPivot — **原資料の記載内容・数値を基に再構成***
 
@@ -220,7 +222,7 @@ probe値自体も単一点samplingではなく、weighting support領域でradia
 
 これによりcubemapのようなpoint-sampled probeよりspatial aliasingが減り、probe位置の微小変化に対するlighting変動も抑えられる。
 
-![Geometry-aware weighting function / Tiny MLP / Adaptive hierarchy](./images/neural_lightgrid__weighting_reconstructed.webp)
+![Geometry-aware weighting function / Tiny MLP / Adaptive hierarchy](./images/neural_lightgrid__weighting_reconstructed_ja.svg)
 
 *図: Geometry-aware weighting function / Tiny MLP / Adaptive hierarchy — **原資料の記載内容・数値を基に再構成***
 
@@ -297,7 +299,7 @@ AMD 5995WX / 64 coreでの例:
 
 identical weighting functionはde-dupするためprobe数とfunction数は一致しない。
 
-![Neural Light GridのMemory / Runtime評価](./images/neural_lightgrid__performance_reconstructed.webp)
+![Neural Light GridのMemory / Runtime評価](./images/neural_lightgrid__performance_reconstructed_ja.svg)
 
 *図: Neural Light GridのMemory / Runtime評価 — **原資料の記載内容・数値を基に再構成***
 

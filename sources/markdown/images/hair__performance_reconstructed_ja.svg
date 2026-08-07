@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" rx="24" fill="#0b1020"/>
+<style>text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}.title{font-size:42px;font-weight:700}.sub{font-size:22px;fill:#a9b8d0}.h{font-size:25px;font-weight:700}.body{font-size:20px}.small{font-size:17px;fill:#a9b8d0}.metric{font-size:34px;font-weight:800}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.line{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#48cae4"/></marker></defs>
+<text x="48" y="66" class="title">Strand Hair — Shipping Performance</text>
+<text x="48" y="104" class="sub">Async Computeを無効化した平均shot。実運用では約0.5 msを隠せるケースがある</text>
+<rect x="70" y="170" width="1460" height="112" rx="18" fill="#141b2d" stroke="#2a3855" stroke-width="2"/>
+<text x="104" y="215" class="h">Series S 1080p</text>
+<text x="640" y="235" class="metric" fill="#48cae4">2.39 ms</text>
+<text x="920" y="218" class="body">Simulation + Skin + Cull + Raster + Shade + Compose</text>
+<rect x="70" y="302" width="1460" height="112" rx="18" fill="#141b2d" stroke="#2a3855" stroke-width="2"/>
+<text x="104" y="347" class="h">Series X 1800p</text>
+<text x="640" y="367" class="metric" fill="#48cae4">1.94 ms</text>
+<text x="920" y="350" class="body">同一pipeline</text>
+<rect x="70" y="434" width="1460" height="112" rx="18" fill="#141b2d" stroke="#2a3855" stroke-width="2"/>
+<text x="104" y="479" class="h">PS5 1800p</text>
+<text x="640" y="499" class="metric" fill="#48cae4">1.95 ms</text>
+<text x="920" y="482" class="body">同一pipeline</text>
+<rect x="70" y="566" width="1460" height="112" rx="18" fill="#141b2d" stroke="#2a3855" stroke-width="2"/>
+<text x="104" y="611" class="h">PS5 Pro 2160p</text>
+<text x="640" y="631" class="metric" fill="#48cae4">1.64 ms</text>
+<text x="920" y="614" class="body">同一pipeline</text>
+<rect x="70" y="698" width="1460" height="112" rx="18" fill="#141b2d" stroke="#2a3855" stroke-width="2"/>
+<text x="104" y="743" class="h">Prototype</text>
+<text x="640" y="763" class="metric" fill="#48cae4">11.0 ms</text>
+<text x="920" y="746" class="body">2 hair modelsで8.4 + 2.6 ms → Shippingで大幅改善</text>
+<text x="48" y="854" class="small">最適化の中心は、workload上限化・wave divergence削減・LDS活用・Async Compute。</text>
+</svg>

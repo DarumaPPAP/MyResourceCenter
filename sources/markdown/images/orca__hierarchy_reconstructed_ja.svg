@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" rx="24" fill="#0b1020"/>
+<style>text{font-family:'Noto Sans JP','Yu Gothic','Meiryo',sans-serif;fill:#eef4ff}.title{font-size:42px;font-weight:700}.sub{font-size:22px;fill:#a9b8d0}.h{font-size:25px;font-weight:700}.body{font-size:20px}.small{font-size:17px;fill:#a9b8d0}.metric{font-size:34px;font-weight:800}.card{fill:#141b2d;stroke:#2a3855;stroke-width:2}.line{stroke:#48cae4;stroke-width:5;fill:none;marker-end:url(#m)}</style>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#48cae4"/></marker></defs>
+<text x="48" y="66" class="title">ORCA — Multi-Scale Radiance Cache Hierarchy</text>
+<text x="48" y="104" class="sub">1つのfirst-hit radianceを複数voxel scaleへ格納し、QueryはFine→Coarseへfallbackする</text>
+<rect x="70.0" y="270" width="274.4" height="300" rx="18" fill="#19324a" stroke="#2a3855" stroke-width="2"/>
+<text x="92.0" y="322" class="h">First Hit</text>
+<text x="92.0" y="372" class="body">Sparse full pathの</text>
+<text x="92.0" y="406" class="small">最初のindirect hit</text>
+<path d="M348.4 420.0L362.4 420.0" class="line"/>
+<rect x="366.4" y="270" width="274.4" height="300" rx="18" fill="#203d55" stroke="#2a3855" stroke-width="2"/>
+<text x="388.4" y="322" class="h">Fine Voxel</text>
+<text x="388.4" y="372" class="body">高detail</text>
+<text x="388.4" y="406" class="small">sampleがあれば最優先</text>
+<path d="M644.8 420.0L658.8 420.0" class="line"/>
+<rect x="662.8" y="270" width="274.4" height="300" rx="18" fill="#244a45" stroke="#2a3855" stroke-width="2"/>
+<text x="684.8" y="322" class="h">Medium</text>
+<text x="684.8" y="372" class="body">Fine miss時のfallback</text>
+<text x="684.8" y="406" class="small">Radianceをaggregate</text>
+<path d="M941.1999999999999 420.0L955.1999999999999 420.0" class="line"/>
+<rect x="959.1999999999999" y="270" width="274.4" height="300" rx="18" fill="#3d3c5c" stroke="#2a3855" stroke-width="2"/>
+<text x="981.1999999999999" y="322" class="h">Coarse</text>
+<text x="981.1999999999999" y="372" class="body">疎な領域をcoverage</text>
+<text x="981.1999999999999" y="406" class="small">Cache missを低減</text>
+<path d="M1237.6 420.0L1251.6 420.0" class="line"/>
+<rect x="1255.6" y="270" width="274.4" height="300" rx="18" fill="#4d3a2a" stroke="#2a3855" stroke-width="2"/>
+<text x="1277.6" y="322" class="h">Reconstruct</text>
+<text x="1277.6" y="372" class="body">Closest available voxel</text>
+<text x="1277.6" y="406" class="small">Path tailとして再利用</text>
+<text x="48" y="854" class="small">Cacheは基本毎frame再構築。Temporal historyなしでもmulti-scale hierarchyで高いhit率を狙う。</text>
+</svg>
