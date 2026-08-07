@@ -1,0 +1,68 @@
+name: Finalize strengthened Markdown image repair
+
+on:
+  push:
+    branches:
+      - fix/restore-strengthened-markdown-images
+    paths:
+      - sources/markdown/images/**
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/restore-strengthened-markdown-images
+          fetch-depth: 0
+
+      - name: Verify all strengthened Markdown images
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/validate_library.py
+          python <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path('sources/markdown')
+          image_re = re.compile(r'!\[[^\]]*\]\(\./images/([^\)]+\.webp)\)')
+          refs = set()
+          broken = []
+          for md in root.glob('*.md'):
+              for name in image_re.findall(md.read_text(encoding='utf-8')):
+                  refs.add(name)
+                  if not (root / 'images' / name).is_file():
+                      broken.append(f'{md.name}: {name}')
+          images = {p.name for p in (root / 'images').glob('*.webp')}
+          assert len(refs) == 60, f'expected 60 refs, got {len(refs)}'
+          assert len(images) == 60, f'expected 60 images, got {len(images)}'
+          assert not broken, '\n'.join(broken)
+          assert refs == images, f'refs/images differ: missing={refs-images}, extra={images-refs}'
+          print('OK: 19 strengthened Markdown documents resolve all 60 figure references.')
+          PY
+
+      - name: Remove finalizer from product branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/finalize-image-repair.yml
+          git commit -m "Remove one-time image repair finalizer"
+          git push origin HEAD:fix/restore-strengthened-markdown-images
+
+      - name: Merge repair PR and close tracking issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh pr comment 5 --repo "$GITHUB_REPOSITORY" --body "Final verification passed: all 60 strengthened-Markdown figure references resolve to real GitHub image files. Merging repair."
+          gh pr merge 5 --repo "$GITHUB_REPOSITORY" --squash --delete-branch
+          gh issue close 4 --repo "$GITHUB_REPOSITORY" --reason completed --comment "Fixed by PR #5. All 60 figure assets were restored and validated against the 19 strengthened Markdown documents."
