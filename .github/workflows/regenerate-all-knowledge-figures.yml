@@ -1,0 +1,45 @@
+name: Regenerate All Knowledge Figures
+
+on:
+  push:
+    branches: [feature/regenerate-all-knowledge-figures]
+    paths:
+      - 'tools/regenerate_all_knowledge_figures.py'
+      - 'tools/validate_library.py'
+      - '.github/workflows/regenerate-all-knowledge-figures.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/regenerate-all-knowledge-figures
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Regenerate all legacy localized SVGs
+        run: python tools/regenerate_all_knowledge_figures.py
+
+      - name: Validate regenerated library
+        run: python tools/validate_library.py
+
+      - name: Commit regenerated figures
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add sources/markdown/images tools/validate_library.py
+          if git diff --cached --quiet; then
+            echo 'No regenerated figure changes to commit.'
+            exit 0
+          fi
+          git commit -m 'Regenerate all Knowledge Figures with knowledge-figure-design'
+          git push origin HEAD:feature/regenerate-all-knowledge-figures
