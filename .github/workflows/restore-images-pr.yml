@@ -1,0 +1,93 @@
+name: Restore Markdown figures in PR
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    if: github.event.pull_request.head.ref == 'fix/restore-strengthened-markdown-images'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          fetch-depth: 0
+
+      - name: Install WebP encoder
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq webp
+
+      - name: Extract existing Drive map
+        shell: bash
+        run: |
+          set -euo pipefail
+          awk "/cat > \/tmp\/figures.tsv <<'EOF'/{flag=1;next} flag && /^[[:space:]]*EOF$/{exit} flag{sub(/^[[:space:]]+/,\"\"); print}" .github/workflows/restore-markdown-images.yml > /tmp/figures.tsv
+          test "$(wc -l < /tmp/figures.tsv)" -eq 60
+
+      - name: Restore images
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p sources/markdown/images
+          while IFS=$'\t' read -r name id; do
+            tmp="$(mktemp --suffix=.img)"
+            url="https://drive.usercontent.google.com/download?id=${id}&export=download&confirm=t"
+            curl -L --fail --retry 3 --silent --show-error "$url" -o "$tmp"
+            test -s "$tmp"
+            mime="$(file --brief --mime-type "$tmp")"
+            case "$mime" in
+              image/webp) mv "$tmp" "sources/markdown/images/$name" ;;
+              image/png|image/jpeg)
+                cwebp -quiet -q 92 "$tmp" -o "sources/markdown/images/$name"
+                rm -f "$tmp"
+                ;;
+              *) echo "Unsupported MIME $mime for $name"; exit 1 ;;
+            esac
+            test "$(file --brief --mime-type "sources/markdown/images/$name")" = image/webp
+          done < /tmp/figures.tsv
+          test "$(find sources/markdown/images -maxdepth 1 -type f -name '*.webp' | wc -l)" -eq 60
+
+      - name: Validate Markdown image references
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('sources/markdown')
+          refs = []
+          missing = []
+          for md in sorted(root.glob('*.md')):
+              text = md.read_text(encoding='utf-8')
+              for ref in re.findall(r'!\[[^\]]*\]\((\./images/[^)]+)\)', text):
+                  refs.append(ref)
+                  if not (md.parent / ref).resolve().exists():
+                      missing.append((md.name, ref))
+          unique = set(refs)
+          print('refs=', len(refs), 'unique=', len(unique))
+          if missing:
+              raise SystemExit(f'Missing refs: {missing}')
+          if len(unique) != 60:
+              raise SystemExit(f'Expected 60 unique image refs, got {len(unique)}')
+          PY
+          python tools/validate_library.py
+
+      - name: Commit images to PR branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sources/markdown/images
+          if git diff --cached --quiet; then
+            echo 'Images already restored.'
+          else
+            git commit -m 'Restore strengthened Markdown figures'
+            git push origin HEAD:${{ github.event.pull_request.head.ref }}
+          fi
