@@ -9,13 +9,13 @@
 <text x="72" y="154" class="sub" data-bounds="strict">SparseなBitMask階層で空間を飛ばし、必要なBrickだけからLighting Dataへ到達する</text>
 <rect x="72" y="320" width="1456" height="300" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="94" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="98.0,364,1404.0,238" transform="translate(800.00 483.00) scale(0.93000) translate(-156.66 -445.00)">
-<text x="98.0" y="380" class="h" style="font-size: 9.62773px;">HIERARCHICAL LOOKUP</text>
-<text x="98.0" y="417" class="body" style="font-size: 8px;">Scene</text>
-<text x="98.0" y="442" class="body" style="font-size: 8px;">Block</text>
-<text x="98.0" y="467" class="body" style="font-size: 8px;">Group Mask</text>
-<text x="98.0" y="492" class="body" style="font-size: 8px;">Brick Mask</text>
-<text x="98.0" y="517" class="body" style="font-size: 8px;">BrickTexture</text>
+<g data-fit="text" data-box="98.0,364,1404.0,238">
+<text x="98.0" y="380" class="h">HIERARCHICAL LOOKUP</text>
+<text x="98.0" y="417" class="body">Scene</text>
+<text x="98.0" y="442" class="body">Block</text>
+<text x="98.0" y="467" class="body">Group Mask</text>
+<text x="98.0" y="492" class="body">Brick Mask</text>
+<text x="98.0" y="517" class="body">BrickTexture</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

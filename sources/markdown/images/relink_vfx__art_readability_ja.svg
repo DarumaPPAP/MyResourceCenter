@@ -9,25 +9,25 @@
 <text x="72" y="154" class="sub" data-bounds="strict">世界観への調和とGame Play情報を二者択一にせず、VFXの役割をHierarchy化する</text>
 <rect x="250" y="245" width="1100" height="500" rx="8" fill="#181c23" stroke="#343c49" stroke-width="2" data-bounds="strict"></rect>
 <line x1="800.0" y1="245" x2="800.0" y2="745" class="axis"></line><line x1="250" y1="495.0" x2="1350" y2="495.0" class="axis"></line>
-<g data-fit="text" data-box="284,271,482.0,198.0" transform="translate(525.00 370.00) scale(0.93000) translate(-333.05 -314.50)">
-<text x="284" y="287" class="h" style="font-size: 9.62773px;">Art Harmony</text>
-<text x="284" y="324" class="body" style="font-size: 8px;">Worldの色 / Material / Scale</text>
-<text x="284" y="349" class="body" style="font-size: 8px;">作品らしさを守る</text>
+<g data-fit="text" data-box="284,271,482.0,198.0">
+<text x="284" y="287" class="h">Art Harmony</text>
+<text x="284" y="324" class="body">Worldの色 / Material / Scale</text>
+<text x="284" y="349" class="body">作品らしさを守る</text>
 </g>
-<g data-fit="text" data-box="834.0,271,482.0,198.0" transform="translate(1075.00 370.00) scale(0.93000) translate(-872.73 -314.50)">
-<text x="834.0" y="287" class="h" style="font-size: 9.62773px;">Gameplay Signal</text>
-<text x="834.0" y="324" class="body" style="font-size: 8px;">危険 / Hit / State</text>
-<text x="834.0" y="349" class="body" style="font-size: 8px;">判断に必要な情報</text>
+<g data-fit="text" data-box="834.0,271,482.0,198.0">
+<text x="834.0" y="287" class="h">Gameplay Signal</text>
+<text x="834.0" y="324" class="body">危険 / Hit / State</text>
+<text x="834.0" y="349" class="body">判断に必要な情報</text>
 </g>
-<g data-fit="text" data-box="284,521.0,482.0,198.0" transform="translate(525.00 620.00) scale(0.93000) translate(-335.50 -564.50)">
-<text x="284" y="537.0" class="h" style="font-size: 9.62773px;">Conflict</text>
-<text x="284" y="574.0" class="body" style="font-size: 8px;">馴染ませすぎると埋もれる</text>
-<text x="284" y="599.0" class="body" style="font-size: 8px;">強調しすぎると世界から浮く</text>
+<g data-fit="text" data-box="284,521.0,482.0,198.0">
+<text x="284" y="537.0" class="h">Conflict</text>
+<text x="284" y="574.0" class="body">馴染ませすぎると埋もれる</text>
+<text x="284" y="599.0" class="body">強調しすぎると世界から浮く</text>
 </g>
-<g data-fit="text" data-box="834.0,521.0,482.0,198.0" transform="translate(1075.00 620.00) scale(0.93000) translate(-882.00 -564.50)">
-<text x="834.0" y="537.0" class="h" style="font-size: 9.62773px;">Design Layer</text>
-<text x="834.0" y="574.0" class="body" style="font-size: 8px;">役割ごと強度を決める</text>
-<text x="834.0" y="599.0" class="body" style="font-size: 8px;">画面全体で優先順位を管理</text>
+<g data-fit="text" data-box="834.0,521.0,482.0,198.0">
+<text x="834.0" y="537.0" class="h">Design Layer</text>
+<text x="834.0" y="574.0" class="body">役割ごと強度を決める</text>
+<text x="834.0" y="599.0" class="body">画面全体で優先順位を管理</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">VFX Artistだけで閉じず、Game Designと共有できる判断軸へ言語化することが重要。</text>
 </svg>

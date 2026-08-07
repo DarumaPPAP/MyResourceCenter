@@ -14,45 +14,45 @@
 <path d="M 586 635 H 502" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="235" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="267" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98,281,378,156" transform="translate(287.00 359.00) scale(0.93000) translate(-150.48 -324.50)">
-<text x="98" y="297" class="h" style="font-size: 9.62773px;">CPU / LOD</text>
-<text x="98" y="334" class="body" style="font-size: 8px;">Visible groom収集</text>
-<text x="98" y="359" class="body" style="font-size: 8px;">Strand / Segment budget決定</text>
+<g data-fit="text" data-box="98,281,378,156">
+<text x="98" y="297" class="h">CPU / LOD</text>
+<text x="98" y="334" class="body">Visible groom収集</text>
+<text x="98" y="359" class="body">Strand / Segment budget決定</text>
 </g>
 <rect x="586" y="235" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="610" y="267" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="612,281,378,156" transform="translate(801.00 359.00) scale(0.93000) translate(-648.13 -324.50)">
-<text x="612" y="297" class="h" style="font-size: 9.62773px;">Simulation</text>
-<text x="612" y="334" class="body" style="font-size: 8px;">PBD + SDF collision</text>
-<text x="612" y="359" class="body" style="font-size: 8px;">Density grid生成</text>
+<g data-fit="text" data-box="612,281,378,156">
+<text x="612" y="297" class="h">Simulation</text>
+<text x="612" y="334" class="body">PBD + SDF collision</text>
+<text x="612" y="359" class="body">Density grid生成</text>
 </g>
 <rect x="1100" y="235" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="1124" y="267" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1126,281,378,156" transform="translate(1315.00 359.00) scale(0.93000) translate(-1177.85 -324.50)">
-<text x="1126" y="297" class="h" style="font-size: 9.62773px;">Skin / Cull</text>
-<text x="1126" y="334" class="body" style="font-size: 8px;">Root skinning</text>
-<text x="1126" y="359" class="body" style="font-size: 8px;">Frustum / Occlusion / Fedora</text>
+<g data-fit="text" data-box="1126,281,378,156">
+<text x="1126" y="297" class="h">Skin / Cull</text>
+<text x="1126" y="334" class="body">Root skinning</text>
+<text x="1126" y="359" class="body">Frustum / Occlusion / Fedora</text>
 </g>
 <rect x="1100" y="525" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="1124" y="557" class="eyebrow">STEP 04</text>
-<g data-fit="text" data-box="1126,571,378,156" transform="translate(1315.00 649.00) scale(0.93000) translate(-1165.73 -614.50)">
-<text x="1126" y="587" class="h" style="font-size: 9.62773px;">Raster</text>
-<text x="1126" y="624" class="body" style="font-size: 8px;">Software Rasterizer</text>
-<text x="1126" y="649" class="body" style="font-size: 8px;">Layered Visibility Atlas</text>
+<g data-fit="text" data-box="1126,571,378,156">
+<text x="1126" y="587" class="h">Raster</text>
+<text x="1126" y="624" class="body">Software Rasterizer</text>
+<text x="1126" y="649" class="body">Layered Visibility Atlas</text>
 </g>
 <rect x="586" y="525" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="610" y="557" class="eyebrow">STEP 05</text>
-<g data-fit="text" data-box="612,571,378,156" transform="translate(801.00 649.00) scale(0.93000) translate(-658.02 -614.50)">
-<text x="612" y="587" class="h" style="font-size: 9.62773px;">Shade</text>
-<text x="612" y="624" class="body" style="font-size: 8px;">Per-vertex Marschner</text>
-<text x="612" y="649" class="body" style="font-size: 8px;">Precomputed self visibility</text>
+<g data-fit="text" data-box="612,571,378,156">
+<text x="612" y="587" class="h">Shade</text>
+<text x="612" y="624" class="body">Per-vertex Marschner</text>
+<text x="612" y="649" class="body">Precomputed self visibility</text>
 </g>
 <rect x="72" y="525" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="557" class="eyebrow">STEP 06</text>
-<g data-fit="text" data-box="98,571,378,156" transform="translate(287.00 649.00) scale(0.93000) translate(-136.63 -614.50)">
-<text x="98" y="587" class="h" style="font-size: 9.62773px;">Compose</text>
-<text x="98" y="624" class="body" style="font-size: 8px;">Depth / Motion Vector</text>
-<text x="98" y="649" class="body" style="font-size: 8px;">Transparencyへ統合</text>
+<g data-fit="text" data-box="98,571,378,156">
+<text x="98" y="587" class="h">Compose</text>
+<text x="98" y="624" class="body">Depth / Motion Vector</text>
+<text x="98" y="649" class="body">Transparencyへ統合</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Hard upper bound：最大65k strands/asset（High）、32k（Low）、全体約2M segments/frame。</text>
 </svg>

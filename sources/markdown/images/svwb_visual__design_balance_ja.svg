@@ -9,26 +9,26 @@
 <text x="72" y="154" class="sub" data-bounds="strict">「誰もが直感的に楽しめる視認性」と「正統進化の派手さ」を同時に成立させる</text>
 <rect x="250" y="245" width="1100" height="500" rx="8" fill="#181c23" stroke="#343c49" stroke-width="2" data-bounds="strict"></rect>
 <line x1="800.0" y1="245" x2="800.0" y2="745" class="axis"></line><line x1="250" y1="495.0" x2="1350" y2="495.0" class="axis"></line>
-<g data-fit="text" data-box="284,271,482.0,198.0" transform="translate(525.00 370.00) scale(0.93000) translate(-319.34 -314.50)">
-<text x="284" y="287" class="h" style="font-size: 9.62773px;">Readability</text>
-<text x="284" y="324" class="body" style="font-size: 8px;">新規Playerでも理解</text>
-<text x="284" y="349" class="body" style="font-size: 8px;">Battle情報を読める</text>
+<g data-fit="text" data-box="284,271,482.0,198.0">
+<text x="284" y="287" class="h">Readability</text>
+<text x="284" y="324" class="body">新規Playerでも理解</text>
+<text x="284" y="349" class="body">Battle情報を読める</text>
 </g>
-<g data-fit="text" data-box="834.0,271,482.0,198.0" transform="translate(1075.00 370.00) scale(0.93000) translate(-872.78 -327.00)">
-<text x="834.0" y="287" class="h" style="font-size: 9.62773px;">Evolved Effects</text>
-<text x="834.0" y="324" class="body" style="font-size: 8px;">超進化</text>
-<text x="834.0" y="349" class="body" style="font-size: 8px;">Card固有Effect</text>
-<text x="834.0" y="374" class="body" style="font-size: 8px;">新Shader / PostEffect</text>
+<g data-fit="text" data-box="834.0,271,482.0,198.0">
+<text x="834.0" y="287" class="h">Evolved Effects</text>
+<text x="834.0" y="324" class="body">超進化</text>
+<text x="834.0" y="349" class="body">Card固有Effect</text>
+<text x="834.0" y="374" class="body">新Shader / PostEffect</text>
 </g>
-<g data-fit="text" data-box="284,521.0,482.0,198.0" transform="translate(525.00 620.00) scale(0.93000) translate(-328.05 -564.50)">
-<text x="284" y="537.0" class="h" style="font-size: 9.62773px;">Dynamic 3D Stage</text>
-<text x="284" y="574.0" class="body" style="font-size: 8px;">戦況で変化するGimmick</text>
-<text x="284" y="599.0" class="body" style="font-size: 8px;">没入感を強化</text>
+<g data-fit="text" data-box="284,521.0,482.0,198.0">
+<text x="284" y="537.0" class="h">Dynamic 3D Stage</text>
+<text x="284" y="574.0" class="body">戦況で変化するGimmick</text>
+<text x="284" y="599.0" class="body">没入感を強化</text>
 </g>
-<g data-fit="text" data-box="834.0,521.0,482.0,198.0" transform="translate(1075.00 620.00) scale(0.93000) translate(-873.50 -564.50)">
-<text x="834.0" y="537.0" class="h" style="font-size: 9.62773px;">Balance</text>
-<text x="834.0" y="574.0" class="body" style="font-size: 8px;">派手さを残す</text>
-<text x="834.0" y="599.0" class="body" style="font-size: 8px;">情報の優先順位を守る</text>
+<g data-fit="text" data-box="834.0,521.0,482.0,198.0">
+<text x="834.0" y="537.0" class="h">Balance</text>
+<text x="834.0" y="574.0" class="body">派手さを残す</text>
+<text x="834.0" y="599.0" class="body">情報の優先順位を守る</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">EffectとBackgroundを別々に豪華化せず、画面全体の情報設計として調整する。</text>
 </svg>

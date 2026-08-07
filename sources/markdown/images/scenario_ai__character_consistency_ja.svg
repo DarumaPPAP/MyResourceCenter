@@ -13,38 +13,38 @@
 <path d="M 1100 635 H 1016" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="235" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="267" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98,281,378,156" transform="translate(287.00 359.00) scale(0.93000) translate(-142.90 -324.50)">
-<text x="98" y="297" class="h" style="font-size: 9.62773px;">Scenario Tool</text>
-<text x="98" y="334" class="body" style="font-size: 8px;">Scenario IDから本文取得</text>
-<text x="98" y="359" class="body" style="font-size: 8px;">登場Character抽出</text>
+<g data-fit="text" data-box="98,281,378,156">
+<text x="98" y="297" class="h">Scenario Tool</text>
+<text x="98" y="334" class="body">Scenario IDから本文取得</text>
+<text x="98" y="359" class="body">登場Character抽出</text>
 </g>
 <rect x="586" y="235" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="610" y="267" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="612,281,378,156" transform="translate(801.00 359.00) scale(0.93000) translate(-663.80 -324.50)">
-<text x="612" y="297" class="h" style="font-size: 9.62773px;">Confluence</text>
-<text x="612" y="334" class="body" style="font-size: 8px;">HTMLをBeautifulSoupで整理</text>
-<text x="612" y="359" class="body" style="font-size: 8px;">必要項目だけAI抽出</text>
+<g data-fit="text" data-box="612,281,378,156">
+<text x="612" y="297" class="h">Confluence</text>
+<text x="612" y="334" class="body">HTMLをBeautifulSoupで整理</text>
+<text x="612" y="359" class="body">必要項目だけAI抽出</text>
 </g>
 <rect x="1100" y="235" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="1124" y="267" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1126,281,378,156" transform="translate(1315.00 359.00) scale(0.93000) translate(-1161.01 -324.50)">
-<text x="1126" y="297" class="h" style="font-size: 9.62773px;">Compact JSON</text>
-<text x="1126" y="334" class="body" style="font-size: 8px;">名前 / 性格 / 好き等</text>
-<text x="1126" y="359" class="body" style="font-size: 8px;">不要な長文を除外</text>
+<g data-fit="text" data-box="1126,281,378,156">
+<text x="1126" y="297" class="h">Compact JSON</text>
+<text x="1126" y="334" class="body">名前 / 性格 / 好き等</text>
+<text x="1126" y="359" class="body">不要な長文を除外</text>
 </g>
 <rect x="1100" y="525" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="1124" y="557" class="eyebrow">STEP 04</text>
-<g data-fit="text" data-box="1126,571,378,156" transform="translate(1315.00 649.00) scale(0.93000) translate(-1165.79 -614.50)">
-<text x="1126" y="587" class="h" style="font-size: 9.62773px;">LLM Check</text>
-<text x="1126" y="624" class="body" style="font-size: 8px;">Scenarioと設定を比較</text>
-<text x="1126" y="649" class="body" style="font-size: 8px;">一致点 / 矛盾点を提示</text>
+<g data-fit="text" data-box="1126,571,378,156">
+<text x="1126" y="587" class="h">LLM Check</text>
+<text x="1126" y="624" class="body">Scenarioと設定を比較</text>
+<text x="1126" y="649" class="body">一致点 / 矛盾点を提示</text>
 </g>
 <rect x="586" y="525" width="430" height="220" rx="8" class="node" data-bounds="strict"></rect>
 <text x="610" y="557" class="eyebrow">STEP 05</text>
-<g data-fit="text" data-box="612,571,378,156" transform="translate(801.00 649.00) scale(0.93000) translate(-639.50 -614.50)">
-<text x="612" y="587" class="h" style="font-size: 9.62773px;">Writer</text>
-<text x="612" y="624" class="body" style="font-size: 8px;">結果を解釈</text>
-<text x="612" y="649" class="body" style="font-size: 8px;">最終判断は人間</text>
+<g data-fit="text" data-box="612,571,378,156">
+<text x="612" y="587" class="h">Writer</text>
+<text x="612" y="624" class="body">結果を解釈</text>
+<text x="612" y="649" class="body">最終判断は人間</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Promptへ入る量ではなく、Taskに必要なContextだけを選ぶことが品質・速度・Costに効く。</text>
 </svg>

@@ -11,28 +11,28 @@
 <path d="M 1033 435 H 1061" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,414.6666666666667,320" transform="translate(305.33 448.00) scale(0.93000) translate(-143.57 -356.50)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">What Went Well</text>
-<text x="98.0" y="341" class="body" style="font-size: 8px;">実際にshipping</text>
-<text x="98.0" y="366" class="body" style="font-size: 8px;">Live edit</text>
-<text x="98.0" y="391" class="body" style="font-size: 8px;">Node Graph双方向統合</text>
-<text x="98.0" y="416" class="body" style="font-size: 8px;">直接shader logicを書ける</text>
+<g data-fit="text" data-box="98.0,288,414.6666666666667,320">
+<text x="98.0" y="304" class="h">What Went Well</text>
+<text x="98.0" y="341" class="body">実際にshipping</text>
+<text x="98.0" y="366" class="body">Live edit</text>
+<text x="98.0" y="391" class="body">Node Graph双方向統合</text>
+<text x="98.0" y="416" class="body">直接shader logicを書ける</text>
 </g>
 <rect x="567" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="591" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320" transform="translate(800.00 448.00) scale(0.93000) translate(-668.72 -358.50)">
-<text x="592.6666666666667" y="304" class="h" style="font-size: 9.62773px;">Strongest Idea</text>
-<text x="592.6666666666667" y="361" class="metric" style="font-size: 12.5579px;">Component Replacement</text>
-<text x="592.6666666666667" y="395" class="body" style="font-size: 8px;">Modularity / Extensibility</text>
-<text x="592.6666666666667" y="420" class="body" style="font-size: 8px;">Game team固有実装をcoreから分離</text>
+<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320">
+<text x="592.6666666666667" y="304" class="h">Strongest Idea</text>
+<text x="592.6666666666667" y="361" class="metric">Component Replacement</text>
+<text x="592.6666666666667" y="395" class="body">Modularity / Extensibility</text>
+<text x="592.6666666666667" y="420" class="body">Game team固有実装をcoreから分離</text>
 </g>
 <rect x="1061" y="240" width="467" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1085" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320" transform="translate(1294.67 448.00) scale(0.93000) translate(-1142.47 -344.00)">
-<text x="1087.3333333333335" y="304" class="h" style="font-size: 9.62773px;">Trade-offs</text>
-<text x="1087.3333333333335" y="341" class="body" style="font-size: 8px;">Generated HLSLがverbose</text>
-<text x="1087.3333333333335" y="366" class="body" style="font-size: 8px;">Fake virtual callの限界</text>
-<text x="1087.3333333333335" y="391" class="body" style="font-size: 8px;">Auto interpolationの見えづらさ</text>
+<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320">
+<text x="1087.3333333333335" y="304" class="h">Trade-offs</text>
+<text x="1087.3333333333335" y="341" class="body">Generated HLSLがverbose</text>
+<text x="1087.3333333333335" y="366" class="body">Fake virtual callの限界</text>
+<text x="1087.3333333333335" y="391" class="body">Auto interpolationの見えづらさ</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">新しいshading modelより「composition・binding・toolingをlanguageで解く」ことがSeracの価値。</text>
 </svg>

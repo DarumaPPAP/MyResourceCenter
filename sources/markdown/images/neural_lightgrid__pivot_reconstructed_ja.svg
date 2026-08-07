@@ -13,34 +13,34 @@
 <path d="M 1168 655 H 1094 V 445 H 1020" class="edge" marker-end="url(#arr)"></path>
 <rect x="580" y="330" width="440" height="230" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="606" y="366" class="eyebrow">CORE</text>
-<g data-fit="text" data-box="606,374,388,168" transform="translate(800.00 458.00) scale(0.93000) translate(-653.34 -417.50)">
-<text x="606" y="390" class="h" style="font-size: 9.62773px;">失敗2</text>
-<text x="606" y="427" class="body" style="font-size: 8px;">Latent Space + Decoder</text>
-<text x="606" y="452" class="body" style="font-size: 8px;">Runtime costが大きすぎる</text>
+<g data-fit="text" data-box="606,374,388,168">
+<text x="606" y="390" class="h">失敗2</text>
+<text x="606" y="427" class="body">Latent Space + Decoder</text>
+<text x="606" y="452" class="body">Runtime costが大きすぎる</text>
 </g>
 <rect x="72" y="250" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="98,268,308,154" transform="translate(252.00 345.00) scale(0.93000) translate(-146.02 -311.50)">
-<text x="98" y="284" class="h" style="font-size: 9.62773px;">失敗1</text>
-<text x="98" y="321" class="body" style="font-size: 8px;">VoxelごとにRadiance MLP</text>
-<text x="98" y="346" class="body" style="font-size: 8px;">品質○ / 学習時間×</text>
+<g data-fit="text" data-box="98,268,308,154">
+<text x="98" y="284" class="h">失敗1</text>
+<text x="98" y="321" class="body">VoxelごとにRadiance MLP</text>
+<text x="98" y="346" class="body">品質○ / 学習時間×</text>
 </g>
 <rect x="1168" y="250" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="1194,268,308,154" transform="translate(1348.00 345.00) scale(0.93000) translate(-1230.63 -311.50)">
-<text x="1194" y="284" class="h" style="font-size: 9.62773px;">観察</text>
-<text x="1194" y="321" class="body" style="font-size: 8px;">Light Gridは低周波</text>
-<text x="1194" y="346" class="body" style="font-size: 8px;">Lookup回数も限定的</text>
+<g data-fit="text" data-box="1194,268,308,154">
+<text x="1194" y="284" class="h">観察</text>
+<text x="1194" y="321" class="body">Light Gridは低周波</text>
+<text x="1194" y="346" class="body">Lookup回数も限定的</text>
 </g>
 <rect x="72" y="560" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="98,578,308,154" transform="translate(252.00 655.00) scale(0.93000) translate(-139.72 -621.50)">
-<text x="98" y="594" class="h" style="font-size: 9.62773px;">Pivot</text>
-<text x="98" y="631" class="body" style="font-size: 8px;">Probe WeightだけML化</text>
-<text x="98" y="656" class="body" style="font-size: 8px;">Geometry-aware補間</text>
+<g data-fit="text" data-box="98,578,308,154">
+<text x="98" y="594" class="h">Pivot</text>
+<text x="98" y="631" class="body">Probe WeightだけML化</text>
+<text x="98" y="656" class="body">Geometry-aware補間</text>
 </g>
 <rect x="1168" y="560" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="1194,578,308,154" transform="translate(1348.00 655.00) scale(0.93000) translate(-1229.97 -621.50)">
-<text x="1194" y="594" class="h" style="font-size: 9.62773px;">成立</text>
-<text x="1194" y="631" class="body" style="font-size: 8px;">Tiny MLP + Cache</text>
-<text x="1194" y="656" class="body" style="font-size: 8px;">Production budget内</text>
+<g data-fit="text" data-box="1194,578,308,154">
+<text x="1194" y="594" class="h">成立</text>
+<text x="1194" y="631" class="body">Tiny MLP + Cache</text>
+<text x="1194" y="656" class="body">Production budget内</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">成功のポイント：MLへ任せる問題を『低次元・目的が明確・低頻度評価』まで縮めた。</text>
 </svg>

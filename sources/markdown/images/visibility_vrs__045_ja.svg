@@ -11,28 +11,28 @@
 <path d="M 1033 435 H 1061" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,414.6666666666667,320" transform="translate(305.33 448.00) scale(0.93000) translate(-170.08 -344.00)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">Forward</text>
-<text x="98.0" y="341" class="body" style="font-size: 8px;">• Rasterize + Material + Lighting</text>
-<text x="98.0" y="366" class="body" style="font-size: 8px;">• Tiny triangleで全部がQuad Overdraw</text>
-<text x="98.0" y="391" class="body" style="font-size: 8px;">• 実装は単純だが高密度Geometryに弱い</text>
+<g data-fit="text" data-box="98.0,288,414.6666666666667,320">
+<text x="98.0" y="304" class="h">Forward</text>
+<text x="98.0" y="341" class="body">• Rasterize + Material + Lighting</text>
+<text x="98.0" y="366" class="body">• Tiny triangleで全部がQuad Overdraw</text>
+<text x="98.0" y="391" class="body">• 実装は単純だが高密度Geometryに弱い</text>
 </g>
 <rect x="567" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="591" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320" transform="translate(800.00 448.00) scale(0.93000) translate(-665.21 -356.50)">
-<text x="592.6666666666667" y="304" class="h" style="font-size: 9.62773px;">Deferred</text>
-<text x="592.6666666666667" y="341" class="body" style="font-size: 8px;">• GBuffer Material</text>
-<text x="592.6666666666667" y="366" class="body" style="font-size: 8px;">• Fullscreen / Compute Lighting</text>
-<text x="592.6666666666667" y="391" class="body" style="font-size: 8px;">• Lightingは分離できるがMaterialはQuad</text>
-<text x="592.6666666666667" y="416" class="body" style="font-size: 8px;">Overdraw</text>
+<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320">
+<text x="592.6666666666667" y="304" class="h">Deferred</text>
+<text x="592.6666666666667" y="341" class="body">• GBuffer Material</text>
+<text x="592.6666666666667" y="366" class="body">• Fullscreen / Compute Lighting</text>
+<text x="592.6666666666667" y="391" class="body">• Lightingは分離できるがMaterialはQuad</text>
+<text x="592.6666666666667" y="416" class="body">Overdraw</text>
 </g>
 <rect x="1061" y="240" width="467" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1085" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320" transform="translate(1294.67 448.00) scale(0.93000) translate(-1171.76 -344.00)">
-<text x="1087.3333333333335" y="304" class="h" style="font-size: 9.62773px;">Visibility Buffer</text>
-<text x="1087.3333333333335" y="341" class="body" style="font-size: 8px;">• Primitive / Triangle IDのみRasterize</text>
-<text x="1087.3333333333335" y="366" class="body" style="font-size: 8px;">• Materialを後段screen-space評価</text>
-<text x="1087.3333333333335" y="391" class="body" style="font-size: 8px;">• Software VRSでMaterial + Lightingを減らせる</text>
+<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320">
+<text x="1087.3333333333335" y="304" class="h">Visibility Buffer</text>
+<text x="1087.3333333333335" y="341" class="body">• Primitive / Triangle IDのみRasterize</text>
+<text x="1087.3333333333335" y="366" class="body">• Materialを後段screen-space評価</text>
+<text x="1087.3333333333335" y="391" class="body">• Software VRSでMaterial + Lightingを減らせる</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">VBufferは固定費が増えるため、Large Triangle / Simple MaterialではForward/Deferredが勝つ場合もある。</text>
 </svg>

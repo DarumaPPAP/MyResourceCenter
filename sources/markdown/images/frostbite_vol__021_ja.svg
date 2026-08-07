@@ -12,33 +12,33 @@
 <path d="M 1157 435 H 1185" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,291.0,320" transform="translate(243.50 448.00) scale(0.93000) translate(-154.16 -331.50)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">1. Jitter</text>
-<text x="98.0" y="341" class="body" style="font-size: 8px;">Halton sequence</text>
-<text x="98.0" y="366" class="body" style="font-size: 8px;">View ray上のsample位置を変更</text>
+<g data-fit="text" data-box="98.0,288,291.0,320">
+<text x="98.0" y="304" class="h">1. Jitter</text>
+<text x="98.0" y="341" class="body">Halton sequence</text>
+<text x="98.0" y="366" class="body">View ray上のsample位置を変更</text>
 </g>
 <rect x="443" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="467" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="469.0,288,291.0,320" transform="translate(614.50 448.00) scale(0.93000) translate(-521.89 -344.00)">
-<text x="469.0" y="304" class="h" style="font-size: 9.62773px;">2. Current</text>
-<text x="469.0" y="341" class="body" style="font-size: 8px;">Material +</text>
-<text x="469.0" y="366" class="body" style="font-size: 8px;">Lightingを同じoffsetでsample</text>
-<text x="469.0" y="391" class="body" style="font-size: 8px;">1 sample/froxelのaliasを分散</text>
+<g data-fit="text" data-box="469.0,288,291.0,320">
+<text x="469.0" y="304" class="h">2. Current</text>
+<text x="469.0" y="341" class="body">Material +</text>
+<text x="469.0" y="366" class="body">Lightingを同じoffsetでsample</text>
+<text x="469.0" y="391" class="body">1 sample/froxelのaliasを分散</text>
 </g>
 <rect x="814" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="838" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="840.0,288,291.0,320" transform="translate(985.50 448.00) scale(0.93000) translate(-892.03 -331.50)">
-<text x="840.0" y="304" class="h" style="font-size: 9.62773px;">3. Reproject</text>
-<text x="840.0" y="341" class="body" style="font-size: 8px;">Previous scattering/extinction</text>
-<text x="840.0" y="366" class="body" style="font-size: 8px;">Previous frustum外はreject</text>
+<g data-fit="text" data-box="840.0,288,291.0,320">
+<text x="840.0" y="304" class="h">3. Reproject</text>
+<text x="840.0" y="341" class="body">Previous scattering/extinction</text>
+<text x="840.0" y="366" class="body">Previous frustum外はreject</text>
 </g>
 <rect x="1185" y="240" width="343" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1209" y="274" class="eyebrow">STEP 04</text>
-<g data-fit="text" data-box="1211.0,288,291.0,320" transform="translate(1356.50 448.00) scale(0.93000) translate(-1260.35 -344.00)">
-<text x="1211.0" y="304" class="h" style="font-size: 9.62773px;">4. EMA</text>
-<text x="1211.0" y="341" class="body" style="font-size: 8px;">Current contribution 約5%</text>
-<text x="1211.0" y="366" class="body" style="font-size: 8px;">Historyを強く利用</text>
-<text x="1211.0" y="391" class="body" style="font-size: 8px;">Animated volumeはtrail注意</text>
+<g data-fit="text" data-box="1211.0,288,291.0,320">
+<text x="1211.0" y="304" class="h">4. EMA</text>
+<text x="1211.0" y="341" class="body">Current contribution 約5%</text>
+<text x="1211.0" y="366" class="body">Historyを強く利用</text>
+<text x="1211.0" y="391" class="body">Animated volumeはtrail注意</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">品質の代償はhistory依存。Camera cut、animated fog/light、複数volume交差ではreprojection設計が重要。</text>
 </svg>

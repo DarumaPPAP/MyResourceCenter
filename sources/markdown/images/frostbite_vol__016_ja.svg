@@ -15,35 +15,35 @@
 <text x="1154" y="454" class="small">data</text>
 <rect x="72" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,286.5,238" transform="translate(241.25 483.00) scale(0.93000) translate(-135.30 -420.00)">
-<text x="98.0" y="380" class="h" style="font-size: 9.62773px;">Volume Sources</text>
-<text x="98.0" y="417" class="body" style="font-size: 8px;">Height / Depth Fog</text>
-<text x="98.0" y="442" class="body" style="font-size: 8px;">Local Fog / Particle</text>
-<text x="98.0" y="467" class="body" style="font-size: 8px;">Density Texture</text>
+<g data-fit="text" data-box="98.0,364,286.5,238">
+<text x="98.0" y="380" class="h">Volume Sources</text>
+<text x="98.0" y="417" class="body">Height / Depth Fog</text>
+<text x="98.0" y="442" class="body">Local Fog / Particle</text>
+<text x="98.0" y="467" class="body">Density Texture</text>
 </g>
 <rect x="444" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="466" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="470.5,364,286.5,238" transform="translate(613.75 483.00) scale(0.93000) translate(-520.20 -420.00)">
-<text x="470.5" y="380" class="h" style="font-size: 9.62773px;">V-BufferへVoxelize</text>
-<text x="470.5" y="417" class="body" style="font-size: 8px;">Scattering RGB + Extinction</text>
-<text x="470.5" y="442" class="body" style="font-size: 8px;">Emissive RGB + Phase g</text>
-<text x="470.5" y="467" class="body" style="font-size: 8px;">RGBA16F × 2</text>
+<g data-fit="text" data-box="470.5,364,286.5,238">
+<text x="470.5" y="380" class="h">V-BufferへVoxelize</text>
+<text x="470.5" y="417" class="body">Scattering RGB + Extinction</text>
+<text x="470.5" y="442" class="body">Emissive RGB + Phase g</text>
+<text x="470.5" y="467" class="body">RGBA16F × 2</text>
 </g>
 <rect x="817" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="839" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="843.0,364,286.5,238" transform="translate(986.25 483.00) scale(0.93000) translate(-884.14 -420.00)">
-<text x="843.0" y="380" class="h" style="font-size: 9.62773px;">Froxel Lighting</text>
-<text x="843.0" y="417" class="body" style="font-size: 8px;">Indirect SH / Sun</text>
-<text x="843.0" y="442" class="body" style="font-size: 8px;">Local Lights / Shadows</text>
-<text x="843.0" y="467" class="body" style="font-size: 8px;">1 sample / froxel</text>
+<g data-fit="text" data-box="843.0,364,286.5,238">
+<text x="843.0" y="380" class="h">Froxel Lighting</text>
+<text x="843.0" y="417" class="body">Indirect SH / Sun</text>
+<text x="843.0" y="442" class="body">Local Lights / Shadows</text>
+<text x="843.0" y="467" class="body">1 sample / froxel</text>
 </g>
 <rect x="1190" y="320" width="338" height="300" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1212" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1215.5,364,286.5,238" transform="translate(1358.75 483.00) scale(0.93000) translate(-1256.01 -420.00)">
-<text x="1215.5" y="380" class="h" style="font-size: 9.62773px;">Integration</text>
-<text x="1215.5" y="417" class="body" style="font-size: 8px;">Temporal Reprojection</text>
-<text x="1215.5" y="442" class="body" style="font-size: 8px;">Analytic Transmittance</text>
-<text x="1215.5" y="467" class="body" style="font-size: 8px;">Scene ColorへApply</text>
+<g data-fit="text" data-box="1215.5,364,286.5,238">
+<text x="1215.5" y="380" class="h">Integration</text>
+<text x="1215.5" y="417" class="body">Temporal Reprojection</text>
+<text x="1215.5" y="442" class="body">Analytic Transmittance</text>
+<text x="1215.5" y="467" class="body">Scene ColorへApply</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Fog・Particle・Local Volumeを別systemにせず、同じextinction/scattering表現へ集約する。</text>
 </svg>

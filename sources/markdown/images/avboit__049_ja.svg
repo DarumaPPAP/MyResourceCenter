@@ -11,30 +11,30 @@
 <path d="M 1033 435 H 1061" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,414.6666666666667,320" transform="translate(305.33 448.00) scale(0.93000) translate(-164.03 -371.00)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">1. Depth Slice</text>
-<text x="98.0" y="361" class="metric" style="font-size: 12.5579px;">128 / 1024 slices</text>
-<text x="98.0" y="395" class="body" style="font-size: 8px;">Near側の精度を優先</text>
-<text x="98.0" y="420" class="body" style="font-size: 8px;">Log系分布でFarまで拡張</text>
-<text x="98.0" y="445" class="body" style="font-size: 8px;">Far plane / Linearization factorを調整</text>
+<g data-fit="text" data-box="98.0,288,414.6666666666667,320">
+<text x="98.0" y="304" class="h">1. Depth Slice</text>
+<text x="98.0" y="361" class="metric">128 / 1024 slices</text>
+<text x="98.0" y="395" class="body">Near側の精度を優先</text>
+<text x="98.0" y="420" class="body">Log系分布でFarまで拡張</text>
+<text x="98.0" y="445" class="body">Far plane / Linearization factorを調整</text>
 </g>
 <rect x="567" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="591" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320" transform="translate(800.00 448.00) scale(0.93000) translate(-661.35 -356.50)">
-<text x="592.6666666666667" y="304" class="h" style="font-size: 9.62773px;">2. Extinction Splat</text>
-<text x="592.6666666666667" y="341" class="body" style="font-size: 8px;">alpha → -log(1-alpha)</text>
-<text x="592.6666666666667" y="366" class="body" style="font-size: 8px;">U32 atomic / Packed U8</text>
-<text x="592.6666666666667" y="391" class="body" style="font-size: 8px;">RGB 10|10|10も単一atomic</text>
-<text x="592.6666666666667" y="416" class="body" style="font-size: 8px;">透明fragmentを低解像度volumeへ蓄積</text>
+<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320">
+<text x="592.6666666666667" y="304" class="h">2. Extinction Splat</text>
+<text x="592.6666666666667" y="341" class="body">alpha → -log(1-alpha)</text>
+<text x="592.6666666666667" y="366" class="body">U32 atomic / Packed U8</text>
+<text x="592.6666666666667" y="391" class="body">RGB 10|10|10も単一atomic</text>
+<text x="592.6666666666667" y="416" class="body">透明fragmentを低解像度volumeへ蓄積</text>
 </g>
 <rect x="1061" y="240" width="467" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1085" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320" transform="translate(1294.67 448.00) scale(0.93000) translate(-1146.46 -371.00)">
-<text x="1087.3333333333335" y="304" class="h" style="font-size: 9.62773px;">3. Robustness</text>
-<text x="1087.3333333333335" y="361" class="metric" style="font-size: 12.5579px;">Overflow-Min</text>
-<text x="1087.3333333333335" y="395" class="body" style="font-size: 8px;">最初の飽和depthを記録</text>
-<text x="1087.3333333333335" y="420" class="body" style="font-size: 8px;">以後の積分をearly stop</text>
-<text x="1087.3333333333335" y="445" class="body" style="font-size: 8px;">Complexity / Shiftに強い局所表現</text>
+<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320">
+<text x="1087.3333333333335" y="304" class="h">3. Robustness</text>
+<text x="1087.3333333333335" y="361" class="metric">Overflow-Min</text>
+<text x="1087.3333333333335" y="395" class="body">最初の飽和depthを記録</text>
+<text x="1087.3333333333335" y="420" class="body">以後の積分をearly stop</text>
+<text x="1087.3333333333335" y="445" class="body">Complexity / Shiftに強い局所表現</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">ポイント：透明度を直接blendせず、depth方向のtransmittance functionをvoxel化して扱う。</text>
 </svg>

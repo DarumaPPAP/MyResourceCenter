@@ -10,23 +10,23 @@
 <path d="M 786 435 H 814" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="714" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,662.0,320" transform="translate(429.00 448.00) scale(0.93000) translate(-130.23 -369.00)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">OFFLINE</text>
-<text x="98.0" y="341" class="body" style="font-size: 8px;">LOD0 Mesh</text>
-<text x="98.0" y="366" class="body" style="font-size: 8px;">Cluster分割</text>
-<text x="98.0" y="391" class="body" style="font-size: 8px;">高精度Assetは1種</text>
-<text x="98.0" y="416" class="body" style="font-size: 8px;">最大128 triangles</text>
-<text x="98.0" y="441" class="body" style="font-size: 8px;">Mesh Storage</text>
+<g data-fit="text" data-box="98.0,288,662.0,320">
+<text x="98.0" y="304" class="h">OFFLINE</text>
+<text x="98.0" y="341" class="body">LOD0 Mesh</text>
+<text x="98.0" y="366" class="body">Cluster分割</text>
+<text x="98.0" y="391" class="body">高精度Assetは1種</text>
+<text x="98.0" y="416" class="body">最大128 triangles</text>
+<text x="98.0" y="441" class="body">Mesh Storage</text>
 </g>
 <rect x="814" y="240" width="714" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="838" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="840.0,288,662.0,320" transform="translate(1171.00 448.00) scale(0.93000) translate(-876.67 -369.00)">
-<text x="840.0" y="304" class="h" style="font-size: 9.62773px;">RUNTIME</text>
-<text x="840.0" y="341" class="body" style="font-size: 8px;">Coarse Load</text>
-<text x="840.0" y="366" class="body" style="font-size: 8px;">GPU Culling</text>
-<text x="840.0" y="391" class="body" style="font-size: 8px;">LOD判定</text>
-<text x="840.0" y="416" class="body" style="font-size: 8px;">最粗Clusterから開始</text>
-<text x="840.0" y="441" class="body" style="font-size: 8px;">Instance / Cluster</text>
+<g data-fit="text" data-box="840.0,288,662.0,320">
+<text x="840.0" y="304" class="h">RUNTIME</text>
+<text x="840.0" y="341" class="body">Coarse Load</text>
+<text x="840.0" y="366" class="body">GPU Culling</text>
+<text x="840.0" y="391" class="body">LOD判定</text>
+<text x="840.0" y="416" class="body">最粗Clusterから開始</text>
+<text x="840.0" y="441" class="body">Instance / Cluster</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

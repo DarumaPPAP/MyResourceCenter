@@ -10,23 +10,23 @@
 <path d="M 786 435 H 814" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="714" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,662.0,320" transform="translate(429.00 448.00) scale(0.93000) translate(-154.08 -369.00)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">OFFLINE PRECOMPUTE</text>
-<text x="98.0" y="341" class="body" style="font-size: 8px;">Cluster + Weights</text>
-<text x="98.0" y="366" class="body" style="font-size: 8px;">Main Bone</text>
-<text x="98.0" y="391" class="body" style="font-size: 8px;">Vertex Weightを集計</text>
-<text x="98.0" y="416" class="body" style="font-size: 8px;">最大影響Boneを選択</text>
-<text x="98.0" y="441" class="body" style="font-size: 8px;">Conservative Bounds</text>
+<g data-fit="text" data-box="98.0,288,662.0,320">
+<text x="98.0" y="304" class="h">OFFLINE PRECOMPUTE</text>
+<text x="98.0" y="341" class="body">Cluster + Weights</text>
+<text x="98.0" y="366" class="body">Main Bone</text>
+<text x="98.0" y="391" class="body">Vertex Weightを集計</text>
+<text x="98.0" y="416" class="body">最大影響Boneを選択</text>
+<text x="98.0" y="441" class="body">Conservative Bounds</text>
 </g>
 <rect x="814" y="240" width="714" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="838" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="840.0,288,662.0,320" transform="translate(1171.00 448.00) scale(0.93000) translate(-900.91 -369.00)">
-<text x="840.0" y="304" class="h" style="font-size: 9.62773px;">RUNTIME</text>
-<text x="840.0" y="341" class="body" style="font-size: 8px;">Bone Transform</text>
-<text x="840.0" y="366" class="body" style="font-size: 8px;">BoundsをMesh Spaceへ変換</text>
-<text x="840.0" y="391" class="body" style="font-size: 8px;">CPU → GPU</text>
-<text x="840.0" y="416" class="body" style="font-size: 8px;">VertexごとのBounds再計算は不要</text>
-<text x="840.0" y="441" class="body" style="font-size: 8px;">Rasterization</text>
+<g data-fit="text" data-box="840.0,288,662.0,320">
+<text x="840.0" y="304" class="h">RUNTIME</text>
+<text x="840.0" y="341" class="body">Bone Transform</text>
+<text x="840.0" y="366" class="body">BoundsをMesh Spaceへ変換</text>
+<text x="840.0" y="391" class="body">CPU → GPU</text>
+<text x="840.0" y="416" class="body">VertexごとのBounds再計算は不要</text>
+<text x="840.0" y="441" class="body">Rasterization</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

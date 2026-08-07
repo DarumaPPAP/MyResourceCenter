@@ -15,31 +15,31 @@
 <text x="1154" y="454" class="small">data</text>
 <rect x="72" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,286.5,238" transform="translate(241.25 483.00) scale(0.93000) translate(-145.91 -407.50)">
-<text x="98.0" y="380" class="h" style="font-size: 9.62773px;">Extinction Volume</text>
-<text x="98.0" y="417" class="body" style="font-size: 8px;">Lower-resolution splat</text>
-<text x="98.0" y="442" class="body" style="font-size: 8px;">Linear SplatでZ/Z+1へ分配</text>
+<g data-fit="text" data-box="98.0,364,286.5,238">
+<text x="98.0" y="380" class="h">Extinction Volume</text>
+<text x="98.0" y="417" class="body">Lower-resolution splat</text>
+<text x="98.0" y="442" class="body">Linear SplatでZ/Z+1へ分配</text>
 </g>
 <rect x="444" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="466" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="470.5,364,286.5,238" transform="translate(613.75 483.00) scale(0.93000) translate(-530.09 -407.50)">
-<text x="470.5" y="380" class="h" style="font-size: 9.62773px;">Compute Integration</text>
-<text x="470.5" y="417" class="body" style="font-size: 8px;">Front-to-back scan</text>
-<text x="470.5" y="442" class="body" style="font-size: 8px;">Saturation / overflow depthで停止</text>
+<g data-fit="text" data-box="470.5,364,286.5,238">
+<text x="470.5" y="380" class="h">Compute Integration</text>
+<text x="470.5" y="417" class="body">Front-to-back scan</text>
+<text x="470.5" y="442" class="body">Saturation / overflow depthで停止</text>
 </g>
 <rect x="817" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="839" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="843.0,364,286.5,238" transform="translate(986.25 483.00) scale(0.93000) translate(-891.02 -407.50)">
-<text x="843.0" y="380" class="h" style="font-size: 9.62773px;">3D LUT</text>
-<text x="843.0" y="417" class="body" style="font-size: 8px;">Integrated extinctionを保持</text>
-<text x="843.0" y="442" class="body" style="font-size: 8px;">Surface depthでlookup</text>
+<g data-fit="text" data-box="843.0,364,286.5,238">
+<text x="843.0" y="380" class="h">3D LUT</text>
+<text x="843.0" y="417" class="body">Integrated extinctionを保持</text>
+<text x="843.0" y="442" class="body">Surface depthでlookup</text>
 </g>
 <rect x="1190" y="320" width="338" height="300" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1212" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1215.5,364,286.5,238" transform="translate(1358.75 483.00) scale(0.93000) translate(-1278.69 -407.50)">
-<text x="1215.5" y="380" class="h" style="font-size: 9.62773px;">Final Transparency</text>
-<text x="1215.5" y="417" class="body" style="font-size: 8px;">Opaque後に任意順序で描画</text>
-<text x="1215.5" y="442" class="body" style="font-size: 8px;">Backgroundとのocclusionをresolve</text>
+<g data-fit="text" data-box="1215.5,364,286.5,238">
+<text x="1215.5" y="380" class="h">Final Transparency</text>
+<text x="1215.5" y="417" class="body">Opaque後に任意順序で描画</text>
+<text x="1215.5" y="442" class="body">Backgroundとのocclusionをresolve</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">PS5 1080p / 17M overdraw例では、RGB Linear splatでも約0.95 ms。</text>
 </svg>

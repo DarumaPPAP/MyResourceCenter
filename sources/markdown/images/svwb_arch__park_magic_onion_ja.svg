@@ -12,27 +12,27 @@
 <path d="M 432 655 H 506 V 445 H 580" class="edge" marker-end="url(#arr)"></path>
 <rect x="580" y="330" width="440" height="230" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="606" y="366" class="eyebrow">CORE</text>
-<g data-fit="text" data-box="606,374,388,168" transform="translate(800.00 458.00) scale(0.93000) translate(-645.57 -417.50)">
-<text x="606" y="390" class="h" style="font-size: 9.62773px;">MagicOnion Park</text>
-<text x="606" y="427" class="body" style="font-size: 8px;">1 serverで複数Space</text>
-<text x="606" y="452" class="body" style="font-size: 8px;">Spaceごと並列処理</text>
+<g data-fit="text" data-box="606,374,388,168">
+<text x="606" y="390" class="h">MagicOnion Park</text>
+<text x="606" y="427" class="body">1 serverで複数Space</text>
+<text x="606" y="452" class="body">Spaceごと並列処理</text>
 </g>
 <rect x="72" y="250" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="98,268,308,154" transform="translate(252.00 345.00) scale(0.93000) translate(-136.45 -299.00)">
-<text x="98" y="284" class="h" style="font-size: 9.62773px;">Unity Client</text>
-<text x="98" y="321" class="body" style="font-size: 8px;">座標 / Actionを送受信</text>
+<g data-fit="text" data-box="98,268,308,154">
+<text x="98" y="284" class="h">Unity Client</text>
+<text x="98" y="321" class="body">座標 / Actionを送受信</text>
 </g>
 <rect x="1168" y="250" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="1194,268,308,154" transform="translate(1348.00 345.00) scale(0.93000) translate(-1230.67 -311.50)">
-<text x="1194" y="284" class="h" style="font-size: 9.62773px;">Relay</text>
-<text x="1194" y="321" class="body" style="font-size: 8px;">HTTPでBattleへ連携</text>
-<text x="1194" y="346" class="body" style="font-size: 8px;">Rule / 対戦者情報</text>
+<g data-fit="text" data-box="1194,268,308,154">
+<text x="1194" y="284" class="h">Relay</text>
+<text x="1194" y="321" class="body">HTTPでBattleへ連携</text>
+<text x="1194" y="346" class="body">Rule / 対戦者情報</text>
 </g>
 <rect x="72" y="560" width="360" height="190" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="98,578,308,154" transform="translate(252.00 655.00) scale(0.93000) translate(-130.23 -621.50)">
-<text x="98" y="594" class="h" style="font-size: 9.62773px;">Battle Server</text>
-<text x="98" y="631" class="body" style="font-size: 8px;">Battle処理を独立</text>
-<text x="98" y="656" class="body" style="font-size: 8px;">Park構成と同系統</text>
+<g data-fit="text" data-box="98,578,308,154">
+<text x="98" y="594" class="h">Battle Server</text>
+<text x="98" y="631" class="body">Battle処理を独立</text>
+<text x="98" y="656" class="body">Park構成と同系統</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Client / ServerをC#で揃え、Unityとの親和性と拡張性を優先した。</text>
 </svg>

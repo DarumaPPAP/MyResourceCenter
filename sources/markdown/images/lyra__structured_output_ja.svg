@@ -15,33 +15,33 @@
 <text x="1154" y="454" class="small">data</text>
 <rect x="72" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,286.5,238" transform="translate(241.25 483.00) scale(0.93000) translate(-134.61 -407.50)">
-<text x="98.0" y="380" class="h" style="font-size: 9.62773px;">GitHub PR</text>
-<text x="98.0" y="417" class="body" style="font-size: 8px;">diff / 周辺code / 設定</text>
-<text x="98.0" y="442" class="body" style="font-size: 8px;">/review で実行</text>
+<g data-fit="text" data-box="98.0,364,286.5,238">
+<text x="98.0" y="380" class="h">GitHub PR</text>
+<text x="98.0" y="417" class="body">diff / 周辺code / 設定</text>
+<text x="98.0" y="442" class="body">/review で実行</text>
 </g>
 <rect x="444" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="466" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="470.5,364,286.5,238" transform="translate(613.75 483.00) scale(0.93000) translate(-513.90 -447.00)">
-<text x="470.5" y="380" class="h" style="font-size: 9.62773px;">LLM Output</text>
-<text x="470.5" y="437" class="metric" style="font-size: 12.5579px;">JSON Schema</text>
-<text x="470.5" y="471" class="body" style="font-size: 8px;">file / line / title</text>
-<text x="470.5" y="496" class="body" style="font-size: 8px;">severity / problem</text>
-<text x="470.5" y="521" class="body" style="font-size: 8px;">recommendation</text>
+<g data-fit="text" data-box="470.5,364,286.5,238">
+<text x="470.5" y="380" class="h">LLM Output</text>
+<text x="470.5" y="437" class="metric">JSON Schema</text>
+<text x="470.5" y="471" class="body">file / line / title</text>
+<text x="470.5" y="496" class="body">severity / problem</text>
+<text x="470.5" y="521" class="body">recommendation</text>
 </g>
 <rect x="817" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="839" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="843.0,364,286.5,238" transform="translate(986.25 483.00) scale(0.93000) translate(-871.23 -407.50)">
-<text x="843.0" y="380" class="h" style="font-size: 9.62773px;">Application</text>
-<text x="843.0" y="417" class="body" style="font-size: 8px;">必須項目を検証</text>
-<text x="843.0" y="442" class="body" style="font-size: 8px;">Templateへ適用</text>
+<g data-fit="text" data-box="843.0,364,286.5,238">
+<text x="843.0" y="380" class="h">Application</text>
+<text x="843.0" y="417" class="body">必須項目を検証</text>
+<text x="843.0" y="442" class="body">Templateへ適用</text>
 </g>
 <rect x="1190" y="320" width="338" height="300" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1212" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1215.5,364,286.5,238" transform="translate(1358.75 483.00) scale(0.93000) translate(-1259.50 -407.50)">
-<text x="1215.5" y="380" class="h" style="font-size: 9.62773px;">GitHub Comment</text>
-<text x="1215.5" y="417" class="body" style="font-size: 8px;">表示形式を安定化</text>
-<text x="1215.5" y="442" class="body" style="font-size: 8px;">検索・集計・改善へ利用</text>
+<g data-fit="text" data-box="1215.5,364,286.5,238">
+<text x="1215.5" y="380" class="h">GitHub Comment</text>
+<text x="1215.5" y="417" class="body">表示形式を安定化</text>
+<text x="1215.5" y="442" class="body">検索・集計・改善へ利用</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">文章の揺れをPromptだけで抑えるのではなく、Data Structureを契約として固定する。</text>
 </svg>

@@ -12,33 +12,33 @@
 <path d="M 1157 435 H 1185" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,291.0,320" transform="translate(243.50 448.00) scale(0.93000) translate(-130.67 -344.00)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">One Window</text>
-<text x="98.0" y="341" class="body" style="font-size: 8px;">Object表示/非表示</text>
-<text x="98.0" y="366" class="body" style="font-size: 8px;">Material選択</text>
-<text x="98.0" y="391" class="body" style="font-size: 8px;">Output設定</text>
+<g data-fit="text" data-box="98.0,288,291.0,320">
+<text x="98.0" y="304" class="h">One Window</text>
+<text x="98.0" y="341" class="body">Object表示/非表示</text>
+<text x="98.0" y="366" class="body">Material選択</text>
+<text x="98.0" y="391" class="body">Output設定</text>
 </g>
 <rect x="443" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="467" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="469.0,288,291.0,320" transform="translate(614.50 448.00) scale(0.93000) translate(-510.12 -331.50)">
-<text x="469.0" y="304" class="h" style="font-size: 9.62773px;">Naming</text>
-<text x="469.0" y="341" class="body" style="font-size: 8px;">File tagで連番位置指定</text>
-<text x="469.0" y="366" class="body" style="font-size: 8px;">Take管理を簡略化</text>
+<g data-fit="text" data-box="469.0,288,291.0,320">
+<text x="469.0" y="304" class="h">Naming</text>
+<text x="469.0" y="341" class="body">File tagで連番位置指定</text>
+<text x="469.0" y="366" class="body">Take管理を簡略化</text>
 </g>
 <rect x="814" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="838" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="840.0,288,291.0,320" transform="translate(985.50 448.00) scale(0.93000) translate(-871.57 -344.00)">
-<text x="840.0" y="304" class="h" style="font-size: 9.62773px;">Formats</text>
-<text x="840.0" y="341" class="body" style="font-size: 8px;">PNG</text>
-<text x="840.0" y="366" class="body" style="font-size: 8px;">OpenEXR</text>
-<text x="840.0" y="391" class="body" style="font-size: 8px;">複数Compression</text>
+<g data-fit="text" data-box="840.0,288,291.0,320">
+<text x="840.0" y="304" class="h">Formats</text>
+<text x="840.0" y="341" class="body">PNG</text>
+<text x="840.0" y="366" class="body">OpenEXR</text>
+<text x="840.0" y="391" class="body">複数Compression</text>
 </g>
 <rect x="1185" y="240" width="343" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1209" y="274" class="eyebrow">STEP 04</text>
-<g data-fit="text" data-box="1211.0,288,291.0,320" transform="translate(1356.50 448.00) scale(0.93000) translate(-1266.56 -331.50)">
-<text x="1211.0" y="304" class="h" style="font-size: 9.62773px;">Pre-Simulation</text>
-<text x="1211.0" y="341" class="body" style="font-size: 8px;">Capture前に事前Simulation</text>
-<text x="1211.0" y="366" class="body" style="font-size: 8px;">開始Frameに依存しない状態へ</text>
+<g data-fit="text" data-box="1211.0,288,291.0,320">
+<text x="1211.0" y="304" class="h">Pre-Simulation</text>
+<text x="1211.0" y="341" class="body">Capture前に事前Simulation</text>
+<text x="1211.0" y="366" class="body">開始Frameに依存しない状態へ</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">映像制作では「同じSceneを同じ状態で何度でも撮れる」こと自体が品質基盤になる。</text>
 </svg>

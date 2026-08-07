@@ -15,31 +15,31 @@
 <text x="1154" y="454" class="small">data</text>
 <rect x="72" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,286.5,238" transform="translate(241.25 483.00) scale(0.93000) translate(-123.56 -395.00)">
-<text x="98.0" y="380" class="h" style="font-size: 9.62773px;">Base</text>
-<text x="98.0" y="417" class="body" style="font-size: 8px;">通常Color素材</text>
+<g data-fit="text" data-box="98.0,364,286.5,238">
+<text x="98.0" y="380" class="h">Base</text>
+<text x="98.0" y="417" class="body">通常Color素材</text>
 </g>
 <rect x="444" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="466" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="470.5,364,286.5,238" transform="translate(613.75 483.00) scale(0.93000) translate(-505.01 -420.00)">
-<text x="470.5" y="380" class="h" style="font-size: 9.62773px;">Geometry Data</text>
-<text x="470.5" y="417" class="body" style="font-size: 8px;">Depth</text>
-<text x="470.5" y="442" class="body" style="font-size: 8px;">Normal</text>
-<text x="470.5" y="467" class="body" style="font-size: 8px;">Outline</text>
+<g data-fit="text" data-box="470.5,364,286.5,238">
+<text x="470.5" y="380" class="h">Geometry Data</text>
+<text x="470.5" y="417" class="body">Depth</text>
+<text x="470.5" y="442" class="body">Normal</text>
+<text x="470.5" y="467" class="body">Outline</text>
 </g>
 <rect x="817" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="839" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="843.0,364,286.5,238" transform="translate(986.25 483.00) scale(0.93000) translate(-883.29 -407.50)">
-<text x="843.0" y="380" class="h" style="font-size: 9.62773px;">Selection</text>
-<text x="843.0" y="417" class="body" style="font-size: 8px;">Object / Material Mask</text>
-<text x="843.0" y="442" class="body" style="font-size: 8px;">Colorで識別</text>
+<g data-fit="text" data-box="843.0,364,286.5,238">
+<text x="843.0" y="380" class="h">Selection</text>
+<text x="843.0" y="417" class="body">Object / Material Mask</text>
+<text x="843.0" y="442" class="body">Colorで識別</text>
 </g>
 <rect x="1190" y="320" width="338" height="300" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1212" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1215.5,364,286.5,238" transform="translate(1358.75 483.00) scale(0.93000) translate(-1241.96 -407.50)">
-<text x="1215.5" y="380" class="h" style="font-size: 9.62773px;">Lighting</text>
-<text x="1215.5" y="417" class="body" style="font-size: 8px;">Shade（白）</text>
-<text x="1215.5" y="442" class="body" style="font-size: 8px;">Shadow（黒）</text>
+<g data-fit="text" data-box="1215.5,364,286.5,238">
+<text x="1215.5" y="380" class="h">Lighting</text>
+<text x="1215.5" y="417" class="body">Shade（白）</text>
+<text x="1215.5" y="442" class="body">Shadow（黒）</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Depth ZmaxやMask色、Outlineを含めるか等をOutput設定から制御する。</text>
 </svg>

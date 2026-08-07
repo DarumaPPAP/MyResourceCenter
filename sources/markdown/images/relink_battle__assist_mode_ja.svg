@@ -8,27 +8,27 @@
 <text x="72" y="100" class="title" data-bounds="strict">Endless Ragnarok — Assist ModeとAI再利用</text>
 <text x="72" y="154" class="sub" data-bounds="strict">Situationに応じてInputを代行する仕組みを、遊びやすさ・AI・Automated Testへ再利用する</text>
 <rect x="520.0" y="225" width="560" height="125" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="546.0,243,508,89" transform="translate(800.00 287.50) scale(0.93000) translate(-580.46 -287.00)">
-<text x="546.0" y="259" class="h" style="font-size: 9.18498px;">Assist</text>
-<text x="546.0" y="296" class="body" style="font-size: 8px;">移動 + 任意Attack</text>
-<text x="546.0" y="321" class="body" style="font-size: 8px;">Skill / Dodgeを支援</text>
+<g data-fit="text" data-box="546.0,243,508,89">
+<text x="546.0" y="259" class="h">Assist</text>
+<text x="546.0" y="296" class="body">移動 + 任意Attack</text>
+<text x="546.0" y="321" class="body">Skill / Dodgeを支援</text>
 </g>
 <path d="M 800 366 V 400" class="edge" marker-end="url(#arr)"></path>
 <polygon points="800,410 1010.0,480 800,550 590.0,480" fill="#2b211a" stroke="#ff8a3d" stroke-width="3" data-bounds="strict"></polygon>
 <text x="800" y="468" class="h" text-anchor="middle" data-bounds="strict">Full Assist</text>
 <path d="M 800 566 V 600" class="edge" marker-end="url(#arr)"></path>
 <rect x="520.0" y="610" width="560" height="125" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="546.0,628,508,89" transform="translate(800.00 672.50) scale(0.93000) translate(-591.13 -672.00)">
-<text x="546.0" y="644" class="h" style="font-size: 9.18498px;">Shared Logic</text>
-<text x="546.0" y="681" class="body" style="font-size: 8px;">Companion AIと基盤共有</text>
-<text x="546.0" y="706" class="body" style="font-size: 8px;">Character FSMで多様性</text>
+<g data-fit="text" data-box="546.0,628,508,89">
+<text x="546.0" y="644" class="h">Shared Logic</text>
+<text x="546.0" y="681" class="body">Companion AIと基盤共有</text>
+<text x="546.0" y="706" class="body">Character FSMで多様性</text>
 </g>
 <path d="M 800 751 V 785" class="edge" marker-end="url(#arr)"></path>
 <rect x="520.00" y="795.00" width="560.00" height="101.00" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="546.0,813,508,89" transform="translate(800.00 857.50) scale(0.93000) translate(-589.57 -857.00)">
-<text x="546.0" y="829" class="h" style="font-size: 9.18498px;">Development</text>
-<text x="546.0" y="866" class="body" style="font-size: 8px;">Auto-play Testへ再利用</text>
-<text x="546.0" y="891" class="body" style="font-size: 8px;">AI bugを可視化しやすい</text>
+<g data-fit="text" data-box="546.0,813,508,89" transform="translate(800.00 848.50) scale(0.96000) translate(-638.58 -851.50)">
+<text x="546.0" y="829" class="h">Development</text>
+<text x="546.0" y="866" class="body">Auto-play Testへ再利用</text>
+<text x="546.0" y="891" class="body">AI bugを可視化しやすい</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Accessibility機能を孤立させず、TestabilityとAI品質にも効く共通Input Layerとして使う。</text>
 </svg>

@@ -8,25 +8,25 @@
 <text x="72" y="100" class="title" data-bounds="strict">Adaptive Sampling Groups — Lightingだけを共有する</text>
 <text x="72" y="154" class="sub" data-bounds="strict">sample costの80〜85%を占めるLightingをFull / Half / Quarter rateへ段階化し、Density integrationはper-pixel維持</text>
 <rect x="72" y="290" width="464" height="350" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="98.0,308,412.0,314" transform="translate(304.00 465.00) scale(0.93000) translate(-158.09 -364.00)">
-<text x="98.0" y="324" class="h" style="font-size: 9.62773px;">Full Rate</text>
-<text x="98.0" y="361" class="body" style="font-size: 8px;">• Camera近傍 / 低transmittance前</text>
-<text x="98.0" y="386" class="body" style="font-size: 8px;">• per-pixel lighting</text>
-<text x="98.0" y="411" class="body" style="font-size: 8px;">• 最も高品質</text>
+<g data-fit="text" data-box="98.0,308,412.0,314">
+<text x="98.0" y="324" class="h">Full Rate</text>
+<text x="98.0" y="361" class="body">• Camera近傍 / 低transmittance前</text>
+<text x="98.0" y="386" class="body">• per-pixel lighting</text>
+<text x="98.0" y="411" class="body">• 最も高品質</text>
 </g>
 <rect x="568" y="290" width="464" height="350" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="594.0,308,412.0,314" transform="translate(800.00 465.00) scale(0.93000) translate(-645.42 -364.00)">
-<text x="594.0" y="324" class="h" style="font-size: 9.62773px;">Half / Quarter</text>
-<text x="594.0" y="361" class="body" style="font-size: 8px;">• Volume内部でrateを低下</text>
-<text x="594.0" y="386" class="body" style="font-size: 8px;">• Group sampleをLDSへ保存</text>
-<text x="594.0" y="411" class="body" style="font-size: 8px;">• Blue Noiseでper-pixel補間</text>
+<g data-fit="text" data-box="594.0,308,412.0,314">
+<text x="594.0" y="324" class="h">Half / Quarter</text>
+<text x="594.0" y="361" class="body">• Volume内部でrateを低下</text>
+<text x="594.0" y="386" class="body">• Group sampleをLDSへ保存</text>
+<text x="594.0" y="411" class="body">• Blue Noiseでper-pixel補間</text>
 </g>
 <rect x="1064" y="290" width="464" height="350" rx="8" class="focal" data-bounds="strict"></rect>
-<g data-fit="text" data-box="1090.0,308,412.0,314" transform="translate(1296.00 465.00) scale(0.93000) translate(-1165.81 -364.00)">
-<text x="1090.0" y="324" class="h" style="font-size: 9.62773px;">効果</text>
-<text x="1090.0" y="361" class="body" style="font-size: 8px;">• Dense Smokeで最大約50% saving</text>
-<text x="1090.0" y="386" class="body" style="font-size: 8px;">• Series S low mipでMemory 80〜85%削減</text>
-<text x="1090.0" y="411" class="body" style="font-size: 8px;">• TAA用noise characteristicを維持</text>
+<g data-fit="text" data-box="1090.0,308,412.0,314">
+<text x="1090.0" y="324" class="h">効果</text>
+<text x="1090.0" y="361" class="body">• Dense Smokeで最大約50% saving</text>
+<text x="1090.0" y="386" class="body">• Series S low mipでMemory 80〜85%削減</text>
+<text x="1090.0" y="411" class="body">• TAA用noise characteristicを維持</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">単純half-res renderingはblock artifact / TAA ghostingで不採用。『Lightingだけ共有』が品質と性能の妥協点。</text>
 </svg>

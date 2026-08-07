@@ -11,29 +11,29 @@
 <path d="M 1033 435 H 1061" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,414.6666666666667,320" transform="translate(305.33 448.00) scale(0.93000) translate(-133.29 -371.00)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">Volume Layout</text>
-<text x="98.0" y="361" class="metric" style="font-size: 12.5579px;">5 cascades</text>
-<text x="98.0" y="395" class="body" style="font-size: 8px;">各16×16×8</text>
-<text x="98.0" y="420" class="body" style="font-size: 8px;">Spacing 2m → 32m</text>
-<text x="98.0" y="445" class="body" style="font-size: 8px;">Coverage 約512m</text>
+<g data-fit="text" data-box="98.0,288,414.6666666666667,320">
+<text x="98.0" y="304" class="h">Volume Layout</text>
+<text x="98.0" y="361" class="metric">5 cascades</text>
+<text x="98.0" y="395" class="body">各16×16×8</text>
+<text x="98.0" y="420" class="body">Spacing 2m → 32m</text>
+<text x="98.0" y="445" class="body">Coverage 約512m</text>
 </g>
 <rect x="567" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="591" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320" transform="translate(800.00 448.00) scale(0.93000) translate(-639.75 -358.50)">
-<text x="592.6666666666667" y="304" class="h" style="font-size: 9.62773px;">Probe Storage</text>
-<text x="592.6666666666667" y="361" class="metric" style="font-size: 12.5579px;">約73 MB</text>
-<text x="592.6666666666667" y="395" class="body" style="font-size: 8px;">GBuffer / Depth / Visibility</text>
-<text x="592.6666666666667" y="420" class="body" style="font-size: 8px;">Radiance / Irradiance atlas</text>
+<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320">
+<text x="592.6666666666667" y="304" class="h">Probe Storage</text>
+<text x="592.6666666666667" y="361" class="metric">約73 MB</text>
+<text x="592.6666666666667" y="395" class="body">GBuffer / Depth / Visibility</text>
+<text x="592.6666666666667" y="420" class="body">Radiance / Irradiance atlas</text>
 </g>
 <rect x="1061" y="240" width="467" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1085" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320" transform="translate(1294.67 448.00) scale(0.93000) translate(-1139.65 -371.00)">
-<text x="1087.3333333333335" y="304" class="h" style="font-size: 9.62773px;">Update Budget</text>
-<text x="1087.3333333333335" y="361" class="metric" style="font-size: 12.5579px;">512 / 1024 probes</text>
-<text x="1087.3333333333335" y="395" class="body" style="font-size: 8px;">New: quarter-res full update</text>
-<text x="1087.3333333333335" y="420" class="body" style="font-size: 8px;">Round-robin: full update</text>
-<text x="1087.3333333333335" y="445" class="body" style="font-size: 8px;">残り: relight + convolution</text>
+<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320">
+<text x="1087.3333333333335" y="304" class="h">Update Budget</text>
+<text x="1087.3333333333335" y="361" class="metric">512 / 1024 probes</text>
+<text x="1087.3333333333335" y="395" class="body">New: quarter-res full update</text>
+<text x="1087.3333333333335" y="420" class="body">Round-robin: full update</text>
+<text x="1087.3333333333335" y="445" class="body">残り: relight + convolution</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Probe GBufferをcacheすることで、light変化時にrayを再traceせずlightingだけ更新できる。</text>
 </svg>

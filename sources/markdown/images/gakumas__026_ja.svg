@@ -11,27 +11,27 @@
 <path d="M 1033 435 H 1061" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,414.6666666666667,320" transform="translate(305.33 448.00) scale(0.93000) translate(-147.19 -344.00)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">Background Deferred</text>
-<text x="98.0" y="341" class="body" style="font-size: 8px;">GBuffer0〜4</text>
-<text x="98.0" y="366" class="body" style="font-size: 8px;">Baked GIもGBuffer4へ</text>
-<text x="98.0" y="391" class="body" style="font-size: 8px;">PBR Decalを直接反映</text>
+<g data-fit="text" data-box="98.0,288,414.6666666666667,320">
+<text x="98.0" y="304" class="h">Background Deferred</text>
+<text x="98.0" y="341" class="body">GBuffer0〜4</text>
+<text x="98.0" y="366" class="body">Baked GIもGBuffer4へ</text>
+<text x="98.0" y="391" class="body">PBR Decalを直接反映</text>
 </g>
 <rect x="567" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="591" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320" transform="translate(800.00 448.00) scale(0.93000) translate(-654.07 -344.00)">
-<text x="592.6666666666667" y="304" class="h" style="font-size: 9.62773px;">Shared Buffers</text>
-<text x="592.6666666666667" y="341" class="body" style="font-size: 8px;">GBuffer2: Motion/Depth/MaterialID</text>
-<text x="592.6666666666667" y="366" class="body" style="font-size: 8px;">GBuffer4: Emission / GI</text>
-<text x="592.6666666666667" y="391" class="body" style="font-size: 8px;">Memoryless attachmentも活用</text>
+<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320">
+<text x="592.6666666666667" y="304" class="h">Shared Buffers</text>
+<text x="592.6666666666667" y="341" class="body">GBuffer2: Motion/Depth/MaterialID</text>
+<text x="592.6666666666667" y="366" class="body">GBuffer4: Emission / GI</text>
+<text x="592.6666666666667" y="391" class="body">Memoryless attachmentも活用</text>
 </g>
 <rect x="1061" y="240" width="467" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1085" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320" transform="translate(1294.67 448.00) scale(0.93000) translate(-1131.13 -344.00)">
-<text x="1087.3333333333335" y="304" class="h" style="font-size: 9.62773px;">Character Forward</text>
-<text x="1087.3333333333335" y="341" class="body" style="font-size: 8px;">必要Lightだけ評価</text>
-<text x="1087.3333333333335" y="366" class="body" style="font-size: 8px;">既存GBufferを再利用</text>
-<text x="1087.3333333333335" y="391" class="body" style="font-size: 8px;">高品質character shading</text>
+<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320">
+<text x="1087.3333333333335" y="304" class="h">Character Forward</text>
+<text x="1087.3333333333335" y="341" class="body">必要Lightだけ評価</text>
+<text x="1087.3333333333335" y="366" class="body">既存GBufferを再利用</text>
+<text x="1087.3333333333335" y="391" class="body">高品質character shading</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Mobileではattachment bit budget・SubPass cost・tile memoryを実機で測って分割を決める。</text>
 </svg>

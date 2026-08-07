@@ -13,27 +13,27 @@
 <text x="1030" y="454" class="small">data</text>
 <rect x="72" y="320" width="463" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,410.6666666666667,238" transform="translate(303.33 483.00) scale(0.93000) translate(-169.14 -420.00)">
-<text x="98.0" y="380" class="h" style="font-size: 9.62773px;">Sparse Pixel — 約6.25%</text>
-<text x="98.0" y="417" class="body" style="font-size: 8px;">• 通常のfull indirect Path Trace</text>
-<text x="98.0" y="442" class="body" style="font-size: 8px;">• first-hit以降のradianceをCacheへinject</text>
-<text x="98.0" y="467" class="body" style="font-size: 8px;">• 高価だがGround Truthに近いseed</text>
+<g data-fit="text" data-box="98.0,364,410.6666666666667,238">
+<text x="98.0" y="380" class="h">Sparse Pixel — 約6.25%</text>
+<text x="98.0" y="417" class="body">• 通常のfull indirect Path Trace</text>
+<text x="98.0" y="442" class="body">• first-hit以降のradianceをCacheへinject</text>
+<text x="98.0" y="467" class="body">• 高価だがGround Truthに近いseed</text>
 </g>
 <rect x="569" y="320" width="463" height="300" rx="8" class="node" data-bounds="strict"></rect>
 <text x="591" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="594.6666666666667,364,410.6666666666667,238" transform="translate(800.00 483.00) scale(0.93000) translate(-653.25 -420.00)">
-<text x="594.6666666666667" y="380" class="h" style="font-size: 9.62773px;">Shared Cache</text>
-<text x="594.6666666666667" y="417" class="body" style="font-size: 8px;">• Multi-scale voxel hierarchy</text>
-<text x="594.6666666666667" y="442" class="body" style="font-size: 8px;">• Position + Directionでhash</text>
-<text x="594.6666666666667" y="467" class="body" style="font-size: 8px;">• Fine miss時はCoarseへfallback</text>
+<g data-fit="text" data-box="594.6666666666667,364,410.6666666666667,238">
+<text x="594.6666666666667" y="380" class="h">Shared Cache</text>
+<text x="594.6666666666667" y="417" class="body">• Multi-scale voxel hierarchy</text>
+<text x="594.6666666666667" y="442" class="body">• Position + Directionでhash</text>
+<text x="594.6666666666667" y="467" class="body">• Fine miss時はCoarseへfallback</text>
 </g>
 <rect x="1065" y="320" width="463" height="300" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1087" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1091.3333333333335,364,410.6666666666667,238" transform="translate(1296.67 483.00) scale(0.93000) translate(-1156.61 -420.00)">
-<text x="1091.3333333333335" y="380" class="h" style="font-size: 9.62773px;">Reconstruction Pixel — 残り</text>
-<text x="1091.3333333333335" y="417" class="body" style="font-size: 8px;">• first indirect rayだけtrace</text>
-<text x="1091.3333333333335" y="442" class="body" style="font-size: 8px;">• hit位置からCache lookup</text>
-<text x="1091.3333333333335" y="467" class="body" style="font-size: 8px;">• path tailをSparse pixelから借りる</text>
+<g data-fit="text" data-box="1091.3333333333335,364,410.6666666666667,238">
+<text x="1091.3333333333335" y="380" class="h">Reconstruction Pixel — 残り</text>
+<text x="1091.3333333333335" y="417" class="body">• first indirect rayだけtrace</text>
+<text x="1091.3333333333335" y="442" class="body">• hit位置からCache lookup</text>
+<text x="1091.3333333333335" y="467" class="body">• path tailをSparse pixelから借りる</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">固定path budgetをspecular importance等に再配分し、scene/view依存でpath数が暴れないようrenormalizeする。</text>
 </svg>

@@ -12,30 +12,30 @@
 <path d="M 1157 435 H 1185" class="edge" marker-end="url(#arr)"></path>
 <rect x="72" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,291.0,320" transform="translate(243.50 448.00) scale(0.93000) translate(-137.13 -331.50)">
-<text x="98.0" y="304" class="h" style="font-size: 9.62773px;">Forward</text>
-<text x="98.0" y="341" class="body" style="font-size: 8px;">Matrix × Vector + Bias</text>
-<text x="98.0" y="366" class="body" style="font-size: 8px;">Activationで非線形化</text>
+<g data-fit="text" data-box="98.0,288,291.0,320">
+<text x="98.0" y="304" class="h">Forward</text>
+<text x="98.0" y="341" class="body">Matrix × Vector + Bias</text>
+<text x="98.0" y="366" class="body">Activationで非線形化</text>
 </g>
 <rect x="443" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="467" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="469.0,288,291.0,320" transform="translate(614.50 448.00) scale(0.93000) translate(-509.00 -319.00)">
-<text x="469.0" y="304" class="h" style="font-size: 9.62773px;">Reference</text>
-<text x="469.0" y="341" class="body" style="font-size: 8px;">推論結果と正解を比較</text>
+<g data-fit="text" data-box="469.0,288,291.0,320">
+<text x="469.0" y="304" class="h">Reference</text>
+<text x="469.0" y="341" class="body">推論結果と正解を比較</text>
 </g>
 <rect x="814" y="240" width="343" height="390" rx="8" class="node" data-bounds="strict"></rect>
 <text x="838" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="840.0,288,291.0,320" transform="translate(985.50 448.00) scale(0.93000) translate(-896.79 -331.50)">
-<text x="840.0" y="304" class="h" style="font-size: 9.62773px;">Backward</text>
-<text x="840.0" y="341" class="body" style="font-size: 8px;">Chain Rule</text>
-<text x="840.0" y="366" class="body" style="font-size: 8px;">Weight / Bias / Neuron Gradient</text>
+<g data-fit="text" data-box="840.0,288,291.0,320">
+<text x="840.0" y="304" class="h">Backward</text>
+<text x="840.0" y="341" class="body">Chain Rule</text>
+<text x="840.0" y="366" class="body">Weight / Bias / Neuron Gradient</text>
 </g>
 <rect x="1185" y="240" width="343" height="390" rx="8" class="focal" data-bounds="strict"></rect>
 <text x="1209" y="274" class="eyebrow">STEP 04</text>
-<g data-fit="text" data-box="1211.0,288,291.0,320" transform="translate(1356.50 448.00) scale(0.93000) translate(-1259.36 -331.50)">
-<text x="1211.0" y="304" class="h" style="font-size: 9.62773px;">Gradient Descent</text>
-<text x="1211.0" y="341" class="body" style="font-size: 8px;">parameter -= gradient × LR</text>
-<text x="1211.0" y="366" class="body" style="font-size: 8px;">反復して近似精度を上げる</text>
+<g data-fit="text" data-box="1211.0,288,291.0,320">
+<text x="1211.0" y="304" class="h">Gradient Descent</text>
+<text x="1211.0" y="341" class="body">parameter -= gradient × LR</text>
+<text x="1211.0" y="366" class="body">反復して近似精度を上げる</text>
 </g>
 <text x="72" y="846" class="small" data-bounds="strict">Networkは合成関数なので、連鎖律により各LayerのParameterへGradientを伝播できる。</text>
 </svg>
