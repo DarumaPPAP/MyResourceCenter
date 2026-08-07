@@ -18,6 +18,18 @@ HEADING_RE = re.compile(r'^#{1,3}\s+\S+', re.MULTILINE)
 MIN_ENHANCED_NONSPACE_CHARS = 3500
 MIN_ENHANCED_HEADINGS = 8
 
+# Human Portal implementation belongs only to MyResourceCenter-Portal.
+# Keeping this deny-list here prevents later intake/migration helpers from
+# accidentally reintroducing the old duplicated Portal into the private source repo.
+PROHIBITED_PORTAL_FILES = [
+    'index.html',
+    'websites.html',
+    'documents.html',
+    'assets/portal.js',
+    'assets/site.css',
+    '.github/workflows/deploy-pages.yml',
+]
+
 
 def load_shards(manifest_name):
     manifest = json.loads((cat / manifest_name).read_text(encoding='utf-8'))
@@ -117,9 +129,9 @@ if meta.get('sourceImageCount') != len(source_unique):
 if meta.get('imageAssetCount') != len(display_unique | source_unique):
     errors.append('meta imageAssetCount mismatch')
 
-for required in ['index.html', 'websites.html', 'documents.html']:
-    if not (root / required).exists():
-        errors.append(f'missing {required}')
+for prohibited in PROHIBITED_PORTAL_FILES:
+    if (root / prohibited).exists():
+        errors.append(f'public Portal artifact must live in MyResourceCenter-Portal: {prohibited}')
 
 if errors:
     print('FAILED')
@@ -132,5 +144,5 @@ print(
     f'{len(display_unique)} displayed figures, {len(localized_unique)} localized SVGs, '
     f'{len(source_unique)} source figures, {len(display_unique | source_unique)} image assets; '
     f'enhanced knowledge depth >= {MIN_ENHANCED_NONSPACE_CHARS} chars / '
-    f'{MIN_ENHANCED_HEADINGS} headings'
+    f'{MIN_ENHANCED_HEADINGS} headings; public Portal artifacts separated'
 )

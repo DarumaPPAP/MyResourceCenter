@@ -2,14 +2,6 @@
 
 技術資料・Webサイト・PDF/PPTXから変換したMarkdownを集約する **Source Library の正本** です。
 
-## Human Portal
-
-人間向けINDEX / PortalはGitHub Pagesで公開する構成です。
-
-- Portal: https://darumappap.github.io/MyResourceCenter/
-- Websites: https://darumappap.github.io/MyResourceCenter/websites.html
-- Documents: https://darumappap.github.io/MyResourceCenter/documents.html
-
 ## Repository responsibility
 
 ```text
@@ -18,8 +10,14 @@ Google Drive / Sources / 未登録   ← raw intake
           ├─ Website URL registration
           └─ Document conversion / translation / strengthening / figure extraction
                          ↓
-MyResourceCenter                  ← Source Fact / Markdown / Catalog
-                         ↓ contextualize for Unity
+MyResourceCenter                  ← private Source of Truth
+          │                          Source Fact / Markdown / Catalog / Skills
+          ├─ publish public-safe metadata
+          │              ↓
+          │      MyResourceCenter-Portal  ← Human Portal / GitHub Pages
+          │
+          └─ contextualize for Unity
+                         ↓
 Unity-Knowledge-Products           ← 「Unityで実装するなら」に変換したKnowledge Product
                          ↓ compress execution contract
 UnityAgent / MyUnityMCP
@@ -33,33 +31,41 @@ UnityAgent / MyUnityMCP
 - PDF/PPTX原本のインベントリとDrive参照
 - AIが検索・運用するためのJSON Catalog
 - 登録・変換・強化を再現するSkills
+- Source LibraryのValidation / Maintenance Tool
 
-### 置かないもの
+### MyResourceCenterに置かないもの
 
+- Human PortalのHTML / CSS / JS
+- GitHub PagesのDeploy workflow
+- 公開専用Catalogの複製
+- 一時的なDeploy trigger / backup file
 - 特定Unity Project固有の判断
 - 「Unity 6 / URP 17ならどう実装するか」の適用解釈
 - Unity実装Contract、禁止事項、Failure Signature
 - Project Secret / 顧客情報 / 社内情報
 
-これらUnity Contextは `Unity-Knowledge-Products` 側で管理します。
+Human Portalは `DarumaPPAP/MyResourceCenter-Portal`、Unity Contextは `Unity-Knowledge-Products` 側で管理します。
 
-## Human Index
+## Human Portal
 
-HTMLは情報を混在させないため3ページ構成です。
+人間向け公開Portalは別Repositoryへ分離しています。
 
-- [`index.html`](index.html) — Portal
-- [`websites.html`](websites.html) — 登録Webサイト一覧（63件）
-- [`documents.html`](documents.html) — 変換済みMarkdown一覧（19件）
+- Repository: https://github.com/DarumaPPAP/MyResourceCenter-Portal
+- GitHub Pages: https://darumappap.github.io/MyResourceCenter-Portal/
+
+`MyResourceCenter` 側ではPortal UIを二重管理しません。公開可能なmetadataだけをPortalへ同期します。
 
 ## AI Index
 
-- `catalog/resources.json` — KnowledgePortal由来の一般Source Registry (81件)
-- `catalog/websites.json` — 外部Webリソース (63件)
-- `catalog/documents.json` — 変換済みMarkdown (19件)
-- `catalog/originals.json` — PDF/PPTX原本インベントリ (19件)
-- `catalog/meta.json` — 件数とschema version
+AIはHTMLをスクレイピングせず、原則JSON Catalogから対象を絞り込んでMarkdown本文を読みます。
 
-AIはHTMLをスクレイピングせず、原則JSON Catalogから対象を絞り込んでMarkdown本文を読む運用とします。
+- `catalog/resources.json` — 一般Source RegistryのShard Manifest
+- `catalog/websites.json` — 外部WebリソースのShard Manifest
+- `catalog/documents.json` — 変換済みMarkdown metadata
+- `catalog/originals.json` — PDF/PPTX原本インベントリ
+- `catalog/meta.json` — 件数とschema versionの正本
+
+現在件数は `catalog/meta.json` を参照してください。READMEへ件数を重複記載して更新漏れを作らない方針です。
 
 ## Documents
 
@@ -78,3 +84,7 @@ AIはHTMLをスクレイピングせず、原則JSON Catalogから対象を絞�
 - `.ai/skills/library-maintenance/SKILL.md`
 
 資料登録時は **Google Drive `KnowledgeLibrary/Sources/未登録` を最初に確認**し、対象が存在する場合にのみ変換を開始します。
+
+## Validation
+
+`tools/validate_library.py` と `.github/workflows/validate-library.yml` がSource Library / Catalog / Markdown参照の整合性を検証します。
