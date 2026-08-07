@@ -1,1 +1,147 @@
-[{"id":"RES-20260730-014","title":"データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】","url":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building","kind":"website","topic":"Problem Framing / Hypothesis Building / Decision Making","status":"Reviewed","tags":["ProblemFraming","HypothesisBuilding","MECE","KPITree","DataAnalysis","DecisionMaking","GenerativeAI","Validation"]}]
+[
+  {
+    "id": "RES-20260730-014",
+    "title": "データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】",
+    "url": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building",
+    "kind": "website",
+    "topic": "Problem Framing / Hypothesis Building / Decision Making",
+    "status": "Reviewed",
+    "tags": [
+      "ProblemFraming",
+      "HypothesisBuilding",
+      "MECE",
+      "KPITree",
+      "DataAnalysis",
+      "DecisionMaking",
+      "GenerativeAI",
+      "Validation"
+    ]
+  },
+  {
+    "id": "RES-20260808-001",
+    "title": "コードレビュー支援ツール「Lyra」— LLM業務システムの運用設計",
+    "url": "https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view",
+    "kind": "drive",
+    "topic": "LLM Code Review / Structured Output / Multi-Agent",
+    "status": "Reviewed",
+    "tags": [
+      "LLM",
+      "CodeReview",
+      "MultiAgent",
+      "StructuredOutput",
+      "Operations"
+    ]
+  },
+  {
+    "id": "RES-20260808-002",
+    "title": "ゲームシナリオライターを支援するAIツール開発の実践",
+    "url": "https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view",
+    "kind": "drive",
+    "topic": "Scenario Writing / Dify / Prompt Engineering",
+    "status": "Reviewed",
+    "tags": [
+      "Dify",
+      "ScenarioWriting",
+      "PromptEngineering",
+      "HumanInTheLoop"
+    ]
+  },
+  {
+    "id": "RES-20260808-003",
+    "title": "Shadowverse: Worlds Beyond アーキテクチャ再設計",
+    "url": "https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view",
+    "kind": "drive",
+    "topic": "Unity / MagicOnion / Server Architecture",
+    "status": "Reviewed",
+    "tags": [
+      "Unity",
+      "MagicOnion",
+      "Architecture",
+      "Automation"
+    ]
+  },
+  {
+    "id": "RES-20260808-004",
+    "title": "ウマ娘 映像制作のさらなる高品質化",
+    "url": "https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view",
+    "kind": "drive",
+    "topic": "Video Production / Compositing Tooling",
+    "status": "Reviewed",
+    "tags": [
+      "Unity",
+      "VideoProduction",
+      "Compositing",
+      "EditorTool"
+    ]
+  },
+  {
+    "id": "RES-20260808-005",
+    "title": "グラフィックスエンジニアのためのニューラルシェーディング入門",
+    "url": "https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view",
+    "kind": "drive",
+    "topic": "Neural Shading / Slang / Cooperative Vector",
+    "status": "Reviewed",
+    "tags": [
+      "NeuralShading",
+      "Slang",
+      "CooperativeVector",
+      "GPU"
+    ]
+  },
+  {
+    "id": "RES-20260808-006",
+    "title": "Shadowverse: Worlds Beyond エフェクト・3D背景のVisual設計",
+    "url": "https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view",
+    "kind": "drive",
+    "topic": "VFX / 3D Background / Readability",
+    "status": "Reviewed",
+    "tags": [
+      "VFX",
+      "3DBackground",
+      "Readability",
+      "VisualDesign"
+    ]
+  },
+  {
+    "id": "RES-20260808-007",
+    "title": "Endless Ragnarokの開発速度と品質を守るCI運用",
+    "url": "https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view",
+    "kind": "drive",
+    "topic": "CI / Datadog / Static Analysis / SnapshotQA",
+    "status": "Reviewed",
+    "tags": [
+      "CI",
+      "Datadog",
+      "StaticAnalysis",
+      "SnapshotQA"
+    ]
+  },
+  {
+    "id": "RES-20260808-008",
+    "title": "Endless RagnarokのBattle制作事例",
+    "url": "https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view",
+    "kind": "drive",
+    "topic": "Combat Design / Companion AI / Assist Mode",
+    "status": "Reviewed",
+    "tags": [
+      "CombatDesign",
+      "CompanionAI",
+      "AssistMode",
+      "Iteration"
+    ]
+  },
+  {
+    "id": "RES-20260808-009",
+    "title": "Endless Ragnarok — ArtとGame DesignをつなぐVFX設計",
+    "url": "https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view",
+    "kind": "drive",
+    "topic": "VFX / Readability / Information Density",
+    "status": "Reviewed",
+    "tags": [
+      "VFX",
+      "Readability",
+      "InformationDensity",
+      "CombatDesign"
+    ]
+  }
+]
