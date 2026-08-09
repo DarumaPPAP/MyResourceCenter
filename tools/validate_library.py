@@ -1,6 +1,7 @@
 from pathlib import Path
 import json
 import re
+import subprocess
 import sys
 
 root = Path(__file__).resolve().parents[1]
@@ -347,3 +348,6 @@ print(
     f'all localized SVGs use semantic full-redesign-v2; '
     f'27 knowledge figure diagram types; public Portal artifacts separated'
 )
+
+print('\n--- Knowledge Note depth audit ---')
+subprocess.run([sys.executable, str(root / 'tools' / 'audit_knowledge_depth.py')], check=True)
