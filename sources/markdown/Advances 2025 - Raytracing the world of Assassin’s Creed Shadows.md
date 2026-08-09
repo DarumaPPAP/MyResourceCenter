@@ -67,8 +67,6 @@ coverage_status: full_primary_pdf
 
 を持つ。
 
-Weather transitionはBakeへ直接Keyframeを増やさないとしても、Material / Lighting / Sky / Season variationの組み合わせが大きい。
-
 Uniform Probe Distributionを過去Titleから単純拡張したSource表:
 
 | Title / Model | Area | Probe distance | Baked keyframes | Bake time | Physical disc size |
@@ -87,35 +85,15 @@ RTGIは単なる「高品質Mode」ではなく、**World dynamismをBake data e
 
 ## 2. Platform Scalability - BakedとRTを両方Shippingする
 
-SourceはPlatform / Quality modeに応じて、
-
-### Diffuse GI
-
-- Baked Diffuse
-- Ray Traced Diffuse
-
-### Specular GI
-
-- Dynamic Global Cubemap
-- Relightable Local Cubemap
-- Screen Space Reflection
-- Ray Traced Specular
-
-を組み合わせる構成を示す。
+SourceはPlatform / Quality modeに応じて、Diffuse GIではBaked Diffuse / Ray Traced Diffuse、Specular GIではDynamic Global Cubemap / Relightable Local Cubemap / SSR / Ray Traced Specularを組み合わせる。
 
 Xbox Series S、Series X / PS5 Performance、Series X / PS5 Quality、PS5 Pro Performance / QualityでFeature tierが異なる。
 
-重要なのは、**RTGI導入時点でもBaked GIを捨てていない**こと。
-
-これによりLow platformを維持できる一方、後述する「2 GI systemsを同時にProduction supportするcost」を背負う。
+重要なのは、**RTGI導入時点でもBaked GIを捨てていない**こと。Low platformを維持できる一方、後述する「2 GI systemsを同時にProduction supportするcost」を背負う。
 
 ## 3. Decision - RT SceneはRaster Sceneより正確でなくてよい
 
-RT Scene Descriptionの方針はSourceで明確に:
-
-> Speed over precision
-
-とされる。
+RT Scene Descriptionの方針はSourceで明確に **Speed over precision** とされる。
 
 ![Coarse Ray Tracing Scene Description（page 28）](./images/ac_shadows__028_ja.svg)
 
@@ -130,42 +108,22 @@ Geometry:
 - TerrainはCamera周辺Patchをdynamic load
 - Culling distanceはDistanceだけでなくSolid Angleも利用
 
-つまりPrimary raster imageと同じGeometryをRTへ入れず、**Indirect Lightingに必要なVisibilityの近似**としてBVHを作る。
+Primary raster imageと同じGeometryをRTへ入れず、**Indirect Lightingに必要なVisibilityの近似**としてBVHを作る。
 
 ## 4. Technical Detail - Per-triangle DataをPre-bakeする
 
-Ray Hit後に:
-
-```text
-triangle index
-  ↓
-index buffer fetch
-  ↓
-3 vertex fetch
-  ↓
-normal / UV interpolation
-```
-
-とするより、Triangle dataを直接Fetchできるようpre-bakeする。
+Ray Hit後にIndex Buffer→3 Vertex→Normal / UVと辿るより、Triangle dataを直接Fetchできるようpre-bakeする。
 
 Source例:
 
 - Face Normal: 32 bits
 - UV vertices: 3 × 32 bits（各UVは16+16 bit）
 
-概ね4×32bit fetchでHit shadingに必要なTriangle dataを得る。
-
-RT traversal後のMemory indirectionを減らし、Geometry fidelityよりHit throughputを優先する。
+概ね4×32bit fetchでHit shadingに必要なTriangle dataを得る。RT traversal後のMemory indirectionを減らし、Geometry fidelityよりHit throughputを優先する。
 
 ## 5. Unified RT Material - Raster Shader diversityを持ち込まない
 
 Raster側ではMaterialごとに独自Shaderを持てるが、RT側はUnified representationへ落とす。
-
-理由:
-
-- Inline Ray Tracingを使いやすい
-- 複数Platformで一般に高速
-- Any-hit / Closest-hitでComplex shader graphを再実行しない
 
 Material access:
 
@@ -182,53 +140,28 @@ materialID     = instanceData[instanceDataID]
 - Terrain world-space texture atlas
 - Season LUT
 
+Inline Ray Tracingを使いやすくし、Complex shader graphをHit shaderで再実行しない。
+
 ## 6. Opaque / Alpha-test / Vegetation Material Baking
 
-### Opaque
+OpaqueはTexture平均値をPBR constantへ変換。Complex tri-planar等はTexture AtlasへBakeしてから平均化する。
 
-Textureの平均値をPBR constantへ変換。Complex tri-planar等はまずTexture AtlasへBakeし、その結果をAverageする。
+Alpha-testはAlpha-weighted averageを使い、Mesh TriangleをAlpha TextureへRasterizeしてMesh全体のAverage opacityも計算。このOpacityはRandom opaque hit selectionやOpaque geometry approximationへ利用する。
 
-Albedo / AlphaはTextureを直接参照する場合もある。
-
-### Alpha-test
-
-単純Averageでは透明部分がMaterial averageへ混ざるため、Alpha-weighted averageを使う。
-
-さらにMesh TriangleをAlpha TextureへRasterizeし、Mesh全体のAverage opacityを計算。
-
-このOpacityは後に:
-
-- Random opaque hit selection
-- Opaque geometry approximation
-
-へ利用する。
-
-### Vegetation
-
-Season対応:
-
-- Global material variation index = season
-- Color LUT
-- Alpha Texture 2 channels
-  - Red: Leaves fallen / winter側
-  - Green: Leaves present
-
-Source notesでは4 SeasonsのStart/Endを含む8 variation valuesを扱う。
+VegetationはSeason対応としてColor LUTと2-channel Alpha Textureを使用し、Leaves fallen / leaves presentをSeasonで切り替える。
 
 ## 7. BVH Runtime Update
 
 毎Frame:
 
-1. Streamingに応じてInstance add/remove
-2. Dynamic objectのTransform matrix更新
+1. Streamingに応じInstance add/remove
+2. Dynamic object Transform更新
 3. Camera周辺Terrain patch更新
 4. Distance + Solid AngleでInstance culling
 5. 大量Instance cullingをtime-slice
 6. TLASをAsync Queueでrebuild
 
-Full Scene cullingはSource上1秒未満で一巡するtime-slice設計。
-
-GeometryをStatic BVHへ固定するのではなく、Large Open World Streamingへ合わせ、**BVH contentsそのものを動的に変える**。
+Full Scene cullingはSource上1秒未満で一巡。Large Open World Streamingへ合わせ、BVH contentsそのものを動的に変える。
 
 ## 8. Probe Volume Architecture
 
@@ -238,8 +171,6 @@ Camera追従のCascaded 3D Uniform Grid。
 
 *図: Probe data / texture atlas 構成（page 37） — **原資料の技術内容を基に日本語で再構成***
 
-構成:
-
 - **5 cascades**
 - 各Cascade: `16 × 16 × 8`
 - 合計: **10240 probes**
@@ -248,15 +179,7 @@ Camera追従のCascaded 3D Uniform Grid。
 - Camera forward方向へ3D offset
 - Toroidal addressing
 
-Probe metadata:
-
-- World-space offset
-- Sun / Sky average luminance
-- Local Light average luminance
-- Lighting scale
-- Flags: indoor / disabled / half-resolution等
-
-Toroidal addressingによりCamera移動でGridがShiftしても、Texture Atlas上のProbe slotを再利用する。
+Probe metadataはWorld-space offset、Sun / Sky / Local Light average luminance、Lighting scale、Indoor / Disabled / Half-resolution flags等。
 
 ## 9. Probe Data Structure / Memory
 
@@ -267,38 +190,21 @@ Octahedral Atlasで保存。
 | Probe GBuffer material | 20×20 | Material attributes, 64 bits |
 | Normal + Sun Shadow | 20×20 | 32 bits |
 | Depth | 20×20 | 16 bits |
-| Visibility | 10×10 + 1px border →12×12 | Avg depth + Avg depth², 2×8 bits |
+| Visibility | 10×10 + border →12×12 | Avg depth + Avg depth², 2×8 bits |
 | Radiance cache | 10×10 + border →12×12 | RGBA16 |
 | Irradiance | 5×5 + border →7×7 | RGBA16 |
 
-Performance slideのMemory:
+Performance slideではGBuffer **55 MB**、Visibility **2.8 MB**、Radiance **11 MB**、Irradiance **3.8 MB**、Probe合計 **73 MB**。
 
-- GBuffer: **55 MB**
-- Visibility: **2.8 MB**
-- Radiance Cache: **11 MB**
-- Irradiance: **3.8 MB**
-- Total Probe buffers: **73 MB**
-
-GBufferが最大なのは、**Geometry rayをcastする処理とRelightingを分離**するため。
-
-PlayerがLightをON/OFFするようなSceneでも、Cached Geometry属性を使えば再traceせずLightingだけ更新できる。
+GBuffer cacheによりGeometry ray castとRelightingを分離し、PlayerがLightをON/OFFする場面でも再traceせずLightingだけ更新できる。
 
 ## 10. Probe Update Types - 全Probeを毎FrameTraceしない
-
-Full 10K probesを毎Frame更新するのは高cost。
 
 3 update mode:
 
 1. Full Resolution Full Update
-   - GBuffer trace
-   - Lighting
-   - Convolution
-   - Relocation
-2. Quarter Resolution Full Update
-   - New probe等
-   - RT costを最大約**40%削減**
-3. Lighting + Convolution only
-   - Cached GBuffer再利用
+2. Quarter Resolution Full Update - RT cost最大約**40%削減**
+3. Lighting + Convolution only - Cached GBuffer再利用
 
 Load / Teleport等ではFull update scenarioも持つ。
 
@@ -309,298 +215,121 @@ Frame budget:
 - Standard: **1024 probes / frame**
 - 60fps mode / lower performance platform: **512 probes / frame**
 
-Greedy selection:
+Priority:
 
-### Priority 1 - New probes
+1. New Probe - Quarter-res full update
+2. GBuffer refresh - Cascade round-robin、remaining budget約16%
+3. Relight only - 残りBudget
 
-Camera追従で新しく入ったGrid boundary probes。
-
-- Quarter-resolution full update
-- Camera movementにより0-50%程度
-- 通常は12.5%未満
-
-### Priority 2 - GBuffer refresh
-
-各CascadeをRound-robin。
-
-- Full resolution full update
-- Remaining budgetの約16%
-
-### Priority 3 - Relight only
-
-残りBudgetを各CascadeへRound-robin。
-
-Cameraが高速移動していなければBudgetの約80%超をLighting-onlyに使える。
-
-Sourceの更新頻度目安:
-
-- Lighting: 各Probe 約3回/秒
-- Full Update: 約2秒に1回
+Sourceの更新頻度目安はLighting約3回/秒、Full Update約2秒に1回。
 
 ## 12. Probe Classification / Terrain / Cave
 
-Selected Probeへmetadata initialization。
-
-- Indoor / Outdoor classification
-- Terrain intersection check
-- Terrain直下なら上へmove
-- 深すぎるTerrain内部ならdisable
-- Cave / BasementのInterior Volume内ならUnder-terrainでもkeep
-
-Probe Volumeが単純Camera gridでも、World topologyへ適応するためMetadata / relocationを使う。
+Selected ProbeへIndoor / Outdoor classification、Terrain intersectionを適用。Terrain直下なら上へmove、深すぎるTerrain内部ならdisable。Cave / BasementのInterior Volume内ならUnder-terrainでもkeepする。
 
 ## 13. Probe GBuffer Update
 
-Full / Quarter resolution probeでRayをTexel centerからcast。
+Full / Quarter resolution probeでRayをTexel centerからcast。Temporal jitter / accumulationは使わず、GBuffer cachingとの整合を優先する。
 
-Sourceは:
-
-- Temporal jitterなし
-- Temporal accumulationなし
-
-を選ぶ。
-
-理由は**GBuffer cachingとの整合**。
-
-Probe GBufferを後FrameのRelightingへ使うため、Geometry sample位置をFrameごとに揺らすより固定する。
-
-Ray max distanceはCascade spacingに応じて増える。
-
-Back-facing triangle hit countを記録し、Geometry内部ProbeのRelocation / Disable判断へ利用。
+Ray max distanceはCascade spacingに応じて増える。Back-facing triangle hit countを記録し、Geometry内部ProbeのRelocation / Disable判断へ利用。
 
 ## 14. Sun Shadow Cache - Slowly changing DataをGBuffer Updateへ寄せる
 
-Sun ShadowはProbe GBuffer更新時に計算。
+Sun ShadowはProbe GBuffer更新時に計算。Secondary Shadow Mapを試し、Coverage外なら必要に応じShadow Ray、Cloud Shadowを合成する。
 
-- Secondary Shadow Mapを試す
-- Coverage外なら必要に応じShadow Ray
-- Cloud Shadowを合成
-
-Sun positionは動くが、Probe Full Updateが約2秒間隔でもSourceでは「通常その間にSunは大きく動かない」ため近似として許容。
-
-頻繁に変わるLocal Lightと、比較的ゆっくり変わるSun Visibilityを異なるUpdate frequencyへ分ける。
+Probe Full Updateが約2秒間隔でもSun movementが通常は小さいため近似として許容し、頻繁に変わるLocal LightとはUpdate frequencyを分ける。
 
 ## 15. Fast Time-of-Day Transition - 未選択ProbeもLighting Scaleだけ更新
 
-SelectedされなかったProbeを完全放置すると、Sun / Skyが急変した際に古いLightingが残る。
+SelectedされなかったProbeには新Sun / Sky lighting estimateと前後のAverage luminanceから**Lighting Scaleだけ**更新する。
 
-そこで:
-
-1. 新Sun / Sky lighting estimate
-2. Previous / New average luminance estimate
-3. Probe lighting scaleだけ更新
-
-する。
-
-Radiance / Irradiance Texture全Texelを書き換えずScaleを変える。
-
-さらにPer-probe lighting scaleは、Day / Night / Cave等でExposureが大きく変わる場合のPrecision改善にも使う。
-
-Source notesではExposure rangeが概ね-16〜+16まで変わるケースを挙げる。
+Radiance / Irradiance全Texelを書き換えず、急なTime-of-Day transitionによる古いLightingを緩和。Per-probe scaleはDay / Night / Caveの大きなDynamic RangeでPrecision改善にも使う。
 
 ## 16. Lighting Classification - Hit / Missを別Dispatchへ分ける
 
-Probe LightingではCached GBufferからTexelを:
-
-- Hit geometry
-- Miss
-
-へ分類し、別Compute Dispatchへ送る。
-
-Atlas coordinateは32bitへ:
-
-```text
-x | (y << 16)
-```
-
-としてencode。
+Cached GBuffer texelをHit / Missへ分類し別Compute Dispatchへ送る。Atlas coordinateは`x | (y << 16)`で32bit encode。
 
 Classification pass込みでもSourceではLighting costを約**20%削減**。
 
-### Hit
-
-- Direct: Sun + Local Lights
-- Indirect: Previous-frame Irradiance Probeによるrecursive multi-bounce
-
-### Miss
-
-- Probe Radiance Cache
-- Probe Volume外なら毎Frame更新の8×8 Sky approximation
+Hit: Sun + Local Lights + Previous-frame Irradiance Probe。Miss: Radiance Cache、Volume外なら8×8 Sky approximation。
 
 ## 17. Probe Convolution / Visibility
 
-DepthからVariance Shadow Map相当のVisibility cacheを作る。
-
-DepthをProbe spacing基準でnormalize/clampしてから:
-
-- Avg Depth
-- Avg Depth²
-
-を8bitへ格納。
-
-Border texelを複製しBilinear sample可能にする。
-
-Radianceから:
-
-- Filtered Radiance
-- Irradiance
-
-をconvolve。
-
-同時に:
-
-- Sky visibility
-- Average Local Light luminance
-- Average luminance
-
-を求め、Lighting Scaleを更新する。
+DepthからVariance Shadow Map相当のVisibilityを作り、RadianceからFiltered Radiance / Irradianceをconvolveする。同時にSky visibility、Average local-light luminance、Average luminanceを求めLighting Scaleへ使う。
 
 ## 18. Technical Detail - ConvolutionをLDS + Bilinearで4x高速化
 
-Naiveに1 Output TexelがInput全Sampleをpoint fetchすると高cost。
-
 Source implementation:
 
-- Thread groupが1 Probeを処理
+- 1 Thread Group / Probe
 - Radianceを64 texels単位でLDSへload
 - Hardware bilinearで4 sampleをまとめる
-- 100 Radiance outputs + 25 Irradiance outputs = 125 threads
-- 64の倍数へ丸め**128 threads / probe**
+- 100 Radiance + 25 Irradiance = 125 threads → **128 threads / probe**
 
-Bilinear sampleのweightは厳密ではないため小さなQuality lossと交換するが、Convolutionを約**4倍高速化**。
+厳密Weightから少し外れるQuality lossと交換し、Convolutionを約**4倍高速化**。
 
 ## 19. Probe Relocation
 
-Full Update Probeのみ。
-
-Inside geometry判定:
-
-- Back-face hit ratioがthreshold超過
-
-Depth Buffer全体のmin/maxを見て:
-
-- Geometryから離す
-- 外へ移動
-- 解決不能ならdisable
-
-ProbeをGrid centerへ固定するより、Cell内の代表Visibilityを改善するためLocal offsetを許可する。
+Full Update Probeのみ。Back-face hit ratioでInside geometryを判定し、Depth min/maxからGeometry外へmove。解決不能ならdisableする。
 
 ## 20. Per-pixel Diffuse GI Pipeline
 
-Diffuse passは通常**Quarter Resolutionで1 ray / pixel**。
-
-Full resolution supportはあるが、Sourceでは4x costに対するQuality gainが小さくShippingではquarter-resを選ぶ。
-
-Flow:
+Diffuse passは通常**Quarter Resolutionで1 ray / pixel**。Full resolutionは4x costに対するQuality gainが小さくShippingではquarter-res。
 
 ```text
-Ray direction from cosine distribution
-        ↓
+Cosine-distributed ray
+    ↓
 Screen-space trace
-        ├─ Valid hit → Hit list
-        ├─ Max range miss → Miss list
-        └─ Invalid / off-screen → World BVH trace
-                              ↓
-                       Hit / Miss list
-                              ↓
-                       Lighting passes
-                              ↓
-                       SH Encode
-                              ↓
-                       MSD Denoise
-                              ↓
-                       Bilateral Upscale
+    ├─ Hit → Hit list
+    ├─ Max-range miss → Miss list
+    └─ Invalid/off-screen → World BVH
+                         ↓
+                    Hit/Miss Lighting
+                         ↓
+                      SH Encode
+                         ↓
+                    MSD Denoise
+                         ↓
+                 Bilateral Upscale
 ```
 
 ## 21. Screen Trace → World Trace Hybrid
 
-Sourceの代表比率:
+Source代表比率:
 
 - 約13% skip
 - 約38% Screen RT only
 - 約49% World RT
 
-World BVHへcastする条件:
+World Trace開始点は最後のValid Screen positionへBacktrack。Self intersection対策のminimum start distance例は`t = 0.05 m`。
 
-- RayがScreen外へ出る
-- Screen DepthよりRayが奥へ抜ける
-- Translucent materialでScreen geometryのBehind側へcast
+Screen-spaceを先に使うのはPerformanceだけでなく、Coarse BVHから落としたRaster Geometryを補完する役割もある。
 
-World Trace開始点は最後のValid Screen positionへBacktrack。
+## 22. Diffuse Hit / Miss Lighting
 
-Self intersection対策のminimum start distance例:
+HitではSun + Local Lights、CSM / Secondary Shadow Map、8 nearest Irradiance probes。Shadow coverage外はLeak防止でShadowed扱い。
 
-`t = 0.05 m`
-
-Hit positionそのものは保存せず、Hit distanceと同じRandom seedからRay directionを再生成してpositionを復元する。
-
-## 22. Diffuse Hit Lighting / Miss Lighting
-
-### Hit
-
-Direct:
-
-- Sun
-- Local Lights
-- CSM
-- Secondary Shadow Map
-- Coverage外はLeak防止のためShadow扱い
-
-Indirect:
-
-- 8 nearest Irradiance probes
-
-### Miss
-
-- Filtered Radiance Probe
-- Volume外ならSky approximation
-
-Screen-space hitを先に使うのはPerformanceだけでなく、**Coarse BVHに含めなかったGeometryをRaster resultから拾う**役割もある。
+MissではFiltered Radiance Probe、Volume外ならSky approximation。
 
 ## 23. SH Encoding - Denoise前にDirectional情報を残す
-
-Lighting resultを単純RGBではなくSpherical Harmonicsへencode。
-
-Source:
 
 - Y: Order 1
 - Co / Cg: Order 0
 - 6 channels × 8 bit
-- Maximum magnitude: 16 bit
+- Max magnitude: 16 bit
 - Total: **64 bit**
 
-RadianceはPrevious frame exposureでscaleしPrecisionを上げる。
-
-Hit distanceも16bitで保存し、
-
-- RTAO
-- Reprojection
-- Filter radius
-
-へ利用。
-
-Quarter-resolutionでDirectional informationを失わないための重要Data representation。
+Hit distanceも16bitで保存しRTAO / Reprojection / Filter radiusへ利用。Quarter-resでもDirectional informationをDenoiserへ残す。
 
 ## 24. Denoising / Upscaling
 
-Modular Snowdrop Denoiser（MSD）を利用。SourceはNVIDIA NRDに近いmulti-pass structureと説明。
+Modular Snowdrop Denoiser（MSD）でSpatial / Temporal filtering、History Fix、Disocclusion Filtering、Temporal Stabilizationを行う。
 
-- Pre Filtering
-- Temporal Accumulation
-- History Fix
-- Disocclusion Filtering
-- Spatial Filtering
-- Temporal Stabilization
-
-Quarter-res SHをBilateral upscaleし、Full-res NormalでSHを評価する。
-
-単純RGB upscaleより、Surface directionに応じたIndirect Lighting detailを戻しやすい。
+Quarter-res SHをBilateral Upscaleし、Full-res NormalでSHを評価することでDirectionalityを戻す。
 
 ## 25. Decision - Specular GIを3か月でShippingへ入れる
 
-Specular RTGIは本来Post-launch planだったが、Product delayに合わせてLaunchへ前倒し。
-
-開発制約:
+Specular RTGIは本来Post-launch予定だったがLaunchへ前倒し。
 
 - Total: **3か月**
 - Implementation: 約2か月
@@ -609,366 +338,174 @@ Specular RTGIは本来Post-launch planだったが、Product delayに合わせ�
 - Data-side変更: ほぼ不可
 - Optimization time: ほぼ無し
 
-そのためDiffuse AlgorithmをBaseに、Quality issueを優先してspecialize。
+Diffuse AlgorithmをBaseにQuality issueへspecializeし、Shipping resolutionは**Half Resolution**。
 
-Shipping resolutionは**Half Resolution**。
+## 26. Specular Trace - GGX / Roughness-based Ray Length
 
-これは「最適な最終Algorithm」ではなく、強いSchedule constraint下のProduction Decisionである。
-
-## 26. Specular Trace - GGX Importance Sampling / Roughness-based Ray Length
-
-Ray direction:
-
-- GGX Visible Normal Distribution FunctionでBRDF importance sampling
-
-Ray length:
+GGX Visible Normal Distribution FunctionでBRDF importance sampling。
 
 ```text
-maxDist * (1 - roughness² + 0.1)
+rayLength = maxDist * (1 - roughness² + 0.1)
 ```
 
-Mirror-like SurfaceほどLong Rayをcast。
+Mirror-like surfaceほどLong Ray。WaterはWorld-space pixel projectionを考慮してNormal / Roughnessをfilterする。
 
-WaterはWorld-space pixel projectionを考慮してNormal / RoughnessをfilterしAliasingを抑える。
+Screen Ray MarchはLinear step + Binary search + Secant refinement。
 
-Screen Ray March:
+## 27. Specular Optimization - Diffuse SHでRayをSkip
 
-- Linear step
-- Binary search
-- Secant refinement
-
-## 27. Specular Optimization - Diffuse SHでRay自体をSkipする
-
-Diffuse passでPer-pixel SH radiance approximationを既に持っている。
-
-以下では新しいSpecular Rayをcast / lightせずSH evaluationで代用:
-
-- Roughnessがthresholdより高い
-- Generated rayがMirror reflection directionから十分離れる
+Diffuse passのPer-pixel SHを再利用し、High RoughnessやMirror directionから離れた低寄与Rayでは新しいTrace / Lightingをskip。
 
 SourceではCasting + Lighting側を**20-30%削減**。
 
-既に生成したIntermediateを別Featureのfallbackへ使うCross-pass reuse。
-
 ## 28. Failure - Diffuse用Opaque Vegetation ApproximationがSpecularで見える
 
-DiffuseではAlpha-tested vegetationをOpaque approximationしても目立ちにくい。
+DiffuseではAlpha-tested vegetationをOpaque approximationしても目立ちにくいがMirror ReflectionではSilhouette差が目立つ。
 
-しかしMirror-like ReflectionではGeometry silhouette differenceが明確に見える。
-
-Specularでは:
-
-- Alpha Texture evaluationへ戻す
-- Any-hit最大**4 calls**
-
-を採用。
-
-Diffuse / Specularが同じBVHを使うため、Specular有効時はDiffuse側のGeometry approximationもcompatibleな方法へ変更する必要があった。
+SpecularではAlpha Texture evaluationへ戻し、Any-hit最大**4 calls**。Diffuse / Specularが同じBVHを使うため、Specular enable時にはDiffuse側のApproximationもcompatibleな方法へ変更が必要だった。
 
 ## 29. Failure - Simplified RT MaterialがMirrorで見える
 
-Coarse RT materialはDiffuse / high roughnessでは目立ちにくいが、Specular ReflectionではRaster Materialとの差が見える。
-
-対策:
-
-1. World hitをScreenへreproject
-2. GBufferに近い対応PixelがあればHigh-quality Raster Materialを利用
-3. 差が大きすぎる場合は切替Artifactを避けるため利用しない
-
-Lightingそのものはreprojectせず、Materialだけを改善する。
+World hitをScreenへreprojectし、対応するGBuffer materialが十分近ければRaster側の高品質Materialを利用する。Lighting自体はreprojectせずMaterialだけ改善し、Screen / Off-screen切替差を抑える。
 
 ## 30. Specular Miss - Nearest Probe Fast Path / Far Cubemap
 
-8 Probe interpolationはLighting evaluationの約半分costを占めるケースがある。
+8 Probe interpolationはLighting evaluation costの約半分を占めるケースがある。Nearest Probe weightが高ければ1 Probeのみ使用し、それ以外だけ8 Probe interpolation。SourceではInterpolation timeを半分超削減しVisual difference無し。
 
-Optimization:
-
-- Nearest Probe weightが十分高ければ1 Probeだけ使用
-- それ以外は8 Probe interpolation
-
-SourceではProbe interpolation timeを半分超削減しVisual difference無しとする。
-
-さらにCoarse BVHに無いFar Geometryを補うため、Sky approximationを**128×128 Dynamic Far Cubemap**へ置換。
-
-- Terrain
-- Sky
-- Clouds
-- Far entities
-
-を含み、1 face / frame更新。
-
-WaterではScreen-space trace lengthも調整してFar Geometryをより拾う。
+Coarse BVHに無いFar Geometryは**128×128 Dynamic Far Cubemap**で補い、Terrain / Sky / Clouds / Far entitiesを含め1 face/frame更新。
 
 ## 31. Specular Volumetric / Radiance Demodulation
 
-FogはDiffuse GIではOptimizationとしてskipしているが、Mirror-like SpecularではHorizon mismatchが見えるため、Specularで簡易Fog integrationを追加。
+DiffuseではFogをskipするがSpecularではHorizon mismatchが目立つため1-step simplified fog integrationを追加。
 
-- 1-step integration
-- Near Fogは評価しない
-
-Denoise前にはNRD系の**Radiance Demodulation**を使う。
-
-単純にBRDFを外すだけではGrazing Angleで誤差が出るため:
-
-1. Lighting時にFull BRDF / PDFを評価
-2. Pre-integrated BRDFでdivideしてdemodulate
-3. Denoise
-4. Pre-integrated BRDFをmultiply back
-
-する。
+Denoise前はRadiance Demodulationを用い、Full BRDF/PDFを評価してPre-integrated BRDFでdivide→Denoise→multiply backする。
 
 ## 32. Failure - Specular Firefly / HDR Noise
 
-Bright exteriorをDark interiorからReflectionするとRadiance distributionが極端になりFirefly / Noiseが出る。
+Bright exteriorをDark interiorからReflectするとExtreme RadianceでFireflyが出る。
 
-対策:
-
-### Luminance compression
-
-SourceではPower function:
-
-`y = x^0.625`
-
-に近いCompressionを利用。
-
-Reinhard `x/(1+x)`も候補だがHigh valueを抑えすぎReflectionが弱くなるため不採用。
-
-### Specular specialized denoiser
-
-- Different reprojection
-- Firefly removal
-- Neighbor averageに対してLuminanceが高すぎるPixelをclamp
+SourceではPower compression `y = x^0.625`系を使い、Reinhard `x/(1+x)`はHigh valuesを抑えすぎるため不採用。Specular Denoiserにはdifferent reprojectionとFirefly removalを追加する。
 
 ## 33. Alpha-tested Material Trade-off
 
-Dense ForestではAny-hit Texture FetchがGroup divergenceを起こし高cost。
+Dense ForestではAny-hit Texture FetchがGroup divergenceを起こす。
 
-Source比較（NVIDIA GPU上Reference relative cost）:
-
-| Method | Cost | Bias / Result |
+| Method | Cost vs Reference | Result |
 |---|---:|---|
-| Unlimited alpha sample | 100% reference | 正確だが高cost |
-| Any-hit max 2 | 約85% | 強いOpaque bias |
-| Any-hit max 4 | 約90% | Referenceに近い |
-| Dither average opacity | Performance gain無し | Noise / divergence改善せず |
+| Unlimited alpha sample | 100% | Reference、重い |
+| Any-hit max2 | 約85% | Opaque bias |
+| Any-hit max4 | 約90% | Referenceに近い |
+| Dither average opacity | 改善無し | Noise / divergence改善せず |
 | Dither + max2 | 約82% | Bias増 |
-| Opaque approximation | **約60%** | Source上Referenceに近い見た目 |
+| Opaque approximation | **約60%** | DiffuseではReferenceに近い |
 
-Diffuse shipping solutionはTriangleをAverage Opacityに応じscaleし、完全Opaque intersectionとして扱うApproximation。
-
-SpecularではQuality不足のためmax4 alpha-testへ戻す。
-
-**同じGeometry problemでもDiffuseとSpecularで正解を分けている**。
+Diffuse shipping solutionはAverage Opacityに応じTriangleをscaleし完全Opaque intersection。SpecularはQuality不足でmax4 alpha-testへ戻す。
 
 ## 34. Thin Translucency
 
-Shoji door / Window paper / Foliage等のThin Translucencyを扱う。
+Shoji / Window paper / Foliage等をThin surfaceとして扱う。
 
-### Secondary hit
-
-Direct Lighting:
-
-- Front / Back両Faceを評価
-- Backface normalは反転Normal
-- Translucency factor / Albedoを反映
-
-Indirect:
-
-- 8 nearest probesをFront / Back classification
-- 各FaceのIrradianceを別に評価して合成
-
-### Primary per-pixel ray
-
-Translucency probabilityでFront / Back directionをRandom selection。
-
-Source式:
+Secondary hitではFront / Back両FaceのDirect/Indirect Lightingを評価。Primary per-pixel rayではTranslucency probabilityでFront / BackをRandom selection。
 
 ```text
 Backface probability = t / (1 + t)
 ```
 
-選択PDFでRadianceをrebalance。
-
-Backface rayではScreen Traceをskipし、SH encode / filtering時にはRay directionをFront-facing conventionへflip。
+選択PDFでRadianceをrebalance。Backface RayではScreen Traceをskipし、SH encode / filtering時はFront-facing conventionへDirectionをflipする。
 
 ## 35. Light Leak - Direct Shadow情報の欠落
 
-Direct leak原因:
+Direct Leak原因はCSM occluder optimization、Coverage外、Thin wall + Bias。
 
-- CSMがScreen visible向けにOccluder最適化され、Hidden regionで必要Objectが無い
-- CSM coverage外
-- Thin Wall + Bias
-
-これを補うSecondary Shadow Map:
+Secondary Shadow Map:
 
 - **1024×1024**
-- Coverage **128 m**、Cameraから64 m offset
+- Coverage **128 m**
+- Cameraから64 m offset
 - 4×4 Tiles
-- 16 framesでtime-slice update
-- 全OccluderをよりConservativeに含める
+- 16 frames time-sliced update
 
-Probe用はGather4のMin等でAggressive filteringしLeakを減らす。
+Probe用はGather4のMin等でConservative filteringする。
 
-## 36. Decision - Shadow informationが無いなら「Lit」より「Shadowed」
+## 36. Decision - Shadow情報が無いならLitよりShadowed
 
-CSM / Secondary Shadow Mapの両方外では、Probe / Diffuse GIでLight Leakを避けるため**Shadowedと仮定**する。
-
-高Quality ModeではShadow Rayを追加。
+CSM / Secondary Shadow Mapの両方外ではLeak回避のためShadowedと仮定。High quality platformではShadow Rayを追加。
 
 Source cost:
 
 - PC: 約**0.1 ms**
 - PS5 Pro: 約**0.3-0.4 ms**
 
-False shadowを受け入れてCatastrophic Light Leakを避けるConservative decision。
+False shadowを受け入れてCatastrophic Leakを避けるConservative decision。
 
-## 37. Indirect Light Leak - 8 Probe interpolationのVisibility限界
+## 37. Indirect Light Leak - Probe interpolationのVisibility限界
 
-Wall付近のSecondary Hitで8周辺Probeをinterpolateすると、Exterior ProbeがInteriorへ強いLightingを注入する。
+Wall境界でExterior ProbeがInteriorへ強いLightingを注入する。
 
-原因:
+- Visibility map低resolution
+- Thin / Angled wall / cornerを解像しきれない
+- Exterior lightingがIndoorより大幅に明るい
+- 1 Probe viewpointではCell内Occlusion complexityを表現しきれない
 
-- Probe Visibility mapが低resolution
-- Thin / Angled Wall / Cornerを解像できない
-- Exterior illuminationがInteriorより何倍も明るい
-- 1 Probe viewpointではCell内Occluder complexityを全て表せない
+Uniform Probe GIに構造的に残るFailure。
 
-これはUniform Probe GIに構造的に残るFailure。
+## 38. Probe Filtering - Offset / Weighting
 
-## 38. Probe Filtering - Position Offset + Weighting
+Sampling positionをView direction / Sampling direction / Inverse ray directionへoffset。Inverse ray offsetはHit distanceの半分までclamp。
 
-Sampling positionを:
-
-- View direction
-- Sampling direction
-- Inverse ray direction
-
-へoffset。
-
-DDGI Resampling由来のInverse ray offsetはHit distanceの半分までにclamp。
-
-Probe weight:
-
-1. Directional weight（Wrap Shading）
-2. Visibility（Variance Shadow Map）
-3. 小Weightをcrush（Source threshold 0.2）
-4. Trilinear interpolation weight
-
-それでもExterior / Interior brightness差が大きい場合、Leakは残る。
+WeightはDirectional wrap shading→VSM visibility→小Weight crush（Source 0.2）→Trilinear weightの順。
 
 ## 39. Indoor Volume / GI Blocker
 
-Baked GIで既に持つInterior Volume plane listを再利用。
+Baked GIで持つInterior Volume plane listを再利用し、Probe / Secondary HitをIndoor / Outdoor分類。同じclassificationのProbeだけ利用する。
 
-- ProbeをIndoor / Outdoor分類
-- Secondary Hit位置も分類
-- 同じclassificationのProbeだけ使う
-- Translucencyは両Face別classification
-- CaveではTerrain下Probe維持にも使用
+Very dark caveではGI Blocker meshも使い、False Occlusionと交換してLeakを抑える。
 
-非常に暗いCaveではGI Blocker meshも使い、Hit rayのLightingをKill。
+## 40. Probe AO
 
-False Occlusionを追加する代わりにLeakを抑えるArtist / Production tool。
-
-## 40. Probe AO - Probe Cell内のMicro Occlusionを補う
-
-Probeは1 viewpointからCellを代表するため、Cell内の小さい遮蔽を失う。
-
-Secondary rayのHit distanceがProbe spacingより短い場合、Missing Occlusionがあると仮定。
+Probe Cell内Micro Occlusionを補うためHit distance / Grid spacing比からIrradianceを減衰。
 
 ```text
 relativeHitDist = hitDistance / gridSpacing
 irradiance *= saturate(relativeHitDist * scale + bias)
 ```
 
-Irradiance Probeだけへ適用。
+Irradiance Probeのみへ適用。
 
 ## 41. Occlusion Stack - Probe AO + RTAO + GTAO
 
-Final diffuse GIのOcclusionは1 techniqueではない。
-
 1. Denoised Diffuse GI
 2. + Probe AO
-3. + Ray Traced Ambient Occlusion
+3. + RTAO
 4. + GTAO
 
-RTAOは既存Indirect Ray / Hit distanceから得るArtistic occlusion。
-
-GTAOはFiltering / BVH missing geometryで失ったMicro detailをPost Effectとして戻す。
-
-Physically pureなSingle solutionより、**異なるFailure scaleを別Occlusion layerで埋める**Production design。
+RTAOは既存Ray / Hit distance、GTAOはFiltering / BVH missing geometryで失ったMicrodetailを補う。異なるFailure scaleを別Layerで埋めるProduction design。
 
 ## 42. Noise - Material-aware Denoising
 
-Spatial FilterでTranslucent sampleがOpaque surfaceへbleedする問題。
-
-Material ID maskを使い:
-
-- Translucency
-- Character
-- Vegetation
-
-等でNeighbor sampleを除外 / Weight調整。
-
-Denoiserへ単純Depth/Normalだけでなく**Content category**を渡す。
+Translucent sampleがOpaqueへbleedするのをMaterial IDで防ぐ。Character / Vegetation等もCategoryごとにWeight / Neighbor samplingを調整する。
 
 ## 43. Decision - Infinite RayよりShort Ray + Radiance Cache
 
-Indoor small openingからBright exteriorが見えるSceneでは、Long / Infinite rayがHigh-frequency lightingを拾いNoiseが大きい。
+Long RayはInteriorの小OpeningからBright Exteriorを拾いNoiseが大きい。Shipping側はShorter Ray + Radiance Probe fallback。
 
-SourceのShipping decision:
-
-- Shorter rays
-- Miss時Radiance Probe Cache fallback
-
-利点:
-
-- Better performance
-- Temporally stable cache利用
-- Noise減少
-
-欠点:
-
-- High-frequency detail低下
-- Probe spacing 2mのためPrecision低下
-- Light leak増加の可能性
-
-Noise / StabilityとSpatial precisionの明確なTrade-off。
+利点: Performance / Temporal stability / Noise。欠点: High-frequency detail低下、Probe spacing由来のPrecision低下、Leak増加の可能性。
 
 ## 44. Failure - Disocclusion / 2D Motion Vector
 
-Character movementでDisocclusion PixelはHistoryが無くNoiseが強い。
+Character disocclusionへProbe GIを代入する案はArtifactが多く不採用。Shippingでは8 / 16 sample Poisson extra spatial filter。
 
-試した案:
-
-- Character disocclusionへProbe GIを代入
-- **Artifactが多く不採用**
-
-Shipping側:
-
-- Disoccluded pixelへ8 / 16 sample Poisson extra spatial filter
-
-Sourceは2D Motion VectorにDepth情報が無く、Reproject validationが難しいことをImplementation limitationとして挙げる。
-
-Vegetationでは:
-
-- Normal contributionをWeightから外す
-- Temporal reprojection criteriaを緩める
-- Temporal searchを4 pixels→16 pixelsへ拡張
-
-WindでNormal variance / Disocclusionが激しいContent専用調整。
+VegetationはNormal contributionをWeightから外し、Temporal criteriaを緩め、Temporal searchを4→16 pixelsへ拡大。
 
 ## 45. Performance - Runtime Scene Statistics
 
-Typical urban scene / Xbox Series XでSource計測:
+Typical urban scene / Xbox Series X:
 
 - **2K+ BLAS**
 - **30K+ TLAS instances**
-- BLAS data: **300 MB**
-- TLAS data: **20 MB**
+- BLAS: **300 MB**
+- TLAS: **20 MB**
 - BVH total: 約**320 MB**
-
-Probe dataと合わせるとRTGIはExecution costだけでなく大きなPersistent Memory budgetを持つ。
 
 ## 46. Performance - Probe Memory
 
@@ -977,42 +514,29 @@ Probe dataと合わせるとRTGIはExecution costだけでなく大きなPersist
 | Buffer | Pixels/probe | Bytes/pixel | Total |
 |---|---:|---:|---:|
 | GBuffer | 20×20 | 14 B | **55 MB** |
-| Visibility | 10×10（12×12 border込み） | 2 B | **2.8 MB** |
+| Visibility | 10×10（12×12） | 2 B | **2.8 MB** |
 | Radiance Cache | 10×10（12×12） | 8 B | **11 MB** |
 | Irradiance | 5×5（7×7） | 8 B | **3.8 MB** |
 | **Total** | | | **73 MB** |
 
 ## 47. Performance - Probe Update Timings
 
-Quality mode 30fps Console profile。Source table:
+Quality mode 30fps Console profile:
 
-| Pass | PS5 1024 probes | PS5 Pro 1024 | XBSX 1024 | XBSS 512 | RTX 4070 512 |
+| Pass | PS5 1024 | PS5 Pro 1024 | XBSX 1024 | XBSS 512 | RTX4070 512 |
 |---|---:|---:|---:|---:|---:|
 | GBuffer Update | 0.35 | 0.20 | 0.26 | 0.32 | 0.12 |
 | Sun Shadows | 0.20 | 0.13 | 0.12 | 0.18 | 0.30 |
 | Lighting Update | 0.49 | 0.26 | 0.35 | 0.46 | 0.44 |
-| Lighting Convolution | 0.06 | 0.04 | 0.07 | 0.07 | 0.06 |
-| Probe Relocation | 0.11 | 0.09 | 0.12 | 0.09 | 0.05 |
+| Convolution | 0.06 | 0.04 | 0.07 | 0.07 | 0.06 |
+| Relocation | 0.11 | 0.09 | 0.12 | 0.09 | 0.05 |
 | Total single-queue相当 | **1.24** | **0.66** | **0.92** | **1.12** | **0.97** |
 
-SourceではAsync / Graphics overlap後の括弧内値も示す:
-
-- PS5: 約0.91 ms
-- PS5 Pro: 約0.60 ms
-- XBSX: 約0.78 ms
-- XBSS: 約0.88 ms
-- RTX4070: 約0.42 ms
-
-GBuffer Updateで実際にtraceされるProbeは約**16%**。
-
-XBSSはUpdate frequencyを半分にしてcostを合わせる。
+Async overlap後のSource括弧値: PS5 0.91、PS5 Pro 0.60、XBSX 0.78、XBSS 0.88、RTX4070 0.42 ms。GBuffer UpdateでtraceされるProbeは約16%。
 
 ## 48. Performance - Diffuse GI Timings
 
-Quarter Resolution trace。
-
-- PS5 / PS5 Pro / XBSX / RTX4070: 1440p internal
-- XBSS: 900p
+Quarter-resolution trace。PS5/PS5Pro/XBSX/RTX4070は1440p、XBSSは900p。
 
 | Pass | PS5 | PS5 Pro | XBSX | XBSS | RTX4070 |
 |---|---:|---:|---:|---:|---:|
@@ -1022,216 +546,131 @@ Quarter Resolution trace。
 | Denoising | 2.04 | 1.24 | 1.58 | 1.28 | 0.86 |
 | Total single-queue相当 | **7.12** | **3.25** | **4.98** | **5.22** | **2.65** |
 
-Async overlap後のSource括弧値:
-
-- PS5: 4.58 ms
-- PS5 Pro: 2.48 ms
-- XBSX: 3.75 ms
-- XBSS: 3.19 ms
-- RTX4070: 1.90 ms
-
-`*`RTX 4070のWorld TraceにはSource表上注記あり。
-
-注目点はDenoisingが大きな割合を占め、Future Workでも「current denoising costs almost half the pass」とされること。
+Async overlap後: PS5 4.58、PS5 Pro 2.48、XBSX 3.75、XBSS 3.19、RTX4070 1.90 ms。
 
 ## 49. Performance - Specular GI Timings
 
-Specular RTはSource上:
+PS5 Pro Quality 30fps / PC、Half Resolution:
 
-- PS5 Pro Quality 30fps
-- PC
-
-で利用。
-
-Half Resolution:
-
-| Pass | PS5 Pro 1440p | RTX 4070 1440p |
+| Pass | PS5 Pro 1440p | RTX4070 1440p |
 |---|---:|---:|
-| Tracing | 0.99 ms | 0.70 ms |
-| Lighting | 0.80 ms | 0.92 ms |
-| Denoising | 1.98 ms | 1.60 ms |
+| Tracing | 0.99 | 0.70 |
+| Lighting | 0.80 | 0.92 |
+| Denoising | 1.98 | 1.60 |
 | **Total** | **3.77 ms** | **3.22 ms** |
 
-Quarter ResolutionはPS5 ProでQuality不足だったため、Target framerate / resolutionを満たす範囲でHalfを維持した。
+Quarter ResolutionはPS5 ProでQuality不足だったためHalfを維持した。
+
+![RTGI shipping performance timings（page 129）](./images/ac_shadows__129_ja.svg)
+
+*図: RTGI shipping performance timings（page 129） — **原資料の技術内容を基に日本語で再構成***
 
 ## 50. Production Limitation - 二つのGI SystemをShippingするCost
 
-Sourceが最初に挙げるImplementation limitation:
-
-> Shipping two GI systems is time-consuming
-
-Baked / RTで:
-
-- Contrastが違う
-- GI resultが違う
-- Content reviewが二重
-- SolutionごとのSpecific dataが必要
-
-Platform scalabilityを実現した代償として、Production Support loadが増える。
+Baked / RTでContrastやGI resultが異なるためContent review・Specific data・Art tuningが二重になる。Platform scalabilityを実現した代償としてProduction Support loadが増える。
 
 ## 51. Production Limitation - RT Material SimplificationがManual Labor
 
-Complex Raster ShaderをUnified RT materialへ簡略化する作業は完全自動ではない。
+Complex Raster ShaderをUnified RT materialへ簡略化する作業は完全自動ではない。Future WorkではBVH construction / Material simplification automationを増やす。
 
-Source:
+## 52. Algorithm Limitation - Probe Grid / Visibility / Raster-BVH差分
 
-- Complex shaders cannot always be easily simplified
-- Long manual labor
-
-Future WorkではBVH construction / Material simplificationのAutomationを増やすことをGoalにする。
-
-## 52. Algorithm Limitation - Probe Grid / Visibility / Screen Trace差分
-
-Sourceが残す構造的Failure:
-
-### Uniform Probe Grid
-
-Detailを増やすには:
-
-- Probe spacingを狭める
-- Buffer resolutionを上げる
-
-必要があるが、Cascade全体でUniformに増やすと高cost。
-
-### Probe interpolation always leaks
-
-完全にLeak-proofなVisibility解が無い。
-
-### Raster / BVH mismatch
-
-Screen TraceからWorld Traceへ移行する際、Simplified BVH Geometryとの差でSelf-intersection / Occlusion disparity。
-
-Worst caseではSource notesに約**50 cm**のGeometry difference例があり、単純offsetでは解決しない。
-
-### Complex Scene noise
-
-Basement等でIndoor Volumeを外さざるを得ないケース、Probe fallbackを減らすとNoise増加、Modern UpscalerがGI noiseをさらにfilter/upscaleする問題。
+- Probe spacing / Buffer resolutionを上げるとUniform cascade全体costが増える
+- Probe interpolationを完全Leak-proofにできない
+- Screen TraceからWorld Traceへ切り替えるとSimplified BVHとの差でSelf-intersection / Occlusion disparity
+- Source noteのWorst caseではRaster/BVH geometry差が約50 cm級
+- Complex SceneはDenoise / Upscale後もNoiseが残る
 
 ## 53. Future Work
 
-Sourceの方向性:
-
-1. Production support load削減
-   - BVH construction automation
-   - Material simplification automation
-2. Lower platformへScale
-   - AC ShadowsではXBSS RTGIはMemory constraintで非対応
-3. Noise / Leak削減
-   - Importance Sampling
-   - Surface-aligned Probe generation
-   - Sparse Cascades
-4. Better / Faster denoising
-   - 現状DenoiserがPass costの大きな割合
-5. RT World qualityのLOD化
-   - 現状はPlatformごと固定Quality
-6. 3D Motion Vector
-   - Disocclusion validation改善
+- BVH construction / Material simplification自動化
+- Lower platformへScale（AC Shadows時点ではXBSS RTGIはMemory constraint）
+- Importance Sampling
+- Surface-aligned Probes / Sparse Cascades
+- Better / Faster denoising
+- RT World qualityのLOD化
+- 3D Motion VectorでDisocclusion改善
 
 ## 54. Validation / Reproduction
 
-このSystemを別Engine / Prototypeで評価するときは、Feature単体だけでなく**Approximation boundaryを意図的に壊すTest**を用意する。
-
 ### Scene Description
-
-- RasterとRT Low LODを並べる
-- Character / Moving vegetationをBVHから除外
-- Small clutter culling distanceを変える
-- Screen Trace→World Trace切替地点でIntersection gapを確認
+- RasterとRT Low LODを比較
+- Character / Moving vegetation / Small clutterをBVHから除外
+- Screen→World Trace切替でIntersection gap確認
 
 ### Probe Update
-
-- Cameraを高速移動しNew Probe割合を増やす
-- 512 / 1024 update budgetを比較
-- GBuffer Full / Quarter / Relight-only割合を記録
-- Day→Nightを高速transitionし未更新ProbeのLighting Scale correctionを見る
+- Camera高速移動でNew Probe割合を増やす
+- 512 / 1024 budget比較
+- Full / Quarter / Relight-only割合を記録
+- Day→Night高速transitionでLighting Scale correction確認
 
 ### Leak Test
-
 - Thin wall
 - Angled wall
-- Interior / Exterior境界
+- Interior / Exterior
 - Cave / Basement
-- CSM / Secondary Shadow coverage外
+- Shadow coverage外
 
-を用意し、Probe offset / Indoor classification / Probe AOを段階的にON/OFF。
-
-### Noise / Disocclusion
-
+### Noise Test
 - Bright exterior + Dark interior
 - Fast Character movement
 - Wind vegetation
 - Thin translucency
 
-でHistory無しFrameを確認。
-
 ### Performance
-
-必ず:
-
-- Internal resolution
-- Trace resolution（quarter / half）
-- Probe update count
-- BLAS / TLAS instance count
-- Async overlap有無
-- Denoising cost
-
-を一緒に記録する。
+Internal resolution、Trace resolution、Probe update count、BLAS/TLAS instance count、Async overlap、Denoising costを一緒に記録する。
 
 ## 55. Decision Trail
 
 ```text
 World / TOD / Weather / Seasonが増えBakeがscaleしない
     ↓
-High-end pathでDynamic RTGIを導入
+High-end pathでDynamic RTGI
     ↓
-Raster SceneをそのままBVHへ入れると重い
+Raster SceneそのままのBVHは重い
     ↓
-Low LOD / Cull / Unified RT MaterialでSpeed over Precision
+Low LOD / Cull / Unified RT Material
     ↓
-Secondary indirectを毎回長Rayで解くと重い・Noiseが多い
+Secondary indirectのLong Rayは重くNoiseが多い
     ↓
-10K Probe VolumeをRadiance / Irradiance Cacheとして利用
+10K Probe VolumeをRadiance / Irradiance Cacheへ
     ↓
-Probe GBufferをcacheしGeometry traceとRelightingを分離
+Probe GBuffer cacheでGeometry traceとRelightを分離
     ↓
-Probeは512/1024 budgetでtime-slice
+512/1024 budgetでtime-slice
     ↓
-Per-pixel DiffuseはQuarter-res + Screen→World hybrid trace
+Diffuse = Quarter-res Screen→World hybrid + SH + Denoise
     ↓
-SH encode + Denoise + Full-res normal evaluationでDirectionalityを戻す
+Specularを短期追加 → Half-res Quality specialization
     ↓
-Specularを短期間で追加 → Half-res / Quality優先specialization
+Diffuse用Vegetation approximationがMirrorで破綻 → SpecularはAlpha-test max4
     ↓
-Diffuse用Vegetation approximationはMirrorで破綻 → SpecularはAlpha-test max4
+Probe interpolation leak → Secondary Shadow / Indoor Volume / Probe AO / RTAO / GTAO
     ↓
-Probe interpolationはLeakを完全解決できない
+Infinite ray noise → Short Ray + Stable Radiance Cache
     ↓
-Secondary Shadow / Indoor Volume / Probe AO / RTAO / GTAOを重ねる
-    ↓
-Infinite rayはNoiseが多い → Short Ray + Stable Radiance Cache
-    ↓
-Shipping後もUniform Probe / Material labor / Denoiser costがLimitとして残る
+Uniform Probe / Material labor / Denoiser costがLimitとして残る
 ```
 
 ## 56. Knowledge Library向け持ち帰り
 
-- RTGIをRaster Sceneの高精度Replicaとして設計すると、Open WorldでMemory / Update costが破綻しやすい。**Indirect lightingに必要なGeometry representationへ意図的に簡略化**する選択がある。
-- Screen-space traceは「安いRay」だけでなく、Coarse BVHが落としたRaster Geometryを補完するQuality layerにもなる。
-- Probe GBuffer cacheによってGeometry visibility更新とLighting update frequencyを分離すると、Dynamic Lightが多いSceneで有利。
-- Probe Updateは「全Probeを低頻度」より、New / Geometry refresh / Relight-onlyへ分けたBudget schedulingがProduction stabilityを作る。
-- Alpha-tested vegetationではAny-hit countだけでなくWave divergenceがcost source。Diffuse / SpecularでApproximationを分けるのも有効。
-- Leakを完全な1 Algorithmで消せない場合、Direct Shadow / Probe Visibility / Indoor classification / AOを異なるscaleで組み合わせる。
-- DenoisingはRTの後処理ではなく、Pipeline costの中心Component。Trace resolutionを下げるほどDenoiser / Upscale architectureが重要になる。
-- Baked + RTのDual PathはPlatform coverageを広げる一方、Art / QA / Data productionを二重化する。
+- Open World RTGIではRaster Sceneの高精度Replicaより、Indirect Lightingに必要なGeometryへ意図的に簡略化する選択がある。
+- Screen-space traceは安価なRayだけでなく、Coarse BVHの欠落Geometryを補完するQuality layer。
+- Probe GBuffer cacheでGeometry visibility更新とLighting update frequencyを分離できる。
+- Probe UpdateはNew / Geometry refresh / Relight-onlyへ分けたBudget schedulingが安定する。
+- Alpha-tested vegetationではWave divergenceがcost source。Diffuse / SpecularでApproximationを分けられる。
+- Leakを1 Algorithmで消せない場合、Shadow / Visibility / Indoor classification / AOを異なるScaleで積み重ねる。
+- DenoisingはRTの後処理ではなくPipeline costの中心Component。
+- Baked + RT Dual PathはPlatform coverageと引き換えにArt / QA / Data productionを二重化する。
 
 ## Knowledge Notes — 検証チェック
 
-- [ ] Source performanceを引用するとき、Platform / Internal Resolution / Probe budget / Async overlapを併記したか。
+- [ ] Performance値にPlatform / Internal Resolution / Probe budget / Async overlapを付けたか。
 - [ ] RT SceneとRaster SceneのGeometry差をDebug viewで確認したか。
 - [ ] Probe GBuffer updateとLighting-only updateを別々にProfileしたか。
-- [ ] Camera高速移動時のNew Probe budget overflowを確認したか。
+- [ ] Camera高速移動時のNew Probe budgetを確認したか。
 - [ ] Alpha-tested vegetationをDiffuse / SpecularそれぞれのApproximationで比較したか。
 - [ ] Indoor / Outdoor境界、Thin wall、Shadow coverage外でLeak testを行ったか。
-- [ ] Disocclusion pixelとVegetationへMaterial-aware Denoise ruleを適用したか。
+- [ ] Disocclusion / VegetationへMaterial-aware Denoise ruleを適用したか。
 - [ ] Denoising costをRay Trace costと同じ重要度で計測したか。
 - [ ] BVH / Probe persistent memoryをGPU timingとは別にBudget化したか。
