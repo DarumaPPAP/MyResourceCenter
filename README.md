@@ -26,7 +26,7 @@ UnityAgent / MyUnityMCP
 ### MyResourceCenterに置くもの
 
 - 登録済みWebサイトとSource Fact
-- PDF/PPTX由来の日本語Markdown
+- PDF/PPTX由来の日本語Knowledge Note
 - Markdownに必要な重要図
 - PDF/PPTX原本のインベントリとDrive参照
 - AIが検索・運用するためのJSON Catalog
@@ -69,12 +69,45 @@ AIはHTMLをスクレイピングせず、原則JSON Catalogから対象を絞�
 
 ## Documents
 
-- `sources/markdown/` — 変換・日本語化・強化済みMarkdown
+- `sources/markdown/` — 変換・日本語化・強化済みKnowledge Note
 - `sources/markdown/images/` — Markdown埋め込み用重要図
 - `sources/websites/registered-websites.md` — GitHub上で確認できるWeb一覧
 - `sources/originals/README.md` — 原本一覧
 
 > 100 MiBを超えるPPTXが複数存在するため、原本バイナリは通常Gitへ無理に複製せずGoogle Driveを保管場所として維持します。GitHubにはインベントリと変換成果物を置きます。
+
+## Knowledge Note V2
+
+新規Documentおよび全面再強化するDocumentは **Knowledge Note V2** を基準にします。
+
+V2の目的は「要約を少し詳しくする」ことではありません。
+
+**原資料を毎回開き直さなくても、主要な技術判断・実装構造・性能条件・失敗理由・制約・再検証方法を追えるSource-completeな技術資料**を作ります。
+
+主な深度要件:
+
+- Source Coverage Mapを先に作り、主要Topicの欠落を防ぐ
+- Problem → Requirements → Attempts → Adopted design → Result → Constraintを保持
+- Architecture / Pipeline / Data / Buffer / Algorithm / Code / EquationをSourceにある範囲で保持
+- Performance値はGPU / Platform / Resolution / Quality / Scene条件とセットで保持
+- Rejected alternatives / Failure Mode / Artifact / Worst caseをKnowledgeとして保持
+- `情報境界`でfull / partial extractionと外部補完を明記
+- Genericな一般論やChecklistによる文字数水増しは禁止
+
+正本:
+
+- `.ai/skills/strengthen-markdown/SKILL.md`
+- `.ai/skills/strengthen-markdown/references/knowledge-note-v2.md`
+- `.ai/skills/register-document/SKILL.md`
+
+Depth audit:
+
+```bash
+python tools/audit_knowledge_depth.py
+python tools/audit_knowledge_depth.py --json
+```
+
+V1資料は即座に無効にはせず、原本を再読しながらV2へ段階移行します。単純にmarkerだけをV2へ変更してはいけません。
 
 ## Registration Skills
 
@@ -111,3 +144,14 @@ Markdown + catalog/documents.json
 ## Validation
 
 `tools/validate_library.py` と `.github/workflows/validate-library.yml` がSource Library / Catalog / Markdown参照 / Knowledge Figure Skill構成の整合性を検証します。
+
+Knowledge Note V2では、単純な文字数だけでなく以下も検証対象です。
+
+- Source Coverage section
+- Technical detail section
+- Decision / Performance section
+- Reproduction / Validation section
+- Information boundary
+- Generic checklistを除いたsubstantive text量
+
+既存資料のV2移行優先度は `tools/audit_knowledge_depth.py` で確認します。
