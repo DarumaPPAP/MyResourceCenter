@@ -1,95 +1,219 @@
 # FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring
 
-<!-- KNOWLEDGE_ENHANCED_V1 -->
+<!-- KNOWLEDGE_ENHANCED_V2 -->
 <!--
-tags: ShaderAuthoring, Serac, DSL, HLSL, Frostbite, Compiler
-level: architecture / tooling
+tags: ShaderAuthoring, Serac, DSL, HLSL, Frostbite, Compiler, DXC, ShaderGraph, ComponentReplacement, Interpolation
+level: architecture / tooling / compiler implementation
 engine: Frostbite
 source_format: PPTX
 language: ja (technical identifiers preserved in English)
+source_scope: Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx, 56 slides + speaker notes
+coverage_status: full_primary_pptx_with_speaker_notes
 -->
 
-> **Knowledge Note**: 原資料の技術内容を保持した日本語版です。API名、Shader/関数/変数名、アルゴリズム名、GPU用語は検索性を優先して英語表記を残しています。
+> **Knowledge Note V2**: EA FrostbiteのShader Authoring language `Serac`を、表面的なDSL紹介ではなく、旧C++ code generatorが破綻した理由、DAG/Domain codegen、DXC/Clang AST解析、Component Replacement、Extern binding、Automatic Interpolation、Node Graph双方向統合、Usage Analysis/Culling、Productionで良かった点・失敗した点まで追えるよう再構成した日本語技術資料です。
 
 ## この資料で分かること
-- 巨大HLSL codebaseで生じるcomposition/variation/compile問題
-- Seracがshader authoring DSLとして解決しようとした責務
-- Spire/Bungie TFX等から受けた設計上の影響
 
-## 実装・設計へ持ち帰るポイント
-- shader featureをpreprocessor keywordだけで増殖させず、型/関数compositionとして表現する
-- authoring languageとbackend codegenを分離し、platform差異をcompile layerへ閉じ込める
-- tooling/diagnosticsをlanguage designの一部として扱う
+- Battlefield / Dead Space / Sports / UFC / Need for Speed / Dragon Ageなど、全く異なるRendering requirementを1 Engineで支えるとShader architectureへどんな拡張性が必要になるか。
+- Frostbite規模でRaw HLSLだけを使うと、Global namespace、Centralized definitions、Binding、Node Graph、ExtensibilityのどこがSoftware Engineering上の問題になるか。
+- 旧Frostbiteの「C++でHLSLを生成するSystem」が、保守性・Iteration・Extensibilityの面でなぜ持続不能になったか。
+- SeracがSpireのDeclarative pipeline / Interfaceと、Bungie TFXの「実行Codeは既存HLSLのまま」という考え方をどう組み合わせたか。
+- `component` / `technique` / `export` / `extern` / `Domain`を使い、Explicit entry pointを書かずにShader stageを構築する仕組み。
+- Shader dependencyをDAGへ変換し、Domain partitionからVS / PS等を生成するCompiler architecture。
+- HLSL parserを自作せず、Open Source DXCのLow-level Clang APIからASTを取得してFunction / Dependency / Usageを解析する理由。
+- Interface実装をCode Generation時にType substitutionする`Component Replacement`と、Runtime virtual dispatchを発生させずShader variationを構成する方法。
+- `extern`のStorage DomainからCBuffer / Vertex Element / PerView / PerInstance bindingを自動構築し、CPU binding codeまで型安全に生成する考え方。
+- DAGのDomain boundaryからVS→PS interpolatorを自動生成・PackingするAutomatic Interpolationと、その利便性が逆にFailureになった点。
+- Serac functionをGraph Nodeへ公開し、逆にNode GraphでSerac Interfaceを実装する双方向Shader Graph統合。
+- HLSL compilerが除去できないInterpolator等を、Serac側のUsage AnalysisでCodegen前にCullする方法。
+- Battlefield 2042で限定Shipping→Engine-wide Portへ広げたProduction statusと、Engineer / Technical Artistの評価。
+- Component semantics、Fake virtual calls、Auto Interpolation、Generated HLSL readabilityという「実際に使って分かった弱点」。
 
-## 読むときの注意点
-- DSL導入はcompiler/toolchain保守コストを生むため組織規模と釣り合うか判断する
-- generated HLSLの可読性とGPU profiler上の追跡性を失わない仕組みが必要
+## 原資料カバレッジ
 
-## 検索キーワード
+| Source範囲 | 主題 | 本文Section |
+|---|---|---|
+| slides 3-10 + Notes | Frostbite title variety、1 Engine内でもForward/Deferred等が変わる背景 | Problem / Requirements |
+| slides 11-13 + Notes | HLSL at Scale、旧C++ HLSL generatorの問題 | Raw HLSL / Rejected legacy system |
+| slides 14-16 + Notes | Spire / TFXから受けた設計影響 | Inspiration / Decision |
+| slides 17-28 + Notes | Component / Technique / Export / DAG / Domain / HLSL parsing | Serac Language / Compiler Pipeline |
+| slides 29-33 + Notes | Interface / Component Replacement / 実利用例 | Component Replacement |
+| slides 34-35 + Notes | Extern / Storage Domain / Binding generation | Data Binding Architecture |
+| slides 36-39 + Notes | Automatic Interpolation / AllowedDomains | Interpolation / Stage placement |
+| slides 40-44 + Notes | Graph Node metadata / Graph-implemented Interface | Node Graph Integration |
+| slides 45-50 + Notes | Current status / Well / Less well / Future / Conclusions | Production Result / Failure / Future |
+| bonus 54-56 + Notes | Fake virtual self-call / Culling / Usage Analysis | Failure detail / Codegen Culling |
 
-`ShaderAuthoring`, `Serac`, `DSL`, `HLSL`, `Frostbite`, `Compiler`
+## 情報境界
 
----
+- **Primary Source**: Google Drive上のPPTX（56 slides、約80 MB）をraw取得し、Slide本文とSpeaker Notesを全て確認した。
+- Speaker NotesはSlide本文より設計理由・旧SystemのFailure・Production feedbackが詳しいため、本NoteではPrimary Sourceの一部として扱う。
+- SeracはFrostbite固有問題へのSolutionであり、講演者自身も「general solutionではない」と明言する。したがって「全Engineが独自Shader languageを作るべき」という結論にはしていない。
+- SourceにはShader compile timeやRuntime GPU msの定量Benchmarkはほぼ無い。性能数値を推測して追加せず、Iteration / Maintenance / Codegen / Binding / CullingのArchitecture判断を中心に保持する。
+- Slang / HLSL 2021等は最後に関連技術として言及されるが、Source外の現行Feature比較は追加しない。
+- Unity Shader GraphやUnreal Materialへ直接対応付ける移植案はSource Factではないため、このKnowledge Noteでは扱わない。
 
-> **図版方針**: GitHubでの可読性を優先し、主要図は原資料の技術内容・数値を保持した日本語SVGとして再構成しています。元の抽出／再構成WebPは比較・出典確認用に残しています。
+## 1. Problem - FrostbiteにはOne-size-fits-all Shaderが成立しない
 
+FrostbiteはEA内部のAAA Engineとして、互いに大きく異なるGameを支える。
 
-- **原資料**: `Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx`
-- **講演者**: Simon Taylor / Senior Software Engineer, EA Frostbite
-- **変換方針**: 説明文を日本語化し、`Serac`、`HLSL`、`component`、`extern`、`Domain`、API/識別子は原表記を維持。
+Speaker Notesで例示されるのは:
 
-## 1. なぜ新しいShader Languageが必要だったのか
+- `Battlefield 2042`: Large World / Fast-paced FPS
+- `Dead Space`: Slow-paced Corridor Shooter
+- `Madden`: Thousands of Animated Crowd Characters
+- `UFC`: Very close camera、2 Characterへ強くFocus
+- `Need for Speed Unbound`: Huge Open World + Very Fast Traversal、Streaming重視
+- `Dragon Age: The Veilguard`: Fantasy + detailed strand-based hair
 
-FrostbiteはBattlefield、Dead Space、Madden、UFC、Need for Speed、Dragon Age、FCなど非常に異なるゲームを支える社内AAA engineである。同じFC 24でもSwitch gameplayとPC replayではForward/Deferredやshadow solutionが異なる。
+さらに同じ`FC 24`でも:
 
-したがってFrostbiteには「one-size-fits-all」ではなく、**各game teamが画作りとperformance targetに合わせて拡張できるshader architecture**が必要だった。
+- Switch gameplay
+- PC replay mode
 
-### 大規模HLSLの問題
+でRenderingが大きく異なり、Forward / DeferredやShadow solutionまで別になる。
 
-Frostbite規模では生のHLSLだけで管理することが難しい。
+結論は単純で、Frostbite core側が1つの固定Shader構成を押し付けることはできない。
 
-- function/resource等がglobalで`private`/`protected`がない
-- cbufferやVS→PS interpolatorなどcentralized definitionが多い
-- shaderとCPU dispatch codeに型安全なlinkがない
-- string/register bindingに依存
-- extensibility mechanismが乏しい
-- node graphとの統合機構がない
+必要なのは、**Game teamがPerformance targetとVisual targetに合わせてShader system自体を拡張・差し替えできるArchitecture**。
 
-旧FrostbiteではC++によるHLSL code generationを大量に使っていたが、
+## 2. Technical Constraint - HLSL at Scale
 
-- C++で「shader codeを出力するcode」を手書き
-- 大量の`if`/`switch`/hard-coded enum
-- generated HLSLを予測しづらい
-- C++ rebuild → shader compile → game relaunchでiterationが遅い
-- 拡張性が低い
+HLSLそのものがGPU programming languageとして悪いという話ではない。Frostbite規模のSoftware Engineeringで不足するMechanismが問題になる。
 
-という問題を抱えていた。
+### Global everything
 
-## 2. Spire と Bungie TFXからの影響
+Function / Resource等がGlobalで、C++の`private` / `protected`に相当するEncapsulationが無い。
+
+小さなShaderなら問題にならなくても、大規模Shared codebaseでは「自分の変更が別TeamのShaderを壊す」Riskが上がる。
+
+### Centralized definitions
+
+Shader全体の1箇所へ定義を集める必要があるもの:
+
+- Efficiently packed CBuffer
+- Vertex→Pixel Interpolator signature
+- Entry point arguments / outputs
+
+Feature拡張のたびに中央Definitionへ変更を入れる必要があり、ExtensionがCoreを編集する構造になる。
+
+### CPU DispatchとのLinkが無い
+
+Shader ResourceとCPU launch codeがType-safeに繋がっておらず、String name / Register index bindingへ依存しやすい。
+
+### Native extensibility mechanism不足
+
+Large Engineが求める「Game-specific implementationへ差し替える」MechanismがLanguage自体に無い。
+
+### Node Graph統合
+
+Technical Artist向けNode GraphはProduction上重要だが、Raw HLSLにはGraph metadata / Reflection / Interface contractが無い。
+
+その結果、一般的なEngineはHLSLの上に**何らかのCode Generation Layer**を作ることになる。
+
+## 3. Rejected Legacy System - C++でShaderをPrintするSystem
+
+Serac以前のFrostbiteもHLSL generatorを持っていた。
+
+Speaker Notesの表現では:
+
+- Lots of handwritten C++ code-printing-code
+- Endless `if` / `switch`
+- Hardcoded enums controlling everything
+
+しかもGlue codeだけでなく、Skinning calculationのような本質的Shader logicまでC++ Generator内へ入っていた。
+
+### Failure 1 - Generated Shaderを想像しづらい
+
+Programmerが読んでいるのはC++であり、最終HLSLではない。
+
+「この条件分岐から最終的にどんなShaderになるか」を頭の中で復元する必要があり、Maintenanceが難しい。
+
+### Failure 2 - Iterationが極端に遅い
+
+変更確認のFlow:
+
+```text
+C++ Generator編集
+  ↓
+Tool / Engineを閉じる
+  ↓
+C++ rebuild
+  ↓
+Shader再Compile
+  ↓
+Game再Launch
+  ↓
+見た目確認
+```
+
+Shader logicの小変更にEngine rebuild cycleが混ざる。
+
+### Failure 3 - Hardcoded variationが増殖
+
+Enum / SwitchでFeature variationを管理するため、新Game requirementが増えるたび中央Codeへcaseが増える。
+
+このSystemはOrganic growthでComplexityを増し、Sourceでは**no longer sustainable**に近い状態へ達したと説明される。
+
+## 4. Decision - SpireとTFXの長所を組み合わせる
 
 ### Spire
 
-SIGGRAPH 2016のSpireは、個別stageのentry pointを書くのではなく、pipeline全体を宣言的に記述する。`interface`で実装を差し替えられる点も重要だった。
+SIGGRAPH 2016 `A System for Rapid Exploration of Shader Optimization Choices`。
 
-ただしFrostbiteには約18万行のHLSLがあり、全面rewriteは非現実的だった。
+特徴:
 
-### TFX
+- VS / PS entry pointを直接書くのではない
+- Pipeline全体をDeclarativeに定義
+- Shaderが「何を出力するか」を宣言
+- `interface`によるImplementation replacement
 
-Bungie TFXは新しいshader languageでpipeline構造を管理しつつ、実行code自体はpure HLSLとして埋め込む。
+InterfaceはPaperではOptimization choice探索へ使われるが、Frostbite側はGeneral extensibility mechanismとして評価した。
 
-Seracは2018年から、**Spireの宣言的pipeline / interface思想と、TFXの既存HLSL再利用性を組み合わせる**方向で開発された。
+### Spireをそのまま使えない理由
 
-## 3. Seracの基本要素
+Frostbiteには当時約**180,000 lines of HLSL**が存在。
 
-### `component`
+Spireへ全面RewriteするCostは現実的ではない。
 
-Seracのcodeは`component`を単位として配置される。
+### Bungie TFX
+
+GDC 2017 Destiny Shader Pipeline。
+
+TFXはPipeline DSLを持ちながら、Executable logicをPure HLSL blockとして保持できる。
+
+これはFrostbiteにとって非常に重要だった。
+
+### SeracのDecision
+
+2018年に開発開始。
+
+```text
+Spire
+  - Declarative pipeline
+  - Interface / replacement
+
+TFX
+  - Existing HLSLを保持
+  - Wrapper language
+
+          ↓
+        Serac
+```
+
+**既存180K lines HLSLというAssetを捨てずに、Software Engineering structureだけを置き換える**のが核。
+
+## 5. Serac Language Model - `component`
+
+Serac codeの基本単位は`component`。
 
 ```text
 component PixelShader
 {
     [Domain("PerDispatch")]
     extern Texture2D<float4> MyTex;
+
     UvSource source;
 
     #hlsl
@@ -101,48 +225,105 @@ component PixelShader
 }
 ```
 
-componentは:
+Componentは:
 
-- pure HLSL blockを持てる
-- 他componentを参照できる
-- `extern`を通じて外部dataへアクセスできる
-- HLSL側からcomponent/externをmemberのように使用できる
+- HLSL function blockを持つ
+- 他Componentを参照する
+- `extern`からExternal dataをImportする
+- HLSL bodyではComponent / ExternをMemberのように扱う
 
-### `technique` と `export`
+ただし後述するように、**C++ classと同じStateful objectではない**。
 
-`technique`がcomplete shader pipelineを定義する。明示的なVS/PS entry pointではなく、
+## 6. `technique` / `export` - Entry PointではなくOutputを宣言する
+
+Complete shaderは`technique`で定義。
 
 ```text
-[Domain("Vs")]
-[Semantic("SV_Position")]
-export float4 Position = vt.pos();
+technique MyTechnique
+{
+    VertexTransform vt;
+    PixelShader ps;
+
+    [Domain("Vs")]
+    [Semantic("SV_Position")]
+    export float4 Position = vt.pos();
+
+    [Domain("Ps")]
+    [Semantic("SV_Target0")]
+    export float4 Colour = ps.colour();
+}
 ```
 
-のような`export`で「何を出力するか」を宣言する。
+VS / PS function signatureをUserが直接組み立てず、`export`で「最終的に必要なOutput」を宣言する。
 
-## 4. DAGとDomain
+このDeclarative styleが、後述のDAG / Auto-interpolation / Cullingを可能にする。
 
-Seracは単純なsource-to-source translatorではない。
+## 7. Compiler Architecture - DependencyをDAGへ変換する
 
-1. `export`から参照componentを辿る。
-2. component dependencyをDAG（Directed Acyclic Graph）にする。
-3. `extern`がgraph inputになる。
-4. 各nodeを`Domain`へpartitionする。
-5. Vs/Ps等のdomainごとにcode generationする。
+Seracは単純なText replacement / Source-to-source translatorではない。
 
-Spireでいう`World`に相当する概念をSeracでは`Domain`と呼ぶ。
+1. TechniqueのExportから開始
+2. Exportが参照するComponentをNode化
+3. Componentが参照するComponentを再帰的にNode化
+4. `extern`をGraph inputとして置く
+5. Dependency全体をDAGへする
 
-## 5. HLSL ParsingにはDXC/Clang ASTを利用
+概念図:
 
-componentのHLSL function定義や依存関係を解析するため、自前parserは作らず、open-source DirectX Shader Compiler（DXC）のlow-level Clang APIをlinkしてASTを取得する。
+```text
+Externs / Vertex Data
+       ↓
+  Component DAG
+       ↓
+   Export outputs
+```
 
-これによりMicrosoftがHLSL languageを拡張しても、自前parser追従の負担を避けられる。
+Graphへ変換することで「最終Outputへ到達しないFeature」を後で除外できる。
 
-![Serac Component Replacement のコード例（slide/page 29）](./images/serac__029_ja.svg)
+## 8. Domain Partition - DAGからShader Stageを決める
 
-*図: Serac Component Replacement のコード例（slide/page 29） — **原資料の技術内容を基に日本語で再構成***
+Explicit entry pointが無いため、Graph Nodeを`Domain`へPartitionする。
 
-## 6. 最重要機能: Component Replacement
+Spireの`World`に相当するConcept。
+
+例:
+
+- `Vs`
+- `Ps`
+- `PerVertex`
+- `PerDispatch`
+- `PerView`
+- `PerInstance`
+
+Exportが指定するDomainをSeedとしてDependencyを追い、どの計算をどのShader stageへ置くか決定。
+
+最終的にDomainごとにGraphをWalkしてHLSLを生成する。
+
+![Serac Automatic Interpolation の構造図（slide/page 38）](./images/serac__038_ja.svg)
+
+*図: Serac Automatic Interpolation の構造図（slide/page 38） — **原資料の技術内容を基に日本語で再構成***
+
+## 9. Technical Detail - HLSL ParsingはDXC / Clang ASTを使う
+
+Serac Component内のExecutable bodyはHLSLのままなので、Compilerは:
+
+- どんなFunctionが定義されているか
+- どのExternを読むか
+- 他ComponentのどのFunctionを呼ぶか
+
+を理解する必要がある。
+
+自前HLSL parserを作ると、MicrosoftがLanguage featureを追加するたび追従が必要。
+
+そこでOpen Source DirectX Shader Compiler（DXC）へLinkし、Standard compiler APIよりLow-levelな**Clang AST API**を使う。
+
+Source slideでは`CXXRecordDecl / FieldDecl / CXXMethodDecl / MemberExpr`等のASTを示す。
+
+これによりSerac自身はHLSL grammarのFull parserを維持せず、Compiler frontendの更新をDXCへ委ねる。
+
+## 10. Core Feature - Component Replacement
+
+Seracで最も重要とSpeaker Notesが評価するFeature。
 
 ```text
 interface IPosition
@@ -151,232 +332,625 @@ interface IPosition
 }
 ```
 
-に対して、
+Implementation:
 
-- `MeshPosition`
-- `TerrainPosition`
-- `ParticlePosition`
+```text
+component MeshPosition : IPosition
+{
+    [Domain("PerVertex")]
+    extern float3 Pos;
 
-など異なるcomponent実装を差し替える。
+    #hlsl
+    float3 position() { return Pos; }
+    #endhlsl
+}
+```
 
-利用側は常に`IPosition`だけを見る。
+利用側:
 
-### HLSL上の実装
+```text
+component PositionUser
+{
+    IPosition p;
 
-HLSLにvirtual functionを導入するわけではない。code generation時に、
+    #hlsl
+    float getPosZ()
+    {
+        return p.position().z;
+    }
+    #endhlsl
+}
+```
+
+Game / Shader permutationごとに`IPosition`を:
+
+- MeshPosition
+- TerrainPosition
+- ParticlePosition
+
+へ差し替えられる。
+
+## 11. Technical Detail - Virtual CallをRuntimeに持ち込まない
+
+HLSLには通常のOO virtual dispatchを持ち込まない。
+
+Codegen時に:
 
 ```text
 IPosition p;
 ```
 
-を
+を:
 
 ```text
 MeshPosition p;
 ```
 
-へ置換する。結果として`p.position()`は普通のinline HLSL callになるため、runtime virtual dispatch overheadはない。
+へ置換する。
 
-制約として、基本的には1 shader permutation内で1 interfaceにつき1 implementationとなる。
+結果:
 
-### Frostbiteでの実利用
+```text
+p.position()
+```
 
-- Vertex Data: Mesh / Terrain / Particles
-- Mesh Transform: Rigid / Skinned / Crowd
-- GI Sampling: Lightmaps / Probes / Surfels
-- Lightmap内部: Directional / SH Lightmaps
-- Texture Sample: Pixel Shader自動gradient版 / Compute用Manual Gradient版
+は普通のInline HLSL function callになる。
 
-Sports titleのCrowdは独自Skinning implementationを差し込める。engine core側はCrowd-specific codeを知らなくてよい。
+Runtime dispatch table / dynamic branchを追加せず、**Compile-time dependency substitutionでVirtual-like semanticsを作る**。
 
-GIだけでも実際には30以上のinterfaceが存在する。
+![Serac Component Replacement のコード例（slide/page 29）](./images/serac__029_ja.svg)
 
-またinterfaceだけでなく通常componentもoverride可能で、現在は**130以上のcomponent/interfaceがどこかでreplacementされている**。
+*図: Serac Component Replacement のコード例（slide/page 29） — **原資料の技術内容を基に日本語で再構成***
 
-## 7. `extern` とData Binding
+## 12. Component ReplacementのProduction Usage
 
-Component Replacementを成立させるには、componentが必要dataを外部entry point引数に依存せず取得できる必要がある。
+Speaker NotesではOriginal expectation以上に広く使われたとされる。
+
+例:
+
+### Vertex Data
+
+- Mesh
+- Terrain
+- Particles
+
+### Mesh Transform
+
+- Rigid
+- Skinned
+- Crowd
+
+Sports gameのCrowdはThousands of animated charactersを持つため、専用Skinning implementationをGame側で差し込める。
+
+Engine coreはCrowd-specific branchを持たなくてよい。
+
+### GI Sample
+
+- Lightmaps
+- Probes
+- Surfels
+
+さらにLightmap内部も:
+
+- Directional Lightmaps
+- SH Lightmaps
+
+へ置換可能。
+
+### Texture Sampling
+
+- Pixel Shader Hardware derivatives
+- Compute Shader Manual gradients
+
+同じHigh-level Material logicからSampling backendだけ差し替える。
+
+Speaker NotesではGIだけで30以上のInterface、Engine全体では**130+ component/interfaceがどこかでReplacement**されていると説明する。
+
+## 13. Constraint - 1 Interfaceにつき基本1 Implementation / Shader
+
+Component Replacementは本物のRuntime polymorphismではない。
+
+基本的に1 Shader permutation内で1 Interfaceへ1 Implementation。
+
+通常は十分だが:
+
+- Nested implementations
+- 同Interface implementationをArrayで複数保持してloop
+
+したいCaseで制約になる。
+
+Future Workで明示される。
+
+## 14. Technical Detail - `extern`でData SourceとStorage Strategyを宣言する
+
+ComponentがCentralized entry-point definitionを編集せずDataを要求できる仕組み。
+
+```text
+component ExternExample
+{
+    [Domain("PerVertex")]
+    [VertexElement("Position")]
+    extern float3 Pos;
+
+    [Domain("PerDispatch")]
+    extern float4 Colour;
+
+    [Domain("PerView")]
+    extern StructuredBuffer<Light> Lights;
+
+    [Domain("PerInstance")]
+    extern float3 InstanceTranslation;
+}
+```
+
+`extern`は「このComponentがこのDataを必要とする」というContract。
+
+BackendはDomain / Attributeから:
+
+- Vertex input
+- CBuffer
+- View resource
+- Instance resource
+- Bindless / Software vertex fetch
+
+等へMappingできる。
+
+## 15. CPU BindingとのLink
+
+Raw HLSLの課題だったCPU↔ShaderのString / Register bindingを、SeracはCodegen対象へ含められる。
+
+Shader側Extern metadataから:
+
+- Resource layout
+- Efficient CBuffer packing
+- CPU binding code
+
+を同時生成。
+
+Storage policyを`PerDispatch`→`PerInstance`へ変えるような変更をUser shader logicへ伝播させずBackend側へ閉じ込められる。
+
+PlatformごとのBinding strategyも同様。
+
+これはShader LanguageをSyntaxだけでなく、**Dispatch codeとのInterface Definition Language**として扱う考え方。
+
+## 16. Automatic Interpolation - DAG boundaryからVS→PSを生成
+
+Pixel Shader側ComponentがPer-Vertex dataを参照した場合、Graph上ではVertex DomainからPixel DomainへDependency edgeが跨ぐ。
+
+SeracはそのEdgeを検出して:
+
+1. VS output生成
+2. PS input生成
+3. Semantic割当
+4. float4 Interpolator packing
+5. VS側assignment
+
+を自動で行う。
+
+User extensionがCentral VS/PS signatureを変更する必要が無い。
+
+## 17. Stage Placement - `[AllowedDomains]`
+
+例えば:
+
+```text
+[AllowedDomains("Vs")]
+component CalculateInVs
+{
+    #hlsl
+    float performCalculationInVs();
+    #endhlsl
+}
+```
+
+のように計算をVertex側へ限定できる。
+
+Graph partitionerが必要なInterpolationを作るため、Feature authorは大量のEntry-point plumbingを書かずに計算Stageを変更できる。
+
+## 18. Node Graph Integration - CodeからGraphへ
+
+Serac functionへMetadataを付ける。
+
+```text
+component Add2Things
+{
+    [Contexts("ShaderEditor")]
+    [Name("Add 2 Things")]
+    [Description("Adds two things.")]
+    float add(float x, float y)
+    @{
+        return x + y;
+    @}
+}
+```
+
+Function signatureがそのままNode portになる。
+
+- Parameter → Input
+- `out` / return → Output
+- `inout` → Input + Output
+
+`@{ ... @}`はFunction declarationをSerac側へ置き、BodyだけHLSLにするSyntaxで、Graph metadataをFunction / Parameterへ付けやすい。
+
+## 19. Node Graph Integration - GraphからCodeへ
+
+逆方向もComponent Replacementで解く。
 
 例:
 
 ```text
-[Domain("PerVertex")]
-extern float3 Pos;
-
-[Domain("PerDispatch")]
-extern float4 Colour;
-
-[Domain("PerView")]
-extern StructuredBuffer<Light> Lights;
-
-[Domain("PerInstance")]
-extern float3 InstanceTranslation;
+interface IMaterial
+{
+    float3 baseColor();
+    float3 normal();
+    float metalMask();
+    float smoothness();
+}
 ```
 
-利点:
+Node Graphへ`Root Node`を追加し、Interface functionに対応するPortを自動生成。
 
-- dataをcomponent private scopeへ閉じ込められる
-- central cbuffer definitionが不要
-- backendがuniformを集約しefficient cbufferへpack
-- HLSLと同時にC++ binding codeを生成しtype-safeに接続
-- `PerDispatch`→`PerInstance`のようなstorage strategy変更を1行で切替可能
-- global settingでbindless化やsoftware vertex fetchへ切替可能
-- platformごとにbinding implementationを変更してもuser shader codeは不変
+Graph connectionが各Function return valueを定義する。
 
-![Serac Automatic Interpolation の構造図（slide/page 38）](./images/serac__038_ja.svg)
+BackendはGraph実装用のDummy Componentを生成し、Serac側では:
 
-*図: Serac Automatic Interpolation の構造図（slide/page 38） — **原資料の技術内容を基に日本語で再構成***
+- Serac Component実装
+- Node Graph実装
 
-## 8. Automatic Interpolation
+の差を意識しない。
 
-Pixel Shader側componentが`PerVertex` dataを参照した場合、SeracはDAGからVS→PS境界を検出し、必要interpolatorを自動挿入する。
+これによりSerac→Graph / Graph→Seracが双方向に繋がり、Manual C++ code generatorを書かずに済む。
 
-これによりextensionがengine coreのVS entry point signatureを書き換える必要がない。
+## 20. Technical Artist Extensibility
 
-float4 packingもbackendで自動化できる。
+SeracはEngineer向けとして始まったが、ProductionではTAにも受け入れられた。
 
-さらに、
+Reason:
+
+- TAはNode Graphを使える
+- 必要ならSerac functionをGraph nodeとして追加できる
+- Engine CoreへC++ codegen patchを要求せずFeatureを拡張できる
+- Graph rootがSerac interface contractを実装するため、Engineer codeと同じPipelineへ統合される
+
+「GraphはArtist向け簡易System」「CodeはEngineer向け別System」と分断しない点がProduction上の強み。
+
+## 21. Technical Detail - Codegen前Usage Culling
+
+HLSL CompilerはUnused function / arithmeticのDead Stripには強い。
+
+しかしVS / PSが別々にCompileされるため、Shader signatureを変えてしまうInterpolator等はCompiler単体では除去できない。
+
+例:
 
 ```text
-[AllowedDomains("Vs")]
+interface ISurface
+{
+    float4 colour();
+    float alpha();
+}
+
+component ZOnly
+{
+    ISurface surface;
+
+    #hlsl
+    float ps()
+    {
+        clip(surface.alpha() - 0.5f);
+        return 0;
+    }
+    #endhlsl
+}
 ```
 
-のような指定で、計算をPSからVSへ移すといったstage placement変更も容易になる。
+`colour()` implementationが:
 
-## 9. Node Graphとの双方向統合
+- Texture sampling
+- Complex graph
+- Multiple interpolators
 
-### Serac functionをGraph Node化
+を持っていても、Z-only pathではAlphaしか使わない。
 
-functionへmetadata attributeを付けるだけでnode graphへ公開できる。
+SeracはDAG / HLSL usageを解析し、`colour()`へ繋がるSubgraphを**Codegen前に削除**する。
 
-```text
-[Contexts("ShaderEditor")]
-[Name("Add 2 Things")]
-[Description("Adds two things.")]
-float add(float x, float y)
-```
+Z-only ShaderのInterpolator / Binding肥大化を防ぐため重要。
 
-- input parameter → input pin
-- `out` / return → output pin
-- `inout` → both
+## 22. Usage Analysis - ASTからExtern / Function dependencyを取る
 
-HLSL bodyだけを`@{ ... @}`で埋め込むsyntaxもあり、attributeを付けやすい。
+DXC AST parsing時に各Serac functionについて:
 
-### GraphでInterfaceを実装
+- Referenced externs
+- Called functions on other components
 
-逆方向もcomponent replacementを利用する。
+を抽出。
 
-`IMaterial`のようなSerac interfaceをnode graph側root nodeで実装すると、backendがdummy componentとfunction codeを生成する。
+これをDependency graphへ反映し、Unused branchをCullする。
 
-Serac側はその実装がSerac componentなのかnode graphなのかを意識しない。
+### 以前試した高精度方式
 
-結果として**手書きcode generatorを追加せず、Serac ↔ Node Graphを双方向接続**できる。
+Full HLSL compilerを使いFlow Control / Dead Codeまで正確に分析するSystemも試した。
 
-## 10. Shader Culling / Usage Analysis
+### 捨てた理由
 
-HLSL compilerのdead strippingだけではinterpolatorなどshader stage signatureに関わる不要dataを完全には除去できない。
+**Too slow in practice**。
 
-Seracではcode generation前にDAG/ASTを解析し、実際に参照されていないcomponent function、extern、interpolatorをcullする。
+最終的には:
 
-例としてZ-only shaderが`surface.alpha()`しか使わない場合、`surface.colour()`側の複雑なgraph、texture、interpolatorは生成しない。
+- Flow controlを完全理解しない
+- Dead branchを完全には取れない
 
-解析はDXC ASTから、
+Simpler AST usage analysisへ戻した。
 
-- どのexternを参照するか
-- どのcomponent functionをcallするか
+Speaker NotesではこのSimple systemが**99% of casesで十分**とする。
 
-を抽出する簡易方式。flow controlや完全なdead code eliminationまでは見ないが、高速で99%の実用caseに十分だった。以前はfull compilerを用いた高精度解析も試したが、遅すぎて撤回した。
+Compiler precisionを最大化するより、Live iterationで使えるAnalysis costを優先したDecision。
 
-## 11. Production Status
+## 23. Current Production Status
 
-- Battlefield 2042で限定用途にshipping
+- Battlefield 2042で限定用途にShipping
   - 特にTerrain Virtual Texture composition
-- その後、旧C++ generation system由来のengine shaderはSeracへport
-- productionで使用され、後続titleへ展開
-- Pure handwritten HLSLすべてを移行済みという意味ではない
+- その後、旧C++ HLSL generation systemを使っていたEngine ShaderをSeracへPort
+- Productionで利用中、Upcoming titlesへShipping予定と講演時点で説明
+- Pure handwritten HLSL shader全てをPort済みという意味ではない
+
+「Big bang replacement」ではなく、限定用途でShipping→Engine-wide migrationという段階導入。
+
+## 24. Production Result - What Went Well
 
 ![Serac — What Went Well（slide/page 47）](./images/serac__047_ja.svg)
 
 *図: Serac — What Went Well（slide/page 47） — **原資料の技術内容を基に日本語で再構成***
 
-## 12. 良かった点
+### 実際にShipした
 
-- 実際にshipできた
-- Engineerの評判が良い
-- code-generating-codeではなく直接shader logicを書ける
-- live editが可能
-- Component Replacementが想定以上に強力
-- modularity / extensibilityが向上
-- Technical Artistもnode graph extensionへ利用できた
+Language / Compiler projectは作るだけで終わりやすいが、Battlefield 2042でProduction利用された。
 
-## 13. 問題点
+### Engineersの評価が良い
 
-### ComponentはClassではない
+旧Systemの「Code that generates code」ではなく、Shader logicを直接書ける。
 
-見た目はclassに近いが、stateful objectではなく、実質singleton的なcode encapsulation unit。
+### Live Edit
 
-stackへ生成したりfunction引数で自由に渡すC++ classのような使い方はできない。
+C++ rebuild / Game relaunchを挟まず変更を確認できるためIterationが改善。
 
-### Fake Virtual Callの限界
+### Component Replacement
 
-replacementはcode generation時のtype substitutionなので、component自身のimplicit `this`経由callはoverride先ではなくbase implementationへ向かうcaseがある。
+Original design expectation以上に使われ、Engine-wide modularityの中心機能になった。
 
-workaroundはあるが綺麗ではない。
+### TAにも使えた
 
-### Auto Interpolation
+Graph integrationによってTAがEngineer介入なしでFeature extensionできるCaseが増えた。
 
-便利な反面、engineerが気づかないまま大量interpolatorを追加しやすい。講演者は後から振り返り、explicit opt-inを要求するsemi-automatic方式も有力だったと述べる。
+## 25. Trade-off / Failure Mode - ComponentはClassではない
 
-### Generated HLSLがVerbose
+見た目がC++ classに似ているため、Engineerは最初:
 
-Debug時に追跡しづらい。
+- StackにInstanceを作る
+- Function argumentとして渡す
+- Stateful objectとして扱う
 
-## 14. Future Work
+と考えやすい。
 
-- 1 interface / 1 implementation制限を緩和
-- nested implementation
-- implementation array + loop
-- Mesh Shaderへの対応
-  - Compute的なLDS/wave operation controlと、Vertex Pipeline的なautomatic interpolationを両立したい
-- usability改善
+しかしComponentは実質:
 
-## 15. 重要な設計上の学び
+- Singleton-like
+- Code encapsulation unit
+- StateをInstanceごとに持つObjectではない
 
-Seracの価値は新しいshading modelそのものではなく、**巨大なshader codebaseを長期間維持するSoftware Engineering問題を解くこと**にある。
+SourceはこれをNon-obvious semantics / learning curveとして挙げる。
 
-HLSLが誕生したShader Model 2.0時代と比較して、2024年のshaderは桁違いに複雑で、live serviceによってcode lifetimeも長い。
+Syntaxが既存Language constructに似ていることが逆に誤解を生む例。
 
-SeracはFrostbite固有問題への解であり汎用解ではないが、
+## 26. Failure Mode - Fake Virtual CallはReal Virtual Callではない
 
-- encapsulation
-- modular replacement
-- typed binding
-- graph integration
-- automatic pipeline plumbing
+Component ReplacementはReference fieldのTypeをCodegen時に置換する。
 
-をshader language/toolchain側で扱う必要性を示している。
+したがってExplicit reference経由ならOverride先へCallできる。
 
-## 参考資料
+しかしComponent内部からImplicit `this`経由で:
 
-- Yong He et al., *A System for Rapid Exploration of Shader Optimization Choices (Spire)*
-- Natalya Tatarchuk, Chris Tchou, *TFX: Destiny Shader Pipeline*
-- Andrew Lauritzen, *Future Directions for Compute-for-Graphics*
-- DirectX Shader Compiler (DXC)
+```text
+getVector()
+```
 
----
+のように自己Callすると、Child replacementではなくBase implementationへ行くCaseがある。
+
+Bonus slideでは:
+
+```text
+float3 getNormalisedVector()
+{
+    return normalize(getVector());
+}
+```
+
+でこの問題を示す。
+
+Workaroundは存在するがSpeaker Notesでは**pretty ugly**と評価。
+
+Compile-time substitutionでOO illusionを作った代償。
+
+## 27. Failure Mode - Automatic Interpolationは便利すぎる
+
+Auto-interpolationはExtensibilityの重要機能だが、Userが気付かないままInterpolator数を増やしやすい。
+
+Feature codeからPerVertex dataを少し参照するだけで、Backendが自動でVS→PS payloadを増やすためCostが見えにくい。
+
+講演者は振り返って:
+
+> Explicit opt-inを求めるSemi-automatic systemでも良かったかもしれない
+
+と述べる。
+
+AutomationはBoilerplateを消す一方、**Resource costの可視性を消しすぎると危険**。
+
+## 28. Failure Mode - Generated HLSLがVerbose
+
+Seracの最終HLSLはMachine-generatedでVerboseになりやすい。
+
+問題:
+
+- Shader debuggerで追いにくい
+- Generated variable / structが多い
+- Source Seracとの対応を頭で追う必要
+
+Authoring codeの可読性を改善しても、Backend artifactのDebuggabilityは別問題として残る。
+
+## 29. Future Work
+
+### More flexible replacement
+
+現在の1 Interface / 1 Implementation制約を緩和。
+
+- Nested implementation
+- Array of implementations
+- Loop可能なImplementation set
+
+### Mesh Shaders
+
+Mesh ShaderはSeracにとって特殊。
+
+- Compute-like: LDS / Wave operation等のExplicit controlが欲しい
+- Vertex-like: Interpolator / Pipeline plumbingのAutomationが欲しい
+
+両方を組み合わせるLanguage modelを検討。
+
+### Usability
+
+Non-obvious component semantics、Generated code、Tool UX等の継続改善。
+
+## 30. Shader LanguageとしてのSeracの立ち位置
+
+SourceのConclusionは「Seracが未来の標準Shader language」という主張ではない。
+
+Focusは**Software Engineering problems**。
+
+HLSL登場の2002年 / Shader Model 2.0時代はInstruction countが小さく、Large codebase maintenanceは主要課題ではなかった。
+
+2024年には:
+
+- Shader complexity増大
+- Engine shared code増大
+- Live serviceで多年Maintenance
+- Multi-platform / Multi-title reuse
+
+が一般化し、Language側のSoftware Engineering mechanismが重要になった。
+
+講演者は:
+
+- Slangの取り組み
+- HLSL 2021 improvements
+
+にも触れつつ、まだSolved problemではないと結論づける。
+
+## 31. Validation / Reproduction
+
+Seracの考え方を別Shader authoring systemで評価する場合、Syntaxの見た目ではなく以下を検証する。
+
+### Extensibility Test
+
+1. `IPosition`相当Interfaceを作る。
+2. Mesh / Terrain / Particle実装を用意。
+3. Consumer codeを変更せず実装だけ差し替える。
+4. Generated ShaderにRuntime dispatch / Dynamic branchが増えていないことを確認。
+
+### Binding Test
+
+1. PerVertex / PerDispatch / PerView / PerInstance dataを宣言。
+2. Backend binding layoutを生成。
+3. CPU側binding codeとShader resource layoutが同じSource contractから生成されることを確認。
+4. Storage strategy変更時にFeature codeを編集せず済むか確認。
+
+### Interpolation Test
+
+1. PS FeatureからPerVertex dataを追加参照。
+2. Generated VS / PS signatureへInterpolatorが自動追加されることを確認。
+3. Interpolator count / register usageをBefore/Afterで可視化。
+4. Unused Featureを切ったときUsage CullingでInterpolatorが消えるか確認。
+
+### Component Replacement Failure Test
+
+1. Base Component内部で自己Function callを作る。
+2. Child ComponentでFunctionをOverride。
+3. Implicit `this` CallがBaseへ行くFake virtual limitationを再現。
+
+### Usage Culling Test
+
+1. Material InterfaceへHeavy `colour()`とLightweight `alpha()`を用意。
+2. Z-only Shaderでは`alpha()`だけ使用。
+3. Generated ShaderにColour pathのTexture / Interpolator / Resourceが残らないことを確認。
+
+### Iteration Test
+
+旧Codegen方式との比較では:
+
+- C++ rebuild必要性
+- Shader live edit
+- Generated Shader確認までのStep数
+- Game relaunch有無
+
+を測る。
+
+Sourceには定量時間が無いので、導入先で実測する必要がある。
+
+## 32. Decision Trail
+
+```text
+FrostbiteはGameごとのRendering差が大きい
+    ↓
+Raw HLSLではEncapsulation / Extensibility / Binding / Graph統合が弱い
+    ↓
+C++ HLSL generatorで補う
+    ↓
+Code-generating-code / Switch / Enumが肥大化
+    ↓
+Maintenance / Iteration / Extensibilityが持続不能
+    ↓
+SpireのDeclarative pipeline / Interfaceに注目
+    ↓
+180K lines HLSL全面Rewriteは不可
+    ↓
+TFXのHLSL embeddingを組み合わせる
+    ↓
+Serac = Components + Techniques + Exports + Externs
+    ↓
+DependencyをDAGへしてDomain partition
+    ↓
+DXC/Clang ASTで既存HLSLを解析
+    ↓
+Component ReplacementでCompile-time modularity
+    ↓
+Extern metadataからBinding / CBuffer / CPU code生成
+    ↓
+Domain boundaryからInterpolationを自動生成
+    ↓
+Node Graphを同じInterface contractへ統合
+    ↓
+Usage Analysisで不要Subgraph / InterpolatorをCodegen前Cull
+    ↓
+Battlefield 2042で限定Shipping → Engine-wide port
+    ↓
+Fake virtual / Auto interpolation / Generated HLSLのLimitが残る
+```
+
+## 33. Knowledge Library向け持ち帰り
+
+- Shader DSLの価値は新Syntaxそのものではなく、**Large codebaseで中央Definitionを書き換えずFeatureを構成できること**にある。
+- 既存Shader資産が巨大な場合、全面新Language化より「Executable bodyは既存HLSLを保持し、Composition / Binding / Reflectionだけ外側で管理する」設計がMigrationしやすい。
+- Interface replacementをCompile-time Type substitutionで解けばRuntime virtual dispatch無しでModularityを作れるが、本物のOO semanticsではないため制約を明示する必要がある。
+- Shader resource宣言とCPU binding codeを別々に管理するとDriftする。同じMetadata contractから生成する考え方が強い。
+- Automatic plumbingはExtensibilityを高める一方、Interpolator / Resource costを見えなくする。AutomationとCost visibilityをセットで設計する。
+- DXCのASTをLanguage frontendとして再利用すると、自前HLSL parser maintenanceを避けられる。
+- Full compiler解析が理論的に正確でもIterationに遅すぎるなら、99%を高速に解くApproximate analysisを選ぶProduction decisionがあり得る。
+- Technical Artist向けGraphとEngineer codeを別Pipelineにせず、同じInterface modelへ接続するとExtension ownershipを広げられる。
 
 ## Knowledge Notes — 検証チェック
 
-- [ ] 原資料の数値を採用する前に、対象GPU / 解像度 / quality preset / frame conditionを確認したか
-- [ ] 自分のengineへ移植する際、API・rendering architecture・memory modelの差を洗い出したか
-- [ ] 平均ケースだけでなくworst case、camera cut、dynamic object増加、overdraw増加などを計測したか
-- [ ] GPU timeだけでなくVRAM、bandwidth、CPU setup、shader occupancy / register pressureも確認したか
-- [ ] 画質改善とperformance改善を同時に変更せず、A/B比較できる状態にしたか
-
-### Knowledge化するときに残すべき情報
-
-- **採用理由**: なぜ他方式ではなくこの方式を選んだか
-- **捨てた案**: 何が遅かった／壊れた／運用しづらかったか
-- **性能値**: GPU・resolution・quality・scene条件をセットで記録
-- **制約**: 対応surface、platform、temporal dependency、memory上限
-- **再現方法**: debug view、capture point、test scene、比較基準
+- [ ] Shader variation追加が中央Switch / Enumを増やすArchitectureになっていないか。
+- [ ] Component / ModuleのResource requirementをGlobal definitionへ手動追記せず宣言できるか。
+- [ ] CPU bindingとShader resource layoutを同じSchemaから生成できるか。
+- [ ] Generated Interpolator / CBuffer / Binding costをToolで可視化できるか。
+- [ ] Z-only / Depth-onlyでUnused Material pathがCodegen前にCullされているか。
+- [ ] Compile-time replacementがReal virtual semanticsではないCaseをDocumentationしているか。
+- [ ] Generated HLSLとAuthoring SourceのDebug mappingを確保しているか。
+- [ ] Language / Compilerを作るMaintenance costがOrganization規模に見合うかを評価したか。
