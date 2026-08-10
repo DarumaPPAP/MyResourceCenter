@@ -1,11 +1,14 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
 SCHEMA_PATH = CATALOG / "schema-v1.1.json"
+TAXONOMY_PATH = CATALOG / "taxonomy.json"
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
 def load_json(path: Path):
@@ -26,6 +29,10 @@ def validate_source_note(row: dict, errors: list[str]) -> None:
         return
 
     source_id = row.get("id", "<unknown>")
+    if not isinstance(source_note, str):
+        errors.append(f"{source_id}: sourceNote must be a repository-relative string or null")
+        return
+
     path = ROOT / source_note
     try:
         path.resolve().relative_to((ROOT / "sources" / "websites" / "notes").resolve())
@@ -33,8 +40,8 @@ def validate_source_note(row: dict, errors: list[str]) -> None:
         errors.append(f"{source_id}: sourceNote must live under sources/websites/notes: {source_note}")
         return
 
-    if not path.exists():
-        errors.append(f"{source_id}: sourceNote path does not exist: {source_note}")
+    if not path.is_file():
+        errors.append(f"{source_id}: sourceNote file does not exist: {source_note}")
         return
 
     text = path.read_text(encoding="utf-8")
@@ -51,6 +58,7 @@ def validate_source_note(row: dict, errors: list[str]) -> None:
 
 def validate() -> list[str]:
     schema = load_json(SCHEMA_PATH)
+    taxonomy = load_json(TAXONOMY_PATH)
     website_manifest, websites = load_manifest("websites.json")
     resource_manifest, resources = load_manifest("resources.json")
     errors: list[str] = []
@@ -77,6 +85,7 @@ def validate() -> list[str]:
     required = schema["website"]["required"]
     canonical_urls: dict[str, str] = {}
     resources_by_id = {row.get("id"): row for row in resources}
+    legacy_cutoff = taxonomy.get("policies", {}).get("legacyUnknownTagMaxWebsiteId")
 
     for row in websites:
         source_id = row.get("id", "<unknown>")
@@ -95,12 +104,33 @@ def validate() -> list[str]:
             if value not in enum_rules[field]:
                 errors.append(f"{source_id}: invalid {field}: {value!r}")
 
+        for field in ("url", "canonicalUrl"):
+            value = row.get(field)
+            if not isinstance(value, str) or not value.startswith(("http://", "https://")):
+                errors.append(f"{source_id}: {field} must be an http(s) URL")
+
         canonical = row.get("canonicalUrl")
-        if canonical:
+        if isinstance(canonical, str) and canonical:
             previous = canonical_urls.get(canonical)
             if previous and previous != source_id:
                 errors.append(f"canonical URL duplicate: {previous}, {source_id}: {canonical}")
             canonical_urls[canonical] = source_id
+
+        # Existing v1.0 rows may not know their original registration date.
+        # New rows after the frozen migration boundary must always record it.
+        is_legacy = (
+            isinstance(source_id, str)
+            and isinstance(legacy_cutoff, str)
+            and source_id <= legacy_cutoff
+        )
+        registered_at = row.get("registeredAt")
+        if not is_legacy:
+            if not isinstance(registered_at, str) or not DATE_RE.fullmatch(registered_at):
+                errors.append(f"{source_id}: new v1.1 website requires registeredAt YYYY-MM-DD")
+        elif registered_at is not None and (
+            not isinstance(registered_at, str) or not DATE_RE.fullmatch(registered_at)
+        ):
+            errors.append(f"{source_id}: invalid registeredAt: {registered_at!r}")
 
         validate_source_note(row, errors)
 
@@ -110,7 +140,15 @@ def validate() -> list[str]:
         elif resource.get("kind") != "website":
             errors.append(f"{source_id}: resources catalog kind mismatch")
         else:
-            for field in ("url", "canonicalUrl", "reviewState", "useState", "confidence", "freshness"):
+            for field in (
+                "url",
+                "canonicalUrl",
+                "reviewState",
+                "useState",
+                "confidence",
+                "freshness",
+                "registeredAt",
+            ):
                 if resource.get(field) != row.get(field):
                     errors.append(f"{source_id}: website/resources field mismatch: {field}")
 
