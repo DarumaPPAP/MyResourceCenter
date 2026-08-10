@@ -191,7 +191,7 @@ PR3の初期Snapshotは`Unity-Knowledge-Products`側で明示されている以�
 
 下流が`RES-*`を参照しているのに現在のMyResourceCenterで解決できない場合は、削除や置換を自動実行せず`Review Candidate`としてWarningにする。
 
-現在の初期Snapshotでは`RES-20260726-001`がこの状態として検出される。
+初期Snapshotで確認した`RES-*`参照は現在すべてMyResourceCenter Catalogで解決できている。未解決参照の検出動作はSynthetic Testで固定し、将来実データに不整合が生じた場合にWarningへ昇格する。
 
 Validation / Impact表示:
 
