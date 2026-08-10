@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
+
+from knowledge_index import stable_document_id
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
@@ -26,6 +27,10 @@ def load_manifest_rows(manifest_path: Path):
 
 
 def source_commit() -> str:
+    # PR workflows set GITHUB_SHA to a synthetic merge commit. Exporters may set
+    # MRC_SOURCE_COMMIT to the actual source head so Portal lineage remains exact.
+    if os.getenv("MRC_SOURCE_COMMIT"):
+        return os.environ["MRC_SOURCE_COMMIT"]
     if os.getenv("GITHUB_SHA"):
         return os.environ["GITHUB_SHA"]
     try:
@@ -40,9 +45,21 @@ def project_row(row: dict, allowed: list[str]) -> dict:
     return {key: row[key] for key in allowed if key in row and row[key] is not None}
 
 
-def document_public_id(row: dict) -> str:
-    seed = f"{row.get('title', '')}|{row.get('sourceFormat', '')}|{row.get('engine', '')}"
-    return "DOC-" + hashlib.sha256(seed.encode("utf-8")).hexdigest()[:16]
+def apply_nested_allowlists(item: dict, config: dict) -> dict:
+    nested = config.get("nestedPublicFields", {})
+    for field, allowed in nested.items():
+        value = item.get(field)
+        if value is None:
+            continue
+        if not isinstance(value, list):
+            raise RuntimeError(f"nested public field {field} must be an array")
+        projected = []
+        for index, child in enumerate(value):
+            if not isinstance(child, dict):
+                raise RuntimeError(f"nested public field {field}[{index}] must be an object")
+            projected.append(project_row(child, allowed))
+        item[field] = projected
+    return item
 
 
 def build(output: Path) -> dict:
@@ -73,9 +90,14 @@ def build(output: Path) -> dict:
 
         public_rows = []
         for row in rows:
-            item = project_row(row, config["publicFields"])
+            item = apply_nested_allowlists(
+                project_row(row, config["publicFields"]),
+                config,
+            )
             if name == "documents":
-                item = {"id": document_public_id(row), **item}
+                # Use the same deterministic DOC-* identity as PR3 Section/Chunk Index.
+                # The private path participates only in ID generation and is never projected.
+                item = {"id": stable_document_id(row), **item}
             public_rows.append(item)
 
         (output / f"{name}.json").write_text(
