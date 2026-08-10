@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+from generate_evidence_index import build_evidence_index
+
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
 REPORTS = ROOT / "reports"
@@ -126,7 +128,6 @@ def freshness_metrics(websites: list[dict]) -> tuple[float, int, int, int]:
     known = [row for row in websites if row.get("freshness") not in (None, "Unknown")]
     current = [row for row in known if row.get("freshness") == "Current"]
     known_coverage = percent(len(known), len(websites))
-    current_among_known = percent(len(current), len(known)) if known else 0.0
     return known_coverage, len(known), len(current), len(websites) - len(known)
 
 
@@ -209,6 +210,13 @@ def source_integrity_coverage(resources: list[dict], registry: dict) -> tuple[fl
     return percent(covered, len(web_ids)), covered, len(web_ids)
 
 
+def evidence_coverage(docs: list[dict]) -> tuple[float, int, int]:
+    index = build_evidence_index()
+    covered = index.get("documentCount", 0)
+    entries = index.get("evidenceCount", 0)
+    return percent(covered, len(docs)), covered, entries
+
+
 def overall_score(values: list[float | None]) -> float:
     available = [value for value in values if value is not None]
     if not available:
@@ -246,6 +254,7 @@ def main() -> None:
     integrity_coverage, integrity_baselined, integrity_total = source_integrity_coverage(
         resources, source_integrity_registry
     )
+    evidence_score, evidence_documents, evidence_entries = evidence_coverage(docs)
     integrity_counts = source_integrity_report.get("counts", {})
     v2_migration = percent(v2, v1 + v2) if (v1 + v2) else 100.0
 
@@ -259,6 +268,7 @@ def main() -> None:
             freshness_coverage,
             relation_coverage,
             collection_coverage,
+            evidence_score,
             original_metadata,
             v2_migration,
         ]
@@ -281,6 +291,7 @@ def main() -> None:
         f"| Knowledge Freshness Known Coverage | {freshness_coverage:.1f}% |",
         f"| Relation Coverage | {relation_coverage:.1f}% |",
         f"| Collection Coverage | {collection_coverage:.1f}% |",
+        f"| Evidence Coverage | {evidence_score:.1f}% |",
         f"| Original Metadata Integrity | {original_metadata:.1f}% |",
         f"| Original SHA-256 Coverage | {checksum_coverage:.1f}% |",
         f"| Knowledge Note V2 Migration | {v2_migration:.1f}% |",
@@ -293,6 +304,7 @@ def main() -> None:
         f"- Originals: {meta.get('originalCount', len(originals))}",
         f"- Relations: {len(relations)}",
         f"- Collections: {len(collections)}",
+        f"- Evidence entries: {evidence_entries}",
         "",
         "## Source Reachability / Integrity",
         "",
@@ -313,11 +325,13 @@ def main() -> None:
         f"- Freshness Current: {freshness_current} / {freshness_known} known",
         f"- Freshness Unknown: {freshness_unknown}",
         "",
-        "## Knowledge Depth / Migration",
+        "## Knowledge Depth / Evidence / Migration",
         "",
         f"- Knowledge Note V2: {v2}",
         f"- Knowledge Note V1: {v1}",
         f"- Unmarked / unavailable: {unmarked}",
+        f"- Documents with explicit Evidence Location: {evidence_documents} / {len(docs)}",
+        f"- Evidence entries: {evidence_entries}",
         "",
         "## Relations",
         "",
@@ -353,6 +367,9 @@ def main() -> None:
         lines.append(f"- {len(collection_uncovered)} Resources: no Collection")
     if empty_collections:
         lines.append(f"- Empty Collections: {', '.join(empty_collections)}")
+    evidence_missing = max(0, len(docs) - evidence_documents)
+    if evidence_missing:
+        lines.append(f"- {evidence_missing} Documents: no explicit Evidence Location index")
     if v1:
         lines.append(f"- {v1} Documents: Knowledge Note V1")
     missing_checksums = len(originals) - sum(1 for item in originals if has_value(item.get("sha256")))
@@ -368,6 +385,7 @@ def main() -> None:
             orphan_resources,
             collection_uncovered,
             empty_collections,
+            evidence_missing,
             v1,
             missing_checksums,
             original_missing,
@@ -402,6 +420,7 @@ def main() -> None:
             "- Knowledge Freshness: Current率ではなく、まずUnknownから脱したCoverageを表示する。",
             "- Relation Coverage: 1本以上のRelation edgeに接続されたResourceの割合。Relation無しを低品質扱いしない。",
             "- Collection Coverage: 1つ以上のReading Guideに含まれるResourceの割合。",
+            "- Evidence Coverage: 明示的なSource LocationをEvidence Indexへ再生成できるDocumentの割合。推測Evidenceは数えない。",
             "- Original Metadata Integrity: kind/file/driveId/sizeBytesの充足率。SHA-256は別指標。",
             "- Overall: 上記利用可能な%指標の単純平均。利便性指標のみでMerge Gate禁止。",
             "",
@@ -411,7 +430,7 @@ def main() -> None:
             "- Health scoreを理由にSourceを自動削除しない。",
             "- Orphan Resourceを低品質扱いしない。",
             "- Source変更はCandidateとして報告し、Knowledge本文を自動変更しない。",
-            "- Metadata/Freshness/Relation/Collectionを推測で自動補完しない。",
+            "- Metadata/Freshness/Relation/Collection/Evidenceを推測で自動補完しない。",
             "",
         ]
     )

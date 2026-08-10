@@ -1,0 +1,87 @@
+{
+  "schemaVersion": "1.0.0",
+  "observedRepository": "DarumaPPAP/Unity-Knowledge-Products",
+  "observedRevision": "41bd793f38ff6b7afddbeceb7c3c4f5e2fd3e329",
+  "observationMode": "explicit-primary-resources-only",
+  "autoUpdateDownstream": false,
+  "artifacts": [
+    {
+      "repository": "Unity-Knowledge-Products",
+      "path": "Rendering/MotionVectors.md",
+      "id": "rendering.motion_vectors",
+      "relation": "contextualizedAs",
+      "sourceRefs": [
+        {"id":"RES-20260714-001","type":"resource"},
+        {"id":"RES-20260716-001","type":"resource"},
+        {"id":"RES-20260716-005","type":"resource"},
+        {"id":"RES-20260716-008","type":"resource"}
+      ]
+    },
+    {
+      "repository": "Unity-Knowledge-Products",
+      "path": "Rendering/SpecularStability.md",
+      "id": "rendering.specular_stability",
+      "relation": "contextualizedAs",
+      "sourceRefs": [
+        {"id":"RES-20260716-002","type":"resource"},
+        {"id":"RES-20260716-003","type":"resource"},
+        {"id":"RES-20260716-001","type":"resource"},
+        {"id":"RES-20260714-005","type":"resource"}
+      ]
+    },
+    {
+      "repository": "Unity-Knowledge-Products",
+      "path": "Rendering/CharacterRendering.md",
+      "id": "rendering.character_rendering",
+      "relation": "contextualizedAs",
+      "sourceRefs": [
+        {"id":"RES-20260714-002","type":"resource"},
+        {"id":"RES-20260714-003","type":"resource"},
+        {"id":"RES-20260714-004","type":"resource"},
+        {"id":"RES-20260714-005","type":"resource"},
+        {"id":"RES-20260714-007","type":"resource"},
+        {"id":"RES-20260726-001","type":"resource"}
+      ]
+    },
+    {
+      "repository": "Unity-Knowledge-Products",
+      "path": "Rendering/FFTOcean.md",
+      "id": "rendering.fft_ocean",
+      "relation": "contextualizedAs",
+      "sourceRefs": [
+        {"id":"RES-20260717-001","type":"resource"},
+        {"id":"RES-20260717-003","type":"resource"}
+      ]
+    },
+    {
+      "repository": "Unity-Knowledge-Products",
+      "path": "Rendering/DynamicGI.md",
+      "id": "rendering.dynamic_gi",
+      "relation": "contextualizedAs",
+      "sourceRefs": [
+        {"id":"RES-20260722-001","type":"resource"}
+      ]
+    },
+    {
+      "repository": "Unity-Knowledge-Products",
+      "path": "Rendering/ShaderVariants.md",
+      "id": "rendering.shader_variants",
+      "relation": "contextualizedAs",
+      "sourceRefs": [
+        {"id":"DRIVE-VARIANT-POLICY","type":"external"},
+        {"id":"DRIVE-RENDERING-STANDARDS","type":"external"},
+        {"id":"RES-20260726-001","type":"resource"}
+      ]
+    },
+    {
+      "repository": "Unity-Knowledge-Products",
+      "path": "Rendering/VisualRegression.md",
+      "id": "rendering.visual_regression",
+      "relation": "contextualizedAs",
+      "sourceRefs": [
+        {"id":"RES-20260714-015","type":"resource"},
+        {"id":"DRIVE-RENDERING-STANDARDS","type":"external"}
+      ]
+    }
+  ]
+}
