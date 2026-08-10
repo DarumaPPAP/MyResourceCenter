@@ -50,6 +50,17 @@ jobs:
         run: python tools/validate_library.py
       - name: Validate safe public projection
         run: python tools/validate_safe_pipeline.py
+      - name: Build PR4 public catalog artifact
+        run: |
+          python tools/build_public_projection.py --output /tmp/public-catalog
+          python tools/validate_public_boundary.py --path /tmp/public-catalog
+      - name: Upload PR4 public catalog artifact
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: public-catalog-pr4
+          path: /tmp/public-catalog
+          if-no-files-found: error
+          retention-days: 7
       - name: Reject oversized Git blobs intended for normal Git
         shell: bash
         run: |
