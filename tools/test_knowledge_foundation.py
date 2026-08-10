@@ -2,6 +2,11 @@ from __future__ import annotations
 
 from check_source_integrity import compare_state
 from migrate_catalog_v1_to_v1_1 import STATUS_MAP
+from validate_taxonomy import (
+    build_alias_map,
+    is_legacy_unknown_tag_source,
+    validate_catalog_value,
+)
 
 
 def expect(actual, expected, label: str) -> None:
@@ -47,9 +52,75 @@ def test_source_change_states() -> None:
     expect(state, "Unknown", "unbaselined source")
 
 
+def test_taxonomy_case_enforcement() -> None:
+    registry = {
+        "tags": {
+            "RenderGraph": {
+                "displayName": "RenderGraph",
+                "domain": "Graphics",
+                "aliases": ["Render Graph"],
+            }
+        }
+    }
+    errors: list[str] = []
+    canonical, aliases, folded = build_alias_map(registry, "tags", errors)
+    expect(errors, [], "taxonomy registry setup")
+
+    value_errors: list[str] = []
+    valid = validate_catalog_value(
+        "RES-NEW",
+        "tags",
+        "rendergraph",
+        canonical,
+        aliases,
+        folded,
+        value_errors,
+    )
+    expect(valid, False, "case variant rejected")
+    if not any("case/alias variant" in item for item in value_errors):
+        raise AssertionError("case variant must produce a normalization error")
+
+
+def test_legacy_taxonomy_boundary() -> None:
+    taxonomy = {
+        "policies": {
+            "legacyUnknownTagMaxWebsiteId": "RES-20260730-014",
+        }
+    }
+    expect(
+        is_legacy_unknown_tag_source(
+            "RES-20260730-014",
+            {"registeredAt": None},
+            taxonomy,
+        ),
+        True,
+        "legacy cutoff source",
+    )
+    expect(
+        is_legacy_unknown_tag_source(
+            "RES-20260810-001",
+            {"registeredAt": None},
+            taxonomy,
+        ),
+        False,
+        "new source cannot bypass with null registeredAt",
+    )
+    expect(
+        is_legacy_unknown_tag_source(
+            "RES-20260730-014",
+            {"registeredAt": "2026-07-30"},
+            taxonomy,
+        ),
+        False,
+        "reviewed legacy source leaves migration exception",
+    )
+
+
 def main() -> None:
     test_status_migration()
     test_source_change_states()
+    test_taxonomy_case_enforcement()
+    test_legacy_taxonomy_boundary()
     print("OK: Knowledge Foundation behavior tests")
 
 
