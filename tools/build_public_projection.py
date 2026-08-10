@@ -54,6 +54,18 @@ def build(output: Path) -> dict:
     counts = {}
 
     for name, config in schema["collections"].items():
+        if "objectSource" in config:
+            source = load_json(ROOT / config["objectSource"])
+            projected = project_row(source, config["publicFields"])
+            (output / f"{name}.json").write_text(
+                json.dumps(projected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            )
+            counts[name] = sum(
+                len(projected.get(section, {}))
+                for section in ("domains", "tags", "engines")
+            )
+            continue
+
         if "manifest" in config:
             rows = load_manifest_rows(ROOT / config["manifest"])
         else:

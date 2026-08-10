@@ -33,12 +33,29 @@ def validate(path: Path) -> list[str]:
             errors.append(f"missing public collection: {target}")
             continue
 
-        rows = load_json(target)
+        data = load_json(target)
         allowed = set(config["publicFields"])
+
+        if "objectSource" in config:
+            if not isinstance(data, dict):
+                errors.append(f"{name} public projection must be an object")
+                continue
+            unknown = set(data) - allowed
+            if unknown:
+                errors.append(f"{name} unknown public fields: {sorted(unknown)}")
+            for key in walk_keys(data):
+                if key.lower() in forbidden:
+                    errors.append(f"{name} forbidden private field: {key}")
+            continue
+
+        if not isinstance(data, list):
+            errors.append(f"{name} public projection must be an array")
+            continue
+
         if name == "documents":
             allowed.add("id")
 
-        for index, row in enumerate(rows):
+        for index, row in enumerate(data):
             unknown = set(row) - allowed
             if unknown:
                 errors.append(f"{name}[{index}] unknown public fields: {sorted(unknown)}")

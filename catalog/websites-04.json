@@ -1,1 +1,47 @@
-[{"id":"RES-20260730-012","title":"AI研修 Day 1【MIXI 26新卒技術研修】","url":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1","publisher":"MIXI Engineers","topic":"ML Fundamentals / Model Lifecycle / MLOps","status":"Reviewed","tags":["MachineLearning","Inference","Training","Evaluation","MLOps","ModelOptimization","Deployment","Monitoring"]},{"id":"RES-20260730-013","title":"AI研修 Day 2【MIXI 26新卒技術研修】","url":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2","publisher":"MIXI Engineers","topic":"LLM / RAG / Tool Use / AI Agent / Evaluation","status":"Reviewed","tags":["LLM","Transformer","Attention","Tokenization","RAG","FunctionCalling","StructuredOutput","AIAgent","ReAct","HumanInTheLoop","LLMEvaluation"]},{"id":"RES-20260730-014","title":"データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】","url":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building","publisher":"MIXI Engineers","topic":"Problem Framing / Hypothesis Building / Decision Making","status":"Reviewed","tags":["ProblemFraming","HypothesisBuilding","MECE","KPITree","DataAnalysis","DecisionMaking","GenerativeAI","Validation"]}]
+[
+  {
+    "id": "RES-20260730-012",
+    "title": "AI研修 Day 1【MIXI 26新卒技術研修】",
+    "url": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1",
+    "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1",
+    "publisher": "MIXI Engineers",
+    "kind": "website",
+    "topics": ["ML Fundamentals / Model Lifecycle / MLOps"],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": ["MachineLearning", "Inference", "Training", "Evaluation", "MLOps", "ModelOptimization", "Deployment", "Monitoring"]
+  },
+  {
+    "id": "RES-20260730-013",
+    "title": "AI研修 Day 2【MIXI 26新卒技術研修】",
+    "url": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2",
+    "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2",
+    "publisher": "MIXI Engineers",
+    "kind": "website",
+    "topics": ["LLM / RAG / Tool Use / AI Agent / Evaluation"],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": ["LLM", "Transformer", "Attention", "Tokenization", "RAG", "FunctionCalling", "StructuredOutput", "AIAgent", "ReAct", "HumanInTheLoop", "LLMEvaluation"]
+  },
+  {
+    "id": "RES-20260730-014",
+    "title": "データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】",
+    "url": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building",
+    "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building",
+    "publisher": "MIXI Engineers",
+    "kind": "website",
+    "topics": ["Problem Framing / Hypothesis Building / Decision Making"],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": ["ProblemFraming", "HypothesisBuilding", "MECE", "KPITree", "DataAnalysis", "DecisionMaking", "GenerativeAI", "Validation"]
+  }
+]

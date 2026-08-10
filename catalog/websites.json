@@ -1,1 +1,10 @@
-{"schemaVersion":"1.0.0","count":63,"shards":["websites-01.json","websites-02.json","websites-03.json","websites-04.json"]}
+{
+  "schemaVersion": "1.1.0",
+  "count": 63,
+  "shards": [
+    "websites-01.json",
+    "websites-02.json",
+    "websites-03.json",
+    "websites-04.json"
+  ]
+}

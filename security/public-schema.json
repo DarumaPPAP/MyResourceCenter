@@ -1,18 +1,53 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "policy": "allowlist-only",
   "collections": {
     "resources": {
       "manifest": "catalog/resources.json",
-      "publicFields": ["id", "title", "url", "kind", "topic", "status", "tags"]
+      "publicFields": [
+        "id",
+        "title",
+        "url",
+        "canonicalUrl",
+        "kind",
+        "topic",
+        "topics",
+        "reviewState",
+        "useState",
+        "tags"
+      ]
     },
     "websites": {
       "manifest": "catalog/websites.json",
-      "publicFields": ["id", "title", "url", "kind", "topic", "status", "tags"]
+      "publicFields": [
+        "id",
+        "title",
+        "url",
+        "canonicalUrl",
+        "publisher",
+        "authors",
+        "publishedAt",
+        "kind",
+        "contentType",
+        "domains",
+        "topics",
+        "engines",
+        "languages",
+        "summary",
+        "reviewState",
+        "useState",
+        "confidence",
+        "freshness",
+        "tags"
+      ]
     },
     "documents": {
       "source": "catalog/documents.json",
       "publicFields": ["title", "sourceFormat", "level", "engine", "tags"]
+    },
+    "taxonomy": {
+      "objectSource": "catalog/taxonomy.json",
+      "publicFields": ["schemaVersion", "domains", "tags", "engines"]
     }
   },
   "forbiddenPrivateFields": [
@@ -20,6 +55,7 @@
     "original",
     "images",
     "sourceImages",
+    "sourceNote",
     "driveFileId",
     "driveId",
     "drivePath",

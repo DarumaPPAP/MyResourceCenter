@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.1.0",
+  "resourceKinds": ["website", "drive", "document"],
+  "website": {
+    "required": [
+      "id",
+      "title",
+      "url",
+      "canonicalUrl",
+      "kind",
+      "reviewState",
+      "useState",
+      "confidence",
+      "freshness",
+      "tags"
+    ],
+    "optional": [
+      "publisher",
+      "authors",
+      "publishedAt",
+      "registeredAt",
+      "lastVerifiedAt",
+      "contentType",
+      "domains",
+      "topics",
+      "engines",
+      "languages",
+      "summary",
+      "keyFacts",
+      "constraints",
+      "sourceNote"
+    ]
+  },
+  "enums": {
+    "reviewState": ["Inbox", "Triaged", "Reviewed", "NeedsReview", "Archived"],
+    "useState": ["Reference", "ToTry", "Experimental", "Adopted", "Rejected", "Historical"],
+    "confidence": ["High", "Medium", "Low", "Unverified"],
+    "freshness": ["Current", "Aging", "Stale", "Unknown"]
+  },
+  "migrationPolicy": {
+    "inferMissingFacts": false,
+    "unknownScalar": null,
+    "unknownConfidence": "Unverified",
+    "unknownFreshness": "Unknown",
+    "preserveResourceId": true
+  }
+}
