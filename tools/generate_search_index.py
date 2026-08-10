@@ -54,7 +54,6 @@ def build_search_index(evidence_index: dict | None = None) -> dict:
                 {
                     "chunkId": chunk_id,
                     "documentId": document_id,
-                    "resourceId": document_id,
                     "markdownPath": document["path"],
                     "heading": section.heading,
                     "headingLevel": section.level,
