@@ -1,7 +1,7 @@
 from __future__ import annotations
 
-import json
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 
 from generate_evidence_index import build_evidence_index
@@ -109,8 +109,7 @@ def test_lineage_impact_candidates() -> None:
     lineage = load_json(CATALOG / "lineage.json")
     errors, warnings = validate_lineage(lineage)
     expect(errors, [], "lineage validation errors")
-    if not any("RES-20260726-001" in warning for warning in warnings):
-        raise AssertionError("stale downstream RES-20260726-001 must remain a review candidate")
+    expect(warnings, [], "checked-in explicit lineage references currently resolve")
 
     candidates = impact_candidates("RES-20260716-001", lineage)
     downstream_ids = {candidate["id"] for candidate in candidates}
@@ -119,6 +118,21 @@ def test_lineage_impact_candidates() -> None:
     if "rendering.specular_stability" not in downstream_ids:
         raise AssertionError("SpecularStability lineage missing")
     expect(lineage.get("autoUpdateDownstream"), False, "downstream auto update remains disabled")
+
+    unresolved = deepcopy(lineage)
+    unresolved["artifacts"].append(
+        {
+            "repository": "Synthetic-Downstream",
+            "path": "Rendering/Unresolved.md",
+            "id": "test.unresolved",
+            "relation": "contextualizedAs",
+            "sourceRefs": [{"id": "RES-NOT-IN-CATALOG", "type": "resource"}],
+        }
+    )
+    unresolved_errors, unresolved_warnings = validate_lineage(unresolved)
+    expect(unresolved_errors, [], "unresolved lineage remains reviewable, not invalid")
+    if not any("RES-NOT-IN-CATALOG" in warning for warning in unresolved_warnings):
+        raise AssertionError("unresolved downstream RES-* must become a review candidate")
 
 
 def main() -> None:
