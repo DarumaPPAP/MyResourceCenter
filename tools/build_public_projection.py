@@ -45,6 +45,23 @@ def project_row(row: dict, allowed: list[str]) -> dict:
     return {key: row[key] for key in allowed if key in row and row[key] is not None}
 
 
+def apply_nested_allowlists(item: dict, config: dict) -> dict:
+    nested = config.get("nestedPublicFields", {})
+    for field, allowed in nested.items():
+        value = item.get(field)
+        if value is None:
+            continue
+        if not isinstance(value, list):
+            raise RuntimeError(f"nested public field {field} must be an array")
+        projected = []
+        for index, child in enumerate(value):
+            if not isinstance(child, dict):
+                raise RuntimeError(f"nested public field {field}[{index}] must be an object")
+            projected.append(project_row(child, allowed))
+        item[field] = projected
+    return item
+
+
 def build(output: Path) -> dict:
     schema = load_json(SCHEMA_PATH)
     if schema.get("policy") != "allowlist-only":
@@ -73,7 +90,10 @@ def build(output: Path) -> dict:
 
         public_rows = []
         for row in rows:
-            item = project_row(row, config["publicFields"])
+            item = apply_nested_allowlists(
+                project_row(row, config["publicFields"]),
+                config,
+            )
             if name == "documents":
                 # Use the same deterministic DOC-* identity as PR3 Section/Chunk Index.
                 # The private path participates only in ID generation and is never projected.
