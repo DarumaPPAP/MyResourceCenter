@@ -11,6 +11,7 @@ from knowledge_index import (
     load_json,
     parse_coverage_evidence,
     parse_markdown_sections,
+    parse_source_location,
     stable_document_id,
     write_json,
 )
@@ -77,6 +78,13 @@ def test_evidence_location_parser() -> None:
     expect(evidence[0]["sourceLocation"]["end"], 28, "slide end")
     expect(evidence[0]["sourceLocation"]["notes"], True, "speaker notes flag")
 
+    expect(parse_source_location("CEDEC 2024 overview", "PDF"), None, "unrelated year is not Evidence")
+    plain_page = parse_source_location("46", "PDF")
+    if plain_page is None:
+        raise AssertionError("plain Source範囲 number should remain supported")
+    expect(plain_page["type"], "page", "plain PDF number location type")
+    expect(plain_page["start"], 46, "plain PDF number location")
+
 
 def test_real_indexes_and_rebuild() -> None:
     evidence = build_evidence_index()
@@ -90,6 +98,8 @@ def test_real_indexes_and_rebuild() -> None:
     search = build_search_index(evidence)
     if search["chunkCount"] <= search["documentCount"]:
         raise AssertionError("Section Index should contain multiple chunks per document overall")
+    if any("resourceId" in chunk for chunk in search["chunks"]):
+        raise AssertionError("Search Chunk must not alias DOC-* as resourceId")
     errors = validate_search(search, check_rebuild=True)
     expect(errors, [], "real Search Index validation")
 
