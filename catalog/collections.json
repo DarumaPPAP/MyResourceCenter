@@ -116,7 +116,7 @@
     "resources":[
       {"id":"RES-20260730-012","role":"foundation"},
       {"id":"RES-20260730-013","role":"advanced"},
-      {"id":"RES-20260730-011","role":"failure-case"}
+      {"id":"RES-20260730-011","role":"overview"}
     ]
   },
   {
@@ -126,7 +126,7 @@
     "topics":["AIAgent","RAG","ToolUse","HumanInTheLoop"],
     "resources":[
       {"id":"RES-20260730-013","role":"foundation"},
-      {"id":"RES-20260730-011","role":"failure-case"}
+      {"id":"RES-20260730-011","role":"overview"}
     ]
   },
   {
