@@ -1,0 +1,30 @@
+name: Source Health
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 2 * * 3'
+
+permissions:
+  contents: read
+
+jobs:
+  source-health:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - name: Check source reachability
+        run: python tools/check_source_health.py --output /tmp/source-health.json
+      - name: Detect source integrity changes
+        run: python tools/check_source_integrity.py --output /tmp/source-integrity.json
+      - name: Publish read-only summary
+        shell: bash
+        run: |
+          mkdir -p reports
+          cp /tmp/source-health.json reports/source-health.json
+          cp /tmp/source-integrity.json reports/source-integrity.json
+          python tools/generate_health_report.py --output /tmp/knowledge-health.md
+          cat /tmp/knowledge-health.md >> "$GITHUB_STEP_SUMMARY"
