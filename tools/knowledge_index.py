@@ -157,12 +157,15 @@ def parse_source_location(value: str, source_format: str) -> dict | None:
         match = SLIDE_RE.search(text)
         location_type = "slide"
 
+    # Bare ranges / numbers are accepted only when the entire Source範囲 cell is
+    # the location. This prevents unrelated years or version numbers such as
+    # "CEDEC 2024 overview" from being promoted into fabricated Evidence locations.
     if not match:
-        match = RANGE_RE.search(text)
+        match = RANGE_RE.fullmatch(text)
         if match:
             location_type = "slide" if source_format.upper() == "PPTX" else "page"
     if not match:
-        match = NUMBER_RE.search(text)
+        match = NUMBER_RE.fullmatch(text)
         if match:
             location_type = "slide" if source_format.upper() == "PPTX" else "page"
 
