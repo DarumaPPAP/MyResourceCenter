@@ -1,0 +1,86 @@
+from __future__ import annotations
+
+import argparse
+import json
+import tempfile
+from pathlib import Path
+
+from build_public_projection import ROOT, SCHEMA_PATH, build
+
+
+def load_json(path: Path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def walk_keys(value):
+    if isinstance(value, dict):
+        for key, child in value.items():
+            yield key
+            yield from walk_keys(child)
+    elif isinstance(value, list):
+        for child in value:
+            yield from walk_keys(child)
+
+
+def validate(path: Path) -> list[str]:
+    schema = load_json(SCHEMA_PATH)
+    forbidden = {x.lower() for x in schema.get("forbiddenPrivateFields", [])}
+    errors = []
+
+    for name, config in schema["collections"].items():
+        target = path / f"{name}.json"
+        if not target.exists():
+            errors.append(f"missing public collection: {target}")
+            continue
+
+        rows = load_json(target)
+        allowed = set(config["publicFields"])
+        if name == "documents":
+            allowed.add("id")
+
+        for index, row in enumerate(rows):
+            unknown = set(row) - allowed
+            if unknown:
+                errors.append(f"{name}[{index}] unknown public fields: {sorted(unknown)}")
+            for key in walk_keys(row):
+                if key.lower() in forbidden:
+                    errors.append(f"{name}[{index}] forbidden private field: {key}")
+
+    manifest = path / "manifest.json"
+    if not manifest.exists():
+        errors.append("missing public build manifest")
+    else:
+        data = load_json(manifest)
+        required = {"schemaVersion", "sourceCommit", "generatedAt", "counts"}
+        missing = required - set(data)
+        if missing:
+            errors.append(f"manifest missing fields: {sorted(missing)}")
+
+    return errors
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--path", type=Path)
+    args = parser.parse_args()
+
+    if args.path:
+        target = args.path
+        errors = validate(target)
+    else:
+        with tempfile.TemporaryDirectory(prefix="mrc-public-") as temp:
+            target = Path(temp)
+            build(target)
+            errors = validate(target)
+
+    if errors:
+        print("FAILED: public boundary")
+        for error in errors:
+            print("-", error)
+        raise SystemExit(1)
+
+    print("OK: public boundary is allowlist-only and private fields are excluded")
+
+
+if __name__ == "__main__":
+    main()
