@@ -24,6 +24,14 @@ jobs:
         run: python tools/validate_taxonomy.py
       - name: Verify deterministic catalog migration
         run: python tools/migrate_catalog_v1_to_v1_1.py --check
+      - name: Test Knowledge Organization behavior
+        run: python tools/test_knowledge_organization.py
+      - name: Validate knowledge relations
+        run: python tools/validate_relations.py
+      - name: Validate knowledge collections
+        run: python tools/validate_collections.py
+      - name: Generate Knowledge Health 2.0 smoke report
+        run: python tools/generate_health_report.py --output /tmp/knowledge-health-2.md
       - name: Validate catalogs and Markdown references
         run: python tools/validate_library.py
       - name: Validate safe public projection
