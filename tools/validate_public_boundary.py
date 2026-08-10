@@ -22,6 +22,28 @@ def walk_keys(value):
             yield from walk_keys(child)
 
 
+def validate_nested_allowlists(name: str, index: int, row: dict, config: dict) -> list[str]:
+    errors: list[str] = []
+    for field, fields in config.get("nestedPublicFields", {}).items():
+        value = row.get(field)
+        if value is None:
+            continue
+        if not isinstance(value, list):
+            errors.append(f"{name}[{index}].{field} must be an array")
+            continue
+        allowed = set(fields)
+        for child_index, child in enumerate(value):
+            if not isinstance(child, dict):
+                errors.append(f"{name}[{index}].{field}[{child_index}] must be an object")
+                continue
+            unknown = set(child) - allowed
+            if unknown:
+                errors.append(
+                    f"{name}[{index}].{field}[{child_index}] unknown public fields: {sorted(unknown)}"
+                )
+    return errors
+
+
 def validate(path: Path) -> list[str]:
     schema = load_json(SCHEMA_PATH)
     forbidden = {x.lower() for x in schema.get("forbiddenPrivateFields", [])}
@@ -59,6 +81,7 @@ def validate(path: Path) -> list[str]:
             unknown = set(row) - allowed
             if unknown:
                 errors.append(f"{name}[{index}] unknown public fields: {sorted(unknown)}")
+            errors.extend(validate_nested_allowlists(name, index, row, config))
             for key in walk_keys(row):
                 if key.lower() in forbidden:
                     errors.append(f"{name}[{index}] forbidden private field: {key}")
