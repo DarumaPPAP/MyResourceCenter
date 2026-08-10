@@ -63,9 +63,44 @@ AIはHTMLをスクレイピングせず、原則JSON Catalogから対象を絞�
 - `catalog/websites.json` — 外部WebリソースのShard Manifest
 - `catalog/documents.json` — 変換済みMarkdown metadata
 - `catalog/originals.json` — PDF/PPTX原本インベントリ
+- `catalog/taxonomy.json` — Domain / Tag / EngineのCanonical Registry
+- `catalog/relations.json` — Resource間のKnowledge Relation
+- `catalog/collections.json` — 人間向けReading Guide
+- `catalog/source-integrity.json` — Source Integrity Baseline Registry
 - `catalog/meta.json` — 件数とschema versionの正本
 
 現在件数は `catalog/meta.json` を参照してください。READMEへ件数を重複記載して更新漏れを作らない方針です。
+
+## Knowledge Organization
+
+RelationはAI向けKnowledge Network、Collectionは人間向けReading Guideとして責務を分離します。
+
+```text
+Catalog Resource
+   ├─ Relations   → AIが関連Sourceを辿るEdge
+   └─ Collections → Humanが目的・読み順で辿るGuide
+```
+
+- Relation Typeは `related / extends / contrasts / alternative / implements / derivedFrom / supersedes / validates` に限定
+- Collection Roleは `foundation / overview / implementation / production-case / optimization / failure-case / research / advanced` に限定
+- RelationがないSourceやCollection未所属Sourceを低品質・削除候補扱いしない
+- 詳細Contract: `docs/knowledge-organization-v2.md`
+
+Validation:
+
+```bash
+python tools/validate_relations.py
+python tools/validate_collections.py
+python tools/test_knowledge_organization.py
+```
+
+Health 2.0:
+
+```bash
+python tools/generate_health_report.py
+```
+
+Healthは改善余地の指標であり、ValidationやMerge Gateの代替にはしません。
 
 ## Documents
 
