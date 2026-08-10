@@ -45,10 +45,16 @@ def relation_identity(source: str, target: str, relation: str) -> tuple[str, str
 def validate() -> list[str]:
     data = load_json(RELATIONS_PATH)
     resource_ids = load_resource_ids()
+    meta = load_json(CATALOG / "meta.json")
     errors: list[str] = []
 
     if not isinstance(data, list):
         return ["relations.json must be an array"]
+
+    if meta.get("relationCount") != len(data):
+        errors.append(
+            f"meta relationCount mismatch: {meta.get('relationCount')} != {len(data)}"
+        )
 
     seen: set[tuple[str, str, str]] = set()
     for index, row in enumerate(data):
@@ -84,9 +90,7 @@ def validate() -> list[str]:
 
         identity = relation_identity(source, target, relation)
         if identity in seen:
-            errors.append(
-                f"{label}: duplicate relation: {source} {relation} {target}"
-            )
+            errors.append(f"{label}: duplicate relation: {source} {relation} {target}")
         seen.add(identity)
 
     return errors
