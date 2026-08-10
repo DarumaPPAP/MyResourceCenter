@@ -47,27 +47,15 @@ def migrate_website(row: dict) -> dict:
 
     url = migrated.get("url")
     if url and "canonicalUrl" not in migrated:
-        # This is not canonicalization inference. The existing registered URL is
-        # used as the initial canonical candidate until explicitly verified.
+        # The registered URL is retained as the initial canonical candidate.
+        # No redirect, author, date, language, engine, or content facts are inferred.
         migrated["canonicalUrl"] = url
 
     legacy_topic = migrated.pop("topic", None)
-    if "topics" not in migrated:
-        migrated["topics"] = [legacy_topic] if legacy_topic else []
+    if "topics" not in migrated and legacy_topic:
+        migrated["topics"] = [legacy_topic]
 
-    migrated.setdefault("publisher", None)
-    migrated.setdefault("authors", None)
-    migrated.setdefault("publishedAt", None)
-    migrated.setdefault("registeredAt", None)
-    migrated.setdefault("lastVerifiedAt", None)
     migrated["kind"] = "website"
-    migrated.setdefault("contentType", None)
-    migrated.setdefault("domains", [])
-    migrated.setdefault("engines", [])
-    migrated.setdefault("languages", [])
-    migrated.setdefault("summary", None)
-    migrated.setdefault("keyFacts", [])
-    migrated.setdefault("constraints", [])
     migrated.setdefault("confidence", "Unverified")
     migrated.setdefault("freshness", "Unknown")
     migrated.setdefault("sourceNote", None)
@@ -85,8 +73,7 @@ def migrate_resource(row: dict, websites_by_id: dict[str, dict]) -> dict:
 
 
 def migrate_manifest(name: str, row_migrator) -> tuple[dict, dict[str, list[dict]]]:
-    path = CATALOG / name
-    manifest = load_json(path)
+    manifest = load_json(CATALOG / name)
     shard_values: dict[str, list[dict]] = {}
     for shard in manifest.get("shards", []):
         rows = load_json(CATALOG / shard)
@@ -108,6 +95,19 @@ def build_migration() -> dict[Path, object]:
         lambda row: migrate_resource(row, websites_by_id),
     )
 
+    before_resource_ids = {
+        row["id"]
+        for shard in load_json(CATALOG / "resources.json").get("shards", [])
+        for row in load_json(CATALOG / shard)
+    }
+    after_resource_ids = {
+        row["id"]
+        for rows in resource_shards.values()
+        for row in rows
+    }
+    if before_resource_ids != after_resource_ids:
+        raise RuntimeError("migration must not add/remove/change existing Resource IDs")
+
     meta = load_json(CATALOG / "meta.json")
     meta["schemaVersion"] = TARGET_SCHEMA
 
@@ -122,12 +122,7 @@ def build_migration() -> dict[Path, object]:
 
 
 def changed_outputs(outputs: dict[Path, object]) -> list[Path]:
-    changed: list[Path] = []
-    for path, value in outputs.items():
-        current = load_json(path)
-        if current != value:
-            changed.append(path)
-    return changed
+    return [path for path, value in outputs.items() if load_json(path) != value]
 
 
 def main() -> None:
