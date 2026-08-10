@@ -43,6 +43,11 @@ def validate(index: dict, check_rebuild: bool = True) -> list[str]:
             errors.append(f"duplicate chunkId: {chunk_id}")
         seen_ids.add(chunk_id)
 
+        if "resourceId" in chunk:
+            errors.append(
+                f"{chunk_id}: resourceId is reserved for RES-* Catalog identity; use documentId for DOC-*"
+            )
+
         document = documents.get(document_id)
         if document is None:
             errors.append(f"{chunk_id}: unknown documentId: {document_id}")
