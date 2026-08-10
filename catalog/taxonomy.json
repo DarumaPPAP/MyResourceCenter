@@ -96,7 +96,7 @@
     },
     "Unreal": {
       "displayName": "Unreal Engine",
-      "aliases": ["UE", "UE5", "Unreal"]
+      "aliases": ["UE", "UE5"]
     },
     "Godot": {
       "displayName": "Godot",
