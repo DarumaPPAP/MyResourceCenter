@@ -5,7 +5,6 @@ import hashlib
 import html
 import json
 import re
-import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -74,6 +73,14 @@ def fetch_fingerprints(url: str, timeout: float, max_bytes: int) -> dict:
             "contentFingerprint": None,
             "fingerprintPartial": False,
         }
+
+
+def empty_fingerprints() -> dict:
+    return {
+        "titleFingerprint": None,
+        "contentFingerprint": None,
+        "fingerprintPartial": False,
+    }
 
 
 def normalize_probe(result: dict) -> dict:
@@ -167,7 +174,15 @@ def main() -> None:
         source_id = row.get("id")
         health = probe(row["url"], args.timeout)
         current = normalize_probe(health)
-        current.update(fetch_fingerprints(row["url"], args.timeout, args.max_fingerprint_bytes))
+
+        # Content fingerprinting is for Website Source Integrity only.
+        # Drive/document wrappers are not treated as Source content; their file
+        # integrity belongs to Original Source Integrity.
+        if row.get("kind") == "website" and health.get("status") == "ok":
+            current.update(fetch_fingerprints(row["url"], args.timeout, args.max_fingerprint_bytes))
+        else:
+            current.update(empty_fingerprints())
+
         previous = entries.get(source_id)
         state, changed_keys = compare_state(previous, current, health.get("status", "warning"))
 
@@ -220,6 +235,7 @@ def main() -> None:
         "policy": {
             "headerOnlyChange": "PossibleChange",
             "fingerprintChange": "Changed",
+            "contentFingerprintScope": "website",
             "autoUpdateKnowledge": False,
         },
     }
