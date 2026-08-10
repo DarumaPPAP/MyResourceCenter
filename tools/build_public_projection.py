@@ -27,6 +27,10 @@ def load_manifest_rows(manifest_path: Path):
 
 
 def source_commit() -> str:
+    # PR workflows set GITHUB_SHA to a synthetic merge commit. Exporters may set
+    # MRC_SOURCE_COMMIT to the actual source head so Portal lineage remains exact.
+    if os.getenv("MRC_SOURCE_COMMIT"):
+        return os.environ["MRC_SOURCE_COMMIT"]
     if os.getenv("GITHUB_SHA"):
         return os.environ["GITHUB_SHA"]
     try:
