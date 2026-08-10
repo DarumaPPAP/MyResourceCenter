@@ -4,7 +4,8 @@
     "preferExistingCanonicalValue": true,
     "allowAliasInCatalog": false,
     "newTagRequiresRegistryEntry": true,
-    "legacyUnknownTagSeverity": "warning"
+    "legacyUnknownTagSeverity": "warning",
+    "legacyUnknownTagMaxWebsiteId": "RES-20260730-014"
   },
   "domains": {
     "Graphics": {"displayName": "Graphics"},
