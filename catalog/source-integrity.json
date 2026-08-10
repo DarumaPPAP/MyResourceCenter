@@ -4,6 +4,7 @@
     "headerOnlyChange": "PossibleChange",
     "fingerprintChange": "Changed",
     "fingerprintsOptional": true,
+    "contentFingerprintScope": "website",
     "autoUpdateKnowledge": false
   },
   "entries": {}
