@@ -55,7 +55,10 @@
     },
     "collections": {
       "source": "catalog/collections.json",
-      "publicFields": ["id", "title", "description", "topics", "resources"]
+      "publicFields": ["id", "title", "description", "topics", "resources"],
+      "nestedPublicFields": {
+        "resources": ["id", "role"]
+      }
     }
   },
   "forbiddenPrivateFields": [
