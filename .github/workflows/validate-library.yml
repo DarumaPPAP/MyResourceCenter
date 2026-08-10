@@ -30,6 +30,20 @@ jobs:
         run: python tools/validate_relations.py
       - name: Validate knowledge collections
         run: python tools/validate_collections.py
+      - name: Test Evidence Search and Lineage behavior
+        run: python tools/test_knowledge_retrieval.py
+      - name: Generate Evidence Index from Source Coverage
+        run: python tools/generate_evidence_index.py --output /tmp/evidence.json
+      - name: Validate Evidence Index deterministic rebuild
+        run: python tools/validate_evidence_index.py --path /tmp/evidence.json
+      - name: Generate Section Chunk Search Index
+        run: python tools/generate_search_index.py --evidence /tmp/evidence.json --output /tmp/search-index.json
+      - name: Validate Search Index deterministic rebuild
+        run: python tools/validate_search_index.py --path /tmp/search-index.json
+      - name: Validate cross-repository lineage
+        run: python tools/validate_lineage.py
+      - name: Smoke Source Impact Candidate lookup
+        run: python tools/show_source_impact.py RES-20260716-001 --json
       - name: Generate Knowledge Health 2.0 smoke report
         run: python tools/generate_health_report.py --output /tmp/knowledge-health-2.md
       - name: Validate catalogs and Markdown references
