@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.1.0",
+  "schemaVersion": "1.2.0",
   "policy": "allowlist-only",
   "collections": {
     "resources": {
@@ -48,6 +48,14 @@
     "taxonomy": {
       "objectSource": "catalog/taxonomy.json",
       "publicFields": ["schemaVersion", "domains", "tags", "engines"]
+    },
+    "relations": {
+      "source": "catalog/relations.json",
+      "publicFields": ["from", "to", "relation"]
+    },
+    "collections": {
+      "source": "catalog/collections.json",
+      "publicFields": ["id", "title", "description", "topics", "resources"]
     }
   },
   "forbiddenPrivateFields": [
@@ -69,6 +77,11 @@
     "password",
     "authorization",
     "customer",
-    "projectSecret"
+    "projectSecret",
+    "keyFacts",
+    "constraints",
+    "evidence",
+    "searchIndex",
+    "lineage"
   ]
 }
