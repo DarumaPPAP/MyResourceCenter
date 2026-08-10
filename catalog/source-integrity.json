@@ -1,4 +1,10 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
+  "policy": {
+    "headerOnlyChange": "PossibleChange",
+    "fingerprintChange": "Changed",
+    "fingerprintsOptional": true,
+    "autoUpdateKnowledge": false
+  },
   "entries": {}
 }
