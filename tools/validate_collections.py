@@ -37,11 +37,17 @@ def load_resource_ids() -> set[str]:
 def validate() -> tuple[list[str], list[str]]:
     data = load_json(COLLECTIONS_PATH)
     resource_ids = load_resource_ids()
+    meta = load_json(CATALOG / "meta.json")
     errors: list[str] = []
     warnings: list[str] = []
 
     if not isinstance(data, list):
         return ["collections.json must be an array"], warnings
+
+    if meta.get("collectionCount") != len(data):
+        errors.append(
+            f"meta collectionCount mismatch: {meta.get('collectionCount')} != {len(data)}"
+        )
 
     collection_ids: set[str] = set()
     for index, collection in enumerate(data):
