@@ -40,6 +40,9 @@ def build_alias_map(
 
     for key, entry in values.items():
         for alias in entry.get("aliases", []):
+            if not isinstance(alias, str) or not alias.strip():
+                errors.append(f"taxonomy {section}: invalid alias on {key}: {alias!r}")
+                continue
             if alias == key:
                 errors.append(f"taxonomy {section}: canonical value repeated as alias: {key}")
                 continue
@@ -91,9 +94,9 @@ def is_legacy_unknown_tag_source(source_id: str, row: dict, taxonomy: dict) -> b
     if not cutoff or not isinstance(source_id, str):
         return False
 
-    # The cutoff is a migration boundary captured from the v1.0 Website catalog.
-    # registeredAt must still be unknown to qualify as a migrated legacy row.
-    # New registrations receive a new Resource ID and a concrete registeredAt.
+    # Explicit migration boundary captured from the v1.0 Website catalog.
+    # New registrations receive a newer Resource ID and concrete registeredAt,
+    # so registeredAt=null by itself can no longer bypass Taxonomy enforcement.
     return source_id <= cutoff and row.get("registeredAt") is None
 
 
@@ -107,6 +110,11 @@ def validate(strict_legacy_tags: bool = False) -> tuple[list[str], list[str]]:
     tag_values, tag_aliases, tag_folded = build_alias_map(taxonomy, "tags", errors)
     engine_values, engine_aliases, engine_folded = build_alias_map(taxonomy, "engines", errors)
 
+    for tag_key, entry in taxonomy.get("tags", {}).items():
+        domain = entry.get("domain")
+        if domain not in domain_values:
+            errors.append(f"taxonomy tags: {tag_key} references unknown domain: {domain!r}")
+
     for row in websites:
         source_id = row.get("id", "<unknown>")
 
@@ -114,17 +122,30 @@ def validate(strict_legacy_tags: bool = False) -> tuple[list[str], list[str]]:
             ("domains", domain_values, domain_aliases, domain_folded),
             ("engines", engine_values, engine_aliases, engine_folded),
         ):
+            values = row.get(field) or []
+            if not isinstance(values, list):
+                errors.append(f"{source_id}: {field} must be an array")
+                continue
+
             seen: set[str] = set()
-            seen_folded: set[str] = set()
-            for value in row.get(field) or []:
+            seen_folded: dict[str, str] = {}
+            for value in values:
+                if not isinstance(value, str) or not value.strip():
+                    errors.append(f"{source_id}: invalid {field} value: {value!r}")
+                    continue
+
                 if value in seen:
                     errors.append(f"{source_id}: duplicate {field} value: {value}")
                 seen.add(value)
 
                 folded_value = value.casefold()
-                if folded_value in seen_folded and value not in seen:
-                    errors.append(f"{source_id}: case-only duplicate {field} value: {value}")
-                seen_folded.add(folded_value)
+                previous_case = seen_folded.get(folded_value)
+                if previous_case is not None and previous_case != value:
+                    errors.append(
+                        f"{source_id}: case-only duplicate {field} value: "
+                        f"{previous_case}, {value}"
+                    )
+                seen_folded[folded_value] = value
 
                 valid = validate_catalog_value(
                     source_id,
@@ -138,17 +159,27 @@ def validate(strict_legacy_tags: bool = False) -> tuple[list[str], list[str]]:
                 if not valid and value not in aliases and value.casefold() not in folded:
                     errors.append(f"{source_id}: unknown {field} value: {value}")
 
+        tags = row.get("tags") or []
+        if not isinstance(tags, list):
+            errors.append(f"{source_id}: tags must be an array")
+            continue
+
         seen_tags: set[str] = set()
-        seen_tags_folded: set[str] = set()
-        for tag in row.get("tags") or []:
+        seen_tags_folded: dict[str, str] = {}
+        for tag in tags:
+            if not isinstance(tag, str) or not tag.strip():
+                errors.append(f"{source_id}: invalid tag: {tag!r}")
+                continue
+
             if tag in seen_tags:
                 errors.append(f"{source_id}: duplicate tag: {tag}")
             seen_tags.add(tag)
 
             folded_tag = tag.casefold()
-            if folded_tag in seen_tags_folded and tag not in seen_tags:
-                errors.append(f"{source_id}: case-only duplicate tag: {tag}")
-            seen_tags_folded.add(folded_tag)
+            previous_case = seen_tags_folded.get(folded_tag)
+            if previous_case is not None and previous_case != tag:
+                errors.append(f"{source_id}: case-only duplicate tag: {previous_case}, {tag}")
+            seen_tags_folded[folded_tag] = tag
 
             if tag in tag_aliases:
                 errors.append(f"{source_id}: alias must not be stored as tag: {tag} -> {tag_aliases[tag]}")
