@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import os
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
+
+from knowledge_index import stable_document_id
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
@@ -40,11 +41,6 @@ def project_row(row: dict, allowed: list[str]) -> dict:
     return {key: row[key] for key in allowed if key in row and row[key] is not None}
 
 
-def document_public_id(row: dict) -> str:
-    seed = f"{row.get('title', '')}|{row.get('sourceFormat', '')}|{row.get('engine', '')}"
-    return "DOC-" + hashlib.sha256(seed.encode("utf-8")).hexdigest()[:16]
-
-
 def build(output: Path) -> dict:
     schema = load_json(SCHEMA_PATH)
     if schema.get("policy") != "allowlist-only":
@@ -75,7 +71,9 @@ def build(output: Path) -> dict:
         for row in rows:
             item = project_row(row, config["publicFields"])
             if name == "documents":
-                item = {"id": document_public_id(row), **item}
+                # Use the same deterministic DOC-* identity as PR3 Section/Chunk Index.
+                # The private path participates only in ID generation and is never projected.
+                item = {"id": stable_document_id(row), **item}
             public_rows.append(item)
 
         (output / f"{name}.json").write_text(
