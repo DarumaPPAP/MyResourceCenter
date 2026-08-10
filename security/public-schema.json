@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "policy": "allowlist-only",
+  "collections": {
+    "resources": {
+      "manifest": "catalog/resources.json",
+      "publicFields": ["id", "title", "url", "kind", "topic", "status", "tags"]
+    },
+    "websites": {
+      "manifest": "catalog/websites.json",
+      "publicFields": ["id", "title", "url", "kind", "topic", "status", "tags"]
+    },
+    "documents": {
+      "source": "catalog/documents.json",
+      "publicFields": ["title", "sourceFormat", "level", "engine", "tags"]
+    }
+  },
+  "forbiddenPrivateFields": [
+    "path",
+    "original",
+    "images",
+    "sourceImages",
+    "driveFileId",
+    "driveId",
+    "drivePath",
+    "localPath",
+    "privateSource",
+    "privateRepository",
+    "internalNote",
+    "rawMarkdown",
+    "secret",
+    "token",
+    "password",
+    "authorization",
+    "customer",
+    "projectSecret"
+  ]
+}
