@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318" data-bounds="strict"/>
+<g data-fit="text" data-box="64,44,1472,90"><text x="64" y="86" fill="#f4f6f8" font-family="Yu Gothic UI,Meiryo,sans-serif" font-size="40" font-weight="700">120fps要件は4つのLineで判定する</text><text x="64" y="122" fill="#a8b0bd" font-family="Yu Gothic UI,Meiryo,sans-serif" font-size="19">平均fpsだけでは隠れる瞬間負荷を、OK / Safe / NG / Hitchで分離する。</text></g>
+<g font-family="Yu Gothic UI,Meiryo,sans-serif">
+<text x="260" y="210" fill="#a8b0bd" font-size="18">Frame Time — 小さいほど軽い</text>
+<g stroke="#343c49" stroke-width="1"><line x1="420" y1="235" x2="420" y2="700"/><line x1="600" y1="235" x2="600" y2="700"/><line x1="780" y1="235" x2="780" y2="700"/><line x1="960" y1="235" x2="960" y2="700"/><line x1="1140" y1="235" x2="1140" y2="700"/><line x1="1320" y1="235" x2="1320" y2="700"/></g>
+<g fill="#778190" font-size="15"><text x="410" y="730">8ms</text><text x="585" y="730">10ms</text><text x="765" y="730">12ms</text><text x="945" y="730">14ms</text><text x="1125" y="730">16ms</text><text x="1300" y="730">18ms</text><text x="1460" y="730">20ms</text></g>
+<g fill="#f4f6f8" font-size="22" font-weight="700"><text x="120" y="330">Boss</text><text x="120" y="475">道中 / ザコ</text><text x="120" y="620">Beautiful Corner</text></g>
+<!-- Boss -->
+<line x1="483" y1="275" x2="483" y2="365" stroke="#78c995" stroke-width="4"/><line x1="519" y1="275" x2="519" y2="365" stroke="#67a7ff" stroke-width="4"/><line x1="699" y1="275" x2="699" y2="365" stroke="#e2b85c" stroke-width="4"/><line x1="1480" y1="275" x2="1480" y2="365" stroke="#e27c7c" stroke-width="4"/>
+<g font-size="15" font-weight="700"><text x="445" y="390" fill="#78c995">OK 8.7</text><text x="505" y="410" fill="#67a7ff">Safe 9.1</text><text x="665" y="390" fill="#e2b85c">NG 11.1</text><text x="1410" y="390" fill="#e27c7c">Hitch 20ms</text></g>
+<!-- Road -->
+<line x1="555" y1="420" x2="555" y2="510" stroke="#78c995" stroke-width="4"/><line x1="600" y1="420" x2="600" y2="510" stroke="#67a7ff" stroke-width="4"/><line x1="825" y1="420" x2="825" y2="510" stroke="#e2b85c" stroke-width="4"/><line x1="1480" y1="420" x2="1480" y2="510" stroke="#e27c7c" stroke-width="4"/>
+<g font-size="15" font-weight="700"><text x="520" y="535" fill="#78c995">OK 9.5</text><text x="585" y="555" fill="#67a7ff">Safe 10.0</text><text x="790" y="535" fill="#e2b85c">NG 12.5</text><text x="1410" y="535" fill="#e27c7c">Hitch 20ms</text></g>
+<!-- BC -->
+<line x1="753" y1="565" x2="753" y2="655" stroke="#78c995" stroke-width="4"/><line x1="825" y1="565" x2="825" y2="655" stroke="#67a7ff" stroke-width="4"/><line x1="1194" y1="565" x2="1194" y2="655" stroke="#e2b85c" stroke-width="4"/><line x1="1480" y1="565" x2="1480" y2="655" stroke="#e27c7c" stroke-width="4"/>
+<g font-size="15" font-weight="700"><text x="710" y="680" fill="#78c995">OK 11.7</text><text x="805" y="700" fill="#67a7ff">Safe 12.5</text><text x="1150" y="680" fill="#e2b85c">NG 16.6</text><text x="1410" y="680" fill="#e27c7c">Hitch 20ms</text></g>
+</g>
+<line x1="64" y1="838" x2="1536" y2="838" stroke="#343c49"/><text x="64" y="870" fill="#778190" font-family="Yu Gothic UI,Meiryo,sans-serif" font-size="15">原資料の技術内容を基に日本語で再構成 — pp.19–23</text>
+</svg>
