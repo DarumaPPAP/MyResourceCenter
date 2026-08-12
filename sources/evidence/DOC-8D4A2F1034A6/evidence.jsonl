@@ -1,0 +1,1 @@
+{"id":"E000001","unitId":"slide-0001","type":"constraint","importance":"critical","topic":"source-boundary","claim":"原本は約855MBのPPTXでConnectorの100MB取得上限を大幅に超え、現セッションでは内容本文を取得できなかった。タイトルからアニメ調レンダリング講演であることだけを確定し、実装詳細は推測しない。","sourceLocation":{"type":"section","start":1,"end":1},"targetSections":["主要な知見"],"integrated":true}
