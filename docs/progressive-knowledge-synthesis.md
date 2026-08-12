@@ -2,13 +2,11 @@
 
 ## Goal
 
-MyResourceCenterのDocument処理を `Lossless Source Preservation + Progressive Synthesis + Progressive Disclosure` へ移行する。
+MyResourceCenterのDocument処理を
 
-## Why
+`Lossless Source Preservation + Progressive Synthesis + Representation Decision + Progressive Disclosure`
 
-従来の「Source Coverage Mapが完成するまで本文を書かない」は早期要約による情報欠落を防ぐ目的だったが、Source coverageとPresentation qualityを強く結びつけすぎる。
-
-新方式ではCoverageをEvidence / Checkpointで保証し、Human Documentは重要度・因果・用途に応じて再構成する。
+へ移行する。
 
 ## Pipeline
 
@@ -23,16 +21,34 @@ Evidence Ledger + Checkpoint
  ↓
 Progressive Synthesis
  ↓
-Mutable Outline + Provisional Draft
+Knowledge Clusters + Mutable Outline
  ↓
-Coverage Review
+Representation Decision
+ ├─ Prose
+ ├─ Table
+ ├─ Code
+ ├─ Original Figure
+ ├─ Reconstructed Diagram
+ └─ Chart
  ↓
-Presentation Review
+Human Knowledge Note
  ↓
-Final Knowledge Note
+Coverage Review + Presentation Review
+ ↓
+Finalization
  ↓ optional
-Knowledge Skill Compiler
+Agent Knowledge Skill
 ```
+
+## Why Representation Decision exists
+
+「図を何枚作るか」をAIのその場の感覚へ任せると再現性がない。
+
+固定枚数も不適切。
+
+Representation Decisionは、各Critical / major Important Knowledge Clusterについて**最適な情報表現を明示的に比較して記録する工程**。
+
+Figure数はその結果として決まる。
 
 ## Storage
 
@@ -41,25 +57,44 @@ sources/evidence/<DOC-ID>/
 ├─ state.json
 ├─ units.json
 ├─ evidence.jsonl
-└─ synthesis.json
+├─ synthesis.json
+└─ representation.json
 ```
 
-`DOC-ID` はTarget Markdown pathから `tools/knowledge_index.py::stable_document_id` と同じ方式で決定する。
+## Human / QA boundary
 
-## Finalization rule
+Human Knowledge Note:
+- overview
+- explanation
+- tables / code / figures
+- interpretation boundary
+- short information boundary
 
-Coverage未完了でもDraftは可能。`coverage_status: complete` とFinal publishは、全Unit処理・Critical Evidence統合・Source boundary確認後のみ。
+Evidence Workspace:
+- full coverage state
+- source units
+- evidence ledger
+- representation decisions
+- finalization blockers
+- internal QA
+
+QA情報をHuman本文へ二重表示しない。
+
+## Finalization
+
+Coverage未完了でもDraft可。
+
+Full Completeには:
+
+- all Source Units resolved
+- Critical Evidence integrated
+- Critical Evidence represented in `representation.json`
+- Visual Required Artifact present
+- Source hash consistent
+- Presentation Review complete
+
+が必要。
 
 ## Compatibility
 
-- 既存V1/V2は再生成不要。
-- 新規 / 全面再強化DocumentからProgressive Workspaceを利用する。
-- Human-readableな `原資料カバレッジ` 表は維持する。
-- Generated Skillは派生成果物でありSource of Truthではない。
-
-## External inspiration
-
-- book-to-skill: Structured skill / Progressive Disclosure / on-demand chapters / fold-in
-- AI-reads-books-page-by-page: Source unit processing / persistent knowledge / checkpoint / resume
-
-外部Repository自体をruntime dependencyにはせず、MyResourceCenter native contractとして実装する。
+既存V1/V2は即時再生成不要。新規 / 全面再強化Documentから新Contractを使う。
