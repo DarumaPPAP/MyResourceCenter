@@ -1,0 +1,2 @@
+{"id":"E000001","unitId":"page-0001","type":"architecture","importance":"critical","topic":"watercolor-toon","claim":"水彩・トゥーン表現をリアルタイムレンダリングへ落とし込む実装事例を扱う。","sourceLocation":{"type":"page","start":1,"end":116},"targetSections":["主要な知見"],"integrated":true}
+{"id":"E000002","unitId":"page-0001","type":"constraint","importance":"critical","topic":"visual-source","claim":"デモ・比較画像に依存するページが多く、テキスト抽出だけではシェーダー処理と見た目の対応を完全復元できない。","sourceLocation":{"type":"page","start":1,"end":116},"targetSections":["主要な知見"],"integrated":true}

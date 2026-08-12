@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0.0","documentId":"DOC-6C6BC627D694","documentThesis":"「続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術」の原資料から、再利用価値の高い設計・実装・運用上の知見をSource Evidenceに基づいて整理する。","majorTopics":["AIとアニメーションの生成","L2R-HMMの構造","台本と書き起こし","モダンな音響モデル","アライメント手法の比較","改善のアプローチ","アニメーションまで推定させるケース","シチュエーションごとの設定例"],"relationships":[],"openQuestions":[],"contradictions":[],"outlineRevision":1}
