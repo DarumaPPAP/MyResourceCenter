@@ -1,40 +1,36 @@
 # register-document
 
 ## Purpose
+
 PDF / PPTX等の資料を、原本を保持しながら検索可能な日本語Knowledge Noteへ変換してMyResourceCenterへpublishする。
 
-成果物は単なる講演要約ではない。一方で、Sourceを漏らさないことを理由に原資料の順番・粒度をそのまま人間向け本文へコピーしてはいけない。
+成果物は講演要約でもSource transcriptionでもない。
 
-新規登録は原則 `KNOWLEDGE_ENHANCED_V2` を使用し、詳細規格は `.ai/skills/strengthen-markdown/references/knowledge-note-v2.md` を正本とする。
+**Lossless Source Preservation + Progressive Synthesis + Representation Decision** により、Source Factを失わず、人間が重要事項を理解しやすいDocumentへ再構成する。
+
+新規登録は原則 `KNOWLEDGE_ENHANCED_V2`。
 
 ## Intake
+
 最初にGoogle Drive `KnowledgeLibrary/Sources/未登録` を検索する。対象資料が無ければ処理を開始しない。
 
-## Core model — Lossless Source + Progressive Synthesis
+## Three layers
 
-Knowledge生成は次の3 Layerを分離する。
+1. **Source Layer** — Source Unit / Evidence / 数値 / Code / Figure / Decision / Failure
+2. **Knowledge Layer** — Concept / Relation / Cause / Trade-off / Decision trail
+3. **Presentation Layer** — Prose / Table / Code / Original Figure / Diagram / Chart
 
-1. **Source Layer** — Source Fact / 数値 / Code / Figure / Decision / FailureをEvidenceとして失わず保持する。
-2. **Knowledge Layer** — Topic間の因果、比較、Trade-off、Decision trailを理解・統合する。
-3. **Presentation Layer** — 人間が最も理解しやすい順番・粒度へ再編集する。
-
-`Source Coverage Map` はWriting Gateではなく **Evidence Ledger / Coverage QA** として扱う。
-
-- Coverage完了前でも、十分なEvidenceがあるSectionから `Provisional Draft` を開始してよい。
-- 新Evidenceで理解が変わったらOutline / Draftを積極的に書き直す。
-- `coverage_status: complete` になる前にFinalとしてpublishしてはいけない。
-- Sourceの順番とHuman Documentの順番は一致しなくてよい。
+Source Layerの情報をPresentation Layerへ同じ密度で転記しない。
 
 ## Anti-premature-summary
 
 禁止:
 
-- 最初の数ページだけで資料全体の結論を固定する。
-- 全Sourceを先に3〜5個の要点へ圧縮し、その要点だけから本文を膨らませる。
-- 中間SummaryをSource Factの代替にする。
-- Problem / Solution / Resultだけ残し、中間の設計判断を消す。
-- 性能値からPlatform / GPU / Resolution / Scene条件を落とす。
-- 採用案だけ残し、比較・Rejected alternative・Failureを消す。
+- 冒頭だけで資料全体の結論を固定する。
+- Sourceを3〜5個の要点へ先に圧縮し、その要点だけから本文を書く。
+- 中間SummaryをEvidenceの代替にする。
+- Performance値からPlatform / Resolution / Scene等の条件を落とす。
+- Rejected alternative / Failure / Constraintを消す。
 - Source未確認領域を一般論で補完する。
 
 許可:
@@ -43,56 +39,40 @@ Knowledge生成は次の3 Layerを分離する。
 - Mutable outline
 - Partial draft
 - Iterative synthesis
-- Importance based compression
+- Importance-based compression
 
 ## Structure Scan
 
-全文を詳細に書き始める前にSource全体の地形だけを確認する。
+詳細執筆前にSource全体の地形を確認する。
 
-- Table of Contents / Agenda
+- TOC / Agenda
 - Chapter / Heading
-- Page / Slide boundaries
+- Page / Slide boundary
 - Speaker Notes
 - Table / Figure / Caption
 - Code / Equation
 - Appendix / Index
 
-TOC / Indexは通常本文のKnowledgeにはしないが、Structure ScanとCoverage計画には利用する。
+TOC / Indexは通常本文KnowledgeにはしないがCoverage計画に使う。
 
 ## Source Unit
 
-Sourceごとの処理単位:
-
 - PDF: page
 - PPTX: slide
-- DOCX / HTML / Markdown: semantic heading section
+- DOCX / HTML / Markdown: semantic section
 
-新規Documentでは可能な場合、次を初期化する。
-
-```bash
-python tools/knowledge_processing_state.py init \
-  --markdown-path sources/markdown/<file>.md \
-  --source-path '<original source ref>' \
-  --source-hash sha256:<hash> \
-  --unit-kind page \
-  --unit-count <N>
-```
-
-Workspace:
+新規Documentでは可能な限りProcessing Workspaceを作る。
 
 ```text
 sources/evidence/<DOC-ID>/
 ├─ state.json
 ├─ units.json
 ├─ evidence.jsonl
-└─ synthesis.json
+├─ synthesis.json
+└─ representation.json
 ```
 
-Source Unitを処理したらCheckpointを更新する。長いSourceで中断しても未処理Unitから再開する。
-
 ## Evidence Ledger
-
-重要Factは可能な範囲でEvidenceとして保持する。
 
 Canonical type:
 
@@ -100,103 +80,131 @@ Canonical type:
 
 Importance:
 
-- `critical` — 技術理解・Decision・Failure・主要Performanceに必須
-- `important` — 実装詳細・重要な例
-- `supporting` — 理解補助
-- `reference` — Sourceとして保持すればよい詳細
+- `critical`
+- `important`
+- `supporting`
+- `reference`
 
-Human Documentでは全Evidenceを同じ密度で書かない。Criticalは詳しく、Referenceは必要ならEvidence側だけに保持してよい。
+CriticalはFinal Human Noteで意味が失われないこと。ReferenceはEvidence側だけに保持してよい。
 
 ## Progressive synthesis
 
-一定量のEvidenceを得た時点で以下を作ってよい。
+Sourceを読み進めながら以下を更新する。
 
-- provisional thesis
+- document thesis
 - major topics
 - relationships
 - open questions
 - contradictions
 - mutable outline
 
-ただし、これらはFinalではなくSourceを読み進めるたび更新可能とする。
+Coverage完了前でも十分なEvidenceがあるSectionからProvisional Draftを開始してよい。
 
-一定ページごとの処理では「累積Summary」を繰り返さない。Intervalでは次だけを記録する。
+ただしCoverage未完了をCompleteとしてpublishしない。
 
-- new topics
-- changed assumptions
-- new decisions
-- new failures
-- contradictions
-- outline changes
-- open questions
+## Representation Decision — 必須
 
-Source Evidenceそのものは上書き・再要約しない。
+Knowledge Clusterが形成されたら `.ai/skills/representation-decision/SKILL.md` を適用する。
+
+**図数を先に決めてはいけない。**
+
+Critical ClusterとPresentation上重要なImportant Clusterごとに、次を比較する。
+
+- prose
+- table
+- code
+- original-figure
+- reconstructed-diagram
+- chart
+- mixed
+
+結果を `representation.json` へ保存する。
+
+Relationship / Timeline / Handoff / Pipeline / Dependency / Quantitative Pattern等でVisualの方が理解が速く正確なら`visualRequired: true`とする。
+
+`visualRequired: true` のClusterはFinalization前にArtifactを用意する。
+
+再構成図 / Chartを選んだ場合だけ `knowledge-figure-design` を適用する。
+
+## Human Knowledge Note
+
+Human Noteへ内部QAを露出しすぎない。
+
+原則本文へ置く:
+
+- この資料で分かること
+- Sourceに基づく本論
+- 必要なTable / Code / Figure
+- 明示した解釈
+- 短い情報境界
+
+原則Evidence Workspaceへ退避:
+
+- 全Source Coverage表
+- Unit処理一覧
+- Critical Evidence検品表
+- Representation Decision一覧
+- Finalization checklist
+
+必要なSource page / slide rangeは本文中の重要Factへ直接付ける。
 
 ## Procedure
 
-1. `未登録` から対象Sourceを取得する。
-2. 拡張子/MIME、原本保管先、重複を確認する。
-3. Target Markdown pathを決め、必要ならProcessing Workspaceを初期化する。
-4. Structure Scanを行う。
-5. Source Unit一覧を作る。
-6. Unitを逐次処理し、Fact / Decision / Failure / 数値 / Code / FigureをEvidenceへ追加する。
-7. Unit処理ごとにCheckpointを保存する。
-8. 十分なEvidenceが得られたSectionからProvisional Draftを開始してよい。
-9. `strengthen-markdown` を適用し、Mutable Outlineを更新しながらKnowledge Noteへ再構成する。
-10. Sourceに応じArchitecture / Pipeline / Data / Algorithm / Implementation / Alternatives / Performance / Failure / Constraints / Reproductionを深掘りする。
-11. 図が文章・表より速く正確に理解できる場合だけ `knowledge-figure-design` を適用する。
-12. 全Unitの処理状態を確認する。
-13. Coverage Review: Critical Evidenceの欠落、Unread Unit、読めなかった範囲を確認する。
-14. Decision / Implementation / Performance / Failure / Contradiction Reviewを行う。
-15. Presentation Review: 重要度、章順、重複、説明品質を確認する。
-16. `coverage_status` と `source_scope` を確定する。
-17. Full coverageの場合はProcessing Workspaceのfinalize checkを通す。
-18. Markdown / Catalog / imagesを更新する。
-19. 必要なら `.ai/skills/compile-knowledge-skill/SKILL.md` でAgent向け派生Skillを生成する。
-20. Validation後にBranch + PRでpublishする。
-
-## Coverage / Finalization
-
-`coverage_status: complete` はWriting permissionではなく **Finalization permission**。
-
-Fullとしてpublishする場合:
-
-- 全Source Unitの状態が確認できる。
-- unread / failed範囲を隠していない。
-- Critical Evidenceが本文または明示的なTarget Sectionへ統合されている。
-- Source hashが処理開始時と矛盾していない。
-
-取得不能範囲がある場合は `source_scope: partial` / `coverage_status: partial` とし、完全版を装わない。
-
-## Source change / Resume
-
-Source hashが変わった場合、古いCheckpointを無条件にResumeしない。変更Unitと関連Evidence / Sectionをinvalidateして再評価する。
-
-## Translation / identifiers
-
-英語資料は日本語へ翻訳する。ただしAPI、class、function、variable、Shader keyword、algorithm名など検索性が下がるidentifierは英語を維持する。
+1. 未登録Sourceを取得。
+2. MIME / 原本保管先 / duplicateを確認。
+3. Target Markdown pathとWorkspaceを決定。
+4. Structure Scan。
+5. Source Unit一覧作成。
+6. Unitを逐次処理。
+7. Evidenceを保存。
+8. UnitごとにCheckpoint。
+9. Provisional Knowledge Model / Mutable Outlineを更新。
+10. 十分なEvidenceからPartial Draft開始。
+11. Decision / Implementation / Performance / Failure / Contradictionを深掘り。
+12. Knowledge Clusterを作る。
+13. **Representation Decision Passを全主要Clusterへ実行。**
+14. Visual Required Clusterへ`knowledge-figure-design`を適用。
+15. Prose / Table / Code / Original FigureもDecision通りに統合。
+16. 全Unit処理状態を確認。
+17. Coverage Review。
+18. Presentation Review。
+19. Representation Review — 未判定Critical Cluster / 未生成Visual Requiredを確認。
+20. `source_scope` / `coverage_status`確定。
+21. FullならWorkspace Finalization Gateを通す。
+22. Markdown / images / Catalog更新。
+23. 必要ならAgent Knowledge Skill生成。
+24. Validation後Branch + PRでpublish。
+25. GitHub側Validation / Merge後にDrive `未登録`を整理。
 
 ## Figure policy
 
-- 図数を固定ノルマにしない。
-- Sourceにないnode / edge / 数値 / causalityを追加しない。
-- Screenshot / 写真 / Visual comparison等、原像保持が重要なものは無理にSVG化しない。
-- 再構成SVGは原資料の技術内容を基に日本語で再構成したことを明記する。
+- Figure枚数の固定ノルマ禁止。
+- Sourceにないnode / edge / value / causalityを追加しない。
+- Screenshot / Visual comparison自体がEvidenceならOriginal Figureを優先。
+- 再構成Diagramは`knowledge-figure-design`のSource / Type / Layout / Visual QAを通す。
+- Figure Candidateを選ぶ責務は`representation-decision`、描画設計の責務は`knowledge-figure-design`。
 
-## Public boundary
+## Finalization
 
-- `MyResourceCenter` がMarkdown本文・Evidence・図版・原資料追跡情報の正本。
-- `MyResourceCenter-Portal` はHuman向けUIとpublic-safe metadataのみ。
-- Evidence Ledger / private source trackingをPortalへ投影しない。
+`coverage_status: complete` はWriting permissionではなくFinalization permission。
+
+Completeとしてpublishするには:
+
+- 全Source Unitの状態が確認済み。
+- Failed / unread範囲を隠していない。
+- Critical EvidenceがKnowledge Noteへ統合済み。
+- Critical EvidenceにRepresentation Decisionがある。
+- `visualRequired: true`のCritical ClusterにArtifactがある。
+- Source hashが一致。
+- Presentation Review済み。
+
+partial Sourceは`source_scope: partial / coverage_status: partial`として明示する。
 
 ## Acceptance
 
-- Markdownが日本語で読める。
 - Source Factと解釈 / 推測 / 再構成 / 外部補完が区別される。
-- Source coverageのためだけに本文を肥大化していない。
-- Source順を機械的にコピーせず、人間が理解しやすい構造になっている。
-- 重要なDecision / Implementation / Performance / Failureが追える。
-- Coverage未完了のDraftをCompleteとしてpublishしていない。
-- 固定文字数・固定Heading数を品質そのものとして扱わない。
-- Genericな一般論・Checklist・言い換えで水増ししていない。
-- Agent向けSkillを生成した場合もKnowledge Note / EvidenceがSource of Truthのままである。
+- Source順の機械コピーではなく理解しやすい構造。
+- Decision / Implementation / Performance / Failureが追える。
+- Figure数を先に決めていない。
+- 主要Knowledgeごとに表現形式の理由がある。
+- Human Noteに内部QA情報を過剰露出しない。
