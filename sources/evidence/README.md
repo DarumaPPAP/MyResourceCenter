@@ -7,18 +7,15 @@
 ├─ state.json
 ├─ units.json
 ├─ evidence.jsonl
-└─ synthesis.json
+├─ synthesis.json
+└─ representation.json
 ```
 
-Evidenceはprivate Source Library情報。Public Portalへ投影しない。
+- `units.json`: Source Unit処理状態
+- `evidence.jsonl`: Source Fact / Decision / Failure / Performance等
+- `synthesis.json`: Provisional Knowledge Model
+- `representation.json`: Knowledge ClusterごとのProse / Table / Code / Figure / Chart選択理由
 
-Workspace生成例:
+Evidence / Representationはprivate Source Library情報。Public Portalへ投影しない。
 
-```bash
-python tools/knowledge_processing_state.py init \
-  --markdown-path sources/markdown/example.md \
-  --source-path 'Drive/original.pdf' \
-  --source-hash sha256:<hash> \
-  --unit-kind page \
-  --unit-count 120
-```
+Figure枚数を先に決めず、`representation.json`のDecision結果から生成対象を決める。
