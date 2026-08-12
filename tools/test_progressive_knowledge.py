@@ -9,6 +9,7 @@ from knowledge_processing_state import (
     initialize_workspace,
     integrate_evidence,
     mark_unit,
+    verify_source_hash,
 )
 from validate_progressive_knowledge import validate_workspace
 
@@ -31,6 +32,8 @@ def main() -> None:
         )
         workspace = root / document_id
         expect(validate_workspace(workspace) == [], "fresh workspace must validate")
+        expect(verify_source_hash(document_id, "sha256:test", evidence_root=root), "matching source hash")
+        expect(not verify_source_hash(document_id, "sha256:changed", evidence_root=root), "changed source hash must be detected")
 
         mark_unit(document_id, 1, "complete", evidence_root=root)
         evidence_id = add_evidence(
