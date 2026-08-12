@@ -1,187 +1,202 @@
 # register-document
 
 ## Purpose
-PDF/PPTX等の資料を、原本を保持しながら検索可能な日本語Markdownへ変換してMyResourceCenterへpublishする。
+PDF / PPTX等の資料を、原本を保持しながら検索可能な日本語Knowledge Noteへ変換してMyResourceCenterへpublishする。
 
-**このSkillの成果物は講演要約ではない。原資料を後から読み返さなくても、主要な技術判断・手順・数値・Data構造・失敗案・制約を追えるKnowledge Noteを作る。**
+成果物は単なる講演要約ではない。一方で、Sourceを漏らさないことを理由に原資料の順番・粒度をそのまま人間向け本文へコピーしてはいけない。
 
-新規登録は原則 `KNOWLEDGE_ENHANCED_V2` を使用し、詳細規格は `.ai/skills/strengthen-markdown/references/knowledge-note-v2.md` に従う。
+新規登録は原則 `KNOWLEDGE_ENHANCED_V2` を使用し、詳細規格は `.ai/skills/strengthen-markdown/references/knowledge-note-v2.md` を正本とする。
 
 ## Intake
 最初にGoogle Drive `KnowledgeLibrary/Sources/未登録` を検索する。対象資料が無ければ処理を開始しない。
 
-## Source coverage policy
+## Core model — Lossless Source + Progressive Synthesis
 
-- 原則として全ページ / 全スライド / Speaker Notes / 表 / Code / Captionを確認する。
-- SourceのAgenda・主要章・設計判断・比較・性能値・失敗案・制約をMarkdown側でも保持する。
-- 「3枚の図を作る」「3つの要点にまとめる」等の固定数を本文圧縮の理由にしてはいけない。
-- 40ページ以上の講演資料を数段落のOverviewだけへ縮約してpublishしてはいけない。
-- 章を統合してもよいが、Sourceの主要Topicを欠落させない。
-- 特に `Problem → Requirements → Attempts → Rejected alternatives → Adopted design → Result → Constraint` のdecision trailを優先して残す。
-- SourceにCode / 数式 / Data structure / Buffer format / Tool setting / Performance値がある場合、Knowledgeとして有用なものは本文へ保持する。
-- Screenshot / Visual comparison自体に意味がある場合、無理に文章だけへ潰さず、図または具体的な比較説明を残す。
-- Source page / slide番号を取得できる場合、重要FactやSectionへsource rangeを残す。
+Knowledge生成は次の3 Layerを分離する。
 
-## Anti-summary rule
+1. **Source Layer** — Source Fact / 数値 / Code / Figure / Decision / FailureをEvidenceとして失わず保持する。
+2. **Knowledge Layer** — Topic間の因果、比較、Trade-off、Decision trailを理解・統合する。
+3. **Presentation Layer** — 人間が最も理解しやすい順番・粒度へ再編集する。
 
-以下の変換は禁止。
+`Source Coverage Map` はWriting Gateではなく **Evidence Ledger / Coverage QA** として扱う。
 
-- 1 slide / 1 pageを1行へ機械的に要約し、詳細を落とす
-- 全Sourceを3〜5個の要点へ先に圧縮してからMarkdownを書く
-- Problem / Solution / Resultだけを残し、中間の設計判断を消す
-- 実装資料からCode / Equation / Buffer / Format / Pass順を削る
-- 性能表から最良値だけを抜き、GPU / Resolution / Scene条件を削る
-- 採用案のみを残し、比較・失敗案・弱点を消す
-- Genericな一般論で文字数を増やし、Source coverage不足を隠す
+- Coverage完了前でも、十分なEvidenceがあるSectionから `Provisional Draft` を開始してよい。
+- 新Evidenceで理解が変わったらOutline / Draftを積極的に書き直す。
+- `coverage_status: complete` になる前にFinalとしてpublishしてはいけない。
+- Sourceの順番とHuman Documentの順番は一致しなくてよい。
 
-## Source acquisition limitation
+## Anti-premature-summary
 
-- Connectorのsize limit、text layer欠損等で原本全体を読めない場合、**読めたふりをして補完してはいけない**。
-- Raw file / page image / alternate representationで取得できるか先に試す。
-- それでも取得不能ならDrive原本を正本として保持し、公式Session page・公式Article・信頼できる公開講演Reportで確認できる範囲だけを補完する。
-- 外部補完した内容はMarkdown冒頭または末尾の`情報境界`で明記する。
-- Source Factと、外部補完・一般化・Project適用案を同じ文体で混ぜない。
-- `source_scope: partial` / `coverage_status: partial` を設定し、完全版として扱わない。
+禁止:
+
+- 最初の数ページだけで資料全体の結論を固定する。
+- 全Sourceを先に3〜5個の要点へ圧縮し、その要点だけから本文を膨らませる。
+- 中間SummaryをSource Factの代替にする。
+- Problem / Solution / Resultだけ残し、中間の設計判断を消す。
+- 性能値からPlatform / GPU / Resolution / Scene条件を落とす。
+- 採用案だけ残し、比較・Rejected alternative・Failureを消す。
+- Source未確認領域を一般論で補完する。
+
+許可:
+
+- Provisional hypothesis
+- Mutable outline
+- Partial draft
+- Iterative synthesis
+- Importance based compression
+
+## Structure Scan
+
+全文を詳細に書き始める前にSource全体の地形だけを確認する。
+
+- Table of Contents / Agenda
+- Chapter / Heading
+- Page / Slide boundaries
+- Speaker Notes
+- Table / Figure / Caption
+- Code / Equation
+- Appendix / Index
+
+TOC / Indexは通常本文のKnowledgeにはしないが、Structure ScanとCoverage計画には利用する。
+
+## Source Unit
+
+Sourceごとの処理単位:
+
+- PDF: page
+- PPTX: slide
+- DOCX / HTML / Markdown: semantic heading section
+
+新規Documentでは可能な場合、次を初期化する。
+
+```bash
+python tools/knowledge_processing_state.py init \
+  --markdown-path sources/markdown/<file>.md \
+  --source-path '<original source ref>' \
+  --source-hash sha256:<hash> \
+  --unit-kind page \
+  --unit-count <N>
+```
+
+Workspace:
+
+```text
+sources/evidence/<DOC-ID>/
+├─ state.json
+├─ units.json
+├─ evidence.jsonl
+└─ synthesis.json
+```
+
+Source Unitを処理したらCheckpointを更新する。長いSourceで中断しても未処理Unitから再開する。
+
+## Evidence Ledger
+
+重要Factは可能な範囲でEvidenceとして保持する。
+
+Canonical type:
+
+`concept / requirement / constraint / architecture / pipeline / data / resource / algorithm / equation / code / decision / alternative / rejected-alternative / performance / quality / failure / artifact / edge-case / production-rule / workflow / validation / example / definition / reference`
+
+Importance:
+
+- `critical` — 技術理解・Decision・Failure・主要Performanceに必須
+- `important` — 実装詳細・重要な例
+- `supporting` — 理解補助
+- `reference` — Sourceとして保持すればよい詳細
+
+Human Documentでは全Evidenceを同じ密度で書かない。Criticalは詳しく、Referenceは必要ならEvidence側だけに保持してよい。
+
+## Progressive synthesis
+
+一定量のEvidenceを得た時点で以下を作ってよい。
+
+- provisional thesis
+- major topics
+- relationships
+- open questions
+- contradictions
+- mutable outline
+
+ただし、これらはFinalではなくSourceを読み進めるたび更新可能とする。
+
+一定ページごとの処理では「累積Summary」を繰り返さない。Intervalでは次だけを記録する。
+
+- new topics
+- changed assumptions
+- new decisions
+- new failures
+- contradictions
+- outline changes
+- open questions
+
+Source Evidenceそのものは上書き・再要約しない。
 
 ## Procedure
 
-1. `未登録` から対象ファイルを取得する。
-2. 拡張子/MIMEを判定する。PDFは`Sources/pdf`、PPT/PPTXは`Sources/pptx`を原本保管先とする。
-3. 既存 `catalog/originals.json` / `catalog/documents.json` で重複確認する。
-4. 全ページ / 全スライド / Speaker Notes / 表 / Code / Captionを確認する。
-5. SourceのAgenda / heading / major topicを抽出し、**Source Coverage Map**を作る。
-6. Coverage Mapの各Topicについて `Claim / Important numbers / Code or equation / Decision / Failure / Target Section` を記録する。
-7. Source Coverage Mapができるまで本文の要約を書き始めない。
-8. 英語資料は日本語へ翻訳する。ただしAPI、class、function、variable、Shader keyword、algorithm名等、翻訳すると検索性が下がるidentifierは英語のまま残す。
-9. `strengthen-markdown` Skillを適用し、Knowledge Note V2へ構造化する。
-10. Sourceに応じ、Architecture / Pipeline / Data / Buffer / Algorithm / Implementation / Alternatives / Performance / Failure / Constraints / Reproductionを深掘りする。
-11. 重要なPipeline図、比較図、性能表、構造図を選定する。図数は固定しない。まず文章・表より図が有効か判定する。
-12. 再構成図が必要な場合は `knowledge-figure-design` Skillを適用する。27 Diagram Typeから適切なTypeを選び、Source Fact → Diagram Model → SVG → Figure Reviewの順で生成し `sources/markdown/images/` へ保存する。
-13. Screenshot / 写真 / Visual comparison等、原像保持が重要なfigureは無理にSVG化しない。英語Label中心・余白過多など再構成価値が高い図だけ日本語SVGへ変換する。
-14. Markdownの該当説明直下へ相対Pathで画像を埋め込む。再構成図は「原資料の技術内容を基に日本語で再構成」、外部補完図はそのSource境界を明記する。
-15. **Coverage review**を行い、Source Coverage Mapの主要Topicが本文Sectionへ反映されているか確認する。
-16. **Decision review**を行い、採用理由・捨てた案・性能条件・Failure / ConstraintがSourceにあるのに欠落していないか確認する。
-17. **Implementation review**を行い、SourceにあるCode / Equation / Buffer / Format / Pass / Data flowを過度に要約していないか確認する。
-18. 完成Markdownを `sources/markdown/` へpublishし `catalog/documents.json` / `catalog/originals.json` / Resource Catalogを更新する。
-19. Human Portal更新が必要な場合は、公開可能なDocument metadataだけを `MyResourceCenter-Portal` へ同期する。Markdown本文・図版・原資料・private metadataをPortalへ複製しない。
-20. `tools/validate_library.py`を実行し、画像参照・Catalog整合・Knowledge Note depth・Knowledge Figure Skill構成を確認する。
-21. `tools/audit_knowledge_depth.py`を実行し、V1/V2状態と不足Sectionを確認する。
-22. 原本をDriveの規格別フォルダへ移動し、`未登録`から取り除くのはGitHub側ValidationとMergeが完了した後に行う。
+1. `未登録` から対象Sourceを取得する。
+2. 拡張子/MIME、原本保管先、重複を確認する。
+3. Target Markdown pathを決め、必要ならProcessing Workspaceを初期化する。
+4. Structure Scanを行う。
+5. Source Unit一覧を作る。
+6. Unitを逐次処理し、Fact / Decision / Failure / 数値 / Code / FigureをEvidenceへ追加する。
+7. Unit処理ごとにCheckpointを保存する。
+8. 十分なEvidenceが得られたSectionからProvisional Draftを開始してよい。
+9. `strengthen-markdown` を適用し、Mutable Outlineを更新しながらKnowledge Noteへ再構成する。
+10. Sourceに応じArchitecture / Pipeline / Data / Algorithm / Implementation / Alternatives / Performance / Failure / Constraints / Reproductionを深掘りする。
+11. 図が文章・表より速く正確に理解できる場合だけ `knowledge-figure-design` を適用する。
+12. 全Unitの処理状態を確認する。
+13. Coverage Review: Critical Evidenceの欠落、Unread Unit、読めなかった範囲を確認する。
+14. Decision / Implementation / Performance / Failure / Contradiction Reviewを行う。
+15. Presentation Review: 重要度、章順、重複、説明品質を確認する。
+16. `coverage_status` と `source_scope` を確定する。
+17. Full coverageの場合はProcessing Workspaceのfinalize checkを通す。
+18. Markdown / Catalog / imagesを更新する。
+19. 必要なら `.ai/skills/compile-knowledge-skill/SKILL.md` でAgent向け派生Skillを生成する。
+20. Validation後にBranch + PRでpublishする。
 
-## Source Coverage Map
+## Coverage / Finalization
 
-内部作業では最低限以下を持つ。
+`coverage_status: complete` はWriting permissionではなく **Finalization permission**。
 
-```text
-Source range:
-Topic:
-Claim / technique:
-Important numbers:
-Code / equation / structure:
-Decision / reason:
-Failure / limitation:
-Target Markdown section:
-```
+Fullとしてpublishする場合:
 
-Source Coverage Mapは「各slideを1行要約する表」ではない。**Knowledge化で落としてはいけないFactを先に捕捉するための作業表**として使う。
+- 全Source Unitの状態が確認できる。
+- unread / failed範囲を隠していない。
+- Critical Evidenceが本文または明示的なTarget Sectionへ統合されている。
+- Source hashが処理開始時と矛盾していない。
 
-## Content depth profiles
+取得不能範囲がある場合は `source_scope: partial` / `coverage_status: partial` とし、完全版を装わない。
 
-### Rendering / Graphics
+## Source change / Resume
 
-Sourceに存在する場合は以下を探索・保持する。
+Source hashが変わった場合、古いCheckpointを無条件にResumeしない。変更Unitと関連Evidence / Sectionをinvalidateして再評価する。
 
-- Pipeline / Pass ordering
-- Render target / Buffer / Texture format
-- Coordinate / Depth convention
-- Culling / Visibility / LOD
-- Shader stage / Quad / Wave / Derivative
-- Compute dispatch / Atomic / Barrier
-- Temporal history / Reprojection / Jitter
-- Memory / Bandwidth / Occupancy / Register pressure
-- Quality artifact / Failure mode
-- Platform / Resolution / GPU条件
+## Translation / identifiers
 
-### Tool / Architecture
+英語資料は日本語へ翻訳する。ただしAPI、class、function、variable、Shader keyword、algorithm名など検索性が下がるidentifierは英語を維持する。
 
-- Component / Responsibility
-- Data ownership
-- Input / Output
-- State transition
-- Extension point
-- Serialization / Schema
-- Error handling
-- Runtime / Build boundary
-- Migration / Compatibility
-- Operational failure
+## Figure policy
 
-### AI / LLM
-
-- Input context
-- Prompt / Tool boundary
-- Structured Output
-- Agent responsibility
-- Evaluation
-- Human review
-- Failure / hallucination boundary
-- Observability
-- Cost / Latency
-- Production operation
-
-### Dataset / Pipeline
-
-- Source format
-- Conversion step
-- Schema
-- Validation
-- Lossy / lossless boundary
-- Versioning
-- Scale / count / file size
-- Failure handling
-- Reproducibility
-
-## Figure acceptance
-
-- 図は装飾ではなく、本文理解を短縮する目的を持つ。
-- 1枚1メッセージを基本とし、複雑ならOverview + Detailへ分割する。
-- Sourceにないnode / edge / 数値 / ranking / causalityを追加しない。
-- Diagram Type固有のvisual grammarを使い、すべてを同じ箱矢印図へ潰さない。
-- GitHub Markdownの縮小表示でtitle / focal / main flowが判別できる。
-- connector貫通・線重複・label衝突を残さない。
-- `knowledge-figure-design/references/figure-review.md` を通過する。
-
-## Content depth acceptance
-
-完成Markdownは少なくとも次を満たす。
-
-- `この資料で分かること`だけで終わらず、Sourceの主要章を本文Sectionとして展開している。
-- `原資料カバレッジ`で主要TopicとKnowledge Note Sectionの対応が確認できる。
-- Problemだけでなく、採用案へ至る理由と、可能なら捨てた案 / 課題を残す。
-- Sourceに存在する実装詳細を、抽象的な説明だけへ潰していない。
-- Tool資料ではFlow、設定項目、Input / Output、運用方法を残す。
-- Architecture資料ではComponent / Data flow / Responsibility / Trade-offを残す。
-- Rendering資料ではPipeline、Buffer / Data、Quality / Performance条件、Failure modeを残す。
-- AI資料ではInput context、Structured Output、Evaluation、Human review、Operationを残す。
-- Game Design資料ではConcept → Design Pillar → Concrete Rule → Iteration / Validationの流れを残す。
-- 「要約すれば同じ意味」という理由で具体的な数値・事例・失敗理由を削除しない。
-- `情報境界`でSource coverageと外部補完有無が分かる。
+- 図数を固定ノルマにしない。
+- Sourceにないnode / edge / 数値 / causalityを追加しない。
+- Screenshot / 写真 / Visual comparison等、原像保持が重要なものは無理にSVG化しない。
+- 再構成SVGは原資料の技術内容を基に日本語で再構成したことを明記する。
 
 ## Public boundary
 
-- `MyResourceCenter` がMarkdown本文・図版・原資料追跡情報の正本。
-- `MyResourceCenter-Portal` はHuman向けUIとpublic-safe metadataのみを保持する。
-- MyResourceCenterへ `index.html` / `documents.html` / `websites.html` / Portal assetsを生成しない。
+- `MyResourceCenter` がMarkdown本文・Evidence・図版・原資料追跡情報の正本。
+- `MyResourceCenter-Portal` はHuman向けUIとpublic-safe metadataのみ。
+- Evidence Ledger / private source trackingをPortalへ投影しない。
 
 ## Acceptance
 
 - Markdownが日本語で読める。
-- Sourceの主要章・主要判断が追える十分な情報密度を持つ。
-- V2 documentはSource Coverage Mapを基にSource coverageを確認済みである。
-- 重要なtechnical identifierが保持される。
-- 画像リンク切れ0。
-- 原本名とSource formatが追跡可能。
-- Source Factと再構成 / 解釈 / 外部補完が区別される。
-- 大容量等でSource全体を取得できなかった場合、その制約が明示される。
-- 図数やSection数を固定ノルマとして扱わず、Source coverageを優先している。
-- Genericな一般論やChecklistで情報量を水増ししていない。
-- Portal同期対象にprivate-only情報が含まれていない。
+- Source Factと解釈 / 推測 / 再構成 / 外部補完が区別される。
+- Source coverageのためだけに本文を肥大化していない。
+- Source順を機械的にコピーせず、人間が理解しやすい構造になっている。
+- 重要なDecision / Implementation / Performance / Failureが追える。
+- Coverage未完了のDraftをCompleteとしてpublishしていない。
+- 固定文字数・固定Heading数を品質そのものとして扱わない。
+- Genericな一般論・Checklist・言い換えで水増ししていない。
+- Agent向けSkillを生成した場合もKnowledge Note / EvidenceがSource of Truthのままである。

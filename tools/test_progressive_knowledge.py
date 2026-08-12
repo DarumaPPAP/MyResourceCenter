@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+from tempfile import TemporaryDirectory
+from pathlib import Path
+
+from knowledge_processing_state import (
+    add_evidence,
+    finalize,
+    initialize_workspace,
+    integrate_evidence,
+    mark_unit,
+)
+from validate_progressive_knowledge import validate_workspace
+
+
+def expect(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+
+
+def main() -> None:
+    with TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        document_id = initialize_workspace(
+            "sources/markdown/test.md",
+            "Drive/test.pdf",
+            "sha256:test",
+            "page",
+            2,
+            evidence_root=root,
+        )
+        workspace = root / document_id
+        expect(validate_workspace(workspace) == [], "fresh workspace must validate")
+
+        mark_unit(document_id, 1, "complete", evidence_root=root)
+        evidence_id = add_evidence(
+            document_id,
+            1,
+            "decision",
+            "critical",
+            "test-decision",
+            "The source selects design A.",
+            1,
+            1,
+            evidence_root=root,
+        )
+        mark_unit(document_id, 2, "complete", evidence_root=root)
+
+        blocked = False
+        try:
+            finalize(document_id, evidence_root=root)
+        except RuntimeError:
+            blocked = True
+        expect(blocked, "critical evidence must block finalization until integrated")
+
+        integrate_evidence(document_id, evidence_id, "採用案", evidence_root=root)
+        finalize(document_id, evidence_root=root)
+        expect(validate_workspace(workspace) == [], "finalized workspace must validate")
+
+    print("OK: Progressive Knowledge behavior tests")
+
+
+if __name__ == "__main__":
+    main()
