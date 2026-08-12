@@ -22,6 +22,8 @@ jobs:
         run: python tools/test_progressive_knowledge.py
       - name: Validate Progressive Knowledge workspaces
         run: python tools/validate_progressive_knowledge.py
+      - name: Validate Representation Decisions
+        run: python tools/validate_representation_decisions.py
       - name: Validate generated Knowledge Skills
         run: python tools/validate_generated_skills.py
       - name: Validate Catalog Schema v1.1
