@@ -67,6 +67,8 @@ def initialize_workspace(
         raise ValueError(f"unsupported unit kind: {unit_kind}")
     if unit_count <= 0:
         raise ValueError("unit_count must be > 0")
+    if not source_hash:
+        raise ValueError("source_hash is required")
 
     document_id = document_id_for_markdown(markdown_path)
     workspace = workspace_path(document_id, evidence_root)
@@ -126,6 +128,11 @@ def _load_workspace(document_id: str, evidence_root: Path = EVIDENCE_ROOT):
     return workspace, state, units, evidence
 
 
+def verify_source_hash(document_id: str, current_hash: str, evidence_root: Path = EVIDENCE_ROOT) -> bool:
+    _, state, _, _ = _load_workspace(document_id, evidence_root)
+    return state.get("sourceHash") == current_hash
+
+
 def mark_unit(
     document_id: str,
     index: int,
@@ -166,6 +173,8 @@ def add_evidence(
         raise ValueError(f"unsupported evidence type: {evidence_type}")
     if importance not in IMPORTANCE:
         raise ValueError(f"unsupported importance: {importance}")
+    if source_start <= 0 or source_end < source_start:
+        raise ValueError("invalid source range")
     workspace, state, units, evidence = _load_workspace(document_id, evidence_root)
     target = next((item for item in units if item["index"] == index), None)
     if target is None:
@@ -202,7 +211,7 @@ def integrate_evidence(
     section: str,
     evidence_root: Path = EVIDENCE_ROOT,
 ) -> None:
-    workspace, state, units, evidence = _load_workspace(document_id, evidence_root)
+    workspace, state, _, evidence = _load_workspace(document_id, evidence_root)
     row = next((item for item in evidence if item["id"] == evidence_id), None)
     if row is None:
         raise ValueError(f"unknown evidence: {evidence_id}")
@@ -249,6 +258,10 @@ def main() -> None:
     init_p.add_argument("--unit-kind", choices=sorted(UNIT_KINDS), required=True)
     init_p.add_argument("--unit-count", type=int, required=True)
 
+    verify_p = sub.add_parser("verify-source")
+    verify_p.add_argument("--document-id", required=True)
+    verify_p.add_argument("--source-hash", required=True)
+
     mark_p = sub.add_parser("mark-unit")
     mark_p.add_argument("--document-id", required=True)
     mark_p.add_argument("--index", type=int, required=True)
@@ -281,6 +294,10 @@ def main() -> None:
     if args.command == "init":
         document_id = initialize_workspace(args.markdown_path, args.source_path, args.source_hash, args.unit_kind, args.unit_count)
         print(document_id)
+    elif args.command == "verify-source":
+        if not verify_source_hash(args.document_id, args.source_hash):
+            raise SystemExit("SOURCE_CHANGED: stored source hash differs from current source")
+        print("source hash matches")
     elif args.command == "mark-unit":
         mark_unit(args.document_id, args.index, args.status, args.content_hash)
     elif args.command == "add-evidence":
