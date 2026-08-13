@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-3F145306D66A",
+  "models": [
+    {
+      "decisionId": "REP-003",
+      "artifact": "sources/markdown/images/smolder__attempts_reconstructed_ja.svg",
+      "type": "Flowchart",
+      "message": "Particle representationがworkflow・quality・costで失敗し、shadow representationを比較してraymarching＋moment shadowsへpivotした。",
+      "sourceScope": "slides 25-38",
+      "evidenceIds": ["E000008","E000009","E000010","E000011","E000012","E000013","E000014"],
+      "nodes": [
+        {"id":"mboit","label":"MBOITの加算可能なtransmittance moments","role":"input"},
+        {"id":"particles","label":"Attempt 1: GPU particles + multi-scale software raster","role":"attempt"},
+        {"id":"fail","label":"quality / scaling / authoringが失敗","role":"rejected"},
+        {"id":"raymarch","label":"Sampling-based raymarchへ戻る","role":"decision"},
+        {"id":"shadow-options","label":"Shadow表現を比較","role":"decision"},
+        {"id":"moments","label":"MBOIT-style moment shadowsを採用","role":"focal"},
+        {"id":"prototype","label":"Prototypeでqualityとcostを確認","role":"result"}
+      ],
+      "constraints": ["各shadow alternativeの比較理由だけを表示する","Attempt 1とAttempt 2の間隔を実時間scaleとして表現しない"]
+    },
+    {
+      "decisionId": "REP-005",
+      "artifact": "sources/markdown/images/smolder__runtime_format_reconstructed_ja.svg",
+      "type": "Data flow",
+      "message": "OpenVDB authoringをcustom packerで、raymarch向けのheaders・sparse lookup・density bricksへ変換する。",
+      "sourceScope": "slides 50-62",
+      "evidenceIds": ["E000017","E000018","E000019","E000020","E000021"],
+      "nodes": [
+        {"id":"authoring","label":"EmberGen / Houdini → OpenVDB","role":"source"},
+        {"id":"packer","label":"OpenVDB resource packer","role":"transform"},
+        {"id":"headers","label":"Resource / Smolder / Frame headers","role":"metadata"},
+        {"id":"lookup","label":"Indirection + occupancy + GI occlusion","role":"lookup"},
+        {"id":"bricks","label":"Brick metadata + 4-bit density","role":"payload"},
+        {"id":"runtime","label":"Wave-coherent raymarch","role":"consumer"}
+      ],
+      "constraints": ["NanoVDBはrejected side noteのみ","4×4×4 logical brickと5×5×5 stored brickを混同しない"]
+    },
+    {
+      "decisionId": "REP-006",
+      "artifact": "sources/markdown/images/smolder__segments_reconstructed_ja.svg",
+      "type": "Data flow",
+      "message": "Wave内のvolume intersectionsをsortし、ray intervalごとのactive-volume bitmaskへ変換してper-sample bounds checksを消す。",
+      "sourceScope": "slides 67-72",
+      "evidenceIds": ["E000022","E000023"],
+      "nodes": [
+        {"id":"intersections","label":"最大4 volumes × entry/exit depths","role":"input"},
+        {"id":"sort","label":"cutesort / WaveActiveBallot","role":"transform"},
+        {"id":"segments","label":"最大8 float16 segment depths","role":"payload"},
+        {"id":"masks","label":"segmentごとのactive-volume bitmask","role":"payload"},
+        {"id":"raymarch","label":"current segmentのvolumesだけsample","role":"consumer"}
+      ],
+      "constraints": ["Volume内部holesはskipしない","4 volumesは007 configuration"]
+    },
+    {
+      "decisionId": "REP-010",
+      "artifact": "sources/markdown/images/smolder__adaptive_performance_reconstructed_ja.svg",
+      "type": "Process",
+      "message": "Per-pixel density integrationは維持し、transmittanceに応じlighting evaluationだけを共有してdominant costを下げる。",
+      "sourceScope": "slides 87-94",
+      "evidenceIds": ["E000032","E000033","E000034","E000035"],
+      "nodes": [
+        {"id":"full","label":"Full-rate lightingから開始","role":"step"},
+        {"id":"threshold","label":"Wave transmittance threshold","role":"condition"},
+        {"id":"share","label":"Half: 4 / Quarter: 16 threadsでshare","role":"step"},
+        {"id":"lds","label":"Lighting samplesをLDSへ保存","role":"step"},
+        {"id":"blue-noise","label":"Per-pixel blue-noiseで2 samplesを補間","role":"focal"},
+        {"id":"accumulate","label":"Depth / OIT / fogはper-pixel accumulation","role":"result"}
+      ],
+      "constraints": ["Whole-image low resolutionはrejected callout","約50%はheavy smoke gadget case限定"]
+    }
+  ]
+}

@@ -1,1 +1,47 @@
-{"schemaVersion":"1.0.0","documentId":"DOC-3F145306D66A","documentThesis":"SmolderはVolumetric qualityだけでなくArtist workflow・scene integration・cross-platform scalabilityを同じruntime representationへ統合するProduction rendererである。","majorTopics":["artist workflow","lighting","volumetric shadows","scene integration","scaling","adaptive runtime"],"relationships":[{"from":"workflow requirements","to":"generic renderer","type":"drives"},{"from":"duplicate ray cost","to":"shared runtime data","type":"motivates"}],"openQuestions":[],"contradictions":[],"outlineRevision":1}
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-3F145306D66A",
+  "documentThesis": "Smolderは、artist workflowを最上位要件に置き、prebaked OpenVDB densityをwave-coherentなraymarch、moment shadows、sparse brick data、segment culling、adaptive lighting workへ分解して、scene integrationとlow-end scalingを同じruntime systemで成立させたproduction volumetric rendererである。",
+  "majorTopics": [
+    "workflow-first requirements",
+    "Volumetric Particles rejection and raymarch pivot",
+    "moment volumetric shadows",
+    "prebaked OpenVDB production scope",
+    "custom sparse brick runtime format",
+    "wave-coherent overlapping-volume segments",
+    "approximate OIT and fog integration",
+    "clustered lighting and async shadow culling",
+    "TAA-aware adaptive lighting sampling",
+    "platform memory and performance scaling",
+    "shipped scope and known gaps"
+  ],
+  "relationships": [
+    {"from":"artist workflow","to":"single system / no fallback","type":"sets requirement"},
+    {"from":"Volumetric Particles failure","to":"sampling-based raymarcher","type":"forces pivot"},
+    {"from":"duplicated secondary rays","to":"moment volumetric shadow textures","type":"motivates decoupling"},
+    {"from":"production schedule","to":"prebaked OpenVDB density","type":"limits scope"},
+    {"from":"NanoVDB register pressure","to":"custom sparse brick format","type":"rejects alternative"},
+    {"from":"overlapping volumes","to":"wave-level sorted segments","type":"moves work before raymarch"},
+    {"from":"late pipeline risk and 20% per-sample cost","to":"single-depth OIT/fog approximation","type":"selects compromise"},
+    {"from":"lighting share of sample cost","to":"adaptive sampling groups","type":"targets dominant cost"},
+    {"from":"TAA per-pixel noise contract","to":"blue-noise interpolation of shared lighting","type":"constrains optimization"},
+    {"from":"Series S memory pressure","to":"half-resolution resource mip","type":"adds platform scaling"}
+  ],
+  "decisionTrail": [
+    "Purpose-built systems did not jointly meet workflow, lighting, transparency, and platform requirements.",
+    "Volumetric Particles promised fluid-sim reuse but failed performance, quality, and authoring requirements.",
+    "Raymarching returned once moment shadow textures removed repeated secondary-ray work.",
+    "Volumetric Shadow Cascades, AVSM, and Beer Shadow Maps were rejected before retaining MBOIT-style moments.",
+    "Real-time simulation was removed from 007 scope; offline OpenVDB density made the schedule viable.",
+    "NanoVDB was rejected for register pressure; a one-level sparse brick format was specialized for the renderer.",
+    "Ideal three-way transmittance integration was rejected late in production; a bounded approximation shipped.",
+    "Whole-image lower-resolution rendering failed TAA; only lighting work was shared adaptively.",
+    "Series S memory pressure was handled with a second half-resolution resource mip, accepting disc duplication."
+  ],
+  "openQuestions": [
+    "The three benchmark rows on slides 101-103 have no scenario labels in the Drive text extraction; values are preserved as Scenario A/B/C only.",
+    "Per-frame streaming, full OIT/fog integration, real-time fluid simulation, and richer volumetric materials remain future work in the source."
+  ],
+  "contradictions": [],
+  "outlineRevision": 2
+}

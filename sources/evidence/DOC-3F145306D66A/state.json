@@ -1,1 +1,18 @@
-{"schemaVersion":"1.1.0","documentId":"DOC-3F145306D66A","markdownPath":"sources/markdown/AlexanderMueller_Smolder_Siggraph26.md","sourcePath":"gdrive://14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe","sourceHash":"gdrive:14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe:drive-text-reviewed-2026-08-12","unitKind":"section","totalUnits":6,"coverageStatus":"complete","finalizationStatus":"complete","representationStatus":"complete","outlineRevision":1,"completedUnits":[1,2,3,4,5,6],"failedUnits":[],"createdAt":"2026-08-12T10:23:00+00:00","updatedAt":"2026-08-12T10:23:00+00:00"}
+{
+  "schemaVersion": "1.1.0",
+  "documentId": "DOC-3F145306D66A",
+  "markdownPath": "sources/markdown/AlexanderMueller_Smolder_Siggraph26.md",
+  "sourcePath": "gdrive://14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe/AlexanderMueller_Smolder_Siggraph26.pptx",
+  "sourceHash": "gdrive-file:14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe:size=271391736:modified=2026-08-07T02:57:41.000Z;text-extract-sha256=c7881d4e0a363d4dc8916e2e2ff5cb282aa18f7a07c098f2b8442b9b4454c9da",
+  "sourceIdentityArtifact": "sources/evidence/DOC-3F145306D66A/source-manifest.json",
+  "unitKind": "slide",
+  "totalUnits": 11,
+  "coverageStatus": "complete",
+  "finalizationStatus": "complete",
+  "representationStatus": "complete",
+  "outlineRevision": 2,
+  "completedUnits": [1,2,3,4,5,6,7,8,9,10,11],
+  "failedUnits": [],
+  "createdAt": "2026-08-12T10:23:00+00:00",
+  "updatedAt": "2026-08-14T08:13:37+09:00"
+}

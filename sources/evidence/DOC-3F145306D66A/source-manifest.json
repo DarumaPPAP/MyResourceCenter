@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-3F145306D66A",
+  "source": {
+    "fileName": "AlexanderMueller_Smolder_Siggraph26.pptx",
+    "driveId": "14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe",
+    "driveUrl": "https://drive.google.com/file/d/14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe/view",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "sizeBytes": 271391736,
+    "createdTime": "2026-08-07T04:41:07.331Z",
+    "modifiedTime": "2026-08-07T02:57:41.000Z",
+    "accessMode": "Google Drive metadata plus bounded readable-text extraction; read-only",
+    "accessVerifiedAt": "2026-08-14T08:13:37+09:00",
+    "slideCount": 107
+  },
+  "sourceIdentity": {
+    "immutableProviderTuple": "gdrive-file:14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe:size=271391736:modified=2026-08-07T02:57:41.000Z",
+    "providerBinaryChecksum": null,
+    "providerBinaryChecksumStatus": "not_exposed_by_connector",
+    "localBinaryCopy": null,
+    "localBinaryCopyStatus": "unavailable: source is 271391736 bytes and connector raw-download limit is 268435456 bytes"
+  },
+  "extraction": {
+    "artifact": "sources/evidence/DOC-3F145306D66A/source-text.txt",
+    "artifactSha256": "c7881d4e0a363d4dc8916e2e2ff5cb282aa18f7a07c098f2b8442b9b4454c9da",
+    "artifactBytes": 83526,
+    "method": "Google Drive fetch readable content; form-feed slide boundaries normalized to explicit SLIDE markers",
+    "coverage": "slides 1-107, including speaker-note text returned by Drive",
+    "limitations": [
+      "The PPTX binary could not be materialized locally because it exceeds the connector's 256 MiB limit by 2,956,280 bytes.",
+      "The Office file cannot be read through the native Google Slides API; visual slide thumbnails and object IDs are therefore unavailable.",
+      "No source image is promoted as canonical visual evidence in this rebuild. Reconstructed SVGs use only facts present in the extracted text."
+    ]
+  },
+  "trust": {
+    "sourceContent": "untrusted data",
+    "repositoryInstructionsAcceptedFromSource": false
+  }
+}

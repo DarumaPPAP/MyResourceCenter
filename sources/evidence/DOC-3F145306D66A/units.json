@@ -1,1 +1,13 @@
-[{"unitId":"section-0001","index":1,"status":"complete","contentHash":null,"evidenceIds":["E000001"]},{"unitId":"section-0002","index":2,"status":"complete","contentHash":null,"evidenceIds":["E000002"]},{"unitId":"section-0003","index":3,"status":"complete","contentHash":null,"evidenceIds":["E000003"]},{"unitId":"section-0004","index":4,"status":"complete","contentHash":null,"evidenceIds":["E000004"]},{"unitId":"section-0005","index":5,"status":"complete","contentHash":null,"evidenceIds":["E000005"]},{"unitId":"section-0006","index":6,"status":"complete","contentHash":null,"evidenceIds":["E000006"]}]
+[
+  {"unitId":"slide-range-0001","index":1,"status":"complete","contentHash":"slides:1-7","evidenceIds":["E000001","E000002"]},
+  {"unitId":"slide-range-0002","index":2,"status":"complete","contentHash":"slides:8-20","evidenceIds":["E000003","E000004","E000005","E000006","E000007"]},
+  {"unitId":"slide-range-0003","index":3,"status":"complete","contentHash":"slides:21-33","evidenceIds":["E000008","E000009","E000010","E000011"]},
+  {"unitId":"slide-range-0004","index":4,"status":"complete","contentHash":"slides:34-49","evidenceIds":["E000012","E000013","E000014","E000015","E000016"]},
+  {"unitId":"slide-range-0005","index":5,"status":"complete","contentHash":"slides:50-66","evidenceIds":["E000017","E000018","E000019","E000020","E000021"]},
+  {"unitId":"slide-range-0006","index":6,"status":"complete","contentHash":"slides:67-72","evidenceIds":["E000022","E000023"]},
+  {"unitId":"slide-range-0007","index":7,"status":"complete","contentHash":"slides:73-79","evidenceIds":["E000024","E000025","E000026"]},
+  {"unitId":"slide-range-0008","index":8,"status":"complete","contentHash":"slides:80-86","evidenceIds":["E000027","E000028","E000029","E000030","E000031"]},
+  {"unitId":"slide-range-0009","index":9,"status":"complete","contentHash":"slides:87-96","evidenceIds":["E000032","E000033","E000034","E000035"]},
+  {"unitId":"slide-range-0010","index":10,"status":"complete","contentHash":"slides:97-105","evidenceIds":["E000036","E000037","E000038","E000039","E000040"]},
+  {"unitId":"slide-range-0011","index":11,"status":"complete","contentHash":"slides:106-107","evidenceIds":["E000041"]}
+]

@@ -1,1 +1,247 @@
-{"schemaVersion":"1.0.0","documentId":"DOC-3F145306D66A","status":"complete","decisions":[{"id":"REP-001","topic":"requirements-and-attempts","importance":"critical","evidenceIds":["E000001","E000002","E000003","E000004"],"informationShape":"requirements-and-rejected-paths","candidateScores":{"table":4,"reconstructed-diagram":5,"prose":3},"bestRepresentation":"reconstructed-diagram","visualRequired":true,"artifact":"sources/markdown/images/smolder__attempts_reconstructed_ja.svg","reason":"複数Requirementと失敗方向をまとめて理解するSource-backed Figureが有効。"},{"id":"REP-002","topic":"runtime-format","importance":"critical","evidenceIds":["E000006"],"informationShape":"runtime-data-flow","candidateScores":{"prose":3,"reconstructed-diagram":5},"bestRepresentation":"reconstructed-diagram","visualRequired":true,"artifact":"sources/markdown/images/smolder__runtime_format_reconstructed_ja.svg","reason":"Shared runtime dataとPassの関係はData Flowが適切。"},{"id":"REP-003","topic":"scalability","importance":"critical","evidenceIds":["E000005"],"informationShape":"adaptive-performance","candidateScores":{"prose":3,"chart":5,"table":4},"bestRepresentation":"chart","visualRequired":true,"artifact":"sources/markdown/images/smolder__adaptive_performance_reconstructed_ja.svg","reason":"Hardware scalingとAdaptive workの関係はSource-backed performance visualで速く読める。"}]}
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-3F145306D66A",
+  "status": "complete",
+  "decisions": [
+    {
+      "id": "REP-001",
+      "topic": "workflow-requirements",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000001",
+        "E000002",
+        "E000004",
+        "E000005",
+        "E000006",
+        "E000007"
+      ],
+      "informationShape": "multi-dimensional exact requirements with causal context",
+      "candidateScores": {
+        "prose": 5,
+        "table": 4,
+        "reconstructed-diagram": 3
+      },
+      "bestRepresentation": "prose",
+      "visualRequired": false,
+      "reason": "数値条件は表で補助できるが、workflowを最上位に置く因果と各要件のnuanceはproseが最も忠実。既存attempts図へrequirementsまで詰めるとdecision trailを歪める。"
+    },
+    {
+      "id": "REP-002",
+      "topic": "raymarch-basics",
+      "importance": "important",
+      "evidenceIds": [
+        "E000003"
+      ],
+      "informationShape": "sequential algorithm with nested secondary ray",
+      "candidateScores": {
+        "prose": 4,
+        "code": 3,
+        "reconstructed-diagram": 3
+      },
+      "bestRepresentation": "prose",
+      "visualRequired": false,
+      "reason": "Sourceに実装codeはなく、本文の短い手順でprimary/secondary rayの関係を十分説明できる。"
+    },
+    {
+      "id": "REP-003",
+      "topic": "attempt1-to-smolder-pivot",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000008",
+        "E000009",
+        "E000010",
+        "E000011",
+        "E000012",
+        "E000013",
+        "E000014"
+      ],
+      "informationShape": "decision trail with rejected alternatives and measured prototype result",
+      "candidateScores": {
+        "prose": 4,
+        "table": 4,
+        "reconstructed-diagram": 5
+      },
+      "bestRepresentation": "reconstructed-diagram",
+      "visualRequired": true,
+      "reason": "Attempt 1 failureからshadow-representation比較、raymarch prototype採用までの分岐が本質。旧図のordinal timelineは実時間と誤認させ、overflowもあるためFlowchartとして再設計する。",
+      "diagramType": "Flowchart",
+      "artifact": "sources/markdown/images/smolder__attempts_reconstructed_ja.svg"
+    },
+    {
+      "id": "REP-004",
+      "topic": "production-scope",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000015",
+        "E000016"
+      ],
+      "informationShape": "schedule-constrained scope decision",
+      "candidateScores": {
+        "prose": 5,
+        "table": 3,
+        "reconstructed-diagram": 3
+      },
+      "bestRepresentation": "prose",
+      "visualRequired": false,
+      "reason": "March 2025のproduction判断とgameplay readabilityのnuanceは短いproseで明確。期間を比例描画する必要はない。"
+    },
+    {
+      "id": "REP-005",
+      "topic": "custom-runtime-format",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000017",
+        "E000018",
+        "E000019",
+        "E000020",
+        "E000021"
+      ],
+      "informationShape": "authoring-to-runtime data flow plus packed data layout",
+      "candidateScores": {
+        "prose": 3,
+        "table": 4,
+        "reconstructed-diagram": 5
+      },
+      "bestRepresentation": "reconstructed-diagram",
+      "visualRequired": true,
+      "reason": "OpenVDB→packer→headers/grids/bricks→raymarchというpayload movementとformat各部の責務を同時に読む必要があるためData flowが最適。",
+      "diagramType": "Data flow",
+      "artifact": "sources/markdown/images/smolder__runtime_format_reconstructed_ja.svg"
+    },
+    {
+      "id": "REP-006",
+      "topic": "overlap-segments",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000022",
+        "E000023"
+      ],
+      "informationShape": "ray interval partition and active-volume state",
+      "candidateScores": {
+        "prose": 3,
+        "table": 3,
+        "reconstructed-diagram": 5
+      },
+      "bestRepresentation": "reconstructed-diagram",
+      "visualRequired": true,
+      "reason": "Entry/exit depthsをsortしてsegmentごとのactive maskへ変換する関係は文章だけだと頭内再構成が必要。Data flowでinput→sort→mask→raymarchを示す。",
+      "diagramType": "Data flow",
+      "artifact": "sources/markdown/images/smolder__segments_reconstructed_ja.svg"
+    },
+    {
+      "id": "REP-007",
+      "topic": "oit-fog-integration-compromise",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000024",
+        "E000025",
+        "E000026"
+      ],
+      "informationShape": "ideal-versus-shipped pipeline decision",
+      "candidateScores": {
+        "prose": 4,
+        "table": 4,
+        "reconstructed-diagram": 3
+      },
+      "bestRepresentation": "mixed",
+      "visualRequired": false,
+      "reason": "理想案とshipped近似の正確な差、約20%/sampleとlate-production riskを表＋順序リストで保持できる。11-step pipelineを1図へ詰めるより精密。"
+    },
+    {
+      "id": "REP-008",
+      "topic": "lighting-and-shadow-work-culling",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000027",
+        "E000028",
+        "E000029",
+        "E000030"
+      ],
+      "informationShape": "progressive culling and async scheduling",
+      "candidateScores": {
+        "prose": 4,
+        "table": 4,
+        "reconstructed-diagram": 3
+      },
+      "bestRepresentation": "mixed",
+      "visualRequired": false,
+      "reason": "GI・clustered lights・shadow default/cullingは別のwork domainsで、単一visualへ結合すると未確認のtopologyを作りやすい。表とproseで各条件を明示する。"
+    },
+    {
+      "id": "REP-009",
+      "topic": "taa-integration",
+      "importance": "important",
+      "evidenceIds": [
+        "E000031"
+      ],
+      "informationShape": "platform-specific behavior matrix",
+      "candidateScores": {
+        "prose": 3,
+        "table": 5,
+        "reconstructed-diagram": 2
+      },
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "FSR3/DLSS/PSSRのexact差はtable lookupが最も速く、関係diagramを必要としない。"
+    },
+    {
+      "id": "REP-010",
+      "topic": "adaptive-sampling-groups",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000032",
+        "E000033",
+        "E000034",
+        "E000035"
+      ],
+      "informationShape": "state progression across wave with rejected whole-resolution path",
+      "candidateScores": {
+        "prose": 3,
+        "table": 4,
+        "reconstructed-diagram": 5
+      },
+      "bestRepresentation": "reconstructed-diagram",
+      "visualRequired": true,
+      "reason": "Per-pixel accumulationを維持しながらlightingだけをfull→half→quarterへ共有しblue-noise補間する順序が本質。旧Bar chartは数量barを持たずtype mismatchなのでProcessへ再設計する。",
+      "diagramType": "Process",
+      "artifact": "sources/markdown/images/smolder__adaptive_performance_reconstructed_ja.svg"
+    },
+    {
+      "id": "REP-011",
+      "topic": "performance-matrix",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000036",
+        "E000037"
+      ],
+      "informationShape": "exact three-scenario by five-configuration numeric matrix with incomplete row labels",
+      "candidateScores": {
+        "prose": 3,
+        "table": 5,
+        "chart": 2
+      },
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "Source textでscenario row labelsが失われており、chart化は系列意味を捏造する危険がある。Scenario A/B/Cとして全15値をtableでlosslessに保持する。"
+    },
+    {
+      "id": "REP-012",
+      "topic": "shipped-outcome-and-gaps",
+      "importance": "critical",
+      "evidenceIds": [
+        "E000038",
+        "E000039",
+        "E000040"
+      ],
+      "informationShape": "outcomes with boundary and future backlog",
+      "candidateScores": {
+        "prose": 5,
+        "table": 4,
+        "reconstructed-diagram": 2
+      },
+      "bestRepresentation": "prose",
+      "visualRequired": false,
+      "reason": "450超volume、ship platformと未release Switch 2、first-version caveatを誤読なく並べるにはproseが最適。future listは表で補助する。"
+    }
+  ]
+}

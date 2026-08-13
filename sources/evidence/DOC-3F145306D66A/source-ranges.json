@@ -1,0 +1,18 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-3F145306D66A",
+  "unitKind": "slide-range",
+  "ranges": [
+    {"unitId":"slide-range-0001","index":1,"slides":"1-7","topic":"title, shipped use cases, Glacier context, workflow-first goal and gaps in existing systems"},
+    {"unitId":"slide-range-0002","index":2,"slides":"8-20","topic":"raymarching primer and requirements for lighting, shadows, integration, placement, quality and platforms"},
+    {"unitId":"slide-range-0003","index":3,"slides":"21-33","topic":"fog/OIT context, MBOIT properties, volumetric-particle attempt, failure and return to raymarching"},
+    {"unitId":"slide-range-0004","index":4,"slides":"34-49","topic":"Smolder prototype, moment shadows, early measured performance, Glacier integration and production scope decision"},
+    {"unitId":"slide-range-0005","index":5,"slides":"50-66","topic":"OpenVDB authoring, NanoVDB rejection, custom sparse brick format and first production adoption"},
+    {"unitId":"slide-range-0006","index":6,"slides":"67-72","topic":"wave-coherent overlap culling with sorted ray segments"},
+    {"unitId":"slide-range-0007","index":7,"slides":"73-79","topic":"ideal unified transmittance design versus shipped approximate OIT/fog integration"},
+    {"unitId":"slide-range-0008","index":8,"slides":"80-86","topic":"GI prefetch, clustered lighting, dynamic shadow culling, async compute and TAA-specific handling"},
+    {"unitId":"slide-range-0009","index":9,"slides":"87-96","topic":"adaptive lighting sampling, rejected low-resolution rendering and custom-format mips"},
+    {"unitId":"slide-range-0010","index":10,"slides":"97-105","topic":"shipped results, performance matrix, platform interpretation and known missing work"},
+    {"unitId":"slide-range-0011","index":11,"slides":"106-107","topic":"credits and closing"}
+  ]
+}
