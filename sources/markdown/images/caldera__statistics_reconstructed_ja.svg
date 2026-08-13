@@ -2,20 +2,70 @@
 <!-- knowledge-figure-design type: Bar chart -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
 <rect width="1600" height="900" fill="#111318"/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
-<text x="72" y="54" class="eyebrow">BAR CHART</text>
-<text x="72" y="100" class="title" data-bounds="strict">Caldera OpenUSD Dataset — Scale</text>
-<text x="72" y="154" class="sub" data-bounds="strict">Production級game worldをScene Graph研究へ持ち込むための大規模公開dataset</text>
-<line x1="470" y1="240" x2="470" y2="470" class="axis"/>
-<text x="72" y="290" class="body" data-bounds="strict">World Scale</text>
-<rect x="470" y="267" width="106" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="590" y="291" class="small" data-bounds="strict">約2 mile × 2 mile</text>
-<text x="72" y="360" class="body" data-bounds="strict">Geometry</text>
-<rect x="470" y="337" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
-<text x="1414" y="361" class="small" data-bounds="strict">17.5M primitives</text>
-<text x="72" y="430" class="body" data-bounds="strict">Scene Graph</text>
-<rect x="470" y="407" width="212" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="696" y="431" class="small" data-bounds="strict">XForm 3.99M</text>
-<text x="72" y="846" class="small" data-bounds="strict">特徴は単体model fidelityより、非常に高いScene Graph complexityにある。</text>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:21px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:32px;font-weight:800;fill:#ff8a3d}.value{font-size:16px;font-weight:700}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.bar{fill:#a8b0bd}.bar-focal{fill:#ff8a3d}.grid{stroke:#343c49;stroke-width:1}.axis{stroke:#778190;stroke-width:2}</style>
+<text x="72" y="54" class="eyebrow" data-bounds="strict">BAR CHART · SOURCE SLIDE 4</text>
+<text x="72" y="102" class="title" data-bounds="strict">Caldera — Production-scale OpenUSD scene</text>
+<text x="72" y="150" class="sub" data-bounds="strict">異種unitを混ぜず、headline scaleとprim / node type countを分離して読む</text>
+
+<rect x="72" y="192" width="456" height="120" rx="8" class="card" data-bounds="strict"/>
+<g data-fit="text" data-box="96,210,408,84">
+  <text x="96" y="232" class="eyebrow">LOGICAL AREA</text>
+  <text x="96" y="278" class="metric">~2 × 2 miles</text>
+</g>
+<rect x="552" y="192" width="456" height="120" rx="8" class="focal" data-bounds="strict"/>
+<g data-fit="text" data-box="576,210,408,84">
+  <text x="576" y="232" class="eyebrow">PRIMITIVES</text>
+  <text x="576" y="278" class="metric">~17.5 million</text>
+</g>
+<rect x="1032" y="192" width="496" height="120" rx="8" class="card" data-bounds="strict"/>
+<g data-fit="text" data-box="1056,210,448,84">
+  <text x="1056" y="232" class="eyebrow">POINTS</text>
+  <text x="1056" y="278" class="metric">&gt;2 billion</text>
+</g>
+
+<text x="72" y="370" class="h" data-bounds="strict">Prim / node type count</text>
+<text x="1528" y="370" text-anchor="end" class="small" data-bounds="strict">zero baseline · unit: count</text>
+<line x1="390" y1="414" x2="390" y2="840" class="axis"/>
+<line x1="710" y1="414" x2="710" y2="840" class="grid"/>
+<line x1="1030" y1="414" x2="1030" y2="840" class="grid"/>
+<line x1="1350" y1="414" x2="1350" y2="840" class="grid"/>
+<text x="390" y="404" text-anchor="middle" class="small" data-bounds="strict">0</text>
+<text x="710" y="404" text-anchor="middle" class="small" data-bounds="strict">2M</text>
+<text x="1030" y="404" text-anchor="middle" class="small" data-bounds="strict">4M</text>
+<text x="1350" y="404" text-anchor="middle" class="small" data-bounds="strict">6M</text>
+
+<text x="72" y="457" class="body" data-bounds="strict">Geom Subset</text>
+<rect x="390" y="434" width="942" height="28" rx="4" class="bar-focal" data-bounds="strict"/>
+<text x="1376" y="457" class="value" data-bounds="strict">5.89M</text>
+
+<text x="72" y="509" class="body" data-bounds="strict">Mesh</text>
+<rect x="390" y="486" width="875" height="28" rx="4" class="bar" data-bounds="strict"/>
+<text x="1376" y="509" class="value" data-bounds="strict">5.47M</text>
+
+<text x="72" y="561" class="body" data-bounds="strict">XForm</text>
+<rect x="390" y="538" width="638" height="28" rx="4" class="bar" data-bounds="strict"/>
+<text x="1376" y="561" class="value" data-bounds="strict">3.99M</text>
+
+<text x="72" y="613" class="body" data-bounds="strict">Instances</text>
+<rect x="390" y="590" width="448" height="28" rx="4" class="bar" data-bounds="strict"/>
+<text x="1376" y="613" class="value" data-bounds="strict">2.8M</text>
+
+<text x="72" y="665" class="body" data-bounds="strict">Scope</text>
+<rect x="390" y="642" width="258" height="28" rx="4" class="bar" data-bounds="strict"/>
+<text x="1376" y="665" class="value" data-bounds="strict">1.61M</text>
+
+<text x="72" y="717" class="body" data-bounds="strict">Cubes</text>
+<rect x="390" y="694" width="60" height="28" rx="4" class="bar" data-bounds="strict"/>
+<text x="1376" y="717" class="value" data-bounds="strict">373.11K</text>
+
+<text x="72" y="769" class="body" data-bounds="strict">Skeleton</text>
+<rect x="390" y="746" width="27" height="28" rx="4" class="bar" data-bounds="strict"/>
+<text x="1376" y="769" class="value" data-bounds="strict">167.6K</text>
+
+<text x="72" y="821" class="body" data-bounds="strict">Point Instancer</text>
+<rect x="390" y="798" width="1" height="28" class="bar" data-bounds="strict"/>
+<text x="1376" y="821" class="value" data-bounds="strict">14</text>
+
+<text x="72" y="872" class="small" data-bounds="strict">Up axis: Z · Unit: inch · Sourceはtype categoryの排他性を明示しないため単純合計しない</text>
 </svg>

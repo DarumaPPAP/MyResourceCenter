@@ -1,39 +1,69 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Data flow -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
-<rect width="1600" height="900" fill="#111318"></rect>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
-<text x="72" y="54" class="eyebrow">DATA FLOW</text>
-<text x="72" y="100" class="title" data-bounds="strict">Caldera — Geometry + Player Telemetry</text>
-<text x="72" y="154" class="sub" data-bounds="strict">Scene Graphと実プレイPoint Cloudを同じ空間で解析できる</text>
-<path d="M 535 470 H 569" class="primary" marker-end="url(#arrA)"></path>
-<text x="534" y="454" class="small">data</text>
-<path d="M 1031 470 H 1065" class="primary" marker-end="url(#arrA)"></path>
-<text x="1030" y="454" class="small">data</text>
-<rect x="72" y="320" width="463" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,410.6666666666667,238">
-<text x="98.0" y="380" class="h">Geometry</text>
-<text x="98.0" y="417" class="body">OpenUSD scene hierarchy</text>
-<text x="98.0" y="442" class="body">Proxy / High-detail geometry</text>
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.card2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.callout{fill:#171a20;stroke:#e2b85c;stroke-width:2}</style>
+<defs>
+  <marker id="caldera-data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+  <marker id="caldera-data-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+</defs>
+<text x="72" y="54" class="eyebrow" data-bounds="strict">DATA FLOW · SOURCE SLIDES 5 / 9</text>
+<text x="72" y="102" class="title" data-bounds="strict">GeometryとPlayer point cloudsを同じ空間で読む</text>
+<text x="72" y="150" class="sub" data-bounds="strict">Movementとdeathは独立した入力。どちらかがもう一方を生成するpipelineではない</text>
+
+<path d="M432 310 H520 Q536 310 536 326 V388 Q536 404 552 404 H600" class="edge" marker-end="url(#caldera-data-arrow)"/>
+<path d="M432 478 H600" class="edge" marker-end="url(#caldera-data-arrow)"/>
+<path d="M432 646 H520 Q536 646 536 630 V568 Q536 552 552 552 H600" class="edge" marker-end="url(#caldera-data-arrow)"/>
+<path d="M1000 478 H1190" class="primary" marker-end="url(#caldera-data-arrow-accent)"/>
+<text x="510" y="292" class="small">scene</text>
+<text x="510" y="460" class="small">points</text>
+<text x="510" y="628" class="small">points</text>
+<text x="1095" y="458" text-anchor="middle" class="small">co-analyze</text>
+
+<rect x="72" y="250" width="360" height="120" rx="8" class="card" data-bounds="strict"/>
+<g data-fit="text" data-box="96,270,312,88">
+  <text x="96" y="294" class="eyebrow">SOURCE A</text>
+  <text x="96" y="335" class="h">OpenUSD geometry</text>
+  <text x="96" y="360" class="small">Hierarchy · Proxy / high detail</text>
 </g>
-<rect x="569" y="320" width="463" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="591" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="594.6666666666667,364,410.6666666666667,238">
-<text x="594.6666666666667" y="380" class="h">Player Positions</text>
-<text x="594.6666666666667" y="437" class="metric">36 matches</text>
-<text x="594.6666666666667" y="471" class="body">Animated player positions</text>
-<text x="594.6666666666667" y="496" class="body">移動経路を直接解析</text>
+
+<rect x="72" y="418" width="360" height="120" rx="8" class="card" data-bounds="strict"/>
+<g data-fit="text" data-box="96,438,312,88">
+  <text x="96" y="462" class="eyebrow">SOURCE B · POINT CLOUD</text>
+  <text x="96" y="493" class="h">Animated positions</text>
+  <text x="96" y="526" class="metric">36 matches</text>
 </g>
-<rect x="1065" y="320" width="463" height="300" rx="8" class="focal" data-bounds="strict"></rect>
-<text x="1087" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1091.3333333333335,364,410.6666666666667,238">
-<text x="1091.3333333333335" y="380" class="h">Death Positions</text>
-<text x="1091.3333333333335" y="437" class="metric">1,000,000 points</text>
-<text x="1091.3333333333335" y="471" class="body">Heat Map生成</text>
-<text x="1091.3333333333335" y="496" class="body">Level Designとの相関</text>
-<text x="1091.3333333333335" y="521" class="body">実データでは建物内部の死亡が多かった</text>
+
+<rect x="72" y="586" width="360" height="120" rx="8" class="card" data-bounds="strict"/>
+<g data-fit="text" data-box="96,606,312,88">
+  <text x="96" y="630" class="eyebrow">SOURCE C · POINT CLOUD</text>
+  <text x="96" y="661" class="h">Death positions</text>
+  <text x="96" y="694" class="metric">1 million</text>
 </g>
-<text x="72" y="846" class="small" data-bounds="strict">Game environment生成だけでなく、空間構造とplayer behaviorを結びつける研究に利用できる。</text>
+
+<rect x="600" y="342" width="400" height="272" rx="8" class="card2" data-bounds="strict"/>
+<g data-fit="text" data-box="628,370,344,216">
+  <text x="628" y="394" class="eyebrow">ACCESS / INTEGRATION SURFACE</text>
+  <text x="628" y="442" class="h">DCC application</text>
+  <text x="628" y="475" class="body">sceneとしてload</text>
+  <text x="628" y="521" class="h">OpenUSD API</text>
+  <text x="628" y="554" class="body">scriptからquery / visualization</text>
+</g>
+
+<rect x="1190" y="342" width="338" height="272" rx="8" class="focal" data-bounds="strict"/>
+<g data-fit="text" data-box="1218,370,282,216">
+  <text x="1218" y="394" class="eyebrow">OUTPUT</text>
+  <text x="1218" y="442" class="h">Spatial analysis</text>
+  <text x="1218" y="484" class="body">Movement path</text>
+  <text x="1218" y="516" class="body">Death density / heat map</text>
+  <text x="1218" y="548" class="body">Geometryとの位置関係</text>
+</g>
+
+<rect x="600" y="694" width="928" height="126" rx="8" class="callout" data-bounds="strict"/>
+<g data-fit="text" data-box="628,714,872,86">
+  <text x="628" y="738" class="eyebrow">SOURCE OBSERVATION · NOT A GENERAL LAW</text>
+  <text x="628" y="780" class="body">Open spaceにdeathが多いという予想に反し、収録dataではmajorityがinside buildingsだったと紹介された。</text>
+</g>
+<text x="72" y="870" class="small" data-bounds="strict">再構成境界: causal relationは追加せず、3 input → 共通access → spatial analysisだけを表現</text>
 </svg>

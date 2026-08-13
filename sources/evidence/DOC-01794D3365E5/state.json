@@ -1,1 +1,20 @@
-{"schemaVersion":"1.1.0","documentId":"DOC-01794D3365E5","markdownPath":"sources/markdown/Advances_2024_Caldera_Atvi_new_template.md","sourcePath":"gdrive://1jiChGgro-bgeh398mF5V-vRUIheKanZP","sourceHash":"gdrive:1jiChGgro-bgeh398mF5V-vRUIheKanZP:drive-text-reviewed-2026-08-12","unitKind":"section","totalUnits":6,"coverageStatus":"complete","finalizationStatus":"complete","representationStatus":"complete","outlineRevision":1,"completedUnits":[1,2,3,4,5,6],"failedUnits":[],"createdAt":"2026-08-12T10:20:00+00:00","updatedAt":"2026-08-12T10:20:00+00:00"}
+{
+  "schemaVersion": "1.1.0",
+  "documentId": "DOC-01794D3365E5",
+  "markdownPath": "sources/markdown/Advances_2024_Caldera_Atvi_new_template.md",
+  "sourcePath": "gdrive://1jiChGgro-bgeh398mF5V-vRUIheKanZP@0B67daC0YKzYFVFV0ODVtY0xDVWJNQVhRVFBzZEYvckFwU2JnPQ",
+  "sourceHash": "sha256:2dfc0b78a9feb231a0a2dab122c5aa1dcc5ed47833a524abf863328e81796b0f",
+  "sourceHashScope": "normalized connector-extracted slide text and speaker notes snapshot",
+  "sourceRevisionId": "0B67daC0YKzYFVFV0ODVtY0xDVWJNQVhRVFBzZEYvckFwU2JnPQ",
+  "sourceAccessException": "Original PPTX binary checksum unavailable through the authenticated connector; Drive identity/revision/size and a hash-verifiable full text+notes snapshot are preserved in source.json.",
+  "unitKind": "slide",
+  "totalUnits": 14,
+  "coverageStatus": "complete",
+  "finalizationStatus": "complete",
+  "representationStatus": "complete",
+  "outlineRevision": 2,
+  "completedUnits": [1,2,3,4,5,6,7,8,9,10,11,12,13,14],
+  "failedUnits": [],
+  "createdAt": "2026-08-14T07:21:16+09:00",
+  "updatedAt": "2026-08-14T07:21:16+09:00"
+}

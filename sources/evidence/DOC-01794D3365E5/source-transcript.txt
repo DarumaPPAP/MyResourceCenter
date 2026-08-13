@@ -1,0 +1,204 @@
+Michael Vance
+SVP, Activision
+Announcing Caldera
+A Call of Duty®: Warzone™
+Open-Source USD Data Set
+
+Hello everyone.
+My name is Michael Vance and I’m an SVP-slash-Technical Fellow at Activision.
+Today I’d like to talk to you about Caldera.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Introduction
+Advances in Real-Time Rendering, SIGGRAPH 2024
+The Caldera data set is an OpenUSD scene containing most of the geometry found in the Call of Duty: Warzone map of the same name.
+
+We are making it available for non-commercial use.
+
+This is not the actual production data but rather a conversion of parts of this to the open-source USD file format.
+Caldera is a data set release, licensed for non-commercial use.
+Meaning use it for your research, and even for demos or benchmarks with DCC tools, but not for commercial purposes.
+Please see the LICENSE if you have any questions.
+It is the complete geometric representation of the Caldera map from Call of Duty: Warzone.
+This includes multiple levels of proxies, high detail geometry, and metadata for objects like cover nodes, lighting volumes, and other meaningful bits.
+It’s distributed as a 3 GB OpenUSD data set, and represents, we think, the largest production data set from a video game to be released.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Goals
+Advances in Real-Time Rendering, SIGGRAPH 2024
+Our focus is on the many relationships between spatial elements to be discovered in this set more than aiming for an accurate visual representation.
+
+We hope this data set release will spur academic research in areas around the construction, analysis, and modification of environmental geometry.
+Why are we doing this?
+There is a lot of interesting research out there around generating images, generating meshes, automating LODs, etc.
+But there is less around generating scenes, and even less from there that is about building a semantically rich environment including object hierarchy.
+And from there, how to intelligently build and modify that scene, because no one just builds something and then stops tweaking it.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Statistics
+Advances in Real-Time Rendering, SIGGRAPH 2024
+Up axis: Z
+Units: Inches
+
+~2 by 2 miles!
+~17.5 million primitives! >2 billion points!
+
+Mesh: 5.47 M
+Cubes: 373.11 K
+Geom Subset: 5.89 M
+Instances: 2.8 M
+Point Instancer: 14
+Scope: 1.61 M
+Skeleton: 167.6 K
+XForm: 3.99 M
+
+To give you a sense of the scope of the release, some statistics.
+First, the bad news, the units are inches. Please... just... don’t ask.
+Continuing in imperial units, this represents a logical area of approximately two miles by two miles.
+It has roughly seventeen and a half million primitives, and two billion point data.
+There’s a breakdown here on the slide of some of the node/object types that make up those 17 M primitives.
+I'm not going to go through them individuall although I’m amused that we have all these thousands and millions and then just 14 “point instancers.”
+
+
+<<<SLIDE_BOUNDARY>>>
+
+I thought it would be helpful to show a brief run-through of the data in usdview.
+You can see how the hierarchy is built and how you can dive through.
+Including how to switch from our proxy geometry to our high detail geometry.
+How to move between camera scenes.
+And you can also see what some of the player data looks like, including player death locations, which we’ve coded by a heat map of density.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Construction
+We have chosen not to include textures and materials in this release—huge and creates issues with material translation, not our core interest.
+
+To keep the data manageable, we leverage:
+
+Proxy variants
+Point instancing
+Sub-maps
+
+As I said earlier, our focus with this release is around geometry and object relationships, and not visual fidelity/outcome, so we haven’t packaged any texture data.
+This also makes the data set release more compact and manageable on our side.
+There is a lot of sub-map setup, instancing, and other interesting hierarchy, which highlights an important difference from film data sets.
+Film data sets tend to have extremely high-fidelity models but lower scene graph complexity per shot.
+Caldera has decent fidelity models but very high scene graph complexity, which we find more typical of video games.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Conversion
+Our maps are constructed as deeply nested graphs referencing a collection of file formats.
+
+Conversion from most of these file formats existed because of the need to load scenes in 3rd party application (as animation reference or for cinematics for example).
+
+Converted scenes have a nearly 1:1 similarity to the original file structure.
+
+Some data discarded but examples of several game specific features remain:
+
+Skeletons
+Instancing
+Scene annotations
+Our maps are a deeply nested graph referencing a collection of bespoke file formats, which we refer to as map files, xmodels, and GDTs.
+We have supported conversion operations between formats for a variety of reasons: internally forked technology, relationships with outsourcing providers, cinematics, etc.
+But what we have arrived at here is nearly a 1:1 correspondence with the original file structure, just within the USD scene vs our bespoke formats on disk.
+There is some data discarded as part of the translation but the important game features such as skeletons, instancing, and annotations remain.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Conversion
+For Call of Duty, a project’s content and tools are tightly coupled in a single depot with multiple branches.
+
+Most of our internal USD tools were developed after the Caldera map was built. We spliced the Caldera source data into the most recent depot to leverage these tools.
+
+The branches maintain backwards compatibility generally, so fixes were minimal.
+
+We focused on usdview on Windows but tested in a variety of DCC tools on several operating systems.
+
+Displaying the full data set is challenging for many applications on current hardware configurations.
+
+For those curious I thought we would expand on this a little.
+A given Call of Duty project’s content are tightly coupled in a single depot with multiple branches.
+Most of the internal USD tools were developed after Caldera but we were able to lift and shift the data into the current trunk due to backwards compatibility.
+Most of our testing was in usdview but we ran it thorugh a wide variety of tools such as Houdini, Omniverse, and Blender.
+We also tested on configurations like Mac Studio’s with 128 GB of memory due to the size of the data set.
+In general, most DCC tools do a decent job, but we expect this release will spur a lot of improvements in handling large data sets.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Player Data
+Two types of player data are represented as point clouds:
+
+36 matches of animated player positions
+1 million positions of player deaths
+
+These are available by loading the scene in your favorite application or with scripting using the OpenUSD API.
+
+While we have mostly been talking about the geometry, I also wanted to go back to the player data angle.
+We do believe that there is a lot to be discovered with just the geometry, but we thought having some player data to augment would lead to some additional insights.
+We included some data that shows where players moved in the map, and where they were defeated.
+We’re interested in your feedback about what would be more useful here to enrich the usefulness of your ability to interpret the geometry of the space.
+You can see all sorts of neat visualizations can be built with this.
+For instance, some of us naively believed most player deaths would be in open spaces but it turns out the majority are inside buildings.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Acknowledgments
+The original Caldera map was primarily authored by the team at Raven Software, with help from Beenox, High Moon Studios, and the broader Call of Duty teams at Activision.
+
+The Caldera data set release is supported by Koen Vroeijenstijn, Mathew Varghese, Xav de Matos, Senwhaa Lim, Michael Vance, and Natasha Tatarchuk.
+
+Thank you to members of staff and faculty at Pixar, NVIDIA, SideFX, and Stanford for providing early feedback on the data set.
+We’d like to thank the team at Raven Software who were the primary authors of the map.
+Along with our colleagues at Beenox and High Moon who helped build it, and of course many other contributors across Activision.
+This data set release was primarily prepared by Koen Vroeijenstijn with help from Mathew Varghese on the data side, sponsored by myself and Natasha.
+Comms support was provided by Xav de Matos and Senwhaa Lim.
+And we’d like to thank folks from industry academia who previewed the release and gave feedback.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+Release
+Available starting today at:
+
+https://github.com/activision/caldera
+
+
+
+This release is available now!
+I pressed the button just before this talk and then made sure the QR code worked.
+It’s a Git repository you can clone although it’s not a super useful Git repository as the USD blobs are being stored as binary to manage space.
+It’s probably easiest to just grab the release tarball or zip from the sidebar.
+Please go download it and do cool things and tell us about it!
+We’re stoked to see what you can do.
+If you have comments or issues with the data, please use the issue tracker on the Github and we’ll get back to you.
+We are committed to updating and improving this data set.
+
+<<<SLIDE_BOUNDARY>>>
+
+Thank you
+Q&A
+Happy to take any questions if there is time.
+
+
+<<<SLIDE_BOUNDARY>>>
+
+APPENDIX
+
+<<<SLIDE_BOUNDARY>>>
+
+Caldera
+Advances in Real-Time Rendering, SIGGRAPH 2024
+All
+Additional images for any slides as necessary.

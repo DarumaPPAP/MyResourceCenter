@@ -1,1 +1,40 @@
-{"schemaVersion":"1.0.0","documentId":"DOC-01794D3365E5","documentThesis":"CalderaはGame Sceneを見た目ではなくHierarchy・Instance・Metadata・Player behaviorを含む関係データとして研究可能にするOpenUSD production datasetである。","majorTopics":["dataset goal","scale","construction","conversion","DCC constraints","player data"],"relationships":[{"from":"research goal","to":"texture/material exclusion","type":"drives"},{"from":"production hierarchy","to":"near-1:1 conversion","type":"preserves"}],"openQuestions":[],"contradictions":[],"outlineRevision":1}
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-01794D3365E5",
+  "documentThesis": "Calderaは完成画像の再現用asset packではなく、production game worldのgeometry、hierarchy、instancing、semantic metadataとplayer point cloudsをOpenUSDで研究可能にする大規模scene datasetである。",
+  "majorTopics": [
+    "release scope and non-commercial license",
+    "relationship-first research goal",
+    "dataset scale and coordinate conventions",
+    "texture/material exclusion and scene manageability",
+    "near-1:1 production-graph conversion",
+    "post-production USD toolchain migration",
+    "DCC validation and large-scene limits",
+    "geometry plus player point clouds",
+    "distribution and feedback path"
+  ],
+  "relationships": [
+    {"from":"relationship-first research goal","to":"texture/material exclusion","type":"drives","evidenceIds":["E000004","E000008"]},
+    {"from":"large production scene","to":"proxy variants / point instancing / sub-maps","type":"managed-by","evidenceIds":["E000005","E000009"]},
+    {"from":"deeply nested bespoke graph","to":"near-1:1 OpenUSD structure","type":"converted-to","evidenceIds":["E000010","E000011"]},
+    {"from":"later USD tools","to":"source splice into newest depot","type":"requires","evidenceIds":["E000012"]},
+    {"from":"geometry and hierarchy","to":"player movement and death point clouds","type":"spatially-augmented-by","evidenceIds":["E000014"]},
+    {"from":"OpenUSD interoperability","to":"full-dataset usability","type":"does-not-guarantee","evidenceIds":["E000013"]}
+  ],
+  "decisionTrail": [
+    {"problem":"Research inputs for complete, semantically rich game scenes are scarce compared with image, mesh, and LOD research.","requirements":["preserve spatial relationships","preserve object hierarchy","support construction / analysis / modification research"],"adoptedDesign":"Release a large OpenUSD scene derived from Caldera.","result":"A roughly 3 GB non-commercial dataset with production-scale geometry, hierarchy, metadata, and player data.","constraints":["not the actual production data","source wording does not define an exact completeness set","license is non-commercial"]},
+    {"problem":"Textures/materials enlarge the release and introduce material-translation work outside the core research goal.","rejectedOrExcluded":"Package textures and materials as part of visual-fidelity reproduction.","adoptedDesign":"Exclude textures/materials and focus on geometry/object relationships; use proxy variants, point instancing, and sub-maps.","result":"More manageable release centered on high scene-graph complexity.","constraints":["not a faithful final-frame reproduction","material workflows cannot be evaluated from this release"]},
+    {"problem":"The production map is a deeply nested graph over bespoke map files, xmodels, and GDTs.","availableAttempt":"Reuse conversion paths already needed for third-party applications, animation reference, cinematics, outsourcing, and forked technologies.","adoptedDesign":"Create near-1:1 OpenUSD correspondence while retaining skeletons, instancing, and scene annotations.","result":"Production relationships remain inspectable in an open scene format.","constraints":["some data was discarded","the source does not enumerate every discarded field"]},
+    {"problem":"Most internal USD tools were developed after the Caldera map.","adoptedDesign":"Splice older Caldera source into the newest depot and rely on general branch backward compatibility.","result":"Only minimal fixes were reported.","constraints":["content and tools remain tightly coupled","full-dataset display remains challenging for many DCC applications/hardware"]}
+  ],
+  "openQuestions": [
+    "Which exact production fields were discarded during translation is not enumerated.",
+    "The exact hardware configurations for Houdini, Omniverse, Blender, and Windows usdview tests are not fully specified.",
+    "The slide text does not reconcile 'most of the geometry', 'complete geometric representation', and 'conversion of parts' into a formal completeness definition.",
+    "No benchmark timings or memory-usage measurements for opening the full dataset are provided."
+  ],
+  "contradictions": [
+    {"topic":"release completeness wording","sourceRanges":["slides 2"],"description":"The source uses 'most of the geometry', 'complete geometric representation', and 'conversion of parts' in the same introduction. The note preserves this ambiguity and does not claim the public OpenUSD is a lossless production-source copy."}
+  ],
+  "outlineRevision": 2
+}

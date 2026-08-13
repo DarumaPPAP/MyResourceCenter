@@ -1,1 +1,91 @@
-{"schemaVersion":"1.0.0","documentId":"DOC-01794D3365E5","status":"complete","decisions":[{"id":"REP-001","topic":"dataset-scale","importance":"critical","evidenceIds":["E000001","E000002"],"informationShape":"quantitative-composition","candidateScores":{"table":4,"chart":5,"prose":2},"bestRepresentation":"chart","visualRequired":true,"artifact":"sources/markdown/images/caldera__statistics_reconstructed_ja.svg","reason":"Node countとDataset scaleの大小関係はChartで速く読める。"},{"id":"REP-002","topic":"conversion","importance":"critical","evidenceIds":["E000003","E000004","E000005"],"informationShape":"source-to-usd-data-flow","candidateScores":{"prose":3,"reconstructed-diagram":5,"table":3},"bestRepresentation":"reconstructed-diagram","visualRequired":true,"artifact":"sources/markdown/images/caldera__conversion_reconstructed_ja.svg","reason":"Nested production dataからOpenUSDへ何を保持するかはData Flowが適切。"},{"id":"REP-003","topic":"player-data","importance":"critical","evidenceIds":["E000006"],"informationShape":"dataset-and-behavior-overlay","candidateScores":{"prose":3,"table":3,"reconstructed-diagram":5},"bestRepresentation":"reconstructed-diagram","visualRequired":true,"artifact":"sources/markdown/images/caldera__player_data_reconstructed_ja.svg","reason":"GeometryとPlayer point cloudを重ねる意味はVisual構造が最短。"}]}
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-01794D3365E5",
+  "status": "complete",
+  "decisions": [
+    {
+      "id": "REP-001",
+      "topic": "release-purpose-and-boundary",
+      "importance": "critical",
+      "evidenceIds": ["E000002","E000003","E000004"],
+      "informationShape": "causal rationale plus provenance ambiguity",
+      "candidateScores": {"prose":5,"table":3,"reconstructed-diagram":2},
+      "bestRepresentation": "prose",
+      "visualRequired": false,
+      "reason": "Research intent, licensing, and the three-way wording ambiguity require nuance; a diagram would overstate a formally defined scope that the source does not provide."
+    },
+    {
+      "id": "REP-002",
+      "topic": "dataset-scale-and-prim-composition",
+      "importance": "critical",
+      "evidenceIds": ["E000005","E000006"],
+      "informationShape": "headline scale plus common-unit category counts",
+      "candidateScores": {"prose":2,"table":4,"chart":5,"mixed":5},
+      "bestRepresentation": "mixed",
+      "primaryRepresentation": "chart",
+      "visualRequired": true,
+      "diagramType": "Bar chart",
+      "artifact": "sources/markdown/images/caldera__statistics_reconstructed_ja.svg",
+      "reason": "Exact values remain in a table, while a zero-baseline bar chart restricted to prim/node counts exposes the order-of-magnitude composition without comparing incompatible units. World extent and point count are separate headline metrics."
+    },
+    {
+      "id": "REP-003",
+      "topic": "construction-scope-tradeoff",
+      "importance": "critical",
+      "evidenceIds": ["E000008","E000009"],
+      "informationShape": "decision and three retained manageability mechanisms",
+      "candidateScores": {"prose":4,"table":5,"reconstructed-diagram":3},
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "The precise included/excluded choice and consequences are lookup facts; a compact decision table preserves them more accurately than another flow figure."
+    },
+    {
+      "id": "REP-004",
+      "topic": "production-graph-to-openusd-decision-trail",
+      "importance": "critical",
+      "evidenceIds": ["E000010","E000011","E000012","E000013"],
+      "informationShape": "time-ordered transformation with constraints",
+      "candidateScores": {"prose":3,"table":4,"reconstructed-diagram":5},
+      "bestRepresentation": "reconstructed-diagram",
+      "visualRequired": true,
+      "diagramType": "Process",
+      "artifact": "sources/markdown/images/caldera__conversion_reconstructed_ja.svg",
+      "reason": "The relation among bespoke source graph, existing converters, newest-depot migration, near-1:1 preservation, and DCC limit must be reconstructed across two source slides; an ordered process makes the decision trail inspectable."
+    },
+    {
+      "id": "REP-005",
+      "topic": "geometry-and-player-data-integration",
+      "importance": "critical",
+      "evidenceIds": ["E000014","E000015"],
+      "informationShape": "three source datasets converging on spatial analysis",
+      "candidateScores": {"prose":3,"table":3,"reconstructed-diagram":5},
+      "bestRepresentation": "reconstructed-diagram",
+      "visualRequired": true,
+      "diagramType": "Data flow",
+      "artifact": "sources/markdown/images/caldera__player_data_reconstructed_ja.svg",
+      "reason": "Geometry, movement positions, and death positions are parallel inputs rather than sequential stages. A converging data-flow figure prevents that relation from being misread and separates the observed building-interior example from a general rule."
+    },
+    {
+      "id": "REP-006",
+      "topic": "usdview-observation-surface",
+      "importance": "supporting",
+      "evidenceIds": ["E000007"],
+      "informationShape": "feature checklist",
+      "candidateScores": {"prose":4,"table":4,"original-figure":2},
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "The connector source provides text/notes but not a source-faithful walkthrough frame set; a compact list is precise and avoids fabricating UI visuals."
+    },
+    {
+      "id": "REP-007",
+      "topic": "distribution-and-attribution",
+      "importance": "important",
+      "evidenceIds": ["E000001","E000016","E000017"],
+      "informationShape": "reference and release workflow",
+      "candidateScores": {"prose":5,"table":3,"reconstructed-diagram":1},
+      "bestRepresentation": "prose",
+      "visualRequired": false,
+      "reason": "Release URL, archive guidance, feedback path, and credits are direct reference facts with no relation topology that warrants a figure."
+    }
+  ]
+}

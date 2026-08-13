@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-01794D3365E5",
+  "models": [
+    {
+      "representationId": "REP-002",
+      "type": "Bar chart",
+      "message": "Calderaは17.5M prim規模で、Geom Subset、Mesh、XForm、Instances等の大量かつ多様なprim typeを含む。",
+      "sourceScope": {"slides":"4","section":"Statistics"},
+      "evidenceIds": ["E000005","E000006"],
+      "series": [{"name":"prim/node count","unit":"count","values":[5890000,5470000,3990000,2800000,1610000,373110,167600,14]}],
+      "categories": ["Geom Subset","Mesh","XForm","Instances","Scope","Cubes","Skeleton","Point Instancer"],
+      "headlineMetrics": [{"label":"logical area","value":"~2 × 2 miles"},{"label":"points","value":">2 billion"},{"label":"primitives","value":"~17.5 million"}],
+      "constraints": ["Do not put miles, points, and prim counts on one quantitative axis.","Use a zero baseline.","Do not imply the listed type counts are mutually exclusive unless the source explicitly states so."]
+    },
+    {
+      "representationId": "REP-004",
+      "type": "Process",
+      "message": "backward compatibilityでCaldera sourceを最新depotへspliceし、そこで既存converterと後発USD toolsを利用して、deeply nested production graphの重要関係をOpenUSDへほぼ1:1で残した。",
+      "sourceScope": {"slides":"7-8","section":"Conversion"},
+      "evidenceIds": ["E000010","E000011","E000012","E000013"],
+      "nodes": [
+        {"id":"source","label":"Production source graph","detail":"map files / xmodels / GDTs"},
+        {"id":"newest-depot","label":"最新depotへsplice","detail":"後発USD tools + backward compatibility"},
+        {"id":"converters","label":"Converter / USD toolchain","detail":"既存format conversion + 後発USD tools"},
+        {"id":"openusd","label":"OpenUSD scene","detail":"near-1:1 structure; key features retained"}
+      ],
+      "edges": [{"from":"source","to":"newest-depot","label":"splice"},{"from":"newest-depot","to":"converters","label":"toolsを利用"},{"from":"converters","to":"openusd","label":"変換"}],
+      "facts": ["Some data was discarded.","Skeletons, instancing, and scene annotations remain.","Full-dataset display is challenging for many applications."],
+      "constraints": ["Do not claim lossless conversion.","Do not show Proxy variants, Point instancing, and Sub-maps as sequential conversion outputs; those are release construction mechanisms."]
+    },
+    {
+      "representationId": "REP-005",
+      "type": "Data flow",
+      "message": "Scene geometryと2種類のplayer point cloudを同じspatial contextで読み、環境構造とbehaviorを結び付けて分析できる。",
+      "sourceScope": {"slides":"5, 9","section":"Player Data"},
+      "evidenceIds": ["E000014","E000015"],
+      "nodes": [
+        {"id":"geometry","label":"OpenUSD geometry","detail":"hierarchy / proxy / high detail"},
+        {"id":"movement","label":"Movement point cloud","detail":"36 matches"},
+        {"id":"deaths","label":"Death point cloud","detail":"1 million positions"},
+        {"id":"access","label":"DCC / OpenUSD API","detail":"load or script"},
+        {"id":"analysis","label":"Spatial analysis","detail":"movement / death density / geometry relation"}
+      ],
+      "edges": [{"from":"geometry","to":"access","label":"scene"},{"from":"movement","to":"access","label":"points"},{"from":"deaths","to":"access","label":"points"},{"from":"access","to":"analysis","label":"co-analyze"}],
+      "facts": ["The source example found a majority of deaths inside buildings."],
+      "constraints": ["Do not draw movement positions as producing death positions.","Do not generalize the inside-building observation beyond the included data/example."]
+    }
+  ]
+}
