@@ -45,7 +45,7 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | Batch | Backlog | 対象 | 資料数 | 工数 | Status | 完了 | Figure数 | Notes |
 |---|---|---|---:|---:|---|---:|---:|---|
 | B01 | Legacy | 01-03 | 3 | 21 | DONE | 3/3 | 13 | 3 Human Knowledge Notes / Validator passed |
-| B02 | Legacy | 04-06 | 3 | 21 | DONE | 3/3 | 9 | 3 Human Knowledge Notes / Source-semantic figure pairs / CI non-blocking |
+| B02 | Legacy | 04-06 | 3 | 21 | ACTIVE | 3/3 | 9 | Notes / Figure pairs / Catalog / Meta completed; local Validator execution pending; CI non-blocking |
 | B03 | Legacy | 07-09 | 3 | 21 | TODO | 0/3 | TBD | |
 | B04 | Legacy | 10-12 | 3 | 21 | TODO | 0/3 | TBD | |
 | B05 | Legacy | 13-15 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -78,5 +78,5 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 - Total: **28 Batch / 82資料 / 574 Gate Units**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
-- 次回開始位置: **B03 / Legacy 07-09**
-- 次回対象: `AlexanderMueller_Smolder_Siggraph26.pptx` / `Apers_Advances-s2024_Shipping-Dynamic-GI.pdf` / `CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf`
+- 次回開始位置: **B02 / Legacy 04-06 — QA / local Validator**
+- B02 Validator完了後の対象: `AlexanderMueller_Smolder_Siggraph26.pptx` / `Apers_Advances-s2024_Shipping-Dynamic-GI.pdf` / `CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf`
