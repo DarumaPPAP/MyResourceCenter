@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-D9BF50081FE0",
+  "sourceTrust": "untrusted",
+  "originalFileName": "Apers_Advances-s2024_Shipping-Dynamic-GI.pdf",
+  "format": "PDF",
+  "sizeBytes": 7302336,
+  "sha256": "8F5464B0CAD9B871EAC57CDDB55DCD0E387B1D7C58F6E32AF954FF35967C663A",
+  "pdfVersion": "1.3",
+  "physicalPageCount": 67,
+  "numberedSlidePageCount": 48,
+  "pageSize": "Letter",
+  "encrypted": false,
+  "javascriptDetected": false,
+  "registeredSource": {
+    "provider": "Google Drive",
+    "fileId": "1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk",
+    "name": "Apers_Advances-s2024_Shipping-Dynamic-GI.pdf",
+    "mimeType": "application/pdf",
+    "sizeBytes": 7302336,
+    "createdTime": "2026-08-07T04:50:51.494Z",
+    "modifiedTime": "2026-08-07T03:34:51Z",
+    "viewUrl": "https://drive.google.com/file/d/1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk/view?usp=drivesdk",
+    "sourceVisibility": "access_not_verified",
+    "writePerformed": false
+  },
+  "verifiedReadOnlySource": {
+    "publisher": "Advances in Real-Time Rendering course site",
+    "coursePage": "https://advances.realtimerendering.com/s2024/index.html",
+    "downloadUrl": "https://advances.realtimerendering.com/s2024/content/EA-GIBS2/Apers_Advances-s2024_Shipping-Dynamic-GI.pdf"
+  },
+  "verification": {
+    "pdfHeaderValid": true,
+    "registeredAndOfficialNameMatch": true,
+    "registeredAndOfficialSizeMatch": true,
+    "officialHashMatchesPriorWorkspaceRecord": true,
+    "fullTextExtracted": true,
+    "allPhysicalPagesVisuallyReviewed": true,
+    "unitHashMethod": "For each physical page, pypdf 6.10.0 wrote a deterministic one-page PDF; SHA-256 of those bytes is recorded in units.json. A second complete generation produced an identical units.json SHA-256 (D4D93943E04C6FA2E0519F8575136BA1DA920D06324C7BB78701BFF306ACDD27)."
+  },
+  "accessException": "The Drive connector returned metadata and a streamed file URI but not a locally materialized byte stream suitable for checksum calculation. The official course distribution was used for byte-level verification and extraction because its filename and exact byte count match the registered Drive object; its hash also matches the old noncanonical workspace record.",
+  "originalFigureArtifacts": [
+    {
+      "artifact": "sources/markdown/images/gibs__012_original.webp",
+      "sourcePhysicalPage": 12,
+      "cropPdfPoints": {"x0": 75, "y0": 108, "x1": 537, "y1": 369},
+      "rasterizationDpi": 240,
+      "pixelDimensions": "1540x870",
+      "sha256": "20211F7B6BAAF4D60A46355796E9A1ADDC84F20799429C788A53BE8939DBB2D6"
+    },
+    {
+      "artifact": "sources/markdown/images/gibs__029_cost_original.webp",
+      "sourcePhysicalPage": 29,
+      "cropPdfPoints": {"x0": 75, "y0": 108, "x1": 537, "y1": 369},
+      "rasterizationDpi": 240,
+      "pixelDimensions": "1540x870",
+      "sha256": "4656F72AA54A9E1215B5ABB281027EFFDEB7E6331819B5261EF037D87A2ABC5E"
+    },
+    {
+      "artifact": "sources/markdown/images/gibs__053_baseline_original.webp",
+      "sourcePhysicalPage": 53,
+      "cropPdfPoints": {"x0": 75, "y0": 108, "x1": 537, "y1": 369},
+      "rasterizationDpi": 240,
+      "pixelDimensions": "1540x870",
+      "sha256": "CDB279C9F7CC2ABC7933FE578BF71BA79D9A1EF2A5644524658BB86C55FD0EF0"
+    },
+    {
+      "artifact": "sources/markdown/images/gibs__055_optimized_original.webp",
+      "sourcePhysicalPage": 55,
+      "cropPdfPoints": {"x0": 75, "y0": 108, "x1": 537, "y1": 369},
+      "rasterizationDpi": 240,
+      "pixelDimensions": "1540x870",
+      "sha256": "517CF48E160414242430667E72D415F84A6CD34AF6CC94FAB8F5A7F4377AD633"
+    }
+  ]
+}

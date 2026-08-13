@@ -1,1 +1,67 @@
-{"schemaVersion":"1.0.0","documentId":"DOC-D9BF50081FE0","documentThesis":"GIBSはSurfel/Probe/RT Sceneを相互FallbackにしRay budgetとWorst-caseをTitle constraintへ合わせてShippingしたDynamic GI systemである。","majorTopics":["system","probe budget","surfel quality","RT scene","ray limits","performance"],"relationships":[{"from":"ray budget","to":"probe scheduling","type":"drives"},{"from":"worst-case traversal","to":"short rays + probe fallback","type":"drives"}],"openQuestions":[],"contradictions":[],"outlineRevision":1}
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-D9BF50081FE0",
+  "documentThesis": "GIBSをShipping可能にした中心施策は新しいGI方式の追加ではなく、SurfelとProbeを相互Fallbackとして組み合わせ、Ray traversalのWorst-case、Memory、Update frequency、RT scene fidelityを各Titleの実運用Budgetへ合わせてBoundしたことにある。",
+  "majorTopics": [
+    "precomputed GIからfully dynamic GIへのproduction requirement",
+    "Surfel / Probe / simplified RT scene architecture",
+    "probe atlas memory and amortized scheduling",
+    "surfel normal, ray-origin error, and coverage failures",
+    "offline acceleration-structure optimization and inline ray tracing",
+    "bounded primary rays and shadow-map reuse",
+    "Skate measured performance and College Football 25 operating modes",
+    "rejected alternatives and platform resource boundaries"
+  ],
+  "relationships": [
+    {"from": "dynamic content and authoring cost", "to": "fully dynamic GIBS", "type": "requires"},
+    {"from": "100K probe-ray budget", "to": "about 6K probe updates per frame", "type": "constrains"},
+    {"from": "surfel coverage hole", "to": "clipmap probe initial estimate", "type": "falls-back-to"},
+    {"from": "20m primary-ray cutoff", "to": "nearest-probe directional irradiance", "type": "falls-back-to"},
+    {"from": "shadow-map availability", "to": "secondary ray suppression", "type": "replaces"},
+    {"from": "fixed CFB stadium geometry and lighting", "to": "frozen 60Hz apply-only mode", "type": "enables"},
+    {"from": "Skate camera-flythrough optimizations", "to": "3.18ms to 2.50ms cumulative average", "type": "reduces"}
+  ],
+  "decisionTrail": [
+    {
+      "problem": "Normal tangent basis inconsistency caused visual mismatch and excessive surfel density.",
+      "attempt": "Reconstruct a geometric normal from depth.",
+      "rejectedBecause": "Depth did not always define a faithful plane, producing bogus normals or spawn rejection.",
+      "adopted": "Export the vertex-interpolated normal during GBuffer laydown.",
+      "result": "Fewer surfels and high-density grid entries at equal coverage."
+    },
+    {
+      "problem": "A 1000m primary ray allowed one expensive ray to stall a wave.",
+      "attempt": "Bin rays by properties.",
+      "rejectedBecause": "Intersection count remained unknowable before traversal.",
+      "adopted": "Bound traversal iterations and ray length, then use nearest-probe irradiance on cutoff miss.",
+      "result": "Bounded work and improved convergence, with acknowledged probe-resolution bias."
+    },
+    {
+      "problem": "CFB's overlapping instances and missing fallback LODs made every gameplay ray expensive.",
+      "attempt": "Keep the system fully dynamic at 60Hz.",
+      "rejectedBecause": "The gameplay allocation was 2ms.",
+      "adopted": "Preload dynamically outside gameplay, freeze irradiance updates during 60Hz gameplay, and apply cached lighting.",
+      "result": "Apply-only operation below 2ms."
+    }
+  ],
+  "rejectedAlternatives": [
+    {"alternative": "Ray binning as used in 2021", "reason": "After ray-count, redundancy, and traversal improvements, sorting overhead exceeded the benefit; property-based compaction remained."},
+    {"alternative": "One ray per probe into a double-buffered atlas", "reason": "Depth-atlas duplication and per-frame probe-data copying were too expensive; inline convolution remained."},
+    {"alternative": "Fixed-count stochastic/ReSTIR surfel evaluation per texel", "reason": "Naive half-resolution quarter-rate apply plus cheap spatial upscale was faster."}
+  ],
+  "performanceConditions": [
+    "Skate baseline and cumulative results use Xbox Series X, 1440p without upscaling, a 60fps target, a camera flythrough, at most 200K rays/frame, about 100K active surfels, and about 25K probes across three reduced-height clipmaps.",
+    "The Skate component table reports about 3.20ms while the cumulative table begins at 3.18ms; both source displays are retained rather than normalized.",
+    "CFB's below-2ms result is a frozen 60Hz gameplay state after fully active 30Hz/non-gameplay preload, not a fully dynamic frame cost.",
+    "The lowest-spec 100K-ray condition and Skate's maximum 200K-ray condition are distinct platform/measurement boundaries.",
+    "The under-500MB statement applies to the complete GIBS allocation including ray-tracing resources on Xbox Series S; the under-100MB statement applies to Surfel+Probe storage on the lowest-spec platform."
+  ],
+  "openQuestions": [
+    "The talk states that the simplified RT-scene authoring workflow is manual and that an automated system is planned, but it does not specify that future system's design or status.",
+    "The talk reports aggregate traversal and frame-time deltas but does not provide per-scene variance distributions or a reproducible benchmark package."
+  ],
+  "contradictions": [
+    {"topic":"Skate surfel reduction percentage wording","sourceRanges":["physical pages 55–56"],"description":"Physical page 55の表ではSurfelsが1.64msから0.96msへ減り、差は−0.68ms、表の算術では約41%減（約59%残）となる。一方、physical page 56のspeaker textは『about 60% less』と述べる。両者は数値として一致しないため、Noteは両方を保持し、訂正値を推定しない。"}
+  ],
+  "outlineRevision": 2
+}

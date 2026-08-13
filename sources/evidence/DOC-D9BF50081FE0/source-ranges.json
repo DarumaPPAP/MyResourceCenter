@@ -1,0 +1,19 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-D9BF50081FE0",
+  "unitConvention": "Physical PDF page, 1-based. The deck contains 48 numbered content slides across 67 physical PDF pages.",
+  "coverageStatus": "complete",
+  "ranges": [
+    {"start": 1, "end": 3, "status": "reviewed", "topic": "title, speaker context, and agenda"},
+    {"start": 4, "end": 13, "status": "reviewed", "topic": "precomputed GI limitations, 2021 baseline, production requirements, and system overview"},
+    {"start": 14, "end": 19, "status": "reviewed", "topic": "probe-system overhaul, memory layout, scheduling, and temporal filtering"},
+    {"start": 20, "end": 25, "status": "reviewed", "topic": "surfel normal, ray-origin error, and coverage-hole fixes"},
+    {"start": 26, "end": 41, "status": "reviewed", "topic": "compute workload, acceleration structures, simplified RT scene, inline tracing, and bounded rays"},
+    {"start": 42, "end": 52, "status": "reviewed", "topic": "College Football 25 and Skate visual decompositions"},
+    {"start": 53, "end": 58, "status": "reviewed", "topic": "Skate measured performance and College Football 25 operating modes"},
+    {"start": 59, "end": 63, "status": "reviewed", "topic": "rejected alternatives, outcomes, and platform budgets"},
+    {"start": 64, "end": 67, "status": "reviewed", "topic": "closing slides and references"}
+  ],
+  "unreviewedRanges": [],
+  "failedRanges": []
+}

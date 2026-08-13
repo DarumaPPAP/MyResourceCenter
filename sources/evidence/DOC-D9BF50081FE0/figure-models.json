@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-D9BF50081FE0",
+  "models": [
+    {
+      "representationId": "REP-006",
+      "artifact": "sources/markdown/images/gibs__bounded_primary_ray_ja.svg",
+      "diagramType": "Flowchart",
+      "sourceEvidenceIds": ["E000015", "E000016", "E000017"],
+      "nodes": [
+        {"id": "origin", "label": "Surfel center"},
+        {"id": "trace", "label": "Primary ray: bounded iterations + 20m example cutoff"},
+        {"id": "hit", "label": "Hit: distance + geometric normal + material ID"},
+        {"id": "fallback", "label": "Cutoff miss: nearest clipmap probe, irradiance sampled in ray direction"},
+        {"id": "tradeoff", "label": "Bounded work and faster convergence; finite-resolution bias remains"}
+      ],
+      "links": ["origin->trace", "trace(hit)->hit", "trace(cutoff miss)->fallback", "fallback->tradeoff"],
+      "forbiddenInferences": ["20m is a universal constant rather than the talk's example limit", "probe fallback is unbiased"]
+    },
+    {
+      "representationId": "REP-011",
+      "artifact": "sources/markdown/images/gibs__shipping_performance_ja.svg",
+      "diagramType": "Bar chart",
+      "sourceEvidenceIds": ["E000021", "E000022"],
+      "series": [{"name": "cumulative average GPU time", "unit": "ms", "values": [3.18, 2.93, 2.83, 2.62, 2.50]}],
+      "categories": ["Baseline", "+ Offline BLAS", "+ Rebraiding", "+ 20m cutoff", "+ Shadow map"],
+      "conditions": "Xbox Series X; Skate camera flythrough; 1440p without upscaling; 60fps target; at most 200K rays/frame; about 100K active surfels; about 25K probes.",
+      "forbiddenInferences": ["the five bars are independent experiments", "the values apply to College Football 25"]
+    },
+    {
+      "representationId": "REP-012",
+      "artifact": "sources/markdown/images/gibs__cfb_operating_modes_ja.svg",
+      "diagramType": "State machine",
+      "sourceEvidenceIds": ["E000023"],
+      "states": [
+        {"id": "preload", "label": "Outside gameplay / 30Hz: fully active and dynamic; spend extra surfel/ray budget"},
+        {"id": "frozen", "label": "60Hz gameplay: stop irradiance updates; apply cached surfel/probe lighting; <2ms"}
+      ],
+      "transitions": [
+        {"from": "preload", "to": "frozen", "condition": "preload complete / enter gameplay"}
+      ],
+      "invariant": "The below-2ms result belongs to frozen apply-only gameplay, not fully dynamic updates."
+    }
+  ]
+}

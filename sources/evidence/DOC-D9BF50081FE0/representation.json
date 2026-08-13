@@ -1,1 +1,168 @@
-{"schemaVersion":"1.0.0","documentId":"DOC-D9BF50081FE0","status":"complete","decisions":[{"id":"REP-001","topic":"system","importance":"critical","evidenceIds":["E000001","E000002","E000003"],"informationShape":"system-and-cache-architecture","candidateScores":{"prose":3,"reconstructed-diagram":5,"table":3},"bestRepresentation":"reconstructed-diagram","visualRequired":true,"artifact":"sources/markdown/images/gibs__007_ja.svg","reason":"Surfel/Probe/RT flowはArchitecture図が最短。"},{"id":"REP-002","topic":"rt-strategy","importance":"critical","evidenceIds":["E000004","E000005"],"informationShape":"quality-performance-strategy","candidateScores":{"prose":4,"reconstructed-diagram":5,"table":4},"bestRepresentation":"reconstructed-diagram","visualRequired":true,"artifact":"sources/markdown/images/gibs__029_ja.svg","reason":"RT Scene simplificationとFallbackの関係をSource-backed Figureで保持。"},{"id":"REP-003","topic":"shipping-performance","importance":"critical","evidenceIds":["E000006"],"informationShape":"quantitative-production-comparison","candidateScores":{"table":4,"chart":5,"prose":3},"bestRepresentation":"chart","visualRequired":true,"artifact":"sources/markdown/images/gibs__053_ja.svg","reason":"Optimization前後とShipping budgetはChartが適切。"}]}
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-D9BF50081FE0",
+  "status": "complete",
+  "decisions": [
+    {
+      "id": "REP-001",
+      "topic": "production need and 2021 baseline",
+      "importance": "critical",
+      "evidenceIds": ["E000001", "E000002", "E000003"],
+      "informationShape": "requirements and production comparison with historical context",
+      "candidateScores": {"prose": 5, "table": 4, "reconstructed-diagram": 2},
+      "bestRepresentation": "prose",
+      "visualRequired": false,
+      "reason": "The core knowledge is causal nuance plus an exact two-title comparison; prose with an adjacent table preserves it more directly than a new visual."
+    },
+    {
+      "id": "REP-002",
+      "topic": "GIBS system overview",
+      "importance": "critical",
+      "evidenceIds": ["E000004"],
+      "informationShape": "multi-stage dataflow and distinct Surfel/Probe consumers",
+      "candidateScores": {"original-figure": 5, "reconstructed-diagram": 4, "prose": 2},
+      "bestRepresentation": "original-figure",
+      "visualRequired": true,
+      "artifact": "sources/markdown/images/gibs__012_original.webp",
+      "reason": "The source overview itself is evidence for topology, ownership, and handoff; a faithful raster crop avoids silently regularizing its relationships."
+    },
+    {
+      "id": "REP-003",
+      "topic": "probe representation, memory, and scheduling",
+      "importance": "critical",
+      "evidenceIds": ["E000005", "E000006", "E000007"],
+      "informationShape": "exact resource values and ordered budget derivation",
+      "candidateScores": {"table": 5, "prose": 4, "reconstructed-diagram": 3},
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "Exact atlas dimensions, bytes, rays, probes, priorities, and hysteresis constraints are most auditable in tables and a short ordered derivation."
+    },
+    {
+      "id": "REP-004",
+      "topic": "Surfel failure and fallback decisions",
+      "importance": "critical",
+      "evidenceIds": ["E000008", "E000009", "E000010"],
+      "informationShape": "three problem-attempt-rejection-adoption chains",
+      "candidateScores": {"table": 5, "prose": 4, "reconstructed-diagram": 3},
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "A decision table exposes each failure, failed attempt, adopted mechanism, and constraint without implying a runtime sequence between independent fixes."
+    },
+    {
+      "id": "REP-005",
+      "topic": "compute and acceleration-structure cost control",
+      "importance": "critical",
+      "evidenceIds": ["E000011", "E000012", "E000013", "E000014"],
+      "informationShape": "spatial diagnostic heatmaps plus implementation decisions",
+      "candidateScores": {"original-figure": 5, "table": 3, "prose": 4},
+      "bestRepresentation": "original-figure",
+      "visualRequired": true,
+      "artifact": "sources/markdown/images/gibs__029_cost_original.webp",
+      "reason": "The cost-view images are direct evidence of the diagnostic method and spatially hot assets; prose and a compact decision table supply the numeric and workflow detail."
+    },
+    {
+      "id": "REP-006",
+      "topic": "bounded primary-ray fallback",
+      "importance": "critical",
+      "evidenceIds": ["E000015", "E000016", "E000017"],
+      "informationShape": "branching control flow from primary trace to hit or probe fallback",
+      "candidateScores": {"reconstructed-diagram": 5, "prose": 3, "table": 3},
+      "bestRepresentation": "reconstructed-diagram",
+      "visualRequired": true,
+      "artifact": "sources/markdown/images/gibs__bounded_primary_ray_ja.svg",
+      "reason": "The critical knowledge is the bounded branch and fallback handoff; a source-backed flowchart makes the termination condition and admitted bias explicit."
+    },
+    {
+      "id": "REP-007",
+      "topic": "secondary direct-light visibility",
+      "importance": "critical",
+      "evidenceIds": ["E000018"],
+      "informationShape": "single conditional replacement rule",
+      "candidateScores": {"prose": 5, "table": 3, "reconstructed-diagram": 2},
+      "bestRepresentation": "prose",
+      "visualRequired": false,
+      "reason": "One conditional rule—use a shadow map when present, otherwise trace—is clearer as concise prose than as another figure."
+    },
+    {
+      "id": "REP-008",
+      "topic": "title-specific visual role decomposition",
+      "importance": "supporting",
+      "evidenceIds": ["E000019", "E000020"],
+      "informationShape": "two examples of Surfel and Probe role allocation",
+      "candidateScores": {"table": 5, "prose": 4, "original-figure": 3},
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "The examples establish role differences, not quantitative image quality; a two-row comparison avoids a long screenshot gallery."
+    },
+    {
+      "id": "REP-009",
+      "topic": "Skate baseline component profile",
+      "importance": "critical",
+      "evidenceIds": ["E000021"],
+      "informationShape": "measured time-series profile and exact component averages",
+      "candidateScores": {"original-figure": 5, "chart": 4, "table": 4},
+      "bestRepresentation": "original-figure",
+      "visualRequired": true,
+      "artifact": "sources/markdown/images/gibs__053_baseline_original.webp",
+      "reason": "The original trace is evidence for frame-to-frame variability and source measurement context; the note separately transcribes exact component averages."
+    },
+    {
+      "id": "REP-010",
+      "topic": "Skate optimized component profile",
+      "importance": "critical",
+      "evidenceIds": ["E000022"],
+      "informationShape": "measured optimized time-series profile and reduced variability",
+      "candidateScores": {"original-figure": 5, "chart": 4, "table": 4},
+      "bestRepresentation": "original-figure",
+      "visualRequired": true,
+      "artifact": "sources/markdown/images/gibs__055_optimized_original.webp",
+      "reason": "The original optimized trace preserves the source's observed variability and component composition rather than reconstructing unreported samples."
+    },
+    {
+      "id": "REP-011",
+      "topic": "Skate cumulative shipping improvement",
+      "importance": "critical",
+      "evidenceIds": ["E000021", "E000022"],
+      "informationShape": "ordered quantitative reduction across four cumulative interventions",
+      "candidateScores": {"chart": 5, "table": 4, "prose": 2},
+      "bestRepresentation": "chart",
+      "visualRequired": true,
+      "artifact": "sources/markdown/images/gibs__shipping_performance_ja.svg",
+      "reason": "A bar chart makes the monotonic cumulative change immediately legible while labels retain all five exact source values and the measurement boundary."
+    },
+    {
+      "id": "REP-012",
+      "topic": "College Football 25 operating modes",
+      "importance": "critical",
+      "evidenceIds": ["E000023"],
+      "informationShape": "state transition between preload and frozen gameplay operation",
+      "candidateScores": {"reconstructed-diagram": 5, "table": 4, "prose": 3},
+      "bestRepresentation": "reconstructed-diagram",
+      "visualRequired": true,
+      "artifact": "sources/markdown/images/gibs__cfb_operating_modes_ja.svg",
+      "reason": "The below-2ms claim is inseparable from the 30Hz-to-60Hz state transition; a state diagram prevents it from being misread as fully dynamic gameplay cost."
+    },
+    {
+      "id": "REP-013",
+      "topic": "rejected alternatives",
+      "importance": "critical",
+      "evidenceIds": ["E000024", "E000025", "E000026"],
+      "informationShape": "alternatives with rejection reasons and retained mechanisms",
+      "candidateScores": {"table": 5, "prose": 4, "reconstructed-diagram": 2},
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "An alternatives table preserves what was attempted, why it failed, and what remained without inventing dependencies between experiments."
+    },
+    {
+      "id": "REP-014",
+      "topic": "platform budgets and shipping outcomes",
+      "importance": "critical",
+      "evidenceIds": ["E000027", "E000028"],
+      "informationShape": "condition-bound numeric limits across different platforms and modes",
+      "candidateScores": {"table": 5, "chart": 3, "prose": 4},
+      "bestRepresentation": "table",
+      "visualRequired": false,
+      "reason": "A condition table keeps 100K versus 200K rays, under-100MB versus under-500MB, and fully dynamic versus frozen costs in separate scopes."
+    }
+  ]
+}
