@@ -7,25 +7,11 @@
     "sourceFormat": "PDF",
     "level": "algorithm / implementation",
     "engine": "General",
-    "tags": [
-      "Transparency",
-      "OIT",
-      "AVBOIT",
-      "Voxel",
-      "Blending"
-    ],
+    "tags": ["Transparency","OIT","AVBOIT","Voxel","Blending"],
     "imageCount": 3,
-    "images": [
-      "sources/markdown/images/avboit__049_ja.svg",
-      "sources/markdown/images/avboit__061_ja.svg",
-      "sources/markdown/images/avboit__100_ja.svg"
-    ],
+    "images": ["sources/markdown/images/avboit__049_ja.svg","sources/markdown/images/avboit__061_ja.svg","sources/markdown/images/avboit__100_ja.svg"],
     "localizedImageCount": 3,
-    "sourceImages": [
-      "sources/markdown/images/avboit__049.webp",
-      "sources/markdown/images/avboit__061.webp",
-      "sources/markdown/images/avboit__100.webp"
-    ],
+    "sourceImages": ["sources/markdown/images/avboit__049.webp","sources/markdown/images/avboit__061.webp","sources/markdown/images/avboit__100.webp"],
     "sourceImageCount": 3
   },
   {
@@ -36,34 +22,11 @@
     "sourceFormat": "PDF",
     "level": "algorithm / implementation",
     "engine": "Mobile rendering",
-    "tags": [
-      "NanoMesh",
-      "Mobile",
-      "ClusterRendering",
-      "LOD",
-      "GPUDriven",
-      "Geometry"
-    ],
+    "tags": ["NanoMesh","Mobile","ClusterRendering","LOD","GPUDriven","Geometry"],
     "imageCount": 7,
-    "images": [
-      "sources/markdown/images/nanomesh__cluster_visibility_overview_ja.svg",
-      "sources/markdown/images/nanomesh__render_pipeline_ja.svg",
-      "sources/markdown/images/nanomesh__skinned_mesh_main_bone_space_ja.svg",
-      "sources/markdown/images/nanomesh__gi_lightmap_vs_dynamic_ja.svg",
-      "sources/markdown/images/nanomesh__hierarchical_voxel_brick_gi_ja.svg",
-      "sources/markdown/images/nanomesh__shadow_coarse_cluster_comparison_ja.svg",
-      "sources/markdown/images/nanomesh__mobile_performance_ja.svg"
-    ],
+    "images": ["sources/markdown/images/nanomesh__cluster_visibility_overview_ja.svg","sources/markdown/images/nanomesh__render_pipeline_ja.svg","sources/markdown/images/nanomesh__skinned_mesh_main_bone_space_ja.svg","sources/markdown/images/nanomesh__gi_lightmap_vs_dynamic_ja.svg","sources/markdown/images/nanomesh__hierarchical_voxel_brick_gi_ja.svg","sources/markdown/images/nanomesh__shadow_coarse_cluster_comparison_ja.svg","sources/markdown/images/nanomesh__mobile_performance_ja.svg"],
     "localizedImageCount": 7,
-    "sourceImages": [
-      "sources/markdown/images/nanomesh__cluster_visibility_overview.webp",
-      "sources/markdown/images/nanomesh__render_pipeline.webp",
-      "sources/markdown/images/nanomesh__skinned_mesh_main_bone_space.webp",
-      "sources/markdown/images/nanomesh__gi_lightmap_vs_dynamic.webp",
-      "sources/markdown/images/nanomesh__hierarchical_voxel_brick_gi.webp",
-      "sources/markdown/images/nanomesh__shadow_coarse_cluster_comparison.webp",
-      "sources/markdown/images/nanomesh__mobile_fps_graph.webp"
-    ],
+    "sourceImages": ["sources/markdown/images/nanomesh__cluster_visibility_overview.webp","sources/markdown/images/nanomesh__render_pipeline.webp","sources/markdown/images/nanomesh__skinned_mesh_main_bone_space.webp","sources/markdown/images/nanomesh__gi_lightmap_vs_dynamic.webp","sources/markdown/images/nanomesh__hierarchical_voxel_brick_gi.webp","sources/markdown/images/nanomesh__shadow_coarse_cluster_comparison.webp","sources/markdown/images/nanomesh__mobile_fps_graph.webp"],
     "sourceImageCount": 7
   },
   {
@@ -74,26 +37,56 @@
     "sourceFormat": "PDF",
     "level": "production / implementation",
     "engine": "Anvil / Assassin’s Creed Shadows",
-    "tags": [
-      "RayTracing",
-      "RTGI",
-      "GPUDriven",
-      "SceneDescription",
-      "PlatformScalability",
-      "Ubisoft"
-    ],
+    "tags": ["RayTracing","RTGI","GPUDriven","SceneDescription","PlatformScalability","Ubisoft"],
     "imageCount": 3,
-    "images": [
-      "sources/markdown/images/ac_shadows__028_ja.svg",
-      "sources/markdown/images/ac_shadows__037_ja.svg",
-      "sources/markdown/images/ac_shadows__129_ja.svg"
-    ],
+    "images": ["sources/markdown/images/ac_shadows__028_ja.svg","sources/markdown/images/ac_shadows__037_ja.svg","sources/markdown/images/ac_shadows__129_ja.svg"],
     "localizedImageCount": 3,
-    "sourceImages": [
-      "sources/markdown/images/ac_shadows__028.webp",
-      "sources/markdown/images/ac_shadows__037.webp",
-      "sources/markdown/images/ac_shadows__129.webp"
-    ],
+    "sourceImages": ["sources/markdown/images/ac_shadows__028.webp","sources/markdown/images/ac_shadows__037.webp","sources/markdown/images/ac_shadows__129.webp"],
+    "sourceImageCount": 3
+  },
+  {
+    "file": "Advances_2024_Caldera_Atvi_new_template.md",
+    "path": "sources/markdown/Advances_2024_Caldera_Atvi_new_template.md",
+    "title": "Caldera — Call of Duty: Warzone OpenUSD データセット",
+    "original": "Advances_2024_Caldera_Atvi_new_template.pptx",
+    "sourceFormat": "PPTX",
+    "level": "reference / dataset",
+    "engine": "Call of Duty / OpenUSD",
+    "tags": ["OpenUSD","Dataset","Warzone","AssetPipeline","Validation"],
+    "imageCount": 3,
+    "images": ["sources/markdown/images/caldera__statistics_reconstructed_ja.svg","sources/markdown/images/caldera__conversion_reconstructed_ja.svg","sources/markdown/images/caldera__player_data_reconstructed_ja.svg"],
+    "localizedImageCount": 3,
+    "sourceImages": ["sources/markdown/images/caldera__statistics_reconstructed.svg","sources/markdown/images/caldera__conversion_reconstructed.svg","sources/markdown/images/caldera__player_data_reconstructed.svg"],
+    "sourceImageCount": 3
+  },
+  {
+    "file": "Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.md",
+    "path": "sources/markdown/Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.md",
+    "title": "Neural Light Grid — MLをRuntime GIからBake-time Weight Generatorへ縮小する",
+    "original": "Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.pptx",
+    "sourceFormat": "PPTX",
+    "level": "research-to-production",
+    "engine": "Production rendering",
+    "tags": ["MachineLearning","NeuralLighting","LightGrid","PrecomputedLighting","ProbeWeighting"],
+    "imageCount": 3,
+    "images": ["sources/markdown/images/neural_lightgrid__pivot_reconstructed_ja.svg","sources/markdown/images/neural_lightgrid__weighting_reconstructed_ja.svg","sources/markdown/images/neural_lightgrid__performance_reconstructed_ja.svg"],
+    "localizedImageCount": 3,
+    "sourceImages": ["sources/markdown/images/neural_lightgrid__pivot_reconstructed.svg","sources/markdown/images/neural_lightgrid__weighting_reconstructed.svg","sources/markdown/images/neural_lightgrid__performance_reconstructed.svg"],
+    "sourceImageCount": 3
+  },
+  {
+    "file": "Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.md",
+    "path": "sources/markdown/Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.md",
+    "title": "Alan Wake 2 — Visibility Buffer + Software Variable Rate Shading",
+    "original": "Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx",
+    "sourceFormat": "PPTX",
+    "level": "implementation / optimization",
+    "engine": "Northlight / Alan Wake 2",
+    "tags": ["VisibilityBuffer","VRS","WaveIntrinsics","QuadUtilization","GPUOptimization","AlanWake2"],
+    "imageCount": 3,
+    "images": ["sources/markdown/images/visibility_vrs__031_ja.svg","sources/markdown/images/visibility_vrs__045_ja.svg","sources/markdown/images/visibility_vrs__145_ja.svg"],
+    "localizedImageCount": 3,
+    "sourceImages": ["sources/markdown/images/visibility_vrs__031.svg","sources/markdown/images/visibility_vrs__045.svg","sources/markdown/images/visibility_vrs__145.svg"],
     "sourceImageCount": 3
   }
 ]
