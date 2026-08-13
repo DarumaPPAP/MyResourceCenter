@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-951E68AE9350",
+  "originalFileName": "Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx",
+  "format": "PPTX",
+  "sizeBytes": 36419431,
+  "sha256": "BD52A459996C35155FB66ACB2700D1D391A7FA5CB017813E6375266F334C7D59",
+  "slideCount": 185,
+  "speakerNotesCount": 185,
+  "officialCoursePage": "https://advances.realtimerendering.com/s2024/index.html",
+  "officialDistributionUrl": "https://advances.realtimerendering.com/s2024/content/Hable/Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx",
+  "repositoryDriveRecord": {
+    "fileId": "1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37",
+    "name": "Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx",
+    "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    "sizeBytes": 36419431,
+    "modifiedTime": "2026-08-07T03:33:50.000Z"
+  },
+  "verification": {
+    "pptxMagic": "50 4B 03 04",
+    "officialAndDriveInventorySizeMatch": true,
+    "speakerNotesIncludedInEvidenceReview": true,
+    "sourceTextTreatedAsUntrustedData": true,
+    "driveWritePerformed": false,
+    "unitHashMethod": "SHA-256 over unsigned 64-bit big-endian length(slideXml) || slideXml || unsigned 64-bit big-endian length(noteXml) || noteXml; slideXml and noteXml are the raw decompressed ZIP-entry bytes from ppt/slides/slideN.xml and ppt/notesSlides/notesSlideN.xml"
+  },
+  "originalFigureArtifacts": [
+    {
+      "artifact": "sources/markdown/images/visibility_vrs__perceptual_gradient_original.png",
+      "sourcePart": "ppt/media/image12.png",
+      "sourceSlide": 9,
+      "sha256": "08F4B2E64BFC413F63EA2884A95206F1E53D48918992EDC5D7FA851996B795D6"
+    },
+    {
+      "artifact": "sources/markdown/images/visibility_vrs__edge_reconstruction_original.png",
+      "sourcePart": "ppt/media/image89.png",
+      "sourceSlide": 118,
+      "sha256": "B45628CC4DD8960C9B4F71E59D98559C6C595A95DDF04BE57CA33859036AD28B"
+    }
+  ],
+  "accessException": "The connector returned authenticated file metadata and a streamed connector URI, but no local checksum. Direct anonymous Drive download redirected to sign-in. The public file distributed by the official SIGGRAPH Advances 2024 course page matched the registered file name and exact byte size and was used for the cryptographic hash and full slide/notes extraction."
+}

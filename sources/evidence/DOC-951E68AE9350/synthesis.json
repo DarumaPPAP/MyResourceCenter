@@ -1,1 +1,43 @@
-{"schemaVersion":"1.0.0","documentId":"DOC-951E68AE9350","documentThesis":"Visibility VRSはRaster Geometry coverageとShading sample rateを分離し、Quad inefficiencyを回避しながら知覚上重要なEdgeを守る設計である。","majorTopics":["perception","quad utilization","HW VRS limit","visibility buffer","software VRS"],"relationships":[{"from":"quad inefficiency","to":"geometry/shading decoupling","type":"motivates"}],"openQuestions":[],"contradictions":[],"outlineRevision":1}
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-951E68AE9350",
+  "documentThesis": "Visibility BufferはTriangle visibilityを先に解決し、Material/Lightingをscreen-space sampleへ分離することで、Tiny triangleのQuad inefficiencyを避けながらedge-aware Software VRSを可能にする。ただしPrimitive ID、Mesh Pool、analytic derivatives、Reconstructionと多数の固定passを引き受けるため、採用はScene complexityとMin-specで測るTransition判断になる。",
+  "majorTopics": [
+    "perceptual gradient priority",
+    "quad utilization and hardware VRS limit",
+    "visibility-buffer architecture",
+    "primitive-ID decision trail",
+    "leading/provoking vertex cluster reordering",
+    "mesh pool and vertex-animation trade-off",
+    "analytic derivative propagation",
+    "edge-aware sparse reconstruction and TAA failure",
+    "conditioned performance",
+    "bounded sparse OIT"
+  ],
+  "knowledgeClusters": [
+    {"id":"KCL-001","topic":"perceptual-gradient-priority","importance":"critical","evidenceIds":["E000001"],"decisionTrail":{"problem":"Uniform pixel shading spends work where adjacent gradients are imperceptible.","requirement":"Preserve dominant geometry borders first.","adopted":"Decouple shading samples and reconstruct within edge boundaries.","constraint":"Interior texture detail still matters and cannot be removed arbitrarily."}},
+    {"id":"KCL-002","topic":"quad-utilization-and-hardware-vrs-limit","importance":"critical","evidenceIds":["E000002","E000003"],"decisionTrail":{"problem":"Pixel shaders execute in 2×2 quads and helper lanes amplify cost for small triangles.","attempt":"2×2 hardware VRS.","result":"Large triangles approach 0.25×, but one-pixel triangles remain 4×.","adopted":"Move material/lighting shading out of triangle rasterization and target software VRS."}},
+    {"id":"KCL-003","topic":"visibility-buffer-decoupling","importance":"critical","evidenceIds":["E000004","E000005"],"decisionTrail":{"problem":"Forward/Deferred material passes inherit triangle quad inefficiency.","adopted":"Triangle-ID pass → interpolator/material pass → lighting pass.","result":"Material and lighting execute by screen sample rather than triangle coverage.","constraint":"Primitive ID, mesh fetch, derivatives and reconstruction become renderer responsibilities."}},
+    {"id":"KCL-004","topic":"primitive-id-unified-path","importance":"critical","evidenceIds":["E000006","E000007"],"decisionTrail":{"requirement":"One broadly supported path without major platform cliffs.","attempts":["SV_PrimitiveID","NonIndexed","Leading Vertex","Mesh Shader","Software Rasterizer","Geometry Shader"],"rejected":["NonIndexed loses vertex reuse","Geometry Shader is inconsistent across vendors","Mesh Shader lacks full minimum-spec coverage","Software Rasterizer needs fallback and 64-bit atomics"],"adopted":"Leading/Provoking Vertex as unified path; specialized paths remain optional optimizations.","result":"The cited three-vendor tests show the most consistent baseline-relative cost."}},
+    {"id":"KCL-005","topic":"leading-vertex-cluster-reordering","importance":"critical","evidenceIds":["E000008","E000009"],"decisionTrail":{"problem":"Each triangle needs a unique provoking vertex.","adopted":"Lowest-valence greedy assignment, then DFS rotation to a free vertex.","failure":"Some cluster topology cannot assign every triangle.","constraint":"Failed triangles return to the next cluster; cluster and packed-data limits are explicit."}},
+    {"id":"KCL-006","topic":"mesh-pool-and-animation","importance":"critical","evidenceIds":["E000010"],"decisionTrail":{"requirement":"Fetch three vertices from a Triangle ID.","adopted":"Managed global mesh pool.","constraint":"Complex vertex animation at each shaded sample is prohibitive.","tradeoff":"Compute pre-animation spends memory to avoid repeated animation work."}},
+    {"id":"KCL-007","topic":"analytic-derivative-contract","importance":"critical","evidenceIds":["E000011"],"decisionTrail":{"problem":"Detached material evaluation cannot use implicit quad derivatives.","adopted":"Compute screen-space barycentric derivatives, propagate dx/dy through expressions, and call SampleGrad.","constraint":"Material graph/code generation must preserve derivative-aware types and chain rules."}},
+    {"id":"KCL-008","topic":"edge-aware-reconstruction","importance":"critical","evidenceIds":["E000012","E000013","E000014","E000015"],"decisionTrail":{"problem":"Sparse shading needs interpolation without crossing dominant edges.","attempt":"General flood fill.","rejected":"Too expensive.","adopted":"Four-region fixed-path Boolean/bitmask search using instance/depth/normal edges.","failure":"Fully variable patterns destabilize TAA color clamps under lighting changes.","constraint":"Invalid pixels must be handled by TAA; fixed 1×/2×/4× patterns are more reliable."}},
+    {"id":"KCL-009","topic":"performance-and-transition-boundary","importance":"critical","evidenceIds":["E000016","E000017","E000018","E000019"],"decisionTrail":{"result":"VBuffer wins in the presented dense/tiny-triangle tests and can scale material/lighting with lower sample rates.","constraint":"Extra passes dominate simple scenes or weak GPUs; 4× variable can be slower than fixed 4×.","adopted":"Benchmark the transition point on minimum specification and retain legacy Forward/GBuffer paths as necessary."}},
+    {"id":"KCL-010","topic":"bounded-sparse-oit","importance":"critical","evidenceIds":["E000020","E000021","E000022","E000023"],"decisionTrail":{"problem":"Accurate per-pixel OIT has unbounded layers, memory and cost.","adopted":"Hard sample budget, hash-compatible sparse pixels, material sort, shading and reconstruction.","result":"Bounded resource use and complexity scaling.","constraint":"Many fixed passes add roughly millisecond-scale overhead in the shown test and detailed geometry is difficult."}}
+  ],
+  "relationships": [
+    {"from":"quad utilization","to":"visibility-buffer decoupling","type":"motivates"},
+    {"from":"visibility-buffer decoupling","to":"primitive-ID / mesh-pool / derivatives","type":"introduces requirements"},
+    {"from":"edge classification","to":"sparse reconstruction","type":"constrains interpolation"},
+    {"from":"fixed pass overhead","to":"VBuffer adoption boundary","type":"limits"},
+    {"from":"opaque sparse reconstruction","to":"bounded sparse OIT","type":"reused by"}
+  ],
+  "openQuestions": [
+    "The synthetic 2021 test slides do not state GPU or resolution; those timings must not be generalized beyond their within-test comparison.",
+    "Fully variable TAA stabilization and the edge-search pass remain speaker-marked areas for further optimization/tuning.",
+    "Sparse OIT is explicitly a prototype, not a production-complete solution."
+  ],
+  "contradictions": [],
+  "outlineRevision": 2
+}

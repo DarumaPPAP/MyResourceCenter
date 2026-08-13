@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-951E68AE9350",
+  "ranges": [
+    {"slides":"1-13","topic":"Introduction, perceptual goal and references","status":"reviewed","notes":true},
+    {"slides":"14-37","topic":"Quad utilization and hardware/software VRS target","status":"reviewed","notes":true},
+    {"slides":"38-53","topic":"Forward, Deferred and Visibility Buffer pass structure","status":"reviewed","notes":true},
+    {"slides":"54-97","topic":"Primitive ID alternatives, measurement and Leading Vertex packing","status":"reviewed","notes":true},
+    {"slides":"98-102","topic":"Mesh Pool and vertex animation","status":"reviewed","notes":true},
+    {"slides":"103-112","topic":"Analytic derivatives and material pipeline","status":"reviewed","notes":true},
+    {"slides":"113-137","topic":"Sampling, edge detection, reconstruction and TAA limitation","status":"reviewed","notes":true},
+    {"slides":"138-158","topic":"Synthetic and March of the Monkeys performance, adoption boundary","status":"reviewed","notes":true},
+    {"slides":"159-178","topic":"Bounded sparse OIT prototype","status":"reviewed","notes":true},
+    {"slides":"179-185","topic":"Acknowledgements, references and contact","status":"reviewed","notes":true}
+  ],
+  "coverage": "all 185 slides and all 185 speaker-note parts reviewed"
+}
