@@ -1,27 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
 <!-- knowledge-figure-design type: Bar chart -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
+<title id="title">Neural Light Grid — Runtime evaluation cost</title>
+<desc id="desc">PlayStation 4 Pro、PlayStation 5、RTX 3090の1080p per-pixel MLP、per-pixel Product Field、MLP resampled workloadのruntime milliseconds comparison。</desc>
 <rect width="1600" height="900" fill="#111318"/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
-<text x="72" y="54" class="eyebrow">BAR CHART</text>
-<text x="72" y="100" class="title" data-bounds="strict">Neural Light Grid — Memory / Runtime</text>
-<text x="72" y="154" class="sub" data-bounds="strict">Direct per-pixel MLではなく、低頻度evaluate → 3D textureへresampleすることでProduction成立</text>
-<line x1="470" y1="240" x2="470" y2="610" class="axis"/>
-<text x="72" y="290" class="body" data-bounds="strict">Memory</text>
-<rect x="470" y="267" width="209" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="693" y="291" class="small" data-bounds="strict">31.2–125 MB</text>
-<text x="72" y="360" class="body" data-bounds="strict">DDGI概算</text>
-<rect x="470" y="337" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
-<text x="1414" y="361" class="small" data-bounds="strict">139–390 MB</text>
-<text x="72" y="430" class="body" data-bounds="strict">PS4 Pro lookup</text>
-<rect x="470" y="407" width="18" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="502" y="431" class="small" data-bounds="strict">~0.22 ms</text>
-<text x="72" y="500" class="body" data-bounds="strict">PS5 lookup</text>
-<rect x="470" y="477" width="18" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="502" y="501" class="small" data-bounds="strict">~0.08 ms</text>
-<text x="72" y="570" class="body" data-bounds="strict">RTX 3090 lookup</text>
-<rect x="470" y="547" width="18" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="502" y="571" class="small" data-bounds="strict">~0.06 ms</text>
-<text x="72" y="846" class="small" data-bounds="strict">MLPをper-pixelで直接回すのではなく、Cache/Resample層を挟むことが実用化の核心。</text>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}
+.platform{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.value{font-size:16px;font-weight:700}.axisLabel{font-size:15px;fill:#778190}
+.grid{stroke:#343c49;stroke-width:1}.axis{stroke:#778190;stroke-width:2}.mlp{fill:#a8b0bd}.product{fill:#67a7ff}.resample{fill:#ff8a3d}
+</style>
+<line x1="392" y1="246" x2="392" y2="744" class="axis"/>
+<line x1="582" y1="246" x2="582" y2="744" class="grid"/>
+<line x1="772" y1="246" x2="772" y2="744" class="grid"/>
+<line x1="962" y1="246" x2="962" y2="744" class="grid"/>
+<line x1="1152" y1="246" x2="1152" y2="744" class="grid"/>
+<line x1="1342" y1="246" x2="1342" y2="744" class="grid"/>
+<text x="392" y="772" text-anchor="middle" class="axisLabel">0</text>
+<text x="582" y="772" text-anchor="middle" class="axisLabel">1</text>
+<text x="772" y="772" text-anchor="middle" class="axisLabel">2</text>
+<text x="962" y="772" text-anchor="middle" class="axisLabel">3</text>
+<text x="1152" y="772" text-anchor="middle" class="axisLabel">4</text>
+<text x="1342" y="772" text-anchor="middle" class="axisLabel">5 ms</text>
+<rect x="392" y="284" width="969" height="26" rx="4" class="mlp" data-bounds="strict"/>
+<rect x="392" y="324" width="428" height="26" rx="4" class="product" data-bounds="strict"/>
+<rect x="392" y="364" width="42" height="26" rx="4" class="resample" data-bounds="strict"/>
+<rect x="392" y="454" width="296" height="26" rx="4" class="mlp" data-bounds="strict"/>
+<rect x="392" y="494" width="150" height="26" rx="4" class="product" data-bounds="strict"/>
+<rect x="392" y="534" width="15" height="26" rx="4" class="resample" data-bounds="strict"/>
+<rect x="392" y="624" width="171" height="26" rx="4" class="mlp" data-bounds="strict"/>
+<rect x="392" y="664" width="93" height="26" rx="4" class="product" data-bounds="strict"/>
+<rect x="392" y="704" width="11" height="26" rx="4" class="resample" data-bounds="strict"/>
+<text x="72" y="307" class="platform" data-bounds="strict">PlayStation 4 Pro</text>
+<text x="72" y="477" class="platform" data-bounds="strict">PlayStation 5</text>
+<text x="72" y="647" class="platform" data-bounds="strict">RTX 3090</text>
+<text x="1377" y="305" class="value" data-bounds="strict">5.10 ms</text>
+<text x="836" y="345" class="value" data-bounds="strict">2.25 ms</text>
+<text x="450" y="385" class="value" data-bounds="strict">0.22 ms</text>
+<text x="704" y="475" class="value" data-bounds="strict">1.56 ms</text>
+<text x="558" y="515" class="value" data-bounds="strict">0.79 ms</text>
+<text x="423" y="555" class="value" data-bounds="strict">0.08 ms</text>
+<text x="579" y="645" class="value" data-bounds="strict">0.90 ms</text>
+<text x="501" y="685" class="value" data-bounds="strict">0.49 ms</text>
+<text x="419" y="725" class="value" data-bounds="strict">0.06 ms</text>
+<rect x="72" y="190" width="18" height="18" rx="3" class="mlp"/>
+<text x="102" y="205" class="small">MLP per-pixel / 1080p</text>
+<rect x="394" y="190" width="18" height="18" rx="3" class="product"/>
+<text x="424" y="205" class="small">Product Field per-pixel / 1080p</text>
+<rect x="792" y="190" width="18" height="18" rx="3" class="resample"/>
+<text x="822" y="205" class="small">MLP resampled（Source表の×64測定）</text>
+<text x="72" y="58" class="eyebrow">BAR CHART / GPU TIME</text>
+<text x="72" y="108" class="title" data-bounds="strict">Per-pixelを速くするより、評価回数を減らす</text>
+<text x="72" y="156" class="sub" data-bounds="strict">Product Fieldはper-pixel costを下げるが、Shipping構成はMLPを3D textureへresampleしてlookup回数を制限する</text>
+<text x="72" y="824" class="small" data-bounds="strict">Conditions: per-pixel = 1080p。Resampled列は原資料が測定可能にするためworkloadを×64した値。</text>
+<text x="72" y="850" class="small" data-bounds="strict">Source: slides 81, 88–90 • 原資料の技術内容を基に日本語で再構成 • Zero baseline / exact value labels</text>
 </svg>
