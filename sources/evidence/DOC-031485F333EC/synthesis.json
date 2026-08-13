@@ -1,0 +1,1 @@
+{"schemaVersion":"1.0.0","documentId":"DOC-031485F333EC","documentThesis":"「CODE VEIN II — バイクのリアルな物理表現と手触り設計」の原資料から、再利用価値の高い設計・実装・運用上の知見をSource Evidenceに基づいて整理する。","majorTopics":["バイクのリアルな物理表現と","バイク物理における３つの課題","実際の処理を見る","カーブが安定しない","物理を扱う上でのルール","ドリフトの実装","アクセルターンの実装"],"relationships":[],"openQuestions":[],"contradictions":[],"outlineRevision":1}
