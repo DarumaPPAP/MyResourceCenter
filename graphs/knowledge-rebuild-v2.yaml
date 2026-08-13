@@ -93,7 +93,7 @@ nodes:
   global_verify:
     depends_on: integration
     commands:
-      - python tools/validate_rebuild_contract.py --mode final
+      - python scripts/check_rebuild_contract.py --mode final
       - python tools/validate_representation_decisions.py
       - python tools/check_knowledge_figure_overflow.py
       - python tools/validate_library.py
