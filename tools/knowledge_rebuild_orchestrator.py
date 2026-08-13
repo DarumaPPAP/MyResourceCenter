@@ -40,11 +40,12 @@ def load_backlog() -> list[dict]:
     for group, path in BACKLOGS:
         for row in read_json(path):
             index += 1
+            markdown_path = row["path"]
             rows.append({
                 "queueId": f"KR-{index:03d}",
                 "group": group,
-                "path": row["path"],
-                "file": row["file"],
+                "path": markdown_path,
+                "file": row.get("file") or Path(markdown_path).name,
                 "original": row.get("original"),
                 "sourceFormat": row.get("sourceFormat"),
             })
