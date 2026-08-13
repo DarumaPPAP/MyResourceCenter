@@ -43,7 +43,7 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 
 | Batch | Backlog | 対象 | 資料数 | 工数 | Status | 完了 | Figure数 | Notes |
 |---|---|---|---:|---:|---|---:|---:|---|
-| B01 | Legacy | 01-03 | 3 | 21 | TODO | 0/3 | TBD | 次回開始位置 |
+| B01 | Legacy | 01-03 | 3 | 21 | DONE | 3/3 | 13 | 3 Human Knowledge Notes / Validator passed |
 | B02 | Legacy | 04-06 | 3 | 21 | TODO | 0/3 | TBD | |
 | B03 | Legacy | 07-09 | 3 | 21 | TODO | 0/3 | TBD | |
 | B04 | Legacy | 10-12 | 3 | 21 | TODO | 0/3 | TBD | |

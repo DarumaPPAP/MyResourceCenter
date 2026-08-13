@@ -1,1 +1,99 @@
-[]
+[
+  {
+    "file": "AVBOIT_SIG2025_MDROBOT-final.md",
+    "path": "sources/markdown/AVBOIT_SIG2025_MDROBOT-final.md",
+    "title": "Adaptive Voxel-Based Order Independent Transparency（AVBOIT）",
+    "original": "AVBOIT_SIG2025_MDROBOT-final.pdf",
+    "sourceFormat": "PDF",
+    "level": "algorithm / implementation",
+    "engine": "General",
+    "tags": [
+      "Transparency",
+      "OIT",
+      "AVBOIT",
+      "Voxel",
+      "Blending"
+    ],
+    "imageCount": 3,
+    "images": [
+      "sources/markdown/images/avboit__049_ja.svg",
+      "sources/markdown/images/avboit__061_ja.svg",
+      "sources/markdown/images/avboit__100_ja.svg"
+    ],
+    "localizedImageCount": 3,
+    "sourceImages": [
+      "sources/markdown/images/avboit__049.webp",
+      "sources/markdown/images/avboit__061.webp",
+      "sources/markdown/images/avboit__100.webp"
+    ],
+    "sourceImageCount": 3
+  },
+  {
+    "file": "AdavanceRealtimeRendering_NanoMesh0810.md",
+    "path": "sources/markdown/AdavanceRealtimeRendering_NanoMesh0810.md",
+    "title": "モバイル向け Seamless Rendering / Adaptive NanoMesh",
+    "original": "AdavanceRealtimeRendering_NanoMesh0810.pdf",
+    "sourceFormat": "PDF",
+    "level": "algorithm / implementation",
+    "engine": "Mobile rendering",
+    "tags": [
+      "NanoMesh",
+      "Mobile",
+      "ClusterRendering",
+      "LOD",
+      "GPUDriven",
+      "Geometry"
+    ],
+    "imageCount": 7,
+    "images": [
+      "sources/markdown/images/nanomesh__cluster_visibility_overview_ja.svg",
+      "sources/markdown/images/nanomesh__render_pipeline_ja.svg",
+      "sources/markdown/images/nanomesh__skinned_mesh_main_bone_space_ja.svg",
+      "sources/markdown/images/nanomesh__gi_lightmap_vs_dynamic_ja.svg",
+      "sources/markdown/images/nanomesh__hierarchical_voxel_brick_gi_ja.svg",
+      "sources/markdown/images/nanomesh__shadow_coarse_cluster_comparison_ja.svg",
+      "sources/markdown/images/nanomesh__mobile_performance_ja.svg"
+    ],
+    "localizedImageCount": 7,
+    "sourceImages": [
+      "sources/markdown/images/nanomesh__cluster_visibility_overview.webp",
+      "sources/markdown/images/nanomesh__render_pipeline.webp",
+      "sources/markdown/images/nanomesh__skinned_mesh_main_bone_space.webp",
+      "sources/markdown/images/nanomesh__gi_lightmap_vs_dynamic.webp",
+      "sources/markdown/images/nanomesh__hierarchical_voxel_brick_gi.webp",
+      "sources/markdown/images/nanomesh__shadow_coarse_cluster_comparison.webp",
+      "sources/markdown/images/nanomesh__mobile_fps_graph.webp"
+    ],
+    "sourceImageCount": 7
+  },
+  {
+    "file": "Advances 2025 - Raytracing the world of Assassin’s Creed Shadows.md",
+    "path": "sources/markdown/Advances 2025 - Raytracing the world of Assassin’s Creed Shadows.md",
+    "title": "Ray Tracing the World of Assassin’s Creed Shadows",
+    "original": "Advances 2025 - Raytracing the world of Assassin's Creed Shadows.pdf",
+    "sourceFormat": "PDF",
+    "level": "production / implementation",
+    "engine": "Anvil / Assassin’s Creed Shadows",
+    "tags": [
+      "RayTracing",
+      "RTGI",
+      "GPUDriven",
+      "SceneDescription",
+      "PlatformScalability",
+      "Ubisoft"
+    ],
+    "imageCount": 3,
+    "images": [
+      "sources/markdown/images/ac_shadows__028_ja.svg",
+      "sources/markdown/images/ac_shadows__037_ja.svg",
+      "sources/markdown/images/ac_shadows__129_ja.svg"
+    ],
+    "localizedImageCount": 3,
+    "sourceImages": [
+      "sources/markdown/images/ac_shadows__028.webp",
+      "sources/markdown/images/ac_shadows__037.webp",
+      "sources/markdown/images/ac_shadows__129.webp"
+    ],
+    "sourceImageCount": 3
+  }
+]
