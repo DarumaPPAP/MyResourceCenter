@@ -1,0 +1,120 @@
+schema_version: "1.0"
+graph_id: knowledge-rebuild-v2-all
+mode: graph_loop
+
+goal:
+  total_documents: 82
+  golden_reference:
+    branch: knowledge/rebuild-b01-legacy-001-003
+    commit: 855f2fc966f8654a9a6b022a67f8ef184935f0e5
+    documents: 3
+  backlog_sources:
+    - catalog/rebuild-backlog-legacy.json
+    - catalog/rebuild-backlog-cedec2026.json
+
+execution:
+  max_parallel_documents: 3
+  max_maker_attempts_per_document: 2
+  max_identical_failure_repetitions: 1
+  source_failure_policy: blocked
+  ci_authority: supplemental_non_blocking
+  primary_validation: local_repository
+
+artifact_ownership:
+  document_worker:
+    - sources/markdown/<document>.md
+    - sources/evidence/<DOC-ID>/**
+    - sources/markdown/images/<document-owned-figures>
+  integration_single_writer:
+    - catalog/documents.json
+    - catalog/meta.json
+    - docs/KNOWLEDGE_REBUILD_WORKLOG.md
+    - generated search/evidence indexes
+  protected:
+    - .github/workflows/**
+    - validator thresholds
+    - unrelated documents
+
+nodes:
+  prepare:
+    action: initialize_queue
+    validator:
+      - backlog_count_is_82
+      - backlog_paths_unique
+      - golden_reference_available
+
+  document_pipeline:
+    fan_out: 82
+    concurrency: 3
+    stages:
+      - id: SRC
+        action: acquire_and_verify_source
+        output: source_verified
+        failure: BLOCKED_SOURCE
+      - id: EVD
+        action: extract_evidence
+        output: evidence_ledger
+      - id: KCL
+        action: build_knowledge_clusters
+        output: synthesis
+      - id: REP
+        action: decide_representation
+        output: representation.json
+      - id: FIG
+        action: generate_required_figures
+        condition: visualRequired == true
+        output: figure_artifacts
+      - id: NOTE
+        action: write_human_knowledge_note_v2
+        output: markdown
+      - id: VERIFY
+        action: independent_verify
+        maker_may_not_approve_self: true
+        verdicts:
+          - APPROVE
+          - REJECT
+          - BLOCKED_SOURCE
+      - id: VALIDATE
+        action: local_validation
+        commands:
+          - python tools/validate_representation_decisions.py
+          - python tools/check_knowledge_figure_overflow.py
+          - python tools/validate_library.py
+
+  integration:
+    depends_on: all_document_pipeline_APPROVE
+    single_writer: true
+    actions:
+      - rebuild_catalog_documents
+      - rebuild_catalog_meta
+      - regenerate_indexes
+      - update_worklog_from_state
+
+  global_verify:
+    depends_on: integration
+    commands:
+      - python tools/validate_rebuild_contract.py --mode final
+      - python tools/validate_representation_decisions.py
+      - python tools/check_knowledge_figure_overflow.py
+      - python tools/validate_library.py
+      - python tools/test_knowledge_retrieval.py
+
+acceptance:
+  backlog_documents: 82
+  catalog_documents: 82
+  v2_marker_missing: 0
+  source_scope_missing: 0
+  coverage_status_missing: 0
+  failed_units: 0
+  critical_evidence_not_integrated: 0
+  critical_evidence_without_representation: 0
+  unresolved_visuals: 0
+  figure_overflow_errors: 0
+  local_validator_errors: 0
+
+human_gate:
+  required_for:
+    - merge
+    - validator_rule_relaxation
+    - source_substitution_that_changes_provenance
+    - destructive_source_or_evidence_deletion
