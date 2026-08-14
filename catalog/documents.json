@@ -345,5 +345,45 @@
     "localizedImageCount": 3,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "large_scale_cbt_slides_siggraph_advances_2024.md",
+    "path": "sources/markdown/large_scale_cbt_slides_siggraph_advances_2024.md",
+    "title": "Concurrent Binary Trees V2 — Large-Scale Game Components",
+    "original": "large_scale_cbt_slides_siggraph_advances_2024.pdf",
+    "sourceFormat": "PDF",
+    "level": "algorithm / implementation",
+    "engine": "General / research-to-production",
+    "tags": ["CBT", "AdaptiveMesh", "GPUDriven", "LOD", "Terrain", "Tessellation", "MemoryPool"],
+    "imageCount": 4,
+    "images": [
+      "sources/markdown/images/cbt__033_ja.svg",
+      "sources/markdown/images/cbt__041_ja.svg",
+      "sources/markdown/images/cbt__056_ja.svg",
+      "sources/markdown/images/cbt__update_pipeline_ja.svg"
+    ],
+    "localizedImageCount": 4,
+    "sourceImages": [],
+    "sourceImageCount": 0
+  },
+  {
+    "file": "s2025_stb_lighting_v1.1.md",
+    "path": "sources/markdown/s2025_stb_lighting_v1.1.md",
+    "title": "Stochastic Tile-Based Lighting — HypeHype Mobile Lighting",
+    "original": "s2025_stb_lighting_v1.1.pptx",
+    "sourceFormat": "PPTX",
+    "level": "production / algorithm",
+    "engine": "HypeHype",
+    "tags": ["Lighting", "MobileGPU", "TileBasedRendering", "StochasticSampling", "SRS", "Shadow", "TAA", "HypeHype"],
+    "imageCount": 4,
+    "images": [
+      "sources/markdown/images/stb__overview_reconstructed_ja.svg",
+      "sources/markdown/images/stb__tile_sampling_reconstructed_ja.svg",
+      "sources/markdown/images/stb__shadow_lighting_pipeline_ja.svg",
+      "sources/markdown/images/stb__performance_reconstructed_ja.svg"
+    ],
+    "localizedImageCount": 4,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]

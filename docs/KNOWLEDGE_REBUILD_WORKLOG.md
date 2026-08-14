@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **16 / 82 DONE**。  
-> Remaining unfinished: **66 / 82**。
+> Current verified completion: **18 / 82 DONE**。  
+> Remaining unfinished: **64 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **16件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **18件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -113,6 +113,33 @@ Legacy 16はGoogle Drive原本PPTX `1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz` の本文
 
 Legacy 16を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-14 Legacy 17 — Concurrent Binary Trees V2
+
+Legacy 17はGoogle Drive原本PDF `1ra0PbNCNcUl7xj2NKkwrQwbzN4BnzRrV` とDrive上のSource-derived Note `1qqf7WCGXMPlv6YAzVfOgW2VnPpGsG1NV`を突合し、Human Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-D992E586A541`。旧6 Unitを再レビューし、Scale boundary / CBT Memory Pool / Crack-free Bisection / Compact Tree / Memory Booking / Parallel Update / Single Representation boundary / Performance & Footprintを8 Evidenceへ拡張した。
+- Source ContributionはData GenerationではなくTriangulation / Rendering側に限定し、Planet-scaleでFull-resolution GeometryをMaterializeできないことを出発点として明記した。
+- CBTを`Bitfield + Sum-Reduction Tree`のSparse GPU Memory Poolとして整理し、Root active count、n-th active/inactive search、Allocation / Deallocationを本文へ厚めに残した。
+- Bisector / heapID / Neighbor propagationをTopology correctnessとして扱い、Split数だけでなくPropagationに必要なWorst-case capacityをMemory Bookingする理由を分離した。
+- 128K CBTをAtomic / Thread / Virtual / Raw Bitfieldへ分けるCompact representationと、Groupshared約3KBというSource例を条件付きで保持した。
+- 新Visual policyに従い、既存3 Figureに加えて`cbt__update_pipeline_ja.svg`を新規生成。Classify → Book → Split/Merge → Propagation → Bit Update → Reductionの同期境界を可視化した。
+- PS5-level / Full HD `250+ FPS`、128K pool約7MB等はReference Caseとして保持し、一般性能へ拡張しない。
+
+Legacy 17を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-14 Legacy 18 — Stochastic Tile-Based Lighting
+
+Legacy 18はGoogle Drive原本PPTX `1rpyyQc8HvaX5lStFa-YefposJjGO4xU0` と、Driveに保持されたSource-derived full note `1SXhQl4XxSkGEgc85UbGcQCFaOpoOymfy`を突合してHuman Knowledge Note V2を再作成した。原PPTXは約111.4 MBでHeavy候補のため、Legacy 19（約404.8 MB）と同一Execution Windowへ無理に含めなかった。
+
+- Evidence Workspace: `DOC-4E3F45D3C46F`。旧5 UnitのEvidenceを、UGC / Mobile constraint、Tiled Deferred / ReSTIR failure、Big Tile、Small Tile、Deferred Shadow、TAA、Performance、Mobile Data Layoutの8 Evidenceへ拡張した。
+- 128×128 Big Tile / 16 unique candidates → Small Tile 1〜4 lightsという2-stage SRSを中核として、Scene Light countからFinal Lighting sample countを切り離すDecision Trailを保持した。
+- Small-Tile PDFはShadow / BRDF / Materialを粗く評価し、Lambert + Blinn-Phong approximation、Positive offsetによるBias緩和など、Noise / Bias trade-offも本文から落とさない。
+- ShadowをFinal Lightingから分離し、1 evaluation / 2×2 quad、8-bit shadow term、Persistent 16bpp atlas等を独立Knowledgeとして整理した。
+- 新Visual policyに従い、既存Overview / Sampling / Performanceの3 Figureに加え`stb__shadow_lighting_pipeline_ja.svg`を生成。Small-Tile Sample → Deferred Shadow → Lighting → TAAのData Flowを追加した。
+- Device performance値はAdreno 610 / 830 / RTX 4070 laptop等のSource test caseとして条件付きで保持し、Universal budgetへ一般化しない。
+
+Legacy 18を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -147,7 +174,7 @@ Legacy 16を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **112 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **126 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -160,8 +187,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B03 | Legacy | 07-09 | 3 | 21 | DONE | 3/3 | 18 | 07 Smolder / 08 GIBS / 09 学園アイドルマスター。09はDrive Primary Sourceで再QA後にDONEへ昇格 |
 | B04 | Legacy | 10-12 | 3 | 21 | DONE | 3/3 | 18 | 10 Serac / 11 Frostbite Volumetrics PDF / 12 Frostbite Volumetrics PPTX Speaker Notes。全てPrimary Source再確認済み |
 | B05 | Legacy | 13-15 | 3 | 21 | DONE | 3/3 | 10 | 13 ORCA / 14 Hemispherical Lighting / 15 FAST AS HELL idTech 8 GI。全てPrimary Source再確認済み |
-| B06 | Legacy | 16-18 | 3 | 21 | ACTIVE | 1/3 | 3 | 16 Strand Hair = Primary Source再確認後DONE。17 Concurrent Binary Trees V2が次 |
-| B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | |
+| B06 | Legacy | 16-18 | 3 | 21 | DONE | 3/3 | 11 | 16 Strand Hair / 17 CBT-V2 / 18 STB Lighting。17-18は新Visual policy適用後にDONE |
+| B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | 19 ReSTIR / Hybrid SSS（約404.8 MB PPTX）が次。Extreme候補のためExecution Windowは縮小検討 |
 | B08 | Legacy | 22-24 | 3 | 21 | TODO | 0/3 | TBD | |
 | B09 | Legacy | 25-27 | 3 | 21 | TODO | 0/3 | TBD | |
 | B10 | Legacy | 28 | 1 | 7 | TODO | 0/1 | TBD | |
@@ -187,8 +214,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **16 / 82 DONE**, **66未完了**
+- Current: **18 / 82 DONE**, **64未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B06 / Legacy 17 — Concurrent Binary Trees V2**
+- 次回開始位置: **B07 / Legacy 19 — ReSTIR / Hybrid SSS**
