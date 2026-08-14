@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **18 / 82 DONE**。  
-> Remaining unfinished: **64 / 82**。
+> Current verified completion: **19 / 82 DONE**。  
+> Remaining unfinished: **63 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **18件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **19件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -140,6 +140,22 @@ Legacy 18はGoogle Drive原本PPTX `1rpyyQc8HvaX5lStFa-YefposJjGO4xU0` と、Dri
 
 Legacy 18を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-14 Legacy 19 — Real-Time SSS / Hybrid ReSTIR Path Tracing + Diffusion
+
+Legacy 19はGoogle Drive原本PPTX `1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs` の本文・Speaker Notesと、Drive上のSource-derived Note `1ugqNXir409xzNmocjsRyEGx9Pg1Yl3Gp`を突合してHuman Knowledge Note V2を再作成した。原PPTXは約404.8 MBのExtreme候補だったため、このExecution WindowはLegacy 19単独へ縮小した。
+
+- Evidence Workspace: `DOC-E5027A739171`。旧5 Evidenceを、Diffusion Geometry Failure / Hybrid Scatter-order Decomposition / Truncated Single-scatter Sampling / Double-count Failure / Multiple-only Diffusion / Geometry-aware Blend / ReSTIR Transmission Direction / Performance / Layered-material Limitationの9 Evidenceへ拡張した。
+- Diffusion ProfileのSemi-infinite / Flat assumptionと、Thin / Curved Geometry・大きなMean Free PathでのFailureを出発点として整理した。
+- Zero / Single ScatterはRay-based、Higher-order Multiple ScatterはDiffusionという役割分担を明示し、Random Walk全部をRealtime化するのではなく誤差が目立つOrderへRay Budgetを集中する設計として記述した。
+- Entry後にBoundary distanceを取得してExponential samplingを`[0,d0]`へRenormalizeするSingle-scattering Routineを独立Cluster化した。
+- Explicit Single + Full BurleyでSingle ScatterをDouble CountするFailureを保持し、`Multiple-only = Full Burley - Single Profile`というEnergy Accountingへ分離した。
+- ReSTIRはMany-lightそのものではなくTransmission Direction Samplingへ適用。Boundary TermをRIS targetにし、Temporal reuse + screen-space 3×3 Spatial reuse、Source上1 boundary-term sample / 1 extra ray per frameという条件を保持した。
+- PerformanceはRTX 5090 / 1080p / DLAA / 13.74M triangles / kernel 2.38 ms / SSS vertex 4 ray casts / 2 shadow raysというSource SceneのReference Caseとして保持し、Universal Budgetへ一般化しない。
+- 新Visual policyを強く適用し、既存3 Figureに加えて`sss__single_scatter_routine_ja.svg`、`sss__multiple_only_profile_ja.svg`、`sss__geometry_heuristic_ja.svg`の3 Figureを新規生成。本文量は削減せず、Process / Energy Accounting / Decision Flowを補助した。
+- Hybrid化後もDiffuse Transmission + Specular Reflection等のLayered MaterialではDiffusion由来のColor mismatchが残るため、Ground Truth同等とは扱わない。
+
+Legacy 19を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -174,7 +190,7 @@ Legacy 18を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **126 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **133 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -188,7 +204,7 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B04 | Legacy | 10-12 | 3 | 21 | DONE | 3/3 | 18 | 10 Serac / 11 Frostbite Volumetrics PDF / 12 Frostbite Volumetrics PPTX Speaker Notes。全てPrimary Source再確認済み |
 | B05 | Legacy | 13-15 | 3 | 21 | DONE | 3/3 | 10 | 13 ORCA / 14 Hemispherical Lighting / 15 FAST AS HELL idTech 8 GI。全てPrimary Source再確認済み |
 | B06 | Legacy | 16-18 | 3 | 21 | DONE | 3/3 | 11 | 16 Strand Hair / 17 CBT-V2 / 18 STB Lighting。17-18は新Visual policy適用後にDONE |
-| B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | 19 ReSTIR / Hybrid SSS（約404.8 MB PPTX）が次。Extreme候補のためExecution Windowは縮小検討 |
+| B07 | Legacy | 19-21 | 3 | 21 | ACTIVE | 1/3 | 6 | 19 Hybrid ReSTIR SSS = Extreme Sourceを単独Execution WindowでDONE。20 コードレビュー支援ツール開発が次 |
 | B08 | Legacy | 22-24 | 3 | 21 | TODO | 0/3 | TBD | |
 | B09 | Legacy | 25-27 | 3 | 21 | TODO | 0/3 | TBD | |
 | B10 | Legacy | 28 | 1 | 7 | TODO | 0/1 | TBD | |
@@ -214,8 +230,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **18 / 82 DONE**, **64未完了**
+- Current: **19 / 82 DONE**, **63未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B07 / Legacy 19 — ReSTIR / Hybrid SSS**
+- 次回開始位置: **B07 / Legacy 20 — コードレビュー支援ツール開発から学ぶ**
