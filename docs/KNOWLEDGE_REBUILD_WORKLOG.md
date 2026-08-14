@@ -1,8 +1,10 @@
 # Knowledge Rebuild Master Worklog
 
-> Baseline: 2026-08-13  
+> Baseline reset: 2026-08-13  
+> Recovery reconciliation: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Reset state: **0 / 82 DONE**。旧Human Note本文は品質基準から除外し、Source / Original / Evidence / Skillsを正本として再構築する。
+> Current verified completion: **8 / 82 DONE**。  
+> Recovery-only WIP: **3件（Legacy 09-11）** が`main`に存在するが、停止したAgent実行でVerifier / QAが閉じていないため`DONE`へ昇格しない。
 
 ## 正本とBacklog
 
@@ -10,6 +12,17 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **8件のみ**を登録する。Recovered WIPは本文を保持してもCatalogへPublishしない。
+
+## 2026-08-14 Recovery reconciliation
+
+手動Recoveryで11件のMarkdown本文・関連Figureが`main`へ戻ったため、Repository stateを次のように整理した。
+
+- **DONE 8件**: Legacy 01-08。Catalog / Metaへ再登録する。
+- **Recovered WIP 3件**: Legacy 09（学園アイドルマスター）、Legacy 10（Serac）、Legacy 11（Frostbite Volumetrics）。成果物は失わないが、停止時点でVerifier / QA完了を確認できないため未Publish扱い。
+- Visibility VRS / GIBS / Frostbite VolumetricsのRepresentation Decisionが旧Figure pathを指していたため、現在のMarkdownで実際に使用するArtifactへ整合させた。
+- CEDEC 2026 54件は今回のRecovery対象外。`catalog/documents-cedec2026.json`は未Publishのまま維持する。
+- 2026-08-14の手動`main` Pushで起動したGitHub ActionsはRunnerがStepを開始する前に終了しており、Repository Validationの合否として扱わない。
 
 ## 運用ルール
 
@@ -22,6 +35,7 @@
 - Sourceを十分に取得できない場合は`BLOCKED`。一般論・推測で埋めて完成扱いにしない。
 - `strengthen-markdown`のAnti-summary条件に抵触する短文・数個の箇条書き資料はPublishしない。
 - Markdown完成後にCatalogへ再登録し、Validationまで通して1資料完了とする。
+- **Recovered / WIP / mainに存在する**ことと**DONE / Published**を同義にしない。
 
 ## 1資料あたりの7 Gate
 
@@ -35,7 +49,8 @@
 | NOTE | Human Knowledge Note V2を作成 |
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
-**工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。時間見積ではなく、抜け漏れ防止用の作業単位として使う。
+**工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
+現時点でDONEとして閉じた工数は **56 / 574 Gate Units**。WIPの途中Gateは完了数へ加算しない。
 
 ## Batch Progress
 
@@ -43,10 +58,10 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 
 | Batch | Backlog | 対象 | 資料数 | 工数 | Status | 完了 | Figure数 | Notes |
 |---|---|---|---:|---:|---|---:|---:|---|
-| B01 | Legacy | 01-03 | 3 | 21 | TODO | 0/3 | TBD | 次回開始位置 |
-| B02 | Legacy | 04-06 | 3 | 21 | TODO | 0/3 | TBD | |
-| B03 | Legacy | 07-09 | 3 | 21 | TODO | 0/3 | TBD | |
-| B04 | Legacy | 10-12 | 3 | 21 | TODO | 0/3 | TBD | |
+| B01 | Legacy | 01-03 | 3 | 21 | DONE | 3/3 | 13 | Recovery後もDONEを維持 |
+| B02 | Legacy | 04-06 | 3 | 21 | DONE | 3/3 | 13 | Caldera / Neural LightGrid / Visibility VRS。現行Figure構成へ再整合 |
+| B03 | Legacy | 07-09 | 3 | 21 | ACTIVE | 2/3 | 11 | 07 Smolder / 08 GIBS = DONE。09 学園アイドルマスター = Recovered WIP、Verifier / QA再開が次 |
+| B04 | Legacy | 10-12 | 3 | 21 | TODO | 0/3 | 0 | 10 Serac / 11 Frostbite VolumetricsはRecovered WIPとして本文保持。12未着手 |
 | B05 | Legacy | 13-15 | 3 | 21 | TODO | 0/3 | TBD | |
 | B06 | Legacy | 16-18 | 3 | 21 | TODO | 0/3 | TBD | |
 | B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -75,6 +90,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
+- Current: **8 / 82 DONE**, **3 Recovered WIP**, **71未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
-- 次回開始位置: **B01**
+- Recovered WIPはVerifier / QAを再開し、Catalog登録・Validator完了後にのみ`DONE`へ移す。
+- 次回開始位置: **B03 / Legacy 09（学園アイドルマスター）**
