@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Constraint topology -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.ey{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:18px;fill:#a8b0bd}.h{font-size:22px;font-weight:700}.body{font-size:16px;fill:#c4cad3}.small{font-size:14px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.struct{stroke:#ff8a3d;stroke-width:5}.shear{stroke:#67a7ff;stroke-width:4}.bend{stroke:#a8b0bd;stroke-width:3;stroke-dasharray:10 8}</style>
+<text x="72" y="54" class="ey">CONSTRAINT TOPOLOGY</text><text x="72" y="102" class="title">PBD Cloth — 3種類のConstraintで布の形を作る</text><text x="72" y="150" class="sub">Vertexを直接「布らしく」するのではなく、Vertex Pairの距離Constraintを組み合わせる</text>
+<g transform="translate(250 250)">
+<g fill="#f4f6f8">
+<circle cx="0" cy="0" r="10"/><circle cx="180" cy="0" r="10"/><circle cx="360" cy="0" r="10"/><circle cx="540" cy="0" r="10"/>
+<circle cx="0" cy="160" r="10"/><circle cx="180" cy="160" r="10"/><circle cx="360" cy="160" r="10"/><circle cx="540" cy="160" r="10"/>
+<circle cx="0" cy="320" r="10"/><circle cx="180" cy="320" r="10"/><circle cx="360" cy="320" r="10"/><circle cx="540" cy="320" r="10"/>
+</g>
+<g class="struct"><path d="M0 0H540M0 160H540M0 320H540M0 0V320M180 0V320M360 0V320M540 0V320"/></g>
+<g class="shear"><path d="M0 0L180 160M180 0L0 160M180 0L360 160M360 0L180 160M360 0L540 160M540 0L360 160M0 160L180 320M180 160L0 320M180 160L360 320M360 160L180 320M360 160L540 320M540 160L360 320"/></g>
+<g class="bend"><path d="M0 0H360M180 0H540M0 160H360M180 160H540M0 320H360M180 320H540"/></g>
+</g>
+<rect x="950" y="250" width="500" height="360" rx="10" class="node"/><line x1="1000" y1="320" x2="1090" y2="320" class="struct"/><text x="1130" y="327" class="h">Structure</text><text x="1130" y="360" class="body">縦横距離 / 骨格</text><line x1="1000" y1="425" x2="1090" y2="425" class="shear"/><text x="1130" y="432" class="h">Shear</text><text x="1130" y="465" class="body">斜め距離 / 剪断</text><line x1="1000" y1="530" x2="1090" y2="530" class="bend"/><text x="1130" y="537" class="h">Bending</text><text x="1130" y="570" class="body">1つ飛ばし / 曲げ</text>
+<rect x="280" y="690" width="1040" height="100" rx="8" class="node"/><text x="800" y="730" text-anchor="middle" class="body">UV格子をSetup Dataとして利用し、上下左右と斜め関係を明示してConstraintを構築</text><text x="800" y="762" text-anchor="middle" class="small">Source explanation simplified for topology understanding; exact solver stiffness is not inferred.</text>
+</svg>

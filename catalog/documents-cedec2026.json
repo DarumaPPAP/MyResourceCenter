@@ -1,5 +1,9 @@
 [
   {"resourceId":"RES-20260812-001","path":"sources/markdown/CEDEC2026_001_続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術.md","coverageStatus":"complete"},
   {"resourceId":"RES-20260812-002","path":"sources/markdown/CEDEC2026_002_Wwise_Acoustics_(JPN).md","coverageStatus":"complete"},
-  {"resourceId":"RES-20260812-003","path":"sources/markdown/CEDEC2026_003_REALITY-asset-flow.md","coverageStatus":"complete"}
+  {"resourceId":"RES-20260812-003","path":"sources/markdown/CEDEC2026_003_REALITY-asset-flow.md","coverageStatus":"complete"},
+  {"resourceId":"RES-20260812-004","path":"sources/markdown/CEDEC2026_004_02_CEDEC_音のXR体験_大規模イマーシブシステム構築紹介.md","coverageStatus":"complete"},
+  {"resourceId":"RES-20260812-005","path":"sources/markdown/CEDEC2026_005_CEDEC_Forza_Horizon_6_copy.md","coverageStatus":"complete"},
+  {"resourceId":"RES-20260812-006","path":"sources/markdown/CEDEC2026_006_01_CEDEC_音のXR体験_概要紹介.md","coverageStatus":"complete"},
+  {"resourceId":"RES-20260812-007","path":"sources/markdown/CEDEC2026_007_GPGPU_×_クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践.md","coverageStatus":"complete"}
 ]

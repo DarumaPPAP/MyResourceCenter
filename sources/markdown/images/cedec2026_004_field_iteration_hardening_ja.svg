@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Process -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.ey{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:18px;fill:#a8b0bd}.h{font-size:21px;font-weight:700}.body{font-size:16px;fill:#c4cad3}.small{font-size:14px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker></defs>
+<text x="72" y="54" class="ey">FIELD HARDENING</text><text x="72" y="102" class="title">ANIMA! — 現場FailureをOperation機能へ変換</text><text x="72" y="150" class="sub">最終構成を先に発明するのではなく、観測された問題を順番にSystem要件へする</text>
+<rect x="80" y="275" width="300" height="210" rx="10" class="node"/><text x="110" y="325" class="h">1. Monitor</text><text x="110" y="365" class="body">問題:</text><text x="110" y="395" class="body">Rendererの発音状態が見えない</text><text x="110" y="440" class="small">→ Backstageから再生を観測</text>
+<rect x="450" y="275" width="300" height="210" rx="10" class="node"/><text x="480" y="325" class="h">2. Video Sync</text><text x="480" y="365" class="body">問題:</text><text x="480" y="395" class="body">実映像なしではTimingを取れない</text><text x="480" y="440" class="small">→ disguise制御 / SMPTE</text>
+<rect x="820" y="275" width="300" height="210" rx="10" class="node"/><text x="850" y="325" class="h">3. Updater</text><text x="850" y="365" class="body">問題:</text><text x="850" y="395" class="body">複数Systemの更新が重い</text><text x="850" y="440" class="small">→ PC / Renderer更新を集約</text>
+<rect x="1190" y="275" width="300" height="210" rx="10" class="focal"/><text x="1220" y="325" class="h">4. Watchdog</text><text x="1220" y="365" class="body">問題:</text><text x="1220" y="395" class="body">長時間運用の停止Risk</text><text x="1220" y="440" class="small">→ 稼働監視 / 復旧性</text>
+<path d="M380 380H442" class="edge" marker-end="url(#a)"/><path d="M750 380H812" class="edge" marker-end="url(#a)"/><path d="M1120 380H1182" class="edge" marker-end="url(#a)"/>
+<rect x="250" y="620" width="1100" height="120" rx="10" class="node"/><text x="800" y="665" text-anchor="middle" class="h">Production Pattern</text><text x="800" y="705" text-anchor="middle" class="body">Observe Failure → Narrow Tool / Controlを追加 → 現場で再検証 → 次のFailureを拾う</text>
+<text x="72" y="850" class="small">Source: ANIMA! environment evolution. 各機能はこの案件の構成であり、LBE一般の必須Componentではない。</text>
+</svg>

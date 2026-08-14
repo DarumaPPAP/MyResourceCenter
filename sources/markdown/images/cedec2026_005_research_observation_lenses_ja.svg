@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Matrix / Observation Lenses -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.ey{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:18px;fill:#a8b0bd}.h{font-size:21px;font-weight:700}.body{font-size:16px;fill:#c4cad3}.small{font-size:14px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}</style>
+<text x="72" y="54" class="ey">RESEARCH LENSES</text><text x="72" y="102" class="title">Research Trip — 写真ではなく「生活のTexture」を採る</text><text x="72" y="150" class="sub">Asset Referenceだけでなく、振る舞い・音・交通・季節までProduction Dataとして観察する</text>
+<rect x="90" y="230" width="440" height="210" rx="10" class="node"/><text x="125" y="280" class="h">Street / City</text><text x="125" y="320" class="body">清潔さ / 工事 / Signage / Parking</text><text x="125" y="355" class="body">住宅街 / 商業 / Public Transport</text><text x="125" y="395" class="small">「配置」だけでなく用途・密度を見る</text>
+<rect x="580" y="230" width="440" height="210" rx="10" class="node"/><text x="615" y="280" class="h">Behavior / Respect</text><text x="615" y="320" class="body">列 / 礼儀 / 時間 / 参拝作法</text><text x="615" y="355" class="body">食事 / 清掃 / おもてなし</text><text x="615" y="395" class="small">人がどう使うかを観察</text>
+<rect x="1070" y="230" width="440" height="210" rx="10" class="node"/><text x="1105" y="280" class="h">Car Culture</text><text x="1105" y="320" class="body">PA / SA / Car Meet / Taxi</text><text x="1105" y="355" class="body">Tuning / Cleanliness / Horn</text><text x="1105" y="395" class="small">車種だけでなく場の空気を見る</text>
+<rect x="90" y="500" width="440" height="210" rx="10" class="node"/><text x="125" y="550" class="h">Soundscape</text><text x="125" y="590" class="body">歩行者Noise / Game Center</text><text x="125" y="625" class="body">新幹線 / 店舗Music / 静けさ</text><text x="125" y="665" class="small">Visualだけでは取れないContext</text>
+<rect x="580" y="500" width="440" height="210" rx="10" class="focal"/><text x="615" y="550" class="h">Design Questionへ変換</text><text x="615" y="590" class="body">「何が日本っぽい？」ではなく</text><text x="615" y="625" class="body">「この場の用途・振る舞いは自然か？」</text><text x="615" y="665" class="small">Observation → Review Language</text>
+<rect x="1070" y="500" width="440" height="210" rx="10" class="node"/><text x="1105" y="550" class="h">Food / Season / Nature</text><text x="1105" y="590" class="body">食文化 / 梅雨 / 四季 / 植生</text><text x="1105" y="625" class="body">温泉 / 旅館 / 地形</text><text x="1105" y="665" class="small">Environmentと生活を同時に見る</text>
+<text x="72" y="850" class="small">Research Tripは統計調査ではなく、FH6制作のための現地Observation。一般的な日本社会の断定へ拡張しない。</text>
+</svg>
