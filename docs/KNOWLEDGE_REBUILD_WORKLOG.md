@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **15 / 82 DONE**。  
-> Remaining unfinished: **67 / 82**。
+> Current verified completion: **16 / 82 DONE**。  
+> Remaining unfinished: **66 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **15件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **16件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -95,13 +95,39 @@ Legacy 15はGoogle Drive原本PPTX `1caexXCgoO1zDddHUl8bPsrsr5LNdIYa5` の本文
 
 Legacy 15を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-14 Legacy 16 — Strand-based Hair and Fur in Indiana Jones and the Great Circle
+
+Legacy 16はGoogle Drive原本PPTX `1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz` の本文とSpeaker NotesをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-E10B437D456F`。旧5 Evidence Unitを再レビューし、Production requirement / LOD & workload bounds / Simulation-Skinning-Culling / Software Raster & Visibility Atlas / Wave divergence & cache locality / Shading & self-visibility / Precomputed visibility × LOD failure / Composition & Motion / Shipping performance & memoryの9 Unitへ再構成した。
+- 60 FPS target、Min-spec worst case約2 msというRequirementと、PrototypeのSeries X `8.4 ms Cull+Raster + 2.6 ms Shade+Compose`を別段階として保持した。PrototypeからShippingへの単純speedup ratioへ変換しない。
+- LODはHigh 65k / Low 32k strands per asset、2000 segments / 64×64 tile、全Hair 2 million segmentsというSource上限を条件付きで記録し、一般的な最適値へ昇格しない。
+- Hair segmentがpixelより細いこととAsync Computeへの移行を理由にConservative Software Rasterizerを採用し、Front 3 layers + additive coverage、22-bit segment index + 10-bit model-local depth、64×64 Tile Atlasへ分解した。
+- Loop flattening / Wave専用LDS Pixel Request Stack / screen-space counting sort / strand-natural orderへの再sortを、DivergenceとL2 localityの別問題として整理した。Source例の`<100 µs` sortやRaster shader約2倍も特定条件として保持した。
+- Marschner R/TT/TRTのPer-vertex shadingではSelf-shadowingをCriticalとし、Deep Opacity Maps / Density Volume Raymarch / Stochastic Visibility Probeの不採用理由と、Short / relatively static groomを利用したOffline Software Ray TracingのShipping判断を保持した。
+- Precomputed VisibilityはStrong Windでartifactが出るほか、Continuous Strand LODで削除済みStrandのOcclusionがGhostとして残るFailureを明記した。SourceがFixed-step LODやDynamic Hair最適化を将来課題としている点を隠さない。
+- CompositionはHair ModelごとのCamera-facing Quadを他のBlended GeometryとBack-to-frontに処理し、Front 3 samples + total coverageからMissing Radianceを再構成する。Perfect OITではなくDepth bias / Manual tweakが残る。
+- Async無効時平均shotのSerial TotalはSeries S 2.39 ms / Series X 1.94 ms / PS5 1.95 ms / PS5 Pro 1.64 ms。Async overlapは平均約0.5 msを隠したSource例として保持した。
+- Series S / Low PCのcontent-independent allocation 131 MB、Asset geometry streaming未実装、Dynamic Hairの追加最適化というSourceのMemory / Future Workも保持した。
+- Figureは既存の`hair__pipeline_reconstructed_ja.svg`、`hair__visibility_wave_reconstructed_ja.svg`、`hair__performance_reconstructed_ja.svg`を再QAして採用。3枚とも`knowledge-figure-design` type markerと`full-redesign-v2` markerを保持する。
+
+Legacy 16を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
-- 1回の処理上限は原則 **3資料 / 1 Batch**。巨大資料・画像主体資料は1〜2資料へ縮小してよい。
+- `B01` / `B02` ... の3資料単位は**進捗管理用のTracking Batch**であり、1回の実作業量を3資料へ固定する意味ではない。
+- **Execution Windowは原則4資料を目標**とし、対象がLight〜StandardでSource取得・Visual review・Figure生成・QAを十分維持できる場合のみ5資料まで拡張してよい。
+- 巨大資料、画像主体資料、高密度Speaker Notes、Code / Equationが多い資料、Source取得に制約がある資料、Figure生成量が多い資料では1〜3資料へ縮小する。
+- Complexity triageではraw size / page・slide量 / text layer / Speaker Notes / visual density / Code・Equation / Figure QA量 / Source accessを確認する。`>100 MB`はHeavy候補、`>300 MB`はExtreme候補とするが、sizeだけで機械判定しない。
+- Execution WindowはTracking Batch境界を跨いでよい。ただし**各資料は独立して下記7 Gateをすべて閉じる**。
+- 作業量を増やすためにSource Review / Evidence / Representation Decision / Figure QA / 本文量 / Catalog / Validationを省略・共有・後回しにしない。
+- 5資料を無理に完了させるより、4資料または1〜3資料へ縮小して品質を維持する方を優先する。
 - 1資料を途中で次へ流さず、下記7 Gateを閉じてから`DONE`にする。
 - 旧`evidence.jsonl` / `representation.json`は参考資料であり、再レビューなしに正しいと仮定しない。
 - Figure枚数を先に決めない。`Representation Decision`の結果だけで0枚〜複数枚を決定する。
+- Visual判断は従来より緩め、「図が無いと理解不能」だけでなく「図があるとかなり分かりやすい」主要Clusterも積極的にFigure Candidateとする。
+- Figureを増やしても本文を削らない。Critical / 主要ImportantはSourceが支える範囲で背景・仕組み・採用理由・Trade-off / Failure / Constraintを従来より少し厚めに説明する。
 - `visualRequired: true`なのにFigureが無い場合は`DONE`禁止。
 - Sourceを十分に取得できない場合は`BLOCKED`。一般論・推測で埋めて完成扱いにしない。
 - `strengthen-markdown`のAnti-summary条件に抵触する短文・数個の箇条書き資料はPublishしない。
@@ -121,7 +147,7 @@ Legacy 15を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **105 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **112 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -134,7 +160,7 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B03 | Legacy | 07-09 | 3 | 21 | DONE | 3/3 | 18 | 07 Smolder / 08 GIBS / 09 学園アイドルマスター。09はDrive Primary Sourceで再QA後にDONEへ昇格 |
 | B04 | Legacy | 10-12 | 3 | 21 | DONE | 3/3 | 18 | 10 Serac / 11 Frostbite Volumetrics PDF / 12 Frostbite Volumetrics PPTX Speaker Notes。全てPrimary Source再確認済み |
 | B05 | Legacy | 13-15 | 3 | 21 | DONE | 3/3 | 10 | 13 ORCA / 14 Hemispherical Lighting / 15 FAST AS HELL idTech 8 GI。全てPrimary Source再確認済み |
-| B06 | Legacy | 16-18 | 3 | 21 | TODO | 0/3 | TBD | 16 Strand-based Hair and Fur in Indiana Jones and the Great Circle が次 |
+| B06 | Legacy | 16-18 | 3 | 21 | ACTIVE | 1/3 | 3 | 16 Strand Hair = Primary Source再確認後DONE。17 Concurrent Binary Trees V2が次 |
 | B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | |
 | B08 | Legacy | 22-24 | 3 | 21 | TODO | 0/3 | TBD | |
 | B09 | Legacy | 25-27 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -161,8 +187,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **15 / 82 DONE**, **67未完了**
+- Current: **16 / 82 DONE**, **66未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B06 / Legacy 16 — Strand-based Hair and Fur in Indiana Jones and the Great Circle**
+- 次回開始位置: **B06 / Legacy 17 — Concurrent Binary Trees V2**
