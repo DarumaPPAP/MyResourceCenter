@@ -179,5 +179,73 @@
     "localizedImageCount": 3,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.md",
+    "path": "sources/markdown/CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.md",
+    "title": "学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン",
+    "original": "CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf",
+    "sourceFormat": "PDF",
+    "level": "production / optimization",
+    "engine": "Unity / custom mobile pipeline",
+    "tags": ["Unity", "MobileRendering", "TileBasedDeferred", "HybridRendering", "SSR", "PlanarReflection", "TAA", "FSR", "CEDEC"],
+    "imageCount": 7,
+    "images": [
+      "sources/markdown/images/gakumas__tile_renderpass_reconstructed_ja.svg",
+      "sources/markdown/images/gakumas__015_ja.svg",
+      "sources/markdown/images/gakumas__026_ja.svg",
+      "sources/markdown/images/gakumas__037_ja.svg",
+      "sources/markdown/images/gakumas__reflection_integration_reconstructed_ja.svg",
+      "sources/markdown/images/gakumas__051_original.webp",
+      "sources/markdown/images/gakumas__monitor_decal_light_reconstructed_ja.svg"
+    ],
+    "localizedImageCount": 6,
+    "sourceImages": [],
+    "sourceImageCount": 0
+  },
+  {
+    "file": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.md",
+    "path": "sources/markdown/Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.md",
+    "title": "Serac — FrostbiteのFlexible / Extensible Shader Authoring",
+    "original": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx",
+    "sourceFormat": "PPTX",
+    "level": "architecture / tooling",
+    "engine": "Frostbite",
+    "tags": ["ShaderAuthoring", "Serac", "HLSL", "Frostbite", "ComponentReplacement", "CodeGeneration", "NodeGraph", "DXC"],
+    "imageCount": 6,
+    "images": [
+      "sources/markdown/images/serac__047_ja.svg",
+      "sources/markdown/images/serac__038_ja.svg",
+      "sources/markdown/images/serac__029_ja.svg",
+      "sources/markdown/images/serac__extern_binding_ja.svg",
+      "sources/markdown/images/serac__node_function_original.png",
+      "sources/markdown/images/serac__graph_root_original.png"
+    ],
+    "localizedImageCount": 4,
+    "sourceImages": [],
+    "sourceImageCount": 0
+  },
+  {
+    "file": "Frostbite PB and unified volumetrics__PDF.md",
+    "path": "sources/markdown/Frostbite PB and unified volumetrics__PDF.md",
+    "title": "Physically Based and Unified Volumetric Rendering in Frostbite",
+    "original": "Frostbite PB and unified volumetrics.pdf",
+    "sourceFormat": "PDF",
+    "level": "production / implementation",
+    "engine": "Frostbite",
+    "tags": ["Volumetric", "Froxel", "ParticipatingMedia", "TemporalIntegration", "VolumetricShadow", "ParticleVoxelization", "Frostbite", "SIGGRAPH"],
+    "imageCount": 7,
+    "images": [
+      "sources/markdown/images/frostbite_vol__unified_pipeline_reconstructed_ja.svg",
+      "sources/markdown/images/frostbite_vol__temporal_reprojection_reconstructed_ja.svg",
+      "sources/markdown/images/frostbite_vol__029_original.png",
+      "sources/markdown/images/frostbite_vol__033_original.png",
+      "sources/markdown/images/frostbite_vol__shadow_architecture_reconstructed_ja.svg",
+      "sources/markdown/images/frostbite_vol__particle_voxelization_reconstructed_ja.svg",
+      "sources/markdown/images/frostbite_vol__054_original.png"
+    ],
+    "localizedImageCount": 4,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]
