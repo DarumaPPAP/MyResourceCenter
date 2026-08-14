@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Decision Flow -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:18px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.accent{fill:#ff8a3d}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker></defs>
+<text x="72" y="54" class="eyebrow">DECISION FLOW</text>
+<text x="72" y="100" class="title">Geometry-aware Diffusion Blend</text>
+<text x="72" y="154" class="sub">Normal derivativeをThicknessそのものではなく「Diffusionを信頼できるか」のProxyとして使う</text>
+<rect x="560" y="230" width="480" height="160" rx="8" class="focal"/><text x="590" y="274" class="h">Surface Normal Variation</text><text x="590" y="316" class="body">近傍でNormalがどれだけ変化するか</text><text x="590" y="350" class="body">= Flatness / Thin-featureのHeuristic signal</text>
+<path d="M800 390V470H420V530" class="edge" marker-end="url(#arr)"/><path d="M800 390V470H1180V530" class="edge" marker-end="url(#arr)"/>
+<rect x="120" y="530" width="600" height="200" rx="8" class="node"/><text x="150" y="574" class="eyebrow">LOW VARIATION</text><text x="150" y="618" class="h">Broad / Flatの可能性</text><text x="150" y="660" class="body">Diffusion assumptionが比較的成立</text><text x="150" y="694" class="body">→ Multiple-scattering contributionを維持</text>
+<rect x="880" y="530" width="600" height="200" rx="8" class="node"/><text x="910" y="574" class="eyebrow">HIGH VARIATION</text><text x="910" y="618" class="h">Edge / Thin / Curvedの可能性</text><text x="910" y="660" class="body">Semi-infinite / Flat assumptionが崩れやすい</text><text x="910" y="694" class="body">→ Diffusion contributionを抑制</text>
+<text x="72" y="818" class="small">注意: Normal derivativeは正確なThickness測定ではない。完全Geometry解析を避けるためのPerformance-oriented heuristic。</text>
+</svg>

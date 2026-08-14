@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Equation/Decomposition -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:18px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.bad{fill:#26191a;stroke:#c85c5c;stroke-width:3}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker></defs>
+<text x="72" y="54" class="eyebrow">ENERGY ACCOUNTING</text>
+<text x="72" y="100" class="title">Diffusion Double Countを避ける</text>
+<text x="72" y="154" class="sub">Explicit Single Scatterを足すなら、Full BurleyからSingle成分を除く必要がある</text>
+<rect x="72" y="240" width="660" height="220" rx="8" class="bad"/><text x="102" y="282" class="eyebrow">WRONG</text><text x="102" y="330" class="h">Explicit Single + Full Burley</text><text x="102" y="378" class="body">Full Burley内にSingle Scatterが既に含まれる</text><text x="102" y="414" class="body">→ Singleを二重計上 → Too bright / Oversaturated</text>
+<rect x="868" y="240" width="660" height="220" rx="8" class="focal"/><text x="898" y="282" class="eyebrow">HYBRID</text><text x="898" y="330" class="h">Explicit Single + Multiple-only</text><text x="898" y="378" class="body">Multiple-only = Full Burley − Single Profile</text><text x="898" y="414" class="body">→ Scatter Orderの重複を除いて合成</text>
+<path d="M732 350H868" class="edge" marker-end="url(#arr)"/>
+<rect x="260" y="570" width="1080" height="150" rx="8" class="node"/><text x="300" y="612" class="h">Sourceの導出方針</text><text x="300" y="654" class="body">Scattering orderをsingle-scattering albedo α のTaylor seriesとして扱い、1次項をSingle成分として分離。</text><text x="300" y="688" class="body">Surface albedo ↔ α のmappingは独自Monte Carlo simulationでfit。</text>
+<text x="72" y="846" class="small">近似Techniqueを合成するときは「各Techniqueがすでに含むTransport Order」を先に確認する。</text>
+</svg>

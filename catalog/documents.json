@@ -385,5 +385,27 @@
     "localizedImageCount": 4,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "sss-siggraph-2025-advances-published.md",
+    "path": "sources/markdown/sss-siggraph-2025-advances-published.md",
+    "title": "Real-Time Subsurface Scattering — Hybrid ReSTIR Path Tracing + Diffusion",
+    "original": "sss-siggraph-2025-advances-published.pptx",
+    "sourceFormat": "PPTX",
+    "level": "algorithm / implementation",
+    "engine": "Omniverse RTX Renderer / NVIDIA RTX Character Rendering",
+    "tags": ["SSS", "SubsurfaceScattering", "ReSTIR", "PathTracing", "Diffusion", "BSSRDF", "RayTracing", "CharacterRendering"],
+    "imageCount": 6,
+    "images": [
+      "sources/markdown/images/sss__hybrid_pipeline_reconstructed_ja.svg",
+      "sources/markdown/images/sss__single_scatter_routine_ja.svg",
+      "sources/markdown/images/sss__multiple_only_profile_ja.svg",
+      "sources/markdown/images/sss__geometry_heuristic_ja.svg",
+      "sources/markdown/images/sss__restir_reconstructed_ja.svg",
+      "sources/markdown/images/sss__performance_reconstructed_ja.svg"
+    ],
+    "localizedImageCount": 6,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]
