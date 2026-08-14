@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Decision matrix -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}</style>
+<text x="72" y="54" class="eyebrow">DECISION MATRIX</text><text x="72" y="100" class="title">Park Realtime — 技術選定は「機能数」だけでは決めない</text><text x="72" y="150" class="sub">講演の比較軸を定性的に再構成。数値Scoreや普遍的順位は付けない</text>
+<rect x="72" y="250" width="440" height="430" rx="8" class="node"/><text x="98" y="292" class="h">External Service（Photon等）</text><text x="98" y="338" class="body">通信以外の機能も揃う</text><text x="98" y="372" class="body">導入時に得られる機能が多い</text><text x="98" y="406" class="body">拡張の自由度はGame要件に依存</text><text x="98" y="458" class="small">Sourceは一律の不採用理由へ一般化していない</text>
+<rect x="580" y="250" width="440" height="430" rx="8" class="node"/><text x="606" y="292" class="h">Node.js（前作で利用）</text><text x="606" y="338" class="body">社内実績あり</text><text x="606" y="372" class="body">前作Battleで利用</text><text x="606" y="406" class="body">Unity / C#共有という新Title要件には弱い</text><text x="606" y="458" class="small">「実績がある」ことと次Titleの最適解を分離</text>
+<rect x="1088" y="250" width="440" height="430" rx="8" class="focal"/><text x="1114" y="292" class="h">MagicOnion</text><text x="1114" y="338" class="body">Unityとの親和性</text><text x="1114" y="372" class="body">ServerもC# / Code共有可能</text><text x="1114" y="406" class="body">通信以外は自前 → 拡張Control</text><text x="1114" y="440" class="body">長期運用実績不足はCysharp協力で補完</text><text x="1114" y="492" class="small">将来の調整・拡張へ対応できることを重視</text>
+<rect x="72" y="728" width="1456" height="72" rx="8" class="node"/><text x="98" y="758" class="body">Selection axis: 社内実績 / Unity親和性 / Client-Server C#共有 / 拡張Control / Support condition</text><text x="98" y="786" class="small">Source boundary: これはシャドバWB Park要件に対する当時の判断であり、一般的なRealtime Server rankingではない。</text>
+</svg>

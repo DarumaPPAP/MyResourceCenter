@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Workflow -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}</style><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker></defs>
+<text x="72" y="54" class="eyebrow">EDITOR WORKFLOW</text><text x="72" y="100" class="title">撮影Setupを1 EditorWindowへ集約する</text><text x="72" y="150" class="sub">Recorder / Object / Material / Output設定をPreset化し、Takeごとの再構築Costを減らす</text>
+<rect x="72" y="270" width="300" height="180" rx="8" class="node"/><text x="98" y="310" class="h">Object Settings</text><text x="98" y="347" class="body">Category / Object visibility</text><text x="98" y="375" class="body">撮影対象を選択</text>
+<rect x="72" y="510" width="300" height="180" rx="8" class="node"/><text x="98" y="550" class="h">Material Settings</text><text x="98" y="587" class="body">Depth / Normal / Mask...</text><text x="98" y="615" class="body">Material別Option</text>
+<rect x="460" y="270" width="300" height="180" rx="8" class="node"/><text x="486" y="310" class="h">Recorder Settings</text><text x="486" y="347" class="body">撮影条件を集約</text><text x="486" y="375" class="body">複数箇所の手順を削減</text>
+<rect x="460" y="510" width="300" height="180" rx="8" class="node"/><text x="486" y="550" class="h">Output Settings</text><text x="486" y="587" class="body">Path / Name Tag</text><text x="486" y="615" class="body">PNG / OpenEXR 等</text>
+<rect x="860" y="320" width="300" height="300" rx="8" class="focal"/><text x="886" y="362" class="h">Capture EditorWindow</text><text x="886" y="402" class="body">設定を一箇所で確認</text><text x="886" y="434" class="body">Preset Save / Load</text><text x="886" y="466" class="body">Pre-Simulation</text><text x="886" y="498" class="body">Shoot</text>
+<rect x="1260" y="320" width="268" height="300" rx="8" class="node"/><text x="1286" y="362" class="h">Repeatable Take</text><text x="1286" y="402" class="body">同条件を復元</text><text x="1286" y="434" class="body">設定漏れを減らす</text><text x="1286" y="466" class="body">再撮影を高速化</text>
+<path d="M372 360H860" class="edge" marker-end="url(#a)"/><path d="M372 600H860" class="edge" marker-end="url(#a)"/><path d="M760 360H860" class="edge" marker-end="url(#a)"/><path d="M760 600H860" class="edge" marker-end="url(#a)"/><path d="M1160 470H1260" class="edge" marker-end="url(#a)"/>
+<text x="72" y="846" class="small">Source boundary: UI上で確認できる設定カテゴリとWorkflowを再構成。内部Class / Recorder APIの実装は推測していない。</text>
+</svg>

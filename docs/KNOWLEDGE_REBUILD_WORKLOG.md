@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **19 / 82 DONE**。  
-> Remaining unfinished: **63 / 82**。
+> Current verified completion: **23 / 82 DONE**。  
+> Remaining unfinished: **59 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **19件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **23件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -156,6 +156,60 @@ Legacy 19はGoogle Drive原本PPTX `1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs` の本文
 
 Legacy 19を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-14 Legacy 20 — Lyra / LLM Code Review Operations
+
+Legacy 20はGoogle Drive原本PDF `1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf` の82ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-33076D59B43A`。旧5 EvidenceをFreeform Output Failure / Structured Contract / Hallucination Confirmation Cost / Multi-Agent Debate / Interactive Feedback / Traceable Logging / CloudWatch Dashboard / Reference Quality Metricsの8 Evidenceへ拡張した。
+- 初期の「1 Callで完成Markdownを生成して投稿」から、JSON Schemaを内部ContractにしApplication Templateで表示する構成への転換を保持した。
+- Version3では直列のPlan / Research / Validation / Posting flowから、Security / Quality等の複数Agentによる並列Debate・合意型へ移るDecision Trailを記述した。
+- Finding IDとFeedback / status / posted_at等を結び、利用者評価・除外・再Reviewを改善Dataへ戻すHuman-in-the-Loopを独立Cluster化した。
+- OperationsはCloudWatch Log Group → Logs Insights → Custom Dashboardで使用頻度 / Model利用 / Error / Traceを可視化し、改善優先度を決める基盤として整理した。
+- 新Visual policyに従い、既存3 Figureに`lyra__review_feedback_loop_ja.svg`、`lyra__quality_comparison_ja.svg`を追加し合計5 Figureとした。比較数値Mean 0.475 / DRA 0.560 / FPRavg 0.119はModel世代・呼び出し方式が異なるReference Caseとしてのみ表示した。
+
+Legacy 20を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-14 Legacy 21 — Scenario Writer AI / Dify
+
+Legacy 21はGoogle Drive原本PDF `1g-VSA86GwGztXt8If9EQqstzJuNpEoia` の81ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-E51533733F48`。Scenario Tool Decomposition / Context Reduction / Structured Extraction / Dialogue Vocabulary / Dialect Reviewed Data / Typo Task Decomposition / Dify Boundary / Human Judgmentの8 Evidenceへ再構成した。
+- Character consistencyではConfluence HTMLをBeautifulSoupでText化し、AIで必要FieldだけJSON抽出してCompact ContextへするNoise Reductionを中核にした。
+- Dialogue支援では過去台詞約100行 + 独自Vocabulary約1000語を使い、完成台詞ではなく意味に近い固有語Candidate探索へProblemを限定する設計を保持した。
+- DialectはRelease済み・監修済みScenarioを正解DataとしてCharacter設定と組み合わせ、Character性を考慮した候補と理由を提示するFlowとして整理した。
+- Typo検出は複数観点を個別Prompt / 複数Callへ分け、難しい漢字読みを二段階化する。装飾表現や複数解釈の最終判断はHumanへ残す。
+- DifyはPrototype速度を活かす一方、任意Text参照 / Knowledge移送 / 外部File / Python Module等の制約を持ち、Production版Typo ToolをAWSへ移したBoundaryを明記した。
+- 新規`scenario_ai__context_reduction_pipeline_ja.svg`、`scenario_ai__dialect_human_loop_ja.svg`を追加し、既存3 Figureと合わせ5 Figureとした。
+
+Legacy 21を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-14 Legacy 22 — Shadowverse: Worlds Beyond Architecture Redesign
+
+Legacy 22はGoogle Drive原本PDF `1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI` の74ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-326D8F6D7A18`。Architecture Rewrite / Mobile Stack / MagicOnion Selection / Park Game Loop / Dual Battle Logic Failure / Server Authoritative Battle / Network UX Trade-off / Shared Logic & Automationの8 Evidenceへ拡張した。
+- 前作Codeの単純継承ではなく長期運用を見据えてArchitectureを再構築するGoalを最初に置いた。
+- ParkではPhoton等 / Node.js / MagicOnionを社内実績・Unity親和性・拡張柔軟性から比較し、C#共有と将来Controlを重視してMagicOnionを採用したSource boundaryを保持した。
+- HubのSession LifetimeとSpace単位Game Loopを分け、1 Serverで複数Spaceを管理・並列実行するPark Architectureを整理した。
+- Battle LogicをClientからServerへ完全移行してAnti-cheat / AI安定性 / 実装Flowを簡潔化した一方、Card操作ごとの通信待ちがUI / Animation / Tempoへ新Failureを生むTrade-offを独立Cluster化した。
+- 新規`svwb_arch__technology_selection_ja.svg`、`svwb_arch__server_migration_tradeoff_ja.svg`を追加し、既存3 Figureと合わせ5 Figureとした。
+
+Legacy 22を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-14 Legacy 23 — UmaMusume Video Production Quality Tool
+
+Legacy 23はGoogle Drive原本PDF `17eZIHclD776Re25YT9o7CnpRtSngdgn6` をRaw取得し、Text Layerが実用にならないため51ページ全ページをVisual ReviewしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-AD094CAB6658`。Unity→AE Workflow / Compositing Materials / Editor Setup Preset / Pre-Simulation / Object Visibility / Material Options / Workflow Failures / Post-production Qualityの8 Evidenceへ再構成した。
+- BeautyだけでなくDepth / Normal / Outline / Mask / Shade / Shadow等をAfter Effects用Data Productとして出力し、後工程の表現Controlを増やす構成を整理した。
+- Recorder / Object / Material / Output設定を1 EditorWindowへ集約・保存し、TakeごとのSetup反復と設定漏れを減らすToolingを記述した。
+- Capture前Pre-SimulationでRealtime Stateを揃え、撮影開始Frame差によるTake不一致を抑えるStable Captureを独立Knowledge化した。
+- Category / Object単位Visibilityで1 Sceneから複数LayerをCaptureし、Mask色・Depth range・Output Format等のMaterial固有設定を制作素材として扱う。
+- 新規`umamusume_video__editor_window_setup_ja.svg`、`umamusume_video__object_visibility_layers_ja.svg`を追加し、既存3 Figureと合わせ5 Figureとした。
+- Sourceにない内部Class / Recorder API / Shader詳細は補完せず、UIと図版から確認できたProduction Flowの範囲へ限定した。
+
+Legacy 23を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -190,7 +244,7 @@ Legacy 19を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **133 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **161 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -204,8 +258,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B04 | Legacy | 10-12 | 3 | 21 | DONE | 3/3 | 18 | 10 Serac / 11 Frostbite Volumetrics PDF / 12 Frostbite Volumetrics PPTX Speaker Notes。全てPrimary Source再確認済み |
 | B05 | Legacy | 13-15 | 3 | 21 | DONE | 3/3 | 10 | 13 ORCA / 14 Hemispherical Lighting / 15 FAST AS HELL idTech 8 GI。全てPrimary Source再確認済み |
 | B06 | Legacy | 16-18 | 3 | 21 | DONE | 3/3 | 11 | 16 Strand Hair / 17 CBT-V2 / 18 STB Lighting。17-18は新Visual policy適用後にDONE |
-| B07 | Legacy | 19-21 | 3 | 21 | ACTIVE | 1/3 | 6 | 19 Hybrid ReSTIR SSS = Extreme Sourceを単独Execution WindowでDONE。20 コードレビュー支援ツール開発が次 |
-| B08 | Legacy | 22-24 | 3 | 21 | TODO | 0/3 | TBD | |
+| B07 | Legacy | 19-21 | 3 | 21 | DONE | 3/3 | 16 | 19 Hybrid ReSTIR SSS / 20 Lyra / 21 Scenario AI。新Visual policy適用済み |
+| B08 | Legacy | 22-24 | 3 | 21 | ACTIVE | 2/3 | 10 | 22 Shadowverse WB Architecture / 23 UmaMusume Video ProductionをDONE。24 Cygames Neural Shadingが次 |
 | B09 | Legacy | 25-27 | 3 | 21 | TODO | 0/3 | TBD | |
 | B10 | Legacy | 28 | 1 | 7 | TODO | 0/1 | TBD | |
 | B11 | CEDEC2026 | 001-003 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -230,8 +284,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **19 / 82 DONE**, **63未完了**
+- Current: **23 / 82 DONE**, **59未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B07 / Legacy 20 — コードレビュー支援ツール開発から学ぶ**
+- 次回開始位置: **B08 / Legacy 24 — Cygames Neural Shading**
