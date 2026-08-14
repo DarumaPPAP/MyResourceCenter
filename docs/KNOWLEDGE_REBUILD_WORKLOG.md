@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **23 / 82 DONE**。  
-> Remaining unfinished: **59 / 82**。
+> Current verified completion: **27 / 82 DONE**。  
+> Remaining unfinished: **55 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **23件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **27件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -210,6 +210,59 @@ Legacy 23はGoogle Drive原本PDF `17eZIHclD776Re25YT9o7CnpRtSngdgn6` をRaw取�
 
 Legacy 23を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-14 Legacy 24 — Cygames Neural Shading
+
+Legacy 24はGoogle Drive原本PDF `1mqFbheaRYRkKpu6hkipHc7hffWyH--La` の95ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-0B6DF850F0FB`。Neural Shading motivation / Neural Texture trade-off / MLP inference / Latent representation / Training / Backpropagation / Slang+SlangPy / Cooperative Vectorの8 Evidenceへ再構成した。
+- Neural Texture Compressionの`30〜80% Data削減 / 約1.5倍Texture sample時間`はSourceが整理したReference Caseとして条件付きで保持し、Universal performanceへ一般化しない。
+- MLP runtimeを`Matrix × Vector + Bias + Activation`の反復としてGraphics Engineer向けに分解し、Latent DataとDecoder Functionの役割を整理した。
+- TrainingはForward→Loss→Gradient→Update、BackpropはWeight/Bias/Neuron gradientへ分離して記述した。
+- Slang/SlangPyのAutomatic DifferentiationとCooperative VectorによるMatrix accelerationをSoftware/Hardware integrationとして整理した。Shader Model 6.10のSource表記が「予定」であるBoundaryも保持した。
+- 既存3 Figureに`neural_shading__applications_tradeoff_ja.svg`、`neural_shading__mlp_inference_pipeline_ja.svg`を追加し合計5 Figureとした。
+
+Legacy 24を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-14 Legacy 25 — Shadowverse WB VFX / 3D Background Visual Design
+
+Legacy 25はGoogle Drive原本PDF `1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI` をRaw取得し、Text Layerが実用にならないため155ページ全ページをVisual ReviewしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-993E844262D1`。Dual Visual Goals / Bright-Modern Axes / NovaShader Selection / Effect Composition / Fixed Camera Background / Screen Readability / Dynamic Gimmick / Readability-Cost Trade-offの8 Evidenceへ再構成した。
+- 「正統進化したVisual」と「直感的な視認性」をPlayabilityの同一要件として扱い、Effect方向性「明るくモダン」を緩急・視覚的新鮮さ・明るさへ分解した。
+- NovaShaderは表現上限だけでなく高速Iteration / Learning Cost / Customization / Artist GUIをProduction判断に含める。
+- BackgroundはFixed CameraをConstraintとしてPBR / Object配置 / Lightingを最終Battle Screenへ合わせ、Card/UIとのOverlapと情報量をScreen Area単位で調整する。
+- Dynamic Gimmickは没入感を上げる一方、Readability / Draw Costを増やすためTiming / Brightness / Overlap / Pseudo Lighting等をTestplayで調整する。
+- 既存3 Figureに`svwb_visual__effect_design_axes_ja.svg`、`svwb_visual__dynamic_gimmick_tradeoff_ja.svg`を追加し合計5 Figureとした。
+
+Legacy 25を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-14 Legacy 26 — Relink Endless Ragnarok CI Operations
+
+Legacy 26はGoogle Drive原本PDF `1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr` をRaw取得し、Text Layerが実用にならないため172ページ全ページをVisual ReviewしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-197D9EECCD46`。Infrastructure / Asset-Data / Final Imageの3 Quality Layer、Datadog Observability、Alert Feedback、Analysis File、Static Analysis、Failure→Detector、Snapshot Reproducibility、Snapshot Operationsの8 Evidenceへ再構成した。
+- Build Machine metricとJenkins CI VisibilityをDatadogで同一時間軸へ重ね、Bottleneck検出とFix後の改善確認まで同じObservability Loopで扱う。
+- Product Dataと分離したAnalysis FileへData Size / Setting / Error / Comment / Tool Version等を保存し、Project-wide Static AnalysisとKibanaへ接続する。
+- 実際に見つかったFailureをPattern化し、Project-wide Scan→Batch Fix→Detector/CI Ruleへ戻す運用をProduction Knowledgeとして保持した。
+- SnapshotQAはPixel Comparatorより先にRandom / Time / Jitter / Framerate等を固定し、同一Inputから「説明可能なDiff」を作るReproducibilityを前提にする。
+- 既存3 Figureに`relink_ci__static_analysis_pipeline_ja.svg`、`relink_ci__snapshot_reproducibility_ja.svg`を追加し合計5 Figureとした。
+
+Legacy 26を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-14 Legacy 27 — Relink Endless Ragnarok Battle Production
+
+Legacy 27はGoogle Drive原本PDF `1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0` をRaw取得し、Text Layerが実用にならないため100ページ全ページをVisual ReviewしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-C94962EB3D53`。Battle Pillars / 84 Variation Iteration / Common-Unique Data / Party Action Constraint / Character AI / Meta AI / AI Naturalness / Assist Input Substitutionの8 Evidenceへ再構成した。
+- 28 Character × 3 Master Style = 84 Variationを2〜3日単位のPrototype Loopで早期判断し、Common/Unique Data分離でScaleさせる。
+- Link/Ougiは本人のCamera演出だけでなく、同じ瞬間の他Party Memberの移動・攻撃・視界をShared Gameplay Constraintとして扱う。
+- Companion AIはCharacter AIとMeta AIへ分け、Character AIはBehavior TreeのDecisionをKey Inputへ変換して既存Character FSMを再利用する。
+- Recovery Wait / Dodge Timing / Link Distance等を調整し、最大強度ではなくHuman-like NaturalnessをQuality Targetへ置く。
+- Assist / Full Assistは別AIではなくContext-aware Input SubstitutionとしてCharacter FSMへ接続し、AutoPlay / QAへも再利用する。
+- 既存3 Figureに`relink_battle__party_action_constraints_ja.svg`、`relink_battle__ai_naturalness_ja.svg`を追加し合計5 Figureとした。
+
+Legacy 27を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -244,7 +297,7 @@ Legacy 23を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **161 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **189 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -259,9 +312,9 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B05 | Legacy | 13-15 | 3 | 21 | DONE | 3/3 | 10 | 13 ORCA / 14 Hemispherical Lighting / 15 FAST AS HELL idTech 8 GI。全てPrimary Source再確認済み |
 | B06 | Legacy | 16-18 | 3 | 21 | DONE | 3/3 | 11 | 16 Strand Hair / 17 CBT-V2 / 18 STB Lighting。17-18は新Visual policy適用後にDONE |
 | B07 | Legacy | 19-21 | 3 | 21 | DONE | 3/3 | 16 | 19 Hybrid ReSTIR SSS / 20 Lyra / 21 Scenario AI。新Visual policy適用済み |
-| B08 | Legacy | 22-24 | 3 | 21 | ACTIVE | 2/3 | 10 | 22 Shadowverse WB Architecture / 23 UmaMusume Video ProductionをDONE。24 Cygames Neural Shadingが次 |
-| B09 | Legacy | 25-27 | 3 | 21 | TODO | 0/3 | TBD | |
-| B10 | Legacy | 28 | 1 | 7 | TODO | 0/1 | TBD | |
+| B08 | Legacy | 22-24 | 3 | 21 | DONE | 3/3 | 15 | 22 Shadowverse WB Architecture / 23 UmaMusume Video / 24 Neural Shading。全て5 Figure構成 |
+| B09 | Legacy | 25-27 | 3 | 21 | DONE | 3/3 | 15 | 25 Shadowverse WB Visual / 26 Relink CI / 27 Relink Battle。画像主体Sourceは全ページVisual Review済み |
+| B10 | Legacy | 28 | 1 | 7 | TODO | 0/1 | TBD | 28 Relink Endless Ragnarok VFX Designが次 |
 | B11 | CEDEC2026 | 001-003 | 3 | 21 | TODO | 0/3 | TBD | |
 | B12 | CEDEC2026 | 004-006 | 3 | 21 | TODO | 0/3 | TBD | |
 | B13 | CEDEC2026 | 007-009 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -284,8 +337,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **23 / 82 DONE**, **59未完了**
+- Current: **27 / 82 DONE**, **55未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B08 / Legacy 24 — Cygames Neural Shading**
+- 次回開始位置: **B10 / Legacy 28 — Relink Endless Ragnarok VFX Design**
