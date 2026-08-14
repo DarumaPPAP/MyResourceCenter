@@ -268,5 +268,24 @@
     "localizedImageCount": 5,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "ORCA Siggraph r3.4_ Advances.md",
+    "path": "sources/markdown/ORCA Siggraph r3.4_ Advances.md",
+    "title": "Speeding up Path Tracing via ORCA",
+    "original": "ORCA Siggraph r3.4_ Advances.pptx",
+    "sourceFormat": "PPTX",
+    "level": "research-to-production / implementation",
+    "engine": "Halcyon / F1 / EA internal",
+    "tags": ["PathTracing", "ORCA", "RadianceCache", "GPUHashMap", "VoxelHierarchy", "EASeed"],
+    "imageCount": 3,
+    "images": [
+      "sources/markdown/images/orca__hierarchy_reconstructed_ja.svg",
+      "sources/markdown/images/orca__sparse_reconstruction_reconstructed_ja.svg",
+      "sources/markdown/images/orca__performance_reconstructed_ja.svg"
+    ],
+    "localizedImageCount": 3,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]
