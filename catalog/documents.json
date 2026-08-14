@@ -247,5 +247,26 @@
     "localizedImageCount": 4,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "Frostbite PB and unified volumetrics__PPTX.md",
+    "path": "sources/markdown/Frostbite PB and unified volumetrics__PPTX.md",
+    "title": "Physically-Based & Unified Volumetric Rendering in Frostbite — Speaker Notes版",
+    "original": "Frostbite PB and unified volumetrics.pptx",
+    "sourceFormat": "PPTX",
+    "level": "foundation / implementation",
+    "engine": "Frostbite",
+    "tags": ["Volumetric", "Froxel", "VBuffer", "ParticipatingMedia", "TemporalIntegration", "VolumetricShadow", "Performance", "Frostbite"],
+    "imageCount": 5,
+    "images": [
+      "sources/markdown/images/frostbite_vol__012_ja.svg",
+      "sources/markdown/images/frostbite_vol__016_ja.svg",
+      "sources/markdown/images/frostbite_vol__021_ja.svg",
+      "sources/markdown/images/frostbite_vol__035_ja.svg",
+      "sources/markdown/images/frostbite_vol__shadow_architecture_reconstructed_ja.svg"
+    ],
+    "localizedImageCount": 5,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]
