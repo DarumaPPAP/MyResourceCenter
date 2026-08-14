@@ -1,56 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
 <!-- knowledge-figure-design type: Data flow -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
-<rect width="1600" height="900" fill="#111318"></rect>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
-<text x="72" y="54" class="eyebrow">DATA FLOW</text>
-<text x="72" y="100" class="title" data-bounds="strict">Geometry-Aware Probe Weighting — Offline生成からTiny MLPへ</text>
-<text x="72" y="154" class="sub" data-bounds="strict">Visibility-awareなweight functionをsupport points上で作り、3→8→8→1の極小MLPへ圧縮する</text>
-<path d="M 336 470 H 370" class="primary" marker-end="url(#arrA)"></path>
-<text x="335" y="454" class="small">data</text>
-<path d="M 634 470 H 668" class="primary" marker-end="url(#arrA)"></path>
-<text x="633" y="454" class="small">data</text>
-<path d="M 932 470 H 966" class="primary" marker-end="url(#arrA)"></path>
-<text x="931" y="454" class="small">data</text>
-<path d="M 1230 470 H 1264" class="primary" marker-end="url(#arrA)"></path>
-<text x="1229" y="454" class="small">data</text>
-<rect x="72" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,212.0,238">
-<text x="98.0" y="380" class="h">Support Points</text>
-<text x="98.0" y="417" class="body">8192 points / probe</text>
-<text x="98.0" y="442" class="body">近傍visibilityを保持</text>
+<title id="title">Visibility-aware Weighting — Source dataからRuntime MLPまで</title>
+<desc id="desc">共有support point patternとscene geometryからvisibility graphを作り、local diffusionでweighting functionを生成し、generator networkとconditional Adam refinementを経てtiny MLPとしてruntime評価するdata flow。</desc>
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}
+.zone{font-size:16px;font-weight:700;letter-spacing:1.5px;fill:#778190}.h{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}
+.zoneBox{fill:none;stroke:#343c49;stroke-width:2;stroke-dasharray:8 8}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.optional{fill:none;stroke:#a8b0bd;stroke-width:3;stroke-dasharray:8 7}
+.label{font-size:15px;fill:#a8b0bd}.accent{fill:#ff8a3d}.warning{fill:#e2b85c}
+</style>
+<defs>
+<marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+</defs>
+<rect x="56" y="224" width="1176" height="544" rx="8" class="zoneBox" data-bounds="strict"/>
+<rect x="1256" y="224" width="288" height="544" rx="8" class="zoneBox" data-bounds="strict"/>
+<path d="M296 360 H352" class="edge" marker-end="url(#arrow-muted)"/>
+<path d="M296 606 H320 Q336 606 336 590 V516 Q336 500 352 500" class="edge" marker-end="url(#arrow-muted)"/>
+<path d="M608 430 H664" class="primary" marker-end="url(#arrow-accent)"/>
+<path d="M920 430 H976" class="primary" marker-end="url(#arrow-accent)"/>
+<path d="M1104 544 V598" class="optional" marker-end="url(#arrow-muted)"/>
+<path d="M1232 663 H1248 V528 H1264" class="optional" marker-end="url(#arrow-muted)"/>
+<path d="M1232 430 H1264" class="primary" marker-end="url(#arrow-accent)"/>
+<path d="M1400 544 V590" class="primary" marker-end="url(#arrow-accent)"/>
+<rect x="72" y="286" width="224" height="148" rx="8" class="node" data-bounds="strict"/>
+<rect x="72" y="532" width="224" height="148" rx="8" class="node" data-bounds="strict"/>
+<rect x="352" y="300" width="256" height="260" rx="8" class="node2" data-bounds="strict"/>
+<rect x="664" y="300" width="256" height="260" rx="8" class="focal" data-bounds="strict"/>
+<rect x="976" y="300" width="256" height="244" rx="8" class="node2" data-bounds="strict"/>
+<rect x="976" y="598" width="256" height="130" rx="8" class="node" data-bounds="strict"/>
+<rect x="1264" y="300" width="272" height="244" rx="8" class="node2" data-bounds="strict"/>
+<rect x="1264" y="590" width="272" height="138" rx="8" class="focal" data-bounds="strict"/>
+<g data-fit="text" data-box="92,306,184,108">
+<text x="92" y="326" class="h">Support Pattern</text>
+<text x="92" y="365" class="body mono">8192 points</text>
+<text x="92" y="395" class="body">全probeで共有</text>
 </g>
-<rect x="370" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="392" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="396.0,364,212.0,238">
-<text x="396.0" y="380" class="h">Diffusion</text>
-<text x="396.0" y="417" class="body">Visible</text>
-<text x="396.0" y="442" class="body">neighborへweight伝播</text>
-<text x="396.0" y="467" class="body">Wallで止まりfree-spaceで</text>
-<text x="396.0" y="492" class="body">滑らか</text>
+<g data-fit="text" data-box="92,552,184,108">
+<text x="92" y="572" class="h">Scene Geometry</text>
+<text x="92" y="611" class="body">Scene BVH</text>
+<text x="92" y="641" class="body">遮蔽boundary</text>
 </g>
-<rect x="668" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="690" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="694.0,364,212.0,238">
-<text x="694.0" y="380" class="h">Lighting</text>
-<text x="694.0" y="417" class="body">256 pointsを選択</text>
-<text x="694.0" y="442" class="body">Weighted integration</text>
+<g data-fit="text" data-box="376,324,208,212">
+<text x="376" y="344" class="h">Visibility Graph</text>
+<text x="376" y="386" class="body mono">32 nearest / point</text>
+<text x="376" y="418" class="body mono">262,144 links</text>
+<text x="376" y="468" class="body">8-wide BVH</text>
+<text x="376" y="498" class="body">3 levels / 16 rays per leaf</text>
 </g>
-<rect x="966" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="988" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="992.0,364,212.0,238">
-<text x="992.0" y="380" class="h">Tiny MLP</text>
-<text x="992.0" y="417" class="body">3 → 8 → 8 → 1</text>
-<text x="992.0" y="442" class="body">LeakyReLU</text>
+<g data-fit="text" data-box="688,324,208,212">
+<text x="688" y="344" class="h">Local Φp生成</text>
+<text x="688" y="386" class="body">Visible pointへ</text>
+<text x="688" y="416" class="body">trilinear initial weight</text>
+<text x="688" y="466" class="body accent">2 diffusion passes</text>
+<text x="688" y="496" class="body">visible neighborからgather</text>
 </g>
-<rect x="1264" y="320" width="264" height="300" rx="8" class="focal" data-bounds="strict"></rect>
-<text x="1286" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1290.0,364,212.0,238">
-<text x="1290.0" y="380" class="h">Adaptive Grid</text>
-<text x="1290.0" y="417" class="body">Factor 4 hierarchy</text>
-<text x="1290.0" y="442" class="body">最大3 levels</text>
+<g data-fit="text" data-box="1000,324,208,196">
+<text x="1000" y="344" class="h">Generator Network</text>
+<text x="1000" y="386" class="body mono">PCA first 512</text>
+<text x="1000" y="418" class="body">6-layer MLP</text>
+<text x="1000" y="448" class="body">LeakyReLU + skip</text>
+<text x="1000" y="498" class="small">Φp → tiny MLP coefficients</text>
 </g>
-<text x="72" y="846" class="small" data-bounds="strict">Hypernetworkで『小MLPを学習する処理』自体も近似し、bake時間を大きく短縮した。</text>
+<g data-fit="text" data-box="1000,618,208,86">
+<text x="1000" y="638" class="h">Quality Gate</text>
+<text x="1000" y="675" class="body warning">Error / leakが高い時だけ</text>
+<text x="1000" y="703" class="body">Adam refinement</text>
+</g>
+<g data-fit="text" data-box="1288,324,224,196">
+<text x="1288" y="344" class="h">Tiny MLP Payload</text>
+<text x="1288" y="386" class="body mono">3 → 8 → 8 → 1</text>
+<text x="1288" y="418" class="body">LeakyReLU</text>
+<text x="1288" y="468" class="body">Probeごとの</text>
+<text x="1288" y="498" class="body">weight representation</text>
+</g>
+<g data-fit="text" data-box="1288,610,224,94">
+<text x="1288" y="630" class="h">Runtime評価</text>
+<text x="1288" y="670" class="body mono">local xyz → Φp(x)</text>
+<text x="1288" y="700" class="body accent">低頻度lookupへ限定</text>
+</g>
+<text x="56" y="58" class="eyebrow">DATA FLOW</text>
+<text x="56" y="108" class="title" data-bounds="strict">Visibility-aware Weightingを生成し、Tiny MLPへ償却する</text>
+<text x="56" y="156" class="sub" data-bounds="strict">Global solveを避けてprobeごと局所生成し、iterative trainingはGenerator + conditional refinementへ置き換える</text>
+<text x="80" y="258" class="zone">OFFLINE / BAKE</text>
+<text x="1280" y="258" class="zone">STORED → RUNTIME</text>
+<text x="56" y="846" class="small" data-bounds="strict">Source: slides 49–66 • 原資料の技術内容を基に日本語で再構成 • Visibility値とNetwork構造はSource記載値</text>
 </svg>

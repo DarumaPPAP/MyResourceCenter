@@ -1,55 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Data flow -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
-<rect width="1600" height="900" fill="#111318"></rect>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:18px;fill:#a8b0bd}
+.h{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}
+.warn{fill:#251c20;stroke:#e27c7c;stroke-width:2}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.zone{fill:#15181e;stroke:#343c49;stroke-width:2;stroke-dasharray:7 7}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<path d="M 336 415 H 390" class="primary" marker-end="url(#aa)"/>
+<path d="M 680 415 H 736" class="primary" marker-end="url(#aa)"/>
+<path d="M 1264 415 H 1320" class="primary" marker-end="url(#aa)"/>
 <text x="72" y="54" class="eyebrow">DATA FLOW</text>
-<text x="72" y="100" class="title" data-bounds="strict">Smolder — OpenVDBからCustom Sparse Brick Runtime Formatへ</text>
-<text x="72" y="154" class="sub" data-bounds="strict">NanoVDBはregister pressureが高く、4-bit density + sparse brick + occupancy bitmaskへ専用化した</text>
-<path d="M 336 470 H 370" class="primary" marker-end="url(#arrA)"></path>
-<text x="335" y="454" class="small">data</text>
-<path d="M 634 470 H 668" class="primary" marker-end="url(#arrA)"></path>
-<text x="633" y="454" class="small">data</text>
-<path d="M 932 470 H 966" class="primary" marker-end="url(#arrA)"></path>
-<text x="931" y="454" class="small">data</text>
-<path d="M 1230 470 H 1264" class="primary" marker-end="url(#arrA)"></path>
-<text x="1229" y="454" class="small">data</text>
-<rect x="72" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,212.0,238">
-<text x="98.0" y="380" class="h">OpenVDB</text>
-<text x="98.0" y="417" class="body">Houdini / EmberGen</text>
-<text x="98.0" y="442" class="body">Artist authoring</text>
+<text x="72" y="104" class="title" data-bounds="strict">OpenVDBをraymarch向けsparse brickへ専用化</text>
+<text x="72" y="148" class="sub" data-bounds="strict">Generic GPU formatではなく、lookup・empty-space skipping・GI occlusion・filtered densityを一つのframe blobへまとめる</text>
+<rect x="72" y="296" width="264" height="238" rx="8" class="node" data-bounds="strict"/>
+<g data-fit="text" data-box="96,318,216,190">
+<text x="96" y="340" class="eyebrow">AUTHORING</text>
+<text x="96" y="381" class="h">EmberGen / Houdini</text>
+<text x="96" y="418" class="body">OpenVDB animation</text>
+<text x="96" y="449" class="small">Widely-supported workflow</text>
+<text x="96" y="475" class="small">Offline simulation</text>
 </g>
-<rect x="370" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="392" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="396.0,364,212.0,238">
-<text x="396.0" y="380" class="h">Frame Header</text>
-<text x="396.0" y="417" class="body">Bounds / Brick Count</text>
-<text x="396.0" y="442" class="body">Offsets / GI Occlusion</text>
+<rect x="376" y="296" width="304" height="238" rx="8" class="focal" data-bounds="strict"/>
+<g data-fit="text" data-box="400,318,256,190">
+<text x="400" y="340" class="eyebrow">RESOURCE PACKER</text>
+<text x="400" y="381" class="h">Custom conversion</text>
+<text x="400" y="418" class="body">Frameごとにsparse化</text>
+<text x="400" y="449" class="body">Densityを4 bits / voxelへ</text>
+<text x="400" y="480" class="small">NanoVDB: register pressureで不採用</text>
 </g>
-<rect x="668" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="690" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="694.0,364,212.0,238">
-<text x="694.0" y="380" class="h">Indirection</text>
-<text x="694.0" y="417" class="body">16-bit Brick Index</text>
-<text x="694.0" y="442" class="body">0xFFFF = Empty</text>
+<rect x="736" y="230" width="528" height="370" rx="8" class="zone" data-bounds="strict"/>
+<text x="760" y="265" class="eyebrow" data-bounds="strict">CUSTOM FRAME DATA</text>
+<rect x="752" y="294" width="232" height="126" rx="8" class="node2" data-bounds="strict"/>
+<g data-fit="text" data-box="772,312,192,88">
+<text x="772" y="334" class="h">Headers</text>
+<text x="772" y="367" class="body">Offsets / sizes / bounds</text>
+<text x="772" y="393" class="small">Resource・Smolder・Frame</text>
 </g>
-<rect x="966" y="320" width="264" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="988" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="992.0,364,212.0,238">
-<text x="992.0" y="380" class="h">Brick Data</text>
-<text x="992.0" y="417" class="body">4-bit density</text>
-<text x="992.0" y="442" class="body">4³ logical → 5³ with</text>
-<text x="992.0" y="467" class="body">border</text>
+<rect x="1016" y="294" width="224" height="126" rx="8" class="node2" data-bounds="strict"/>
+<g data-fit="text" data-box="1036,312,184,88">
+<text x="1036" y="334" class="h">Indirection grid</text>
+<text x="1036" y="367" class="mono body">uint16 brick index</text>
+<text x="1036" y="393" class="small">0xFFFF = empty</text>
 </g>
-<rect x="1264" y="320" width="264" height="300" rx="8" class="focal" data-bounds="strict"></rect>
-<text x="1286" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1290.0,364,212.0,238">
-<text x="1290.0" y="380" class="h">Skip</text>
-<text x="1290.0" y="417" class="body">1 bit / brick occupancy</text>
-<text x="1290.0" y="442" class="body">Empty spaceを高速skip</text>
+<rect x="760" y="452" width="224" height="126" rx="8" class="node2" data-bounds="strict"/>
+<g data-fit="text" data-box="780,470,184,88">
+<text x="780" y="492" class="h">Occupancy + GI</text>
+<text x="780" y="525" class="body">1 bit / brick</text>
+<text x="780" y="551" class="small">1 byte / 8×8×8 bricks</text>
 </g>
-<text x="72" y="846" class="small" data-bounds="strict">GI Occlusionは1 byte / 8×8×8 bricks。Density detailとruntime sample costの両方を狙う。</text>
+<rect x="1016" y="452" width="224" height="126" rx="8" class="focal" data-bounds="strict"/>
+<g data-fit="text" data-box="1036,470,184,88">
+<text x="1036" y="492" class="h">Density bricks</text>
+<text x="1036" y="525" class="body">4×4×4 logical voxels</text>
+<text x="1036" y="551" class="small">5×5×5 stored / 4 bits each</text>
+</g>
+<rect x="1280" y="296" width="248" height="238" rx="8" class="focal" data-bounds="strict"/>
+<g data-fit="text" data-box="1304,318,200,190">
+<text x="1304" y="340" class="eyebrow">RUNTIME</text>
+<text x="1304" y="381" class="h">Smolder raymarch</text>
+<text x="1304" y="418" class="body">Tight frame bounds</text>
+<text x="1304" y="449" class="body">Fast empty-space skip</text>
+<text x="1304" y="480" class="body">In-brick trilinear</text>
+</g>
+<rect x="696" y="640" width="608" height="116" rx="8" class="warn" data-bounds="strict"/>
+<g data-fit="text" data-box="720,658,560,80">
+<text x="720" y="680" class="h">明示されたtrade-off</text>
+<text x="720" y="711" class="body">65,535 bricks/frame上限に到達例あり • border複製でmemory増</text>
+<text x="720" y="737" class="body">2 bits/voxelはshadow detail loss</text>
+</g>
+<text x="72" y="832" class="small" data-bounds="strict">Source: slides 50–62 • 原資料の技術内容を基に日本語で再構成</text>
 </svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: State machine -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:25px;font-weight:700}.body{font-size:18px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#ff8a3d;stroke-width:4}.constraint{fill:#202631;stroke:#343c49;stroke-width:2}
+</style>
+<defs><marker id="gibs-cfb-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+
+<text x="72" y="54" class="eyebrow">STATE MACHINE</text>
+<text x="72" y="102" class="title" data-bounds="strict">College Football 25 — 30Hzで更新し、60Hz gameplayでは凍結する</text>
+<text x="72" y="150" class="sub" data-bounds="strict">固定されたStadium geometry / lightingを利用し、更新CostをPreload側へ移すProduction-specific decision</text>
+
+<rect x="72" y="190" width="1456" height="104" rx="8" class="constraint" data-bounds="strict"/>
+<g data-fit="text" data-box="104,208,1392,70">
+  <text x="104" y="234" class="h">Constraint</text>
+  <text x="104" y="270" class="body">Overlapping instances + fallback用LOD不足で、CFB25では各Rayが高Cost。60Hz gameplayのGIBS budgetは2ms。</text>
+</g>
+
+<!-- Initial marker and state transition are rendered before state nodes. -->
+<circle cx="104" cy="506" r="18" fill="#ff8a3d"/>
+<path d="M122 506 H184" class="edge" marker-end="url(#gibs-cfb-arr)"/>
+<path d="M696 506 H904" class="edge" marker-end="url(#gibs-cfb-arr)"/>
+<text x="748" y="474" class="small" data-bounds="strict">Preload完了</text>
+
+<rect x="184" y="360" width="512" height="292" rx="8" class="node" data-bounds="strict"/>
+<g data-fit="text" data-box="224,390,432,232">
+  <text x="224" y="420" class="eyebrow">ACTIVE UPDATE STATE</text>
+  <text x="224" y="462" class="h">30Hz / Gameplay外</text>
+  <text x="224" y="510" class="body">GIBSをFully active / dynamicで実行</text>
+  <text x="224" y="548" class="body">追加のSurfel / Ray budgetを投入</text>
+  <text x="224" y="586" class="body">IrradianceをPreload sequenceで確定</text>
+</g>
+
+<rect x="904" y="360" width="512" height="292" rx="8" class="focal" data-bounds="strict"/>
+<g data-fit="text" data-box="944,390,432,232">
+  <text x="944" y="420" class="eyebrow">FROZEN APPLY STATE</text>
+  <text x="944" y="462" class="h">60Hz Gameplay</text>
+  <text x="944" y="510" class="body">Irradiance updateを停止</text>
+  <text x="944" y="548" class="body">Surfel / Probe lightingだけ毎Frame適用</text>
+  <text x="944" y="586" class="body">GPU timeを2ms未満へ収める</text>
+</g>
+
+<text x="72" y="810" class="body" data-bounds="strict">この切替はGIBS一般の制約ではなく、Stadium内容をLevel load時に固定できるCFB25の運用設計。</text>
+<text x="72" y="846" class="small" data-bounds="strict">Source: PDF pp.57–58。Skateは別条件で60Hz fully dynamicを維持するため、このState transitionを適用しない。</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Data flow -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,"Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}
+.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}
+.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+.return{fill:none;stroke:#a8b0bd;stroke-width:3;stroke-dasharray:10 8}.danger{fill:#241b1d;stroke:#e27c7c;stroke-width:2}
+</style>
+<defs>
+<marker id="ft-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="ft-arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+</defs>
+<path d="M368 328 H504" class="edge" marker-end="url(#ft-arrow)"/>
+<path d="M368 532 H440 Q456 532 456 516 V452 Q456 436 472 436 H504" class="return" marker-end="url(#ft-arrow)"/>
+<path d="M800 436 H920" class="primary" marker-end="url(#ft-arrow-a)"/>
+<path d="M1176 436 H1264" class="edge" marker-end="url(#ft-arrow)"/>
+<rect x="72" y="246" width="296" height="164" rx="8" class="node" data-bounds="strict"/>
+<rect x="72" y="454" width="296" height="164" rx="8" class="node" data-bounds="strict"/>
+<rect x="504" y="308" width="296" height="256" rx="8" class="node" data-bounds="strict"/>
+<rect x="920" y="332" width="256" height="208" rx="8" class="focal" data-bounds="strict"/>
+<rect x="1264" y="352" width="264" height="168" rx="8" class="node" data-bounds="strict"/>
+<g data-fit="text" data-box="96,268,248,124">
+<text x="96" y="290" class="eyebrow">CURRENT FRAME</text>
+<text x="96" y="332" class="h">1 sample / froxel</text>
+<text x="96" y="370" class="body">Halton offsetをray全体で共有</text>
+<text x="96" y="397" class="small">materialとscatteringを同期</text>
+</g>
+<g data-fit="text" data-box="96,476,248,124">
+<text x="96" y="498" class="eyebrow">FRAME N-1</text>
+<text x="96" y="540" class="h">Previous history</text>
+<text x="96" y="578" class="body">scattering + extinction</text>
+<text x="96" y="605" class="small">前Frameのclip-space volume</text>
+</g>
+<g data-fit="text" data-box="528,332,248,198">
+<text x="528" y="354" class="eyebrow">REPROJECT + GUARD</text>
+<text x="528" y="398" class="h">現在のFroxelへ再投影</text>
+<text x="528" y="442" class="body"><tspan x="528">Frustum内: historyを利用</tspan><tspan x="528" dy="31">Frustum外: historyをskip</tspan></text>
+<text x="528" y="518" class="small">velocity補正は未採用の問い</text>
+</g>
+<g data-fit="text" data-box="944,356,208,150">
+<text x="944" y="378" class="eyebrow">EMA BLEND</text>
+<text x="944" y="424" class="h">Current: 5%</text>
+<text x="944" y="466" class="body">previous historyとblend</text>
+<text x="944" y="501" class="small">時間方向にsampleを蓄積</text>
+</g>
+<g data-fit="text" data-box="1288,376,216,112">
+<text x="1288" y="398" class="eyebrow">OUTPUT</text>
+<text x="1288" y="442" class="h">Temporal volume</text>
+<text x="1288" y="482" class="body">aliasing / noiseを抑制</text>
+</g>
+<text x="72" y="64" class="eyebrow">DATA FLOW</text>
+<text x="72" y="112" class="title" data-bounds="strict">Temporal Volumetric Integration — 現在sampleとHistoryの合流</text>
+<text x="72" y="160" class="sub" data-bounds="strict">Under-samplingを時間方向へ分散する一方、動的変化には明示的なFailureが残る</text>
+<rect x="72" y="682" width="1456" height="112" rx="8" class="danger" data-bounds="strict"/>
+<g data-fit="text" data-box="96,704,1408,64">
+<text x="96" y="732" class="h" style="fill:#e27c7c">Sourceが残した未解決領域</text>
+<text x="420" y="732" class="body">material animationのtrail / moving lightsのtrail / volume intersection / animated volume</text>
+<text x="96" y="767" class="small">velocity reprojection と neighbour clamping は検討案であり、採用済み解ではない。</text>
+</g>
+<text x="72" y="848" class="small" data-bounds="strict">Source: PDF pages 21–26。原資料の技術内容を基に日本語で再構成。</text>
+</svg>

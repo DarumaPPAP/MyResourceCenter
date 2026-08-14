@@ -2,37 +2,66 @@
 <!-- knowledge-figure-design type: Process -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
 <rect width="1600" height="900" fill="#111318"></rect>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
-<text x="72" y="54" class="eyebrow">PROCESS</text>
-<text x="72" y="100" class="title" data-bounds="strict">Serac — Production Lessons</text>
-<text x="72" y="154" class="sub" data-bounds="strict">巨大shader codebaseを長期運用するSoftware Engineeringとしての成果と課題</text>
-<path d="M 539 435 H 567" class="edge" marker-end="url(#arr)"></path>
-<path d="M 1033 435 H 1061" class="edge" marker-end="url(#arr)"></path>
-<rect x="72" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
-<text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,414.6666666666667,320">
-<text x="98.0" y="304" class="h">What Went Well</text>
-<text x="98.0" y="341" class="body">実際にshipping</text>
-<text x="98.0" y="366" class="body">Live edit</text>
-<text x="98.0" y="391" class="body">Node Graph双方向統合</text>
-<text x="98.0" y="416" class="body">直接shader logicを書ける</text>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.warning{fill:#211e18;stroke:#e2b85c;stroke-width:2}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+</style>
+<defs>
+<marker id="arr047" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker>
+<marker id="arrA047" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker>
+</defs>
+<text x="72" y="54" class="eyebrow" data-bounds="strict">PROCESS · DECISION TRAIL</text>
+<text x="72" y="104" class="title" data-bounds="strict">SpireとTFXからSeracへ</text>
+<text x="72" y="150" class="sub" data-bounds="strict">既存HLSLを捨てず、declarative compositionとinterface交換を取り込む</text>
+
+<path d="M392 330 H440" class="edge" marker-end="url(#arr047)"></path>
+<path d="M392 350 H416 V610 H440" class="edge" marker-end="url(#arr047)"></path>
+<path d="M770 330 H818" class="edge" marker-end="url(#arr047)"></path>
+<path d="M1118 330 H1150 V452 H1190" class="primary" marker-end="url(#arrA047)"></path>
+<path d="M770 610 H1150 V500 H1190" class="primary" marker-end="url(#arrA047)"></path>
+
+<rect x="72" y="230" width="320" height="240" rx="8" class="node" data-bounds="strict"></rect>
+<text x="98" y="266" class="eyebrow">PROBLEM</text>
+<g data-fit="text" data-box="98,280,268,166">
+<text x="98" y="304" class="h">旧C++ generator</text>
+<text x="98" y="342" class="body">code-printing-code</text>
+<text x="98" y="370" class="body">slow iteration</text>
+<text x="98" y="398" class="body">limited extensibility</text>
 </g>
-<rect x="567" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
-<text x="591" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320">
-<text x="592.6666666666667" y="304" class="h">Strongest Idea</text>
-<text x="592.6666666666667" y="361" class="metric">Component Replacement</text>
-<text x="592.6666666666667" y="395" class="body">Modularity / Extensibility</text>
-<text x="592.6666666666667" y="420" class="body">Game team固有実装をcoreから分離</text>
+
+<rect x="440" y="230" width="330" height="240" rx="8" class="node" data-bounds="strict"></rect>
+<text x="466" y="266" class="eyebrow">SPIRE · ADOPT</text>
+<g data-fit="text" data-box="466,280,278,166">
+<text x="466" y="304" class="h">Declarative pipeline</text>
+<text x="466" y="342" class="body">explicit entry pointでなく</text>
+<text x="466" y="370" class="body">outputsを宣言</text>
+<text x="466" y="398" class="body">interfaceで実装交換</text>
 </g>
-<rect x="1061" y="240" width="467" height="390" rx="8" class="focal" data-bounds="strict"></rect>
-<text x="1085" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320">
-<text x="1087.3333333333335" y="304" class="h">Trade-offs</text>
-<text x="1087.3333333333335" y="341" class="body">Generated HLSLがverbose</text>
-<text x="1087.3333333333335" y="366" class="body">Fake virtual callの限界</text>
-<text x="1087.3333333333335" y="391" class="body">Auto interpolationの見えづらさ</text>
+
+<rect x="818" y="230" width="300" height="240" rx="8" class="warning" data-bounds="strict"></rect>
+<text x="844" y="266" class="eyebrow">SPIRE · BOUNDARY</text>
+<g data-fit="text" data-box="844,280,248,166">
+<text x="844" y="304" class="h">全面rewriteは不可</text>
+<text x="844" y="350" class="body">Frostbiteには</text>
+<text x="844" y="382" class="body">180,000 linesのHLSL</text>
 </g>
-<text x="72" y="846" class="small" data-bounds="strict">新しいshading modelより「composition・binding・toolingをlanguageで解く」ことがSeracの価値。</text>
+
+<rect x="440" y="510" width="330" height="200" rx="8" class="node" data-bounds="strict"></rect>
+<text x="466" y="546" class="eyebrow">TFX · ADOPT</text>
+<g data-fit="text" data-box="466,558,278,128" transform="translate(605.00 622.00) scale(0.96000) translate(-610.05 -605.00)">
+<text x="466" y="582" class="h">HLSL-preserving wrapper</text>
+<text x="466" y="622" class="body">実行logicはpure HLSL</text>
+<text x="466" y="650" class="body">interface systemも保持</text>
+</g>
+
+<rect x="1190" y="330" width="338" height="300" rx="8" class="focal" data-bounds="strict"></rect>
+<text x="1216" y="366" class="eyebrow">ADOPTED · 2018</text>
+<g data-fit="text" data-box="1216,380,286,220">
+<text x="1216" y="408" class="h">Serac</text>
+<text x="1216" y="452" class="body">Component / interface</text>
+<text x="1216" y="482" class="body">Full-pipeline composition</text>
+<text x="1216" y="512" class="body">Pure HLSL logicを保持</text>
+<text x="1216" y="560" class="body">両者の採用点を統合</text>
+</g>
+
+<text x="72" y="842" class="small" data-bounds="strict">原資料slides 11–17の技術内容を基に日本語で再構成。Spire/TFXの完全なfeature equivalenceは主張しない。</text>
 </svg>

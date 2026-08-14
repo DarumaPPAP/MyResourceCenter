@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Data flow -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"></rect>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.link{fill:none;stroke:#67a7ff;stroke-width:3}.dash{fill:none;stroke:#a8b0bd;stroke-width:3;stroke-dasharray:8 8}
+</style>
+<defs><marker id="arr-refl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arr-refl-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker><marker id="arr-refl-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"></path></marker></defs>
+<text x="72" y="54" class="eyebrow" data-bounds="strict">DATA FLOW · PAGES 44–50</text>
+<text x="72" y="102" class="title" data-bounds="strict">Planar / SSR / Probe — Sourceで明示された合成範囲を分ける</text>
+<text x="72" y="152" class="sub" data-bounds="strict">Planar / SSRのresolve順はcodeで明示。Probeは合成されるが、順序と式はSourceにない</text>
+<path d="M312 282 H374" class="edge" marker-end="url(#arr-refl)"></path>
+<path d="M312 466 H374" class="edge" marker-end="url(#arr-refl)"></path>
+<path d="M646 282 H700 Q712 282 712 294 V342 Q712 354 724 354 H742" class="primary" marker-end="url(#arr-refl-a)"></path>
+<path d="M646 466 H700 Q712 466 712 454 V430 Q712 418 724 418 H742" class="primary" marker-end="url(#arr-refl-a)"></path>
+<path d="M1028 388 H1190" class="primary" marker-end="url(#arr-refl-a)"></path>
+<path d="M312 650 H520 V760 H1120 V476 H1190" class="dash" marker-end="url(#arr-refl)"></path>
+<path d="M900 650 H1120 V540 H1190" class="dash" marker-end="url(#arr-refl)"></path>
+<text x="1050" y="364" class="small">resolved reflection</text>
+<text x="544" y="748" class="small">Probeの順序 / 合成式はSourceに未提示</text>
+<rect x="72" y="218" width="240" height="128" rx="8" class="node" data-bounds="strict"></rect>
+<g data-fit="text" data-box="96,236,192,86">
+<text x="96" y="260" class="eyebrow">SOURCE A</text>
+<text x="96" y="300" class="h">Planar Reflection</text>
+</g>
+<rect x="374" y="204" width="272" height="156" rx="8" class="node2" data-bounds="strict"></rect>
+<g data-fit="text" data-box="398,224,224,112">
+<text x="398" y="248" class="eyebrow">PAYLOAD</text>
+<text x="398" y="286" class="h">RGB: color</text>
+<text x="398" y="318" class="h">A: region mask</text>
+</g>
+<rect x="72" y="402" width="240" height="128" rx="8" class="node" data-bounds="strict"></rect>
+<g data-fit="text" data-box="96,420,192,86">
+<text x="96" y="444" class="eyebrow">SOURCE B</text>
+<text x="96" y="484" class="h">SSR Trace</text>
+</g>
+<rect x="374" y="388" width="272" height="156" rx="8" class="node2" data-bounds="strict"></rect>
+<g data-fit="text" data-box="398,408,224,112">
+<text x="398" y="432" class="eyebrow">PAYLOAD</text>
+<text x="398" y="470" class="h">RG: TraceUV</text>
+<text x="398" y="502" class="h">B: SSRWeight</text>
+</g>
+<rect x="742" y="276" width="286" height="224" rx="8" class="focal" data-bounds="strict"></rect>
+<g data-fit="text" data-box="768,298,234,178" transform="translate(885.00 387.00) scale(0.83150) translate(-910.01 -388.50)">
+<text x="768" y="322" class="eyebrow">RESOLVE PRECEDENCE</text>
+<text x="768" y="362" class="h">1. Planar mask → return</text>
+<text x="768" y="398" class="h">2. Weight ≈ 0 → discard</text>
+<text x="768" y="434" class="h">3. ResolveSSR</text>
+<text x="768" y="468" class="small">Planar済み / low smoothnessはtrace skip</text>
+</g>
+<rect x="72" y="586" width="240" height="128" rx="8" class="node" data-bounds="strict"></rect>
+<g data-fit="text" data-box="96,604,192,86">
+<text x="96" y="628" class="eyebrow">SOURCE C</text>
+<text x="96" y="668" class="h">Reflection Probe</text>
+</g>
+<rect x="610" y="584" width="290" height="132" rx="8" class="node2" data-bounds="strict"></rect>
+<g data-fit="text" data-box="636,602,238,90" transform="translate(755.00 647.00) scale(0.87359) translate(-773.36 -652.50)">
+<text x="636" y="626" class="eyebrow">HIGH-RES DISTORTION</text>
+<text x="636" y="664" class="body">Face normal − normal-map normal</text>
+<text x="636" y="692" class="small">stretchingを緩和</text>
+</g>
+<rect x="1190" y="308" width="338" height="248" rx="8" class="focal" data-bounds="strict"></rect>
+<g data-fit="text" data-box="1216,330,286,202">
+<text x="1216" y="354" class="eyebrow">INTEGRATED OUTPUT</text>
+<text x="1216" y="400" class="h">Reflection</text>
+<text x="1216" y="442" class="body">Planar / SSR: resolve codeあり</text>
+<text x="1216" y="472" class="body">Reflection Probe: 合成を明記</text>
+<text x="1216" y="502" class="body">Probeの順序 / 式: 未提示</text>
+</g>
+<text x="72" y="852" class="small" data-bounds="strict">原資料 pages 44–50 のpayloadとresolve codeを基に日本語で再構成。合成式の未提示部分は補っていない。</text>
+</svg>

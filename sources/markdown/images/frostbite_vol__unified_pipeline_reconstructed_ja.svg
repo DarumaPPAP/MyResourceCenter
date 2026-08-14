@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Data flow -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,"Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}
+.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}
+.mono{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}
+.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}
+.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.chip{fill:#202631;stroke:#343c49;stroke-width:1}
+</style>
+<defs>
+<marker id="fp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="fp-arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+</defs>
+<path d="M312 424 H354" class="edge" marker-end="url(#fp-arrow)"/>
+<path d="M594 424 H636" class="primary" marker-end="url(#fp-arrow-a)"/>
+<path d="M876 424 H918" class="edge" marker-end="url(#fp-arrow)"/>
+<path d="M1158 424 H1200" class="edge" marker-end="url(#fp-arrow)"/>
+<rect x="72" y="240" width="240" height="390" rx="8" class="node" data-bounds="strict"/>
+<rect x="354" y="240" width="240" height="390" rx="8" class="focal" data-bounds="strict"/>
+<rect x="636" y="240" width="240" height="390" rx="8" class="node" data-bounds="strict"/>
+<rect x="918" y="240" width="240" height="390" rx="8" class="node" data-bounds="strict"/>
+<rect x="1200" y="240" width="240" height="390" rx="8" class="node" data-bounds="strict"/>
+<g data-fit="text" data-box="96,264,192,330">
+<text x="96" y="286" class="eyebrow">STAGE 01</text>
+<text x="96" y="330" class="h">Media入力</text>
+<text x="96" y="376" class="body"><tspan x="96">Depth / Height fog</tspan><tspan x="96" dy="30">Local fog volume</tspan><tspan x="96" dy="30">Density texture</tspan></text>
+<rect x="96" y="492" width="176" height="54" rx="4" class="chip"/>
+<text x="112" y="525" class="small">物理量でauthoring</text>
+<text x="96" y="580" class="small">absorption / scattering</text>
+</g>
+<g data-fit="text" data-box="378,264,192,330">
+<text x="378" y="286" class="eyebrow">STAGE 02</text>
+<text x="378" y="330" class="h">Froxel / V-Buffer</text>
+<text x="378" y="374" class="body"><tspan x="378">Camera-aligned 3D</tspan><tspan x="378" dy="29">default 8×8 × 64</tspan></text>
+<text x="378" y="456" class="small mono"><tspan x="378">RGBA16F:</tspan><tspan x="378" dy="26">scatter.rgb + extinction</tspan><tspan x="378" dy="26">emissive.rgb + phase g</tspan></text>
+<text x="378" y="570" class="small">material と lighting を分離</text>
+</g>
+<g data-fit="text" data-box="660,264,192,330">
+<text x="660" y="286" class="eyebrow">STAGE 03</text>
+<text x="660" y="330" class="h">Froxel lighting</text>
+<text x="660" y="376" class="body"><tspan x="660">1 sample / froxel</tspan><tspan x="660" dy="30">Indirect + Sun</tspan><tspan x="660" dy="30">+ Local lights</tspan></text>
+<rect x="660" y="492" width="176" height="62" rx="4" class="chip"/>
+<text x="676" y="519" class="small"><tspan x="676">regular shadow</tspan><tspan x="676" dy="23">× volumetric shadow</tspan></text>
+<text x="660" y="590" class="small">tile light list を再利用</text>
+</g>
+<g data-fit="text" data-box="942,264,192,330">
+<text x="942" y="286" class="eyebrow">STAGE 04</text>
+<text x="942" y="330" class="h">Temporal</text>
+<text x="942" y="376" class="body"><tspan x="942">Halton jitter</tspan><tspan x="942" dy="30">material / scattering同期</tspan><tspan x="942" dy="30">history reprojection</tspan></text>
+<rect x="942" y="492" width="176" height="54" rx="4" class="chip"/>
+<text x="958" y="525" class="small">current blend: 5%</text>
+<text x="942" y="580" class="small">out-of-frustum → skip</text>
+</g>
+<g data-fit="text" data-box="1224,264,192,330">
+<text x="1224" y="286" class="eyebrow">STAGE 05</text>
+<text x="1224" y="330" class="h">Final PM volume</text>
+<text x="1224" y="376" class="body"><tspan x="1224">view ray方向へ</tspan><tspan x="1224" dy="30">scattering と</tspan><tspan x="1224" dy="30">transmittanceを積分</tspan></text>
+<rect x="1224" y="492" width="176" height="78" rx="4" class="chip"/>
+<text x="1240" y="519" class="small"><tspan x="1240">opaque: per pixel</tspan><tspan x="1240" dy="23">transparent: vertex</tspan><tspan x="1240" dy="23">evaluation → pixel apply</tspan></text>
+</g>
+<text x="72" y="64" class="eyebrow">DATA FLOW</text>
+<text x="72" y="112" class="title" data-bounds="strict">Unified Volumetric Rendering — 物性からScene適用まで</text>
+<text x="72" y="160" class="sub" data-bounds="strict">Froxel / V-Bufferを境界にMaterialとLightingを分け、同じ体積表現を最後まで運ぶ</text>
+<rect x="72" y="680" width="1368" height="104" rx="8" fill="#202631" stroke="#343c49" stroke-width="2" data-bounds="strict"/>
+<g data-fit="text" data-box="96,700,1320,58">
+<text x="96" y="727" class="h">設計上の焦点</text>
+<text x="300" y="727" class="body">Effectごとの特例を足すのではなく、PM properties → lighting → integration の契約を共通化する。</text>
+<text x="96" y="760" class="small">Source: PDF pages 12–20, 27–31。原資料の技術内容を基に日本語で再構成。</text>
+</g>
+<text x="72" y="848" class="small" data-bounds="strict">MyResourceCenter · Frostbite Physically Based and Unified Volumetric Rendering</text>
+</svg>

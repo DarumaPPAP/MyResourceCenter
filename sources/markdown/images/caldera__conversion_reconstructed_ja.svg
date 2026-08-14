@@ -1,37 +1,71 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Process -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
-<rect width="1600" height="900" fill="#111318"></rect>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
-<text x="72" y="54" class="eyebrow">PROCESS</text>
-<text x="72" y="100" class="title" data-bounds="strict">Caldera — Production Data → OpenUSD</text>
-<text x="72" y="154" class="sub" data-bounds="strict">Call of Duty独自の深い参照Graphを、研究可能なOpenUSD Sceneへ変換する</text>
-<path d="M 539 435 H 567" class="edge" marker-end="url(#arr)"></path>
-<path d="M 1033 435 H 1061" class="edge" marker-end="url(#arr)"></path>
-<rect x="72" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
-<text x="96" y="274" class="eyebrow">STEP 01</text>
-<g data-fit="text" data-box="98.0,288,414.6666666666667,320">
-<text x="98.0" y="304" class="h">Production Source</text>
-<text x="98.0" y="341" class="body">map files / xmodels / GDTs</text>
-<text x="98.0" y="366" class="body">深くnestedした独自Graph</text>
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:28px;font-weight:800;fill:#ff8a3d}.card{fill:#181c23;stroke:#343c49;stroke-width:2}.card2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.constraint{fill:#171a20;stroke:#e2b85c;stroke-width:2}</style>
+<defs>
+  <marker id="caldera-process-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+  <marker id="caldera-process-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+</defs>
+<text x="72" y="54" class="eyebrow" data-bounds="strict">PROCESS · SOURCE SLIDES 7–8</text>
+<text x="72" y="102" class="title" data-bounds="strict">Production graphの関係をOpenUSDへ残す</text>
+<text x="72" y="150" class="sub" data-bounds="strict">Sourceを最新depotへspliceしてから、既存converterと後発USD toolsを利用する</text>
+
+<path d="M412 445 H436" class="edge" marker-end="url(#caldera-process-arrow)"/>
+<path d="M776 445 H800" class="edge" marker-end="url(#caldera-process-arrow)"/>
+<path d="M1140 445 H1164" class="primary" marker-end="url(#caldera-process-arrow-accent)"/>
+<rect x="72" y="232" width="340" height="408" rx="8" class="card" data-bounds="strict"/>
+<text x="96" y="270" class="eyebrow">STEP 01 · INPUT</text>
+<g data-fit="text" data-box="96,294,292,318">
+  <text x="96" y="318" class="h">Production source graph</text>
+  <text x="96" y="364" class="body">Deeply nested references</text>
+  <text x="96" y="399" class="body">• map files</text>
+  <text x="96" y="429" class="body">• xmodels</text>
+  <text x="96" y="459" class="body">• GDTs</text>
+  <text x="96" y="515" class="small">Content + toolsが</text>
+  <text x="96" y="541" class="small">single depot / branchesに密結合</text>
 </g>
-<rect x="567" y="240" width="467" height="390" rx="8" class="node" data-bounds="strict"></rect>
-<text x="591" y="274" class="eyebrow">STEP 02</text>
-<g data-fit="text" data-box="592.6666666666667,288,414.6666666666667,320">
-<text x="592.6666666666667" y="304" class="h">Conversion</text>
-<text x="592.6666666666667" y="341" class="body">元構成とほぼ1:1</text>
-<text x="592.6666666666667" y="366" class="body">Skeleton / Instancing保持</text>
-<text x="592.6666666666667" y="391" class="body">Scene annotations保持</text>
+
+<rect x="436" y="232" width="340" height="408" rx="8" class="card2" data-bounds="strict"/>
+<text x="460" y="270" class="eyebrow">STEP 02 · MIGRATE</text>
+<g data-fit="text" data-box="460,294,292,318">
+  <text x="460" y="318" class="h">最新depotへsplice</text>
+  <text x="460" y="364" class="body">Caldera source dataを移す</text>
+  <text x="460" y="411" class="body">General backward</text>
+  <text x="460" y="438" class="body">compatibilityを利用</text>
+  <text x="460" y="502" class="metric">minimal fixes</text>
+  <text x="460" y="538" class="small">Sourceが報告した結果</text>
 </g>
-<rect x="1061" y="240" width="467" height="390" rx="8" class="focal" data-bounds="strict"></rect>
-<text x="1085" y="274" class="eyebrow">STEP 03</text>
-<g data-fit="text" data-box="1087.3333333333335,288,414.6666666666667,320">
-<text x="1087.3333333333335" y="304" class="h">OpenUSD Dataset</text>
-<text x="1087.3333333333335" y="341" class="body">Proxy variants</text>
-<text x="1087.3333333333335" y="366" class="body">Point instancing</text>
-<text x="1087.3333333333335" y="391" class="body">Sub-maps</text>
-<text x="1087.3333333333335" y="416" class="body">Texture / Materialは対象外</text>
+
+<rect x="800" y="232" width="340" height="408" rx="8" class="card2" data-bounds="strict"/>
+<text x="824" y="270" class="eyebrow">STEP 03 · CONVERT</text>
+<g data-fit="text" data-box="824,294,292,318">
+  <text x="824" y="318" class="h">Converter / USD tools</text>
+  <text x="824" y="364" class="body">既存format conversion</text>
+  <text x="824" y="399" class="body">3rd-party / cinematics</text>
+  <text x="824" y="429" class="body">Outsourcing / forked tech</text>
+  <text x="824" y="477" class="body">後発USD toolchainを利用</text>
+  <text x="824" y="531" class="small">最新depot内でOpenUSDへ変換</text>
 </g>
-<text x="72" y="846" class="small" data-bounds="strict">目的は最終画の完全再現ではなく、geometry・hierarchy・object relationshipの研究。</text>
+
+<rect x="1164" y="232" width="364" height="408" rx="8" class="focal" data-bounds="strict"/>
+<text x="1188" y="270" class="eyebrow">STEP 04 · OUTPUT</text>
+<g data-fit="text" data-box="1188,294,316,318">
+  <text x="1188" y="318" class="h">OpenUSD scene</text>
+  <text x="1188" y="364" class="metric">near 1:1</text>
+  <text x="1188" y="400" class="body">元file structureとの対応</text>
+  <text x="1188" y="448" class="body">保持例:</text>
+  <text x="1188" y="478" class="body">• Skeletons</text>
+  <text x="1188" y="508" class="body">• Instancing</text>
+  <text x="1188" y="538" class="body">• Scene annotations</text>
+  <text x="1188" y="588" class="small">一部dataはdiscarded</text>
+</g>
+
+<rect x="72" y="688" width="1456" height="132" rx="8" class="constraint" data-bounds="strict"/>
+<g data-fit="text" data-box="96,708,1408,92">
+  <text x="96" y="732" class="eyebrow">CONSTRAINT · OPEN FORMAT ≠ EASY FULL-SCENE DISPLAY</text>
+  <text x="96" y="772" class="body">Windows usdviewを中心にHoudini / Omniverse / Blender / 複数OSで確認したが、full dataset表示は多くのapplication / current hardwareでchallenging。</text>
+</g>
+<text x="72" y="870" class="small" data-bounds="strict">再構成境界: Sourceにないlossless保証や未列挙fieldは追加していない</text>
 </svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:22px;font-weight:700}.body{font-size:18px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:22px;font-weight:800}.bar{fill:#778190}.bar2{fill:#a8b0bd}.focal{fill:#ff8a3d}.grid{stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}
+</style>
+
+<text x="72" y="54" class="eyebrow">BAR CHART</text>
+<text x="72" y="102" class="title" data-bounds="strict">Skate — Production最適化を積み上げた平均GIBS GPU time</text>
+<text x="72" y="150" class="sub" data-bounds="strict">Xbox Series X / 1440p（Upscalingなし）/ Skate flythrough / 60fps target</text>
+
+<!-- zero-based quantitative axis, 0–3.5 ms -->
+<line x1="440" y1="214" x2="440" y2="730" class="axis"/>
+<line x1="720" y1="214" x2="720" y2="730" class="grid"/>
+<line x1="1000" y1="214" x2="1000" y2="730" class="grid"/>
+<line x1="1280" y1="214" x2="1280" y2="730" class="grid"/>
+<line x1="1420" y1="214" x2="1420" y2="730" class="grid"/>
+<line x1="440" y1="730" x2="1420" y2="730" class="axis"/>
+
+<text x="420" y="762" class="small" data-bounds="strict">0</text>
+<text x="705" y="762" class="small" data-bounds="strict">1</text>
+<text x="985" y="762" class="small" data-bounds="strict">2</text>
+<text x="1265" y="762" class="small" data-bounds="strict">3</text>
+<text x="1392" y="762" class="small" data-bounds="strict">3.5 ms</text>
+
+<g data-fit="text" data-box="72,224,336,466">
+  <text x="72" y="266" class="h">Baseline</text>
+  <text x="72" y="354" class="h">+ Offline BLAS</text>
+  <text x="72" y="442" class="h">+ Rebraiding</text>
+  <text x="72" y="530" class="h">+ 20m cutoff</text>
+  <text x="72" y="618" class="h">+ Shadowmap</text>
+</g>
+
+<rect x="440" y="232" width="890.4" height="48" rx="4" class="bar" data-bounds="strict"/>
+<rect x="440" y="320" width="820.4" height="48" rx="4" class="bar" data-bounds="strict"/>
+<rect x="440" y="408" width="792.4" height="48" rx="4" class="bar" data-bounds="strict"/>
+<rect x="440" y="496" width="733.6" height="48" rx="4" class="bar2" data-bounds="strict"/>
+<rect x="440" y="584" width="700" height="48" rx="4" class="focal" data-bounds="strict"/>
+
+<text x="1346" y="264" class="metric" data-bounds="strict">3.18 ms</text>
+<text x="1276" y="352" class="metric" data-bounds="strict">2.93 ms</text>
+<text x="1248" y="440" class="metric" data-bounds="strict">2.83 ms</text>
+<text x="1190" y="528" class="metric" data-bounds="strict">2.62 ms</text>
+<text x="1156" y="616" class="metric" data-bounds="strict">2.50 ms</text>
+
+<text x="72" y="814" class="body" data-bounds="strict">条件：最大200K rays/frame、約100K active surfels、3 clipmaps = 約25K probes。</text>
+<text x="72" y="846" class="small" data-bounds="strict">Source tableは累積平均。差分は −0.25 / −0.10 / −0.21 / −0.12 ms。最終runは3msを超えなかった（PDF pp.53–56）。</text>
+</svg>

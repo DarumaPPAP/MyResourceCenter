@@ -1,39 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
 <!-- knowledge-figure-design type: Data flow -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
-<rect width="1600" height="900" fill="#111318"></rect>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
-<text x="72" y="54" class="eyebrow">DATA FLOW</text>
-<text x="72" y="100" class="title" data-bounds="strict">Serac — DAG / Domain / Automatic Interpolation</text>
-<text x="72" y="154" class="sub" data-bounds="strict">依存Graphからshader stage境界を見つけ、必要dataだけを自動接続する</text>
-<path d="M 535 470 H 569" class="primary" marker-end="url(#arrA)"></path>
-<text x="534" y="454" class="small">data</text>
-<path d="M 1031 470 H 1065" class="primary" marker-end="url(#arrA)"></path>
-<text x="1030" y="454" class="small">data</text>
-<rect x="72" y="320" width="463" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,410.6666666666667,238">
-<text x="98.0" y="380" class="h">Component DAG</text>
-<text x="98.0" y="417" class="body">exportから依存を追跡</text>
-<text x="98.0" y="442" class="body">externがGraph input</text>
-<text x="98.0" y="467" class="body">Unused pathをcull</text>
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:21px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+</style>
+<defs>
+<marker id="arr038" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="arrA038" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+</defs>
+<text x="72" y="54" class="eyebrow" data-bounds="strict">DATA FLOW · COMPILER PIPELINE</text>
+<text x="72" y="104" class="title" data-bounds="strict">TechniqueからStage Codeまで</text>
+<text x="72" y="150" class="sub" data-bounds="strict">Complete shaderの依存関係を先に作り、Domain crossingからplumbingを生成する</text>
+
+<path d="M342 450 H370" class="edge" marker-end="url(#arr038)"/>
+<path d="M640 450 H668" class="edge" marker-end="url(#arr038)"/>
+<path d="M938 450 H966" class="primary" marker-end="url(#arrA038)"/>
+<path d="M1236 450 H1264" class="primary" marker-end="url(#arrA038)"/>
+
+<rect x="72" y="270" width="270" height="360" rx="8" class="node" data-bounds="strict"/>
+<text x="96" y="306" class="eyebrow">AUTHORING</text>
+<g data-fit="text" data-box="96,322,222,282">
+<text x="96" y="348" class="h">Components</text>
+<text x="96" y="384" class="body">Pure HLSL functions</text>
+<text x="96" y="414" class="body">Component refs</text>
+<text x="96" y="444" class="body">Extern inputs</text>
+<text x="96" y="494" class="h">Technique exports</text>
+<text x="96" y="530" class="body">Domain / Semantic</text>
+<text x="96" y="560" class="body">Shader outputsを宣言</text>
 </g>
-<rect x="569" y="320" width="463" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="591" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="594.6666666666667,364,410.6666666666667,238">
-<text x="594.6666666666667" y="380" class="h">Domain Partition</text>
-<text x="594.6666666666667" y="417" class="body">PerVertex / PerView / PerInstance</text>
-<text x="594.6666666666667" y="442" class="body">Vs / Psへ配置</text>
-<text x="594.6666666666667" y="467" class="body">Backendがbindingを生成</text>
+
+<rect x="370" y="270" width="270" height="360" rx="8" class="node" data-bounds="strict"/>
+<text x="394" y="306" class="eyebrow">DEPENDENCIES</text>
+<g data-fit="text" data-box="394,322,222,282">
+<text x="394" y="348" class="h">Complete shader DAG</text>
+<text x="394" y="388" class="body">Exportsから開始</text>
+<text x="394" y="418" class="body">参照componentを追跡</text>
+<text x="394" y="448" class="body">Externがgraph input</text>
+<text x="394" y="504" class="body">Direct source-to-source</text>
+<text x="394" y="534" class="body">translationではない</text>
 </g>
-<rect x="1065" y="320" width="463" height="300" rx="8" class="focal" data-bounds="strict"></rect>
-<text x="1087" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1091.3333333333335,364,410.6666666666667,238">
-<text x="1091.3333333333335" y="380" class="h">Interpolation</text>
-<text x="1091.3333333333335" y="417" class="body">PSがPerVertexを参照</text>
-<text x="1091.3333333333335" y="442" class="body">VS→PS interpolatorを自動挿入</text>
-<text x="1091.3333333333335" y="467" class="body">float4 packingもbackendで処理</text>
+
+<rect x="668" y="270" width="270" height="360" rx="8" class="node" data-bounds="strict"/>
+<text x="692" y="306" class="eyebrow">PARTITION</text>
+<g data-fit="text" data-box="692,322,222,282">
+<text x="692" y="348" class="h">Domains</text>
+<text x="692" y="388" class="body">Export指定をseedに</text>
+<text x="692" y="418" class="body">Vs / Ps等へ配置</text>
+<text x="692" y="470" class="body">Graphをwalkして</text>
+<text x="692" y="500" class="body">各stageを生成</text>
 </g>
-<text x="72" y="846" class="small" data-bounds="strict">便利さと同時に「知らないうちにinterpolatorが増える」危険もあるためdebug visibilityが重要。</text>
+
+<rect x="966" y="270" width="270" height="360" rx="8" class="focal" data-bounds="strict"/>
+<text x="990" y="306" class="eyebrow">DOMAIN CROSSING</text>
+<g data-fit="text" data-box="990,322,222,282">
+<text x="990" y="348" class="h">Automatic</text>
+<text x="990" y="376" class="h">Interpolation</text>
+<text x="990" y="426" class="body">Vertex → Pixelを検出</text>
+<text x="990" y="456" class="body">Interpolatorを挿入</text>
+<text x="990" y="486" class="body">float4へpacking</text>
+<text x="990" y="542" class="body">意図しない増加Riskは</text>
+<text x="990" y="572" class="body">別途観測が必要</text>
+</g>
+
+<rect x="1264" y="270" width="264" height="360" rx="8" class="node" data-bounds="strict"/>
+<text x="1288" y="306" class="eyebrow">OUTPUT</text>
+<g data-fit="text" data-box="1288,322,216,282">
+<text x="1288" y="348" class="h">Stage code</text>
+<text x="1288" y="388" class="body">Vertex shader</text>
+<text x="1288" y="418" class="body">Pixel shader</text>
+<text x="1288" y="448" class="body">Required plumbing</text>
+<text x="1288" y="504" class="body">AllowedDomains 1行で</text>
+<text x="1288" y="534" class="body">計算stageも移動可能</text>
+</g>
+
+<text x="72" y="842" class="small" data-bounds="strict">原資料slides 18–27 / 36–39の技術内容を基に日本語で再構成。AST parsingはordered flow外。</text>
 </svg>

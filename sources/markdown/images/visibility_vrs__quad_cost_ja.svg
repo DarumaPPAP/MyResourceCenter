@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Triangle size別のQuad cost比較</title>
+  <desc id="desc">Regular、Hardware 2×2 VRS、Software VRS targetのcovered pixel当たりPS invocationをLarge、約10-pixel、1-pixel Triangleで比較する棒グラフ。</desc>
+  <rect data-bounds="strict" x="0" y="0" width="1600" height="900" fill="#111318"/>
+  <g data-bounds="strict" data-fit="text" data-box="64 56 1472 90" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
+    <text x="64" y="96" fill="#f4f6f8" font-size="40" font-weight="700">Triangle sizeで変わるQuad cost</text>
+    <text x="64" y="132" fill="#a8b0bd" font-size="18">covered pixel当たりの相対PS invocation ・ Software VRSは実測ではなく0.25×の設計目標</text>
+  </g>
+  <g data-bounds="strict" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
+    <line x1="176" y1="690" x2="1496" y2="690" stroke="#778190" stroke-width="2"/>
+    <line x1="176" y1="210" x2="176" y2="690" stroke="#778190" stroke-width="2"/>
+    <g fill="#778190" font-size="17" text-anchor="end">
+      <text x="158" y="696">0×</text><text x="158" y="576">1×</text><text x="158" y="456">2×</text><text x="158" y="336">3×</text><text x="158" y="216">4×</text>
+    </g>
+    <g stroke="#343c49" stroke-width="1"><line x1="176" y1="570" x2="1496" y2="570"/><line x1="176" y1="450" x2="1496" y2="450"/><line x1="176" y1="330" x2="1496" y2="330"/><line x1="176" y1="210" x2="1496" y2="210"/></g>
+    <g fill="#f4f6f8" font-size="22" text-anchor="middle" font-weight="600"><text x="408" y="738">Large</text><text x="836" y="738">約10-pixel</text><text x="1264" y="738">1-pixel</text></g>
+    <g fill="#a8b0bd" font-size="16" text-anchor="middle"><text x="408" y="766">Triangle</text><text x="836" y="766">Triangle</text><text x="1264" y="766">Triangle</text></g>
+  </g>
+  <g data-bounds="strict" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif" text-anchor="middle">
+    <g fill="#778190"><rect x="270" y="570" width="72" height="120" rx="4"/><rect x="698" y="450" width="72" height="240" rx="4"/><rect x="1126" y="210" width="72" height="480" rx="4"/></g>
+    <g fill="#67a7ff"><rect x="372" y="660" width="72" height="30" rx="4"/><rect x="800" y="570" width="72" height="120" rx="4"/><rect x="1228" y="210" width="72" height="480" rx="4"/></g>
+    <g fill="#ff8a3d"><rect x="474" y="660" width="72" height="30" rx="4"/><rect x="902" y="660" width="72" height="30" rx="4"/><rect x="1330" y="660" width="72" height="30" rx="4"/></g>
+    <g fill="#f4f6f8" font-size="18" font-weight="700"><text x="306" y="552">1×</text><text x="408" y="642">0.25×</text><text x="510" y="642">0.25×</text><text x="734" y="432">約2×</text><text x="836" y="552">約1×</text><text x="938" y="642">0.25×</text><text x="1162" y="192">4×</text><text x="1264" y="192">4×</text><text x="1366" y="642">0.25×</text></g>
+  </g>
+  <g data-bounds="strict" data-fit="text" data-box="244 798 1112 42" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif" font-size="17">
+    <rect x="244" y="801" width="24" height="18" rx="3" fill="#778190"/><text x="280" y="817" fill="#a8b0bd">Regular</text>
+    <rect x="506" y="801" width="24" height="18" rx="3" fill="#67a7ff"/><text x="542" y="817" fill="#a8b0bd">Hardware 2×2 VRS</text>
+    <rect x="854" y="801" width="24" height="18" rx="3" fill="#ff8a3d"/><text x="890" y="817" fill="#a8b0bd">Software VRS target</text>
+  </g>
+  <text data-bounds="strict" x="1536" y="856" text-anchor="end" fill="#778190" font-size="14" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">Source: slides 16–37 / speaker notes</text>
+</svg>

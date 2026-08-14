@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Architecture -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,"Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}
+.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.mono{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}
+.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+</style>
+<defs>
+<marker id="fs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="fs-arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+</defs>
+<path d="M336 364 H440" class="edge" marker-end="url(#fs-arrow)"/>
+<path d="M336 564 H392 Q408 564 408 548 V480 Q408 464 424 464 H440" class="edge" marker-end="url(#fs-arrow)"/>
+<path d="M736 404 H832" class="edge" marker-end="url(#fs-arrow)"/>
+<path d="M736 512 H832" class="primary" marker-end="url(#fs-arrow-a)"/>
+<path d="M1128 364 H1160 V444" class="edge"/>
+<path d="M1128 564 H1160 V468" class="edge"/>
+<path d="M1172 456 H1216" class="primary" marker-end="url(#fs-arrow-a)"/>
+<rect x="72" y="286" width="264" height="156" rx="8" class="node" data-bounds="strict"/>
+<rect x="72" y="486" width="264" height="156" rx="8" class="node" data-bounds="strict"/>
+<rect x="440" y="292" width="296" height="328" rx="8" class="focal" data-bounds="strict"/>
+<rect x="832" y="286" width="296" height="156" rx="8" class="node" data-bounds="strict"/>
+<rect x="832" y="486" width="296" height="156" rx="8" class="node" data-bounds="strict"/>
+<rect x="1216" y="350" width="312" height="212" rx="8" class="node2" data-bounds="strict"/>
+<circle cx="1160" cy="456" r="12" fill="#202631" stroke="#ff8a3d" stroke-width="2"/>
+<text x="1154" y="463" class="body">×</text>
+<g data-fit="text" data-box="96,308,216,104">
+<text x="96" y="330" class="eyebrow">OCCLUDERS</text>
+<text x="96" y="372" class="h">Occluder inputs</text>
+<text x="96" y="408" class="body">Opaque / Particles / PM</text>
+</g>
+<g data-fit="text" data-box="96,508,216,104">
+<text x="96" y="530" class="eyebrow">OUT-OF-VIEW SUPPORT</text>
+<text x="96" y="572" class="h">Extinction clip-map</text>
+<text x="96" y="608" class="body">3 levels / frustum-oriented</text>
+</g>
+<g data-fit="text" data-box="464,316,248,270">
+<text x="464" y="338" class="eyebrow">COMMON SYSTEM</text>
+<text x="464" y="384" class="h">Light Visibility契約</text>
+<text x="464" y="430" class="body"><tspan x="464">Regular shadow map</tspan><tspan x="464" dy="32">Volumetric shadow map</tspan></text>
+<rect x="464" y="514" width="248" height="72" rx="4" fill="#202631" stroke="#343c49"/>
+<text x="482" y="544" class="small mono"><tspan x="482">Vis(x,l) = regular</tspan><tspan x="482" dy="25">× volumetric</tspan></text>
+</g>
+<g data-fit="text" data-box="856,308,248,104">
+<text x="856" y="330" class="eyebrow">REGULAR</text>
+<text x="856" y="372" class="h">Surface shadow map</text>
+<text x="856" y="408" class="body">通常のopaque occlusion</text>
+</g>
+<g data-fit="text" data-box="856,508,248,136">
+<text x="856" y="530" class="eyebrow">VOLUMETRIC</text>
+<text x="856" y="572" class="h">3D transmittance map</text>
+<text x="856" y="608" class="body"><tspan x="856">ortho / perspective</tspan><tspan x="856" dy="27">point / spot lights</tspan></text>
+</g>
+<g data-fit="text" data-box="1240,374,264,154">
+<text x="1240" y="396" class="eyebrow">RECEIVERS</text>
+<text x="1240" y="440" class="h">同じVisibilityを受ける</text>
+<text x="1240" y="482" class="body"><tspan x="1240">Opaque / Transparent</tspan><tspan x="1240" dy="31">Particles / Participating media</tspan></text>
+</g>
+<text x="72" y="64" class="eyebrow">ARCHITECTURE</text>
+<text x="72" y="112" class="title" data-bounds="strict">Volumetric Shadow Maps — 共通Light Shadow Systemへ統合</text>
+<text x="72" y="160" class="sub" data-bounds="strict">Heterogeneous mediaではlight位置のextinctionだけでは足りず、secondary ray上の透過を保持する</text>
+<rect x="72" y="696" width="1456" height="88" rx="8" fill="#202631" stroke="#343c49" stroke-width="2" data-bounds="strict"/>
+<g data-fit="text" data-box="96,716,1408,54">
+<text x="96" y="744" class="body">32³ mapのPS4測定: spot 0.04 ms / point 0.14 ms。値はSourceの特定設定であり一般性能ではない。</text>
+<text x="96" y="771" class="small">Source: PDF pages 11, 38–41, 50–52。原資料の技術内容を基に日本語で再構成。</text>
+</g>
+<text x="72" y="848" class="small" data-bounds="strict">MyResourceCenter · Frostbite Physically Based and Unified Volumetric Rendering</text>
+</svg>

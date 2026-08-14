@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">March of the Monkeys方式別GPU time</title><desc id="desc">Forward、Deferred、VBuffer 1x、2x、4x、4x variableの方式固有合計時間を比較するBar chart。</desc>
+  <rect data-bounds="strict" x="0" y="0" width="1600" height="900" fill="#111318"/>
+  <g data-bounds="strict" data-fit="text" data-box="64 46 1472 118" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif"><text x="64" y="86" fill="#f4f6f8" font-size="40" font-weight="700">March of the Monkeys · 方式固有の合計GPU time</text><text x="64" y="124" fill="#a8b0bd" font-size="18">RTX 3070 · 1080p · DX12 · dense geometry with LODs · trivial material</text><text x="64" y="154" fill="#e2b85c" font-size="16">共通のDepth prepass / VisibilityとShadow passは比較値から除外</text></g>
+  <g data-bounds="strict" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
+    <line x1="210" y1="712" x2="1510" y2="712" stroke="#778190" stroke-width="2"/><line x1="210" y1="222" x2="210" y2="712" stroke="#778190" stroke-width="2"/>
+    <g stroke="#343c49"><line x1="210" y1="614" x2="1510" y2="614"/><line x1="210" y1="516" x2="1510" y2="516"/><line x1="210" y1="418" x2="1510" y2="418"/><line x1="210" y1="320" x2="1510" y2="320"/><line x1="210" y1="222" x2="1510" y2="222"/></g>
+    <g fill="#778190" font-size="16" text-anchor="end"><text x="192" y="718">0.0</text><text x="192" y="620">0.5</text><text x="192" y="522">1.0</text><text x="192" y="424">1.5</text><text x="192" y="326">2.0</text><text x="192" y="228">2.5 ms</text></g>
+    <g text-anchor="middle"><rect x="276" y="228" width="142" height="484" rx="5" fill="#778190"/><text x="347" y="210" fill="#f4f6f8" font-size="21" font-weight="700">2.47</text><rect x="486" y="332" width="142" height="380" rx="5" fill="#778190"/><text x="557" y="314" fill="#f4f6f8" font-size="21" font-weight="700">1.94</text><rect x="696" y="385" width="142" height="327" rx="5" fill="#67a7ff"/><text x="767" y="367" fill="#f4f6f8" font-size="21" font-weight="700">1.67</text><rect x="906" y="430" width="142" height="282" rx="5" fill="#67a7ff"/><text x="977" y="412" fill="#f4f6f8" font-size="21" font-weight="700">1.44</text><rect x="1116" y="447" width="142" height="265" rx="5" fill="#ff8a3d"/><text x="1187" y="429" fill="#ff8a3d" font-size="21" font-weight="700">1.35</text><rect x="1326" y="424" width="142" height="288" rx="5" fill="#67a7ff"/><text x="1397" y="406" fill="#f4f6f8" font-size="21" font-weight="700">1.47</text>
+      <g fill="#f4f6f8" font-size="18" font-weight="600"><text x="347" y="750">Forward</text><text x="557" y="750">Deferred</text><text x="767" y="744">VBuffer</text><text x="977" y="744">VBuffer</text><text x="1187" y="744">VBuffer</text><text x="1397" y="744">VBuffer</text></g><g fill="#a8b0bd" font-size="16"><text x="767" y="772">1×</text><text x="977" y="772">2×</text><text x="1187" y="772">fixed 4×</text><text x="1397" y="772">variable 4×</text></g>
+    </g>
+  </g>
+  <g data-bounds="strict" data-fit="text" data-box="64 804 1200 44" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif"><text x="64" y="832" fill="#a8b0bd" font-size="17">固定4×が最小。Variable 4×はsample選択・sortingの追加作業で固定4×より戻る。</text></g>
+  <text data-bounds="strict" x="1536" y="856" text-anchor="end" fill="#778190" font-size="14" font-family="Inter, Noto Sans JP, Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">Source: slides 145–153</text>
+</svg>

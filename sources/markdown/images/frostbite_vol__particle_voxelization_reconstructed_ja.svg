@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Process -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>
+text{font-family:Inter,"Noto Sans JP","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}
+.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.mono{font-family:SFMono-Regular,Consolas,"Liberation Mono",monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}
+.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.danger{fill:#241b1d;stroke:#e27c7c;stroke-width:2}
+</style>
+<defs>
+<marker id="fv-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="fv-arrow-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+</defs>
+<path d="M344 430 H392" class="edge" marker-end="url(#fv-arrow)"/>
+<path d="M696 430 H744" class="primary" marker-end="url(#fv-arrow-a)"/>
+<path d="M1048 430 H1096" class="edge" marker-end="url(#fv-arrow)"/>
+<rect x="72" y="270" width="272" height="320" rx="8" class="node" data-bounds="strict"/>
+<rect x="392" y="270" width="304" height="320" rx="8" class="node" data-bounds="strict"/>
+<rect x="744" y="270" width="304" height="320" rx="8" class="focal" data-bounds="strict"/>
+<rect x="1096" y="270" width="432" height="320" rx="8" class="node" data-bounds="strict"/>
+<g data-fit="text" data-box="96,294,224,260">
+<text x="96" y="316" class="eyebrow">STEP 01 · CLEAR</text>
+<text x="96" y="360" class="h">UINT work volume</text>
+<text x="96" y="406" class="body"><tspan x="96">Cascaded volumeを</tspan><tspan x="96" dy="31">voxelize前にclear</tspan></text>
+<text x="96" y="500" class="small mono">1.0f extinction → 2048u</text>
+</g>
+<g data-fit="text" data-box="416,294,256,260">
+<text x="416" y="316" class="eyebrow">STEP 02 · NORMALIZE</text>
+<text x="416" y="360" class="h">Extinctionを体積へ配る</text>
+<text x="416" y="408" class="body"><tspan x="416">σₜ′ = σₜ /</tspan><tspan x="416" dy="30">(voxelCount × voxelVolume)</tspan></text>
+<text x="416" y="484" class="small"><tspan x="416">粒子のσₜはunit cube基準</tspan><tspan x="416" dy="25">large cascadeでも過剰にしない</tspan></text>
+</g>
+<g data-fit="text" data-box="768,294,256,260">
+<text x="768" y="316" class="eyebrow">STEP 03 · VOXELIZE</text>
+<text x="768" y="360" class="h">Coherent atomic write</text>
+<text x="768" y="406" class="body"><tspan x="768">particleCount compute</tspan><tspan x="768" dy="31">threadsが同じUINT volumeへ</tspan><tspan x="768" dy="31">InterlockedAdd</tspan></text>
+<text x="768" y="520" class="small">write collisionをatomicで統合</text>
+</g>
+<g data-fit="text" data-box="1120,294,384,260">
+<text x="1120" y="316" class="eyebrow">STEP 04 · CONVERT / USE</text>
+<text x="1120" y="360" class="h">Float16 extinction volume</text>
+<text x="1120" y="406" class="body"><tspan x="1120">UINTをconvertして既存volumeへ追加</tspan><tspan x="1120" dy="31">local light volumetric shadowへ利用</tspan></text>
+<text x="1120" y="498" class="small"><tspan x="1120">receiver: opaque / transparent /</tspan><tspan x="1120" dy="25">particles / participating media</tspan></text>
+</g>
+<text x="72" y="64" class="eyebrow">PROCESS</text>
+<text x="72" y="112" class="title" data-bounds="strict">Particle Voxelization — Atomic AccumulationとExtinction保存</text>
+<text x="72" y="160" class="sub" data-bounds="strict">粒子数やCascade解像度が変わっても、体積あたりのextinctionを一貫させる</text>
+<rect x="72" y="666" width="1456" height="120" rx="8" class="danger" data-bounds="strict"/>
+<g data-fit="text" data-box="96,688,1408,74">
+<text x="96" y="716" class="h" style="fill:#e27c7c">Normalizationを外したFailure</text>
+<text x="460" y="716" class="body">大きいvoxel cascadeほど同じvoxelへのwriteが増え、over-shadowになる。</text>
+<text x="96" y="754" class="small">Source: PDF pages 52–56。原資料の技術内容を基に日本語で再構成。</text>
+</g>
+<text x="72" y="848" class="small" data-bounds="strict">MyResourceCenter · Frostbite Physically Based and Unified Volumetric Rendering</text>
+</svg>
