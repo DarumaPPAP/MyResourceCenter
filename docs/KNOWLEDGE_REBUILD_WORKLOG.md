@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **12 / 82 DONE**。  
-> Remaining unfinished: **70 / 82**。
+> Current verified completion: **13 / 82 DONE**。  
+> Remaining unfinished: **69 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **12件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **13件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -50,6 +50,20 @@ Legacy 12は、同名PDF版を単純複製せず、Google Drive原本PPTX `1OkbS
 
 Legacy 12を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-14 Legacy 13 — ORCA / Online Radiance Cache Acceleration
+
+Legacy 13はGoogle Drive原本PPTX `1olyBBMv7ioCNT0VayTXI48rbunSXM1jx` の本文とSpeaker Notesを再確認し、旧Evidence `DOC-03C63F025BC3` を参考にしつつHuman Knowledge Note V2を新規再作成した。
+
+- 講演内のPath Tracingはprimary direct lightingを含む完全all-ray pipelineではなく、主にindirect path部分を対象とする境界を明記した。
+- RayMachineのTexture Space Cacheで起きたsingle-texel patch allocation / overshadingから、World-space GPU HashMapへ移るDecision Trailを保持した。
+- Multi-scale Voxel Radiance Cache、Sparse / Reconstruction pixel分離、first-hit-only cache、毎frame rebuildというORCAの中核を整理した。
+- Specular heuristicでqualityを戻すとpath countがcontent依存で増えるFailureと、Global Path Budgetによるrenormalizationを別Clusterとして保持した。
+- Source代表値はXbox Series X / 1536×864のPT部分として、Baseline 14.2 ms、Basic ORCA 5.035 ms、Sparse path約82,944、Specular heuristic適用例6.488 ms、budget balancing後約84k pathsを条件付きで記載した。
+- Figureは既存の`orca__hierarchy_reconstructed_ja.svg`、`orca__sparse_reconstruction_reconstructed_ja.svg`、`orca__performance_reconstructed_ja.svg`を再QAして採用。3枚とも`knowledge-figure-design`のtype markerと`full-redesign-v2` markerを保持する。
+- Source外の一般的なRadiance Cache推奨や、他GPUでのspeedup保証は追加しない。
+
+Legacy 13を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -76,7 +90,7 @@ Legacy 12を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **84 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **91 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -88,7 +102,7 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B02 | Legacy | 04-06 | 3 | 21 | DONE | 3/3 | 13 | Caldera / Neural LightGrid / Visibility VRS。現行Figure構成へ再整合 |
 | B03 | Legacy | 07-09 | 3 | 21 | DONE | 3/3 | 18 | 07 Smolder / 08 GIBS / 09 学園アイドルマスター。09はDrive Primary Sourceで再QA後にDONEへ昇格 |
 | B04 | Legacy | 10-12 | 3 | 21 | DONE | 3/3 | 18 | 10 Serac / 11 Frostbite Volumetrics PDF / 12 Frostbite Volumetrics PPTX Speaker Notes。全てPrimary Source再確認済み |
-| B05 | Legacy | 13-15 | 3 | 21 | TODO | 0/3 | TBD | Legacy 13が次 |
+| B05 | Legacy | 13-15 | 3 | 21 | ACTIVE | 1/3 | 3 | 13 ORCA = Google Drive Primary Source再確認後DONE。14 Hemispherical Lightingが次 |
 | B06 | Legacy | 16-18 | 3 | 21 | TODO | 0/3 | TBD | |
 | B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | |
 | B08 | Legacy | 22-24 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -116,8 +130,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **12 / 82 DONE**, **70未完了**
+- Current: **13 / 82 DONE**, **69未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B05 / Legacy 13**
+- 次回開始位置: **B05 / Legacy 14 — Hemispherical Lighting**
