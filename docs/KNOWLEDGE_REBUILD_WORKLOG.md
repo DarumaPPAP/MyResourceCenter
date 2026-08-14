@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **14 / 82 DONE**。  
-> Remaining unfinished: **68 / 82**。
+> Current verified completion: **15 / 82 DONE**。  
+> Remaining unfinished: **67 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **14件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **15件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -79,6 +79,22 @@ Legacy 14はGoogle Drive原本`SIGGRAPH Advances 2024 - Hemispheres Presentation
 
 Legacy 14を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-14 Legacy 15 — FAST AS HELL / idTech 8 Global Illumination
+
+Legacy 15はGoogle Drive原本PPTX `1caexXCgoO1zDddHUl8bPsrsr5LNdIYa5` の本文とSpeaker NotesをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-7AC1381980A0`。旧5 Evidence Unitを再レビューし、Precompute scale failure / RT visibility architecture / Cascaded Light Grid / Packed visibility hit / World Radiance Cache / Irradiance Volume / Final Gather & reconstruction / Complementary paths / Shipping performanceの9 Unitへ再構成した。
+- idTech 7のPath-Traced LightmapをDOOM The Dark Ages規模へそのまま拡大したRough Estimateと、実測Shipping値を混同しないようSource boundaryを分離した。
+- Hardware RTはFull pixel shadingではなくVisibility Toolとして扱い、Hitを128-bit packetへ保存してMaterial / LightingをWorld Radiance Cacheへ集約するDecision Trailを保持した。
+- Cascaded Light Gridは16^3×8、Irradiance Volumeは16^3×6、Local Volumeは10^3、Probe raysは64/32/16というSource構成を条件付きで保持した。これらを一般的な最適値へ昇格しない。
+- World Radiance Cacheは約25cm^3 quantization + LOD、約14MB、約20k active entries/frameというSource例を保持し、N-frame reuseとPrevious-frame Irradianceによるmultiple bounceを整理した。
+- Final Gatherは1 ray/pixelでも0 shadingとし、Screen-space / Radiance Cache / Irradiance Volume lookupへ限定する点を中核として記録した。
+- Shipping hotspotのSeries S / Series X / PS5 / PS5 Pro / PC値は特定Capture条件として保持し、Async effective costとSerial Totalを分離した。
+- 旧Representation DecisionはFigure roleがずれており、`idtech8_gi__019_ja.svg`をLight GridではなくRadiance Cache、`__020_ja.svg`をIrradiance Volume、`__031_ja.svg`をShipping Performanceへ再整合した。
+- Figureは既存の`idtech8_gi__011_ja.svg`、`__019_ja.svg`、`__020_ja.svg`、`__031_ja.svg`を再QAして採用。すべて`knowledge-figure-design` type markerと`full-redesign-v2` markerを保持する。
+
+Legacy 15を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -105,7 +121,7 @@ Legacy 14を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **98 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **105 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -117,8 +133,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B02 | Legacy | 04-06 | 3 | 21 | DONE | 3/3 | 13 | Caldera / Neural LightGrid / Visibility VRS。現行Figure構成へ再整合 |
 | B03 | Legacy | 07-09 | 3 | 21 | DONE | 3/3 | 18 | 07 Smolder / 08 GIBS / 09 学園アイドルマスター。09はDrive Primary Sourceで再QA後にDONEへ昇格 |
 | B04 | Legacy | 10-12 | 3 | 21 | DONE | 3/3 | 18 | 10 Serac / 11 Frostbite Volumetrics PDF / 12 Frostbite Volumetrics PPTX Speaker Notes。全てPrimary Source再確認済み |
-| B05 | Legacy | 13-15 | 3 | 21 | ACTIVE | 2/3 | 6 | 13 ORCA / 14 Hemispherical Lighting = Primary Source再確認後DONE。15 FAST AS HELL — idTech 8 GIが次 |
-| B06 | Legacy | 16-18 | 3 | 21 | TODO | 0/3 | TBD | |
+| B05 | Legacy | 13-15 | 3 | 21 | DONE | 3/3 | 10 | 13 ORCA / 14 Hemispherical Lighting / 15 FAST AS HELL idTech 8 GI。全てPrimary Source再確認済み |
+| B06 | Legacy | 16-18 | 3 | 21 | TODO | 0/3 | TBD | 16 Strand-based Hair and Fur in Indiana Jones and the Great Circle が次 |
 | B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | |
 | B08 | Legacy | 22-24 | 3 | 21 | TODO | 0/3 | TBD | |
 | B09 | Legacy | 25-27 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -145,8 +161,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **14 / 82 DONE**, **68未完了**
+- Current: **15 / 82 DONE**, **67未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B05 / Legacy 15 — FAST AS HELL — idTech 8 Global Illumination**
+- 次回開始位置: **B06 / Legacy 16 — Strand-based Hair and Fur in Indiana Jones and the Great Circle**

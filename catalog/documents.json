@@ -306,5 +306,25 @@
     "localizedImageCount": 3,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "SOUSA_SIGGRAPH_2025_Final.md",
+    "path": "sources/markdown/SOUSA_SIGGRAPH_2025_Final.md",
+    "title": "FAST AS HELL — idTech 8 Global Illumination",
+    "original": "SOUSA_SIGGRAPH_2025_Final.pptx",
+    "sourceFormat": "PPTX",
+    "level": "production / implementation",
+    "engine": "idTech 8",
+    "tags": ["GI", "idTech8", "RadianceCache", "IrradianceVolume", "RayTracing", "AsyncCompute", "DOOM"],
+    "imageCount": 4,
+    "images": [
+      "sources/markdown/images/idtech8_gi__011_ja.svg",
+      "sources/markdown/images/idtech8_gi__019_ja.svg",
+      "sources/markdown/images/idtech8_gi__020_ja.svg",
+      "sources/markdown/images/idtech8_gi__031_ja.svg"
+    ],
+    "localizedImageCount": 4,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]
