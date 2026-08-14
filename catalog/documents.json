@@ -287,5 +287,24 @@
     "localizedImageCount": 3,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.md",
+    "path": "sources/markdown/SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.md",
+    "title": "Hemispherical Lighting Insights — Call of Duty Production Lessons",
+    "original": "SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.pdf",
+    "sourceFormat": "PDF",
+    "level": "production / lighting",
+    "engine": "Call of Duty engine",
+    "tags": ["Lighting", "DirectionalLightmap", "IrradZ", "HHD", "HLSH", "SphericalHarmonics", "AmbientOcclusion", "CallOfDuty"],
+    "imageCount": 3,
+    "images": [
+      "sources/markdown/images/hemisphere__017_ja.svg",
+      "sources/markdown/images/hemisphere__026_ja.svg",
+      "sources/markdown/images/hemisphere__061_ja.svg"
+    ],
+    "localizedImageCount": 3,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]

@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **13 / 82 DONE**。  
-> Remaining unfinished: **69 / 82**。
+> Current verified completion: **14 / 82 DONE**。  
+> Remaining unfinished: **68 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **13件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **14件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -64,6 +64,21 @@ Legacy 13はGoogle Drive原本PPTX `1olyBBMv7ioCNT0VayTXI48rbunSXM1jx` の本文
 
 Legacy 13を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-14 Legacy 14 — Hemispherical Lighting Insights
+
+Legacy 14はGoogle Drive原本`SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.pdf`（`1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw`）のSlide TextとPresentation NotesをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-1A8C78435C4E`。旧5 Evidence Unitを再レビューし、Baked Lighting topology / IrradZ / HHD / Hemispherical fit / Runtime blending / SH hemisphere multiply / Cone occlusionの7 Unitへ再構成した。
+- AHDのnonlinear parameter blendingでIrradZがOvershootするFailureと、`Iz`をInvariantとして保持するIrradZ Encodingを分離して整理した。
+- SourceのProduction Format例として`2.5 bytes / texel`を保持し、一般的なDirectional Lightmap容量へ拡張しない。
+- HHDはConstant AmbientをHemisphere Lightへ置換し、Surface self-bounce近似とruntime Lightset blendingの双方を同じDirectional Modelで扱う流れとして整理した。
+- SH FitではSphere全体ではなくUpper HemisphereをError Domainにし、Source例のRMSE `0.0473464 → 0.0165971`をReference Caseとして条件付きで保持した。Highlight DirectionはGolden Section Searchで求める。
+- Dynamic Object向けProbe SHではLower HemisphereからのLight LeakをFailureとして保持し、Low-endのVertex HHDとHigher-endのPixel HLSHを別Performance Tierとして記録した。
+- Runtime AOはScalar multiplyではなくNormal-centered Visibility ConeとしてSHへ適用する。Cone centerがNormalから外れるとHLSH approximation accuracyが低下するSource boundaryも明記した。
+- Figureは既存の`hemisphere__017_ja.svg`、`hemisphere__026_ja.svg`、`hemisphere__061_ja.svg`を再QAして採用。3枚とも`knowledge-figure-design` type markerと`full-redesign-v2` generation markerを保持する。
+
+Legacy 14を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -90,7 +105,7 @@ Legacy 13を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **91 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **98 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -102,7 +117,7 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B02 | Legacy | 04-06 | 3 | 21 | DONE | 3/3 | 13 | Caldera / Neural LightGrid / Visibility VRS。現行Figure構成へ再整合 |
 | B03 | Legacy | 07-09 | 3 | 21 | DONE | 3/3 | 18 | 07 Smolder / 08 GIBS / 09 学園アイドルマスター。09はDrive Primary Sourceで再QA後にDONEへ昇格 |
 | B04 | Legacy | 10-12 | 3 | 21 | DONE | 3/3 | 18 | 10 Serac / 11 Frostbite Volumetrics PDF / 12 Frostbite Volumetrics PPTX Speaker Notes。全てPrimary Source再確認済み |
-| B05 | Legacy | 13-15 | 3 | 21 | ACTIVE | 1/3 | 3 | 13 ORCA = Google Drive Primary Source再確認後DONE。14 Hemispherical Lightingが次 |
+| B05 | Legacy | 13-15 | 3 | 21 | ACTIVE | 2/3 | 6 | 13 ORCA / 14 Hemispherical Lighting = Primary Source再確認後DONE。15 FAST AS HELL — idTech 8 GIが次 |
 | B06 | Legacy | 16-18 | 3 | 21 | TODO | 0/3 | TBD | |
 | B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | |
 | B08 | Legacy | 22-24 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -130,8 +145,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **13 / 82 DONE**, **69未完了**
+- Current: **14 / 82 DONE**, **68未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B05 / Legacy 14 — Hemispherical Lighting**
+- 次回開始位置: **B05 / Legacy 15 — FAST AS HELL — idTech 8 Global Illumination**
