@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **11 / 82 DONE**。  
-> Remaining unfinished: **71 / 82**。
+> Current verified completion: **12 / 82 DONE**。  
+> Remaining unfinished: **70 / 82**。
 
 ## 正本とBacklog
 
@@ -13,14 +13,14 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **11件のみ**を登録する。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **12件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
 手動Recoveryで11件のMarkdown本文・関連Figureが`main`へ戻ったあと、Repository stateを次のように整理した。
 
 - Legacy 01-08はRecovery時点でDONEを確認し、Catalog / Metaへ再登録した。
-- Legacy 09（学園アイドルマスター）、Legacy 10（Serac）、Legacy 11（Frostbite Volumetrics）は成果物を保持したままRecovered WIPとして扱い、停止したAgent実行の完了宣言は信用せず再QA対象にした。
+- Legacy 09（学園アイドルマスター）、Legacy 10（Serac）、Legacy 11（Frostbite Volumetrics PDF）は成果物を保持したままRecovered WIPとして扱い、停止したAgent実行の完了宣言は信用せず再QA対象にした。
 - Visibility VRS / GIBS / Frostbite VolumetricsのRepresentation Decisionが旧Figure pathを指していた箇所は、現在のMarkdownで実際に使用するArtifactへ整合させた。
 - CEDEC 2026 54件はRecovery対象外。`catalog/documents-cedec2026.json`は未Publishのまま維持する。
 
@@ -30,12 +30,25 @@ Google DriveのPrimary Sourceと、`main`に救出済みのKnowledge Note / Evid
 
 - **Legacy 09 / 学園アイドルマスター**: Google Drive原本PDF `1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft` と、既存Evidence `DOC-3FBC83135073` を再確認。Tile-based Deferred、Hybrid Rendering、GBuffer lifetime、SSR / Planar、TAA / FSR、Monitor / Decal Light、device-specific failureのCritical Factに矛盾なし。
 - **Legacy 10 / Serac**: Google Drive原本PPTX `1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm` と、既存Evidence `DOC-E987BF5DBF03` を再確認。HLSL at Scale、旧C++ generator failure、Spire / TFX、DAG / Domain、DXC AST、Component Replacement、Extern、Automatic Interpolation、Node Graph、Production constraintsのCritical Factに矛盾なし。
-- **Legacy 11 / Frostbite Volumetrics**: Google Drive原本PDF `1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB` と、既存Evidence `DOC-3647B41168E7` を再確認。Froxel / V-Buffer、Temporal Integration、energy-conservative accumulation、PS4 performance、volumetric shadow、particle voxelization、Future WorkのCritical Factに矛盾なし。
+- **Legacy 11 / Frostbite Volumetrics PDF**: Google Drive原本PDF `1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB` と、既存Evidence `DOC-3647B41168E7` を再確認。Froxel / V-Buffer、Temporal Integration、energy-conservative accumulation、PS4 performance、volumetric shadow、particle voxelization、Future WorkのCritical Factに矛盾なし。
 - 3資料とも`<!-- KNOWLEDGE_ENHANCED_V2 -->`、`source_scope`、`coverage_status`、`## この資料で分かること`、`## 情報境界`を保持する。
 - Markdownで参照するlocalized SVGは`knowledge-figure-design type`と`full-redesign-v2` markerを保持していることを再確認した。
 - CatalogはMarkdownで実際に表示するFigure membershipに合わせて再登録する。未使用のprovenance assetを表示Figureへ水増ししない。
 
-この再QAによりLegacy 09-11をRecovered WIPからDONEへ昇格する。Source外の一般論やUnity 6への現在適用可否をSource Factへ混ぜない。
+この再QAによりLegacy 09-11をRecovered WIPからDONEへ昇格した。Source外の一般論やUnity 6への現在適用可否をSource Factへ混ぜない。
+
+## 2026-08-14 Legacy 12 — Frostbite Volumetrics PPTX / Speaker Notes
+
+Legacy 12は、同名PDF版を単純複製せず、Google Drive原本PPTX `1OkbS7E0wkly1drrra9afwBK1Zco8bT_k` の本文とSpeaker NotesをPrimary SourceとしてV2 Noteを再作成した。
+
+- Evidence Workspace: `DOC-7E8B968F5D91`。
+- Speaker Notesで確認できるImplementation Contextを中心に再構成した。特に、Material / Lighting分離、8x8 / 64-slice Froxel、720p約7MB・1080p約15MB per RGBA16F texture、V-Buffer、tiled light-list reuse、5% current Temporal EMA、解析積分、PS4 performanceを保持した。
+- Temporal trail、moving light / material、reflection view、graph material等の未解決項目を実装済みへ昇格しない。
+- Sun / Particle用Fourier Opacity MapsはSource自身がnon-unified special caseと説明しているため、Unified frameworkの例外として明示した。
+- Existing V2 FigureをRepresentation Decisionに従って再利用し、同一内容のFigureを無駄に複製しない。PPTX Noteで新たにCatalog表示対象となるFigureは`frostbite_vol__012_ja.svg`、`__016_ja.svg`、`__021_ja.svg`、`__035_ja.svg`。Volumetric Shadow ArchitectureはPDF Noteと共有する。
+- `representation.json`の旧`integration → __035`対応は不正確だったため、IntegrationはCode / Equation + Prose、`__035`はPerformance Chartへ役割を修正した。
+
+Legacy 12を7 Gate完了としてDONEへ登録する。
 
 ## 運用ルール
 
@@ -63,7 +76,7 @@ Google DriveのPrimary Sourceと、`main`に救出済みのKnowledge Note / Evid
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **77 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **84 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -74,8 +87,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B01 | Legacy | 01-03 | 3 | 21 | DONE | 3/3 | 13 | Recovery後もDONEを維持 |
 | B02 | Legacy | 04-06 | 3 | 21 | DONE | 3/3 | 13 | Caldera / Neural LightGrid / Visibility VRS。現行Figure構成へ再整合 |
 | B03 | Legacy | 07-09 | 3 | 21 | DONE | 3/3 | 18 | 07 Smolder / 08 GIBS / 09 学園アイドルマスター。09はDrive Primary Sourceで再QA後にDONEへ昇格 |
-| B04 | Legacy | 10-12 | 3 | 21 | ACTIVE | 2/3 | 13 | 10 Serac / 11 Frostbite Volumetrics = Drive Primary Sourceで再QA後DONE。12が次 |
-| B05 | Legacy | 13-15 | 3 | 21 | TODO | 0/3 | TBD | |
+| B04 | Legacy | 10-12 | 3 | 21 | DONE | 3/3 | 18 | 10 Serac / 11 Frostbite Volumetrics PDF / 12 Frostbite Volumetrics PPTX Speaker Notes。全てPrimary Source再確認済み |
+| B05 | Legacy | 13-15 | 3 | 21 | TODO | 0/3 | TBD | Legacy 13が次 |
 | B06 | Legacy | 16-18 | 3 | 21 | TODO | 0/3 | TBD | |
 | B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | |
 | B08 | Legacy | 22-24 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -103,8 +116,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **11 / 82 DONE**, **71未完了**
+- Current: **12 / 82 DONE**, **70未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B04 / Legacy 12**
+- 次回開始位置: **B05 / Legacy 13**
