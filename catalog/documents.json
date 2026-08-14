@@ -326,5 +326,24 @@
     "localizedImageCount": 4,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "Strand Hair in IJGC - Final Slides (Post-Conference).md",
+    "path": "sources/markdown/Strand Hair in IJGC - Final Slides (Post-Conference).md",
+    "title": "Strand-based Hair and Fur in Indiana Jones and the Great Circle",
+    "original": "Strand Hair in IJGC - Final Slides (Post-Conference).pptx",
+    "sourceFormat": "PPTX",
+    "level": "production / implementation",
+    "engine": "MOTOR / idTech-derived",
+    "tags": ["Hair", "Fur", "SoftwareRasterization", "VisibilityBuffer", "Marschner", "LOD", "AsyncCompute", "IndianaJones"],
+    "imageCount": 3,
+    "images": [
+      "sources/markdown/images/hair__pipeline_reconstructed_ja.svg",
+      "sources/markdown/images/hair__visibility_wave_reconstructed_ja.svg",
+      "sources/markdown/images/hair__performance_reconstructed_ja.svg"
+    ],
+    "localizedImageCount": 3,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]
