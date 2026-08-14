@@ -1,1 +1,5 @@
-[]
+[
+  {"resourceId":"RES-20260812-001","path":"sources/markdown/CEDEC2026_001_続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術.md","coverageStatus":"complete"},
+  {"resourceId":"RES-20260812-002","path":"sources/markdown/CEDEC2026_002_Wwise_Acoustics_(JPN).md","coverageStatus":"complete"},
+  {"resourceId":"RES-20260812-003","path":"sources/markdown/CEDEC2026_003_REALITY-asset-flow.md","coverageStatus":"complete"}
+]

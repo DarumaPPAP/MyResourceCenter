@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **27 / 82 DONE**。  
-> Remaining unfinished: **55 / 82**。
+> Current verified completion: **31 / 82 DONE**。  
+> Remaining unfinished: **51 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **27件のみ**を登録する。
+- Legacy完成分は`catalog/documents.json`、CEDEC 2026完成分は`catalog/documents-cedec2026.json`へ登録する。現時点の公開対象は **31件**。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -263,6 +263,56 @@ Legacy 27はGoogle Drive原本PDF `1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0` をRaw取�
 
 Legacy 27を7 Gate完了としてDONEへ登録する。
 
+## 2026-08-15 Legacy 28 — Relink Endless Ragnarok VFX Design
+
+Legacy 28はGoogle Drive原本PDF `11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz`（約123MB）をRaw取得し、Text Layerが実用にならないため125ページ全ページをVisual ReviewしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-EC2B2C7B6514`。旧partial / provisional 5 EvidenceをVFX as Information / Review Language / Hard-Soft Edge / Anchor / Brightness Hierarchy / Display Time / Screen Pressure / Spatial Densityの8 Evidenceへ再構成した。
+- VFXを「派手な演出」ではなく、Playerの見る→理解→判断→入力を支える補助情報として定義し、「情報として成立」と「世界内で自然」を同時Goalにした。
+- 感覚語だけのReviewをHard / Soft Edge、Anchor、明度配分へ分解し、Anchorは位置・方向・Timingの3手掛かりとして整理した。
+- Final Screenでは表示時間・画面の圧・空間密度を別Constraintとして扱い、多人数Battleで危険範囲 / 自分 / 他Player VFXの優先度を分けて間引く。
+- 既存3 Figureを再QAし、`relink_vfx__design_axes_ja.svg`、`relink_vfx__anchor_position_direction_timing_ja.svg`を追加して合計5 Figureとした。
+- 原本SHA-256 `57bb823333e57573a5d37def84e3398a6391d024a4af374a5def1b03d59f98a1`をEvidence Stateへ固定した。
+
+Legacy 28を7 Gate完了としてDONEへ登録する。これでLegacy 28件は全件DONE。
+
+## 2026-08-15 CEDEC 2026 #001 — Neural LipSync / Strict Alignment + Signal Processing
+
+CEDEC #001はGoogle Drive原本PDF `1ssd2tIg1parmC8DhOnTqiIuSEKcOE9iX` の123ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-6C6BC627D694`。Frame DNN Failure / L2R-HMM Forced Alignment / Phoneme Transcription / CTC Loose Alignment / Strict E2E Alignment / 100Hz Phoneme Signal / Signal Processing / Parameter Boundary等の9 Evidenceへ再レビューした。
+- CTC Blank `ε`はASRの異長系列には有効だがLipSyncの口形状Timingには曖昧さを残すため、Blankを外しFrame Error Rateで厳密Alignmentを学習するDecision Trailを保持した。
+- AIは完成Animationではなく音素とTimingの推定へ集中し、講演例約100HzのMulti-channel signalをUpsample→Low-pass / Attack / Release→DownsampleしてAnimation Curveへする。
+- Cutoff 7Hz / Attack 20ms / Release 120ms、Giant / Normal / Tinyの3/6/9Hz等はSourceの設定例としてのみ扱いUniversal Defaultへ一般化しない。
+- `cedec2026_001_alignment_evolution_ja.svg`、`cedec2026_001_signal_processing_pipeline_ja.svg`の2 Figureを新規生成した。
+
+CEDEC #001を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-15 CEDEC 2026 #002 — Wwise Acoustics
+
+CEDEC #002はGoogle Drive原本PDF `1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg` の126ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-5BE4A5579A9F`。Demo Environment / Occlusion-Obstruction / Room Tone / Distance Behavior / Radial Emitter / Wwise Reflect / Phasing-Cost / Room-Geometry Role / Primary Ray Failureの9 Evidenceへ再構成した。
+- OcclusionはDry / Wet双方、ObstructionはDry Pathのみへ影響するSource上のPath分離を中核にした。
+- Room Tone / Portal / Transmission、Radial Emitter、Geometry-based Early Reflectionの責務を分け、ReflectのDelay / Decorrelation等はCPU / Memory Costを伴うことを保持した。
+- L字RoomのPortal回折FailureでNumber Of Primary Raysを35→500へ増やすと改善した検証は`WG-83824`のFailure Investigationであり、500をProduction推奨値として扱わない。
+- Room vs Geometryの使い分け章はSource自身が講演者独自見解と明記しているBoundaryを維持した。
+- `cedec2026_002_room_portal_paths_ja.svg`、`cedec2026_002_acoustics_roles_ja.svg`の2 Figureを新規生成した。
+
+CEDEC #002を7 Gate完了としてDONEへ登録する。
+
+## 2026-08-15 CEDEC 2026 #003 — REALITY Asset Production Flow
+
+CEDEC #003はGoogle Drive原本PDF `1szfKfyl5pDaViOhGHo3HMXSzHMMZCkAc` の95ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
+
+- Evidence Workspace: `DOC-6AD63339658B`。Production Scale / Quality vs Management Stabilization / 2D UXP Check / Maya-Unity Feedback / Unity Check Contract / Unknown Spec Stop / Self-Service Build / PR Review Automation / Release Controlの9 Evidenceへ再構成した。
+- 月340以上の新規Item / 2800以上のFile / 月10本前後のGacha / 制作量約5倍というSource Scaleを条件付きで保持し、一般Benchmarkへしない。
+- 約30 Category / 約50 TypeのUnity仕様を単一Toolへ隠蔽し、「ToolがOKなら問題ない」を運用Contract化する一方、Unknown Specは自動Acceptせず停止する。
+- PR ReviewのSource例`5時間以上 → 約5分`を、単なる高速化ではなくBinary / Data参照を含むValidation EvidenceをPRへ返す責任境界変更として整理した。
+- 既存`cedec2026_003_reality_asset_pipeline_ja.svg`を再利用し、`cedec2026_003_quality_management_stabilization_ja.svg`、`cedec2026_003_pr_review_automation_ja.svg`を追加して3 Figureとした。
+
+CEDEC #003を7 Gate完了としてDONEへ登録する。
+
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -297,7 +347,7 @@ Legacy 27を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **189 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **217 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -314,8 +364,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B07 | Legacy | 19-21 | 3 | 21 | DONE | 3/3 | 16 | 19 Hybrid ReSTIR SSS / 20 Lyra / 21 Scenario AI。新Visual policy適用済み |
 | B08 | Legacy | 22-24 | 3 | 21 | DONE | 3/3 | 15 | 22 Shadowverse WB Architecture / 23 UmaMusume Video / 24 Neural Shading。全て5 Figure構成 |
 | B09 | Legacy | 25-27 | 3 | 21 | DONE | 3/3 | 15 | 25 Shadowverse WB Visual / 26 Relink CI / 27 Relink Battle。画像主体Sourceは全ページVisual Review済み |
-| B10 | Legacy | 28 | 1 | 7 | TODO | 0/1 | TBD | 28 Relink Endless Ragnarok VFX Designが次 |
-| B11 | CEDEC2026 | 001-003 | 3 | 21 | TODO | 0/3 | TBD | |
+| B10 | Legacy | 28 | 1 | 7 | DONE | 1/1 | 5 | 28 Relink Endless Ragnarok VFX Design。125ページ全ページVisual Review済み |
+| B11 | CEDEC2026 | 001-003 | 3 | 21 | DONE | 3/3 | 7 | Neural LipSync / Wwise Acoustics / REALITY Asset Flow。全てPrimary Source全文Review済み |
 | B12 | CEDEC2026 | 004-006 | 3 | 21 | TODO | 0/3 | TBD | |
 | B13 | CEDEC2026 | 007-009 | 3 | 21 | TODO | 0/3 | TBD | |
 | B14 | CEDEC2026 | 010-012 | 3 | 21 | TODO | 0/3 | TBD | 011 = NINJA GAIDEN 4 |
@@ -337,8 +387,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **27 / 82 DONE**, **55未完了**
+- Current: **31 / 82 DONE**, **51未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B10 / Legacy 28 — Relink Endless Ragnarok VFX Design**
+- 次回開始位置: **B12 / CEDEC 2026 #004**
