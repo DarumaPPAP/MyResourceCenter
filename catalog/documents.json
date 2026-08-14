@@ -407,5 +407,89 @@
     "localizedImageCount": 6,
     "sourceImages": [],
     "sourceImageCount": 0
+  },
+  {
+    "file": "Cygames_Lyra_LLM_Code_Review_Operations.md",
+    "path": "sources/markdown/Cygames_Lyra_LLM_Code_Review_Operations.md",
+    "title": "コードレビュー支援ツール「Lyra」から学ぶ LLM業務システムの運用設計",
+    "original": "コードレビュー支援ツール開発から学ぶ.pdf",
+    "sourceFormat": "PDF",
+    "level": "production / AI system operations",
+    "engine": "GitHub / LLM / CloudWatch",
+    "tags": ["LLM", "CodeReview", "StructuredOutput", "MultiAgent", "GitHub", "CloudWatch", "AIQuality"],
+    "imageCount": 5,
+    "images": [
+      "sources/markdown/images/lyra__structured_output_ja.svg",
+      "sources/markdown/images/lyra__multi_agent_ja.svg",
+      "sources/markdown/images/lyra__review_feedback_loop_ja.svg",
+      "sources/markdown/images/lyra__operations_dashboard_ja.svg",
+      "sources/markdown/images/lyra__quality_comparison_ja.svg"
+    ],
+    "localizedImageCount": 5,
+    "sourceImages": [],
+    "sourceImageCount": 0
+  },
+  {
+    "file": "Cygames_AI_Scenario_Writer_Support_Dify.md",
+    "path": "sources/markdown/Cygames_AI_Scenario_Writer_Support_Dify.md",
+    "title": "ゲームシナリオライターを支援するAIツール開発の実践 — Dify・Prompt・Human-in-the-Loop",
+    "original": "ゲームシナリオライターを支援するAIツール開発の実践 ― 設計とプロンプトの工夫 ―.pdf",
+    "sourceFormat": "PDF",
+    "level": "production / AI tooling",
+    "engine": "Dify / Cygames internal tools",
+    "tags": ["LLM", "Dify", "ScenarioWriting", "PromptEngineering", "StructuredOutput", "HumanInTheLoop"],
+    "imageCount": 5,
+    "images": [
+      "sources/markdown/images/scenario_ai__tool_suite_ja.svg",
+      "sources/markdown/images/scenario_ai__character_consistency_ja.svg",
+      "sources/markdown/images/scenario_ai__context_reduction_pipeline_ja.svg",
+      "sources/markdown/images/scenario_ai__dialect_human_loop_ja.svg",
+      "sources/markdown/images/scenario_ai__dify_constraints_ja.svg"
+    ],
+    "localizedImageCount": 5,
+    "sourceImages": [],
+    "sourceImageCount": 0
+  },
+  {
+    "file": "Cygames_Shadowverse_Worlds_Beyond_Architecture_Redesign.md",
+    "path": "sources/markdown/Cygames_Shadowverse_Worlds_Beyond_Architecture_Redesign.md",
+    "title": "Cygames流 最新スマートフォンゲームの技術設計 — Shadowverse: Worlds Beyond アーキテクチャ再設計",
+    "original": "Cygames流 最新スマートフォンゲームの技術設計 〜Shadowverse Worlds Beyondにおけるアーキテクチャ再設計の挑戦～.pdf",
+    "sourceFormat": "PDF",
+    "level": "architecture / production",
+    "engine": "Unity / MagicOnion / Shadowverse: Worlds Beyond",
+    "tags": ["Unity", "MagicOnion", "ServerAuthoritative", "Architecture", "Automation", "Mobile", "ShadowverseWorldsBeyond"],
+    "imageCount": 5,
+    "images": [
+      "sources/markdown/images/svwb_arch__technology_selection_ja.svg",
+      "sources/markdown/images/svwb_arch__park_magic_onion_ja.svg",
+      "sources/markdown/images/svwb_arch__battle_streaming_ja.svg",
+      "sources/markdown/images/svwb_arch__server_battle_logic_ja.svg",
+      "sources/markdown/images/svwb_arch__server_migration_tradeoff_ja.svg"
+    ],
+    "localizedImageCount": 5,
+    "sourceImages": [],
+    "sourceImageCount": 0
+  },
+  {
+    "file": "UmaMusume_Video_Production_Quality_Tool.md",
+    "path": "sources/markdown/UmaMusume_Video_Production_Quality_Tool.md",
+    "title": "ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化 — 素材出力と撮影安定化",
+    "original": "ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化へ.pdf",
+    "sourceFormat": "PDF",
+    "level": "production / tooling",
+    "engine": "Unity / Unity Recorder / After Effects",
+    "tags": ["Unity", "VideoProduction", "UnityRecorder", "AfterEffects", "Compositing", "EditorTool"],
+    "imageCount": 5,
+    "images": [
+      "sources/markdown/images/umamusume_video__workflow_ja.svg",
+      "sources/markdown/images/umamusume_video__material_outputs_ja.svg",
+      "sources/markdown/images/umamusume_video__editor_window_setup_ja.svg",
+      "sources/markdown/images/umamusume_video__stable_capture_ja.svg",
+      "sources/markdown/images/umamusume_video__object_visibility_layers_ja.svg"
+    ],
+    "localizedImageCount": 5,
+    "sourceImages": [],
+    "sourceImageCount": 0
   }
 ]
