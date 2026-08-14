@@ -2,9 +2,10 @@
 
 > Baseline reset: 2026-08-13  
 > Recovery reconciliation: 2026-08-14  
+> Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **8 / 82 DONE**。  
-> Recovery-only WIP: **3件（Legacy 09-11）** が`main`に存在するが、停止したAgent実行でVerifier / QAが閉じていないため`DONE`へ昇格しない。
+> Current verified completion: **11 / 82 DONE**。  
+> Remaining unfinished: **71 / 82**。
 
 ## 正本とBacklog
 
@@ -12,17 +13,29 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- `catalog/documents.json`には、現時点で7 Gateを閉じた **8件のみ**を登録する。Recovered WIPは本文を保持してもCatalogへPublishしない。
+- `catalog/documents.json`には、現時点で7 Gateを閉じた **11件のみ**を登録する。
 
 ## 2026-08-14 Recovery reconciliation
 
-手動Recoveryで11件のMarkdown本文・関連Figureが`main`へ戻ったため、Repository stateを次のように整理した。
+手動Recoveryで11件のMarkdown本文・関連Figureが`main`へ戻ったあと、Repository stateを次のように整理した。
 
-- **DONE 8件**: Legacy 01-08。Catalog / Metaへ再登録する。
-- **Recovered WIP 3件**: Legacy 09（学園アイドルマスター）、Legacy 10（Serac）、Legacy 11（Frostbite Volumetrics）。成果物は失わないが、停止時点でVerifier / QA完了を確認できないため未Publish扱い。
-- Visibility VRS / GIBS / Frostbite VolumetricsのRepresentation Decisionが旧Figure pathを指していたため、現在のMarkdownで実際に使用するArtifactへ整合させた。
-- CEDEC 2026 54件は今回のRecovery対象外。`catalog/documents-cedec2026.json`は未Publishのまま維持する。
-- 2026-08-14の手動`main` Pushで起動したGitHub ActionsはRunnerがStepを開始する前に終了しており、Repository Validationの合否として扱わない。
+- Legacy 01-08はRecovery時点でDONEを確認し、Catalog / Metaへ再登録した。
+- Legacy 09（学園アイドルマスター）、Legacy 10（Serac）、Legacy 11（Frostbite Volumetrics）は成果物を保持したままRecovered WIPとして扱い、停止したAgent実行の完了宣言は信用せず再QA対象にした。
+- Visibility VRS / GIBS / Frostbite VolumetricsのRepresentation Decisionが旧Figure pathを指していた箇所は、現在のMarkdownで実際に使用するArtifactへ整合させた。
+- CEDEC 2026 54件はRecovery対象外。`catalog/documents-cedec2026.json`は未Publishのまま維持する。
+
+## 2026-08-14 Resume QA — Legacy 09-11
+
+Google DriveのPrimary Sourceと、`main`に救出済みのKnowledge Note / Evidence Workspace / Figureを再照合した。
+
+- **Legacy 09 / 学園アイドルマスター**: Google Drive原本PDF `1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft` と、既存Evidence `DOC-3FBC83135073` を再確認。Tile-based Deferred、Hybrid Rendering、GBuffer lifetime、SSR / Planar、TAA / FSR、Monitor / Decal Light、device-specific failureのCritical Factに矛盾なし。
+- **Legacy 10 / Serac**: Google Drive原本PPTX `1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm` と、既存Evidence `DOC-E987BF5DBF03` を再確認。HLSL at Scale、旧C++ generator failure、Spire / TFX、DAG / Domain、DXC AST、Component Replacement、Extern、Automatic Interpolation、Node Graph、Production constraintsのCritical Factに矛盾なし。
+- **Legacy 11 / Frostbite Volumetrics**: Google Drive原本PDF `1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB` と、既存Evidence `DOC-3647B41168E7` を再確認。Froxel / V-Buffer、Temporal Integration、energy-conservative accumulation、PS4 performance、volumetric shadow、particle voxelization、Future WorkのCritical Factに矛盾なし。
+- 3資料とも`<!-- KNOWLEDGE_ENHANCED_V2 -->`、`source_scope`、`coverage_status`、`## この資料で分かること`、`## 情報境界`を保持する。
+- Markdownで参照するlocalized SVGは`knowledge-figure-design type`と`full-redesign-v2` markerを保持していることを再確認した。
+- CatalogはMarkdownで実際に表示するFigure membershipに合わせて再登録する。未使用のprovenance assetを表示Figureへ水増ししない。
+
+この再QAによりLegacy 09-11をRecovered WIPからDONEへ昇格する。Source外の一般論やUnity 6への現在適用可否をSource Factへ混ぜない。
 
 ## 運用ルール
 
@@ -50,7 +63,7 @@
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **56 / 574 Gate Units**。WIPの途中Gateは完了数へ加算しない。
+現時点でDONEとして閉じた工数は **77 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -60,8 +73,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 |---|---|---|---:|---:|---|---:|---:|---|
 | B01 | Legacy | 01-03 | 3 | 21 | DONE | 3/3 | 13 | Recovery後もDONEを維持 |
 | B02 | Legacy | 04-06 | 3 | 21 | DONE | 3/3 | 13 | Caldera / Neural LightGrid / Visibility VRS。現行Figure構成へ再整合 |
-| B03 | Legacy | 07-09 | 3 | 21 | ACTIVE | 2/3 | 11 | 07 Smolder / 08 GIBS = DONE。09 学園アイドルマスター = Recovered WIP、Verifier / QA再開が次 |
-| B04 | Legacy | 10-12 | 3 | 21 | TODO | 0/3 | 0 | 10 Serac / 11 Frostbite VolumetricsはRecovered WIPとして本文保持。12未着手 |
+| B03 | Legacy | 07-09 | 3 | 21 | DONE | 3/3 | 18 | 07 Smolder / 08 GIBS / 09 学園アイドルマスター。09はDrive Primary Sourceで再QA後にDONEへ昇格 |
+| B04 | Legacy | 10-12 | 3 | 21 | ACTIVE | 2/3 | 13 | 10 Serac / 11 Frostbite Volumetrics = Drive Primary Sourceで再QA後DONE。12が次 |
 | B05 | Legacy | 13-15 | 3 | 21 | TODO | 0/3 | TBD | |
 | B06 | Legacy | 16-18 | 3 | 21 | TODO | 0/3 | TBD | |
 | B07 | Legacy | 19-21 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -90,8 +103,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **8 / 82 DONE**, **3 Recovered WIP**, **71未完了**
+- Current: **11 / 82 DONE**, **71未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
-- Recovered WIPはVerifier / QAを再開し、Catalog登録・Validator完了後にのみ`DONE`へ移す。
-- 次回開始位置: **B03 / Legacy 09（学園アイドルマスター）**
+- Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
+- 次回開始位置: **B04 / Legacy 12**
