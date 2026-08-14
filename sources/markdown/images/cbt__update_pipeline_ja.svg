@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Process -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.ey{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.t{font-size:38px;font-weight:700}.s{font-size:19px;fill:#a8b0bd}.h{font-size:22px;font-weight:700}.b{font-size:17px}.sm{font-size:15px;fill:#a8b0bd}.n{fill:#181c23;stroke:#343c49;stroke-width:2}.f{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.e{fill:none;stroke:#a8b0bd;stroke-width:3}.p{fill:none;stroke:#ff8a3d;stroke-width:4}</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="ey">PROCESS</text><text x="72" y="100" class="t">CBT-V2 Parallel Update Pipeline</text><text x="72" y="150" class="s">Topology updateをMemory BookingとReductionの同期境界へ分解する</text>
+<rect x="72" y="250" width="200" height="130" rx="8" class="n"/><text x="96" y="292" class="h">1. Classify</text><text x="96" y="326" class="b">Split / Merge候補</text>
+<path d="M272 315H330" class="e" marker-end="url(#a)"/>
+<rect x="330" y="250" width="220" height="130" rx="8" class="f"/><text x="354" y="292" class="h">2. Book Memory</text><text x="354" y="326" class="b">Worst-case slot予約</text>
+<path d="M550 315H608" class="p" marker-end="url(#aa)"/>
+<rect x="608" y="250" width="200" height="130" rx="8" class="n"/><text x="632" y="292" class="h">3. Split / Merge</text><text x="632" y="326" class="b">許可Operation実行</text>
+<path d="M808 315H866" class="e" marker-end="url(#a)"/>
+<rect x="866" y="250" width="220" height="130" rx="8" class="n"/><text x="890" y="292" class="h">4. Propagation</text><text x="890" y="326" class="b">Neighborへ波及</text>
+<path d="M1086 315H1144" class="e" marker-end="url(#a)"/>
+<rect x="1144" y="250" width="300" height="130" rx="8" class="n"/><text x="1168" y="292" class="h">5. Allocate / Decode</text><text x="1168" y="326" class="b">Sparse slot → bit位置</text>
+<path d="M1294 380V500H1030" class="e" marker-end="url(#a)"/>
+<rect x="830" y="500" width="400" height="140" rx="8" class="n"/><text x="856" y="544" class="h">6. Atomic Bit Update</text><text x="856" y="580" class="b">Raw BitfieldのActive stateを更新</text><text x="856" y="608" class="sm">Tree全体を同じ型で保持しない</text>
+<path d="M830 570H700" class="e" marker-end="url(#a)"/>
+<rect x="300" y="500" width="400" height="140" rx="8" class="f"/><text x="326" y="544" class="h">7. Sum Reduction</text><text x="326" y="580" class="b">Reduction Treeを再構築</text><text x="326" y="608" class="sm">次Frameのn-th active / free検索へ戻す</text>
+<path d="M500 640V720H170V380" class="p" marker-end="url(#aa)"/>
+<text x="72" y="824" class="sm">Memory Bookingが失敗したOperationは開始しない。Split後の容量不足でTopologyを中途半端にしないことがCorrectness条件。</text>
+</svg>
