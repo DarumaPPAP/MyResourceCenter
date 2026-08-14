@@ -116,10 +116,18 @@ Legacy 16を7 Gate完了としてDONEへ登録する。
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
-- 1回の処理上限は原則 **3資料 / 1 Batch**。巨大資料・画像主体資料は1〜2資料へ縮小してよい。
+- `B01` / `B02` ... の3資料単位は**進捗管理用のTracking Batch**であり、1回の実作業量を3資料へ固定する意味ではない。
+- **Execution Windowは原則4資料を目標**とし、対象がLight〜StandardでSource取得・Visual review・Figure生成・QAを十分維持できる場合のみ5資料まで拡張してよい。
+- 巨大資料、画像主体資料、高密度Speaker Notes、Code / Equationが多い資料、Source取得に制約がある資料、Figure生成量が多い資料では1〜3資料へ縮小する。
+- Complexity triageではraw size / page・slide量 / text layer / Speaker Notes / visual density / Code・Equation / Figure QA量 / Source accessを確認する。`>100 MB`はHeavy候補、`>300 MB`はExtreme候補とするが、sizeだけで機械判定しない。
+- Execution WindowはTracking Batch境界を跨いでよい。ただし**各資料は独立して下記7 Gateをすべて閉じる**。
+- 作業量を増やすためにSource Review / Evidence / Representation Decision / Figure QA / 本文量 / Catalog / Validationを省略・共有・後回しにしない。
+- 5資料を無理に完了させるより、4資料または1〜3資料へ縮小して品質を維持する方を優先する。
 - 1資料を途中で次へ流さず、下記7 Gateを閉じてから`DONE`にする。
 - 旧`evidence.jsonl` / `representation.json`は参考資料であり、再レビューなしに正しいと仮定しない。
 - Figure枚数を先に決めない。`Representation Decision`の結果だけで0枚〜複数枚を決定する。
+- Visual判断は従来より緩め、「図が無いと理解不能」だけでなく「図があるとかなり分かりやすい」主要Clusterも積極的にFigure Candidateとする。
+- Figureを増やしても本文を削らない。Critical / 主要ImportantはSourceが支える範囲で背景・仕組み・採用理由・Trade-off / Failure / Constraintを従来より少し厚めに説明する。
 - `visualRequired: true`なのにFigureが無い場合は`DONE`禁止。
 - Sourceを十分に取得できない場合は`BLOCKED`。一般論・推測で埋めて完成扱いにしない。
 - `strengthen-markdown`のAnti-summary条件に抵触する短文・数個の箇条書き資料はPublishしない。
