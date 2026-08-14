@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Constraint -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}</style>
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">CONSTRAINT</text><text x="72" y="100" class="title">Party Action — 「本人の格好良さ」と「他Memberの継続操作」</text><text x="72" y="150" class="sub">Link / OugiのCamera・Position・Enemy orientationをParty全体のConstraintで決める</text>
+<rect x="72" y="280" width="400" height="310" rx="8" class="focal"/><text x="100" y="325" class="h">Characterの見せ場</text><text x="100" y="370" class="body">Large Camera motion</text><text x="100" y="406" class="body">Position / Pose / Impact</text><text x="100" y="442" class="body">Ougi / Link Attack</text>
+<rect x="600" y="280" width="400" height="310" rx="8" class="node"/><text x="628" y="325" class="h">Party Constraint</text><text x="628" y="370" class="body">他Memberの視界</text><text x="628" y="406" class="body">移動 / 攻撃 / Enemy向き</text><text x="628" y="442" class="body">Stage / 発動Space</text>
+<rect x="1128" y="280" width="400" height="310" rx="8" class="focal"/><text x="1156" y="325" class="h">成立する演出</text><text x="1156" y="370" class="body">本人は格好良い</text><text x="1156" y="406" class="body">仲間は操作を継続</text><text x="1156" y="442" class="body">Battle tempoを壊さない</text>
+<path d="M472 435H600" class="primary" marker-end="url(#aa)"/><path d="M1000 435H1128" class="primary" marker-end="url(#aa)"/>
+<text x="72" y="720" class="h">Review Question</text><text x="72" y="760" class="body">「この演出が格好良いか？」だけでなく「同じ瞬間、他3人のGameplayは継続できるか？」を確認する。</text>
+<text x="72" y="846" class="small">Party GameではCamera演出もLocal presentationではなくShared gameplay resourceとして扱う。</text></svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Validation -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:22px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:28px;font-weight:800;fill:#ff8a3d}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}</style>
+<defs><marker id="aa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">VALIDATION</text><text x="72" y="100" class="title">SnapshotQA — Pixel Diffの前に同じFrameを作る</text><text x="72" y="150" class="sub">Non-determinismを固定し、差分を「説明可能な変更」にする</text>
+<rect x="72" y="270" width="340" height="340" rx="8" class="node"/><text x="100" y="315" class="h">Unstable Capture</text><text x="100" y="360" class="body">Random seed</text><text x="100" y="396" class="body">Time / Framerate</text><text x="100" y="432" class="body">Jitter / Previous frame</text><text x="100" y="480" class="body">→ 正常でも大量Diff</text>
+<rect x="505" y="270" width="430" height="340" rx="8" class="focal"/><text x="533" y="315" class="h">Reproducibility Contract</text><text x="533" y="360" class="body">固定Framerate / Seed / Timing</text><text x="533" y="396" class="body">同じInput条件を保存</text><text x="533" y="432" class="body">Capture開始状態を揃える</text><text x="533" y="480" class="metric">Same Input → Same Frame</text>
+<rect x="1028" y="270" width="500" height="340" rx="8" class="node"/><text x="1056" y="315" class="h">Explainable Diff</text><text x="1056" y="360" class="body">Before / After / Diff</text><text x="1056" y="396" class="body">意図した変更か判断</text><text x="1056" y="432" class="body">RegressionならFix → 再Capture</text>
+<path d="M412 440H505" class="primary" marker-end="url(#aa)"/><path d="M935 440H1028" class="primary" marker-end="url(#aa)"/>
+<text x="72" y="846" class="small">SnapshotQAのQualityはComparatorの複雑さより、Capture条件を再現できるかに強く依存する。</text></svg>
