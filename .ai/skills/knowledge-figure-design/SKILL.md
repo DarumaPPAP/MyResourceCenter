@@ -1,15 +1,17 @@
 ---
 name: knowledge-figure-design
-description: Representation DecisionでVisual RequiredになったKnowledge Clusterを、Source Factを保持した日本語SVG技術図へ設計・生成・検証する。27種類のDiagram Typeを扱う。
+description: Representation DecisionでVisual採用されたKnowledge Clusterを、Source Factを保持した日本語SVG技術図へ設計・生成・検証する。理解補助として有効なVisualを積極的に実装し、本文を削らず補完する。27種類のDiagram Typeを扱う。
 ---
 
 # knowledge-figure-design
 
 ## Purpose
 
-PDF / PPTX / Web資料からKnowledge Noteを作る際、**Representation Decisionですでに図・Chartが最適と判定されたKnowledge Cluster**を、GitHub Markdownで直接読める日本語SVGへ再構成する。
+PDF / PPTX / Web資料からKnowledge Noteを作る際、**Representation DecisionでVisual採用されたKnowledge Cluster**を、GitHub Markdownで直接読める日本語SVGへ再構成する。
 
-このSkillはFigure Candidateを適当に探すためのものでも、装飾として図を増やすためのものでもない。
+このSkillは装飾のために図を量産するものではない。一方で、**「図が無ければ説明できない」場合だけに限定もしない。** Source Factだけで安全に構成でき、図によって理解速度・比較・全体把握が良くなるなら積極的に生成する。
+
+Figureは本文の代用品ではない。**図を増やしたことを理由にHuman Noteの説明量を削ってはいけない。** 文章で十分に理解できる状態を維持したうえで、Visualでも直感的に把握できる二重の理解経路を作る。
 
 ## Responsibility boundary
 
@@ -18,7 +20,7 @@ PDF / PPTX / Web資料からKnowledge Noteを作る際、**Representation Decisi
 次を決める責務を持つ。
 
 - 何をProse / Table / Code / Original Figure / Diagram / Chartで表現するか
-- Visual Requiredか
+- Visual Required / Visual Recommendedか
 - Figureを作らない理由
 - Figure数の最終結果
 
@@ -26,9 +28,9 @@ PDF / PPTX / Web資料からKnowledge Noteを作る際、**Representation Decisi
 
 次を決める。
 
-- Visual Required ClusterのDiagram Type
+- Visual ClusterのDiagram Type
 - Diagram Model
-- Information reduction
+- Figure内のInformation reduction
 - Layout / connector routing
 - Typography / visual hierarchy
 - Source integrity
@@ -44,16 +46,36 @@ PDF / PPTX / Web資料からKnowledge Noteを作る際、**Representation Decisi
 - Screenshot / 写真 / Visual comparisonそのものに意味がある場合は無理にSVG化しない。Upstreamで`original-figure`を選ぶ。
 - 再構成図のcaptionは原則 `原資料の技術内容を基に日本語で再構成` とする。
 - 元図はprovenance確認用として保持し、再構成SVGで置き換えて削除しない。
+- 図のためにSource Factを単純化しすぎない。複雑な内容はOverview + Detailへ分ける。
 
 ## Core philosophy
 
-1. **最高品質の改善は削除であることが多い。** 各node / arrow / labelは意味を持つこと。
+1. **Figure内の改善では削除が有効なことが多い。** ただし削る対象は図の重複node / label / decorationであり、Human Note本文の説明ではない。
 2. 1枚1メッセージ。1枚で全章を説明しない。
 3. focal elementは原則1〜2個。すべてを強調しない。
 4. Upstream Decisionに疑義があり、文章・表の方が明らかに良いと判明したら無理に生成せずRepresentation Decisionへ差し戻す。
-5. 複雑すぎる図はOverview + Detailへ分割し、分割によりFigure数が変わる場合はRepresentation Decisionも更新する。
+5. 複雑すぎる図はOverview + Detailへ分割し、分割によりFigure数が増えることを過度に避けない。必要ならRepresentation Decisionも更新する。
 6. Diagram Typeの文法を混ぜない。dominant axisを1つ選ぶ。
 7. **Diagram Typeはmetadataではなく構造で表現する。** markerだけ変更した旧layout流用は禁止。
+8. **Figureはadditive。** 本文で「何を・なぜ・どうやって・何が制約か」を説明し、図では構造・順序・比較・量を素早く把握できるようにする。
+9. 同一Factを無意味に重複させる必要はないが、「本文を読まないと図が理解できない」「図がないと本文が理解できない」の片依存も避ける。
+
+## Visual expansion guidance
+
+今後は以下を従来より積極的に図化する。
+
+- Pipeline / Pass order / workflow
+- Architecture / dependency / component relation
+- Data flow / resource flow / ownership
+- State transition / decision branch
+- Buffer / memory / layer / hierarchy structure
+- Before / After / rejected alternative vs adopted design
+- Multi-stage algorithm
+- Performance / memory / budget breakdown
+- Timeline / iteration / handoff
+- Failure → mitigation / constraint relationship
+
+文章だけでも説明できる場合でも、図があると理解速度が上がるなら生成してよい。
 
 ## Output contract
 
@@ -78,23 +100,25 @@ PDF / PPTX / Web資料からKnowledge Noteを作る際、**Representation Decisi
 - canvas外へ出てはいけない主要frame / textには `data-bounds="strict"` を付ける。
 - 通常本文は17px基準、fit後も原則13.5px未満にしない。
 - `python tools/check_knowledge_figure_overflow.py --fix` → `python tools/check_knowledge_figure_overflow.py` を通し、issue 0まで完了扱いにしない。
-- Overflow解消のために全体をtiny text化しない。wrap / layout / card size / information reductionを先に直す。
+- Overflow解消のために全体をtiny text化しない。wrap / layout / card size / Figure分割 / Figure内information reductionを先に直す。
 
 ## Workflow
 
 1. `representation.json`の対象Decisionを読む。
 2. Decisionが`reconstructed-diagram` / `chart` / visualを含む`mixed`であることを確認する。
 3. Evidence IDsとSource rangeからFigure Factを抽出する。
-4. 27種類からDiagram Typeを1つ選ぶ。Upstream指定Typeが不適切ならDecisionを更新する。
-5. Source FactをDiagram Modelへ変換する。いきなりSVGを書かない。
-6. 不要node / duplicate conceptを削除し、主メッセージを1つ決める。
-7. 対応Reference、`style-guide.md`、`svg-grammar.md`に従ってType固有構造で生成。
-8. `figure-review.md` のSource / Type / Layout / Visual QAを実施。
-9. Overflow / readability checkerを0件にする。
-10. Markdownの説明直下へ相対Pathで配置。
-11. `representation.json.artifact`と同期する。
-12. Catalog正式登録時は`images`とも同期する。
-13. `tools/validate_representation_decisions.py` / `tools/validate_library.py`を通す。
+4. 本文側に「何を・なぜ・どうやって・制約」を説明する十分なProseが残っているか確認する。Visual追加のために本文が削られていたら先に本文を戻す。
+5. 27種類からDiagram Typeを1つ選ぶ。Upstream指定Typeが不適切ならDecisionを更新する。
+6. Source FactをDiagram Modelへ変換する。いきなりSVGを書かない。
+7. 不要node / duplicate conceptを削除し、主メッセージを1つ決める。
+8. 1枚に詰めると認知負荷が高い場合はOverview / Detailへ分割する。
+9. 対応Reference、`style-guide.md`、`svg-grammar.md`に従ってType固有構造で生成。
+10. `figure-review.md` のSource / Type / Layout / Visual QAを実施。
+11. Overflow / readability checkerを0件にする。
+12. Markdownの説明直下へ相対Pathで配置し、本文とFigureが補完関係になっているか確認する。
+13. `representation.json.artifact`と同期する。
+14. Catalog正式登録時は`images`とも同期する。
+15. `tools/validate_representation_decisions.py` / `tools/validate_library.py`を通す。
 
 ## Diagram Model
 
@@ -208,10 +232,20 @@ Chart系は`series / values / units / conditions`、Timeline / Ganttはdate/time
 - Shadow / glow / rainbow palette / 意味のない巨大rounded boxを使わない。
 - markerだけ付けた旧layout流用は禁止。
 - overflow/readability checkerが1件以上ならpublishしない。
+- Figure数を減らすためだけに複数の別メッセージを1枚へ詰め込まない。
+- Figureを置いたことを理由に本文のCritical / Important説明を省略しない。
 
 ## Required review
 
 `references/figure-review.md`を最後に実施する。Source integrity failureは見た目が良くても不合格。
+
+追加確認:
+
+- Figureが本文を置き換えていないか。
+- Figureだけ見ても主構造が掴めるか。
+- 本文だけ読んでも意味が通るか。
+- Source-backedな範囲を越えて関係・因果を描いていないか。
+- 「図があるとかなり分かりやすい」ClusterをProseだけで放置していないか。
 
 ## Attribution
 
