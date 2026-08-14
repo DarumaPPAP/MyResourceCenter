@@ -26,6 +26,23 @@ Private CatalogをPublic Portalへ直接コピーしない。
 
 ## Mutation
 
-Knowledge変更はBranch + Validation + PRを標準とする。Source更新検知だけを理由にKnowledge本文を自動上書きしない。
+Repository変更は **Validation + Pull Request** を標準とする。`main` へ作業Commitを直接積まない。
+
+通常作業では、作業ごとに新しい一時Branchを作成しない。常設の `work` Branchを再利用し、1回の作業につき1 Pull Requestだけを開く。
+
+標準フロー:
+
+1. 前回PRがMerge済みで未Merge変更が無いことを確認する。
+2. `work` を最新`main`へ同期する。
+3. 今回の変更を`work`へCommitする。
+4. `work` → `main` のPull Requestを作成する。
+5. Validation / Diff確認後にMergeする。
+6. Merge後、`work`を最新`main`へ同期し、次回作業に再利用する。
+
+`recovery/*`、`integration/*`、`cleanup/*`等の追加Branchは、ユーザーが明示的に要求した場合、または未Push成果救出などの緊急保全が必要な場合に限る。通常の資料作成・登録・修正では作らない。
+
+1つの作業中にsubtaskごとのBranchやstacked PRを増やさない。追加修正は同じ`work` Branchと同じPRへ積む。
+
+Source更新検知だけを理由にKnowledge本文を自動上書きしない。
 
 Validation失敗時に、通すためだけのRule緩和・allowlist追加・threshold低下を自動で行わない。
