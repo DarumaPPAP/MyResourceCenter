@@ -22,16 +22,7 @@
       "markdownPath": "sources/markdown/AVBOIT_SIG2025_MDROBOT-final.md",
       "preservationMap": "reports/source-faithful/legacy-001-avboit-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-001-avboit-qa.md",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -45,16 +36,7 @@
       "markdownPath": "sources/markdown/AdavanceRealtimeRendering_NanoMesh0810.md",
       "preservationMap": "reports/source-faithful/legacy-002-nanomesh-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-002-nanomesh-qa.md",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -69,16 +51,7 @@
       "preservationMap": "reports/source-faithful/legacy-003-ac-shadows-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-003-ac-shadows-qa.md",
       "catalogResourceId": "RES-20260815-003",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -93,16 +66,7 @@
       "preservationMap": "reports/source-faithful/legacy-004-caldera-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-004-caldera-qa.md",
       "catalogResourceId": "RES-20260816-004",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -117,16 +81,7 @@
       "preservationMap": "reports/source-faithful/legacy-005-neural-light-grid-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-005-neural-light-grid-qa.md",
       "catalogResourceId": "RES-20260816-005",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -141,16 +96,7 @@
       "preservationMap": "reports/source-faithful/legacy-006-visibility-vrs-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-006-visibility-vrs-qa.md",
       "catalogResourceId": "RES-20260816-006",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -165,16 +111,7 @@
       "preservationMap": "reports/source-faithful/legacy-007-smolder-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-007-smolder-qa.md",
       "catalogResourceId": "RES-20260816-007",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -189,16 +126,7 @@
       "preservationMap": "reports/source-faithful/legacy-008-gibs-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-008-gibs-qa.md",
       "catalogResourceId": "RES-20260816-008",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -213,16 +141,7 @@
       "preservationMap": "reports/source-faithful/legacy-009-gakumas-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-009-gakumas-qa.md",
       "catalogResourceId": "RES-20260726-001",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -237,16 +156,7 @@
       "preservationMap": "reports/source-faithful/legacy-010-serac-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-010-serac-qa.md",
       "catalogResourceId": "RES-20260816-010",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     },
     {
       "collection": "legacy",
@@ -261,16 +171,7 @@
       "preservationMap": "reports/source-faithful/legacy-011-frostbite-volumetrics-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-011-frostbite-volumetrics-qa.md",
       "catalogResourceId": "RES-20260716-009",
-      "gates": {
-        "SRC": "CLOSED",
-        "MAP": "CLOSED",
-        "TXT": "CLOSED",
-        "VIS": "CLOSED",
-        "NOTE": "CLOSED",
-        "REP": "CLOSED",
-        "QA": "CLOSED",
-        "CAT": "CLOSED"
-      }
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     }
   ],
   "lastCompleted": {
@@ -290,197 +191,38 @@
     "nextGate": "SRC"
   },
   "collections": {
-    "legacy": {
-      "count": 28,
-      "sourceFaithfulDone": 11,
-      "pending": 17,
-      "status": "ACTIVE_012"
-    },
-    "cedec2026": {
-      "count": 54,
-      "sourceFaithfulDone": 0,
-      "pending": 54,
-      "status": "TODO"
-    }
+    "legacy": {"count":28,"sourceFaithfulDone":11,"pending":17,"status":"ACTIVE_012"},
+    "cedec2026": {"count":54,"sourceFaithfulDone":0,"pending":54,"status":"TODO"}
   },
   "trackingBatches": [
-    {
-      "id": "L01",
-      "collection": "legacy",
-      "range": "001-003",
-      "status": "DONE",
-      "done": 3,
-      "total": 3
-    },
-    {
-      "id": "L02",
-      "collection": "legacy",
-      "range": "004-006",
-      "status": "DONE",
-      "done": 3,
-      "total": 3
-    },
-    {
-      "id": "L03",
-      "collection": "legacy",
-      "range": "007-009",
-      "status": "DONE",
-      "done": 3,
-      "total": 3
-    },
-    {
-      "id": "L04",
-      "collection": "legacy",
-      "range": "010-012",
-      "status": "ACTIVE",
-      "done": 2,
-      "total": 3,
-      "next": 12
-    },
-    {
-      "id": "L05",
-      "collection": "legacy",
-      "range": "013-015",
-      "status": "TODO"
-    },
-    {
-      "id": "L06",
-      "collection": "legacy",
-      "range": "016-018",
-      "status": "TODO"
-    },
-    {
-      "id": "L07",
-      "collection": "legacy",
-      "range": "019-021",
-      "status": "TODO"
-    },
-    {
-      "id": "L08",
-      "collection": "legacy",
-      "range": "022-024",
-      "status": "TODO"
-    },
-    {
-      "id": "L09",
-      "collection": "legacy",
-      "range": "025-027",
-      "status": "TODO"
-    },
-    {
-      "id": "L10",
-      "collection": "legacy",
-      "range": "028",
-      "status": "TODO"
-    },
-    {
-      "id": "C01",
-      "collection": "cedec2026",
-      "range": "001-003",
-      "status": "TODO"
-    },
-    {
-      "id": "C02",
-      "collection": "cedec2026",
-      "range": "004-006",
-      "status": "TODO"
-    },
-    {
-      "id": "C03",
-      "collection": "cedec2026",
-      "range": "007-009",
-      "status": "TODO"
-    },
-    {
-      "id": "C04",
-      "collection": "cedec2026",
-      "range": "010-012",
-      "status": "TODO"
-    },
-    {
-      "id": "C05",
-      "collection": "cedec2026",
-      "range": "013-015",
-      "status": "TODO"
-    },
-    {
-      "id": "C06",
-      "collection": "cedec2026",
-      "range": "016-018",
-      "status": "TODO"
-    },
-    {
-      "id": "C07",
-      "collection": "cedec2026",
-      "range": "019-021",
-      "status": "TODO"
-    },
-    {
-      "id": "C08",
-      "collection": "cedec2026",
-      "range": "022-024",
-      "status": "TODO"
-    },
-    {
-      "id": "C09",
-      "collection": "cedec2026",
-      "range": "025-027",
-      "status": "TODO"
-    },
-    {
-      "id": "C10",
-      "collection": "cedec2026",
-      "range": "028-030",
-      "status": "TODO"
-    },
-    {
-      "id": "C11",
-      "collection": "cedec2026",
-      "range": "031-033",
-      "status": "TODO"
-    },
-    {
-      "id": "C12",
-      "collection": "cedec2026",
-      "range": "034-036",
-      "status": "TODO"
-    },
-    {
-      "id": "C13",
-      "collection": "cedec2026",
-      "range": "037-039",
-      "status": "TODO"
-    },
-    {
-      "id": "C14",
-      "collection": "cedec2026",
-      "range": "040-042",
-      "status": "TODO"
-    },
-    {
-      "id": "C15",
-      "collection": "cedec2026",
-      "range": "043-045",
-      "status": "TODO"
-    },
-    {
-      "id": "C16",
-      "collection": "cedec2026",
-      "range": "046-048",
-      "status": "TODO"
-    },
-    {
-      "id": "C17",
-      "collection": "cedec2026",
-      "range": "049-051",
-      "status": "TODO"
-    },
-    {
-      "id": "C18",
-      "collection": "cedec2026",
-      "range": "052-054",
-      "status": "TODO"
-    }
+    {"id":"L01","collection":"legacy","range":"001-003","status":"DONE","done":3,"total":3},
+    {"id":"L02","collection":"legacy","range":"004-006","status":"DONE","done":3,"total":3},
+    {"id":"L03","collection":"legacy","range":"007-009","status":"DONE","done":3,"total":3},
+    {"id":"L04","collection":"legacy","range":"010-012","status":"ACTIVE","done":2,"total":3,"next":12},
+    {"id":"L05","collection":"legacy","range":"013-015","status":"TODO"},
+    {"id":"L06","collection":"legacy","range":"016-018","status":"TODO"},
+    {"id":"L07","collection":"legacy","range":"019-021","status":"TODO"},
+    {"id":"L08","collection":"legacy","range":"022-024","status":"TODO"},
+    {"id":"L09","collection":"legacy","range":"025-027","status":"TODO"},
+    {"id":"L10","collection":"legacy","range":"028","status":"TODO"},
+    {"id":"C01","collection":"cedec2026","range":"001-003","status":"TODO"},
+    {"id":"C02","collection":"cedec2026","range":"004-006","status":"TODO"},
+    {"id":"C03","collection":"cedec2026","range":"007-009","status":"TODO"},
+    {"id":"C04","collection":"cedec2026","range":"010-012","status":"TODO"},
+    {"id":"C05","collection":"cedec2026","range":"013-015","status":"TODO"},
+    {"id":"C06","collection":"cedec2026","range":"016-018","status":"TODO"},
+    {"id":"C07","collection":"cedec2026","range":"019-021","status":"TODO"},
+    {"id":"C08","collection":"cedec2026","range":"022-024","status":"TODO"},
+    {"id":"C09","collection":"cedec2026","range":"025-027","status":"TODO"},
+    {"id":"C10","collection":"cedec2026","range":"028-030","status":"TODO"},
+    {"id":"C11","collection":"cedec2026","range":"031-033","status":"TODO"},
+    {"id":"C12","collection":"cedec2026","range":"034-036","status":"TODO"},
+    {"id":"C13","collection":"cedec2026","range":"037-039","status":"TODO"},
+    {"id":"C14","collection":"cedec2026","range":"040-042","status":"TODO"},
+    {"id":"C15","collection":"cedec2026","range":"043-045","status":"TODO"},
+    {"id":"C16","collection":"cedec2026","range":"046-048","status":"TODO"},
+    {"id":"C17","collection":"cedec2026","range":"049-051","status":"TODO"},
+    {"id":"C18","collection":"cedec2026","range":"052-054","status":"TODO"}
   ],
   "closedGateUnits": 88,
   "totalGateUnits": 656,
