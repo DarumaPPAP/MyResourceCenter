@@ -11,7 +11,7 @@ Source pages: 141. Accounted pages: 141.
 - NOTE: CLOSED — rebuilt from primary PDF, not legacy Markdown.
 - REP: CLOSED — algorithms, values, tables, limitations represented.
 - QA: CLOSED — page totals and high-risk numeric facts checked.
-- CAT: PENDING — close after catalog synchronization.
+- CAT: CLOSED — AIResourceDatabase and KnowledgePortal synchronized as `RES-20260815-003`.
 
 ## Preservation totals
 
@@ -32,3 +32,7 @@ Source pages: 141. Accounted pages: 141.
 - Diffuse no-async totals: PS5 7.12 ms / PS5 Pro 3.25 / XSX 4.98 / XSS 5.22 / RTX 4070 2.65.
 - Specular totals: PS5 Pro 3.77 ms / RTX 4070 3.22.
 - Source explicitly retains probe leaks, raster/BVH mismatch, noise and denoising cost as limitations.
+
+## Final result
+
+`DONE_SOURCE_FAITHFUL`
