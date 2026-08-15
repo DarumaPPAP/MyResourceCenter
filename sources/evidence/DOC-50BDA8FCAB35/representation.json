@@ -1,0 +1,29 @@
+{
+  "documentId": "DOC-50BDA8FCAB35",
+  "representations": [
+    {
+      "sourceUnits": [29,30,31,32,33],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/serac__029_ja.svg",
+      "purpose": "Component replacement: interface reference, per-permutation concrete implementation and generated reference-type substitution."
+    },
+    {
+      "sourceUnits": [26,27,36,37,38,39],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/serac__038_ja.svg",
+      "purpose": "DAG/domain partition and automatic interpolation across shader-stage boundaries."
+    },
+    {
+      "sourceUnits": [46,47,48,49,50],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/serac__047_ja.svg",
+      "purpose": "Production outcome, source-reported benefits, limitations and future boundary."
+    },
+    {
+      "sourceUnits": [4,5,6,7,8,9,10,13,14,16,28,33,56],
+      "role": "source-original-semantics",
+      "path": "sources/markdown/Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.md",
+      "purpose": "Image/code/diagram-bearing slides were visually reviewed; original visual semantics are described without inventing details not explained by slide text or Speaker Notes."
+    }
+  ]
+}

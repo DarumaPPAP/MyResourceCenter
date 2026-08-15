@@ -1,0 +1,21 @@
+{
+  "documentId": "DOC-50BDA8FCAB35",
+  "status": "DONE_SOURCE_FAITHFUL",
+  "sourceUnits": 56,
+  "accountedUnits": 56,
+  "speakerNotesReviewed": "56/56 checked; 51 slides contain substantive notes",
+  "visualReview": "56/56",
+  "closedGates": ["SRC","MAP","TXT","VIS","NOTE","REP","QA","CAT"],
+  "catalogResourceId": "RES-20260816-010",
+  "catalogSync": {
+    "aiResourceDatabase": "verified row 92",
+    "knowledgePortalSourceData": "verified row 92",
+    "knowledgePortalCatalog": "verified row 3482"
+  },
+  "next": {
+    "legacyIndex": 11,
+    "title": "Physically Based and Unified Volumetric Rendering in Frostbite",
+    "sourceOriginal": "Frostbite PB and unified volumetrics.pdf",
+    "driveFileId": "1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB"
+  }
+}

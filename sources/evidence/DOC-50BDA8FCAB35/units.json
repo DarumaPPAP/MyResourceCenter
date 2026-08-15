@@ -1,0 +1,11 @@
+{
+  "documentId": "DOC-50BDA8FCAB35",
+  "unitType": "slide",
+  "accounting": "Inclusive contiguous ranges; every PPTX slide 1-56 appears exactly once.",
+  "ranges": [
+    [1,3,"normalized"],[4,10,"visual-preserved"],[11,12,"normalized"],[13,14,"visual-preserved"],[15,15,"normalized"],[16,16,"visual-preserved"],[17,18,"normalized"],[19,23,"merged-with-adjacent"],[24,24,"normalized"],[25,25,"merged-with-adjacent"],[26,26,"visual-preserved"],[27,27,"merged-with-adjacent"],[28,29,"visual-preserved"],[30,32,"merged-with-adjacent"],[33,33,"visual-preserved"],[34,36,"normalized"],[37,37,"merged-with-adjacent"],[38,38,"visual-preserved"],[39,39,"merged-with-adjacent"],[40,40,"normalized"],[41,43,"merged-with-adjacent"],[44,51,"normalized"],[52,52,"omitted-with-reason"],[53,55,"normalized"],[56,56,"visual-preserved"]
+  ],
+  "omissionReason": {
+    "52": "Questions/contact slide only; no unique technical content. Contact addresses are not required in the canonical technical rebuild."
+  }
+}
