@@ -1,0 +1,29 @@
+{
+  "documentId": "DOC-927F89DA3F32",
+  "representations": [
+    {
+      "sourceUnits": [13,14,15,16,18,21,30,32],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/gakumas__015_ja.svg",
+      "purpose": "Full rendering-pass order and highlighted-stage progression."
+    },
+    {
+      "sourceUnits": [22,23,24,25,26,27,28,29],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/gakumas__026_ja.svg",
+      "purpose": "Deferred background, reflection composite, actor Forward split and GBuffer reuse."
+    },
+    {
+      "sourceUnits": [37,38,39,40,41,42,43,44,45,46,47,48,49,50,51],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/gakumas__037_ja.svg",
+      "purpose": "Hybrid SSR + PlanarReflection + ReflectionProbe responsibilities and resolve order."
+    },
+    {
+      "sourceUnits": [58],
+      "role": "source-original-semantics",
+      "path": "sources/markdown/CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.md#82-monitor-system",
+      "purpose": "Node graph visually reviewed; source does not describe node-by-node semantics, so none are invented."
+    }
+  ]
+}

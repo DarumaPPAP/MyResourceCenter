@@ -1,0 +1,15 @@
+{
+  "documentId": "DOC-927F89DA3F32",
+  "role": "supplementary-only",
+  "summary": "Unity/URP mobile pipelineをTile-based Deferred、Memoryless GBuffer、Actor Forward split、quarter-resolution transparency、TAA、hybrid reflection、Monitor-driven decal lights、device-specific production issuesのSource順で再構築。",
+  "navigation": [
+    {"topic":"Environment / goals","sourceUnits":[8,9,10],"key":"Unity2022.3.21f1 / URP14; resolution scaling to support broad devices"},
+    {"topic":"Tile-based Deferred","sourceUnits":[11,12,13,14,15],"key":"RenderPass/SubPass/Memoryless; <=256bit target aggregate"},
+    {"topic":"GBuffer / Actor split","sourceUnits":[17,19,22,23,25,26,27,29],"key":"Memoryless GBuffer + Forward actor + buffer reuse"},
+    {"topic":"TAA / transparency","sourceUnits":[31,33,34,35],"key":"quarter-res heavy transparents; ExcludeTAA/NoJitter bits"},
+    {"topic":"Reflection","sourceUnits":[37,38,39,40,41,42,43,44,45,46,47,48,49,50,51],"key":"Hi-Z SSR + actor PlanarReflection + Probe"},
+    {"topic":"Lighting","sourceUnits":[53,54,55,56,57,58,59,60,61,62],"key":"~280 scene lights, <=32 screen lights, ~110 decal lights"},
+    {"topic":"Platform issues","sourceUnits":[64,65,67,69],"key":"device-specific bugs plus Forward/FSR appendix"}
+  ],
+  "interpretationBoundary": "Device and API claims are preserved as source-era project observations and are not generalized to current Unity/OS/hardware."
+}

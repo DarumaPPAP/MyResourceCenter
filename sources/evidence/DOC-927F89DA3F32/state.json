@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-927F89DA3F32",
+  "title": "学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン",
+  "source": {
+    "type": "PDF",
+    "fileName": "CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf",
+    "driveFileId": "1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft",
+    "pages": 69,
+    "speakerNotes": "not separately present",
+    "visualReview": "69/69"
+  },
+  "status": "DONE_SOURCE_FAITHFUL",
+  "coverage": {
+    "sourceUnits": 69,
+    "accountedUnits": 69,
+    "coverageStatus": "complete",
+    "preservationStates": {
+      "normalized": 14,
+      "merged-with-adjacent": 10,
+      "visual-preserved": 44,
+      "omitted-with-reason": 1,
+      "unreadable": 0
+    }
+  },
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "CLOSED"
+  },
+  "catalog": {
+    "resourceId": "RES-20260726-001",
+    "aiResourceDatabase": "Synced/read-back verified",
+    "knowledgePortalSourceData": "Synced/read-back verified",
+    "knowledgePortalCatalog": "Synced/read-back verified"
+  },
+  "outputs": {
+    "markdown": "sources/markdown/CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.md",
+    "preservationMap": "reports/source-faithful/legacy-009-gakumas-preservation-map.md",
+    "qa": "reports/source-faithful/legacy-009-gakumas-qa.md"
+  }
+}
