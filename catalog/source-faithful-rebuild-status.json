@@ -12,7 +12,31 @@
     "backlogPath": "catalog/rebuild-backlog-legacy.json",
     "title": "Adaptive Voxel-Based Order Independent Transparency（AVBOIT）",
     "sourceOriginal": "AVBOIT_SIG2025_MDROBOT-final.pdf",
-    "driveSourceId": "10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk"
+    "driveSourceId": "10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk",
+    "nextGate": "TXT"
+  },
+  "activeDocument": {
+    "collection": "legacy",
+    "index": 1,
+    "title": "Adaptive Voxel-Based Order Independent Transparency（AVBOIT）",
+    "status": "ACTIVE",
+    "sourceUnits": 136,
+    "normalized": 83,
+    "mergedWithAdjacent": 48,
+    "visualPreserved": 3,
+    "omittedWithReason": 2,
+    "unreadable": 0,
+    "gates": {
+      "SRC": "CLOSED",
+      "MAP": "CLOSED",
+      "TXT": "ACTIVE",
+      "VIS": "ACTIVE",
+      "NOTE": "TODO",
+      "REP": "ACTIVE",
+      "QA": "TODO",
+      "CAT": "TODO"
+    },
+    "preservationMap": "reports/source-faithful/legacy-001-avboit-preservation-map.md"
   },
   "referenceImplementation": {
     "collection": "cedec2026",
@@ -31,7 +55,7 @@
       "count": 28,
       "sourceFaithfulDone": 0,
       "pending": 28,
-      "status": "TODO_FROM_001"
+      "status": "ACTIVE_001"
     },
     "cedec2026": {
       "count": 54,
@@ -41,7 +65,7 @@
     }
   },
   "trackingBatches": [
-    {"id":"L01","collection":"legacy","range":"001-003","status":"TODO"},
+    {"id":"L01","collection":"legacy","range":"001-003","status":"ACTIVE"},
     {"id":"L02","collection":"legacy","range":"004-006","status":"TODO"},
     {"id":"L03","collection":"legacy","range":"007-009","status":"TODO"},
     {"id":"L04","collection":"legacy","range":"010-012","status":"TODO"},
