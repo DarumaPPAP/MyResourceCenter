@@ -1,89 +1,118 @@
-# モバイル向け Seamless Rendering / Adaptive NanoMesh
+# Seamless Rendering on Mobile — Adaptive NanoMesh / Cluster Rendering
 
-<!-- KNOWLEDGE_ENHANCED_V2 -->
+<!-- SOURCE_FAITHFUL_V1 -->
 <!--
+source: AdavanceRealtimeRendering_NanoMesh0810.pdf
 source_format: PDF
-source_scope: full
-coverage_status: complete
-language: ja
+source_pages: 36
+source_drive_id: 1obT-tA734X8LlgmAzc6bok_QvMUsKv-c
+language: ja (technical identifiers preserved in English)
+coverage_status: source-faithful
+preservation_map: reports/source-faithful/legacy-002-nanomesh-preservation-map.md
 -->
 
-## この資料で分かること
+> SIGGRAPH 2024 Advances in Real-Time Rendering in GamesでTencent GamesのShun Gaoが紹介したMobile向けSeamless Rendering Pipeline。原資料の説明順を維持し、Mobile制約 → Cluster/VisBuffer背景 → Offline/Runtime Pipeline → Skinned Mesh → Brick GI → Shadow → Performance → Future Workの順に整理する。
 
-- Mesh Shader / Bindlessが前提にできず、Bandwidth・IO・Tile-based GPU制約が強いMobileでVirtualized Geometryを成立させる設計。
-- OfflineでCluster Hierarchyを生成し、RuntimeではStreaming / Visibility / LOD selectionへ処理を寄せる理由。
-- 32-bit Visibility BufferでGeometry RateとMaterial Shading Rateを分離し、BindlessなしでもMaterial単位のTile Classificationで画面全体Shadingを避ける方法。
-- Skinned MeshのBoundsを毎Frame全Vertexから再構築せず、Main Bone SpaceのConservative BoundsでCluster Cullingへ載せる方法。
-- 高密度GeometryでLightmap Memoryが支配的になる問題に対し、Hierarchical Voxel / Brick GIを組み合わせる設計。
-- ShadowではMain Renderingと同じGeometry精度を要求せず、Coarse Clusterを使ってDraw Callを削減する考え方。
-- High-end Mobile約3ms級から約5年前のLow-end端末約20ms級まで、Device Class差を前提にPerformanceを読む方法。
+## 1. Session context / Motivation（pp.1–5）
 
-## 制約から始める — Desktop GPU Drivenをそのまま持ち込まない
+講演者はTencent Gamesの**Shun Gao**。テーマは**Seamless Rendering on Mobile**。
 
-この講演の出発点は「MobileでもNanite相当を作る」ではなく、Mobileで使えない機能と高いCostを先に列挙することにある。
+目標は、PlatformごとにMesh resourceを手作業でcustomize / tailorする負担を減らし、manual operation由来のerrorを減らすこと。同時に、Playerが注目する領域では十分な描画品質を維持し、Gameplay中のdynamic resource loadingによるvisual jumpやlagを避けることを狙う。
 
-原資料が挙げる主な制約は次の通り。
+原資料のdemoでは、Mobile上で**80 million triangles**規模のSceneを描画する。Production assetはhigh-precision側を用意し、Runtimeでは**projection area**と**camera distance**に応じてCluster granularityを調整する。
+
+MobileではDesktop / Consoleと比較して次の制約がある。
 
 - Mesh Shaderを前提にできない。
-- Bindless Material Shadingを前提にできない。
-- Memory Bandwidthが厳しい。
-- IO / Streaming Costが大きい。
-- Tile-based GPU Architectureを考慮する必要がある。
-- Desktop / Console向けPipelineをそのまま移植すると、Hardware dependencyとBandwidthが増えやすい。
+- Bindlessを前提にできない。
+- Rendering pipeline上の制約が大きい。
+- Bandwidthが厳しい。
+- IO / Streaming costが重い。
+- Tile-based GPU architectureを考慮する必要がある。
 
-狙いは、高精度AssetをPlatformごとに作り分けず、Productionでは基本的に高精度側を保持し、RuntimeでCamera distanceとProjection areaに応じて必要なCluster粒度を選ぶこと。講演デモではMobile上で**80 million triangles**規模のSceneを示している。
+講演のMethodologyは、こうしたHardware dependencyとBandwidth依存をできるだけ削り、**“keep everything simple and go with a light pack”**という方向で設計すること。
+
+## 2. Background Technology（pp.6–8）
+
+### 2.1 Cluster-based Rendering
+
+Object単位のOcclusion Cullingでは、大きなObjectの一部しか見えていなくてもMesh全体が処理対象になりやすい。
+
+そこでMeshをsmall clusterへ分割し、Cluster単位でCullingする。
+
+効果:
+
+- Occluded clusterのTriangleをGPUでskipできる。
+- Cluster内Triangle数を制限することでVertex / Triangle Indexのbit幅を小さくできる。
+- Bounding Boxを使ってCluster単位にon-demand loadでき、GPU Memory利用効率を上げられる。
 
 ![Cluster-based Rendering と Visibility Buffer の背景図](./images/nanomesh__cluster_visibility_overview_ja.svg)
 
-*原資料のCluster / Visibility構造を日本語で再構成。*
+### 2.2 Visibility Buffer
 
-## OfflineでCluster Hierarchyを作り、Runtimeは選択へ集中する
+Fine triangleをForward / Deferredで直接ShadeするとQuad Utilizationが悪化しやすい。
 
-MeshはObject単位のLOD列ではなく、多数の小Clusterへ分割する。各Clusterは最大**128 triangles**で、Triangle indexを8 bit級へ圧縮できる。
+Visibility BufferではGeometry Visibilityを先に解決し、Material Shadingを後段へ分離する。原資料ではMobile向けに**32-bitのextra overhead**で高いQuad Utilizationを得られる点をBackgroundとして説明する。
 
-Offlineでは次のHierarchyを作る。
+### 2.3 Referenced background
 
-1. 高精度MeshをClusterへ分割する。
-2. Cluster同士を再結合して、より粗いClusterを生成する。
-3. 再結合を反復してHierarchyを構築する。
-4. 各ClusterへBounding Box / Normal Cone / Merge Error等を保存する。
-5. Merge coefficient functionにより、Asset側の制御性や既存LOD設計との接続性を残す。
+原資料はBackgroundとして、DrobotのAdvances講演、Brian Karisの講演、Wolfgang EngelのVisibility Buffer deck、SebastianのSIGGRAPH 2015 talkなどを挙げ、John Hableの2024 Advances sessionにも言及する。
 
-Runtime側はGeometry生成ではなく、**どのClusterを残すか**に集中する。
+## 3. Render Pipeline Architecture（p.9）
+
+Pipelineは**Offline**と**Runtime**に分かれる。
+
+- Offline: Mesh import / custom cluster data generation
+- Runtime: Streaming / Culling / Rasterization / Shading
 
 ![Offline / Runtime を含む全体Render Pipeline](./images/nanomesh__render_pipeline_ja.svg)
 
-*原資料のOffline生成からRuntime Streaming / Culling / Rasterization / Shadingまでを再構成。*
+## 4. Offline — Mesh Expression Formatの再設計（p.10）
 
-### Runtime Streaming
+TraditionalなMulti-level LODや単純なFlat Cluster列ではなく、Meshを多数のClusterへ分割し、それらを繰り返しrecombineしてcoarser levelを生成する。
 
-Streamingは最も粗いClusterから開始し、GPU Culling結果を使って必要なFine Clusterを追加Loadする。
+UE5 Naniteに近い考え方だが、原資料では**merge coefficient function**を追加し、Asset controlやmanual mesh LODとの接続性を確保している。
+
+各Clusterは最大**128 triangles**。
+
+保持情報:
+
+- Bounding Box
+- Normal Cone
+- LOD / Merge Error関連情報
+- Material / Cluster metadata
+
+Triangle数が最大128ならTriangle Indexは8-bit級で表現でき、Cluster dataを小さくできる。
+
+## 5. Runtime Streaming（p.11）
+
+Streamingは各Instanceの**roughest cluster**から開始する。
+
+GPU Culling / LOD selection結果を基にFine Clusterをon-demandでloadする。
 
 ```text
-Coarse Cluster resident
+Roughest Cluster resident
     ↓
-Instance / Cluster Culling
+GPU Culling / LOD Selection
     ↓
-LOD Error + Distance Curve
-    ↓
-必要なFine Clusterを選択
-    ↓
+Fine Cluster required?
+    ↓ yes
 Streaming Request
     ↓
 Cluster Bufferへ追加
 ```
 
-この形にするとLODとStreamingの判断単位が同じClusterになるため、Mesh全体をLoadしてからLODを選ぶ構成よりGPU Memoryを必要箇所へ寄せやすい。
+LOD selectionとStreaming requestの単位をClusterへ揃えることで、必要箇所だけHigh-detailをresidentにできる。
 
-## GPU Culling — ObjectではなくClusterまで落とす
+## 6. GPU Culling / LOD Selection（p.12）
 
-主なBufferは次の3つ。
+主なBuffer:
 
 - `Instance Buffer`
 - `Cluster Buffer`
 - `Visible Cluster Buffer`
 
-Cullingは大きく、
+Flow:
 
 1. Instance level HZB Culling
 2. Frustum Culling
@@ -91,176 +120,363 @@ Cullingは大きく、
 4. Normal Cone based Backface Culling
 5. Cluster LOD Culling
 
-の順で絞る。
+LOD判断にはNaniteに似たError metricを使いつつ、**distance curveから`LodFactor`を選択**する。
 
-LODはMerge ErrorだけでなくDistance Curveから`LodFactor`を決め、NearではDetailを維持し、Farでは粗いClusterを選ぶ。完全自動化だけを狙わず、従来のManual LOD Factorに近い制御感を残している点がProduction上重要。
+Nearでは十分なprecisionを残し、Farではrougher triangleを選ぶ。Fully automaticにせず、Traditionalなmanual LOD factor controlに近い調整感を残している。
 
-## Visibility Buffer — GeometryとShadingをDecoupleする
+## 7. Rasterization — Visible Clusterを32-bit VisBufferへ（p.13）
 
-微細TriangleをForward / Deferredで直接ShadingするとQuad Utilizationが悪化しやすい。そこで中間結果を**32-bit Visibility Buffer**へ記録する。
+理想的には、Cluster化されたTriangleをまとめて1 Draw Callに近づけてVisBufferへ書く。
 
-基本的にはCluster IDとTriangle IDを持ち、Geometry Visibilityを先に確定してMaterial Shadingを後段へ分離する。
+Object typeを大きく3種類へ分ける。
 
-Rasterization時のObjectはおおむね3種類に分ける。
-
-| 種別 | 処理 |
+| Type | Runtime processing |
 |---|---|
-| Static / standard | Vertex Shader中心でCluster / Triangle IDを書き、Pixel Shader処理を最小化 |
-| Skinned Mesh | Bone情報からVertex Positionを再計算 |
-| Masked Vegetation | Alpha MaskをPixel Shaderで評価してVisBuffer書き込みを選別 |
+| Static / standard | VSでCluster / Triangle IDを準備し、PS処理を最小化 |
+| Skinned Mesh | Bone情報を使ってVSでVertex Positionを再計算 |
+| Masked Vegetation | Mask TextureをPSで評価し、VisBuffer writeをfilter |
 
-Software Rasterizationは採用していない。原資料では、追加Scene Depth Pass、Mobileでの`atomic64`不足、64-bit VisBufferによるBandwidth増を理由に挙げている。
+Software Rasterizationは採用していない。
 
-Cluster最大128 trianglesならTriangle IDは7 bitで足り、残りbitをCluster識別へ回せる。
+原資料が挙げる理由:
 
-## BindlessなしのMaterial Shading — Screen全体を毎Material塗らない
+- Extra Scene Depth Passが必要になる。
+- Mobile targetでは`atomic64` supportを前提にしにくい。
+- 64-bit VisBufferはBandwidth負荷が高い。
 
-Bindlessを前提にできないため、MaterialごとにDraw Callを分ける必要がある。ただし各MaterialをFullscreenでShadingすると無駄が大きい。
+32-bit VisBufferに収めることでMobileのBandwidth制約へ寄せる。
 
-そこでScreenをSmall Tileへ分割し、MaterialごとのTile Listを作る。
+## 8. BindlessなしのDeferred Material Shading（p.14）
+
+MobileではBindlessを前提にできないため、MaterialごとにDraw Callを分ける必要がある。
+
+ただし、MaterialごとにFullscreen shadingすると、多くのPixelがそのMaterialではないため無駄が大きい。
+
+そこでScreenをSmall Tileへ分割し、MaterialごとにTile Listを作る。
 
 ```text
 VisBuffer
-  ↓ materialID抽出
+    ↓ materialID
 Tile Classification
-  ↓
-Material別 Tile List
-  ↓
-対象TileだけRaster / Shade
+    ↓
+Material-specific Tile List
+    ↓
+対象TileだけShading
 ```
 
-各TileでVisBufferからMaterial IDを読み、現在処理中Materialと一致したPixelだけShadingする。GeometryのVisibility解決とMaterial Shaderの実行範囲を分離することで、Bindless不足を別のWork Schedulingで補う設計になっている。
+Tile内ではVisBufferからMaterial IDを読み、現在処理中Materialと一致したPixelだけMaterial Shadingを実行する。
 
-## Skinned Mesh — World Space Boundsを毎回作り直さない
+Geometry visibilityとMaterial shading workloadを分離し、Bindless不足をSchedulingで補う。
 
-AnimationでCluster形状が変わるため、Static Mesh用のPrecomputed Boundsはそのまま使えない。しかしRuntimeで全VertexからBoundsを再計算すると高Cost。
+## 9. Skinned Mesh（pp.15–16）
 
-そこで各Clusterへ**Main Bone Space**のConservative Boundsを持たせる。
+Animation中はCluster Boundsが変形するため、Static Mesh用Precomputed Boundsはそのまま使えない。
 
-Offlineで保存する情報:
+一方、毎Frame全VertexからBoundsを再計算するのは高cost。
+
+そこでClusterごとに**Main Bone Space Conservative Bounds**を持つ。
+
+Offline:
 
 - Main Bone
 - Normal Cone
 - Conservative Bounding Box in Main Bone Space
 
-Main BoneはCluster内で最もVertex Weightが大きいBone。Bounding Boxは全Animation中にClusterが取り得る範囲を包含する。
+Main BoneはCluster内で最もVertex Weightが大きいBone。
 
-RuntimeはBone TransformをGPUへ渡し、Culling時だけMain Bone TransformでConservative BoundsをMesh Spaceへ変換する。Rasterization自体は通常のSkinningを行う。
+Bounding Boxは全Animation中でClusterが取り得る範囲をMain Bone Spaceでconservativeに包含する。
+
+Runtime:
+
+1. CPUがBone TransformをGPUへ送る。
+2. Cluster Culling時、Main Bone TransformでConservative BoundsをMesh Spaceへ変換。
+3. 通常のCluster Cullingを実行。
+4. Rasterizationでは通常のSkinning計算を使う。
 
 ![Skinned Mesh のMain Bone Space対応](./images/nanomesh__skinned_mesh_main_bone_space_ja.svg)
 
-*全Vertex Bounds再生成を避けながらCluster Cullingへ統合する構造。*
+## 10. GI Motivation — Lightmapを使わない理由（p.17）
 
-## Lighting — Geometryを軽くしてもLightmapが支配する
+Seamless RenderingではGeometry precisionが高く、Pixel-level triangleに対してLightmap精度をどこまで上げるかがMemory / Storageへ強く影響する。
 
-高密度GeometryをCluster化しても、LightmapをObjectごとに高解像度で持てばMemory / Storage Costが別の支配項になる。講演ではこの問題からFully Dynamic GIへ進む。
+そこで原資料では**Fully Dynamic GI**を採用する。
 
 ![LightmapとDynamic GIの採用判断](./images/nanomesh__gi_lightmap_vs_dynamic_ja.svg)
 
-### Hierarchical Voxel / Brick GI
+## 11. Hierarchical Voxelization / Brick GI（p.18）
 
-SceneをBlockへ分割しVoxelizeし、階層化されたBrick dataをRay Marchingする。
+SceneをBlockへ分割してVoxelizeし、HierarchicalなBrick dataを使ってfast ray marchingする。
 
-主なData Structure:
+主要Data:
 
 - `BrickTexture`
 - `BrickMappingAtlas`
-- `VisFaceAtlas`
+- `BrickVisFacesAlbedoAtlas`
+- `BrickVisFacesNormalAtlas`
+- `BrickVisFacesLightingAtlas`
+- `BrickVisFacesEmissiveAtlas`
 - `BrickGroupBitMask`
 - `BrickBitMask`
 
+`BrickTexture`はBrickData offset、`BrickMappingAtlas`はVoxelからVisFaceAtlasへのoffsetを保持する。
+
 ![Hierarchical Voxel / Brick GIのデータ構造](./images/nanomesh__hierarchical_voxel_brick_gi_ja.svg)
 
-Lookupはまず`brickGroupBitMask`を`uint64`でSamplingし、Group内に有効Brickがあるかを判定する。Set bitからBrickを特定し、`BrickTexture` → `BrickMappingAtlas` → `VisFaceAtlas`へ辿ってLighting Dataを取得する。
+## 12. Brick GI Default Config（p.19）
 
-### LightmapとのSource比較
+原資料のdefault configを読みやすく正規化すると次の構成。
 
-原資料のTest条件:
+```text
+BrickVoxelSize = 0.5m
 
-- Scene area: **512 × 512 m**
-- Object: **100+**
-- 各ObjectのLightmap: **1024 × 1024**
+VoxelGroupSize = 2 x 2 x 2
+VoxelGroupCellSize = 1m
 
-| 項目 | Lightmap | Brick GI |
+BrickSize = 8 x 8 x 8 voxels
+BrickCellSize = 4 x 4 x 4m
+
+BrickGroupSize = 4 x 4 x 4 bricks
+BrickGroupCellSize = 16 x 16 x 16m
+
+BrickGroupBitMask = 32 x 32 x 8 groups
+Coverage = 512 x 512 x 128m
+```
+
+Hierarchyとしては、
+
+```text
+BrickGroup
+  → Bricks
+    → Voxels
+      → VisFace Lighting Data
+```
+
+を辿る。
+
+## 13. Brick → VisFace Lighting Lookup（pp.20–21）
+
+Ray Tracing / Ray Marching時は、まず`BrickGroupBitMask`をqueryする。
+
+`uint64` 1回のsamplingでBrickGroup内にvalid brickがあるかを高速判定する。
+
+Readable normalization of source pseudocode:
+
+```text
+brickGroupCoord = GetBrickGroup(samplePosition)
+brickGroupMask = BrickGroupBitMask[brickGroupCoord]
+
+if brickGroupMask != 0:
+    brickCoord = RayMarchValidBrick(brickGroupMask, samplePosition, rayDirection)
+    brickIndex = ResolveBrickIndex(brickGroupMask, brickCoord)
+    brickTexCoord = BrickIndexToTexCoord(brickIndex)
+
+    brickMask = BrickBitMask[brickTexCoord]
+
+    if brickMask != 0:
+        voxelCoord = RayMarchValidVoxel(brickMask, samplePosition, rayDirection)
+        opacity = BrickOpacityAtlas[voxelCoord]
+
+        if opacity != 0:
+            packedVoxelVisFaceInfo = BrickMappingAtlas[voxelCoord]
+            visFaceIndex = UnpackVisFaceInfo(packedVoxelVisFaceInfo)
+            lighting = BrickVisFacesLightingAtlas[visFaceIndex]
+```
+
+Sourceの説明順では、
+
+1. `BrickGroupBitMask`でvalid Brickの存在を確認。
+2. Bitmask + Sample PositionからBrick Indexを求める。
+3. `BrickTexture`からBrick data / biasを取得。
+4. `BrickBitMask`を使ってBrick内をray marchしvalid voxelを探す。
+5. `BrickMappingAtlas`でVisFaceAtlas offsetを取得。
+6. `BrickVisFacesLightingAtlas`からLighting Dataを読む。
+
+というFlow。
+
+p.21ではBrickMaskからvalid Brickを取得するpseudocodeを補足している。
+
+## 14. Brick GI vs Lightmap（p.22）
+
+Test condition:
+
+- Scene area: **512 × 512m**
+- Objects: **100+**
+- Lightmap per object: **1024 × 1024**
+
+| Item | Lightmap | Brick GI |
 |---|---:|---:|
-| Memory | 160 MB以上 | 約30 MB |
-| GPU Time | より低い | 約3 ms |
+| Memory | 160MB以上 | 約30MB |
+| GPU Time | lower | 約3ms |
 
-Brick GIはGPU Costを増やすが、Memoryを大きく減らすTrade-off。さらにVoxelization自体の精度が有限なので、最高精度Clusterを使わずCoarse ClusterでVoxelizeできる。
+SourceはBrick GIのGPU timeをLightmapよりやや高いとしつつ、Mobile gameで約3msをacceptable latencyとして扱う。
 
-## Shadow / Coarse Geometry — Passごとに必要な精度は違う
+## 15. Brick GI Memory Breakdown（p.23）
 
-Main Viewで高精度Clusterが必要でも、Shadow Depthで同じDetailが必要とは限らない。
+Coverageは**512 × 512 × 128m**。
 
-原資料では、Detailed側が**200+ Draw Calls**、Coarse側が**約100 Draw Calls**で、見た目の差が小さい例を示す。Shadow Cachingも有効な最適化として挙げられている。
+| Texture | Size | Format | Memory |
+|---|---|---|---:|
+| BrickGroupBitMask | 32 × 64 × 8 | R32_UINT | 64KB |
+| BrickTexture | 128 × 128 × 32 | R16G16_UINT | 2MB |
+| BrickBitMask | 64 × 256 | R32_UINT | 16KB |
+| BrickOpacityAtlas | 512 × 1024 × 8 | R8 | 2MB |
+| BrickMappingAtlas | 512 × 1024 × 8 | R32_UINT | 8MB |
+| BrickVisFacesAlbedoAtlas | 1024 × 1024 | R32_UINT | 4MB |
+| BrickVisFacesNormalAtlas | 1024 × 1024 | R32_UINT | 4MB |
+| BrickVisFacesLightingAtlas | 1024 × 1024 | R11G11B10_FLOAT | 4MB |
+| BrickVisFacesEmissiveAtlas | 1024 × 1024 | R11G11B10_FLOAT | 4MB |
+| **Total** |  |  | **28MB** |
+
+講演本文では約30MBと丸めて説明しており、table totalは28MB。
+
+## 16. Coarse ClusterをGI Voxelizationへ使う（p.24）
+
+Voxelization自体のprecisionには限界があるため、GI voxelizationにHigh-precision Clusterを使う必要はない。
+
+Coarse Clusterの方がRasterization voxelizationしやすく、overall voxelization costを下げられる。
+
+## 17. Direct Lighting / Shadow Optimization（pp.25–26）
+
+Shadow Depth生成でもHigh-precision Clusterが必須ではない。
+
+原資料の比較:
+
+- Detailed geometry: **200+ Draw Calls**
+- Coarse geometry: **約100 Draw Calls**
+- Visual difference: barely noticeable
 
 ![Coarse Clusterを使ったShadow最適化](./images/nanomesh__shadow_coarse_cluster_comparison_ja.svg)
 
-これは「LODをCamera距離だけで一意に決める」のではなく、**Passの目的に応じてGeometry Rateを変える**設計と読める。
+さらに**Shadow Caching**を有効な最適化として挙げる。
 
-## Performance — Device Classごとの差を前提にする
+ここではMain ViewとShadow Passで同じGeometry precisionを使わず、Pass purposeに応じてCluster granularityを変えている。
 
-High-end MobileのBreakdown例:
+## 18. Benefits / Mobile Environment（pp.27–28）
 
-| Stage | GPU Time |
+評価軸:
+
+- Quality
+- Performance
+- Framerate
+- Power Consumption
+- Package Size
+- Production Efficiency
+
+Source resultでは、Mobile retail device上で**80 million triangles**を同時描画しつつ、stable framerate / acceptable power consumptionを維持する。
+
+Production面では、PlatformごとのManual LOD作成を減らし、**LOD0 assetのみを中心に運用**できることをbenefitとして挙げる。
+
+## 19. FPS（p.29）
+
+Mobile FPS graphでは、Seamless Rendering適用後のblue / green lineを示す。
+
+特にBlue curveは**約60 FPS**を維持し、fluctuationが小さいと説明される。
+
+## 20. Device Class比較（p.30）
+
+Sourceの概算:
+
+- High-end Mobile: **約3ms GPU**
+- Low-end Mobile（約5年前のDevice）: **約20ms GPU**
+
+同じArchitectureでもDevice classによってCost差が大きいことを前提にする。
+
+## 21. High-end Mobile Profiling — Immortalis-G715（p.31）
+
+Frame Time contributionの内訳:
+
+| Stage | Cost Time |
 |---|---:|
-| Instance Culling | 0.11 ms |
-| Cluster Culling | 0.07 ms |
-| Binning Pass | 0.20 ms |
-| Rasterization | 0.72 ms |
-| Material Classify | 0.92 ms |
-| Material Shading | 0.87 ms |
+| Instance Culling | 0.11ms |
+| Cluster Culling | 0.07ms |
+| Binning | 0.20ms |
+| Rasterization | 0.72ms |
+| Material Classify | 0.92ms |
+| Material Shading | 0.87ms |
+| **Sum** | **約3ms** |
 
-Cullingは比較的安く、Rasterization / Material Classification / Material Shadingが主なCostになる。
+原資料tableのStart Frame TimeはNanoMesh Off 5.32msから、各stageを有効化した最終Material Shading時点で8.21ms。
 
-Device Classでは、講演例としてHigh-end Mobileが**約3 ms GPU**、約5年前のLow-end Mobileが**約20 ms GPU**。Low-endほどMaterial Shading支配が強い。
+Primitive countは116.7kで大きく変わらず、Draw Callは89から最終190へ増える。
+
+Culling costは小さく、このSceneではRasterization / Material Classify / Material Shading側が主要Cost。
+
+### IO / Streaming
+
+| Mode | Frame Time | Cost | Memory | Delta Memory |
+|---|---:|---:|---:|---:|
+| Streaming Off | 6.7ms | - | 623.66MB | - |
+| Streaming On | 8.25ms | **1.55ms** | 660.22MB | **+36.56MB** |
+
+原資料はこのIO / Streaming costをacceptableと評価している。
+
+## 22. Low-end Mobile Profiling — 5 Years Ago（p.32）
+
+| Stage | Cost Time |
+|---|---:|
+| Instance Culling | 1.08ms |
+| Cluster Culling | 1.79ms |
+| Binning | 3.25ms |
+| Rasterization | 2.67ms |
+| Material Classify | 3.42ms |
+| Material Shading | **7.31ms** |
+| **Sum** | **約20ms** |
+
+Low-endではMaterial Shadingが最大Costになる。
+
+つまり、Geometry virtualizationで大量Triangleを扱えるようになっても、Low-endではMaterial workloadがFrame全体を支配する。
+
+## 23. Power Consumption（p.33）
+
+Mobile deviceで**10分間**のPower testを実施。
+
+Source resultではSeamless Rendering（blue）がTraditional Mesh Rendering modeよりsignificantly lower power consumptionを示した。
 
 ![Mobile GPU Performance まとめ](./images/nanomesh__mobile_performance_ja.svg)
 
-10分間のPower testでは、Seamless RenderingがTraditional Mesh Renderingより低消費電力となる結果も示される。ただしこれは講演の特定Scene / Device条件であり、Virtualized Geometry一般の保証値ではない。
+この結果は講演の特定Scene / Device条件であり、Virtualized Geometry一般の保証値ではない。
 
-## Productionで得るもの
+## 24. Conclusion / Future Work（pp.34–35）
 
-この方式の価値はTriangle throughputだけではない。
+講演は「research and validation results」であり、まだbeginning / first stepと位置づける。
 
-- LOD0中心のAsset運用へ寄せられる。
-- Platformごとの手動LOD作成を減らせる。
-- Streaming / LOD transitionによるPopを抑えやすい。
-- Package Size削減が期待できる。
-- Geometry / Shadow / GIで同じCluster Hierarchyを異なる精度で再利用できる。
+Future Work:
 
-一方、Material Shading、IO、Memory、Powerの問題が消えるわけではない。特にLow-endではGeometry CullingよりMaterial側が支配的になるため、「大量Triangleを描ける」ことと「Frame全体が軽い」ことは同義ではない。
-
-## 今後の改善点
-
-原資料が挙げるFuture Work:
-
-- Memory Usage削減
-- Software VRS / Buffer改善
+- Memory Usage Optimization
+- Software VRS with Buffer
 - IO Optimization
-- GI Cost削減
-- Ray Tracing対応
-- Mobile Hardware進化後のMesh Shader対応
-- Bindless Material Shading対応
+- GI cost reduction
+- Ray Tracing support
+- Mesh Shader support as mobile hardware evolves
+- Bindless Material Shading support
 
-講演時点ではRay Tracingは未対応。
+原資料ではGI / related costの**1.5ms**をまだ少し重いと評価している。
 
-## Decision Trail
+講演時点では**Ray Tracingは未対応**。
 
-| 問題 | 採用判断 | 得たもの / 残る制約 |
+Mobile hardware capabilitiesの進化に合わせてMesh Shader / Bindless Material Shadingを追加する方針。
+
+## 25. Decision Trail
+
+| Constraint / Problem | Decision | Result / Trade-off |
 |---|---|---|
-| Object LODでは部分OcclusionとStreaming粒度が粗い | Cluster Hierarchy | Visibility / LOD / Streamingを共通単位化。Metadata管理は増える |
-| Forward/Deferredで微細Triangleを直接Shadeすると効率が落ちる | 32-bit Visibility Buffer | GeometryとShadingを分離。後段Material schedulingが必要 |
-| Bindlessが使えない | Material別Tile Classification | Fullscreen Material shadingを回避。Materialごとのdispatch/draw管理が必要 |
-| Skinned boundsが毎Frame変わる | Main Bone Space Conservative Bounds | 全Vertex Bounds生成を回避。Boundsは保守的になる |
-| High-density GeometryでLightmap Memoryが重い | Hierarchical Brick GI | Memory削減と引き換えに数ms級GPU Cost |
-| ShadowにFull-detailは過剰 | Coarse Cluster + Shadow Cache | Draw削減。Pass別LOD判断が必要 |
+| Platform別にLODを手作業生成したくない | High-precision source + Cluster hierarchy | Production負荷削減。Offline metadata生成が必要 |
+| Object単位CullingではLarge Meshの無駄が大きい | Cluster Culling | Triangle work削減。Cluster metadataが増える |
+| Fine Triangleを直接ShadeするとQuad Utilizationが悪い | 32-bit Visibility Buffer | Geometry / Shading分離。後段Material schedulingが必要 |
+| Mesh Shaderを前提にできない | Traditional raster + GPU-driven cluster selection | Mobile互換性を優先 |
+| Bindlessを前提にできない | Material別Tile Classification | Fullscreen per-material shadingを回避。Draw/dispatch管理は残る |
+| Software Rasterizationのatomic64 / bandwidthが重い | 32-bit hardware raster VisBuffer | Simpler / lower bandwidth path |
+| Skinned Cluster BoundsがAnimationで変化 | Main Bone Space Conservative Bounds | 全Vertex bounds再計算を回避。Conservativeになる |
+| High-density geometryでLightmap Memoryが重い | Hierarchical Brick GI | 160MB+ → 約30MB級。GPU約3msを支払う |
+| GI voxelizationにFull-detailは不要 | Coarse Cluster voxelization | Voxelization cost削減 |
+| ShadowにFull-detailは不要 | Coarse Cluster + Shadow Cache | 200+ → 約100 Draw Call例 |
+| Low-endでGeometryよりMaterialが重い | Material scheduling / future Bindless | Geometry最適化だけではFrame全体を解決できない |
 
-## 情報境界
+## 26. 情報境界
 
-- Primary SourceはGoogle Drive上の`AdavanceRealtimeRendering_NanoMesh0810.pdf`全文。講演本文を再確認し、既存Evidence WorkspaceのCritical / Important claimを照合した。
-- 80 million triangles、160MB / 30MB、約3ms / 約20ms、各Passのmsは原資料の特定Test条件。別端末・別Sceneへ一般化しない。
-- 「Naniteに近い」は原資料自身の比較に基づく。UE5 Naniteと同一実装・同一Feature setという意味ではない。
-- MobileでMesh Shader / Bindlessが永続的に使えないという主張ではなく、講演時点の対象Device制約。
-- Unity / Unreal固有APIへの移植方法はSource外なので追加していない。
-- 既存7 SVGはRepresentation Decisionで再評価し、Pipeline / Main Bone Space / GI Data Flow / Numeric Comparisonの理解を文章だけより速くするため継続採用した。
+- Primary Source: Google Drive `AdavanceRealtimeRendering_NanoMesh0810.pdf`、36 pages。
+- Sourceの説明・数値・Code roleを基準にし、Unity / Unreal固有の実装へ勝手に置き換えていない。
+- “Nanite-like”は原資料の比較であり、UE5 Naniteと同一Feature set / implementationという意味ではない。
+- 80 million triangles、160MB / 30MB、28MB breakdown、約3ms / 約20ms、各Pass ms、IO 1.55ms / +36.56MBはSourceの特定Test条件。
+- MobileでMesh Shader / Bindlessが永久に使えないという意味ではなく、講演時点のtarget device制約。
+- p.36はThanks / contactのみでunique technical informationがないためPreservation Mapでは`omitted-with-reason`。
