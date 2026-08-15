@@ -1,0 +1,16 @@
+{
+  "documentId": "DOC-A8BE92FD5EEA",
+  "unitType": "slide",
+  "sourceUnits": 57,
+  "speakerNotesChecked": 57,
+  "substantiveSpeakerNotes": 52,
+  "visualReview": 57,
+  "states": {
+    "normalized": 27,
+    "merged-with-adjacent": 3,
+    "visual-preserved": 26,
+    "omitted-with-reason": 1,
+    "unreadable": 0
+  },
+  "accountedUnits": 57
+}
