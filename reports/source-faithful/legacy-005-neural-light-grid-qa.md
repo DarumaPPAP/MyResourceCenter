@@ -15,7 +15,7 @@ Primary source: Google Drive PPTX `1nMUHUxJDiHzFET5cQwUanW4652DuL9zU`
 - NOTE: **CLOSED** — canonical Markdown rebuilt from the Primary Source, not the previous partial extraction.
 - REP: **CLOSED** — three source-reconstructed SVGs are additive; full source facts remain in prose/tables/equations.
 - QA: **CLOSED** — boundary slides, high-risk numeric claims, failed approaches, MLP/hypernetwork dimensions, tables and conclusions cross-checked.
-- CAT: **PENDING** — close only after AIResourceDatabase and KnowledgePortal synchronization + read-back.
+- CAT: **CLOSED** — AIResourceDatabase and KnowledgePortal SourceData/Catalog synchronized and read-back verified as `RES-20260816-005`.
 
 ## Preservation totals
 
@@ -57,6 +57,11 @@ Primary source: Google Drive PPTX `1nMUHUxJDiHzFET5cQwUanW4652DuL9zU`
 - Slide 96 acknowledgements retained.
 - Slide 97 is the only omission: Q&A title only, no unique technical content.
 
-## Catalog closure condition
+## Catalog verification
 
-CAT may be changed to `CLOSED` only after both database writes succeed, read-back confirms the same Resource ID, and state/worklog are synchronized.
+- Resource ID: `RES-20260816-005`
+- AIResourceDatabase / Resources: **Synced / read-back verified**.
+- KnowledgePortal / SourceData: **Synced / read-back verified**.
+- KnowledgePortal / Catalog: **Synced / read-back verified**. Initial partial append was detected before closure and row 104 was explicitly repaired and verified.
+
+All eight conversion gates are closed.
