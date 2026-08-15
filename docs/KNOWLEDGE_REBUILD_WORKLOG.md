@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **8 / 82**  
-> Pending: **74 / 82**  
-> Current processing point: **Legacy #009 — 学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン**
+> Source-faithful completion: **9 / 82**  
+> Pending: **73 / 82**  
+> Current processing point: **Legacy #010 — FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring**
 
 ## Reset policy
 
@@ -250,13 +250,60 @@
 - Summaryのlowest-spec budget **under 100 MB + 100k rays/frame**、Skate benchmarkのmax **200k rays/frame**、Series S entire GIBS **<500 MB**を別条件として保持。
 - `What did not work out`のold ray binning、1-ray/probe double-buffer atlas、ReSTIR/stochastic apply rejectionを削除していない。
 
+### Legacy #009 — 学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf`
+- Google Drive ID: `1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft`
+- Original size: **7,555,985 bytes**
+- Document ID: `DOC-927F89DA3F32`
+- Source Units: **69 PDF pages**
+- Visual review: **69 / 69**
+- Speaker Notes: **not separately present in source PDF**
+- Canonical Markdown: `sources/markdown/CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.md`
+- Evidence: `sources/evidence/DOC-927F89DA3F32/`
+- Preservation Map: `reports/source-faithful/legacy-009-gakumas-preservation-map.md`
+- QA: `reports/source-faithful/legacy-009-gakumas-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/gakumas__015_ja.svg`
+  - `sources/markdown/images/gakumas__026_ja.svg`
+  - `sources/markdown/images/gakumas__037_ja.svg`
+- Catalog Resource: `RES-20260726-001` (**existing Resource ID updated in place; no duplicate created**)
+- AIResourceDatabase Resources: **Synced / row 67 read-back verified**
+- KnowledgePortal SourceData: **Synced / row 67 read-back verified**
+- KnowledgePortal Catalog: **Synced / row 3481 read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #009 preservation totals
+
+- normalized: **14**
+- merged-with-adjacent: **10**
+- visual-preserved: **44**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **69 / 69**
+
+## Legacy #009 fidelity notes
+
+- Release-time environment **Unity 2022.3.21f1 / URP 14.0.10 / Android Vulkan / iOS Metal iOS GPU Family4**をそのまま保持。
+- **1 character 60k polygons / scene 1M polygons**、重い3Dをdownscale+FSR、さらに重い処理を**1/4 resolution**へ落とす方針を保持。
+- Tile-based DeferredのRenderPass/SubPass/Attachments/`LOAD_FRAMEBUFFER_INPUT`、Memoryless、render-target aggregate **256bit**制約を保持。
+- Opaque Deferred / Transparent Forward+ / Character Forwardというhybrid splitを保持。
+- DepthID `R8G8B8A8_UNorm`、GBuffer0/1 Memoryless、GBuffer2 `R16G16B16A16_SFloat`、GBuffer3/4 `B10G11R11_UFloatPack32`を保持。
+- Actor Forward段階でGBuffer2をMotionVector/Depth/MaterialID、GBuffer4をEmission出力へ再利用する構成を保持。
+- Heavy transparentは**1/4 resolution**。TAAはVariance Clipping、material bit **2:ExcludeTAA / 4:NoJitter**を保持。
+- ReflectionはHi-Z SSR + actor PlanarReflection + ReflectionProbeのhybrid。CharacterをSSR sourceから除外してartifactを減らす代わりにSSRへactorが映らなくなるtrade-offを保持。
+- Scene約**280 Unity lights**、screen内**32**、overlap target約**4**、Monitor-driven Decal Light約**110**を保持。
+- p.64-65のiOS/Android/Pixel/Xperia問題は講演時点のproduction observationとして保持し、現在の全端末へ一般化しない。
+- Appendixのactor path **Deferred → Forward+ → Forward + light limit**、FSRはSource experienceとしてFXAAよりhigh-quality TAAとの組み合わせが有効だったという経緯を保持。
+
 ## Progress
 
 - Total documents: **82**
-- Completed: **8**
-- Pending: **74**
-- Closed Gate Units: **64 / 656**
-- Legacy: **8 / 28**
+- Completed: **9**
+- Pending: **73**
+- Closed Gate Units: **72 / 656**
+- Legacy: **9 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -265,16 +312,17 @@
 |---|---|---|---|---:|---|
 | L01 | Legacy | 001-003 | DONE | 3/3 | — |
 | L02 | Legacy | 004-006 | DONE | 3/3 | — |
-| L03 | Legacy | 007-009 | ACTIVE | 2/3 | #009 学園アイドルマスター mobile rendering pipeline |
-| L04-L10 | Legacy | 010-028 | TODO | 0 | after L03 |
+| L03 | Legacy | 007-009 | DONE | 3/3 | — |
+| L04 | Legacy | 010-012 | ACTIVE | 0/3 | #010 Serac Shader Authoring |
+| L05-L10 | Legacy | 013-028 | TODO | 0 | after L04 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #009
+## Next Primary Source — Legacy #010
 
-**学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン**
+**FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring**
 
-- Original: `CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf`
-- Google Drive ID: `1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft`
+- Original: `Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx`
+- Google Drive ID: `1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm`
 - Next gate: **SRC**
 
 ## Completion gates
