@@ -1,42 +1,48 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "resetAt": "2026-08-15T14:41:00+09:00",
+  "updatedAt": "2026-08-15T15:53:00+09:00",
   "mode": "source-faithful",
   "totalDocuments": 82,
-  "sourceFaithfulDone": 1,
-  "pending": 81,
+  "sourceFaithfulDone": 2,
+  "pending": 80,
   "processingOrder": ["legacy", "cedec2026"],
-  "next": {
+  "lastCompleted": {
     "collection": "legacy",
     "index": 1,
-    "backlogPath": "catalog/rebuild-backlog-legacy.json",
+    "documentId": "DOC-6CE36A9C2BA7",
     "title": "Adaptive Voxel-Based Order Independent Transparency（AVBOIT）",
     "sourceOriginal": "AVBOIT_SIG2025_MDROBOT-final.pdf",
     "driveSourceId": "10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk",
-    "nextGate": "TXT"
-  },
-  "activeDocument": {
-    "collection": "legacy",
-    "index": 1,
-    "title": "Adaptive Voxel-Based Order Independent Transparency（AVBOIT）",
-    "status": "ACTIVE",
+    "status": "DONE_SOURCE_FAITHFUL",
     "sourceUnits": 136,
     "normalized": 83,
     "mergedWithAdjacent": 48,
     "visualPreserved": 3,
     "omittedWithReason": 2,
     "unreadable": 0,
+    "markdownPath": "sources/markdown/AVBOIT_SIG2025_MDROBOT-final.md",
+    "preservationMap": "reports/source-faithful/legacy-001-avboit-preservation-map.md",
+    "qaReport": "reports/source-faithful/legacy-001-avboit-qa.md",
     "gates": {
       "SRC": "CLOSED",
       "MAP": "CLOSED",
-      "TXT": "ACTIVE",
-      "VIS": "ACTIVE",
-      "NOTE": "TODO",
-      "REP": "ACTIVE",
-      "QA": "TODO",
-      "CAT": "TODO"
-    },
-    "preservationMap": "reports/source-faithful/legacy-001-avboit-preservation-map.md"
+      "TXT": "CLOSED",
+      "VIS": "CLOSED",
+      "NOTE": "CLOSED",
+      "REP": "CLOSED",
+      "QA": "CLOSED",
+      "CAT": "CLOSED"
+    }
+  },
+  "next": {
+    "collection": "legacy",
+    "index": 2,
+    "backlogPath": "catalog/rebuild-backlog-legacy.json",
+    "title": "モバイル向け Seamless Rendering / Adaptive NanoMesh",
+    "sourceOriginal": "AdavanceRealtimeRendering_NanoMesh0810.pdf",
+    "driveSourceId": "1obT-tA734X8LlgmAzc6bok_QvMUsKv-c",
+    "nextGate": "SRC"
   },
   "referenceImplementation": {
     "collection": "cedec2026",
@@ -53,9 +59,9 @@
   "collections": {
     "legacy": {
       "count": 28,
-      "sourceFaithfulDone": 0,
-      "pending": 28,
-      "status": "ACTIVE_001"
+      "sourceFaithfulDone": 1,
+      "pending": 27,
+      "status": "ACTIVE_002"
     },
     "cedec2026": {
       "count": 54,
@@ -65,7 +71,7 @@
     }
   },
   "trackingBatches": [
-    {"id":"L01","collection":"legacy","range":"001-003","status":"ACTIVE"},
+    {"id":"L01","collection":"legacy","range":"001-003","status":"ACTIVE","done":1,"total":3,"next":2},
     {"id":"L02","collection":"legacy","range":"004-006","status":"TODO"},
     {"id":"L03","collection":"legacy","range":"007-009","status":"TODO"},
     {"id":"L04","collection":"legacy","range":"010-012","status":"TODO"},
@@ -95,5 +101,5 @@
     {"id":"C18","collection":"cedec2026","range":"052-054","status":"TODO"}
   ],
   "legacyCompletionPolicy": "Pre-reset DONE states do not count toward sourceFaithfulDone until source-faithful revalidation completes.",
-  "catalogPolicy": "Existing published catalog entries remain available during migration; publication presence is not proof of source-faithful compliance."
+  "catalogPolicy": "Canonical catalog paths remain stable; completed replacements are promoted in place after QA so Portal links do not break."
 }
