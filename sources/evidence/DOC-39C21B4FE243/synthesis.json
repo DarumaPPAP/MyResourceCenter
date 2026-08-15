@@ -1,0 +1,16 @@
+{
+  "documentId": "DOC-39C21B4FE243",
+  "role": "supplementary-only",
+  "summary": "SIGGRAPH 2024 Neural Light Gridを、precomputed-lightingへのML適用動機、Idea 1 / Idea 2 / Ideas 3-Nの失敗、Light Gridへのpivot、irradiance-volume reconstructionの定式化、local weighting-function generation、小型MLPとhypernetwork、production結果、Product Field代替案、最終conclusionまでsource順に再構築した。",
+  "navigation": [
+    {"topic":"Motivation / ML primer","sourceUnits":[1,19],"key":"60 Hz / wide hardware range / precomputed-lighting modernization"},
+    {"topic":"Failed Idea 1","sourceUnits":[21,29],"key":"1-inch bake, virtualized 4x4x4 pages, 128 bricks ≈1 ms PS4, bake 1–2 h, train ≈16 h"},
+    {"topic":"Failed Idea 2 and 3-N","sourceUnits":[30,40],"key":"GQN latent code; 6×512 decoder ≈3 ms/brick; larger models still too costly"},
+    {"topic":"Pivot / formulation","sourceUnits":[41,48],"key":"Light Grid / optimal probe weighting / radiance-error minimization"},
+    {"topic":"Weighting function system","sourceUnits":[49,66],"key":"8192 support points / visibility BVH / 256 lighting samples / 3→8→8→1 MLP / hypernetwork"},
+    {"topic":"Production results","sourceUnits":[67,81],"key":"precompute / memory / PS4 Pro-PS5-RTX 3090 timing tables"},
+    {"topic":"Product Field alternative","sourceUnits":[82,91],"key":"ReLU field × sigmoid field / variable resolution / MLP retained"},
+    {"topic":"Conclusions","sourceUnits":[92,97],"key":"ML is not a silver bullet; targeted small models fit better than broad runtime replacement"}
+  ],
+  "interpretationBoundary": "This synthesis is navigation only. It does not replace, compress away, reorder or reconcile the canonical source-faithful Markdown."
+}
