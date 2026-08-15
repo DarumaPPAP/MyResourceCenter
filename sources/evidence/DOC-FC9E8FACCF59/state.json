@@ -9,7 +9,7 @@
     "slides": 14,
     "speakerNotesReviewed": true
   },
-  "status": "READY_FOR_CAT",
+  "status": "DONE_SOURCE_FAITHFUL",
   "coverage": {
     "sourceUnits": 14,
     "accountedUnits": 14,
@@ -30,7 +30,12 @@
     "NOTE": "CLOSED",
     "REP": "CLOSED",
     "QA": "CLOSED",
-    "CAT": "PENDING"
+    "CAT": "CLOSED"
+  },
+  "catalog": {
+    "resourceId": "RES-20260816-004",
+    "aiResourceDatabase": "Synced",
+    "knowledgePortal": "Synced"
   },
   "outputs": {
     "markdown": "sources/markdown/Advances_2024_Caldera_Atvi_new_template.md",
