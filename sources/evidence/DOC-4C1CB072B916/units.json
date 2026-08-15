@@ -1,0 +1,15 @@
+{
+  "documentId": "DOC-4C1CB072B916",
+  "unitType": "pdf-page",
+  "sourceUnits": 66,
+  "visualReview": 66,
+  "notesHandling": "Presenter narration embedded in PDF page layout; no separate notes stream",
+  "states": {
+    "normalized": 32,
+    "merged-with-adjacent": 3,
+    "visual-preserved": 30,
+    "omitted-with-reason": 1,
+    "unreadable": 0
+  },
+  "accountedUnits": 66
+}

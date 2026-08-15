@@ -1,0 +1,29 @@
+{
+  "documentId": "DOC-4C1CB072B916",
+  "status": "DONE_SOURCE_FAITHFUL",
+  "sourceUnits": 66,
+  "accountedUnits": 66,
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "CLOSED"
+  },
+  "checks": [
+    "66 PDF pages enumerated",
+    "66/66 rendered and visually reviewed",
+    "Presenter narration extracted from page layout",
+    "Preservation Map totals sum to 66",
+    "High-risk numeric facts rechecked",
+    "4 reconstructed SVGs XML-validated"
+  ],
+  "catalogReadBack": {
+    "AIResourceDatabase": "row 95",
+    "KnowledgePortal SourceData": "row 95",
+    "KnowledgePortal Catalog": "row 3486"
+  }
+}

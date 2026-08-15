@@ -1,0 +1,12 @@
+{
+  "documentId": "DOC-4C1CB072B916",
+  "sourceVisualReview": "66/66",
+  "method": "Primary Source PDF rendered directly; all pages reviewed as contact sheets. Four Japanese SVGs reconstruct key concepts from slide text and presenter narration.",
+  "reconstructedVisuals": [
+    "sources/markdown/images/hemisphere__hhd_model_reconstructed_ja.svg",
+    "sources/markdown/images/hemisphere__least_squares_reconstructed_ja.svg",
+    "sources/markdown/images/hemisphere__sh_occlusion_reconstructed_ja.svg",
+    "sources/markdown/images/hemisphere__ao_cone_reconstructed_ja.svg"
+  ],
+  "limitations": "Reconstructed SVGs are explanatory representations, not pixel-identical copies of source artwork."
+}

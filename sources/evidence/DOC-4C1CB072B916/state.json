@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-4C1CB072B916",
+  "title": "Hemispherical Lighting Insights — Call of Duty Production Lessons",
+  "source": {
+    "type": "PDF",
+    "fileName": "SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.pdf",
+    "driveFileId": "1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw",
+    "sizeBytes": 49258808,
+    "pages": 66,
+    "creator": "Keynote",
+    "visualReview": "66/66",
+    "notes": "embedded in page layout"
+  },
+  "status": "DONE_SOURCE_FAITHFUL",
+  "coverage": {
+    "sourceUnits": 66,
+    "accountedUnits": 66,
+    "coverageStatus": "complete",
+    "preservationStates": {
+      "normalized": 32,
+      "merged-with-adjacent": 3,
+      "visual-preserved": 30,
+      "omitted-with-reason": 1,
+      "unreadable": 0
+    }
+  },
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "CLOSED"
+  },
+  "outputs": {
+    "markdown": "sources/markdown/SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.md",
+    "preservationMap": "reports/source-faithful/legacy-014-hemispheres-preservation-map.md",
+    "qa": "reports/source-faithful/legacy-014-hemispheres-qa.md"
+  },
+  "catalog": {
+    "resourceId": "RES-20260816-014",
+    "aiResourceDatabase": "Synced/read-back verified row 95",
+    "knowledgePortalSourceData": "Synced/read-back verified row 95",
+    "knowledgePortalCatalog": "Synced/read-back verified row 3486"
+  }
+}
