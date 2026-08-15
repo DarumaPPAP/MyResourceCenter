@@ -10,7 +10,7 @@
     "speakerNotesReviewed": true,
     "visualReview": "97/97"
   },
-  "status": "READY_FOR_CAT",
+  "status": "DONE_SOURCE_FAITHFUL",
   "coverage": {
     "sourceUnits": 97,
     "accountedUnits": 97,
@@ -31,7 +31,12 @@
     "NOTE": "CLOSED",
     "REP": "CLOSED",
     "QA": "CLOSED",
-    "CAT": "PENDING"
+    "CAT": "CLOSED"
+  },
+  "catalog": {
+    "resourceId": "RES-20260816-005",
+    "aiResourceDatabase": "Synced",
+    "knowledgePortal": "Synced"
   },
   "outputs": {
     "markdown": "sources/markdown/Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.md",
