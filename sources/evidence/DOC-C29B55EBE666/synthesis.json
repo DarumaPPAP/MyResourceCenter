@@ -1,0 +1,35 @@
+{
+  "documentId": "DOC-C29B55EBE666",
+  "status": "source-faithful",
+  "topics": [
+    "RTGI",
+    "Probe Volume",
+    "Hybrid Screen/World Ray Tracing",
+    "Diffuse GI",
+    "Specular GI",
+    "Alpha-tested Materials",
+    "Translucency",
+    "Light Leaks",
+    "Occlusion",
+    "Denoising",
+    "Performance"
+  ],
+  "sourceOrderSections": [
+    "Scalability",
+    "Algorithm overview",
+    "Ray tracing scene description",
+    "Probe volume",
+    "Per-pixel indirect diffuse",
+    "Per-pixel indirect specular",
+    "Alpha-tested materials",
+    "Translucency",
+    "Light leaks",
+    "Occlusion",
+    "Noise",
+    "Performance",
+    "Limitations",
+    "Future work",
+    "Results",
+    "Extra"
+  ]
+}
