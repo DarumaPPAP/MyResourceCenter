@@ -4,8 +4,8 @@
 > Recovery reconciliation: 2026-08-14  
 > Resume QA: 2026-08-14  
 > Scope: `sources/markdown/*.md` のHuman Knowledge Note **82件を全件再作成**する。  
-> Current verified completion: **35 / 82 DONE**。  
-> Remaining unfinished: **47 / 82**。
+> Current verified completion: **31 / 82 DONE**。  
+> Remaining unfinished: **51 / 82**。
 
 ## 正本とBacklog
 
@@ -13,7 +13,7 @@
 - CEDEC 2026 54件: `catalog/rebuild-backlog-cedec2026.json`
 - Source Registry / Original / Evidence Workspace / Skillsは削除しない。
 - Backlog JSONは**対象を忘れないためのread-only台帳**。完成したHuman Noteの公開Catalogは`catalog/documents*.json`へ再登録する。
-- Legacy完成分は`catalog/documents.json`、CEDEC 2026完成分は`catalog/documents-cedec2026.json`へ登録する。現時点の公開対象は **35件**。
+- Legacy完成分は`catalog/documents.json`、CEDEC 2026完成分は`catalog/documents-cedec2026.json`へ登録する。現時点の公開対象は **31件**。
 
 ## 2026-08-14 Recovery reconciliation
 
@@ -313,58 +313,6 @@ CEDEC #003はGoogle Drive原本PDF `1szfKfyl5pDaViOhGHo3HMXSzHMMZCkAc` の95ペ�
 
 CEDEC #003を7 Gate完了としてDONEへ登録する。
 
-## 2026-08-15 CEDEC 2026 #004 — LBE Immersive System / vaud Field Operations
-
-CEDEC #004はGoogle Drive原本PDF `1ky7YRXXV0xMdgeAxXSIb1v1k9zJN2JZy` の24ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
-
-- Evidence Workspace: `DOC-5850A0B20F1B`。LBE Constraint / Expo Output Scale / Studio-Runtime Split / Live Editing / External Control / Rapid Change / Monitor-Sync Failure / Updater / Watchdogの9 Evidenceへ再構成した。
-- LBEは固定Channel Formatではなく、会場ごとにSpeaker・音響特性・自然環境・外部Systemが変わり、数時間〜1週間程度の短い現場作業もあり得ることを出発点にした。
-- `vaud Studio`と`vaud Runtime`を分け、TCP/IP Remote ControlとLive EditによりSound Designerが実Speakerを聞きながら3D軌跡・Timingを変更できるFeedback Loopを整理した。
-- ANIMA!現場で見つかった「Rendererが見えない」「実映像が必要」「更新が大変」「停止が怖い」を、Monitor → disguise制御 → Updater → Watchdogへ順番にSystem要件化した。
-- Sourceの`3か月で180か所`は当該案件の修正実績として保持し、一般的な開発Velocityへ一般化しない。
-- 既存`cedec2026_004_immersive_system_ja.svg`を再利用し、`cedec2026_004_vaud_live_edit_loop_ja.svg`、`cedec2026_004_field_iteration_hardening_ja.svg`を追加して3 Figureとした。
-
-CEDEC #004を7 Gate完了としてDONEへ登録する。
-
-## 2026-08-15 CEDEC 2026 #005 — Forza Horizon 6 Cultural Consulting
-
-CEDEC #005はGoogle Drive原本PDF `1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat`（約123.7MB）をRaw取得し、27ページ全ページをText + Visual Reviewして旧partial / provisional Workspaceを再構築した。
-
-- Evidence Workspace: `DOC-B6C26991DBE4`。Cultural Consultant Role / Localization Boundary / Onboarding / Japanese-ness Target / Research Trip / Team Observation / AMA / World Detail Application / Synthesisの9 Evidenceへ拡張した。
-- Cultural ConsultantをLocalization後工程ではなく、World / Character / History / Culture等の「何を作るか」へ開発初期から関わる役割として整理した。
-- Onboardingは日本語・敬語・文化だけでなくGame Design / Car Culture / Art / Soundまで含むContext Syncとして扱う。
-- Research Tripの「秩序ある混沌」「敬意」「細部への配慮」等は統計的な日本社会の断定ではなく、FH6制作のProduction ObservationとしてBoundaryを明記した。
-- 生活感があること、日本を深く知る人にも大きな違和感が少ないこと、Forza HorizonらしいFantasy / FUNを同時に成立させるTargetを保持した。
-- `cedec2026_005_cultural_consulting_pipeline_ja.svg`、`cedec2026_005_japaneseness_target_ja.svg`、`cedec2026_005_research_observation_lenses_ja.svg`の3 Figureを新規生成した。
-
-CEDEC #005を7 Gate完了としてDONEへ登録する。
-
-## 2026-08-15 CEDEC 2026 #006 — XR Audio Co-Create / EXPO2025 Overview
-
-CEDEC #006はGoogle Drive原本PDF `1ms7jwDrHNh4pFYrXvE6foZvz665AI8Ci` の20ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
-
-- Evidence Workspace: `DOC-C274581AA41B`。XR Audio Concept / ANIMA Topology / ANIMA Integration / Spatial Role Placement / Theater Topology / Personal-vs-Shared Scale / Simultaneous Authoring / Co-Create Productionの8 Evidenceへ再構成した。
-- ANIMA!はSpeaker 20ch + Floor Haptics 236chを映像・歩行Areaに合わせ、Speakerの立体音響と床下のSound/Vibrationを`vaud`で統合制御する構成として整理した。
-- 超時空シアターはHMD 2ch×30とVenue Speaker 10ch + LFEを役割分担し、HMDはHead-relativeな繊細な定位、Venue側はSharedな大Scaleを担当する。
-- Co-Createを完成物の最終同期ではなく、映像・Spatial Audio・Haptics・Visitor movementのConstraintを制作中から共有するFlowとして記述した。
-- 既存`cedec2026_006_xr_audio_systems_ja.svg`を再利用し、`cedec2026_006_cocreate_roles_ja.svg`を追加して2 Figureとした。
-
-CEDEC #006を7 Gate完了としてDONEへ登録する。
-
-## 2026-08-15 CEDEC 2026 #007 — GPGPU × Cloth Simulation / UE5 Optimization
-
-CEDEC #007はGoogle Drive原本PDF `14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw` の110ページ全文TextをPrimary SourceとしてHuman Knowledge Note V2を再作成した。
-
-- Evidence Workspace: `DOC-548602632A1C`。PBD Constraint / UV Setup / Gauss-Seidel-vs-Jacobi / Embedding / WPO Plugin Boundary / GPU Data Layout / Uniform Work / Gather Regression / Solver Fusion-Fetch / Super Integrated Solverの10 Evidenceへ再構成した。
-- Structure / Shear / Bending ConstraintをPBDのCoreとして整理し、UV GridをConstraint Authoring Dataとして利用するDecision Trailを保持した。
-- 最大12 Constraintが同一Vertexを参照するRaceに対してGauss-Seidel+ColoringとJacobi+Atomicを比較し、Sourceでは揺れ方の好みと負荷懸念からJacobiを採用した。
-- UE5 PluginではSimple/TBN EmbeddingとWPO + Unique UV + Result Textureを境界にし、VertexFactory / Deformer Graphへ深く依存しない保守性判断を保持した。
-- OptimizationはAoS/SoA、Branch削減、失敗したGather化、Solver統合、Dispatch 3→1、Fetch前倒し、Super Integrated Solverまで測定順で整理した。
-- Source値`0.99→0.95 ms`、Gather `0.95→1.32 ms`、Fusion `0.95→0.81 ms`、Fetch `0.81→0.65 ms`、最終約`0.05 ms`等は特定条件のReferenceとしてのみ扱う。Morton Sort `0.25→0.27 ms`のRegressionも削除しない。
-- `cedec2026_007_pbd_constraints_ja.svg`、`cedec2026_007_jacobi_parallelism_ja.svg`、`cedec2026_007_embedding_wpo_pipeline_ja.svg`、`cedec2026_007_optimization_journey_ja.svg`の4 Figureを新規生成した。
-
-CEDEC #007を7 Gate完了としてDONEへ登録する。
-
 ## 運用ルール
 
 - ユーザーがこの表を渡して「次」と言ったら、`Status != DONE` の最小Batchから再開する。
@@ -399,7 +347,7 @@ CEDEC #007を7 Gate完了としてDONEへ登録する。
 | QA | Presentation / Source boundary / Catalog / Validator確認 |
 
 **工数の数え方:** 1資料 = 7 Gate Unit。82資料 = **574 Gate Units**。  
-現時点でDONEとして閉じた工数は **245 / 574 Gate Units**。
+現時点でDONEとして閉じた工数は **217 / 574 Gate Units**。
 
 ## Batch Progress
 
@@ -418,8 +366,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 | B09 | Legacy | 25-27 | 3 | 21 | DONE | 3/3 | 15 | 25 Shadowverse WB Visual / 26 Relink CI / 27 Relink Battle。画像主体Sourceは全ページVisual Review済み |
 | B10 | Legacy | 28 | 1 | 7 | DONE | 1/1 | 5 | 28 Relink Endless Ragnarok VFX Design。125ページ全ページVisual Review済み |
 | B11 | CEDEC2026 | 001-003 | 3 | 21 | DONE | 3/3 | 7 | Neural LipSync / Wwise Acoustics / REALITY Asset Flow。全てPrimary Source全文Review済み |
-| B12 | CEDEC2026 | 004-006 | 3 | 21 | DONE | 3/3 | 8 | LBE Immersive System / Forza Horizon 6 Cultural Consulting / XR Audio Co-Create。Primary Source全範囲Review済み |
-| B13 | CEDEC2026 | 007-009 | 3 | 21 | ACTIVE | 1/3 | 4 | #007 GPGPU ClothをDONE。#008-009が次 |
+| B12 | CEDEC2026 | 004-006 | 3 | 21 | TODO | 0/3 | TBD | |
+| B13 | CEDEC2026 | 007-009 | 3 | 21 | TODO | 0/3 | TBD | |
 | B14 | CEDEC2026 | 010-012 | 3 | 21 | TODO | 0/3 | TBD | 011 = NINJA GAIDEN 4 |
 | B15 | CEDEC2026 | 013-015 | 3 | 21 | TODO | 0/3 | TBD | |
 | B16 | CEDEC2026 | 016-018 | 3 | 21 | TODO | 0/3 | TBD | |
@@ -439,8 +387,8 @@ Legend: `TODO / ACTIVE / BLOCKED / DONE`
 ## Completion definition
 
 - Total: **28 Batch / 82資料 / 574 Gate Units**
-- Current: **35 / 82 DONE**, **47未完了**
+- Current: **31 / 82 DONE**, **51未完了**
 - `DONE`条件: 7 Gate完了。FIGはRepresentation Decisionで不要と判定した場合のみ`N/A`可。
 - Batch完了時にこの表の`Status / 完了 / Figure数 / Notes`を書き換えてCommitする。
 - Source / Evidence / Figure / Catalogに矛盾が見つかった資料は、本文が存在していても`DONE`を取り消す。
-- 次回開始位置: **B13 / CEDEC 2026 #008**
+- 次回開始位置: **B12 / CEDEC 2026 #004**

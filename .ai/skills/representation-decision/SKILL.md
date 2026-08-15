@@ -1,26 +1,38 @@
 ---
 name: representation-decision
-description: Evidence / Knowledge Clusterごとに、Prose・Table・Code・Original Figure・Reconstructed Diagram・Chartの最適表現を判定する。理解補助として有効なVisualは従来より積極的に採用する。
+description: Source-faithful Markdownで保持する情報を、Prose・Table・Code・Original Figure・Reconstructed Diagram・Chartのどの形で見せるか判定する。Retentionの可否ではなくPresentationを決めるSkill。
 ---
 
 # representation-decision
 
 ## Purpose
 
-MyResourceCenterのHuman Knowledge Noteを作る前に、**何を文章で説明し、何を表・Code・原図・再構成図・Chartにするか**をEvidenceベースで決める。
+このSkillは**何を残すかを選別するためのものではない。**
 
-Figure枚数を先に決めてはいけない。
-「3枚作る」「長い資料だから5枚」などの固定数はDecisionではない。
+Source-faithful Markdownで保持すべきSource FactはUpstreamで確定済みとし、その情報を:
 
-ただし、**図が無ければ理解不能な場合だけをVisual Candidateにしてはいけない。**
-Source Factだけで安全に構成でき、図があることで理解速度・全体把握・比較可能性が明確に上がるなら、文章だけでも説明可能なClusterでもVisualを積極的に採用する。
+- prose
+- table
+- code
+- original-figure
+- reconstructed-diagram
+- chart
+- mixed
 
-正しい順序は:
+のどの形式で最も正確かつ分かりやすく提示するかを決める。
+
+**Representation Decisionで低PriorityになったFactをHuman Markdownから削除してはいけない。**
+
+## Core rule
+
+Source Fact retentionとPresentationを分離する。
 
 ```text
-Evidence
+Source Unit
   ↓
-Knowledge Cluster
+Preservation Map
+  ↓ ここでRetention確定
+Source-faithful Markdown Content
   ↓
 Representation Decision
   ├─ prose
@@ -31,203 +43,232 @@ Representation Decision
   ├─ chart
   └─ mixed
   ↓
-Presentation Layer
+Presentation Enhancement
 ```
 
-## Core rule
+Knowledge Clusterは追加説明・Visual整理の単位として使うが、Source UnitをClusterへ圧縮して消す用途には使わない。
 
-**すべてのCritical Knowledge Clusterと、Presentation上重要なImportant Clusterについて一度Representation Decisionを行う。**
+## Source Figure rule
 
-「図が必要そう」と後から気分で足すのではなく、Evidenceから作ったKnowledge Cluster単位で最適表現を比較する。
+SourceにMeaningful Figure / Screenshot / Graph / Diagramがある場合、まず保持方法を判定する。
 
-今後はVisual採用側へ判断を少し広げる。
+### `original-figure`
 
-- `prose`だけで説明可能でも、読者が関係・順序・比較を頭の中で再構築するならVisualを優先候補にする。
-- `reconstructed-diagram` / `chart`が`prose`と同等程度にSource Fidelityを保ち、理解速度が上がるなら`mixed`を積極的に選ぶ。
-- **図を採用したことを理由に本文説明を削らない。** Figureは本文の代替ではなく補助表現とする。
-- Sourceに十分なFactが無い場合は、見栄えのためにVisualを作らない。
+次の場合はOriginal Figureを優先する。
 
-## Knowledge Cluster
+- Screenshot自体がEvidence
+- UI配置が重要
+- Before / AfterのVisual差が重要
+- Graph形状が重要
+- Source固有の画像・写真・比較Visual
+- 再構成すると情報が落ちるRiskがある
 
-Source page / slide単位ではなく、意味のまとまりでCluster化する。
+### `reconstructed-diagram`
 
-例:
+次の場合に再構成する。
 
-- `120fps達成Timeline`
-- `OK / Safe / NG / Hitch閾値`
-- `QA → Engine → Owner → QAのhandoff`
-- `GPU Frame Budget`
-- `Dependency-driven Job System`
-- `SpinLock Backoff`
-- `Content Quality Knob`
+- Source FigureのTextが小さい / 読みにくい
+- Source内の複数Slideで1つのPipelineを説明している
+- Component / Flow / Memory / State等をMarkdown向けに整理すると理解が速い
+- Source Factだけで安全に再構成できる
 
-複数Evidenceが1 Clusterを支えてよい。
+ただし、Original Figureにしかない固有情報を再構成図で落とす場合は不合格。
+
+### `supplemental visual`
+
+Sourceに存在しない新規Visualでも、Source Factを安全に統合でき、理解をかなり助ける場合は追加してよい。
+
+これはSource Figureの代替ではなく追加資料。
 
 ## Candidate representations
 
 ### `prose`
-因果、背景、Trade-off、微妙な条件、解釈を説明するとき。
+
+- 説明
+- 因果
+- Context
+- Trade-off
+- Caveat
+- Sourceの教育的な段階説明
 
 ### `table`
-正確な値・属性・比較をLookupしやすくするとき。
-Relation / Flow / Time軸が本質ならTableへ押し込まない。
+
+- List / Attributes
+- Exact comparison
+- Numeric condition
+- Feature matrix
+- Platform / Tool / Protocol一覧
+
+**Source Listを代表例だけに減らしてTable化してはいけない。**
 
 ### `code`
-Algorithm syntax、API contract、実装パターンそのものが情報のとき。
+
+- Code
+- Pseudocode
+- API / Command
+- Data schema
+- Algorithm syntax
 
 ### `original-figure`
-Screenshot、Visual comparison、Graph形状、UI、元画像そのものがEvidenceで、再構成すると意味を失うとき。
+
+Source VisualそのものがEvidence。
 
 ### `reconstructed-diagram`
-Component関係、Flow、State、Timeline、Ownership、Data movement、Memory / Buffer構造等、**関係構造**が本質のとき。
+
+- Architecture
+- Pipeline
+- Data Flow
+- State
+- Timeline
+- Dependency
+- Memory / Buffer
+- Algorithm step
+- Failure → Mitigation
 
 ### `chart`
-数値のTrend、Distribution、Category差、Threshold、Correlation、Budget内訳等、**数値パターン**が本質のとき。
+
+- Performance
+- Memory
+- Trend
+- Distribution
+- Budget
 
 ### `mixed`
-文章だけでも説明できるがVisualが理解速度を上げる場合、または1表現では不足するとき。Primary representationを必ず1つ決める。
 
-## Decision criteria
+Source本文を残しながらTable / Figure / Codeを追加する。
 
-候補ごとに `1..5` で比較する。Score自体が真理ではなく、**判断を再現可能にするための記録**。
+今後は**mixedを積極的に使う。**
+FigureがあるからProseを消すのではなく、Prose + Visualの二重経路にする。
 
-- `comprehension`: 読者が素早く理解できるか
-- `structuralFidelity`: Relation / Time / Quantityの構造を正しく保てるか
-- `precision`: Source Factを歪めず保持できるか
-- `reuse`: 後から参照・比較しやすいか
-- `distortionRisk`: 誤読・過剰単純化のRisk。高いほど悪い
+## Visual adoption
 
-`candidateScores` は上記を総合した1..5の相対Scoreとして保存してよい。重要なのは `reason` を残すこと。
+Visual判断は緩めてよい。
 
-### Visual-friendly tie break
+次に該当し、Source Factだけで安全に作れる場合はVisualを積極的に検討する。
 
-次をすべて満たす場合、従来よりVisual側へ倒してよい。
+- Pipeline / Topology
+- Timeline / Sequence
+- Handoff
+- Dependency
+- State / Branch
+- Data / Resource Flow
+- Buffer / Memory / Layer
+- Before / After
+- Algorithm steps
+- Rejected Alternative / Adopted Design
+- Failure / Mitigation
+- Numeric Budget / Performance / Memory
+- Comparison
 
-1. VisualとProseのSource Fidelityが同等。
-2. Visualが関係・順序・比較・量を一目で把握しやすくする。
-3. Source Factだけで安全にDiagram Modelを作れる。
-4. 本文を削らず補助表現として置ける。
-
-この条件では`prose`単独ではなく`mixed` + `reconstructed-diagram` / `chart`を優先する。
-
-## Strong visual signals
-
-以下はVisual Candidateを**必ず**検討する。
-
-- time-ordered milestones
-- multi-actor handoff
-- component topology / pipeline
-- state transition / decision branching
-- data / resource flow
-- hierarchy / containment
-- dependency graph
-- numeric budget allocation
-- threshold / distribution / trend
-- spatial or visual comparison
-- buffer / memory / layer structure
-- before / after
-- rejected alternative → adopted design
-- multi-stage algorithm
-- performance / memory breakdown
-- failure → mitigation flow
-
-以前ならProseだけで済ませていた場合でも、上記に該当しVisualが理解補助になるなら積極的に採用する。
-
-## `visualRequired`
-
-`visualRequired`は「図が無ければ文章が成立しない」という意味に限定しない。
-**Publish時にVisualを用意する価値が十分高いCluster**にも使う。
-
-次を満たす場合 `visualRequired: true` を基本とする。
-
-1. ClusterがCriticalまたはPresentation上の主要Importantである。
-2. 情報の本質がRelation / Time / Topology / Handoff / Quantitative Pattern / Spatial Structure / Comparisonにある。
-3. Prose / Tableのみでは読者側の再構築コストが高い、またはVisualで理解速度が明確に上がる。
-4. Source Factだけで安全にVisual Modelを構成できる。
-
-さらに、Critical ClusterでVisualが理解をかなり助ける場合は、Proseでも説明可能という理由だけで`visualRequired: false`にしない。
-
-`visualRequired: true` の場合、Finalization前に`artifact`が必要。
-生成不能なら理由を記録して`status: blocked`にし、Completeを装わない。
+`図がないと理解不能`である必要はない。
+`図があるとかなり理解しやすい`なら十分な採用理由。
 
 ## No fixed figure count
 
 禁止:
 
 - 3枚固定
+- 5枚固定
 - 章ごと1枚
 - 20ページごと1枚
-- 見栄えのための最低枚数
-- Source Figure数に合わせた枚数
+- 見栄えの最低枚数
 
-結果として0枚でも12枚でもよい。
-**枚数はRepresentation Decisionの結果であって入力条件ではない。**
+結果として0枚でも10枚以上でもよい。
 
-ただし今後はVisual Candidate判定を広げるため、結果として従来よりFigure数が増えることは正常であり、望ましい。
+ただしSource-faithful conversionでは、**Meaningful Source Visualの保持**と**追加Visualの生成**は別カウントとして考える。
 
-## Output
+## Decision criteria
 
-Workspaceへ保存する。
+- `sourceFidelity`
+- `comprehension`
+- `precision`
+- `structuralFidelity`
+- `searchability`
+- `reuse`
+- `distortionRisk`
 
-```text
-sources/evidence/<DOC-ID>/representation.json
-```
+最優先は`sourceFidelity`。
 
-最小例:
+Visualが綺麗でもSource Factを落とす場合は選ばない。
+
+## `visualRequired`
+
+`visualRequired: true`は、次のいずれか。
+
+1. Source Visual自体が重要Evidenceで保持が必要
+2. Critical / major Important contentで、Visualが理解を大きく助ける
+3. Relation / Topology / Quantitative Patternが本質でVisualが最適
+
+`visualRequired: true`でも、**本文を減らさない。**
+
+## Preservation-aware decision record
+
+推奨Output:
 
 ```json
 {
-  "schemaVersion": "1.0.0",
-  "documentId": "DOC-...",
-  "status": "complete",
-  "decisions": [
-    {
-      "id": "REP-001",
-      "topic": "optimization-operation-loop",
-      "importance": "critical",
-      "evidenceIds": ["E000011", "E000012"],
-      "informationShape": "multi-actor-handoff",
-      "candidateScores": {
-        "prose": 3,
-        "table": 3,
-        "reconstructed-diagram": 5
-      },
-      "bestRepresentation": "mixed",
-      "visualRequired": true,
-      "diagramType": "Swimlane",
-      "artifact": "sources/markdown/images/example_ja.svg",
-      "reason": "本文で因果を説明しつつ、責任境界とhandoff順序は図で把握した方が速い"
-    }
-  ]
+  "id": "REP-001",
+  "topic": "solver-comparison",
+  "sourceRanges": ["slides 43-52"],
+  "sourcePreservation": "prose+table",
+  "bestRepresentation": "mixed",
+  "visualRequired": true,
+  "visualRole": "supplemental",
+  "artifact": "sources/markdown/images/example_ja.svg",
+  "reason": "Sourceの段階説明は本文に保持し、Execution Model比較だけ図で補助する"
 }
 ```
 
+`visualRole`例:
+
+- `source-original`
+- `source-reconstructed`
+- `supplemental`
+
+## Knowledge Cluster boundary
+
+Knowledge Cluster化するときも、Sourceの粒度を失わない。
+
+例えばSourceに:
+
+- Gravity
+- Mass
+- Mass=0
+- PBD introduction
+- Constraint correction
+
+という5段階がある場合、`PBD Basics`というClusterへまとめること自体はよい。
+
+ただしHuman Markdownでは5段階を残す。
+Cluster Summary 1段落だけへ変換してはいけない。
+
 ## Review loop
 
-Representation Decisionは一度決めたら固定ではない。
+次の場合はDecisionを更新する。
 
-- 新EvidenceでClusterが変わった
-- Outlineが変わった
-- Diagramが過密になった
-- Tableの方が正確と判明した
-- Original Figureの方がSource Fidelityが高い
-- Proseだけでは読者の再構築コストが高いと判明した
-
-場合はDecisionを更新する。
+- Source Figureを再構成したら情報が落ちた
+- Table化でList itemが消えた
+- Diagramが因果を強く見せすぎた
+- Figureが過密
+- Source順のProseが必要だと判明
+- Visualが追加説明として有効
 
 ## Integration
 
+- `original-figure` → provenanceを保持
 - `reconstructed-diagram` / `chart` → `knowledge-figure-design`
-- `original-figure` → Source provenanceを保持して利用
-- `table` / `code` / `prose` → Human Noteへ直接統合
-- `mixed` → 本文を残したままPrimary Visualを補助表現として追加
+- `table` / `code` / `prose` → Source-faithful Bodyへ
+- `mixed` → Proseを残したまま補助表現を追加
 
 ## Acceptance
 
-- Critical Evidenceが少なくとも1つのRepresentation Decisionに含まれる。
-- `visualRequired: true`なのにArtifactが無い状態でFinalizeしない。
-- Figure枚数を先に決めていない。
-- Figureを作らなかった主要Clusterにも理由がある。
-- Visualが理解をかなり助けるCritical ClusterをProseだけで安易に処理していない。
-- Figureを追加した代わりに本文が薄くなっていない。
-- `knowledge-figure-design`はCandidate選定ではなく、選定済みVisualを高品質に実装する。
+- Representation DecisionがRetention Decisionになっていない
+- Unique Source Factを候補選定で削除していない
+- Source Listの項目数を勝手に減らしていない
+- Source Figureの固有情報を保持している
+- Supplemental FigureとSource Figureを区別している
+- Visualを追加しても本文が薄くなっていない
+- Sourceの教育的な段階説明がProse側に残っている
+- Figure数を先決めしていない
+
+**最適化対象は「情報量」ではなく「読みやすさと表現形式」。Source Factの量を削って最適化してはいけない。**
