@@ -8,7 +8,7 @@
     "driveFileId": "1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL",
     "pages": 141
   },
-  "status": "READY_FOR_CAT",
+  "status": "DONE_SOURCE_FAITHFUL",
   "coverage": {
     "sourceUnits": 141,
     "accountedUnits": 141,
@@ -29,7 +29,12 @@
     "NOTE": "CLOSED",
     "REP": "CLOSED",
     "QA": "CLOSED",
-    "CAT": "PENDING"
+    "CAT": "CLOSED"
+  },
+  "catalog": {
+    "resourceId": "RES-20260815-003",
+    "aiResourceDatabase": "Synced",
+    "knowledgePortal": "Synced"
   },
   "outputs": {
     "markdown": "sources/markdown/Advances 2025 - Raytracing the world of Assassin’s Creed Shadows.md",
