@@ -3,75 +3,84 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **2 / 82**  
-> Pending: **80 / 82**  
-> Current processing point: **Legacy #003 — Ray Tracing the World of Assassin’s Creed Shadows**
+> Source-faithful completion: **3 / 82**  
+> Pending: **79 / 82**  
+> Current processing point: **Legacy #004 — Caldera — Call of Duty: Warzone OpenUSD データセット**
 
 ## Reset policy
 
-再構築を最初からやり直すため、2026-08-15の今回のSource-faithful rebuildで完成した以下2件だけを保持する。
+2026-08-15のclean rebuild以降にSource-faithful基準で完成した成果物だけを正本として積み上げる。Primary Source inventory、Backlog、Protocol、Catalog schema、toolingは保持する。
 
-1. Legacy #001 — Adaptive Voxel-Based Order Independent Transparency（AVBOIT）
-2. Legacy #002 — モバイル向け Seamless Rendering / Adaptive NanoMesh
+## Completed
 
-それ以前に生成されていたKnowledge Note / Evidence / reconstructed figureは削除し、Primary Sourceから順番に再構築する。
-
-削除対象はderived outputのみ。Primary Source inventory、Backlog、Protocol、Catalog schema、toolingは保持する。
-
-## Retained #001 — AVBOIT
+### Legacy #001 — AVBOIT
 
 - Status: `DONE_SOURCE_FAITHFUL`
 - Source Units: 136 pages
 - Canonical Markdown: `sources/markdown/AVBOIT_SIG2025_MDROBOT-final.md`
 - Evidence: `sources/evidence/DOC-6CE36A9C2BA7/`
-- Preservation Map: `reports/source-faithful/legacy-001-avboit-preservation-map.md`
-- QA: `reports/source-faithful/legacy-001-avboit-qa.md`
 - Gates: **8 / 8 CLOSED**
 
-## Retained #002 — Adaptive NanoMesh
+### Legacy #002 — Adaptive NanoMesh
 
 - Status: `DONE_SOURCE_FAITHFUL`
 - Source Units: 36 pages
 - Canonical Markdown: `sources/markdown/AdavanceRealtimeRendering_NanoMesh0810.md`
 - Evidence: `sources/evidence/DOC-3E892BA01B45/`
-- Preservation Map: `reports/source-faithful/legacy-002-nanomesh-preservation-map.md`
-- QA: `reports/source-faithful/legacy-002-nanomesh-qa.md`
 - Gates: **8 / 8 CLOSED**
 
-## Current repository state after reset
+### Legacy #003 — Ray Tracing the World of Assassin’s Creed Shadows
 
-`sources/markdown/` contains only the two retained canonical Markdown files plus their supporting images.
+- Status: `DONE_SOURCE_FAITHFUL`
+- Source Units: **141 pages**
+- Visual review: **141 / 141**
+- Canonical Markdown: `sources/markdown/Advances 2025 - Raytracing the world of Assassin’s Creed Shadows.md`
+- Evidence: `sources/evidence/DOC-C29B55EBE666/`
+- Preservation Map: `reports/source-faithful/legacy-003-ac-shadows-preservation-map.md`
+- QA: `reports/source-faithful/legacy-003-ac-shadows-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/ac_shadows__028_ja.svg`
+  - `sources/markdown/images/ac_shadows__037_ja.svg`
+  - `sources/markdown/images/ac_shadows__129_ja.svg`
+- Catalog Resource: `RES-20260815-003`
+- AIResourceDatabase: Synced
+- KnowledgePortal: Synced
+- Gates: **8 / 8 CLOSED**
 
-`sources/evidence/` contains only the two retained Evidence workspaces plus `README.md`.
+## Legacy #003 preservation totals
 
-Old CEDEC #007 reference implementation is no longer counted as complete and its derived Markdown/Evidence was removed. CEDEC 2026 therefore returns to **0 / 54 complete**.
+- normalized: **110**
+- merged-with-adjacent: **12**
+- visual-preserved: **18**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **141 / 141**
 
 ## Progress
 
 - Total documents: **82**
-- Completed: **2**
-- Pending: **80**
-- Closed Gate Units: **16 / 656**
-- Legacy: **2 / 28**
+- Completed: **3**
+- Pending: **79**
+- Closed Gate Units: **24 / 656**
+- Legacy: **3 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
 
 | Batch | Collection | Range | Status | Done | Next |
 |---|---|---|---|---:|---|
-| L01 | Legacy | 001-003 | ACTIVE | 2/3 | #003 AC Shadows |
-| L02-L10 | Legacy | 004-028 | TODO | 0 | after L01 |
+| L01 | Legacy | 001-003 | DONE | 3/3 | — |
+| L02 | Legacy | 004-006 | ACTIVE | 0/3 | #004 Caldera |
+| L03-L10 | Legacy | 007-028 | TODO | 0 | after L02 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #003
+## Next Primary Source — Legacy #004
 
-**Ray Tracing the World of Assassin’s Creed Shadows**
+**Caldera — Call of Duty: Warzone OpenUSD データセット**
 
-- Original: `Advances 2025 - Raytracing the world of Assassin's Creed Shadows.pdf`
-- Google Drive ID: `1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL`
+- Original: `Advances_2024_Caldera_Atvi_new_template.pptx`
+- Google Drive ID: `1jiChGgro-bgeh398mF5V-vRUIheKanZP`
 - Next gate: **SRC**
-
-次回はPrimary Source取得 → 全page review → Preservation Mapから開始する。
 
 ## Completion gates
 

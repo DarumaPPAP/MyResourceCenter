@@ -1,0 +1,9 @@
+{
+  "documentId": "DOC-C29B55EBE666",
+  "visualReview": {"pagesReviewed":141,"totalPages":141},
+  "figures": [
+    {"path":"sources/markdown/images/ac_shadows__028_ja.svg","sourcePages":[28],"kind":"reconstructed","purpose":"RT scene description"},
+    {"path":"sources/markdown/images/ac_shadows__037_ja.svg","sourcePages":[36,37,127],"kind":"reconstructed","purpose":"Probe layout, buffers and memory"},
+    {"path":"sources/markdown/images/ac_shadows__129_ja.svg","sourcePages":[129,130,131],"kind":"reconstructed","purpose":"GPU timing tables"}
+  ]
+}

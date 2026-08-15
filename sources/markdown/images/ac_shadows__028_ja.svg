@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#0f172a"/>
+<text x="80" y="90" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="42" font-weight="700">AC Shadows - Ray Tracing Scene Description</text>
+<text x="80" y="135" fill="#94a3b8" font-family="Arial, sans-serif" font-size="24">Source reconstruction: slide/page 28</text>
+<rect x="80" y="210" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="255" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Geometry</text>
+<text x="125" y="295" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Low LODs / no vertex animation or skinning / small geometry culled</text>
+<text x="125" y="327" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Per-triangle payload: face normal 32-bit + 3×32-bit packed UV vertices</text>
+<text x="125" y="359" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Terrain is streamed dynamically around the player.</text>
+<rect x="80" y="380" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="425" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Design priority</text>
+<text x="125" y="465" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Speed over precision: BVH geometry is deliberately coarser than raster geometry.</text>
+<text x="125" y="497" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">BVH quality and culling distance are platform/performance controls.</text>
+<rect x="80" y="550" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="595" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Runtime consequence</text>
+<text x="125" y="635" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Screen-space tracing is used first to recover raster-only detail and reduce self-intersection.</text>
+<text x="125" y="667" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">World-space tracing falls back to this coarse BVH when screen-space tracing fails.</text>
+<text x="80" y="850" fill="#64748b" font-family="Arial, sans-serif" font-size="20">Reconstructed from SIGGRAPH 2025 source; not a verbatim slide reproduction.</text></svg>
