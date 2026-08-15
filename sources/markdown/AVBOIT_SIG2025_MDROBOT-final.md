@@ -1,242 +1,369 @@
 # Adaptive Voxel-Based Order Independent Transparency（AVBOIT）
 
-<!-- KNOWLEDGE_ENHANCED_V2 -->
+<!-- SOURCE_FAITHFUL_V1 -->
 <!--
-tags: Transparency, OIT, AVBOIT, VBOIT, Voxel, Extinction, GPUAtomics, VFX
-level: algorithm / production implementation
-engine: Call of Duty / General OIT architecture
-source_format: PDF
+source: AVBOIT_SIG2025_MDROBOT-final.pdf
+source_pages: 136
+session: Advances in Real-Time Rendering in Games, SIGGRAPH 2025
+speaker: Michal Drobot
+organization: Activision Central Technology
 language: ja (technical identifiers preserved in English)
-source_scope: AVBOIT_SIG2025_MDROBOT-final.pdf, 136 pages, SIGGRAPH 2025 Advances in Real-Time Rendering in Games
-coverage_status: full_primary_pdf
+preservation_map: ../../reports/source-faithful/legacy-001-avboit-preservation-map.md
+status: QA_PASSED
 -->
 
-> **Knowledge Note V2**: Activision Central TechnologyによるAVBOIT講演を、OITの理論分類だけでなく、Call of Dutyで捨てた方式、Atomic voxelization、Overflow処理、Occupancy Prepass、Zero-Transmittance Cull、Adaptive Depth Warp、Production導入後のContent問題、Platform performanceまで追えるよう再構成した日本語技術資料です。
+> 本文は原資料の説明順、数値、比較、失敗例、Code、Equation、Production contextを可能な限り維持したSource-faithful版。旧`Knowledge Note V2`から圧縮されていたSource Unitを復元し、136ページのPreservation MapとQA Reportで追跡する。
 
-## この資料で分かること
+## 0. Session / Production Context（pp.1-8）
 
-- Transparencyを「描画順のsort」ではなく、view ray上の**Transmittance Integral approximation**として捉える設計。
-- Exact / Stochastic / Weighted Blend / MBOIT / WBOITが、Memory・Bandwidth・Depth Complexity・Shift invarianceのどこで破綻するか。
-- Call of DutyでManual Sort / CPU Sortと9-layer A-Bufferを運用した結果、何がProduction問題になったか。
-- VBOITが透明EventをView-space VoxelへExtinctionとしてsplatし、Integration LUTを生成するPipeline。
-- `alpha → extinction = -log(1-alpha)`変換によって、Multiplication問題を`InterlockedAdd`へ変換する方法。
-- 8-bit packed sliceのcarry / overflowを、Spinlockで正確に直すのではなく**最初のoverflow depth**を記録して高速に扱う方法。
-- RGB extinctionを1 U32 atomicへpackする設計。
-- Point / Linear splatting、sampling bias、slice overlapが生むArtifact。
-- Sparse occupancyを使ったClear / Integration最適化とZero-Transmittance Depthによる透明・Opaque draw culling。
-- VBOITの「固定slice精度」問題を、Depth Warp LUTでoccupied rangeへ物理解像度を再配分する**Adaptive VBOIT**。
-- MBOIT / WBOIT / AVBOITを同じFrameworkで比較した4K PS5 performance。
-- RGB OITの追加cost、Gen8 / Low-spec GPUへのscaling。
-- Environment Art / VFX / 3D UIで、OIT導入後に何が楽になり、何が新しい問題として残ったか。
+講演タイトルは **Adaptive Voxel-Based Order Independent Transparency**。SpeakerはMichal Drobot（Technology Fellow / Activision Central Technology）。OIT teamとしてPiotr Brendel（Expert Rendering Engineer / Infinity Ward Poland）とNicholas Jordan（Rendering Engineer / Raven Software）が紹介される。
 
-## 原資料カバレッジ
+Acknowledgementsでは以下のContributor groupが明示される。
 
-| Source範囲 | 主題 | 本文Section |
-|---|---|---|
-| pp.1-20 | Transparency問題、Exact / Stochastic / Weighted / Transmittance Integral分類 | 問題設定 / OIT Architecture |
-| pp.21-26 | Call of Duty Manual Sort / CPU Sort / Black Ops 4 A-Buffer / 新要件 | Production History / 採用要件 |
-| pp.27-45 | MBOIT / WBOIT比較、Depth Complexity / Shift invariance失敗 | 捨てた案 / Decision Trail |
-| pp.46-61 | VBOIT basic pipeline、Depth distribution、Atomic Extinction、Packing、Overflow、RGB | VBOIT Implementation / Data Layout |
-| pp.62-74 | Integration、Splat / Sample aliasing、Scalar/RGB slice occupancy | Integration / Failure Mode |
-| pp.75-85 | Tiled occupancy prepass、Sparse clear/integrate、Zero Transmittance early-out | GPU Optimization / Culling |
-| pp.86-97 | Same-slice overlap fail、Linear splat、Adaptive VBOIT、Depth Warp LUT | Failure / Adaptive Resolution |
-| pp.98-110 | MBOIT / WBOIT / AVBOIT shared test、4K PS5、RGB practical cost | 性能 / Performance |
-| pp.111-117 | Production impact、Manual Sort expectation、3D UI、Gen8 / low-spec | Production運用 / Constraints |
-| pp.118-122 | Conclusion、Distortion拡張、Motion Vector / DOF、Sparse Voxel future work | Extensions / Future Work |
-| pp.126-136 | Bonus: RGB color approximation、self tint、fog skew、self correction | RGB Approximation Failure / Memory-constrained path |
+- Engineering: Piotr Brendel, Nicholas Jordan, Brandon Whitley, Francois Durand, Felipe Gomez
+- Art & Tech Art: Patrick Hagar, Gavin Lerner, Rober Kowalchuk, Daniel Stern
+- Treyarch: Robert Moffat, Yale Miller, Kevin Myers
+- Central Technology: Natasha Tatarchuk, Michael Vance, Paul Edelstein
+- Production: David Guo, Neal Nikaido, Christopher Reimschussel
 
-## 情報境界
+この技術が対象にするProduction条件は単一ではない。Call of Duty系タイトルでは、同じRendererが次のような大きく異なるScenarioを支える必要がある。
 
-- **Primary Source**: Google Driveの `AVBOIT_SIG2025_MDROBOT-final.pdf` 136ページをraw fileで取得し、text layerを全抽出してSection coverageを確認。
-- 本資料のPerformance値はSourceに記載されたPS5 / PS4 / GTX1060等の特定条件。現在のEngine・Hardwareへ一般化しない。
-- MBOIT / WBOIT等の論文詳細は講演が説明した範囲だけを保持し、各Paperから別Factを混ぜていない。
-- 「AVBOITが常にNo OITより速い」という意味ではない。Sourceの表でもBase AVBOITはNo OITより高costで、Zero-Transmittance CullやContent条件によって差が縮む。
-- BonusのMemory-constrained RGB approximationは完全RGB extinctionと同じ結果ではなく、Fog color skew / Self tint等のFailureを持つ。
-- Unity / Unreal固有のRenderPass実装はSource外なのでここでは追加しない。
+- Huge viewing distanceを持つlarge open world
+- Highest possible framerateを要求するtight close-quarter combat
+- Hundreds of NPCs、explosion、magicが同時に画面へ出るvisual mayhem
+- Highest precision / qualityを要求するhigh-quality in-game cinematic
 
-## 1. 問題設定 - Transparencyは「Sort」だけの問題ではない
+つまりAVBOITは「透明を綺麗にする研究機能」ではなく、**極端に異なる負荷・距離・品質要求へ同一Production rendererで対応するためのOIT**として導入される。
 
-GameではGlass、VFX Mesh、VFX Card、Smokeなど多数のTransparent Surfaceを扱う。
+## 1. Transparency in Games（pp.9-10）
 
-通常のAlpha Blendはorder-dependentであり、Painter's Algorithmならback-to-front順へ並べる必要がある。正確だが、pixelごとに重なるN個のEventの順序を解くことは高cost。
+ゲームでTransparencyと言う場合、原資料では主に以下を挙げる。
 
-OIT研究はSource内で大きく3系統へ整理される。
+- Glass
+- VFX meshes
+- VFX cards
 
-### Exact OIT
+Alpha blendはorder-dependentであるため、surfaceを任意順に描けば正しい結果にならない。さらにframeごとに順序が変わるとflicker / artifactになる。
 
-例:
+Reference solutionはPainter's Algorithmで、各pixel上のN eventsをback-to-frontへ並べてcompositionする。
 
-- Linked List
-- Depth Peel
-- Bounded A/K Buffer
-
-正しい順序を保持できる一方、Memory / Bandwidth / Synchronizationが重い。
-
-### Stochastic OIT
-
-Alphaに応じてDitherし、Spatial / Temporal Supersamplingで収束させる。CheapだがScenario依存が大きい。
-
-### Approximate Weighted Blend
-
-Weighted Sum / Weighted Average / Weighted Blended OITなど。
-
-低costでGame向きだが、Weight functionのtuningがad-hocになりやすく、Occlusion functionを正確に表現しにくい。
-
-## 2. OIT Architecture - Transmittance Integralとして見る
-
-講演の重要な視点は、Transparent Eventを直接sortする代わりに、Depth方向の**Transmittance Function**を近似すること。
+1 eventの場合:
 
 ```text
-Transparent Events
-      ↓
-Low-resolution Transmittance / Extinction representation
-      ↓
-Depth方向へIntegral
-      ↓
-Full-resolution Transparency Drawでdepth sample
-      ↓
-Resolve
+Cf = C1 + (1 - alpha1) C0
 ```
 
-この系統に、
+N eventsでは、各eventより後方にあるalphaの積がそのeventのTransmittance Integralになる。
 
-- Transmittance Function Mapping
-- Moment-Based OIT（MBOIT）
-- Wavelet-Based OIT（WBOIT）
-- Voxel-Based OIT（VBOIT）
+```text
+Cf = Cn
+   + (1-alpha_n) C(n-1)
+   + ...
+   + product(j=i+1..n, 1-alpha_j) * Ci
+   + ...
+```
 
-が位置する。
+物理的には、各pixelについてcomposition equation、すなわち**transmittance integral**を解く問題と捉えられる。
 
-「Eventのlistを並べ替える」のではなく、**Ray上でどれだけ光が残るかを表す関数を圧縮して持つ**と考えると、各方式のFailureが理解しやすい。
+## 2. OIT solution families（pp.11-20）
 
-## 3. Call of Duty Production History - Manual Sortは速いが運用が重い
+### 2.1 Exact solutions（p.11）
 
-Call of Dutyの現行系ではSource上、
+- CPU back-to-front sort（non-overlapping geometry向け）
+- Capture all events and sort
+  - Linked Lists
+  - Depth Peel
+  - Bounded A / K buffers
+- Out-of-memory時にapproximateへfallbackする方式も存在
 
-- Emitter / Material / MeshへManual sort order
+Pros:
+
+- Exact
+
+Cons:
+
+- High bandwidth
+- High complexity
+- High memory usage
+- Synchronization primitivesが必要
+
+### 2.2 Stochastic solutions（p.12）
+
+- Pixel transparencyに基づくstochastic dither
+- Spatial supersampling
+- Temporal supersampling
+- 時間・sample数でreferenceへconverge
+- Gamesで使われることがある
+
+Pros: Cheap  
+Cons: Situational
+
+### 2.3 Weighted Blending（pp.13-16）
+
+Approximate solutionでは、N eventsのcompositionをweighted componentsへ書き換え、sumをnormalizeしreferenceへ近似する。Weightはevent位置までのIntegrated Transmittanceを近似する。
+
+概念式:
+
+```text
+Cf = Sum_i[ Ci * w(zi, alphai) ]
+     * (1 - Product_i[1-alphai])
+     / Sum_i[ alphai * w(zi, alphai) ]
+     + C0 * Product_i[1-alphai]
+```
+
+原資料はalpha accumulationをvolumetric renderingと同じextinction notationへ移す。
+
+```text
+Product_i(1 - alphai)
+= exp( - Sum_i( -log(1 - alphai) ) )
+```
+
+Transparency rendering setupでは全Transparent drawを次のMRTへ加算する。
+
+| RT | Function | Format | Op |
+|---|---|---|---|
+| MRT0 RGB | `Ci * w(zi, alphai)` | 11R11G10B Float | Add |
+| MRT1 R(GB) | `alphai * w(zi, alphai)` | 11R11G10B Float | Add |
+| MRT2 R(GB) | `-log(1 - alphai)` | 11R11G10B Float | Add |
+
+Full-screen resolveでは:
+
+```text
+Cf = MRT0 * (1 - exp(-MRT2)) / MRT1
+   + Background * exp(-MRT2)
+```
+
+を使う。
+
+Approximate Blend Solutionとして原資料は以下を列挙する。
+
+- Weighted Sum [Mes07]
+- Weighted Average [BM08]
+- Weighted Blended OIT [MB13]
+- Improvements [KIR18]
+- Depth / luma basedなad-hoc arbitrary weights
+
+Pros:
+
+- Low complexity
+- Low bandwidth
+- Low memory usage
+
+Cons:
+
+- Frequency soup
+- Hard to tune
+- Hard to represent occlusion
+
+Speaker noteでは、ambiguous tuning valuesが多く、Content間で結果を再現しにくいことが問題とされる。
+
+### 2.4 Approximate Transmittance Integral（pp.17-20）
+
+別系統では、Depth上のTransmittance function自体を近似する。
+
+- Exponential
+- Statistical
+- DCT
+- Piecewise
+
+Transparent eventsをprepassでfunction basisへprojectしてcoefficientsを生成し、必要なら低解像度で保持する。Transparency draw時にsurface depth `z` でfunctionをreconstructし、`w(zi, alphai) = T(z, c0, c1, ..., cn)`として使う。
+
+Compositionは2 passへ分割される。
+
+1. Transmittance integral calculation
+2. Pre-integrated transmittanceを参照しながらTransparencyを任意順で描画
+
+原資料が挙げる方式:
+
+- Transmittance Function Mapping [DEL11]
+- Moment Based OIT [PMWK17]
+- Wavelet Based OIT [ASM21]
+- Voxel Based OIT
+
+Pros:
+
+- Medium complexity
+- Low to Medium bandwidth
+- Low to Medium memory usage
+- Event rendering resolutionとtransmittance resolutionを分離可能
+
+Cons:
+
+- Approximate
+- Smoothness / correctness over depthのtrade-offが方式ごとに異なる
+- Occlusionが難しい
+
+## 3. OIT Journey in Call of Duty（pp.21-26）
+
+### 3.1 Current / manual sort path
+
+- Manual sort orders
+  - Emitters
+  - Materials
+  - Meshes
 - CPU sort
-- Inter-emitter sorting
-- Blend Add RGB
-- Flare culling用8-bit accumulated alpha
+- Inter-emitter sorting（CPU / GPU）
+- Blend Add RGB mode
+  - Hardware dual blend
+- Flare culling用8-bit accumulated alpha buffer
 
-などを利用。
+Pros:
 
-長所は速さとMemory overheadの小ささ。
+- Fast
+- No memory overhead（flaring cull bufferを除く）
 
-短所は、
+Cons:
 
 - Labor intensive
 - Sometimes doesn't work
 
-と明記される。
+### 3.2 Black Ops 4: 9-layer A-Buffer
 
-つまりRender costは低くても、Content creatorが**「どのEffectをどの順序に置くか」を継続的に管理する人的cost**が高い。
+Treyarch / Black Ops 4ではExact sortingとして9-layer A-Bufferを運用。
 
-## 4. 捨てた案 - Black Ops 4の9-layer A-Buffer
+- Meshes raster with UAVs
+- Overflow時はone layerへblend fallback
+- VFXはsoftware CS raster
+- A-Bufferでsort / resolve
+- 他media composition用Adaptive Transparency OIT structureも生成
+- Explicit sort orderは非対応
 
-Black Ops 4系ではExact sortingとして9-layer A-Bufferを使用。
-
-Sourceの4K Memory estimate:
+4K memory estimate:
 
 | Variant | Sum bits / pixel | Memory @4K |
 |---|---:|---:|
-| Monochrome | 512 bits | 約530 MB |
-| RGB | 728 bits | 約754 MB |
+| Monochrome | 512 | ~530 MB |
+| RGB | 728 | ~754 MB |
 
-さらに、
+Bandwidth per pixel per event:
 
-- MeshはUAV raster
-- Overflow時は1 layerへblend fallback
-- VFXはSoftware CS raster + A-Buffer sort / resolve
-- Adaptive Transparency OIT structureも生成
+| Variant | Write | Read |
+|---|---:|---:|
+| Monochrome | 88 bits | 88-512 bits |
+| RGB | 112 bits | 112-728 bits |
 
-という複雑な構成。
+Pros:
 
-Shipped titleで使えた実績はあるが、後のContentでは問題が増えた。
+- Shipped
+- 当時のContentではoverflowが目立たなかった
 
-- Current non-OIT比 **2.5x超**のPerformance hit
-- Software Raster pathのMaintenance cost
-- Camera-oriented card以外のModern VFX増加でA-Buffer overflowが増える
+Cons:
+
+- Current non-OIT比で`>2.5x`のheavy performance hit
+- Software raster pathのmaintenance cost
+- Modern VFXがcamera-oriented cardsを減らしたことでoverflow増加
+- Higher cost
 - Multi-resolutionのsimple supportがない
-- 4K / RGBではMemory / Performanceがprohibitive
+- 4K / RGBではmemory / performanceがprohibitive
 
-この経験が「Exactであること」より、**Productionで維持できる近似方式**を求める理由になる。
+### 3.3 New solution requirements
 
-## 5. 採用要件 - Gameplay Occlusion / RGB / Long Distance / Cost
+- Occlusion: Smoke grenadeのvisibilityはGameplay feature
+- Polychromic Transparency: Colored glassを大量に使用
+- Long-distance robustness
+- Memory & Performance
 
-新方式で特に重要とされた要件:
+他Gameの例としてWeighted Blended OIT、Moment-Based OIT、Bounded A-Bufferが挙げられるが、この4条件を満たす必要がある。
 
-- **Occlusion**: Smoke grenadeによるvisibilityはGameplay feature。
-- **Polychromic Transparency**: Colored glassを多用。
-- **Long-distance robustness**: Open World / long sightlineで破綻しにくい。
-- **Memory / Performance**: Multi-platform productionで成立する。
+## 4. MBOIT / WBOIT decision trail（pp.27-45）
 
-他GameでWeighted OIT / MBOIT / Bounded A-Bufferが使われていても、Call of Dutyではこの組合せを満たす必要があった。
+### 4.1 MBOIT（p.27）
 
-## 6. MBOIT Failure - Depth Complexity invariantではない
+Moment-Based OITはpower / trigonometric momentsからTransmittanceを再構築する。
 
-Moment-Based OITはTransmittanceをMomentから復元する。
+Potential issues:
 
-通常Sceneでは良い結果を出せるが、thin opaque / near-opaque featureのstep-like transmittanceを有限Momentで表現するのが難しい。
+- Step functionが表現しにくい
+- Thin opaque featuresがsmooth outされる
+- 1 eventのprojectionでもall coefficientsが変化する
+- **Not depth complexity invariant**
 
-SourceではSmoke GrenadeのDepth Complexityが増えるにつれTransmittance curveが変形し、背景Occlusionが不安定になる例を示す。
+### 4.2 WBOIT（p.28）
 
-必要だったのは、Event数が増えても関数表現そのものの意味が大きく変わらない **Complexity invariance**。
+Wavelet-Based OITはHaar wavelet等を利用する。
 
-## 7. WBOIT Failure - Shift invariantではない
+Potential issues:
 
-Wavelet-Based OITはDepth separationでMBOITより良い場面を持つ。
+- Thin opaque feature projection
+- Ringing
+- Translation variance
+- **Not shift invariant**
 
-ただしWavelet basisはDepth shiftに対して不変ではない。
+### 4.3 Visual comparison: simple emitter（pp.29-31）
 
-CameraやSurfaceが移動してEventがfrequency boundaryを跨ぐと、OcclusionがoscillateするようなArtifactを生む。
+No OITではparticle emitter自体をsortしても、実spriteがinterleaveするためvisual artifactが出る。MBOITではorder dependencyを正しくresolveし、stable imageになる。WBOITもこのsimple caseでは良好。
 
-新方式へ要求された条件:
+### 4.4 Smoke grenade production-like case（pp.32-34）
+
+No OITではz-feathered effectとdistortion effectのback-to-front sortが完全ではなくminor artifactがある。またSmoke越しにcharacter silhouetteが少し見え、Gameplay上望ましくない。
+
+MBOITへ切り替えるとsilhouette問題が悪化し、以前はSmokeに隠れていた別characterまで見える。これは本来100% occludedであるopaque geometry。さらに、depth discontinuityでfunction coefficientsがlinear filteringに適さずupsampling artifactも見える。
+
+WBOITも同じ根本問題を持つが、waveletのimplicit depth partitioningによりlinear magnification時のsilhouette resolution preservationはMBOITより良い。
+
+### 4.5 Why MBOIT fails: depth complexity（pp.35-38）
+
+Test harnessでは、3枚のtransparent VFX cardを`0% transmittance`、すなわちopaque event相当として配置する。
+
+- 1 surface: reconstructed transmittanceは十分steep。ただしinfinitely thin eventなら理想はvertical step。
+- 2 overlapping surfaces: 以前のsteep lineがskewし、toe / shoulder smoothingが増える。Depth offsetも発生。
+- 3 overlapping surfaces: transmittance function skewが非常に大きくなり、わずかなdepth差でも2nd spriteのblueがpierce throughする。
+
+Event数が増えるだけでreconstructed functionの形が変わるため、MBOITはDepth Complexity invariantではない。
+
+### 4.6 WBOIT is better at complexity, but not shift invariant（pp.39-44）
+
+同じ3-card caseでWBOITはblue piercingを防ぎ、event追加でもcurve変化が小さい。Wavelet frequencyがimplicit depth rangesとして分離するため、この配置ではうまく機能する。
+
+しかしcameraを後退させて同じ3-event overlapを見るとreconstructed transmittanceがshiftし、color mixingが始まる。さらにcameraを少し移動するとslope / offsetがdramatically変化し、motion中ではringingのようなvisual oscillationになる。
+
+問題depth rangeを抜けるとcurveは正常へ戻るが、この挙動はunreliable。Frequency-domain ringing reductionはsmoothness / clippingとのtrade-offを持つため、既存経験から追求しない判断となる。
+
+### 4.7 Required properties（p.45）
 
 - Complexity invariant
 - Shift invariant
 
-これがVoxel representationへ進むDecisionになる。
+比較パネルはMBOIT / WBOIT / No OIT / VBOIT。最後のVBOITが新方式。
 
-## 8. VBOIT Pipeline - View-space VoxelへExtinctionを集約
+## 5. Voxel-Based OIT fundamentals（pp.46-61）
 
-Volumetric Fogと似た発想でCamera FrustumをDepth sliceへ分ける。
+### 5.1 Volumetric rendering analogy
 
-基本:
+Volumetric Fogと同様にair densityをfroxelsへvoxelizeし、Compute jobでeye ray方向へTransmittanceをintegrateして3D LUTを作る。Transparency surfaceはそのLUTをlinear / higher-order samplingできる。
 
-1. Depth distributionを生成。
-2. Extinction VolumeをClear。
-3. Transparent Eventをlow-resolution volumeへSplat。
-4. View ray方向へExtinctionを積分し3D LUTを生成。
-5. Opaqueを描画。
-6. Transparencyを任意順序で描画。
-7. Surface depthでIntegrated ExtinctionをsampleしResolve。
+関連FrameworkとしてVolumetric Fog [WRO14][DRO17]、Deep Shadow Maps [LOK00][NGU05][SIN08][BAV13]が挙げられる。
 
-![Adaptive voxel depth distribution（page 49）](./images/avboit__049_ja.svg)
+### 5.2 Basic algorithm
 
-*図: Adaptive voxel depth distribution（page 49） — **原資料の技術内容を基に日本語で再構成***
+1. Depth上のslice distribution curveをfit
+2. Volumetric extinction bufferをclear
+3. Transparencyをlow-resolution extinction bufferへsplat
+4. View rayに沿ってextinctionをsumし3D extinction-integral textureを作る
+5. Opaque geometryをdraw
+6. Transparencyを任意順でdraw
+   - Surface位置でextinction integralをlookup
+   - Surface opacityへtransmittance integralを乗算
+7. Normalized accumulated transparency color / extinctionとopaque backgroundをresolve
 
-## 9. Depth Distribution
+### 5.3 Depth distribution
 
-Parametric logarithmic curveでNearへ高いDepth precisionを配る。
-
-調整parameter:
+Parametric logarithmic curveを使用。
 
 - Far plane
 - Linearization factor
 - Slice count
+- Implicit near plane
 
-Sourceでは128 / 1024 slicesの例を示し、Slice countとLinearization factorを一緒に変えることでNear CameraのSpatial slice resolutionを概ね一定に保ちながらFar coverageを伸ばす。
+128 / 1024 slicesの比較ではslice countとlinearization factorを同時に変え、near-cameraのspatial slice resolutionを概ね一定に保ちながら遠方coverageを伸ばす。
 
-ただしFixed slice countには後述する「同じsliceへEventが重なる」Failureが残る。
+### 5.4 Raster voxelization limitations
 
-## 10. Technical Detail - AlphaをExtinctionへ変換してAtomic Addする
+[BAV13]の`SV_RenderTargetArrayIndex`方式はHWによってGS pathが必要。Fast pathには`VPAndRTArrayIndexFromAnyShaderFeedingRasterizer`が必要で、per-primitive basis。Camera-facing quads以外の一般Mesh voxelizationに制約がある。
 
-Raster MRTでTransmittance `(1-alpha)`をMultiply accumulationする方法は可能だが、Array SliceへのRaster制約やCamera-facing quad制限がある。
+### 5.5 Atomic voxelization: transmittance -> extinction
 
-VBOITはAtomic voxelizationへ移る。
-
-Multiplication用Atomicはないため、AlphaをLog-space Extinctionへ変換する。
+Atomic multiplyがないため、multiplicative transmittanceをlog-space extinctionへ変換し`InterlockedAdd`する。
 
 ```hlsl
 float extinction = saturate(
@@ -250,287 +377,187 @@ uint uintExtinction =
 InterlockedAdd(vbt[uint3(coord, depthSlice)], uintExtinction);
 ```
 
-原理的には、
-
-```text
-Transmittance multiplication
-    ↓ -log
-Extinction addition
-```
-
-へ変換することで`InterlockedAdd`を使える。
-
-1080p / PS5 / 17M overdraw pixels:
+17M overdraw pixels @1080p PS5:
 
 | Splat | Time |
 |---|---:|
 | MRT MUL | 0.75 ms |
 | U32 Atomic | 0.91 ms |
 
-Atomicは少し高いが、Mesh / VFXをより一般的にvoxelizeできる。
+### 5.6 Packed 8-bit atomics
 
-## 11. 8-bit Packing - Memory削減とCarry問題
-
-U32 / sliceではMemoryが大きい。
-
-そこで4つの8-bit sliceを1 U32へpackする。
+U32 / sliceはmemory過多なので4つの8-bit wordを1 DWORDへpackする。
 
 問題:
 
-1. 8-bit valueのOverflow
-2. Integer AddのCarryが隣Wordへ漏れる
+- Overflow
+- Carry over between words
 
-正確なSaturating Addを`InterlockedCompareExchange` loopで実装できるが、SourceではReference versionが **2x-10x expensive**。
+U8 pathは0.89 ms級だがoverflow artifactが出る。`InterlockedAtomicCompareExchange`によるspinlock相当のsaturating operationはReferenceで2x-10x expensive。17M pixelsの例では1.95 ms。
 
-Spinlock方式をそのままProductionへ入れるのは高cost。
+### 5.7 Overflow-Min decision
 
-## 12. Decision - Overflowを「直す」のではなく最初の飽和Depthだけ覚える
+Ray integration方向へwordを並べ、最初のoverflow depthを`InterlockedMin`で保存する。
 
-重要な観察:
+- Overflowより後ろのdataはfinal integralへ不要
+- Carry overを完全修復しなくてよい
+- Integration時にoverflow min depthでsaturateしstop
 
-> Ray integrationではTransmittanceが0まで飽和したDepthより後ろのExtinctionは最終画像へ影響しない。
+```hlsl
+InterlockedAdd(vbt[uint3(coord, sliceIdx)], uintExtinction, prevData);
+bool isOverflow = (unpack(prevData, wordIdx) + extinction) > 1.0;
+if (isOverflow)
+{
+    InterlockedMin(vbtOverflowDepth[uint3(coords, 0)], sliceIdx);
+}
+```
 
-そこでPacked 8-bit内でOverflowが起きたら、
-
-- `InterlockedMin`で最初のOverflow Zを記録
-- Integration時にそのDepthでSaturate
-- それより後ろをStop
-
-する。
-
-これによりCarryで後ろのwordが壊れても、その領域を読む前にRayを終了できる。
-
-「Overflowを完全に防ぐ」のではなく、**最終Integralに不要な領域として無効化する**設計。
-
-既存Sourceの計測では、CompareExchange spinlockが約1.95 msまで上がるのに対し、Overflow-Min方式はAtomic pathの約0.91 ms級を維持する。
-
-## 13. RGB Extinction - 1 AtomicにColorを詰める
-
-Colored GlassにはRGB transmittanceが必要。
-
-RGB fieldをU32へpackしsingle atomic updateを維持する。
-
-Sourceでは最初8-bit field間にoverflow bitsを挟む案を示し、最終的にはcarry保護のため10-bit fieldへ8-bit valueを入れる。
-
-代表Performance:
+17M overdraw @1080p PS5:
 
 | Method | Time |
+|---|---:|
+| MRT MUL | 0.75 ms |
+| U32 | 0.91 ms |
+| U8 | 0.89 ms |
+| U8 Spinlock Overflow | 1.95 ms |
+| U8 Overflow Min | 0.91 ms |
+
+### 5.8 RGB extinction packing
+
+RGBを32-bitへpackしsingle atomic updateを維持。8-bit valueを10-bit fieldへ入れ、2-bit分をoverflow / carry protectionへ使う。
+
+- Less slice sharing -> atomic contention低減
+- First OverflowはR/G/Bそれぞれ最初のsliceを保存
+- 3x `InterlockedMin`の方がsingle-U32 spinlockより速い
+
+| Splat Type | Time @1080p PS5 / 17M |
 |---|---:|
 | MRT 8UNORM MUL | 0.75 ms |
 | MRT 10R10G10B MUL | 0.81 ms |
 | U8 Overflow Min | 0.91 ms |
-| RGB 10/10/10 Overflow Min | 0.95 ms |
+| 10/10/10 Overflow Min | 0.95 ms |
 
-RGB化による追加costはあるが、single U32 atomicを維持し、SourceごとにScalar / RGB Bufferを分けることで不要なRGB costを避ける。
+### 5.9 Integration CS
 
-![AVBOIT integration process（page 61）](./images/avboit__061_ja.svg)
+全sliceをfront-to-backへiterateしExtinction Integral 3D LUTを生成する。Integralがsaturate、またはoverflow detectionへ到達したrayは早期終了する。
 
-*図: AVBOIT integration process（page 61） — **原資料の技術内容を基に日本語で再構成***
+## 6. Splat / Sample aliasing（pp.62-74）
 
-## 14. Integration CS
+最初のVBOIT結果は動作するが、明確なaliasing artifactが見える。
 
-Compute Shaderで全Depth sliceをfront-to-backに走査し、Integrated Transmittance LUTを作る。
+### 6.1 Aliasing at source
 
-- Extinctionを加算
-- Transmittanceへ変換
-- Saturation / Overflow depthでstop
+Splat時にcontinuous depthをdiscrete sliceへquantizeするため、event depthがslice boundaryを跨ぐと値がjumpする。
 
-という流れ。
+### 6.2 Linear splatting
 
-Source captureではScalar / RGB Extinction BufferともZ occupancyが非常にSparseであることが示され、これが後半のOptimizationへ繋がる。
+Slice fractionを使ってZ / Z+1へextinctionを分配する。
 
-## 15. Failure Mode - Splat Aliasing
+- Monochrome: ZとZ+1へmerge、DWORD boundaryを跨ぐ場合はextra splat
+- RGB: 2 splats
+- RGB 2 splatsは同一cache line内かつindependentで、Sourceではperformance deltaが小さい
 
-Point SplatではEvent depthがSlice boundaryを跨いだ瞬間、Extinctionが別Sliceへjumpする。
-
-Camera / Geometryの微小移動がDiscreteなOcclusion変化になりAliasする。
-
-対策は**Linear Splatting**。
-
-- Fractional Zに応じZ / Z+1へExtinctionを分配
-- Scalarは2 destination
-- RGBも同様
-
-1080p PS5 / 17M overdrawのSource例では、
+17M pixels @1080p PS5:
 
 | Method | Time |
 |---|---:|
-| Mono Point | 0.75 ms級 |
-| Mono Linear | 0.81 ms級 |
-| RGB Point | 0.91 ms級 |
-| RGB Linear | 0.95 ms級 |
+| Monochrome Point Splat | 0.75 ms |
+| Monochrome Linear Splat | 0.81 ms |
+| RGB Point Splat | 0.91 ms |
+| RGB Linear Splat | 0.95 ms |
 
-と、小さい追加costでDepth quantization artifactを減らす。
+実厚みのあるObjectならsliceとの交差volumeを正確に計算してextinction量をsplatする方がVFXのdimensionalityを改善できるが、これはOIT algorithm本体とはorthogonalとされる。
 
-## 16. Failure Mode - Sampling Alias / Self Occlusion
+### 6.3 Aliasing at sampling / self occlusion
 
-Splat pointとResolve時Sampling pointが一致しないと、同じSurfaceが自身のExtinctionをsampleしてSelf Occlusionする可能性がある。
+Integrated extinctionはHW linearでsample可能だが、splat pointとsampling pointが一致しないためself occlusionが起き得る。Depth bias / interpolation処理を用いるが、同一sliceへ複数Eventが入る問題は残る。
 
-SourceではHW Linear samplingとDepth biasを組み合わせ、Scalar / RGB sliceでInterpolationを扱う。
+## 7. Occupancy-driven GPU optimization（pp.75-85）
 
-ただしSampling改善だけでは**複数Eventが同じSliceへ重なる問題**は解決しない。
+Extinction volumeはScreen / Depthとも非常にSparseなので、Low-resolution occupancy bit volumeをprepassで作る。
 
-## 17. GPU Optimization - Tiled Depth Occupancy Prepass
+- XYはextinction resolutionの1/8
+- Zはvirtual sliceごと1 bit
+- U32 packing
+- Bounds / conservative quadをCSでvoxelize
+- Scalar / RGB occupancyを分離
 
-Extinction Buffer captureを見ると、Depth / Screenとも空き領域が多い。
+1440p target RGB OIT例:
 
-そこでLow-resolution occupancy bit bufferを先に作る。
-
-- XY: Extinction resolutionの **1/8**
-- Z: 1 bit / virtual slice
-- U32へpacking
-- Bounding box / quadをCSでconservative rasterize / voxelize
-- Scalar / RGBを分離
-
-Sourceの傾向:
-
-- 多くのVFXはScalar
-- 多くのMeshはRGB
-
-このoccupancyをClear / Integration / Resolve optimizationで共有する。
-
-## 18. Sparse Clear / Integration
-
-1440p targetのRGB OIT例:
-
-- Scalar Extinction: `320 × 180 × 32 UINT32`（8/8/8/8 packed）
-- RGB Extinction: `320 × 180 × 128 UINT32`（10/10/10 packed）
-- Integrated Extinction: `320 × 180 × 128 RGBA8`
+- Scalar Extinction: `320 x 180 x 32 UINT32`
+- RGB Extinction: `320 x 180 x 128 UINT32`
+- Integrated Extinction: `320 x 180 x 128 RGBA8`
 - Total: **66.5 MB**
 
-Full Volumeを全部clear / integrateする代わりにOccupancy bitをWave単位で読み、Empty regionをskip。
+Sparse clear / integrate:
 
 | Pass | Full | Occupied only |
 |---|---:|---:|
-| Clear | 0.153 ms | **0.010 ms** |
-| Integrate | 0.200 ms | **0.040 ms** |
+| Clear | 0.153 ms | 0.010 ms |
+| Integrate | 0.200 ms | 0.040 ms |
 | Total | 0.353 ms | **0.050 ms** |
 
-Clear / Integration costを物理Volume sizeではなく**実際のspatial occupancyへ近づける**のがポイント。
+### Zero-Transmittance Depth
 
-Async Compute candidateとも説明される。
+Integralが0 transmittanceへsaturateしたdepthより後方はTransparentもOpaqueも描画不要。
 
-## 19. Zero-Transmittance Depth - 完全に見えない後方Drawを止める
+Screen tileごとにconservative depth quadを生成しDepth Bufferへ`DrawIndirect`する。Fullscreen `SV_DEPTH` writeより速い。
 
-Extinction Integralが十分大きくなりTransmittanceが0とみなせるPixelでは、それより後ろの、
+4K depth / 480x270 ZeroTransmittance / PS5:
 
-- Transparent
-- Opaque
-
-を描画する必要がない。
-
-Integration Jobで最初のZero Transmittance sliceを保存し、Screen TileごとにConservative depth quadを生成してDepth Bufferへ書く。
-
-SourceはFullscreen `SV_DEPTH` writeより、Tile Quadを`DrawIndirect`する方式が速いとする。
-
-4K Depth Buffer / 480×270 ZeroTransmittance / PS5:
-
-| Pass | Quad approach | SV_DEPTH fullscreen |
+| Pass | Quad | Fullscreen SV_DEPTH |
 |---|---:|---:|
 | Spawn | 0.004 ms | N/A |
 | Depth Draw | 0.010 ms | 0.200 ms |
 | Total | **0.014 ms** | **0.200 ms** |
 
-Tile sizeは最低16×16を使い、Compressed Depth / HiZ benefitも得る。
+VRS 4K / RGB VBOIT 480x270 / PS5:
 
-## 20. Zero-Transmittance Cullの実測
-
-VRS 4K / RGB VBOIT 480×270 / PS5例:
-
-| Metric | VBOIT | VBOIT + ZeroTrans | Alpha Blend |
+| Metric | VBOIT | +ZeroTrans | Alpha Blend |
 |---|---:|---:|---:|
 | Transparency Raster | 2.035 ms | 1.780 ms | 1.730 ms |
 | Total | 1.980 ms | **1.742 ms** | 1.730 ms |
 | Transparent Pixels Drawn | 21,276,176 | **18,922,855** | 21,276,176 |
 | Opaque Pixels Drawn | 2,759,432 | **1,867,980** | 2,759,432 |
 
-Cull用0.014 msを払っても、後方Transparent / Opaque Draw削減でBase VBOITとの差を回収できる。
+## 8. Fixed-slice failure -> Adaptive VBOIT（pp.86-97）
 
-## 21. Failure - 同じSliceに複数Eventが重なる
+VBOITの本質的Failureは、異なるSurfaceが同じDepth sliceへ入るとEvent orderを区別できないこと。Linear splatはartifactを弱めるが完全解決しない。
 
-VBOITの大きなFailureは**Depth separationがslice resolutionに制約される**こと。
+必要なのは、**Eventが存在するDepthへ十分なslice resolutionを割り当てること**。
 
-2 Surfaceが十分離れて別Sliceなら正しくOcclusionできるが、同じSliceへ重なるとExtinctionが混ざり、Event orderを区別できない。
+Occupancy prepassからDepth Warp LUTを生成する。
 
-Point Splatでは特に明確。
+1. High virtual-Z resolutionでoccupancyを集計
+2. Prefix sum / compactionでempty depth rangesを圧縮
+3. Occupied range境界をfilterable pointとしてmark
+4. Physical slice数に収まるようvirtual resolution / log curveを調整
 
-Linear Splatはweightで多少分離しArtifactを弱めるが、完全には解決しない。
+これにより同じphysical memory poolをoccupied depthへ集中できる。
 
-Sourceの結論:
+- LUT sample cost: Sourceではほぼ0追加
+- Generate cost: ほぼ0追加
+- Integration cost: occupied slicesへ比例
 
-> Precise resultには「必要な場所へ十分なsliceを与える」必要がある。
+固定MemoryでScene contentに応じてDepth precisionを再配分するのがAdaptive VBOIT。
 
-ここからAdaptive VBOITへ進む。
+## 9. Shared-framework performance（pp.98-110）
 
-## 22. Adaptive VBOIT - Sparse DepthへResolutionを再配分する
-
-VBOIT BufferはDepth方向にもSparse。
-
-さらにVoxel methodは空き区間でDataが存在しないため、そのDepth rangeへ同じphysical slice densityを割く必要がない。
-
-既にOccupancy Prepassがあるので、どこが空かは分かっている。
-
-この情報から**Depth Warp LUT**を生成する。
-
-### 22.1 Virtual Z Coverage
-
-高いVirtual slice resolutionでZ occupancyを集計。
-
-### 22.2 Prefix Sum / Compaction
-
-Occupied rangeをPrefix Sumで詰め、空きDepth intervalを圧縮する。
-
-### 22.3 Filterable boundary
-
-Occupied rangeのbegin / endをfilterable pointとしてmarkし、Empty rangeを跨いだLinear Filteringが誤ったExtinctionを混ぜないようにする。
-
-### 22.4 Physical Sliceへfit
-
-Physical slice数へ収まらなければ、Virtual resolutionやLog Depth Curveを下げて再調整。
-
-結果として、**同じMemory poolを、Eventが存在するDepthへ集中させる**。
-
-![RGB AVBOIT performance results（page 100）](./images/avboit__100_ja.svg)
-
-*図: RGB AVBOIT performance results（page 100） — **原資料の技術内容を基に日本語で再構成***
-
-## 23. Adaptive VBOITの設計意味
-
-Depth Warp LUTは、
-
-- Sample cost: Sourceではほぼ0追加
-- Generate cost: Sourceではほぼ0追加
-- Integration cost: occupied slicesに比例
-
-という性質を狙う。
-
-Physical Memory量を固定したまま、Scene contentに応じてDepth precisionを変えるため、**Memory ↔ PrecisionをDynamicに交換**できる。
-
-このAdaptive化が固定Voxel Gridのsame-slice overlap問題への本命対策。
-
-## 24. 性能 / Performance - Shared Framework比較
-
-MBOIT / WBOIT / AVBOITは同じTransparency Rendering / Resolve frameworkで比較。
+MBOIT / WBOIT / AVBOITは同じTransparency rendering / Resolve frameworkで比較。
 
 - Transmittance Prepass: 1/8 resolution
-- 同じDepth bounds
-- 同じResolve / Transparency Draw
+- Same depth bounds
+- Same transparency draw / resolve
 
-Memory representationは異なる。
-
-Sourceの1/8 4K比較:
+1/8 4K representation comparison:
 
 | Method | Write bpp | Read bpp | Sampling | Size | Access |
 |---|---:|---:|---|---:|---|
-| MBOIT | 10 | 10 | 2×2D | 1.3 MB | dense |
-| WBOIT | 8 | 8 | 3×2D | 2 MB | dense |
-| AVBOIT | 1 | 1 | 1×3D | 16.8 MB | sparse |
+| MBOIT | 10 | 10 | 2x2D | 1.3 MB | dense |
+| WBOIT | 8 | 8 | 3x2D | 2 MB | dense |
+| AVBOIT | 1 | 1 | 1x3D | 16.8 MB | sparse |
 
-AVBOITはMemory size自体は大きいが、Sparse access / Occupancy skipを活かす設計。
-
-## 25. 4K PS5 Performance - OIT方式比較
-
-Source表:
+4K PS5:
 
 | Pass | MBOIT | WBOIT | AVBOIT | AVBOIT+Cull | No OIT |
 |---|---:|---:|---:|---:|---:|
@@ -540,87 +567,55 @@ Source表:
 | Integration | N/A | N/A | 0.025 | 0.025 | N/A |
 | Draws | 5.4 | 5.6 | 5.2 | **4.5** | 4.4 |
 | Resolve | 0.108 | 0.108 | 0.108 | 0.108 | N/A |
-| **Total** | **5.705** | **5.908** | **5.667** | **4.967** | **4.4** |
+| Total | **5.705** | **5.908** | **5.667** | **4.967** | **4.4** |
 
-Base AVBOITだけを見るとMBOIT/WBOITと同等級だが、Zero-Transmittance CullによるDraw削減まで含めるとNo OITへ近づく。
+MBOIT/WBOITはhardware accelerated clear / zero outputを前提としたbandwidth-favorable比較であることに注意。
 
-SourceはMBOIT/WBOIT側についてHardware accelerated clear / zero outputを前提にしたBandwidth favorable設定で比較していることも明記する。
-
-## 26. RGB Practical Performance
-
-RGB sourceだけ追加costを払うようScalar / RGB Bufferを分ける。
-
-SourceではMBOIT / WBOITのRGB化がPrepass / Drawで大きく増えるのに対し、AVBOITはRGB sourceに限定できるため平均追加costを抑えやすいとする。
-
-4K / PS5のpractical total:
+Practical RGB scene @4K PS5:
 
 | Mode | Total |
 |---|---:|
 | No OIT | **2.80 ms** |
 | AVBOIT Monochrome | 2.95 ms |
-| AVBOIT Total Extinction Only | 3.02 ms |
-| AVBOIT RGB Transmittance | **3.11 ms** |
+| Total Extinction Only | 3.02 ms |
+| RGB Transmittance | **3.11 ms** |
 
-Full RGBでもNo OITとの差を約0.31 msに抑えたScene例。
+RGB sourceにのみRGB buffer costを払うことで、Full RGBでもこのSceneではNo OITとの差が約0.31 ms。
 
-## 27. Long-distance Robustness
+Long-distance（150 m）比較では、No OITはbuilding glass ordering、MBOIT/WBOITはbackground glass occlusionに問題が残り、AVBOITがSmoke / Glass両方を解く例が示される。
 
-150 m long-distance engagementの比較では、
+## 10. Production impact / content contract（pp.111-117）
 
-- No OIT: 遠景car occlusionは正しいがbuilding glass orderingが誤る
-- MBOIT / WBOIT: Glass / Smokeはある程度解くが、background glassのocclusionを失敗
-- AVBOIT: 両問題を解く
+### Environment Art
 
-という結果をSourceが示す。
-
-Call of Duty要件の「Long-distance robustness」が単なる理論条件ではなく、実Sceneの選定理由になっている。
-
-## 28. Production Impact - Environment ArtではManual Sortが消える
-
-AVBOIT導入後のSource feedback:
-
-### Environmental Art
-
-- No impact / no new bugsという評価
-- 既存problemが解決
+- No impact / no new bugsというfeedback
+- Existing transparency problemsを解決
 - Manual sorting不要
 - Custom sort-order material不要
 - Design時にTransparency orderを考える必要が減る
 
-Render Algorithmの価値をGPU msだけでなく、**Content authoring cost削減**として評価している点が重要。
+### VFX migration failure
 
-## 29. Production Failure - VFXは「Manual Sortが効かない」をBugとして報告する
+Recurring bugとして:
 
-VFXはEnvironmentより物理的に整ったlayeringをしないことが多く、Smoke & MirrorsとしてManual Sortを演出意図に使っていた。
+- `VFX emitters don't sort according to manual sort`
+- `UI doesn't sort correctly`
 
-OITへ切り替えるとRecurring bugとして、
+が報告される。
 
-- VFX emitters don't sort according to manual sort
-- UI doesn't sort correctly
+これはAVBOIT自体のbugではなく、旧Contentがincorrect / non-physical manual sortingを演出仕様として使っていたため。OIT導入はRenderer changeだけでなく**Content contract migration**になる。
 
-が上がる。
+### 3D UI
 
-これはAlgorithmが壊れたのではなく、**旧Contentが「不正確なsorting behavior」を演出仕様として利用していた**ため。
+Strict layeringを要求する3D UIはclose-depth overlapでOITと相性が悪い。
 
-OIT導入はRendererだけの変更ではなくContent contract変更になる。
+選択肢:
 
-## 30. 3D UIはOITと相性が悪い
+1. Strict layering用sliceをdedicate
+2. Vertex Shaderでmanual depth offset
+3. 推奨: Offscreen 2D compositeして完成Textureを3Dへ貼る
 
-一部ContentではVFXを使って2D UIを3D world内へ配置していた。
-
-UIはStrict layering / composition orderを要求するが、OITはまさにそのClose-depth overlapでEvent orderを消すためFailureになりやすい。
-
-Sourceが示す選択肢:
-
-1. 一部SliceをStrict layering用にdedicate。
-2. Vertex Shaderでdepthを手動offsetし擬似sort。
-3. **推奨**: UIをOffscreen 2D compositeし、完成Textureとして3D worldへ貼る。
-
-最後の方法はUIのcomposition logicをOITの責務から切り離せる。
-
-## 31. Min-spec / Gen8 Performance
-
-SourceはGen8 / Low-spec PCでも似たscalingを示す。
+### Gen8 / Low-spec
 
 PS4 1080p:
 
@@ -630,18 +625,14 @@ PS4 1080p:
 | VFX | 3.34 | 3.12 | **2.91** | 2.72 |
 | Total | 6.65 | 6.16 | **5.03** | 4.50 |
 
-NVIDIA GTX 1060 Cinematic 1080pのSource例:
+GTX 1060 Cinematic 1080p:
 
 - AVBOIT RGB Transmittance: **12.2 ms**
 - No OIT: **11.2 ms**
 
-AVBOITをHigh-end専用にせず、Gen8 / Low-specでもReasonable alternativeとして設計している。
+## 11. Conclusion / extensions / future work（pp.118-122）
 
-## 32. Extensions - Distortion / Motion Vector / DOFへTransmittanceを再利用
-
-Once Transmittance Integralが得られると、Colorだけでなく他DataもTransmittanceでweightできる。
-
-Sourceの候補:
+Transmittance IntegralはColor resolveだけでなく、Transparencyに関係する別dataのweightとして再利用可能。
 
 - Distortion
 - Motion Vector
@@ -649,108 +640,197 @@ Sourceの候補:
 - Refraction
 - Scattering
 
-つまりOIT data structureを「Alpha resolve専用buffer」にせず、Transparencyに関係するScreen-space effectの共通weightとして拡張可能。
+Future WorkはSparse Voxel Texture。
 
-## 33. Future Work - Sparse Voxel Texture
+- Target resolutionでsoftware bounds-depth prepass
+- Occupancyからvirtual buffer chunksをallocate
+- Physical memory overflow時はtarget resolutionを下げてreallocate
+- Fail時はresolutionを下げretry
 
-高Depth precisionは大量Memoryを要求するが、実際のoccupancyはSparse。
+Adaptive Depth Warpよりさらに進め、occupied chunksだけへphysical memoryを割り当てる構想。
 
-Future Workとして、
+## 12. References / Q&A（pp.123-126）
 
-- Target resolutionでSoftware bounds depth prepass
-- OccupancyからVirtual buffer chunkをallocate
-- Physical memory overflow時は低いTarget resolutionへ再allocate
-- Failしたらresolutionを下げてretry
+原資料References:
 
-というSparse Voxel Texture方向を示す。
+- [KOH16] Practical Order Independent Transparency, Johan Köhler, Treyarch 2016
+- [VAS20] A Survey of Multifragment Rendering, A. A. Vasilakis et al., Eurographics 2020
+- [WYM16] Exploring and Expanding the Continuum of OIT Algorithms, Wyman C., HPG16
+- [MB13] Weighted Blended Order-Independent Transparency, Morgan McGuire, Louis Bavoil
+- [KIR18] Rendering Technology in Agents of Mayhem, Scott Kircher, GDC 2018
+- [ASM21] Wavelet Transparency, Maksim Aizenshtein, Niklas Smal, Morgan McGuire, 2021
+- [PMWK17] Improved moment shadow maps for translucent occluders, soft shadows and single scattering, Peters et al., JCGT 2017
+- [BAV13] Particle Shadows & Cache-Efficient Post-Processing, Louis Bavoil, GDC 2013
+- [WRO14] Volumetric Fog: Unified compute shader based solution to atmospheric scattering, Bart Wronski, SIGGRAPH 2014
+- [DRO17] Rendering of Call of Duty: Infinite Warfare, Michal Drobot, Digital Dragons 2017
+- [DRO17.2] Improved Culling for Tiled and Clustered Rendering in Call of Duty: Infinite Warfare, Michal Drobot, SIGGRAPH 2017
+- [SAL11] Adaptive Transparency, Marco Salvi et al., SIGGRAPH 2011
+- [SHA18] Moment Transparency, Brian Sharpe, HPG 2018
+- [ESSL10] Stochastic Transparency, Enderton et al., I3DG 2010
+- [WYM17] Hashed Alpha Testing, Chris Wyman, Morgan McGuire, I3DG 2017
+- [DEL11] Transmittance Function Mapping, Delalandre et al., I3D 2011
+- [LOK00] Deep Shadow Maps, Tom Lokovic, Eric Veach, SIGGRAPH 2000
+- [NGU05] Real-time rendering and animation of realistic hair in Nalu, Nguyen / Donnelly, GPU Gems 2
+- [SIN08] Real-time approximate sorting for self shadowing and transparency in hair rendering, Sintron / Assarsson, SIGGRAPH 2008
 
-Adaptive Depth Warpからさらに進み、**Physical memoryをoccupied chunkだけへ割く**構想。
+p.124はSIGGRAPH / Activision careers promotional slideでunique technical contentを持たないためPreservation Mapでは`omitted-with-reason`。
 
-## 34. Bonus - Memory-constrained RGB ApproximationとFailure
+p.125はQ&A。原資料には`research.activision.com`、Michal Drobotへのcontact、`@MichalDrobot`が掲載される。
 
-Full RGB Extinction Bufferが厳しいPlatform向けに、Monochrome Transmittance Integralを維持しつつFinal colorをaccumulated RGB extinctionでskewする近似案が示される。
+p.126はBonus section transition。
 
-ただしこれは完全なRGB OITではない。
+## 13. Bonus: RGB color approximation（pp.127-135）
 
-Failure:
+### p.127 Monochrome
 
-- Same sliceで異なるColor sourceが重なるとchromaticityが混ざる
-- Volumetric Fog scatteringまでcolor skewを受ける
-- Surface自身のReflection等がSelf tintする
+Monochrome transmittance OITはocclusion自体はvisual correctだが、当然colored transparencyを表現できない。
 
-Self correctionとしてResolve時にself-extinctionを再構築し、自分自身のTint寄与を補正する案がBonusにある。
+### p.128 Transparency-pass extinction only
 
-Memory constrained pathは「RGB bufferを省けば同じ結果」ではなく、**明確な画質Failureと交換する近似**として扱う。
+Transparency draw中にcolor transmittanceをaccumulateするとopaque pixelは正しくcolor tintされるが、Transparent surface自身にcolor missが出る。例ではglass後方のopaque pixelはgreen tintされる一方、glass後方のsmokeはgreen hintを受けず不自然に浮く。
 
-## 35. 検証 / Reproduction
+### p.129 Weighted chromaticity skew in resolve
 
-AVBOITを別環境で検証するときは、Sourceの比較条件を分離して再現する。
+Resolveでchromaticity skewを掛けるとincorrectly colored transparencyを部分的に改善できるが、depth-dependentな複雑さを解けずpartial incorrect color occlusionが残る。
 
-1. No OIT / MBOIT / WBOIT / AVBOITで同じTransparency Draw / Resolveを使う。
-2. Transmittance Prepass resolutionを揃える。
-3. Scalar sourceとRGB sourceを分けてcostを計測。
-4. Camera movementでDepth slice boundaryを跨がせ、Point / Linear splat aliasingを比較。
-5. 2 Surfaceを同一sliceへ近づけ、same-slice overlap failを意図的に再現。
-6. Long-distance Smoke / Glassでbackground occlusionを比較。
-7. Zero-Transmittance DepthをDebug Viewし、Cull後にVisual artifactが出ないことを確認。
-8. `Transparent Pixels Drawn` / `Opaque Pixels Drawn`をCull前後で比較。
-9. Occupancy ratioを変え、Sparse Clear / Integrationが本当にscalingするか確認。
-10. 3D UI / strict manual layering contentを別categoryとして検証。
-11. 4K / 1080p / Gen8でMemoryとGPU msを別々に記録。
+### p.130 RGB extinction
 
-特に平均GPU msだけでなく、**Artifact conditionを意図的に作るFailure Test**が重要。
+RGB OIT extinction integralを使えばこの比較Sceneを正しくresolveできる。
 
-## 36. Decision Trail
+### p.131 Hard fail: slice overlap
 
-```text
-Manual Sortは速いがContent運用が重い
-    ↓
-Exact 9-layer A-BufferはMemory / Performance / Maintenanceが重すぎる
-    ↓
-MBOITはDepth Complexityで破綻
-    ↓
-WBOITはDepth Shiftで破綻
-    ↓
-Complexity / Shift invariantな局所表現が必要
-    ↓
-View-space VoxelへExtinctionをSplat
-    ↓
-Atomic Multiplyがない → Log-space Extinction + Atomic Add
-    ↓
-U32はMemory過多 → Packed 8bit
-    ↓
-Packed Overflowを正確にlockすると遅い
-    ↓
-最初のOverflow Depthだけ保存しIntegrationをEarly Stop
-    ↓
-BufferはSparse → Occupancy PrepassでClear / IntegrationをSkip
-    ↓
-Transmittance=0以降は描画不要 → Depth Cull
-    ↓
-Fixed sliceはsame-slice overlapに弱い
-    ↓
-OccupancyからDepth Warp LUTを作りAdaptiveにsliceを再配分
-    ↓
-ProductionでManual Sortを減らしつつRGB / Long-distanceを実用化
+- VBOITはslice overlapで失敗
+- Color skewが混ざる
+- Normalization / extinctionの低precisionも悪化要因
+- Car fixtureはback-to-backの2 glass surface
+- Depth delta: **0.125 inch**
+- Front: clear refractive plastic
+- Back: red, close-to-opaque plastic
+
+対策候補:
+
+- Overlap sliceをdetectしてcolor skewをremove（overly conservative but shippable）
+- Artistへこのsetupを避けてもらう
+- RGB Transmittance
+- More slices
+
+### p.132 Memory-constrained platforms
+
+Monochrome transmittance integralを維持しつつ、Transparency passでaccumulated RGB extinctionを取り、Resolveでfinal color / normalization factorをtransmittance chromaticityによりskewする。
+
+```hlsl
+// Resolve
+if (OitEnableChromaTransSkew())
+{
+    float transmittanceLuma = GetLuma(transmittance);
+    chromaSkew = transmittanceRGB * rcp(transmittanceLuma);
+}
+
+float3 cf = opaqueColor * transmittance
+          + transColor * normFactor * chromaSkew;
+
+// Transparency draw
+float3 extinction = GetExtinctionFromTransmittance(1.0 - transparency);
+if (OitEnableChromaTransSkew())
+{
+    extinctionRGB = lerp(
+        extinction,
+        extinctionRGB,
+        transmittanceIntegral * FogTransmittanceIntegral);
+}
 ```
 
-## 37. Knowledge Library向け持ち帰り
+### p.133 Fog fail
 
-- OITの比較は「正確 / 不正確」だけでなく、Complexity invariance、Shift invariance、Memory、Content workflowで評価する。
-- `-log(transmittance)`を使うとMultiplicativeなOpacity問題をAdditive Atomicへ変換できる。
-- GPU algorithmではOverflowを完全修復するより、**最終結果に不要な領域を早期無効化**する方が速い場合がある。
-- Sparse 3D Bufferはallocated sizeだけ見ると重くても、Occupancy-driven clear / integrate / cullでexecution costを実使用量へ近づけられる。
-- Fixed resolutionのfailureを「Memoryを増やす」だけで直さず、Content occupancyへresolutionを再配分するAdaptive LUTは汎用的な発想。
-- Production導入ではRendererだけでなく「Manual sortというContent contract」が変わる。VFX / UIの既存hackをmigration対象として見る必要がある。
-- OITが生むTransmittance IntegralはColor resolve以外のDistortion / Motion Vector / DOFへ再利用できる。
+Fog scatteringまでcolor skewされる。Mitigationとしてchromaticityをtotal transmittance（volumetric fogを含む）でweightする。
 
-## Knowledge Notes — 検証チェック
+### p.134 Self tint
 
-- [ ] Performance値にResolution / GPU / OIT Buffer resolution / RGB or Scalar条件を付けたか。
-- [ ] Point / Linear SplatのaliasingをCamera motion込みで比較したか。
-- [ ] Same-slice overlapを意図的に作ってFailureを確認したか。
-- [ ] Packed AtomicのOverflow / CarryがIntegration結果へ漏れないことを確認したか。
-- [ ] Occupancy PrepassのcostとClear / Integration削減量を両方計測したか。
-- [ ] Zero-Transmittance DepthでTransparentだけでなくOpaque draw削減も確認したか。
-- [ ] Manual Sort依存VFX / 3D UIをOIT migration対象として洗い出したか。
-- [ ] RGB approximationをFull RGB OITと同一品質だと扱っていないか。
+Accumulated transmittance chromaticityがsurface自身へ適用されるため、reflection等がself tintする。Depth / surface separationなしでresolveする以上完全回避はできない。
+
+### p.135 Self correction
+
+Transparency rendering時にfuture skewを再構築し、inverse chroma skewを先に掛けてfirst eventのself tintを補正する。
+
+```hlsl
+float3 transmittanceRGB = float3(
+    TransmittanceFromExtinctionIntegral(extinctionRGB.r),
+    TransmittanceFromExtinctionIntegral(extinctionRGB.g),
+    TransmittanceFromExtinctionIntegral(extinctionRGB.b));
+
+float3 chromaSkew = 1.0;
+float transmittanceRGBLuma = RGBToYUV(transmittanceRGB).x;
+transmittanceRGBLuma = transmittanceRGBLuma > 0.0
+    ? transmittanceRGBLuma
+    : 1.0;
+
+chromaSkew = transmittanceRGB * rcp(transmittanceRGBLuma);
+fragment.color.rgb /= chromaSkew;
+```
+
+Speaker noteではsingle-layer problemはfixでき、他eventも部分的にcorrectできるが、結果はfrequency soupになり得ると説明する。
+
+p.136はtechnical contentを持たないclosing boilerplateのため`omitted-with-reason`。
+
+## 14. Visual Preservation Notes
+
+Source-specificなvisual factをTextだけで失わないよう、以下を明示的に保持する。
+
+- pp.29-31: 同一particle smokeのNo OIT / MBOIT / WBOIT比較
+- pp.32-34: Smoke grenade越しのcharacter silhouette / upsampling artifact比較
+- pp.35-44: Test harnessのcrosshair位置移動とreconstructed transmittance graphの変形過程
+- p.45: MBOIT / WBOIT / No OIT / VBOITの4-panel smoke comparison
+- pp.62-74: Slice boundaryによるsplat / sample aliasingのdiagram
+- pp.86-97: Same-slice overlapとAdaptive depth warpのdiagram
+- pp.98-110: Performance / long-distance visual comparison
+- pp.127-135: Monochrome / approximate color / RGB extinction / fail-case比較
+
+既存再構成図はSupplementalとして利用可能だが、原資料のVisual-only comparisonを置換したものとは扱わない。
+
+## 15. Decision Trail
+
+```text
+Manual Sort
+  -> fast, but labor intensive / sometimes wrong
+
+Exact 9-layer A-Buffer
+  -> shipped, but memory / performance / maintenance too high
+
+MBOIT
+  -> not depth-complexity invariant
+
+WBOIT
+  -> better complexity behavior, but not shift invariant
+
+Need complexity + shift invariance
+  -> local voxel representation
+
+Atomic multiply unavailable
+  -> -log(transmittance) = additive extinction
+
+U32 per slice too large
+  -> packed 8-bit
+
+Exact saturating spinlock too slow
+  -> record first overflow depth and terminate integration
+
+Volume sparse
+  -> occupancy-driven clear / integrate
+
+T == 0 behind smoke
+  -> zero-transmittance depth culling
+
+Fixed slices fail on close overlap
+  -> occupancy-driven Adaptive Depth Warp
+
+Production deployment
+  -> remove manual sort for most content, migrate VFX / 3D UI contracts
+```
+
+## 16. Source Boundary
+
+- Performance値は原資料のPS5 / PS4 / GTX1060等の特定条件であり、別GPUへ一般化しない。
+- MBOIT / WBOIT等の論文詳細は講演で説明された範囲のみ。
+- Unity / Unreal固有のRenderPass設計は原資料外なので追加しない。
+- BonusのMemory-constrained chromaticity skewはFull RGB extinctionと同等品質ではない。
+- Supplemental figureはsource prose / source comparisonの代替にしない。
