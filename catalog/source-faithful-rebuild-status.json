@@ -3,8 +3,8 @@
   "resetAt": "2026-08-15T23:50:00+09:00",
   "mode": "source-faithful",
   "totalDocuments": 82,
-  "sourceFaithfulDone": 9,
-  "pending": 73,
+  "sourceFaithfulDone": 10,
+  "pending": 72,
   "processingOrder": [
     "legacy",
     "cedec2026"
@@ -142,33 +142,48 @@
       "qaReport": "reports/source-faithful/legacy-009-gakumas-qa.md",
       "catalogResourceId": "RES-20260726-001",
       "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
+    },
+    {
+      "collection": "legacy",
+      "index": 10,
+      "documentId": "DOC-50BDA8FCAB35",
+      "title": "FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring",
+      "sourceOriginal": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx",
+      "driveSourceId": "1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm",
+      "status": "DONE_SOURCE_FAITHFUL",
+      "sourceUnits": 56,
+      "markdownPath": "sources/markdown/Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.md",
+      "preservationMap": "reports/source-faithful/legacy-010-serac-preservation-map.md",
+      "qaReport": "reports/source-faithful/legacy-010-serac-qa.md",
+      "catalogResourceId": "RES-20260816-010",
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     }
   ],
   "lastCompleted": {
     "collection": "legacy",
-    "index": 9,
-    "documentId": "DOC-927F89DA3F32",
-    "title": "学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン",
+    "index": 10,
+    "documentId": "DOC-50BDA8FCAB35",
+    "title": "FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring",
     "status": "DONE_SOURCE_FAITHFUL"
   },
   "next": {
     "collection": "legacy",
-    "index": 10,
+    "index": 11,
     "backlogPath": "catalog/rebuild-backlog-legacy.json",
-    "title": "FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring",
-    "sourceOriginal": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx",
-    "driveSourceId": "1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm",
+    "title": "Physically Based and Unified Volumetric Rendering in Frostbite",
+    "sourceOriginal": "Frostbite PB and unified volumetrics.pdf",
+    "driveSourceId": "1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB",
     "nextGate": "SRC"
   },
   "collections": {
-    "legacy": {"count":28,"sourceFaithfulDone":9,"pending":19,"status":"ACTIVE_010"},
+    "legacy": {"count":28,"sourceFaithfulDone":10,"pending":18,"status":"ACTIVE_011"},
     "cedec2026": {"count":54,"sourceFaithfulDone":0,"pending":54,"status":"TODO"}
   },
   "trackingBatches": [
     {"id":"L01","collection":"legacy","range":"001-003","status":"DONE","done":3,"total":3},
     {"id":"L02","collection":"legacy","range":"004-006","status":"DONE","done":3,"total":3},
     {"id":"L03","collection":"legacy","range":"007-009","status":"DONE","done":3,"total":3},
-    {"id":"L04","collection":"legacy","range":"010-012","status":"ACTIVE","done":0,"total":3,"next":10},
+    {"id":"L04","collection":"legacy","range":"010-012","status":"ACTIVE","done":1,"total":3,"next":11},
     {"id":"L05","collection":"legacy","range":"013-015","status":"TODO"},
     {"id":"L06","collection":"legacy","range":"016-018","status":"TODO"},
     {"id":"L07","collection":"legacy","range":"019-021","status":"TODO"},
@@ -194,7 +209,7 @@
     {"id":"C17","collection":"cedec2026","range":"049-051","status":"TODO"},
     {"id":"C18","collection":"cedec2026","range":"052-054","status":"TODO"}
   ],
-  "closedGateUnits": 72,
+  "closedGateUnits": 80,
   "totalGateUnits": 656,
   "resetPolicy": "Only source-faithful outputs completed after the 2026-08-15 rebuild reset are retained. All older generated Markdown/Evidence outputs were removed for clean reconstruction.",
   "catalogPolicy": "Primary-source backlog and source registries remain intact so deleted derived outputs can be rebuilt from originals."
