@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "resetAt": "2026-08-15T14:41:00+09:00",
+  "mode": "source-faithful",
+  "totalDocuments": 82,
+  "sourceFaithfulDone": 1,
+  "pending": 81,
+  "processingOrder": ["legacy", "cedec2026"],
+  "next": {
+    "collection": "legacy",
+    "index": 1,
+    "backlogPath": "catalog/rebuild-backlog-legacy.json",
+    "title": "Adaptive Voxel-Based Order Independent Transparency（AVBOIT）",
+    "sourceOriginal": "AVBOIT_SIG2025_MDROBOT-final.pdf",
+    "driveSourceId": "10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk"
+  },
+  "referenceImplementation": {
+    "collection": "cedec2026",
+    "index": 7,
+    "resourceId": "RES-20260812-007",
+    "documentId": "DOC-548602632A1C",
+    "status": "DONE_SOURCE_FAITHFUL",
+    "sourceUnits": 110,
+    "normalized": 101,
+    "mergedWithAdjacent": 8,
+    "omittedWithReason": 1,
+    "unreadable": 0
+  },
+  "collections": {
+    "legacy": {
+      "count": 28,
+      "sourceFaithfulDone": 0,
+      "pending": 28,
+      "status": "TODO_FROM_001"
+    },
+    "cedec2026": {
+      "count": 54,
+      "sourceFaithfulDone": 1,
+      "pending": 53,
+      "status": "TODO_EXCEPT_REFERENCE_007"
+    }
+  },
+  "trackingBatches": [
+    {"id":"L01","collection":"legacy","range":"001-003","status":"TODO"},
+    {"id":"L02","collection":"legacy","range":"004-006","status":"TODO"},
+    {"id":"L03","collection":"legacy","range":"007-009","status":"TODO"},
+    {"id":"L04","collection":"legacy","range":"010-012","status":"TODO"},
+    {"id":"L05","collection":"legacy","range":"013-015","status":"TODO"},
+    {"id":"L06","collection":"legacy","range":"016-018","status":"TODO"},
+    {"id":"L07","collection":"legacy","range":"019-021","status":"TODO"},
+    {"id":"L08","collection":"legacy","range":"022-024","status":"TODO"},
+    {"id":"L09","collection":"legacy","range":"025-027","status":"TODO"},
+    {"id":"L10","collection":"legacy","range":"028","status":"TODO"},
+    {"id":"C01","collection":"cedec2026","range":"001-003","status":"TODO"},
+    {"id":"C02","collection":"cedec2026","range":"004-006","status":"TODO"},
+    {"id":"C03","collection":"cedec2026","range":"007-009","status":"PARTIAL_REFERENCE_007_DONE"},
+    {"id":"C04","collection":"cedec2026","range":"010-012","status":"TODO"},
+    {"id":"C05","collection":"cedec2026","range":"013-015","status":"TODO"},
+    {"id":"C06","collection":"cedec2026","range":"016-018","status":"TODO"},
+    {"id":"C07","collection":"cedec2026","range":"019-021","status":"TODO"},
+    {"id":"C08","collection":"cedec2026","range":"022-024","status":"TODO"},
+    {"id":"C09","collection":"cedec2026","range":"025-027","status":"TODO"},
+    {"id":"C10","collection":"cedec2026","range":"028-030","status":"TODO"},
+    {"id":"C11","collection":"cedec2026","range":"031-033","status":"TODO"},
+    {"id":"C12","collection":"cedec2026","range":"034-036","status":"TODO"},
+    {"id":"C13","collection":"cedec2026","range":"037-039","status":"TODO"},
+    {"id":"C14","collection":"cedec2026","range":"040-042","status":"TODO"},
+    {"id":"C15","collection":"cedec2026","range":"043-045","status":"TODO"},
+    {"id":"C16","collection":"cedec2026","range":"046-048","status":"TODO"},
+    {"id":"C17","collection":"cedec2026","range":"049-051","status":"TODO"},
+    {"id":"C18","collection":"cedec2026","range":"052-054","status":"TODO"}
+  ],
+  "legacyCompletionPolicy": "Pre-reset DONE states do not count toward sourceFaithfulDone until source-faithful revalidation completes.",
+  "catalogPolicy": "Existing published catalog entries remain available during migration; publication presence is not proof of source-faithful compliance."
+}
