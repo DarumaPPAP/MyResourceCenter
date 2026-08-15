@@ -1,0 +1,30 @@
+{
+  "documentId": "DOC-927F89DA3F32",
+  "status": "DONE_SOURCE_FAITHFUL",
+  "sourceUnits": 69,
+  "accountedUnits": 69,
+  "speakerNotesReviewed": "not separately present in source PDF",
+  "visualReview": "69/69",
+  "closedGates": [
+    "SRC",
+    "MAP",
+    "TXT",
+    "VIS",
+    "NOTE",
+    "REP",
+    "QA",
+    "CAT"
+  ],
+  "catalogResourceId": "RES-20260726-001",
+  "catalogSync": {
+    "aiResourceDatabase": "verified",
+    "knowledgePortalSourceData": "verified",
+    "knowledgePortalCatalog": "verified"
+  },
+  "next": {
+    "legacyIndex": 10,
+    "title": "FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring",
+    "sourceOriginal": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx",
+    "driveFileId": "1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm"
+  }
+}
