@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="660" viewBox="0 0 1200 660">
+<rect width="1200" height="660" fill="#111827"/><text x="55" y="70" fill="white" font-size="38">PS4 / 900p / 64 depth slices</text>
+<g font-size="24"><text x="80" y="145" fill="#fbbf24">Stage</text><text x="700" y="145" fill="#fbbf24">8×8</text><text x="930" y="145" fill="#fbbf24">16×16</text>
+<g fill="white"><text x="80" y="205">PM Material voxelization</text><text x="700" y="205">0.45 ms</text><text x="930" y="205">0.15 ms</text><text x="80" y="260">Light scattering</text><text x="700" y="260">2.00 ms</text><text x="930" y="260">0.50 ms</text><text x="80" y="315">Final accumulation</text><text x="700" y="315">0.40 ms</text><text x="930" y="315">0.08 ms</text><text x="80" y="370">Fog pass</text><text x="700" y="370">+0.1 ms</text><text x="930" y="370">+0.1 ms</text></g>
+<line x1="70" y1="400" x2="1080" y2="400" stroke="#64748b" stroke-width="3"/><text x="80" y="450" fill="#a3e635" font-size="30">Total</text><text x="700" y="450" fill="#a3e635" font-size="30">2.95 ms</text><text x="930" y="450" fill="#a3e635" font-size="30">0.83 ms</text>
+<text x="80" y="530" fill="#cbd5e1">8×8 light scattering: local 1.1 + sun 0.5 + temporal 0.4 ms</text><text x="80" y="585" fill="#cbd5e1">Source condition: sun + cascade, 14 point lights, 6 density-textured fog volumes</text></g>
+</svg>

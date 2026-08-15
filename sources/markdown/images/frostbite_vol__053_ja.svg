@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+<rect width="1200" height="620" fill="#111827"/><text x="55" y="70" fill="white" font-size="38">Particle Voxelization for Volumetric Shadows</text>
+<g font-size="27" text-anchor="middle"><rect x="60" y="210" width="230" height="160" rx="22" fill="#334155"/><text x="175" y="280" fill="white">Emitter</text><text x="175" y="325" fill="#cbd5e1">particles</text><rect x="420" y="190" width="300" height="200" rx="22" fill="#713f12" stroke="#f59e0b" stroke-width="3"/><text x="570" y="250" fill="white">UINT extinction volume</text><text x="570" y="300" fill="#fde68a">1.0 → 2048u</text><text x="570" y="345" fill="#fde68a">InterlockedAdd</text><rect x="850" y="210" width="280" height="160" rx="22" fill="#164e63" stroke="#22d3ee" stroke-width="3"/><text x="990" y="280" fill="white">Float16 extinction</text><text x="990" y="325" fill="#cffafe">convert + add</text></g>
+<g stroke="#e5e7eb" stroke-width="7"><line x1="290" y1="290" x2="400" y2="290"/><line x1="720" y1="290" x2="830" y2="290"/></g><g fill="#e5e7eb"><polygon points="400,290 377,276 377,304"/><polygon points="830,290 807,276 807,304"/></g>
+<text x="70" y="500" fill="#cbd5e1" font-size="24">Methods: point / 2×2×2 cube / trilinear(default) / sphere(high quality)</text>
+<text x="70" y="545" fill="#cbd5e1" font-size="24">Large cascades require extinction-conservative normalization</text>
+</svg>

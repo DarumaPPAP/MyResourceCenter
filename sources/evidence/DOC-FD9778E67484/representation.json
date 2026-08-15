@@ -1,0 +1,9 @@
+{
+  "documentId":"DOC-FD9778E67484",
+  "representations":[
+    {"sourceUnits":[11,12,13],"role":"source-reconstructed","path":"sources/markdown/images/frostbite_vol__012_ja.svg","purpose":"Froxel clip-space volume, light-tile reuse and default resolution."},
+    {"sourceUnits":[13,14,16,17,18,27],"role":"source-reconstructed","path":"sources/markdown/images/frostbite_vol__016_ja.svg","purpose":"Three-stage material/scattering/final integration flow and buffer roles."},
+    {"sourceUnits":[35,36],"role":"source-reconstructed","path":"sources/markdown/images/frostbite_vol__036_ja.svg","purpose":"PS4 900p performance table under the exact source conditions."},
+    {"sourceUnits":[52,53,54,56],"role":"source-reconstructed","path":"sources/markdown/images/frostbite_vol__053_ja.svg","purpose":"Particle voxelization and extinction-volume conversion path."}
+  ]
+}

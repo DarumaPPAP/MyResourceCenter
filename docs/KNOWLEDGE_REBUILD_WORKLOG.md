@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **10 / 82**  
-> Pending: **72 / 82**  
-> Current processing point: **Legacy #011 — Physically Based and Unified Volumetric Rendering in Frostbite**
+> Source-faithful completion: **11 / 82**  
+> Pending: **71 / 82**  
+> Current processing point: **Legacy #012 — Physically-Based & Unified Volumetric Rendering in Frostbite (PPTX)**
 
 ## Reset policy
 
@@ -347,13 +347,61 @@
 - Bonus slidesのcustom culling / AST usage analysisを省略せず、full compiler approachがtoo slowで削除されsimple systemが**99% of cases**で十分というSource記述を保持。
 - SourceはSeracを**Frostbite-specific solution, not a general solution**と明示しており、その境界を維持。
 
+### Legacy #011 — Physically Based and Unified Volumetric Rendering in Frostbite
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `Frostbite PB and unified volumetrics.pdf`
+- Google Drive ID: `1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB`
+- Original size: **6,934,939 bytes**
+- Document ID: `DOC-FD9778E67484`
+- Source Units: **57 PDF pages**
+- Visual review: **57 / 57**
+- Speaker Notes: **not separately present in source PDF**
+- Canonical Markdown: `sources/markdown/Frostbite PB and unified volumetrics__PDF.md`
+- Evidence: `sources/evidence/DOC-FD9778E67484/`
+- Preservation Map: `reports/source-faithful/legacy-011-frostbite-volumetrics-preservation-map.md`
+- QA: `reports/source-faithful/legacy-011-frostbite-volumetrics-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/frostbite_vol__012_ja.svg`
+  - `sources/markdown/images/frostbite_vol__016_ja.svg`
+  - `sources/markdown/images/frostbite_vol__036_ja.svg`
+  - `sources/markdown/images/frostbite_vol__053_ja.svg`
+- Catalog Resource: `RES-20260716-009` (**existing Resource ID updated in place; no duplicate created**)
+- AIResourceDatabase Resources: **Synced / row 36 read-back verified**
+- KnowledgePortal SourceData: **Synced / row 36 read-back verified**
+- KnowledgePortal Catalog: **Synced / row 3483 read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #011 preservation totals
+
+- normalized: **20**
+- merged-with-adjacent: **3**
+- visual-preserved: **33**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **57 / 57**
+
+## Legacy #011 fidelity notes
+
+- Sourceのvolumetric frameworkを、**PBR participating-media parameters → Froxel/V-Buffer → light scattering → temporal integration → analytic final integration → volumetric shadow maps → particle voxelization**の順で保持。
+- Froxel gridのSource default **8×8 volume tiles / 64 depth slices**と、既存Frostbite tiled lightingの**16×16 light tiles**再利用を保持。
+- V-Bufferは**RGBA16F ×2**、scattering/transmittance outputも`RGBA16F`。wavelength-independent extinctionやsingle averaged phase `g`というSource時点の制約を保持。
+- Temporal integrationはHalton jitter、history reprojection、**5% current blend**を保持する一方、animated material / moving light trailを未解決問題として残す。
+- p.28の単純accumulationをSource自身が**Wrong**としている点を残し、p.29のtransmittanceに対する解析積分へ修正する流れを保持。
+- PS4 / 900p / 64 depth slicesの性能は条件付きで保持: **8×8 total 2.95 ms / 16×16 total 0.83 ms**。8×8 scatteringはlocal 1.1 ms + sun 0.5 ms + temporal 0.4 ms。
+- Volumetric Shadow Mapsは**3-level frustum-oriented clip-map**、3D transmittance textureとして保持。
+- PS4 shadow測定: `32^3` VSM ray marchでspot **0.04 ms** / point **0.14 ms**、1k particle voxelization default **0.03 ms** / high **0.25 ms**。
+- Bonus slidesを削除せず、particle extinction `1.0f → 2048u`、`InterlockedAdd`、UINT→Float16変換、trilinear/default・sphere/high quality、extinction-conservative normalizationまで保持。
+- 2015年のproduction/future claimを現在のFrostbiteへ一般化せず、Source-era factとして境界を維持。
+
+
 ## Progress
 
 - Total documents: **82**
-- Completed: **10**
-- Pending: **72**
-- Closed Gate Units: **80 / 656**
-- Legacy: **10 / 28**
+- Completed: **11**
+- Pending: **71**
+- Closed Gate Units: **88 / 656**
+- Legacy: **11 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -363,16 +411,16 @@
 | L01 | Legacy | 001-003 | DONE | 3/3 | — |
 | L02 | Legacy | 004-006 | DONE | 3/3 | — |
 | L03 | Legacy | 007-009 | DONE | 3/3 | — |
-| L04 | Legacy | 010-012 | ACTIVE | 1/3 | #011 Frostbite unified volumetrics PDF |
+| L04 | Legacy | 010-012 | ACTIVE | 2/3 | #012 Frostbite unified volumetrics PPTX |
 | L05-L10 | Legacy | 013-028 | TODO | 0 | after L04 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #011
+## Next Primary Source — Legacy #012
 
-**Physically Based and Unified Volumetric Rendering in Frostbite**
+**Physically-Based & Unified Volumetric Rendering in Frostbite (PPTX)**
 
-- Original: `Frostbite PB and unified volumetrics.pdf`
-- Google Drive ID: `1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB`
+- Original: `Frostbite PB and unified volumetrics.pptx`
+- Google Drive ID: `1OkbS7E0wkly1drrra9afwBK1Zco8bT_k`
 - Next gate: **SRC**
 
 ## Completion gates
