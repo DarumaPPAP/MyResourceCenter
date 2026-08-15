@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **12 / 82**  
-> Pending: **70 / 82**  
-> Current processing point: **Legacy #013 — Speeding up Path Tracing via ORCA**
+> Source-faithful completion: **13 / 82**  
+> Pending: **69 / 82**  
+> Current processing point: **Legacy #014 — Hemispherical Lighting Insights — Call of Duty Production Lessons**
 
 ## Reset policy
 
@@ -442,13 +442,62 @@
 - Particle voxelizationは`1.0f → 2048u`、`InterlockedAdd`、UINT→Float16、extinction-conservative normalizationまで保持。
 - 2015年当時のperformance / production / future claimを現在のengineへ一般化していない。
 
+### Legacy #013 — Speeding up Path Tracing via ORCA
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `ORCA Siggraph r3.4_ Advances.pptx`
+- Google Drive ID: `1olyBBMv7ioCNT0VayTXI48rbunSXM1jx`
+- Original size: **446,946,351 bytes**
+- Document ID: `DOC-42A5A174297D`
+- Source Units: **59 PPTX slides**
+- Visual review: **59 / 59**
+- Speaker Notes: **56 Notes relations / 49 substantive**
+- Embedded videos reviewed: **slides 10 / 11 / 39 / 42 / 51**
+- Canonical Markdown: `sources/markdown/ORCA Siggraph r3.4_ Advances.md`
+- Evidence: `sources/evidence/DOC-42A5A174297D/`
+- Preservation Map: `reports/source-faithful/legacy-013-orca-preservation-map.md`
+- QA: `reports/source-faithful/legacy-013-orca-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/orca__pipeline_reconstructed_ja.svg`
+  - `sources/markdown/images/orca__voxel_hierarchy_reconstructed_ja.svg`
+  - `sources/markdown/images/orca__sparse_reconstruction_reconstructed_ja.svg`
+  - `sources/markdown/images/orca__performance_reconstructed_ja.svg`
+- Catalog Resource: `RES-20260816-013`
+- AIResourceDatabase Resources: **Synced / row 94 read-back verified**
+- KnowledgePortal SourceData: **Synced / row 94 read-back verified**
+- KnowledgePortal Catalog: **Synced / row 3485 read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #013 preservation totals
+
+- normalized: **30**
+- merged-with-adjacent: **11**
+- visual-preserved: **17**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **59 / 59**
+
+## Legacy #013 fidelity notes
+
+- Sourceの`Path Tracing`はprimary-view direct lightingではなく、G-Buffer/direct primaryを別経路にした**indirect lighting path tracing**を主対象として保持。
+- RayMachine/TSSの8×8 texel patchとindirect rayのincoherence、worst-case **64:1 overshading**をORCAへ至る失敗・動機として保持。
+- GPU HashMapはmap-address hash + checksum hash + linear probingを保持し、better hashingとmemory coherenceのtrade-offも削除していない。
+- first-hit radianceを複数voxel scaleへ登録し、**16.16 fixed-point atomic accumulation**でcoarse levelへdownrezするmulti-scale hierarchyを保持。
+- sparse full pathとreconstruction pathを分離し、default cacheは**毎frameゼロから再構築**。cache missのSource内表現差 `<1–2%` vs Notes `rarely >1%`を調停せず保持。
+- Xbox Series X / 1536×864 / PT part only: baseline **14.2 ms**、Basic Sparse **5.035 ms**、Heuristics 1 **6.488 ms**、Heuristics 2 **10.639 ms**、fixed-budget Balanced **7.26 ms**を各pass付きで保持。
+- specular heuristicによるview-dependent path増加を問題として残し、desired probabilityのglobal rescaleで約84k pathへ戻すfixed-budget approachを保持。
+- optional temporal variance scoringはdefault ORCA要件へ昇格させず、history-free cacheとの境界を維持。
+- F1 / PS5 Pro tableはSource条件付きで保持: frame **52.45 ms → 21.75 ms (1080p) → 14.31 ms (864p)**。SourceがORCAを**WIP**とし、F1 shippingを保証していない点を明示。
+- FAQ slides 57–59を削除せず、direction quantization **4 bits ×2 = 256 slots**、SHARC **4%** vs ORCA **6.25%** seed、**64% double-duty**、SHARC 10-bounce/long-term vs ORCA 4-bounce/instantaneousの役割分離を保持。
+- 未検証・out-of-scope案（voxel-size-dependent direction quantization、RIS candidate selection、SHARCを外した10-bounce ORCA）を確定仕様へ変換していない。
+
 ## Progress
 
 - Total documents: **82**
-- Completed: **12**
-- Pending: **70**
-- Closed Gate Units: **96 / 656**
-- Legacy: **12 / 28**
+- Completed: **13**
+- Pending: **69**
+- Closed Gate Units: **104 / 656**
+- Legacy: **13 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -459,16 +508,16 @@
 | L02 | Legacy | 004-006 | DONE | 3/3 | — |
 | L03 | Legacy | 007-009 | DONE | 3/3 | — |
 | L04 | Legacy | 010-012 | DONE | 3/3 | — |
-| L05 | Legacy | 013-015 | ACTIVE | 0/3 | #013 ORCA |
+| L05 | Legacy | 013-015 | ACTIVE | 1/3 | #014 Hemispherical Lighting |
 | L06-L10 | Legacy | 016-028 | TODO | 0 | after L05 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #013
+## Next Primary Source — Legacy #014
 
-**Speeding up Path Tracing via ORCA**
+**Hemispherical Lighting Insights — Call of Duty Production Lessons**
 
-- Original: `ORCA Siggraph r3.4_ Advances.pptx`
-- Google Drive ID: `1olyBBMv7ioCNT0VayTXI48rbunSXM1jx`
+- Original: `SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.pdf`
+- Google Drive ID: `1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw`
 - Next gate: **SRC**
 
 ## Completion gates
