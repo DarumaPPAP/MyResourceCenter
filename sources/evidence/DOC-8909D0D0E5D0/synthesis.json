@@ -1,1 +1,0 @@
-{"schemaVersion":"1.0.0","documentId":"DOC-8909D0D0E5D0","documentThesis":"「内製ゲームエンジンのスマートフォン対応 — C++/iOS/Metal」の原資料から、再利用価値の高い設計・実装・運用上の知見をSource Evidenceに基づいて整理する。","majorTopics":["コンソール向け","Cmake","コンパイルエラーを一部抜粋","コアの固定が出来ない","Metal","Root Signature","速度は出ているが"],"relationships":[],"openQuestions":[],"contradictions":[],"outlineRevision":1}

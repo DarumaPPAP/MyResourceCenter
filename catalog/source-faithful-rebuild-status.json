@@ -1,39 +1,47 @@
 {
-  "schemaVersion": "1.1.0",
-  "resetAt": "2026-08-15T14:41:00+09:00",
-  "updatedAt": "2026-08-15T23:33:00+09:00",
+  "schemaVersion": "1.2.0",
+  "resetAt": "2026-08-15T23:50:00+09:00",
   "mode": "source-faithful",
   "totalDocuments": 82,
-  "sourceFaithfulDone": 3,
-  "pending": 79,
+  "sourceFaithfulDone": 2,
+  "pending": 80,
   "processingOrder": ["legacy", "cedec2026"],
+  "completed": [
+    {
+      "collection": "legacy",
+      "index": 1,
+      "documentId": "DOC-6CE36A9C2BA7",
+      "title": "Adaptive Voxel-Based Order Independent Transparency（AVBOIT）",
+      "sourceOriginal": "AVBOIT_SIG2025_MDROBOT-final.pdf",
+      "driveSourceId": "10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk",
+      "status": "DONE_SOURCE_FAITHFUL",
+      "sourceUnits": 136,
+      "markdownPath": "sources/markdown/AVBOIT_SIG2025_MDROBOT-final.md",
+      "preservationMap": "reports/source-faithful/legacy-001-avboit-preservation-map.md",
+      "qaReport": "reports/source-faithful/legacy-001-avboit-qa.md",
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
+    },
+    {
+      "collection": "legacy",
+      "index": 2,
+      "documentId": "DOC-3E892BA01B45",
+      "title": "モバイル向け Seamless Rendering / Adaptive NanoMesh",
+      "sourceOriginal": "AdavanceRealtimeRendering_NanoMesh0810.pdf",
+      "driveSourceId": "1obT-tA734X8LlgmAzc6bok_QvMUsKv-c",
+      "status": "DONE_SOURCE_FAITHFUL",
+      "sourceUnits": 36,
+      "markdownPath": "sources/markdown/AdavanceRealtimeRendering_NanoMesh0810.md",
+      "preservationMap": "reports/source-faithful/legacy-002-nanomesh-preservation-map.md",
+      "qaReport": "reports/source-faithful/legacy-002-nanomesh-qa.md",
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
+    }
+  ],
   "lastCompleted": {
     "collection": "legacy",
     "index": 2,
     "documentId": "DOC-3E892BA01B45",
     "title": "モバイル向け Seamless Rendering / Adaptive NanoMesh",
-    "sourceOriginal": "AdavanceRealtimeRendering_NanoMesh0810.pdf",
-    "driveSourceId": "1obT-tA734X8LlgmAzc6bok_QvMUsKv-c",
-    "status": "DONE_SOURCE_FAITHFUL",
-    "sourceUnits": 36,
-    "normalized": 28,
-    "mergedWithAdjacent": 3,
-    "visualPreserved": 4,
-    "omittedWithReason": 1,
-    "unreadable": 0,
-    "markdownPath": "sources/markdown/AdavanceRealtimeRendering_NanoMesh0810.md",
-    "preservationMap": "reports/source-faithful/legacy-002-nanomesh-preservation-map.md",
-    "qaReport": "reports/source-faithful/legacy-002-nanomesh-qa.md",
-    "gates": {
-      "SRC": "CLOSED",
-      "MAP": "CLOSED",
-      "TXT": "CLOSED",
-      "VIS": "CLOSED",
-      "NOTE": "CLOSED",
-      "REP": "CLOSED",
-      "QA": "CLOSED",
-      "CAT": "CLOSED"
-    }
+    "status": "DONE_SOURCE_FAITHFUL"
   },
   "next": {
     "collection": "legacy",
@@ -44,31 +52,9 @@
     "driveSourceId": "1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL",
     "nextGate": "SRC"
   },
-  "referenceImplementation": {
-    "collection": "cedec2026",
-    "index": 7,
-    "resourceId": "RES-20260812-007",
-    "documentId": "DOC-548602632A1C",
-    "status": "DONE_SOURCE_FAITHFUL",
-    "sourceUnits": 110,
-    "normalized": 101,
-    "mergedWithAdjacent": 8,
-    "omittedWithReason": 1,
-    "unreadable": 0
-  },
   "collections": {
-    "legacy": {
-      "count": 28,
-      "sourceFaithfulDone": 2,
-      "pending": 26,
-      "status": "ACTIVE_003"
-    },
-    "cedec2026": {
-      "count": 54,
-      "sourceFaithfulDone": 1,
-      "pending": 53,
-      "status": "TODO_EXCEPT_REFERENCE_007"
-    }
+    "legacy": {"count":28,"sourceFaithfulDone":2,"pending":26,"status":"ACTIVE_003"},
+    "cedec2026": {"count":54,"sourceFaithfulDone":0,"pending":54,"status":"TODO"}
   },
   "trackingBatches": [
     {"id":"L01","collection":"legacy","range":"001-003","status":"ACTIVE","done":2,"total":3,"next":3},
@@ -83,7 +69,7 @@
     {"id":"L10","collection":"legacy","range":"028","status":"TODO"},
     {"id":"C01","collection":"cedec2026","range":"001-003","status":"TODO"},
     {"id":"C02","collection":"cedec2026","range":"004-006","status":"TODO"},
-    {"id":"C03","collection":"cedec2026","range":"007-009","status":"PARTIAL_REFERENCE_007_DONE"},
+    {"id":"C03","collection":"cedec2026","range":"007-009","status":"TODO"},
     {"id":"C04","collection":"cedec2026","range":"010-012","status":"TODO"},
     {"id":"C05","collection":"cedec2026","range":"013-015","status":"TODO"},
     {"id":"C06","collection":"cedec2026","range":"016-018","status":"TODO"},
@@ -100,6 +86,8 @@
     {"id":"C17","collection":"cedec2026","range":"049-051","status":"TODO"},
     {"id":"C18","collection":"cedec2026","range":"052-054","status":"TODO"}
   ],
-  "legacyCompletionPolicy": "Pre-reset DONE states do not count toward sourceFaithfulDone until source-faithful revalidation completes.",
-  "catalogPolicy": "Canonical catalog paths remain stable; completed replacements are promoted in place after QA so Portal links do not break."
+  "closedGateUnits": 16,
+  "totalGateUnits": 656,
+  "resetPolicy": "Only source-faithful outputs completed after the 2026-08-15 rebuild reset are retained. All older generated Markdown/Evidence outputs were removed for clean reconstruction.",
+  "catalogPolicy": "Primary-source backlog and source registries remain intact so deleted derived outputs can be rebuilt from originals."
 }
