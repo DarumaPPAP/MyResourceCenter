@@ -1,0 +1,11 @@
+{
+  "documentId": "DOC-42A5A174297D",
+  "unitType": "slide",
+  "sourceUnits": 59,
+  "speakerNotesRelations": 56,
+  "substantiveSpeakerNotes": 49,
+  "visualReview": 59,
+  "embeddedVideosReviewed": [10,11,39,42,51],
+  "states": {"normalized":30,"merged-with-adjacent":11,"visual-preserved":17,"omitted-with-reason":1,"unreadable":0},
+  "accountedUnits": 59
+}

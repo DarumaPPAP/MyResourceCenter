@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="590" viewBox="0 0 1200 590">
+<rect width="1200" height="590" fill="#111"/>
+<g font-family="sans-serif" fill="#f5f5f5">
+<text x="45" y="55" font-size="30" font-weight="bold">Sparse Path / Reconstruction Path の分離</text>
+<g font-size="22">
+<text x="70" y="130">Sparse 6.25%（例）</text>
+<rect x="70" y="155" width="410" height="75" rx="10" fill="#333"/><text x="95" y="202">Full indirect path → first hit / radiance</text>
+<text x="70" y="290">Reconstruction pixels</text>
+<rect x="70" y="315" width="410" height="75" rx="10" fill="#333"/><text x="95" y="362">GBuffer → first ray → reconstruction hit</text>
+<rect x="680" y="225" width="420" height="110" rx="10" fill="#333"/><text x="720" y="270">Voxel hierarchy lookup</text><text x="720" y="307">small → large → found radiance</text>
+</g>
+<g stroke="#ddd" stroke-width="4" fill="none"><path d="M480 192 C580 192 590 250 680 260"/><path d="M480 352 C580 352 590 310 680 300"/></g>
+<text x="70" y="465" font-size="22">Cache miss: Source text &lt;1–2%; Notesでは rarely &gt;1%</text>
+<text x="70" y="510" font-size="22">Default: history buffer不要 / cacheは毎frame再構築</text>
+<text x="70" y="555" font-size="22">Thin-wall対策: first hit + incoming direction をhash</text>
+</g></svg>
