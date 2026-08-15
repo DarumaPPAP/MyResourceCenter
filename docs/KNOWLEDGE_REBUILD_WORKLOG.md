@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **9 / 82**  
-> Pending: **73 / 82**  
-> Current processing point: **Legacy #010 — FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring**
+> Source-faithful completion: **10 / 82**  
+> Pending: **72 / 82**  
+> Current processing point: **Legacy #011 — Physically Based and Unified Volumetric Rendering in Frostbite**
 
 ## Reset policy
 
@@ -297,13 +297,63 @@
 - p.64-65のiOS/Android/Pixel/Xperia問題は講演時点のproduction observationとして保持し、現在の全端末へ一般化しない。
 - Appendixのactor path **Deferred → Forward+ → Forward + light limit**、FSRはSource experienceとしてFXAAよりhigh-quality TAAとの組み合わせが有効だったという経緯を保持。
 
+### Legacy #010 — FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx`
+- Google Drive ID: `1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm`
+- Original size: **80,261,554 bytes**
+- Document ID: `DOC-50BDA8FCAB35`
+- Source Units: **56 PPTX slides**
+- Visual review: **56 / 56**
+- Speaker Notes: **56 / 56 checked; 51 substantive**
+- Canonical Markdown: `sources/markdown/Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.md`
+- Evidence: `sources/evidence/DOC-50BDA8FCAB35/`
+- Preservation Map: `reports/source-faithful/legacy-010-serac-preservation-map.md`
+- QA: `reports/source-faithful/legacy-010-serac-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/serac__029_ja.svg`
+  - `sources/markdown/images/serac__038_ja.svg`
+  - `sources/markdown/images/serac__047_ja.svg`
+- Catalog Resource: `RES-20260816-010`
+- AIResourceDatabase Resources: **Synced / row 92 read-back verified**
+- KnowledgePortal SourceData: **Synced / row 92 read-back verified**
+- KnowledgePortal Catalog: **Synced / row 3482 read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #010 preservation totals
+
+- normalized: **24**
+- merged-with-adjacent: **15**
+- visual-preserved: **16**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **56 / 56**
+
+## Legacy #010 fidelity notes
+
+- Frostbiteが異なるAAA title / platform / rendering requirementを扱うため、one-size-fits-allではなくshader-side extensibilityが必要というSource framingを保持。
+- HLSL at scaleのglobal definitions、centralized cbuffer/interpolator、string/register binding、CPU dispatchとの型付きlink不足、node graph integration不足を保持。
+- 旧C++ code-generation pathのcode-printing-code / endless if-switch / hardcoded enum / slow iterationという問題を削除していない。
+- Spire / TFXをinspirationとして保持し、約**180,000 lines of HLSL**を全面rewriteしないことがSerac導入の重要条件だった点を保持。
+- Serac開始時期は**early 2018**。
+- component / technique / export / DAG / Domain、DXC low-level **clang API**によるHLSL AST解析をSource順に保持。
+- Component Replacementはruntime virtual dispatchではなくgenerated HLSLのreference type replacementであり、**1 interface implementation / shader permutation**という制約を保持。
+- Speaker Notesの**130+ overridden components/interfaces**、**30+ GI-related interfaces**をSource-era production factとして保持。
+- `extern` domainによるdata locality、backend cbuffer packing、type-safe C++ binding generation、automatic interpolation / float4 packingを保持。
+- Serac function→node graph node、node graph→Serac interface implementationという双方向integrationを保持。
+- Battlefield 2042のlimited shipping use、旧C++ generated pathのport、handwritten pure-HLSL shadersが全てport済みではない境界を保持。
+- Source自身のnegative findingsを保持: componentはstateful classではない、fake virtual self-callはoverrideへredispatchしない、auto-interpolationはvaryingを増やし得る、generated HLSLがverbose。
+- Bonus slidesのcustom culling / AST usage analysisを省略せず、full compiler approachがtoo slowで削除されsimple systemが**99% of cases**で十分というSource記述を保持。
+- SourceはSeracを**Frostbite-specific solution, not a general solution**と明示しており、その境界を維持。
+
 ## Progress
 
 - Total documents: **82**
-- Completed: **9**
-- Pending: **73**
-- Closed Gate Units: **72 / 656**
-- Legacy: **9 / 28**
+- Completed: **10**
+- Pending: **72**
+- Closed Gate Units: **80 / 656**
+- Legacy: **10 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -313,16 +363,16 @@
 | L01 | Legacy | 001-003 | DONE | 3/3 | — |
 | L02 | Legacy | 004-006 | DONE | 3/3 | — |
 | L03 | Legacy | 007-009 | DONE | 3/3 | — |
-| L04 | Legacy | 010-012 | ACTIVE | 0/3 | #010 Serac Shader Authoring |
+| L04 | Legacy | 010-012 | ACTIVE | 1/3 | #011 Frostbite unified volumetrics PDF |
 | L05-L10 | Legacy | 013-028 | TODO | 0 | after L04 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #010
+## Next Primary Source — Legacy #011
 
-**FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring**
+**Physically Based and Unified Volumetric Rendering in Frostbite**
 
-- Original: `Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx`
-- Google Drive ID: `1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm`
+- Original: `Frostbite PB and unified volumetrics.pdf`
+- Google Drive ID: `1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB`
 - Next gate: **SRC**
 
 ## Completion gates
