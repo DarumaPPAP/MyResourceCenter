@@ -1,0 +1,21 @@
+{
+  "documentId": "DOC-FC9E8FACCF59",
+  "role": "supplementary-only",
+  "summary": "SIGGRAPH 2024のCaldera公開資料を、OpenUSD化の目的、production-scale datasetの統計、game runtime dataとUSD dataの差、in-game conversion pipeline、player-data dataset、AppendixのUSD composition例までsource順に再構築した。",
+  "navigation": [
+    {"topic":"Dataset scale","sourceUnits":[3,4],"key":"5B triangles / 1.3M objects / 4Km×4Km terrain"},
+    {"topic":"Viewing and access","sourceUnits":[5,6,10,12],"key":"OpenUSD / Omniverse / Activision repositories"},
+    {"topic":"Runtime vs USD","sourceUnits":[7,8],"key":"772,722 files and in-game conversion pipeline"},
+    {"topic":"Player Data","sourceUnits":[9],"key":"4 million player frames"},
+    {"topic":"USD composition appendix","sourceUnits":[13,14],"key":"references / payloads / variants / instancing / camera"}
+  ],
+  "sourceAuthoredDiscrepancies": [
+    {
+      "sourceUnit":8,
+      "slideBody":"2 min per streaming cell; 3 h for entire level",
+      "speakerNotes":"roughly 3 min per streaming cell; about 6 h for all geometric data",
+      "handling":"preserve both; do not reconcile"
+    }
+  ],
+  "interpretationBoundary": "This synthesis is navigation only. It does not replace or reorder the canonical source-faithful Markdown."
+}
