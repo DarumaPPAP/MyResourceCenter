@@ -3,8 +3,8 @@
   "resetAt": "2026-08-15T23:50:00+09:00",
   "mode": "source-faithful",
   "totalDocuments": 82,
-  "sourceFaithfulDone": 2,
-  "pending": 80,
+  "sourceFaithfulDone": 3,
+  "pending": 79,
   "processingOrder": ["legacy", "cedec2026"],
   "completed": [
     {
@@ -34,31 +34,46 @@
       "preservationMap": "reports/source-faithful/legacy-002-nanomesh-preservation-map.md",
       "qaReport": "reports/source-faithful/legacy-002-nanomesh-qa.md",
       "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
+    },
+    {
+      "collection": "legacy",
+      "index": 3,
+      "documentId": "DOC-C29B55EBE666",
+      "title": "Ray Tracing the World of Assassin’s Creed Shadows",
+      "sourceOriginal": "Advances 2025 - Raytracing the world of Assassin's Creed Shadows.pdf",
+      "driveSourceId": "1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL",
+      "status": "DONE_SOURCE_FAITHFUL",
+      "sourceUnits": 141,
+      "markdownPath": "sources/markdown/Advances 2025 - Raytracing the world of Assassin’s Creed Shadows.md",
+      "preservationMap": "reports/source-faithful/legacy-003-ac-shadows-preservation-map.md",
+      "qaReport": "reports/source-faithful/legacy-003-ac-shadows-qa.md",
+      "catalogResourceId": "RES-20260815-003",
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     }
   ],
   "lastCompleted": {
     "collection": "legacy",
-    "index": 2,
-    "documentId": "DOC-3E892BA01B45",
-    "title": "モバイル向け Seamless Rendering / Adaptive NanoMesh",
+    "index": 3,
+    "documentId": "DOC-C29B55EBE666",
+    "title": "Ray Tracing the World of Assassin’s Creed Shadows",
     "status": "DONE_SOURCE_FAITHFUL"
   },
   "next": {
     "collection": "legacy",
-    "index": 3,
+    "index": 4,
     "backlogPath": "catalog/rebuild-backlog-legacy.json",
-    "title": "Ray Tracing the World of Assassin’s Creed Shadows",
-    "sourceOriginal": "Advances 2025 - Raytracing the world of Assassin's Creed Shadows.pdf",
-    "driveSourceId": "1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL",
+    "title": "Caldera — Call of Duty: Warzone OpenUSD データセット",
+    "sourceOriginal": "Advances_2024_Caldera_Atvi_new_template.pptx",
+    "driveSourceId": "1jiChGgro-bgeh398mF5V-vRUIheKanZP",
     "nextGate": "SRC"
   },
   "collections": {
-    "legacy": {"count":28,"sourceFaithfulDone":2,"pending":26,"status":"ACTIVE_003"},
+    "legacy": {"count":28,"sourceFaithfulDone":3,"pending":25,"status":"ACTIVE_004"},
     "cedec2026": {"count":54,"sourceFaithfulDone":0,"pending":54,"status":"TODO"}
   },
   "trackingBatches": [
-    {"id":"L01","collection":"legacy","range":"001-003","status":"ACTIVE","done":2,"total":3,"next":3},
-    {"id":"L02","collection":"legacy","range":"004-006","status":"TODO"},
+    {"id":"L01","collection":"legacy","range":"001-003","status":"DONE","done":3,"total":3},
+    {"id":"L02","collection":"legacy","range":"004-006","status":"ACTIVE","done":0,"total":3,"next":4},
     {"id":"L03","collection":"legacy","range":"007-009","status":"TODO"},
     {"id":"L04","collection":"legacy","range":"010-012","status":"TODO"},
     {"id":"L05","collection":"legacy","range":"013-015","status":"TODO"},
@@ -86,7 +101,7 @@
     {"id":"C17","collection":"cedec2026","range":"049-051","status":"TODO"},
     {"id":"C18","collection":"cedec2026","range":"052-054","status":"TODO"}
   ],
-  "closedGateUnits": 16,
+  "closedGateUnits": 24,
   "totalGateUnits": 656,
   "resetPolicy": "Only source-faithful outputs completed after the 2026-08-15 rebuild reset are retained. All older generated Markdown/Evidence outputs were removed for clean reconstruction.",
   "catalogPolicy": "Primary-source backlog and source registries remain intact so deleted derived outputs can be rebuilt from originals."
