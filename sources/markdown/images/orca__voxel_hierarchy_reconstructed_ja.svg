@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+<rect width="1200" height="560" fill="#111"/>
+<g font-family="sans-serif" fill="#f5f5f5">
+<text x="45" y="55" font-size="30" font-weight="bold">Multi-scale Voxel Hierarchy / GPU HashMap</text>
+<g text-anchor="middle" font-size="22">
+<rect x="80" y="135" width="220" height="80" rx="10" fill="#333"/><text x="190" y="182">細かい Voxel</text>
+<rect x="385" y="135" width="220" height="80" rx="10" fill="#333"/><text x="495" y="182">中間 Voxel</text>
+<rect x="690" y="135" width="220" height="80" rx="10" fill="#333"/><text x="800" y="182">粗い Voxel</text>
+</g>
+<g stroke="#ddd" stroke-width="4" fill="none"><path d="M300 175 H385"/><path d="M605 175 H690"/></g>
+<text x="80" y="290" font-size="23">1. first-hit を全 scale へ identify / allocate</text>
+<text x="80" y="340" font-size="23">2. smallest voxel に path radiance を注入</text>
+<text x="80" y="390" font-size="23">3. 16.16 fixed-point atomic add で child へ downrez</text>
+<text x="80" y="440" font-size="23">4. lookup は小→大。複数 hit は coarse voxel で aggregate</text>
+<text x="80" y="495" font-size="20">Source notation: scale range 8^-A … 8^B（例 A=-2, B=3）</text>
+</g></svg>

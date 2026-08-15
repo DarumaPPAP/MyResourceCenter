@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-42A5A174297D",
+  "title": "Speeding up Path Tracing via ORCA",
+  "source": {"type":"PPTX","fileName":"ORCA Siggraph r3.4_ Advances.pptx","driveFileId":"1olyBBMv7ioCNT0VayTXI48rbunSXM1jx","sizeBytes":446946351,"slides":59,"speakerNotes":"56 relations / 49 substantive","visualReview":"59/59","embeddedVideos":"slides 10/11/39/42/51 representative frames reviewed"},
+  "status": "DONE_SOURCE_FAITHFUL",
+  "coverage": {"sourceUnits":59,"accountedUnits":59,"coverageStatus":"complete","preservationStates":{"normalized":30,"merged-with-adjacent":11,"visual-preserved":17,"omitted-with-reason":1,"unreadable":0}},
+  "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"},
+  "catalog": {"resourceId":"RES-20260816-013","aiResourceDatabase":"Synced/read-back verified row 94","knowledgePortalSourceData":"Synced/read-back verified row 94","knowledgePortalCatalog":"Synced/read-back verified row 3485"},
+  "outputs": {"markdown":"sources/markdown/ORCA Siggraph r3.4_ Advances.md","preservationMap":"reports/source-faithful/legacy-013-orca-preservation-map.md","qa":"reports/source-faithful/legacy-013-orca-qa.md"}
+}

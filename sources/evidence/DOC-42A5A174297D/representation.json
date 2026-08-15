@@ -1,0 +1,8 @@
+{
+  "documentId": "DOC-42A5A174297D",
+  "sourceVisualReview": "59/59",
+  "embeddedVideoReview": "slides 10/11/39/42/51; representative frames around 10/50/90% inspected",
+  "method": "Primary Source PPTX materialized from Google Drive Library mount, rendered directly with LibreOffice, all slides reviewed as contact sheets; embedded video frames independently reviewed.",
+  "reconstructedVisuals": ["sources/markdown/images/orca__pipeline_reconstructed_ja.svg","sources/markdown/images/orca__voxel_hierarchy_reconstructed_ja.svg","sources/markdown/images/orca__sparse_reconstruction_reconstructed_ja.svg","sources/markdown/images/orca__performance_reconstructed_ja.svg"],
+  "limitations": "Reconstructed SVGs are explanatory representations, not pixel-identical copies of source artwork or embedded video."
+}

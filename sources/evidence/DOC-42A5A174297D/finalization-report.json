@@ -1,0 +1,9 @@
+{
+  "documentId": "DOC-42A5A174297D",
+  "status": "DONE_SOURCE_FAITHFUL",
+  "sourceUnits": 59,
+  "accountedUnits": 59,
+  "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"},
+  "checks": ["59 PPTX slides enumerated","56 Notes relations / 49 substantive Notes checked","59 slides rendered and visually reviewed","5 embedded videos representative frames reviewed","Preservation Map totals sum to 59","High-risk performance tables rechecked against slide text/Notes","FAQ slides 57-59 retained","4 reconstructed SVGs XML-validated"],
+  "catalogReadBack": {"AIResourceDatabase":"row 94","KnowledgePortal SourceData":"row 94","KnowledgePortal Catalog":"row 3485"}
+}

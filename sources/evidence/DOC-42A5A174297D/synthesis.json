@@ -1,0 +1,5 @@
+{
+  "documentId": "DOC-42A5A174297D",
+  "sourceOrderSections": ["PT motivation / offline reuse","speaker background / RayMachine TSS","SSR/world-space pivot","GPU HashMap","voxel radiance cache / SHARC limitation","multi-scale voxel hierarchy/downrez","sparse/reconstruction split","pixel selection / XBSX baseline","specular heuristics / budget balancing","optional variance scoring","four internal integrations / F1 PS5 Pro","problems/artifacts","acknowledgements/references","FAQ"],
+  "sourceBoundary": "Primary Source PPTX, Speaker Notes and embedded media only; no external correction or modernization. Source-era prices, performance and shipping/WIP claims remain bounded to the deck."
+}

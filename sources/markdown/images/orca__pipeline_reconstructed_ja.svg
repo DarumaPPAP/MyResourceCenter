@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+<rect width="1200" height="520" fill="#111"/>
+<g font-family="sans-serif" fill="#f5f5f5">
+<text x="50" y="55" font-size="30" font-weight="bold">ORCA: full path を少数化し、cache へ接続する</text>
+<g font-size="24" text-anchor="middle">
+<rect x="50" y="150" width="200" height="90" rx="12" fill="#333"/><text x="150" y="190">Sparse Pixels</text><text x="150" y="220">Full PT</text>
+<rect x="330" y="150" width="220" height="90" rx="12" fill="#333"/><text x="440" y="190">First Hit + Radiance</text><text x="440" y="220">を収集</text>
+<rect x="630" y="150" width="220" height="90" rx="12" fill="#333"/><text x="740" y="190">Multi-scale</text><text x="740" y="220">Voxel Cache</text>
+<rect x="930" y="150" width="220" height="90" rx="12" fill="#333"/><text x="1040" y="190">Reconstruction</text><text x="1040" y="220">Hit → Cache</text>
+</g>
+<g stroke="#ddd" stroke-width="4" fill="none"><path d="M250 195 H330"/><path d="M550 195 H630"/><path d="M850 195 H930"/></g>
+<text x="50" y="330" font-size="23">• cache は default で毎 frame 再構築</text>
+<text x="50" y="375" font-size="23">• first hit + incoming direction を hash</text>
+<text x="50" y="420" font-size="23">• small voxel → large voxel の順に lookup</text>
+<text x="50" y="465" font-size="23">• bottleneck は full PT から reconstruction ray へ移る</text>
+</g></svg>
