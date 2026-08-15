@@ -1,0 +1,11 @@
+{
+  "documentId": "DOC-C29B55EBE666",
+  "sourceUnits": 141,
+  "ranges": [
+    {"pages":"1-7,9,11-26,28-34,36-52,54-60,65-79,81-86,91-95,97-110,120-124,126-134,141","state":"normalized"},
+    {"pages":"10,27,35,53,64,80,90,96,111,119,125,135","state":"merged-with-adjacent"},
+    {"pages":"61-63,87-89,112-118,136-140","state":"visual-preserved"},
+    {"pages":"8","state":"omitted-with-reason","reason":"Video introduction placeholder only; no unique technical text."}
+  ],
+  "unreadable": []
+}
