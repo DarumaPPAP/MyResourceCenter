@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-FD9778E67484",
+  "title": "Physically Based and Unified Volumetric Rendering in Frostbite",
+  "source": {
+    "type": "PDF",
+    "fileName": "Frostbite PB and unified volumetrics.pdf",
+    "driveFileId": "1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB",
+    "sizeBytes": 6934939,
+    "pages": 57,
+    "speakerNotes": "not separately present",
+    "visualReview": "57/57"
+  },
+  "status": "DONE_SOURCE_FAITHFUL",
+  "coverage": {
+    "sourceUnits": 57,
+    "accountedUnits": 57,
+    "coverageStatus": "complete",
+    "preservationStates": {
+      "normalized": 20,
+      "merged-with-adjacent": 3,
+      "visual-preserved": 33,
+      "omitted-with-reason": 1,
+      "unreadable": 0
+    }
+  },
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "CLOSED"
+  },
+  "catalog": {
+    "resourceId": "RES-20260716-009",
+    "aiResourceDatabase": "Synced/read-back verified row 36",
+    "knowledgePortalSourceData": "Synced/read-back verified row 36",
+    "knowledgePortalCatalog": "Synced/read-back verified row 3483"
+  },
+  "outputs": {
+    "markdown": "sources/markdown/Frostbite PB and unified volumetrics__PDF.md",
+    "preservationMap": "reports/source-faithful/legacy-011-frostbite-volumetrics-preservation-map.md",
+    "qa": "reports/source-faithful/legacy-011-frostbite-volumetrics-qa.md"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "documentId":"DOC-FD9778E67484",
+  "role":"supplementary-only",
+  "summary":"Frostbite 2015 volumetric frameworkを、PBR participating-media parameters、Froxel/V-Buffer、tiled light-list reuse、temporal integration、analytic final integration、volumetric shadow maps、particle voxelizationのSource順で再構築。",
+  "interpretationBoundary":"2015 source-era Frostbite design/performance/future claims are preserved as historical source facts and are not generalized to current engines or platforms."
+}

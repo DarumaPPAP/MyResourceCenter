@@ -1,0 +1,24 @@
+{
+  "documentId": "DOC-FD9778E67484",
+  "status": "DONE_SOURCE_FAITHFUL",
+  "sourceUnits": 57,
+  "accountedUnits": 57,
+  "speakerNotesReviewed": "not separately present in source PDF",
+  "visualReview": "57/57",
+  "closedGates": [
+    "SRC",
+    "MAP",
+    "TXT",
+    "VIS",
+    "NOTE",
+    "REP",
+    "QA",
+    "CAT"
+  ],
+  "catalogResourceId": "RES-20260716-009",
+  "catalogSync": {
+    "aiResourceDatabase": "verified row 36",
+    "knowledgePortalSourceData": "verified row 36",
+    "knowledgePortalCatalog": "verified row 3483"
+  }
+}
