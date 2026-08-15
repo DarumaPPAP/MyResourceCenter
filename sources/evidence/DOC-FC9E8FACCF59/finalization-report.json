@@ -1,0 +1,18 @@
+{
+  "documentId": "DOC-FC9E8FACCF59",
+  "status": "DONE_SOURCE_FAITHFUL",
+  "sourceUnits": 14,
+  "accountedUnits": 14,
+  "speakerNotesReviewed": true,
+  "closedGates": ["SRC", "MAP", "TXT", "VIS", "NOTE", "REP", "QA", "CAT"],
+  "catalogResourceId": "RES-20260816-004",
+  "catalogSync": {
+    "aiResourceDatabase": "verified",
+    "knowledgePortal": "verified"
+  },
+  "next": {
+    "legacyIndex": 5,
+    "title": "Neural Light Grid — ProductionでMLから実用的なLightingを引き出すまで",
+    "driveFileId": "1nMUHUxJDiHzFET5cQwUanW4652DuL9zU"
+  }
+}
