@@ -1,0 +1,29 @@
+{
+  "documentId": "DOC-FC9E8FACCF59",
+  "representations": [
+    {
+      "sourceUnits":[4],
+      "role":"source-reconstructed",
+      "path":"sources/markdown/images/caldera__statistics_reconstructed_ja.svg",
+      "purpose":"Preserve the eight source statistics as a readable visual while retaining the same numbers in Markdown table form."
+    },
+    {
+      "sourceUnits":[8],
+      "role":"source-reconstructed",
+      "path":"sources/markdown/images/caldera__conversion_reconstructed_ja.svg",
+      "purpose":"Preserve the Game→USD→Graphic Stack flow and explicitly retain the slide-vs-notes timing discrepancy."
+    },
+    {
+      "sourceUnits":[9],
+      "role":"source-reconstructed",
+      "path":"sources/markdown/images/caldera__player_data_reconstructed_ja.svg",
+      "purpose":"Preserve the player-data fields and the 4-million-frame Speaker Notes fact."
+    },
+    {
+      "sourceUnits":[14],
+      "role":"source-original-semantics",
+      "path":"sources/markdown/Advances_2024_Caldera_Atvi_new_template.md#13-appendixslides-1314",
+      "purpose":"The code screenshot is represented as source-ordered prose and a semantically transcribed USDA excerpt rather than being treated as decorative imagery."
+    }
+  ]
+}
