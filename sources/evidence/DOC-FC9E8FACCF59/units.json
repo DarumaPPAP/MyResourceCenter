@@ -1,0 +1,20 @@
+{
+  "documentId": "DOC-FC9E8FACCF59",
+  "unitType": "slide",
+  "units": [
+    {"unit":1,"topic":"Title / session context","state":"normalized"},
+    {"unit":2,"topic":"Agenda","state":"normalized"},
+    {"unit":3,"topic":"Caldera / OpenUSD motivation","state":"normalized"},
+    {"unit":4,"topic":"Dataset statistics","state":"visual-preserved"},
+    {"unit":5,"topic":"Demo / usdview / Omniverse","state":"visual-preserved"},
+    {"unit":6,"topic":"Access repositories","state":"normalized"},
+    {"unit":7,"topic":"Game data vs USD data","state":"merged-with-adjacent"},
+    {"unit":8,"topic":"In-game USD translation","state":"merged-with-adjacent"},
+    {"unit":9,"topic":"Player Data","state":"visual-preserved"},
+    {"unit":10,"topic":"Research / access","state":"normalized"},
+    {"unit":11,"topic":"Thank You / Questions","state":"normalized"},
+    {"unit":12,"topic":"Duplicate Caldera link QR","state":"omitted-with-reason","reason":"Duplicate access URL already retained on slides 6 and 10; no unique technical content."},
+    {"unit":13,"topic":"Appendix divider","state":"merged-with-adjacent"},
+    {"unit":14,"topic":"Referencing / Payloads / Camera","state":"visual-preserved"}
+  ]
+}
