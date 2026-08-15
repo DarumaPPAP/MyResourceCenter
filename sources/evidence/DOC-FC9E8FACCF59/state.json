@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-FC9E8FACCF59",
+  "title": "Caldera — Call of Duty: Warzone OpenUSD データセット",
+  "source": {
+    "type": "PPTX",
+    "fileName": "Advances_2024_Caldera_Atvi_new_template.pptx",
+    "driveFileId": "1jiChGgro-bgeh398mF5V-vRUIheKanZP",
+    "slides": 14,
+    "speakerNotesReviewed": true
+  },
+  "status": "READY_FOR_CAT",
+  "coverage": {
+    "sourceUnits": 14,
+    "accountedUnits": 14,
+    "coverageStatus": "complete",
+    "preservationStates": {
+      "normalized": 6,
+      "merged-with-adjacent": 3,
+      "visual-preserved": 4,
+      "omitted-with-reason": 1,
+      "unreadable": 0
+    }
+  },
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "PENDING"
+  },
+  "outputs": {
+    "markdown": "sources/markdown/Advances_2024_Caldera_Atvi_new_template.md",
+    "preservationMap": "reports/source-faithful/legacy-004-caldera-preservation-map.md",
+    "qa": "reports/source-faithful/legacy-004-caldera-qa.md"
+  }
+}
