@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **6 / 82**  
-> Pending: **76 / 82**  
-> Current processing point: **Legacy #007 — Smolder — Real-Time Volumetric Effect Rendering in Glacier and *007 First Light***
+> Source-faithful completion: **7 / 82**  
+> Pending: **75 / 82**  
+> Current processing point: **Legacy #008 — Shipping Dynamic GI — Frostbite GIBS（Global Illumination Based on Surfels）**
 
 ## Reset policy
 
@@ -148,13 +148,66 @@
 - Slides 159–178のSparse OIT prototypeを同一資料の一部として保持。fixed sample budget / hash packing / pass sequence / **2.00 ms at 0.25× camera screen resolution**を保持。
 - Source conclusionは条件付きのまま保持し、VBufferを全hardwareで常に高速とはしていない。
 
+### Legacy #007 — Smolder — Real-Time Volumetric Effect Rendering in Glacier and *007 First Light*
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `AlexanderMueller_Smolder_Siggraph26.pptx`
+- Google Drive ID: `14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe`
+- Original size: **271,391,736 bytes**
+- Document ID: `DOC-B169DDB37E0D`
+- Source Units: **107 slides**
+- Visual review: **107 / 107**
+- Speaker Notes: **107 / 107 reviewed**
+- Canonical Markdown: `sources/markdown/AlexanderMueller_Smolder_Siggraph26.md`
+- Evidence: `sources/evidence/DOC-B169DDB37E0D/`
+- Preservation Map: `reports/source-faithful/legacy-007-smolder-preservation-map.md`
+- QA: `reports/source-faithful/legacy-007-smolder-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/smolder__raymarch_requirements_reconstructed_ja.svg`
+  - `sources/markdown/images/smolder__attempts_reconstructed_ja.svg`
+  - `sources/markdown/images/smolder__runtime_format_reconstructed_ja.svg`
+  - `sources/markdown/images/smolder__segments_reconstructed_ja.svg`
+  - `sources/markdown/images/smolder__integration_pipeline_reconstructed_ja.svg`
+  - `sources/markdown/images/smolder__adaptive_performance_reconstructed_ja.svg`
+  - `sources/markdown/images/smolder__performance_reconstructed_ja.svg`
+- Catalog Resource: `RES-20260816-007`
+- AIResourceDatabase: **Synced / read-back verified**
+- KnowledgePortal SourceData: **Synced / read-back verified**
+- KnowledgePortal Catalog: **Synced / read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #007 preservation totals
+
+- normalized: **28**
+- merged-with-adjacent: **6**
+- visual-preserved: **72**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **107 / 107**
+
+## Legacy #007 fidelity notes
+
+- Artist workflow / first-class volumetric goalから開始し、high-end/low-endで別contentをauthoringしない要件を保持。
+- Full-lighting条件を保持: **150–200 local lights**、3-level **64×64×16 DDGI probes**、sun shadow ranges 25 m / 200 m / global up to 4 km × 4 km。
+- MBOIT baselineと**224 bits/pixel** representation、16-bit momentsを試してrejectした経緯を保持。
+- Attempt 1 `Volumetric Particles`を失敗案として完全に残し、software rasterization / mip flattening / complexity / shadow cost / quality / authoringの問題を保持。
+- Early Smolder prototype timingとshipping performanceを混同していない。
+- Custom runtime format: logical **4×4×4** bricks、16-bit indirection、**65,535 bricks/frame** limit、shipping density **4 bits/voxel**、5×5×5 stored-border detailを保持。
+- Overlap segments、CuteSort、Wave64/Wave32 cooperative GI、clustered lighting、shadow culling、async-compute setupを保持。
+- OIT/fog integrationはideal unified modelとshipping-oriented pragmatic pathを分離。every-step OIT resolveの**~20% sample cost**とslide 105の`full integration` future boundaryを保持。
+- Quarter-resolution rendering失敗を保持し、Adaptive Sampling Groupsへ移る理由を保持。heavy smoke caseのsavingは**最大~50%**。
+- Half-resolution resource mipsによるanimation memory **~80–85% reduction**とlow-end PC **6 GB VRAM** targetを保持。
+- PS5-equivalent-settingsでのslides 101–103 performance tablesを全列保持し、async shadow cost excluded条件を保持。
+- Shipping resultsは**450+ volumes**、Series S / Steam Deck / GTX1660 / RX5700等を保持。Speaker NotesがSwitch 2 shippingを主張していない境界を保持。
+- Slide 105のmissing/future listを削除せず、real-time fluid simulation、near rendering、frame streaming、full OIT/fog integration等を未実装のまま保持。
+
 ## Progress
 
 - Total documents: **82**
-- Completed: **6**
-- Pending: **76**
-- Closed Gate Units: **48 / 656**
-- Legacy: **6 / 28**
+- Completed: **7**
+- Pending: **75**
+- Closed Gate Units: **56 / 656**
+- Legacy: **7 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -163,16 +216,16 @@
 |---|---|---|---|---:|---|
 | L01 | Legacy | 001-003 | DONE | 3/3 | — |
 | L02 | Legacy | 004-006 | DONE | 3/3 | — |
-| L03 | Legacy | 007-009 | ACTIVE | 0/3 | #007 Smolder |
+| L03 | Legacy | 007-009 | ACTIVE | 1/3 | #008 Shipping Dynamic GI |
 | L04-L10 | Legacy | 010-028 | TODO | 0 | after L03 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #007
+## Next Primary Source — Legacy #008
 
-**Smolder — Real-Time Volumetric Effect Rendering in Glacier and *007 First Light***
+**Shipping Dynamic GI — Frostbite GIBS（Global Illumination Based on Surfels）**
 
-- Original: `AlexanderMueller_Smolder_Siggraph26.pptx`
-- Google Drive ID: `14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe`
+- Original: `Apers_Advances-s2024_Shipping-Dynamic-GI.pdf`
+- Google Drive ID: `1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk`
 - Next gate: **SRC**
 
 ## Completion gates
