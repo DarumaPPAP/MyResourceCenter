@@ -1,0 +1,18 @@
+{
+  "documentId":"DOC-5298706AD10C",
+  "role":"supplementary-only",
+  "summary":"Visibility Bufferでgeometry visibilityとmaterial/lighting rateを分離し、quad/helper-lane cost、portable Primitive ID、analytic derivatives、edge-aware sparse reconstruction、performance crossover、sparse OIT prototypeまでsource順に再構築。",
+  "navigation":[
+    {"topic":"Perceptual VRS motivation","sourceUnits":[5,6,7,8,9,10,11],"key":"preserve strong geometry edges, reduce interior shading rate"},
+    {"topic":"Quad utilization","sourceUnits":[14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37],"key":"large ~1x / ~10px ~2x / 1px 4x"},
+    {"topic":"Primitive ID","sourceUnits":[54,55,56,57,58,61,64,65,66,67,68,69,70,71,72,77,78,92,93,94,95,96,97],"key":"Leading Vertex + 64/64 clusters + packed representation"},
+    {"topic":"Derivatives / reconstruction","sourceUnits":[103,104,105,106,107,108,109,110,111,112,113,114,118,119,120,122,123,130,131,137],"key":"analytic derivatives + edge bitmasks + four-region search"},
+    {"topic":"Performance","sourceUnits":[138,139,140,141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158],"key":"3070 1080p: Forward 2.47 / Deferred 1.94 / VBuffer 1x 1.67 / 4x 1.35 ms"},
+    {"topic":"Sparse OIT","sourceUnits":[159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178],"key":"bounded sample budget + hash-aware reconstruction + 2.00 ms prototype"}
+  ],
+  "sourceAuthoredDiscrepancies":[
+    {"sourceUnits":[26],"slideBody":"thin-diagonal example 3.1x","speakerNotes":"3.2x overdraw","handling":"preserve both; do not reconcile"},
+    {"sourceUnits":[148,153],"slide148":"lighting 0.84 ms","slide153":"0.70 ms adjusted because NSIGHT showed a gap","handling":"preserve both"}
+  ],
+  "interpretationBoundary":"Navigation only; speaker opinion/prototype claims are not promoted to general facts."
+}

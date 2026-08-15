@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **5 / 82**  
-> Pending: **77 / 82**  
-> Current processing point: **Legacy #006 — Variable Rate Shading with Visibility Buffer Rendering**
+> Source-faithful completion: **6 / 82**  
+> Pending: **76 / 82**  
+> Current processing point: **Legacy #007 — Smolder — Real-Time Volumetric Effect Rendering in Glacier and *007 First Light***
 
 ## Reset policy
 
@@ -100,13 +100,61 @@
 - Production-like resampled runtime preserved: **0.22 ms PS4 Pro / 0.08 ms PS5 / 0.06 ms RTX 3090**.
 - Product Field alternative and its non-adoption are retained; the source continues with the MLP representation because the shipping resample-path saving is too small to justify migration.
 
+### Legacy #006 — Variable Rate Shading with Visibility Buffer Rendering
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx`
+- Google Drive ID: `1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37`
+- Document ID: `DOC-5298706AD10C`
+- Source Units: **185 slides**
+- Visual review: **185 / 185**
+- Speaker Notes: **185 / 185 reviewed**
+- Canonical Markdown: `sources/markdown/Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.md`
+- Evidence: `sources/evidence/DOC-5298706AD10C/`
+- Preservation Map: `reports/source-faithful/legacy-006-visibility-vrs-preservation-map.md`
+- QA: `reports/source-faithful/legacy-006-visibility-vrs-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/visibility_vrs__pipeline_reconstructed_ja.svg`
+  - `sources/markdown/images/visibility_vrs__quad_utilization_reconstructed_ja.svg`
+  - `sources/markdown/images/visibility_vrs__leading_vertex_reconstructed_ja.svg`
+  - `sources/markdown/images/visibility_vrs__performance_reconstructed_ja.svg`
+  - `sources/markdown/images/visibility_vrs__sparse_oit_reconstructed_ja.svg`
+- Catalog Resource: `RES-20260816-006`
+- AIResourceDatabase: **Synced / read-back verified**
+- KnowledgePortal SourceData: **Synced / read-back verified**
+- KnowledgePortal Catalog: **Synced / read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #006 preservation totals
+
+- normalized: **27**
+- merged-with-adjacent: **51**
+- visual-preserved: **106**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **185 / 185**
+
+## Legacy #006 fidelity notes
+
+- Quad-utilization mental model retained: large ~1x / ~10-pixel ~2x / 1-pixel 4x.
+- Source-authored discrepancy retained: slide 26 = **3.1x**, Speaker Notes = **3.2x**.
+- Hardware 2×2 VRSがtiny triangleのhelper-lane costを解消しない点と、software VRSの0.25x targetを保持。
+- Leading Vertex algorithm、64-tri/64-vert clusters、6-bit local-index packing、MeshOptimizer integrationを保持。
+- Analytic barycentric/attribute derivativesと`SampleGrad` pathを保持。Slide 106 code imageでsource自体が見切れているsignature textは補完していない。
+- Synthetic testsのlarge/tiny/tiny+VRS tablesを保持。
+- GeForce 3070 / 1080p / DX12 totals: **Forward 2.47 / Deferred 1.94 / VBuffer 1x 1.67 / 2x 1.44 / 4x 1.35 / variable 1.47 ms**。
+- Source-authored discrepancy retained: slide 148 lighting **0.84 ms** vs slide 153 NSIGHT-adjusted **0.70 ms**。
+- Fully-variable samplingのTAA/light-change ghosting caveatを保持し、sourceが1x/2x/4x fixed patternsをreliableとする点も保持。
+- Slides 159–178のSparse OIT prototypeを同一資料の一部として保持。fixed sample budget / hash packing / pass sequence / **2.00 ms at 0.25× camera screen resolution**を保持。
+- Source conclusionは条件付きのまま保持し、VBufferを全hardwareで常に高速とはしていない。
+
 ## Progress
 
 - Total documents: **82**
-- Completed: **5**
-- Pending: **77**
-- Closed Gate Units: **40 / 656**
-- Legacy: **5 / 28**
+- Completed: **6**
+- Pending: **76**
+- Closed Gate Units: **48 / 656**
+- Legacy: **6 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -114,16 +162,17 @@
 | Batch | Collection | Range | Status | Done | Next |
 |---|---|---|---|---:|---|
 | L01 | Legacy | 001-003 | DONE | 3/3 | — |
-| L02 | Legacy | 004-006 | ACTIVE | 2/3 | #006 Visibility VRS |
-| L03-L10 | Legacy | 007-028 | TODO | 0 | after L02 |
+| L02 | Legacy | 004-006 | DONE | 3/3 | — |
+| L03 | Legacy | 007-009 | ACTIVE | 0/3 | #007 Smolder |
+| L04-L10 | Legacy | 010-028 | TODO | 0 | after L03 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #006
+## Next Primary Source — Legacy #007
 
-**Variable Rate Shading with Visibility Buffer Rendering**
+**Smolder — Real-Time Volumetric Effect Rendering in Glacier and *007 First Light***
 
-- Original: `Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx`
-- Google Drive ID: `1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37`
+- Original: `AlexanderMueller_Smolder_Siggraph26.pptx`
+- Google Drive ID: `14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe`
 - Next gate: **SRC**
 
 ## Completion gates
