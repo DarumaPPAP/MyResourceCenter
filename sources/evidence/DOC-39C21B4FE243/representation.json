@@ -1,0 +1,35 @@
+{
+  "documentId": "DOC-39C21B4FE243",
+  "representations": [
+    {
+      "sourceUnits": [21,22,29,30,35,38,40,41,42,43,44,45,47,48],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/neural_lightgrid__pivot_reconstructed_ja.svg",
+      "purpose": "Preserve the source-authored progression from high-frequency neural reconstruction failures to the Light Grid / weighting-function pivot, including the key production-cost reasons."
+    },
+    {
+      "sourceUnits": [47,49,50,51,55,56,57,60,61,62,63,64,65,66],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/neural_lightgrid__weighting_reconstructed_ja.svg",
+      "purpose": "Preserve the weighting-function generation, visibility support, probe-lighting integration, 3→8→8→1 runtime MLP and generator-network compression flow."
+    },
+    {
+      "sourceUnits": [79,80,81,88],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/neural_lightgrid__performance_reconstructed_ja.svg",
+      "purpose": "Preserve the most decision-relevant bake throughput, memory and runtime numbers while retaining the full source tables in Markdown."
+    },
+    {
+      "sourceUnits": [47],
+      "role": "source-original-semantics",
+      "path": "sources/markdown/Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.md#53-irradiance-volumeを最適化問題として定式化",
+      "purpose": "The source equation is semantically transcribed into Math/LaTeX rather than treated as a decorative image."
+    },
+    {
+      "sourceUnits": [23,26,27,28,33,36,37,44,46,52,53,54,58,68,69,70,71,72,73,74,75,76,77,78,83,84,86,87,89,91],
+      "role": "source-original-semantics",
+      "path": "sources/markdown/Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.md",
+      "purpose": "Visual comparisons and screenshots were visually reviewed; their technical semantics, comparison intent, memory labels and speaker-described artifacts are retained in source order without copying the original copyrighted screenshots."
+    }
+  ]
+}
