@@ -1,0 +1,14 @@
+{
+  "documentId": "DOC-50BDA8FCAB35",
+  "role": "supplementary-only",
+  "summary": "Frostbiteのshader authoring課題を、HLSL at scaleと旧C++ code generationから始め、Spire/TFX、Serac component/technique、DAG/domain、DXC AST、component replacement、extern、automatic interpolation、node graph連携、production評価、Bonus cullingまでSource順に再構築。",
+  "navigation": [
+    {"topic":"Motivation","sourceUnits":[3,4,5,6,7,8,9,10,11,12,13],"key":"diverse AAA requirements plus HLSL/C++ generation software-engineering problems"},
+    {"topic":"Language model","sourceUnits":[14,15,16,17,18,19,20,21,22,23,24,25,26,27,28],"key":"Spire/TFX -> components/techniques -> DAG/domains -> DXC AST"},
+    {"topic":"Extensibility","sourceUnits":[29,30,31,32,33,34,35,36,37,38,39],"key":"component replacement + extern domains + automatic interpolation"},
+    {"topic":"Node graph","sourceUnits":[40,41,42,43,44],"key":"Serac functions become graph nodes; graphs implement Serac interfaces"},
+    {"topic":"Production lessons","sourceUnits":[46,47,48,49,50],"key":"shipping status, benefits, limitations, future work and Frostbite-specific boundary"},
+    {"topic":"Bonus internals","sourceUnits":[54,55,56],"key":"fake virtual self-call limitation, culling and AST usage analysis"}
+  ],
+  "interpretationBoundary": "Source-era Frostbite status and claims are preserved as stated; no current EA/Frostbite implementation status or generalized shader-language superiority claim is added."
+}

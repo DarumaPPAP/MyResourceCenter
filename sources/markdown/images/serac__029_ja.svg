@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+<rect width="1200" height="675" fill="#111318"/>
+<text x="60" y="70" fill="#ffffff" font-size="34" font-family="sans-serif" font-weight="700">Serac Component Replacement</text>
+<text x="60" y="110" fill="#aeb8c7" font-size="18" font-family="sans-serif">Source slides 29–33 — interface参照をshader permutationごとに具体componentへ置換</text>
+<rect x="70" y="200" rx="14" width="280" height="150" fill="#1d2530" stroke="#6fd3ff" stroke-width="3"/>
+<text x="105" y="245" fill="#6fd3ff" font-size="26" font-family="monospace">interface IPosition</text>
+<text x="115" y="295" fill="#ffffff" font-size="22" font-family="monospace">float3 position();</text>
+<rect x="470" y="150" rx="14" width="280" height="110" fill="#202b23" stroke="#7ee787" stroke-width="3"/>
+<text x="510" y="205" fill="#7ee787" font-size="24" font-family="sans-serif">MeshPosition</text>
+<rect x="470" y="285" rx="14" width="280" height="110" fill="#202b23" stroke="#7ee787" stroke-width="3"/>
+<text x="505" y="340" fill="#7ee787" font-size="24" font-family="sans-serif">TerrainPosition</text>
+<rect x="470" y="420" rx="14" width="280" height="110" fill="#202b23" stroke="#7ee787" stroke-width="3"/>
+<text x="500" y="475" fill="#7ee787" font-size="24" font-family="sans-serif">ParticlePosition</text>
+<line x1="350" y1="275" x2="470" y2="205" stroke="#f2cc60" stroke-width="4"/>
+<line x1="350" y1="275" x2="470" y2="340" stroke="#f2cc60" stroke-width="4"/>
+<line x1="350" y1="275" x2="470" y2="475" stroke="#f2cc60" stroke-width="4"/>
+<rect x="860" y="240" rx="14" width="270" height="160" fill="#2a1f31" stroke="#d2a8ff" stroke-width="3"/>
+<text x="900" y="285" fill="#d2a8ff" font-size="25" font-family="sans-serif">PositionUser</text>
+<text x="900" y="330" fill="#ffffff" font-size="20" font-family="monospace">IPosition p;</text>
+<text x="900" y="365" fill="#ffffff" font-size="18" font-family="monospace">p.position()</text>
+<line x1="750" y1="205" x2="860" y2="285" stroke="#f2cc60" stroke-width="4"/>
+<line x1="750" y1="340" x2="860" y2="320" stroke="#f2cc60" stroke-width="4"/>
+<line x1="750" y1="475" x2="860" y2="355" stroke="#f2cc60" stroke-width="4"/>
+<text x="70" y="600" fill="#ffffff" font-size="20" font-family="sans-serif">生成HLSLでは IPosition 参照そのものを選択された実装型へ差し替える。sourceは1 shader permutationにつき1実装という制約も明示。</text>
+</svg>

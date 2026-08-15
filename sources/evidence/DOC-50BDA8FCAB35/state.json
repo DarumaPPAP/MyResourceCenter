@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-50BDA8FCAB35",
+  "title": "FrostbiteにおけるSeracによる柔軟で拡張可能なShader Authoring",
+  "source": {
+    "type": "PPTX",
+    "fileName": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx",
+    "driveFileId": "1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm",
+    "fileSizeBytes": 80261554,
+    "slides": 56,
+    "speakerNotes": "51/56 substantive; title/outline/conclusions divider/questions/bonus divider have no substantive notes",
+    "visualReview": "56/56"
+  },
+  "status": "DONE_SOURCE_FAITHFUL",
+  "coverage": {
+    "sourceUnits": 56,
+    "accountedUnits": 56,
+    "coverageStatus": "complete",
+    "preservationStates": {
+      "normalized": 24,
+      "merged-with-adjacent": 15,
+      "visual-preserved": 16,
+      "omitted-with-reason": 1,
+      "unreadable": 0
+    }
+  },
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "CLOSED"
+  },
+  "catalog": {
+    "resourceId": "RES-20260816-010",
+    "aiResourceDatabase": "Synced/read-back verified row 92",
+    "knowledgePortalSourceData": "Synced/read-back verified row 92",
+    "knowledgePortalCatalog": "Synced/read-back verified row 3482"
+  },
+  "outputs": {
+    "markdown": "sources/markdown/Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.md",
+    "preservationMap": "reports/source-faithful/legacy-010-serac-preservation-map.md",
+    "qa": "reports/source-faithful/legacy-010-serac-qa.md"
+  }
+}
