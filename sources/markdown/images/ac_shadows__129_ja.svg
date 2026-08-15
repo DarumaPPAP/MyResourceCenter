@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#0f172a"/>
+<text x="80" y="90" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="42" font-weight="700">AC Shadows - GPU Timings</text>
+<text x="80" y="135" fill="#94a3b8" font-family="Arial, sans-serif" font-size="24">Source reconstruction: performance slides/pages 129-131</text>
+<rect x="80" y="210" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="255" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Probe update (No-Async total)</text>
+<text x="125" y="295" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">PS5 1.24 ms / PS5 Pro 0.66 ms / XSX 0.92 ms / XSS 1.12 ms / RTX 4070 0.97 ms</text>
+<text x="125" y="327" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Console quality mode: 1024 probes except XSS 512; RTX 4070 512.</text>
+<rect x="80" y="380" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="425" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Diffuse GI (quarter resolution)</text>
+<text x="125" y="465" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">PS5 7.12 ms / PS5 Pro 3.25 ms / XSX 4.98 ms / XSS 5.22 ms / RTX 4070 2.65 ms</text>
+<text x="125" y="497" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Lighting is the largest listed stage on consoles.</text>
+<rect x="80" y="550" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="595" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Specular GI (half resolution)</text>
+<text x="125" y="635" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">PS5 Pro 3.77 ms / RTX 4070 3.22 ms</text>
+<text x="125" y="667" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Specular RT available on PS5 Pro quality mode and PC in the source configuration.</text>
+<text x="80" y="850" fill="#64748b" font-family="Arial, sans-serif" font-size="20">Source profiling: internal 1440p except Xbox Series S diffuse test at 900p.</text></svg>
