@@ -1,0 +1,11 @@
+{
+  "documentId":"DOC-5298706AD10C",
+  "representations":[
+    {"sourceUnits":[5,6,7,8,9,10,11,39,42,45,48],"role":"source-reconstructed","path":"sources/markdown/images/visibility_vrs__pipeline_reconstructed_ja.svg","purpose":"Geometry-rate vs shading-rate separation and Forward→Deferred→VBuffer progression."},
+    {"sourceUnits":[16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37],"role":"source-reconstructed","path":"sources/markdown/images/visibility_vrs__quad_utilization_reconstructed_ja.svg","purpose":"Helper-lane / triangle-size dependence and Regular vs Hardware VRS vs desired software rate."},
+    {"sourceUnits":[61,62,63,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97],"role":"source-reconstructed","path":"sources/markdown/images/visibility_vrs__leading_vertex_reconstructed_ja.svg","purpose":"Provoking-vertex assignment, greedy+DFS rotation and packed-cluster consequences."},
+    {"sourceUnits":[139,140,141,142,143,144,145,146,147,148,149,150,151,152,153],"role":"source-reconstructed","path":"sources/markdown/images/visibility_vrs__performance_reconstructed_ja.svg","purpose":"GeForce 3070/1080p comparison totals while full tables remain in Markdown."},
+    {"sourceUnits":[159,160,161,162,163,164,165,166,167,168,169,170,171,172,173,174,175,176,177,178],"role":"source-reconstructed","path":"sources/markdown/images/visibility_vrs__sparse_oit_reconstructed_ja.svg","purpose":"Fixed-budget sparse OIT, hash-aware reconstruction, pass sequence and prototype constraints."},
+    {"sourceUnits":[106],"role":"source-original-semantics","path":"sources/markdown/Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.md#7-analytic-derivatives","purpose":"Embedded code image visually reviewed; visible structure/algorithm retained; source-clipped signature text is not invented."}
+  ]
+}

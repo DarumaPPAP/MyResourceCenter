@@ -1,0 +1,9 @@
+{
+  "documentId":"DOC-5298706AD10C",
+  "unitType":"slide",
+  "accounting":"Inclusive contiguous ranges; every slide 1–185 appears exactly once.",
+  "ranges":[
+    [1,5,"normalized"],[6,6,"visual-preserved"],[7,9,"merged-with-adjacent"],[10,11,"visual-preserved"],[12,17,"normalized"],[18,18,"visual-preserved"],[19,20,"merged-with-adjacent"],[21,27,"visual-preserved"],[28,28,"normalized"],[29,29,"visual-preserved"],[30,32,"merged-with-adjacent"],[33,37,"visual-preserved"],[38,38,"normalized"],[39,39,"visual-preserved"],[40,41,"merged-with-adjacent"],[42,42,"visual-preserved"],[43,44,"merged-with-adjacent"],[45,45,"visual-preserved"],[46,47,"merged-with-adjacent"],[48,53,"visual-preserved"],[54,54,"normalized"],[55,58,"visual-preserved"],[59,60,"merged-with-adjacent"],[61,61,"visual-preserved"],[62,63,"merged-with-adjacent"],[64,73,"visual-preserved"],[74,76,"merged-with-adjacent"],[77,82,"visual-preserved"],[83,91,"merged-with-adjacent"],[92,97,"visual-preserved"],[98,98,"normalized"],[99,102,"visual-preserved"],[103,103,"normalized"],[104,112,"visual-preserved"],[113,113,"normalized"],[114,114,"visual-preserved"],[115,117,"merged-with-adjacent"],[118,120,"visual-preserved"],[121,121,"merged-with-adjacent"],[122,125,"visual-preserved"],[126,129,"merged-with-adjacent"],[130,132,"visual-preserved"],[133,136,"merged-with-adjacent"],[137,137,"visual-preserved"],[138,138,"normalized"],[139,153,"visual-preserved"],[154,155,"normalized"],[156,158,"merged-with-adjacent"],[159,160,"normalized"],[161,162,"visual-preserved"],[163,167,"merged-with-adjacent"],[168,178,"visual-preserved"],[179,179,"normalized"],[180,180,"merged-with-adjacent"],[181,184,"normalized"],[185,185,"omitted-with-reason"]
+  ],
+  "omissionReason":{"185":"Q&A title only; no unique technical content. Contact/Q&A context retained on slide 184."}
+}

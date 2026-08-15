@@ -1,0 +1,11 @@
+{
+  "documentId":"DOC-5298706AD10C",
+  "status":"READY_FOR_CAT",
+  "sourceUnits":185,
+  "accountedUnits":185,
+  "speakerNotesReviewed":true,
+  "visualReview":"185/185",
+  "closedGates":["SRC","MAP","TXT","VIS","NOTE","REP","QA"],
+  "pendingGate":"CAT",
+  "next":{"legacyIndex":7,"title":"Smolder — Real-Time Volumetric Effect Rendering in Glacier and *007 First Light*","driveFileId":"14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe"}
+}
