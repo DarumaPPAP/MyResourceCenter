@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **11 / 82**  
-> Pending: **71 / 82**  
-> Current processing point: **Legacy #012 — Physically-Based & Unified Volumetric Rendering in Frostbite (PPTX)**
+> Source-faithful completion: **12 / 82**  
+> Pending: **70 / 82**  
+> Current processing point: **Legacy #013 — Speeding up Path Tracing via ORCA**
 
 ## Reset policy
 
@@ -394,14 +394,61 @@
 - Bonus slidesを削除せず、particle extinction `1.0f → 2048u`、`InterlockedAdd`、UINT→Float16変換、trilinear/default・sphere/high quality、extinction-conservative normalizationまで保持。
 - 2015年のproduction/future claimを現在のFrostbiteへ一般化せず、Source-era factとして境界を維持。
 
+### Legacy #012 — Physically-Based & Unified Volumetric Rendering in Frostbite（PPTX / Speaker Notes版）
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `Frostbite PB and unified volumetrics.pptx`
+- Google Drive ID: `1OkbS7E0wkly1drrra9afwBK1Zco8bT_k`
+- Original size: **161,581,047 bytes**
+- Document ID: `DOC-A8BE92FD5EEA`
+- Source Units: **57 PPTX slides**
+- Visual review: **57 / 57**
+- Speaker Notes: **57 / 57 checked; 52 substantive**
+- Canonical Markdown: `sources/markdown/Frostbite PB and unified volumetrics__PPTX.md`
+- Evidence: `sources/evidence/DOC-A8BE92FD5EEA/`
+- Preservation Map: `reports/source-faithful/legacy-012-frostbite-volumetrics-pptx-preservation-map.md`
+- QA: `reports/source-faithful/legacy-012-frostbite-volumetrics-pptx-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/frostbite_vol_pptx__012_ja.svg`
+  - `sources/markdown/images/frostbite_vol_pptx__023_ja.svg`
+  - `sources/markdown/images/frostbite_vol_pptx__029_ja.svg`
+  - `sources/markdown/images/frostbite_vol_pptx__036_ja.svg`
+- Catalog Resource: `RES-20260816-012`
+- AIResourceDatabase Resources: **Synced / row 93 read-back verified**
+- KnowledgePortal SourceData: **Synced / row 93 read-back verified**
+- KnowledgePortal Catalog: **Synced / row 3484 read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #012 preservation totals
+
+- normalized: **27**
+- merged-with-adjacent: **3**
+- visual-preserved: **26**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **57 / 57**
+
+## Legacy #012 fidelity notes
+
+- PDF版と同じ57-slide sequenceだが、PPTX固有のSpeaker Notesを独立Source情報として保持し、**52 / 57 slides**にある実質的Notesを本文へ統合。
+- Froxel default **8×8 / 64 slices**、既存light tiles **16×16**とlight-list cullingを再利用する設計理由を保持。
+- Slide 12 Notesのmemory目安 **720p 160×90×64 ≈7 MB / 1080p 240×135×64 ≈15 MB per RGBA16F texture**をNotes由来として保持。
+- V-Buffer **RGBA16F ×2**、single-lobe HG、wavelength-independent extinctionというSource-era制約を保持。
+- Extinctionをtransmittanceではなく保持する理由を、linear accumulation / temporal integration / final analytic integrationの観点からNotesどおり保持。
+- TemporalはHalton jitter、同期jitter、history reprojection、**5% current blend**を保持し、moving/intersecting volumeのdeep-compositing問題とmoving-light trailを未解決として残す。
+- Slide 28の`Wrong`を消さず、Slide 29の `∫₀ᴰ exp(-σt x) S dx = (S - S exp(-σt D))/σt` への修正理由を保持。
+- PS4 / 900p / 64 slicesのSource表 **2.95 ms (8×8) / 0.83 ms (16×16)** と8×8 breakdownを保持。
+- VSMは3-level clip-map、world-space snapping、atlas binding、Bonusの32³/48³ debugとAmanatides & Woo traversalまで保持。
+- Particle voxelizationは`1.0f → 2048u`、`InterlockedAdd`、UINT→Float16、extinction-conservative normalizationまで保持。
+- 2015年当時のperformance / production / future claimを現在のengineへ一般化していない。
 
 ## Progress
 
 - Total documents: **82**
-- Completed: **11**
-- Pending: **71**
-- Closed Gate Units: **88 / 656**
-- Legacy: **11 / 28**
+- Completed: **12**
+- Pending: **70**
+- Closed Gate Units: **96 / 656**
+- Legacy: **12 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -411,16 +458,17 @@
 | L01 | Legacy | 001-003 | DONE | 3/3 | — |
 | L02 | Legacy | 004-006 | DONE | 3/3 | — |
 | L03 | Legacy | 007-009 | DONE | 3/3 | — |
-| L04 | Legacy | 010-012 | ACTIVE | 2/3 | #012 Frostbite unified volumetrics PPTX |
-| L05-L10 | Legacy | 013-028 | TODO | 0 | after L04 |
+| L04 | Legacy | 010-012 | DONE | 3/3 | — |
+| L05 | Legacy | 013-015 | ACTIVE | 0/3 | #013 ORCA |
+| L06-L10 | Legacy | 016-028 | TODO | 0 | after L05 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #012
+## Next Primary Source — Legacy #013
 
-**Physically-Based & Unified Volumetric Rendering in Frostbite (PPTX)**
+**Speeding up Path Tracing via ORCA**
 
-- Original: `Frostbite PB and unified volumetrics.pptx`
-- Google Drive ID: `1OkbS7E0wkly1drrra9afwBK1Zco8bT_k`
+- Original: `ORCA Siggraph r3.4_ Advances.pptx`
+- Google Drive ID: `1olyBBMv7ioCNT0VayTXI48rbunSXM1jx`
 - Next gate: **SRC**
 
 ## Completion gates

@@ -3,8 +3,8 @@
   "resetAt": "2026-08-15T23:50:00+09:00",
   "mode": "source-faithful",
   "totalDocuments": 82,
-  "sourceFaithfulDone": 11,
-  "pending": 71,
+  "sourceFaithfulDone": 12,
+  "pending": 70,
   "processingOrder": [
     "legacy",
     "cedec2026"
@@ -172,34 +172,49 @@
       "qaReport": "reports/source-faithful/legacy-011-frostbite-volumetrics-qa.md",
       "catalogResourceId": "RES-20260716-009",
       "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
+    },
+    {
+      "collection": "legacy",
+      "index": 12,
+      "documentId": "DOC-A8BE92FD5EEA",
+      "title": "Physically-Based & Unified Volumetric Rendering in Frostbite",
+      "sourceOriginal": "Frostbite PB and unified volumetrics.pptx",
+      "driveSourceId": "1OkbS7E0wkly1drrra9afwBK1Zco8bT_k",
+      "status": "DONE_SOURCE_FAITHFUL",
+      "sourceUnits": 57,
+      "markdownPath": "sources/markdown/Frostbite PB and unified volumetrics__PPTX.md",
+      "preservationMap": "reports/source-faithful/legacy-012-frostbite-volumetrics-pptx-preservation-map.md",
+      "qaReport": "reports/source-faithful/legacy-012-frostbite-volumetrics-pptx-qa.md",
+      "catalogResourceId": "RES-20260816-012",
+      "gates": {"SRC":"CLOSED","MAP":"CLOSED","TXT":"CLOSED","VIS":"CLOSED","NOTE":"CLOSED","REP":"CLOSED","QA":"CLOSED","CAT":"CLOSED"}
     }
   ],
   "lastCompleted": {
     "collection": "legacy",
-    "index": 11,
-    "documentId": "DOC-FD9778E67484",
-    "title": "Physically Based and Unified Volumetric Rendering in Frostbite",
+    "index": 12,
+    "documentId": "DOC-A8BE92FD5EEA",
+    "title": "Physically-Based & Unified Volumetric Rendering in Frostbite",
     "status": "DONE_SOURCE_FAITHFUL"
   },
   "next": {
     "collection": "legacy",
-    "index": 12,
+    "index": 13,
     "backlogPath": "catalog/rebuild-backlog-legacy.json",
-    "title": "Physically-Based & Unified Volumetric Rendering in Frostbite",
-    "sourceOriginal": "Frostbite PB and unified volumetrics.pptx",
-    "driveSourceId": "1OkbS7E0wkly1drrra9afwBK1Zco8bT_k",
+    "title": "Speeding up Path Tracing via ORCA",
+    "sourceOriginal": "ORCA Siggraph r3.4_ Advances.pptx",
+    "driveSourceId": "1olyBBMv7ioCNT0VayTXI48rbunSXM1jx",
     "nextGate": "SRC"
   },
   "collections": {
-    "legacy": {"count":28,"sourceFaithfulDone":11,"pending":17,"status":"ACTIVE_012"},
+    "legacy": {"count":28,"sourceFaithfulDone":12,"pending":16,"status":"ACTIVE_013"},
     "cedec2026": {"count":54,"sourceFaithfulDone":0,"pending":54,"status":"TODO"}
   },
   "trackingBatches": [
     {"id":"L01","collection":"legacy","range":"001-003","status":"DONE","done":3,"total":3},
     {"id":"L02","collection":"legacy","range":"004-006","status":"DONE","done":3,"total":3},
     {"id":"L03","collection":"legacy","range":"007-009","status":"DONE","done":3,"total":3},
-    {"id":"L04","collection":"legacy","range":"010-012","status":"ACTIVE","done":2,"total":3,"next":12},
-    {"id":"L05","collection":"legacy","range":"013-015","status":"TODO"},
+    {"id":"L04","collection":"legacy","range":"010-012","status":"DONE","done":3,"total":3},
+    {"id":"L05","collection":"legacy","range":"013-015","status":"ACTIVE","done":0,"total":3,"next":13},
     {"id":"L06","collection":"legacy","range":"016-018","status":"TODO"},
     {"id":"L07","collection":"legacy","range":"019-021","status":"TODO"},
     {"id":"L08","collection":"legacy","range":"022-024","status":"TODO"},
@@ -224,7 +239,7 @@
     {"id":"C17","collection":"cedec2026","range":"049-051","status":"TODO"},
     {"id":"C18","collection":"cedec2026","range":"052-054","status":"TODO"}
   ],
-  "closedGateUnits": 88,
+  "closedGateUnits": 96,
   "totalGateUnits": 656,
   "resetPolicy": "Only source-faithful outputs completed after the 2026-08-15 rebuild reset are retained. All older generated Markdown/Evidence outputs were removed for clean reconstruction.",
   "catalogPolicy": "Primary-source backlog and source registries remain intact so deleted derived outputs can be rebuilt from originals."

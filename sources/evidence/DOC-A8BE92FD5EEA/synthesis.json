@@ -1,0 +1,17 @@
+{
+  "documentId": "DOC-A8BE92FD5EEA",
+  "sourceOrderSections": [
+    "context/motivation",
+    "single scattering/Froxel",
+    "PM material/V-Buffer",
+    "Froxel scattering",
+    "temporal integration",
+    "final analytic integration",
+    "validation/performance",
+    "volumetric shadows",
+    "additional volumetrics",
+    "conclusion/future",
+    "bonus particle voxelization"
+  ],
+  "sourceBoundary": "PPTX and Speaker Notes only; no external correction or modernization."
+}

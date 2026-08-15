@@ -1,0 +1,30 @@
+{
+  "documentId": "DOC-A8BE92FD5EEA",
+  "status": "DONE_SOURCE_FAITHFUL",
+  "sourceUnits": 57,
+  "accountedUnits": 57,
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "CLOSED"
+  },
+  "checks": [
+    "57 PPTX slides enumerated",
+    "57 notesSlide units enumerated",
+    "52 substantive Speaker Notes",
+    "57 slides rendered and visually reviewed",
+    "Preservation Map totals sum to 57",
+    "High-risk numeric facts rechecked against slide text/Notes",
+    "4 reconstructed SVGs XML-validated"
+  ],
+  "catalogReadBack": {
+    "AIResourceDatabase": "row 93",
+    "KnowledgePortal SourceData": "row 93",
+    "KnowledgePortal Catalog": "row 3484"
+  }
+}

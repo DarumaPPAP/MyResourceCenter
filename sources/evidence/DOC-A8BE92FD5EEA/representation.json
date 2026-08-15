@@ -1,0 +1,12 @@
+{
+  "documentId": "DOC-A8BE92FD5EEA",
+  "sourceVisualReview": "57/57",
+  "method": "Primary Source PPTX rendered directly via LibreOffice; all rendered slides reviewed as contact sheets. Four Japanese SVGs reconstruct key concepts from slide text and Speaker Notes.",
+  "reconstructedVisuals": [
+    "sources/markdown/images/frostbite_vol_pptx__012_ja.svg",
+    "sources/markdown/images/frostbite_vol_pptx__023_ja.svg",
+    "sources/markdown/images/frostbite_vol_pptx__029_ja.svg",
+    "sources/markdown/images/frostbite_vol_pptx__036_ja.svg"
+  ],
+  "limitations": "Reconstructed SVGs are explanatory representations, not pixel-identical copies of source artwork."
+}
