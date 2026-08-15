@@ -14,7 +14,7 @@ Primary source: Google Drive PPTX `1jiChGgro-bgeh398mF5V-vRUIheKanZP`
 - NOTE: **CLOSED** — canonical Markdown rebuilt in source presentation order from PPTX + Speaker Notes.
 - REP: **CLOSED** — reconstructed figures are additive and do not replace source-specific prose/numbers.
 - QA: **CLOSED** — boundary slides, statistics, Notes-only facts, URLs and timing discrepancy checked.
-- CAT: **PENDING** — close after AIResourceDatabase and KnowledgePortal synchronization.
+- CAT: **CLOSED** — AIResourceDatabase and KnowledgePortal synchronized and read back as `RES-20260816-004`.
 
 ## Preservation totals
 
@@ -50,6 +50,11 @@ Primary source: Google Drive PPTX `1jiChGgro-bgeh398mF5V-vRUIheKanZP`
 - Slide 14 Appendix content retained, including reference/payload/camera explanation and code screenshot semantics.
 - Slide 12 is the only omitted source unit; its sole project URL is duplicated and retained on other slides.
 
-## Catalog closure condition
+## Catalog verification
 
-CAT may be changed to `CLOSED` only after both database writes succeed and the state/worklog are updated to the same Resource ID.
+- Resource ID: `RES-20260816-004`
+- AIResourceDatabase: **Synced / read-back verified**
+- KnowledgePortal SourceData: **Synced / read-back verified**
+- KnowledgePortal Catalog: **Synced**
+
+All eight completion gates are closed. The document may be marked `DONE_SOURCE_FAITHFUL`.
