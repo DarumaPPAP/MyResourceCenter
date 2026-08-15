@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **4 / 82**  
-> Pending: **78 / 82**  
-> Current processing point: **Legacy #005 — Neural Light Grid — ProductionでMLから実用的なLightingを引き出すまで**
+> Source-faithful completion: **5 / 82**  
+> Pending: **77 / 82**  
+> Current processing point: **Legacy #006 — Variable Rate Shading with Visibility Buffer Rendering**
 
 ## Reset policy
 
@@ -59,32 +59,54 @@
 - KnowledgePortal: **Synced / read-back verified**
 - Gates: **8 / 8 CLOSED**
 
-## Legacy #004 preservation totals
+### Legacy #005 — Neural Light Grid
 
-- normalized: **6**
-- merged-with-adjacent: **3**
-- visual-preserved: **4**
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.pptx`
+- Google Drive ID: `1nMUHUxJDiHzFET5cQwUanW4652DuL9zU`
+- Source Units: **97 slides**
+- Visual review: **97 / 97**
+- Speaker Notes: **97 / 97 reviewed**
+- Canonical Markdown: `sources/markdown/Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.md`
+- Evidence: `sources/evidence/DOC-39C21B4FE243/`
+- Preservation Map: `reports/source-faithful/legacy-005-neural-light-grid-preservation-map.md`
+- QA: `reports/source-faithful/legacy-005-neural-light-grid-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/neural_lightgrid__pivot_reconstructed_ja.svg`
+  - `sources/markdown/images/neural_lightgrid__weighting_reconstructed_ja.svg`
+  - `sources/markdown/images/neural_lightgrid__performance_reconstructed_ja.svg`
+- Catalog Resource: `RES-20260816-005`
+- AIResourceDatabase: **Synced / read-back verified**
+- KnowledgePortal SourceData: **Synced / read-back verified**
+- KnowledgePortal Catalog: **Synced / read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #005 preservation totals
+
+- normalized: **30**
+- merged-with-adjacent: **7**
+- visual-preserved: **59**
 - omitted-with-reason: **1**
 - unreadable: **0**
-- accounted: **14 / 14**
+- accounted: **97 / 97**
 
-## Legacy #004 fidelity notes
+## Legacy #005 fidelity notes
 
-- Dataset statistics preserved: **580 GB raw game assets / 1.3 M objects / 5 Billion triangles / 46 K images / 683 K instances / 13 K Cg Materials / 43 K Materials / 4 Km × 4 Km terrain**.
-- Map composition preserved: **772,722 individual files**.
-- Source-authored timing discrepancy preserved without reconciliation:
-  - slide body: **2 min / streaming cell, 3 h / entire level**
-  - Speaker Notes: **roughly 3 min / cell, about 6 h / all geometric data**
-- Speaker Notes-only player dataset value retained: **4 million player frames**.
-- Appendix USD references / payloads / variants / PointInstancer / metadata / camera context retained.
+- Failed approaches are retained instead of collapsing the document into the shipping solution: radiance-MLP / virtualized volume, GQN-inspired latent representation, and Ideas 3-N.
+- Key shipping formulation preserved: probe values remain explicit while spatial weighting functions are optimized/generated and compressed.
+- Weight support preserved: **8192 support points / 32 neighbors / 262,144 links / 8-wide 3-level BVH / 16 rays per leaf**.
+- Runtime weighting network preserved: **3→8→8→1 / LeakyReLU / 113 coefficients**.
+- Generator network preserved: **PCA 512 input / 6-layer 512-wide MLP / 113 coefficient output / ~4 TB training data / ~18 h offline training**.
+- Production-like resampled runtime preserved: **0.22 ms PS4 Pro / 0.08 ms PS5 / 0.06 ms RTX 3090**.
+- Product Field alternative and its non-adoption are retained; the source continues with the MLP representation because the shipping resample-path saving is too small to justify migration.
 
 ## Progress
 
 - Total documents: **82**
-- Completed: **4**
-- Pending: **78**
-- Closed Gate Units: **32 / 656**
-- Legacy: **4 / 28**
+- Completed: **5**
+- Pending: **77**
+- Closed Gate Units: **40 / 656**
+- Legacy: **5 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -92,16 +114,16 @@
 | Batch | Collection | Range | Status | Done | Next |
 |---|---|---|---|---:|---|
 | L01 | Legacy | 001-003 | DONE | 3/3 | — |
-| L02 | Legacy | 004-006 | ACTIVE | 1/3 | #005 Neural Light Grid |
+| L02 | Legacy | 004-006 | ACTIVE | 2/3 | #006 Visibility VRS |
 | L03-L10 | Legacy | 007-028 | TODO | 0 | after L02 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #005
+## Next Primary Source — Legacy #006
 
-**Neural Light Grid — ProductionでMLから実用的なLightingを引き出すまで**
+**Variable Rate Shading with Visibility Buffer Rendering**
 
-- Original: `Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.pptx`
-- Google Drive ID: `1nMUHUxJDiHzFET5cQwUanW4652DuL9zU`
+- Original: `Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx`
+- Google Drive ID: `1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37`
 - Next gate: **SRC**
 
 ## Completion gates

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-39C21B4FE243",
+  "title": "Neural Light Grid — ProductionでMLから実用的なLightingを引き出すまで",
+  "source": {
+    "type": "PPTX",
+    "fileName": "Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.pptx",
+    "driveFileId": "1nMUHUxJDiHzFET5cQwUanW4652DuL9zU",
+    "slides": 97,
+    "speakerNotesReviewed": true,
+    "visualReview": "97/97"
+  },
+  "status": "DONE_SOURCE_FAITHFUL",
+  "coverage": {
+    "sourceUnits": 97,
+    "accountedUnits": 97,
+    "coverageStatus": "complete",
+    "preservationStates": {
+      "normalized": 30,
+      "merged-with-adjacent": 7,
+      "visual-preserved": 59,
+      "omitted-with-reason": 1,
+      "unreadable": 0
+    }
+  },
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "CLOSED"
+  },
+  "catalog": {
+    "resourceId": "RES-20260816-005",
+    "aiResourceDatabase": "Synced",
+    "knowledgePortal": "Synced"
+  },
+  "outputs": {
+    "markdown": "sources/markdown/Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.md",
+    "preservationMap": "reports/source-faithful/legacy-005-neural-light-grid-preservation-map.md",
+    "qa": "reports/source-faithful/legacy-005-neural-light-grid-qa.md"
+  }
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <rect width="1200" height="620" fill="#111318"/>
+  <text x="60" y="60" fill="#ffffff" font-size="30" font-family="sans-serif" font-weight="700">Neural Light Grid — Production Performance</text>
+  <text x="60" y="95" fill="#b7c0cc" font-size="18" font-family="sans-serif">Source slides 79–81 / Speaker Notes</text>
+  <g font-family="sans-serif">
+    <rect x="60" y="145" width="330" height="190" rx="16" fill="#202632" stroke="#77849a"/>
+    <text x="85" y="185" fill="#ffffff" font-size="22" font-weight="700">Precomputation</text>
+    <text x="85" y="225" fill="#d8dee8" font-size="17">Generator ≈ 60K probes/s</text>
+    <text x="85" y="260" fill="#d8dee8" font-size="17">Direct optimize ≈ 50–60 probes/s</text>
+    <text x="85" y="295" fill="#d8dee8" font-size="17">Largest listed scene: 386,922 probes</text>
+
+    <rect x="435" y="145" width="330" height="190" rx="16" fill="#202632" stroke="#77849a"/>
+    <text x="460" y="185" fill="#ffffff" font-size="22" font-weight="700">Memory</text>
+    <text x="460" y="225" fill="#d8dee8" font-size="17">Old tetrahedron: 130–188% of NLG</text>
+    <text x="460" y="260" fill="#d8dee8" font-size="17">DDGI: 312–445% of NLG</text>
+    <text x="460" y="295" fill="#d8dee8" font-size="17">Typical old-system saving ≈ 33%</text>
+
+    <rect x="810" y="145" width="330" height="190" rx="16" fill="#16352c" stroke="#72d3aa"/>
+    <text x="835" y="185" fill="#ffffff" font-size="22" font-weight="700">Resampled runtime</text>
+    <text x="835" y="225" fill="#d8fff0" font-size="17">PS4 Pro: 0.22 ms / 63,528</text>
+    <text x="835" y="260" fill="#d8fff0" font-size="17">PS5: 0.08 ms / 66,395</text>
+    <text x="835" y="295" fill="#d8fff0" font-size="17">RTX 3090: 0.06 ms / 65,655</text>
+
+    <text x="60" y="395" fill="#ffffff" font-size="22" font-weight="700">1080p per-pixel MLP evaluation</text>
+    <rect x="60" y="425" width="1080" height="100" rx="12" fill="#202632"/>
+    <text x="90" y="465" fill="#d8dee8" font-size="18">PS4 Pro  1.75 ms hierarchy + 3.35 ms function = 5.10 ms</text>
+    <text x="90" y="495" fill="#d8dee8" font-size="18">PS5      0.58 ms hierarchy + 0.98 ms function = 1.56 ms</text>
+    <text x="650" y="465" fill="#d8dee8" font-size="18">RTX 3090  0.39 + 0.51 = 0.90 ms</text>
+  </g>
+  <text x="60" y="575" fill="#9aa7b8" font-size="15" font-family="sans-serif">source-reconstructed: slide tablesの主要値を再配置。Productionではper-pixelではなくresample pathを使用。</text>
+</svg>

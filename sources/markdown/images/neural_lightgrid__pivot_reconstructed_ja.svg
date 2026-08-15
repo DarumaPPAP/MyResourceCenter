@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <rect width="1200" height="520" fill="#111318"/>
+  <text x="60" y="60" fill="#ffffff" font-size="30" font-family="sans-serif" font-weight="700">Neural Light Grid — Production Pivot</text>
+  <text x="60" y="95" fill="#b7c0cc" font-size="18" font-family="sans-serif">Source slides 21–48 の失敗→要求縮小→weighting function への転換</text>
+  <g font-family="sans-serif">
+    <rect x="60" y="150" width="240" height="220" rx="16" fill="#202632" stroke="#77849a"/>
+    <text x="85" y="190" fill="#ffffff" font-size="22" font-weight="700">Idea 1</text>
+    <text x="85" y="225" fill="#d8dee8" font-size="18">Radiance → MLP</text>
+    <text x="85" y="260" fill="#d8dee8" font-size="16">1 inch bake</text>
+    <text x="85" y="290" fill="#d8dee8" font-size="16">128 bricks ≈ 1 ms / PS4</text>
+    <text x="85" y="320" fill="#ffb4a9" font-size="16">Bake 1–2 h</text>
+    <text x="85" y="350" fill="#ffb4a9" font-size="16">Training ≈ 16 h</text>
+
+    <rect x="360" y="150" width="240" height="220" rx="16" fill="#202632" stroke="#77849a"/>
+    <text x="385" y="190" fill="#ffffff" font-size="22" font-weight="700">Idea 2</text>
+    <text x="385" y="225" fill="#d8dee8" font-size="18">Latent + shared decoder</text>
+    <text x="385" y="260" fill="#d8dee8" font-size="16">6×512 decoder</text>
+    <text x="385" y="290" fill="#ffb4a9" font-size="16">≈ 3 ms / 4×4×4 brick</text>
+    <text x="385" y="320" fill="#ffb4a9" font-size="16">128 bricks &gt; 300 ms</text>
+    <text x="385" y="350" fill="#ffb4a9" font-size="16">quality still insufficient</text>
+
+    <rect x="660" y="150" width="210" height="220" rx="16" fill="#202632" stroke="#77849a"/>
+    <text x="685" y="190" fill="#ffffff" font-size="22" font-weight="700">Pivot</text>
+    <text x="685" y="225" fill="#d8dee8" font-size="17">「MLに求め過ぎた」</text>
+    <text x="685" y="260" fill="#d8dee8" font-size="16">lower-frequency signal</text>
+    <text x="685" y="290" fill="#d8dee8" font-size="16">existing Light Grid</text>
+    <text x="685" y="320" fill="#d8dee8" font-size="16">async lookup</text>
+
+    <rect x="930" y="150" width="210" height="220" rx="16" fill="#16352c" stroke="#72d3aa"/>
+    <text x="955" y="190" fill="#ffffff" font-size="22" font-weight="700">Shipping direction</text>
+    <text x="955" y="225" fill="#d8fff0" font-size="16">probe valueを置換しない</text>
+    <text x="955" y="260" fill="#d8fff0" font-size="16">weight Φp(x) を改善</text>
+    <text x="955" y="295" fill="#d8fff0" font-size="16">global solve → local</text>
+    <text x="955" y="330" fill="#d8fff0" font-size="16">small modelへ落とす</text>
+  </g>
+  <g stroke="#9aa7b8" stroke-width="4" fill="none">
+    <path d="M310 260 H345"/><path d="M610 260 H645"/><path d="M880 260 H915"/>
+  </g>
+  <g fill="#9aa7b8"><path d="M345 260 l-12 -8 v16z"/><path d="M645 260 l-12 -8 v16z"/><path d="M915 260 l-12 -8 v16z"/></g>
+  <text x="60" y="455" fill="#9aa7b8" font-size="15" font-family="sans-serif">source-reconstructed: sourceの因果・数値を読みやすく再配置。Source screenshotの複製ではない。</text>
+</svg>
