@@ -1,0 +1,14 @@
+{
+  "documentId": "DOC-8F36629A52C4",
+  "role": "supplementary-only",
+  "summary": "Frostbite GIBSの2021以降のproduction化を、Probe/Surfel改善、RT traversal最適化、production別budget、失敗案までsource順に再構築。",
+  "navigation": [
+    {"topic":"Productions / architecture","sourceUnits":[4,5,6,7,8,9,10,11,12,13],"key":"Flux/Enlighten/GiGrid constraints → GIBS; CFB25 + Skate; GBuffer/TLAS/Surfel/Probe flow"},
+    {"topic":"Probe improvements","sourceUnits":[15,16,17,18,19],"key":"100k probes, 100MB, 14x14 depth, 6x6 irradiance, 100k rays → ~6k probes/frame"},
+    {"topic":"Surfel fixes","sourceUnits":[20,21,22,23,24,25],"key":"vertex interpolated normal, per-surfel error-bound bias, probe coverage fallback"},
+    {"topic":"RT optimization","sourceUnits":[27,28,29,30,31,32,33,34,35,36,37,38,39,40,41],"key":"scalarization, AS quality, 20m cutoff+probe fallback, shadow-map substitution"},
+    {"topic":"Performance","sourceUnits":[53,54,55,56,57,58],"key":"XBSX baseline 3.20 ms → optimized 2.50 ms; CFB 2 ms apply-only gameplay"},
+    {"topic":"Rejected approaches","sourceUnits":[60,61],"key":"ray binning no longer win; 1 ray/probe backbuffer rejected; stochastic apply slower"}
+  ],
+  "interpretationBoundary": "Navigation only. Source-specific measurements and production compromises are not promoted to universal GI guidance."
+}

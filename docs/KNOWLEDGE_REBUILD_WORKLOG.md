@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **7 / 82**  
-> Pending: **75 / 82**  
-> Current processing point: **Legacy #008 — Shipping Dynamic GI — Frostbite GIBS（Global Illumination Based on Surfels）**
+> Source-faithful completion: **8 / 82**  
+> Pending: **74 / 82**  
+> Current processing point: **Legacy #009 — 学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン**
 
 ## Reset policy
 
@@ -201,13 +201,62 @@
 - Shipping resultsは**450+ volumes**、Series S / Steam Deck / GTX1660 / RX5700等を保持。Speaker NotesがSwitch 2 shippingを主張していない境界を保持。
 - Slide 105のmissing/future listを削除せず、real-time fluid simulation、near rendering、frame streaming、full OIT/fog integration等を未実装のまま保持。
 
+### Legacy #008 — Shipping Dynamic GI — Frostbite GIBS（Global Illumination Based on Surfels）
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `Apers_Advances-s2024_Shipping-Dynamic-GI.pdf`
+- Google Drive ID: `1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk`
+- Original size: **7,302,336 bytes**
+- Document ID: `DOC-8F36629A52C4`
+- Source Units: **67 PDF pages / 48 logical slides**
+- Visual review: **67 / 67**
+- Speaker Notes: **reviewed across all source pages**
+- Canonical Markdown: `sources/markdown/Apers_Advances-s2024_Shipping-Dynamic-GI.md`
+- Evidence: `sources/evidence/DOC-8F36629A52C4/`
+- Preservation Map: `reports/source-faithful/legacy-008-gibs-preservation-map.md`
+- QA: `reports/source-faithful/legacy-008-gibs-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/gibs__007_ja.svg`
+  - `sources/markdown/images/gibs__029_ja.svg`
+  - `sources/markdown/images/gibs__053_ja.svg`
+- Catalog Resource: `RES-20260816-008`
+- AIResourceDatabase Resources: **Synced / row 91 read-back verified**
+- KnowledgePortal SourceData: **Synced / row 91 read-back verified**
+- KnowledgePortal Catalog: **Synced / row 3480 read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #008 preservation totals
+
+- normalized: **10**
+- merged-with-adjacent: **19**
+- visual-preserved: **37**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **67 / 67**
+
+## Legacy #008 fidelity notes
+
+- 2021 GIBS baseline **6–7 ms average**はshipping前referenceとして保持し、2024 Skate XBSXとの直接speedup比較にしていない。
+- College Football 25の**130+ stadiums**、all indirect diffuse via GIBSを保持。
+- Probe target **100k probes / 100 MB**、per-probe **784 B depth + 144 B irradiance + 96 B misc**を保持。
+- Probe ray budget **100k rays**、最低**16 rays/update**、約**6k probe updates/frame**を保持。
+- Surfel normal-basis修正、per-surfel reconstruction error bias、Probe coverage fallbackを保持。
+- Static-geometry offline BLASで約**15% traversal improvement**、selective rebraidingで追加約**5%**をsource条件付きで保持。
+- Ray scene simplificationはopaque/non-alpha-tested geometryとsimplified diffuse albedoであり、raster sceneと同等とはしていない。
+- Primary ray **1000 m** referenceから**20 m cutoff + nearest Probe fallback**へ移る手法を保持し、fallbackがsource上明示的に**biased**である境界を保持。
+- Skate baseline条件 **Xbox Series X / 1440p / no upscaling / max 200k rays / ~100k surfels / ~25k probes**を保持。
+- Skate baseline table **3.20 ms**と、Offline BLAS / Rebraiding / 20m cutoff / Shadowmapを積み上げた**2.50 ms**を全component付きで保持。
+- CFB25は30 Hzでdynamic/preload update、60 Hz gameplayでは**irradiance updatesをfreeze**してapply-onlyを**2 ms未満**へ収める。60 Hzをfully dynamic GIとはしていない。
+- Summaryのlowest-spec budget **under 100 MB + 100k rays/frame**、Skate benchmarkのmax **200k rays/frame**、Series S entire GIBS **<500 MB**を別条件として保持。
+- `What did not work out`のold ray binning、1-ray/probe double-buffer atlas、ReSTIR/stochastic apply rejectionを削除していない。
+
 ## Progress
 
 - Total documents: **82**
-- Completed: **7**
-- Pending: **75**
-- Closed Gate Units: **56 / 656**
-- Legacy: **7 / 28**
+- Completed: **8**
+- Pending: **74**
+- Closed Gate Units: **64 / 656**
+- Legacy: **8 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -216,16 +265,16 @@
 |---|---|---|---|---:|---|
 | L01 | Legacy | 001-003 | DONE | 3/3 | — |
 | L02 | Legacy | 004-006 | DONE | 3/3 | — |
-| L03 | Legacy | 007-009 | ACTIVE | 1/3 | #008 Shipping Dynamic GI |
+| L03 | Legacy | 007-009 | ACTIVE | 2/3 | #009 学園アイドルマスター mobile rendering pipeline |
 | L04-L10 | Legacy | 010-028 | TODO | 0 | after L03 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #008
+## Next Primary Source — Legacy #009
 
-**Shipping Dynamic GI — Frostbite GIBS（Global Illumination Based on Surfels）**
+**学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン**
 
-- Original: `Apers_Advances-s2024_Shipping-Dynamic-GI.pdf`
-- Google Drive ID: `1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk`
+- Original: `CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf`
+- Google Drive ID: `1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft`
 - Next gate: **SRC**
 
 ## Completion gates

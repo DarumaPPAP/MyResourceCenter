@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<rect width="100%" height="100%" fill="#101216"/>
+<text x="70" y="85" font-family="sans-serif" font-size="42" font-weight="700" fill="#f5f7fa">GIBS: 2021 → 2024</text>
+<text x="70" y="125" font-family="sans-serif" font-size="23" fill="#aeb7c2">新system追加ではなく、shippingに必要な改善と最適化を積み上げた</text>
+<rect x="70.0" y="175" rx="18" width="401.3333333333333" height="510" fill="#1c2128" stroke="#39424e"/>
+<text x="98.0" y="230" font-family="sans-serif" font-size="28" font-weight="700" fill="#ffffff">2021</text>
+<text x="100.0" y="280" font-family="sans-serif" font-size="22" fill="#d7dde5">• Surfels + Probes + RT</text>
+<text x="100.0" y="326" font-family="sans-serif" font-size="22" fill="#d7dde5">• fully dynamic</text>
+<text x="100.0" y="372" font-family="sans-serif" font-size="22" fill="#d7dde5">• 約6–7 ms average</text>
+<text x="100.0" y="418" font-family="sans-serif" font-size="22" fill="#d7dde5">• shipping前</text>
+<rect x="499.3333333333333" y="175" rx="18" width="401.3333333333333" height="510" fill="#1c2128" stroke="#39424e"/>
+<text x="527.3333333333333" y="230" font-family="sans-serif" font-size="28" font-weight="700" fill="#ffffff">2024</text>
+<text x="529.3333333333333" y="280" font-family="sans-serif" font-size="22" fill="#d7dde5">• 同じcore systems</text>
+<text x="529.3333333333333" y="326" font-family="sans-serif" font-size="22" fill="#d7dde5">• Probe / Surfel改善</text>
+<text x="529.3333333333333" y="372" font-family="sans-serif" font-size="22" fill="#d7dde5">• RT infrastructure最適化</text>
+<text x="529.3333333333333" y="418" font-family="sans-serif" font-size="22" fill="#d7dde5">• 複数productionへ</text>
+<rect x="928.6666666666666" y="175" rx="18" width="401.3333333333333" height="510" fill="#1c2128" stroke="#39424e"/>
+<text x="956.6666666666666" y="230" font-family="sans-serif" font-size="28" font-weight="700" fill="#ffffff">Production</text>
+<text x="958.6666666666666" y="280" font-family="sans-serif" font-size="22" fill="#d7dde5">• College Football 25: shipped</text>
+<text x="958.6666666666666" y="326" font-family="sans-serif" font-size="22" fill="#d7dde5">• Skate: development</text>
+<text x="958.6666666666666" y="372" font-family="sans-serif" font-size="22" fill="#d7dde5">• platform別GI option</text>
+<text x="958.6666666666666" y="418" font-family="sans-serif" font-size="22" fill="#d7dde5">• 60 fps budgetを重視</text>
+</svg>

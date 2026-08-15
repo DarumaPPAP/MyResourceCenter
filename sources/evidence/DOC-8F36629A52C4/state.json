@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "documentId": "DOC-8F36629A52C4",
+  "title": "Shipping Dynamic GI — Frostbite GIBS（Global Illumination Based on Surfels）",
+  "source": {
+    "type": "PDF",
+    "fileName": "Apers_Advances-s2024_Shipping-Dynamic-GI.pdf",
+    "driveFileId": "1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk",
+    "pages": 67,
+    "logicalSlides": 48,
+    "speakerNotesReviewed": true,
+    "visualReview": "67/67"
+  },
+  "status": "DONE_SOURCE_FAITHFUL",
+  "coverage": {
+    "sourceUnits": 67,
+    "accountedUnits": 67,
+    "coverageStatus": "complete",
+    "preservationStates": {
+      "normalized": 10,
+      "merged-with-adjacent": 19,
+      "visual-preserved": 37,
+      "omitted-with-reason": 1,
+      "unreadable": 0
+    }
+  },
+  "gates": {
+    "SRC": "CLOSED",
+    "MAP": "CLOSED",
+    "TXT": "CLOSED",
+    "VIS": "CLOSED",
+    "NOTE": "CLOSED",
+    "REP": "CLOSED",
+    "QA": "CLOSED",
+    "CAT": "CLOSED"
+  },
+  "catalog": {
+    "resourceId": "RES-20260816-008",
+    "aiResourceDatabase": "Synced/read-back verified at row 91",
+    "knowledgePortalSourceData": "Synced/read-back verified at row 91",
+    "knowledgePortalCatalog": "Synced/read-back verified at row 3480"
+  },
+  "outputs": {
+    "markdown": "sources/markdown/Apers_Advances-s2024_Shipping-Dynamic-GI.md",
+    "preservationMap": "reports/source-faithful/legacy-008-gibs-preservation-map.md",
+    "qa": "reports/source-faithful/legacy-008-gibs-qa.md"
+  }
+}

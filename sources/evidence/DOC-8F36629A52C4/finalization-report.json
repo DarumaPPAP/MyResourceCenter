@@ -1,0 +1,31 @@
+{
+  "documentId": "DOC-8F36629A52C4",
+  "status": "DONE_SOURCE_FAITHFUL",
+  "sourceUnits": 67,
+  "logicalSlides": 48,
+  "accountedUnits": 67,
+  "speakerNotesReviewed": true,
+  "visualReview": "67/67",
+  "closedGates": [
+    "SRC",
+    "MAP",
+    "TXT",
+    "VIS",
+    "NOTE",
+    "REP",
+    "QA",
+    "CAT"
+  ],
+  "catalogResourceId": "RES-20260816-008",
+  "next": {
+    "legacyIndex": 9,
+    "title": "学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン",
+    "sourceOriginal": "CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf",
+    "driveFileId": "1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft"
+  },
+  "catalogSync": {
+    "aiResourceDatabase": "verified row 91",
+    "knowledgePortalSourceData": "verified row 91",
+    "knowledgePortalCatalog": "verified row 3480"
+  }
+}
