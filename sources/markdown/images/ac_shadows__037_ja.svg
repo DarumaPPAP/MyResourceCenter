@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#0f172a"/>
+<text x="80" y="90" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="42" font-weight="700">AC Shadows - Probe Volume Buffers</text>
+<text x="80" y="135" fill="#94a3b8" font-family="Arial, sans-serif" font-size="24">Source reconstruction: slides/pages 36-37</text>
+<rect x="80" y="210" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="255" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Volume</text>
+<text x="125" y="295" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">5 cascades × 16×16×8 = 10,240 probes</text>
+<text x="125" y="327" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">2 m - 32 m spacing; largest grid covers 512 m</text>
+<text x="125" y="359" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Toroidal addressing; per-probe world-space relocation offset.</text>
+<rect x="80" y="380" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="425" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Per-probe buffers</text>
+<text x="125" y="465" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">G-buffer: 20×20, 14 B/pixel (64-bit material + 32-bit normals/sun shadow + 16-bit depth)</text>
+<text x="125" y="497" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Visibility: 10×10 (+1 border =&gt; 12×12), 2 B/pixel</text>
+<text x="125" y="529" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Radiance: 10×10 (+1 border), 8 B/pixel; Irradiance: 5×5 (+1 border), 8 B/pixel</text>
+<rect x="80" y="550" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
+<text x="115" y="595" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Memory</text>
+<text x="125" y="635" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">G-buffer 55 MB + Visibility 2.8 MB + Radiance 11 MB + Irradiance 3.8 MB</text>
+<text x="125" y="667" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Total probe-buffer memory: ~73 MB for ~10k probes.</text>
+<text x="80" y="850" fill="#64748b" font-family="Arial, sans-serif" font-size="20">Reconstructed from SIGGRAPH 2025 source; values preserved from source tables.</text></svg>
