@@ -1,12 +1,24 @@
+---
+name: register-document
+description: PDF / PPTX等を、原資料の情報を可能な限り保持したSource-faithful Markdownへ変換し、理解補助の解説・図を追加してMyResourceCenterへ登録する。
+---
+
 # register-document
 
 ## Purpose
 
-PDF / PPTX等の資料を、原本を保持しながら検索可能な日本語Knowledge Noteへ変換してMyResourceCenterへpublishする。
+PDF / PPTX等の資料を、原本を保持しながら**原資料の情報量・説明順・具体例・数値・図表を可能な限り残した日本語Markdown**へ変換してMyResourceCenterへPublishする。
 
-成果物は講演要約でもSource transcriptionでもない。
+成果物は講演要約ではない。
+また、単純なRaw transcriptionでもない。
 
-**Lossless Source Preservation + Progressive Synthesis + Representation Decision** により、Source Factを失わず、人間が重要事項を理解しやすいDocumentへ再構成する。
+目標は:
+
+**Source-faithful Conversion → Readable Markdown Normalization → Additive Explanation → Additive Visuals**
+
+である。
+
+Human Markdownを「重要なKnowledge Clusterだけを抜き出した記事」へ変えてはいけない。
 
 新規登録は原則 `KNOWLEDGE_ENHANCED_V2`。
 
@@ -14,48 +26,20 @@ PDF / PPTX等の資料を、原本を保持しながら検索可能な日本語K
 
 最初にGoogle Drive `KnowledgeLibrary/Sources/未登録` を検索する。対象資料が無ければ処理を開始しない。
 
-## Three layers
+## Output model
 
-1. **Source Layer** — Source Unit / Evidence / 数値 / Code / Figure / Decision / Failure
-2. **Knowledge Layer** — Concept / Relation / Cause / Trade-off / Decision trail
-3. **Presentation Layer** — Prose / Table / Code / Original Figure / Diagram / Chart
+1. **Source-faithful Body — 正本**
+   - 原資料の順序を基本維持
+   - Unique semantic contentを保持
+   - Slide / Pageの説明段階を残す
+2. **Presentation Enhancement — 追加**
+   - Table / Code / Original Figure / Reconstructed Figure
+3. **Supplementary Knowledge — 追加**
+   - Decision Trail
+   - Architectureの読み解き
+   - Production上の意味
 
-Source Layerの情報をPresentation Layerへ同じ密度で転記しない。
-一方で、Critical / 主要Importantは十分な説明を残し、Figureを増やす代わりに本文を薄くしない。
-
-## Anti-premature-summary
-
-禁止:
-
-- 冒頭だけで資料全体の結論を固定する。
-- Sourceを3〜5個の要点へ先に圧縮し、その要点だけから本文を書く。
-- 中間SummaryをEvidenceの代替にする。
-- Performance値からPlatform / Resolution / Scene等の条件を落とす。
-- Rejected alternative / Failure / Constraintを消す。
-- Source未確認領域を一般論で補完する。
-- Batch処理量を増やすためにSource review / Evidence / Figure / QAを省略する。
-
-許可:
-
-- Provisional hypothesis
-- Mutable outline
-- Partial draft
-- Iterative synthesis
-- Importance-based compression
-
-## Structure Scan
-
-詳細執筆前にSource全体の地形を確認する。
-
-- TOC / Agenda
-- Chapter / Heading
-- Page / Slide boundary
-- Speaker Notes
-- Table / Figure / Caption
-- Code / Equation
-- Appendix / Index
-
-TOC / Indexは通常本文KnowledgeにはしないがCoverage計画に使う。
+2と3は1を削るために使わない。
 
 ## Source Unit
 
@@ -63,7 +47,7 @@ TOC / Indexは通常本文KnowledgeにはしないがCoverage計画に使う。
 - PPTX: slide
 - DOCX / HTML / Markdown: semantic section
 
-新規Documentでは可能な限りProcessing Workspaceを作る。
+Workspace:
 
 ```text
 sources/evidence/<DOC-ID>/
@@ -74,7 +58,83 @@ sources/evidence/<DOC-ID>/
 └─ representation.json
 ```
 
+## Structure Scan
+
+最初に全体構造を確認する。
+
+- Title / TOC / Agenda
+- Chapter / Heading
+- Page / Slide boundary
+- Speaker Notes
+- Bullet / Table
+- Figure / Screenshot / Graph / Caption
+- Code / Equation
+- Appendix
+- Presenter / Project Context
+
+Structure Scanの目的は「重要部分を選ぶ」ことではなく、**何が原資料に存在するかを把握して欠落を防ぐこと**。
+
+## Source preservation map
+
+各Source Unitについて、最低限次の状態を追跡する。
+
+- `preserved`
+- `normalized`
+- `visual-preserved`
+- `merged-with-adjacent`
+- `omitted-with-reason`
+- `unreadable`
+
+`complete`は「読んだ」ではなく、**Unique semantic contentを保持したか確認済み**を意味する。
+
+### Unique semantic content
+
+以下は原則削除しない。
+
+- 固有のBullet / Sub-bullet
+- Feature / Tool / Protocol / Device list
+- 初心者向けの説明例
+- 実験の途中経過
+- Before / After
+- Alternative / Failed attempt
+- Failure / Limitation
+- 数値と条件
+- Code / Equation
+- Research Observation
+- Production Anecdote
+- Speaker Notes固有情報
+- Figure固有情報
+- Presenter / Project Context
+
+## Allowed compression
+
+Human Markdownを読みやすくするためのCompressionは**重複に限定**する。
+
+許可:
+
+- page number
+- repeated footer / copyright
+- blank page
+- decorative-only page
+- exact duplicate
+- extraction artifact
+- 完全同一Agenda / Titleの繰り返し
+
+条件付き:
+
+- Presenter Bio / 宣伝 / Appendixを短縮する場合は、Unique Factを残し、必要ならAppendixへ移動
+
+禁止:
+
+- `supporting / reference`だから削る
+- Knowledge Clusterに入らないから削る
+- 本文が長くなるから代表例だけ残す
+- Figureにしたから本文を削る
+- Evidenceに保存したからHuman Markdownから削る
+
 ## Evidence Ledger
+
+EvidenceはSummary ListではなくPreservation Auditとして使う。
 
 Canonical type:
 
@@ -87,203 +147,207 @@ Importance:
 - `supporting`
 - `reference`
 
-CriticalはFinal Human Noteで意味が失われないこと。ReferenceはEvidence側だけに保持してよい。
+**Importanceは保持可否に影響しない。**
+Supporting / ReferenceでもUnique FactならHuman Markdownへ残す。
 
-## Progressive synthesis
+Evidenceは特に:
 
-Sourceを読み進めながら以下を更新する。
+- 数値照合
+- Condition
+- Failure
+- Source range
+- Figure provenance
+- Omission理由
 
-- document thesis
-- major topics
-- relationships
-- open questions
-- contradictions
-- mutable outline
+を追跡する。
 
-Coverage完了前でも十分なEvidenceがあるSectionからProvisional Draftを開始してよい。
+## Drafting policy
 
-ただしCoverage未完了をCompleteとしてpublishしない。
+### Canonical spine
 
-## Representation Decision — 必須
+原則Source順で書く。
 
-Knowledge Clusterが形成されたら `.ai/skills/representation-decision/SKILL.md` を適用する。
+隣接Slide / Pageは同一Topicならまとめてもよいが、固有情報を残し、説明順を壊さない。
 
-**図数を先に決めてはいけない。**
+### Preserve teaching progression
 
-Critical ClusterとPresentation上重要なImportant Clusterごとに、次を比較する。
-
-- prose
-- table
-- code
-- original-figure
-- reconstructed-diagram
-- chart
-- mixed
-
-結果を `representation.json` へ保存する。
-
-Relationship / Timeline / Handoff / Pipeline / Dependency / Quantitative Patternだけでなく、Buffer / Memory / Layer構造、Before / After、Decision trail、Failure→Mitigation、Multi-stage AlgorithmでもVisualを積極的に検討する。
-
-**Visual採用基準は従来より緩める。**
-文章だけでも説明可能でも、図があることで理解速度が明確に上がり、Source Factだけで安全に構成できるなら`mixed` / Visualを選んでよい。
-
-`visualRequired: true` のClusterはFinalization前にArtifactを用意する。
-
-再構成図 / Chartを選んだ場合だけ `knowledge-figure-design` を適用する。
-
-## Human Knowledge Note
-
-Human Noteへ内部QAを露出しすぎない。
-
-原則本文へ置く:
-
-- この資料で分かること
-- Sourceに基づく本論
-- 必要なTable / Code / Figure
-- 明示した解釈
-- 短い情報境界
-
-Critical / 主要Importantは、Sourceが支える範囲で「何を・なぜ・どうやって・Trade-off / Failure / Constraint」を少し丁寧に書く。
-Figureがあるからという理由で本文をCaption数行へ縮めない。
-
-原則Evidence Workspaceへ退避:
-
-- 全Source Coverage表
-- Unit処理一覧
-- Critical Evidence検品表
-- Representation Decision一覧
-- Finalization checklist
-
-必要なSource page / slide rangeは本文中の重要Factへ直接付ける。
-
-## Adaptive execution window
-
-Tracking上のBacklog Batchと、**1回の実作業量（Execution Window）を分離する。**
-
-Backlogが3資料単位で区切られていても、1回の作業を必ず3資料へ固定しない。
-質を落とさない範囲で、今後のExecution Windowは次を基本とする。
-
-- **標準目標: 4資料**
-- **拡張: 5資料** — 全対象がLight〜Standardで、Source取得・Visual review・Figure生成・QAが十分に回せる場合のみ
-- **縮小: 1〜3資料** — Heavy / Extreme Source、画像主体、巨大PPTX/PDF、Speaker Notes密度が高い、Code / Equationが多い、Source accessが不安定、Figure生成量が多い場合
-
-### Complexity triage
-
-資料数だけではなく、開始前に以下を見る。
-
-- raw file size
-- page / slide量
-- text layerの読みやすさ
-- Speaker Notes量
-- 画像主体か
-- Code / Equation / Table密度
-- Source FigureのVisual review量
-- Representation Decisionで想定されるFigure生成量
-- Source access / extraction制約
-
-目安として:
-
-- `>100 MB` はHeavy候補
-- `>300 MB` はExtreme候補
-
-ただしsizeだけで決めない。小さくても画像主体・高密度なら縮小する。
-
-### Quality floor — 絶対に削らない
-
-Execution Windowを増やしても、**各資料は独立して7 Gateを全て閉じる。**
-
-- Source全体Reviewを共有Summaryで代用しない。
-- Evidenceを資料間で混ぜない。
-- Representation Decisionをまとめて済ませない。
-- Figure QAを省略しない。
-- 本文量を減らさない。
-- Catalog / Source boundary / Validationを後回しにしてDONEへしない。
-- 5資料を無理に完了させるより、4資料で質を維持する方を優先する。
-- 作業途中で想定より重いと判明したら、その時点でExecution Windowを縮小してよい。
-
-### Tracking Batchとの関係
-
-`B01`, `B02` ... の3資料単位は**進捗管理用の固定区分**として維持する。
-Execution WindowはBatch境界を跨いでよい。
-
-例:
+Sourceが:
 
 ```text
-Tracking:
-  B06 = Legacy 16-18
-  B07 = Legacy 19-21
-
-Execution Window:
-  Legacy 17-20 の4資料を処理
+Background
+→ Basic example
+→ Problem
+→ Algorithm A
+→ Algorithm B
+→ Visual comparison
+→ Selection
+→ Optimization
 ```
 
-ただし4資料すべてが7 Gateを閉じられるComplexityである場合だけ実行する。
+なら、その流れを保持する。
 
-## Procedure
+`Problem / Selected Algorithm / Result`だけへ圧縮してはいけない。
 
-1. 未登録Sourceを取得。
-2. MIME / 原本保管先 / duplicateを確認。
-3. 次候補SourceをComplexity triageし、Execution Windowを1〜5資料で決める。
-4. Target Markdown pathとWorkspaceを決定。
-5. Structure Scan。
-6. Source Unit一覧作成。
-7. Unitを逐次処理。
-8. Evidenceを保存。
-9. UnitごとにCheckpoint。
-10. Provisional Knowledge Model / Mutable Outlineを更新。
-11. 十分なEvidenceからPartial Draft開始。
-12. Decision / Implementation / Performance / Failure / Contradictionを深掘り。
-13. Knowledge Clusterを作る。
-14. **Representation Decision Passを全主要Clusterへ実行。**
-15. Visual Clusterへ`knowledge-figure-design`を適用。
-16. Prose / Table / Code / Original FigureもDecision通りに統合。
-17. Figure追加後も本文説明量が落ちていないか確認。
-18. 全Unit処理状態を確認。
-19. Coverage Review。
-20. Presentation Review。
-21. Representation Review — 未判定Critical Cluster / 未生成Visual Requiredを確認。
-22. `source_scope` / `coverage_status`確定。
-23. FullならWorkspace Finalization Gateを通す。
-24. Markdown / images / Catalog更新。
-25. 必要ならAgent Knowledge Skill生成。
-26. Validation後Branch + PRでpublish。
-27. GitHub側Validation / Merge後にDrive `未登録`を整理。
+### Source terminology
+
+API / class / function / variable / shader keyword / algorithm / product / protocol / GPU / command等のIdentifierはSource表記を維持する。
+
+## Human Markdown structure
+
+推奨構成:
+
+```md
+# 原資料Title
+
+## 資料情報
+- Session / Presenter / Project / Source
+
+## この資料で分かること
+- Navigation用の短いOverview
+
+# 原資料に沿った本文
+## 1. ...
+### ...
+Source内容を十分に保持
+
+> 補足: Source-backed explanation
+
+![再構成図](...)
+
+...
+
+# 理解補助・追加解説
+## Decision Trail
+## Architectureの読み解き
+## Productionで持ち帰れる点
+```
+
+`この資料で分かること`はNavigationであり、本文の代替ではない。
+
+## Representation Decision
+
+`.ai/skills/representation-decision/SKILL.md`を適用する。
+
+Representation Decisionの責務は:
+
+> **Source Factを消すかではなく、Source Factをどう表現し、どんなVisualを追加するかを決めること。**
+
+Figure数を先に決めない。
+
+Source Figureに固有情報がある場合は、Original Figureまたは忠実な再構成で保持する。
+
+さらに、図があるとかなり理解しやすい場合は新規Diagram / Chartを積極的に追加する。
 
 ## Figure policy
 
-- Figure枚数の固定ノルマ禁止。
-- **Visual採用判断は従来より積極的にする。** 「無いと理解不能」だけでなく「あるとかなり分かりやすい」を採用理由にできる。
-- Figureは本文の代替にしない。文章量を削らず補助表現として追加する。
-- Sourceにないnode / edge / value / causalityを追加しない。
-- Screenshot / Visual comparison自体がEvidenceならOriginal Figureを優先。
-- 再構成Diagramは`knowledge-figure-design`のSource / Type / Layout / Visual QAを通す。
-- Figure Candidateを選ぶ責務は`representation-decision`、描画設計の責務は`knowledge-figure-design`。
+- Figure枚数固定禁止
+- Visual判断は積極的
+- Figureは本文の代替にしない
+- SourceのMeaningful Figureを勝手に捨てない
+- Original FigureがEvidenceとして重要ならOriginal優先
+- 再構成時はSourceにないNode / Edge / Value / Causalityを追加しない
+- 新規理解補助Figureは`理解補助のため再構成`と区別する
+- 1枚が過密ならOverview / Detailへ分ける
+
+## Adaptive execution window
+
+Tracking BatchとExecution Windowを分離する。
+
+ただしSource-faithful化により1資料あたりの作業量は従来の要約型より増える。
+
+目安:
+
+- **Light: 3〜4資料**
+- **Standard: 2〜3資料**
+- **Heavy: 1〜2資料**
+- **Extreme / 画像主体 / 巨大Speaker Notes: 1資料**
+
+5資料は、短くText中心でSource-preservation QAを全件維持できる場合だけ。
+
+資料数より品質を優先する。
+
+### Complexity triage
+
+- raw size
+- page / slide count
+- text layer quality
+- Speaker Notes
+- visual density
+- Code / Equation / Table density
+- Meaningful Source Figure count
+- expected Markdown volume
+- Source access stability
+
+`>100 MB`はHeavy候補、`>300 MB`はExtreme候補だがsizeだけで決めない。
+
+## 7 Gate
+
+既存Trackingと互換のため7 Gateを維持するが、意味を次へ更新する。
+
+| Gate | 新しい意味 |
+|---|---|
+| SRC | 原資料全体のStructure / Text / Visual / Notesを確認 |
+| EVD | Evidence抽出 + Source Unit Preservation Map作成 |
+| KCL | 追加解説用Knowledge Clusterを作る。Source本文の削減には使わない |
+| REP | 表現方法・Source Figure保持・追加Visualを判定 |
+| FIG | 必要なOriginal / Reconstructed / Supplemental Figureを用意 |
+| NOTE | Source-faithful Bodyを完成し、その上に補足を追加 |
+| QA | Source-to-Markdown差分、Omission、Figure、Catalog、Validation確認 |
+
+## Procedure
+
+1. Source取得。
+2. MIME / 原本 / duplicate確認。
+3. Complexity triage。
+4. Target Markdown / Workspace決定。
+5. Structure Scan。
+6. Source Unit一覧作成。
+7. 各UnitのText / Table / Code / Visual / Notesを確認。
+8. Preservation Map更新。
+9. Source順のMarkdown本体を逐次作成。
+10. Unique list / example / numeric condition / failureが残っているか確認。
+11. Evidence Ledger更新。
+12. Supplementary Knowledge Cluster作成。
+13. Representation Decision。
+14. Meaningful Source Visualの保持方法決定。
+15. 追加Visualへ`knowledge-figure-design`適用。
+16. Source-faithful BodyへFigureを追加。
+17. 必要なら補足・解説を追加。
+18. 全Source UnitのPreservation Status確認。
+19. Source-to-Markdown Coverage Review。
+20. Presentation Review。
+21. Omission Review。
+22. `source_scope` / `coverage_status`確定。
+23. Markdown / images / Catalog更新。
+24. Validation。
+25. `work` → `main` PR。
 
 ## Finalization
 
-`coverage_status: complete` はWriting permissionではなくFinalization permission。
+`coverage_status: complete`には次が必要。
 
-Completeとしてpublishするには:
+- 全Source Unit確認済み
+- Unique semantic contentをHuman Markdownへ保持
+- Source Figureの固有情報を保持
+- Code / Equation / Table / Listを必要範囲で保持
+- Speaker Notes固有情報を保持
+- Omissionが許可対象か、理由付き
+- `unreadable`な重要領域なし
+- Source Hash一致
+- Source-to-Markdown Review済み
 
-- 全Source Unitの状態が確認済み。
-- Failed / unread範囲を隠していない。
-- Critical EvidenceがKnowledge Noteへ統合済み。
-- Critical EvidenceにRepresentation Decisionがある。
-- `visualRequired: true`のCritical ClusterにArtifactがある。
-- Figure追加によって本文が薄くなっていない。
-- Source hashが一致。
-- Presentation Review済み。
-
-partial Sourceは`source_scope: partial / coverage_status: partial`として明示する。
+**全ページを読んだだけではCompleteではない。**
 
 ## Acceptance
 
-- Source Factと解釈 / 推測 / 再構成 / 外部補完が区別される。
-- Source順の機械コピーではなく理解しやすい構造。
-- Decision / Implementation / Performance / Failureが追える。
-- Figure数を先に決めていない。
-- Visual判断が過度に厳しくない。
-- Figureを増やしても本文量・Source review・QAが減っていない。
-- 主要Knowledgeごとに表現形式の理由がある。
-- Human Noteに内部QA情報を過剰露出しない。
-- Execution Windowを増やしても、各資料の7 Gateを個別に完了している。
+- 原資料を読む代替として十分な情報量がある
+- Source構造・順序を追跡できる
+- 具体例や途中説明が消えていない
+- Feature List等を代表例へ縮めていない
+- Decision / Failure / Performanceだけを抜いた要約記事になっていない
+- Figureは増えているが本文は減っていない
+- 追加解説とSource Factを区別している
+- Evidence WorkspaceがHuman Markdownの代用品になっていない
+- Source Unit Preservationを確認してからCompleteにしている
+
+**「短く理解しやすい」より「原資料の情報を失わず、Markdownで読みやすく再利用できる」を優先する。**
