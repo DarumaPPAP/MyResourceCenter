@@ -1,0 +1,6 @@
+{"documentId":"DOC-C29B55EBE666","kind":"source","claim":"Primary PDF contains 141 pages and is the source of truth.","sourcePages":[1,141]}
+{"documentId":"DOC-C29B55EBE666","kind":"fact","claim":"Probe volume uses 5 cascades of 16x16x8 probes with 2-32m spacing.","sourcePages":[36]}
+{"documentId":"DOC-C29B55EBE666","kind":"fact","claim":"Probe buffer memory totals 73MB for 10240 probes.","sourcePages":[37,127]}
+{"documentId":"DOC-C29B55EBE666","kind":"fact","claim":"Diffuse GI is quarter resolution; specular GI shipped at half resolution.","sourcePages":[54,65,66,130,131]}
+{"documentId":"DOC-C29B55EBE666","kind":"fact","claim":"Performance tables cover PS5, PS5 Pro, Xbox Series X/S and RTX 4070.","sourcePages":[129,130,131]}
+{"documentId":"DOC-C29B55EBE666","kind":"limitation","claim":"Source explicitly retains probe leaks, BVH/raster disparity, noise, and denoising cost as limitations.","sourcePages":[132,133,134]}
