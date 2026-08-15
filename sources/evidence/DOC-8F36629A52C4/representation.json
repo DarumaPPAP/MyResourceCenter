@@ -1,0 +1,23 @@
+{
+  "documentId": "DOC-8F36629A52C4",
+  "representations": [
+    {
+      "sourceUnits": [7, 8, 9, 10, 11, 12, 13],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/gibs__007_ja.svg",
+      "purpose": "2021→2024 evolution, unchanged core systems and production adoption."
+    },
+    {
+      "sourceUnits": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/gibs__029_ja.svg",
+      "purpose": "AS-quality, scene simplification and traversal/shader optimization paths."
+    },
+    {
+      "sourceUnits": [53, 54, 55, 56, 57, 58],
+      "role": "source-reconstructed",
+      "path": "sources/markdown/images/gibs__053_ja.svg",
+      "purpose": "Skate XBSX baseline and cumulative optimized performance. Full numeric tables remain in Markdown."
+    }
+  ]
+}

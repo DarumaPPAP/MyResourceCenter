@@ -1,0 +1,10 @@
+{
+  "documentId": "DOC-8F36629A52C4",
+  "unitType": "pdf-page",
+  "logicalSlides": 48,
+  "accounting": "Every PDF page 1–67 appears exactly once. Note continuation pages merge into their preceding logical slide.",
+  "ranges": [
+    [1,3,"normalized"],[4,4,"visual-preserved"],[5,5,"merged-with-adjacent"],[6,7,"visual-preserved"],[8,8,"merged-with-adjacent"],[9,12,"visual-preserved"],[13,13,"merged-with-adjacent"],[14,14,"normalized"],[15,16,"visual-preserved"],[17,17,"merged-with-adjacent"],[18,18,"visual-preserved"],[19,19,"merged-with-adjacent"],[20,20,"visual-preserved"],[21,21,"merged-with-adjacent"],[22,22,"visual-preserved"],[23,23,"merged-with-adjacent"],[24,24,"visual-preserved"],[25,25,"merged-with-adjacent"],[26,26,"normalized"],[27,27,"visual-preserved"],[28,28,"merged-with-adjacent"],[29,29,"visual-preserved"],[30,30,"merged-with-adjacent"],[31,31,"visual-preserved"],[32,32,"merged-with-adjacent"],[33,33,"visual-preserved"],[34,34,"merged-with-adjacent"],[35,37,"visual-preserved"],[38,38,"merged-with-adjacent"],[39,39,"visual-preserved"],[40,40,"merged-with-adjacent"],[41,41,"visual-preserved"],[42,42,"normalized"],[43,53,"visual-preserved"],[54,54,"merged-with-adjacent"],[55,55,"visual-preserved"],[56,56,"merged-with-adjacent"],[57,57,"visual-preserved"],[58,58,"merged-with-adjacent"],[59,59,"normalized"],[60,60,"visual-preserved"],[61,61,"merged-with-adjacent"],[62,62,"visual-preserved"],[63,63,"merged-with-adjacent"],[64,65,"normalized"],[66,66,"omitted-with-reason"],[67,67,"normalized"]
+  ],
+  "omissionReason": {"66":"Questions slide only; no unique technical content. Q&A ending context retained in Markdown."}
+}
