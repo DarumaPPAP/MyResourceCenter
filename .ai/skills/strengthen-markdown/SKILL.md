@@ -230,6 +230,43 @@ Branch Playback
 
 `.ai/skills/representation-decision/SKILL.md`を使うが、Representation Decisionは**情報を残すかどうかを決めるものではなく、どう見せるかを決めるもの**とする。
 
+### Mandatory figure-generation routing
+
+`reconstructed-diagram` / `chart` / `supplemental visual` を生成する場合は、**必ず `.ai/skills/knowledge-figure-design/SKILL.md` を適用する。**
+
+簡易SVGをその場で手書きしてFigureとして採用することは禁止する。既存SVGを色・角丸・fontだけ変更して再利用することも禁止する。
+
+Figure生成は必ず次の順序で行う。
+
+```text
+Source Fact / Evidence
+→ Representation Decision
+→ Diagram Model
+→ knowledge-figure-design
+→ Figure Review
+→ Overflow / Readability Audit
+→ Markdownへ統合
+```
+
+`knowledge-figure-design` が要求する以下を満たさないFigureはPublish不可。
+
+- 実内容に一致するDiagram Typeを選択
+- `knowledge-figure-design generation: full-redesign-v2`
+- 原則 `1600×900` canvas
+- framed textに `data-fit="text"` / `data-box`
+- strict geometry / textに `data-bounds="strict"`
+- SourceにないNode / Edge / Value / Causalityを追加しない
+- Chartではunit / hardware / resolution / quality / scene等の測定条件を混同しない
+- 通常本文の実表示を13.5px未満へ潰さない
+- `.ai/skills/knowledge-figure-design/references/figure-review.md` を通す
+- `python tools/check_knowledge_figure_overflow.py --fix`
+- 続けて `python tools/check_knowledge_figure_overflow.py`
+- **overflow/readability issues = 0** を確認
+
+Checkerで問題が出た場合、tiny text化で逃げず、wrap / card size / layout / Diagram Type / Figure分割 / information reductionの順で修正する。
+
+GitHub Markdown縮小表示でtitle / focal / main flowが読めない場合も不合格とする。
+
 - Source Figureに固有情報がある → Original Figureまたは忠実な再構成で保持
 - Source Figureが本文の重複で、視覚的価値も低い →省略可。ただしSource Factは本文に残す
 - 新規Diagramが理解をかなり助ける →積極的に追加
@@ -292,6 +329,8 @@ Source本体をこの追加解説へ置き換えてはいけない。
 - 数値だけ残し、そこへ至る比較・失敗・理由を消している
 - 110 slideを10 Evidenceへ圧縮し、その10項目だけで本文を作るような構成
 - 元資料を読まなくても同等以上の情報へアクセスできる、という水準に達していない
+- reconstructed-diagram / chart / supplemental visualが`knowledge-figure-design`を通っていない
+- Figure ReviewまたはOverflow / Readability Auditに未解決issueがある
 
 ## Completion
 
@@ -306,5 +345,8 @@ Complete条件:
 - Figureは本文へ追加されているだけで、本文削減の原因になっていない
 - 追加解説とSource Factが区別されている
 - Human Markdownだけで原資料の内容を十分に再利用できる
+- 全reconstructed-diagram / chart / supplemental visualが`knowledge-figure-design`を通過済み
+- Figure Review完了済み
+- Overflow / Readability Audit = **0 issues**
 
 **短くて賢いSummaryより、長くてもSourceに忠実で検索・再利用できるMarkdownを優先する。**
