@@ -1,6 +1,6 @@
 ---
 name: register-document
-description: PDF / PPTX等をMyResourceCenterへ登録する。最初にSource languageをJapanese / EnglishへRoutingし、日本語はOriginal-first、英語は日本語Source-faithful Rebuildとして処理する。
+description: `sources/Original/` に登録されたPDF / PPTX等をCatalogへ登録し、主言語に応じてJapanese pointerまたはEnglish→Japanese Portal HTML presentationを生成・管理する。
 ---
 
 # register-document
@@ -9,126 +9,111 @@ description: PDF / PPTX等をMyResourceCenterへ登録する。最初にSource l
 
 Document登録の入口。
 
-**すべての資料をMarkdownへ再生成してはいけない。**
+**元資料の保管先をJapanese / Englishで分けない。**
 
-最初に必ず `.ai/skills/document-language-routing/SKILL.md` を適用し、Sourceの主言語で処理を分ける。
+すべての元資料は `sources/Original/` をCanonical Source of Truthとし、言語差はHuman Presentationだけに反映する。
 
 ```text
-Document
-  ↓
+sources/Original/<original>
+        ↓
 document-language-routing
-  ├─ Japanese → Original-first registration
-  └─ English  → Japanese Source-faithful Rebuild
+        ├─ Japanese → Pointer / Catalog / Portal direct-open
+        └─ English  → Japanese HTML rebuild / figures / Portal deploy
 ```
 
 ## Canonical locations
 
-- Japanese Original: `sources/Japanese/`
-- English Original: `sources/English/`
-- Englishから生成した日本語Note: `sources/markdown/`
-- Generated figures: `sources/markdown/images/`
-- Evidence: `sources/evidence/<DOC-ID>/`
+- Original Source: `sources/Original/`
+- Japanese Presentation Registry: `sources/Japanese/`
+- English Presentation Registry: `sources/English/`
+- Evidence / QA workspace: `sources/evidence/<DOC-ID>/`
+- Legacy / optional build intermediate: `sources/markdown/`
 - Original inventory: `catalog/originals.json`
 - Document metadata: `catalog/documents.json`
-
-既存Legacy pathはMigration指示があるまで一括移動しない。
+- Human HTML deploy target: `DarumaPPAP/MyResourceCenter-Portal`
 
 ## Intake
 
-1. 対象Sourceを特定する。
-2. MIME / file size / duplicate / source identityを確認する。
+1. `sources/Original/` またはCatalogから対象Originalを特定する。
+2. file identity / MIME / size / duplicate / source hashを確認する。
 3. Source本文の主言語を判定する。
-4. `document-language-routing`でRouteを確定する。
-5. Routeに応じて必要な処理だけ行う。
+4. `.ai/skills/document-language-routing/SKILL.md` を適用する。
+5. Routeに必要な処理だけ実行する。
 
-ユーザーがGitHubへ直接追加したOriginal SourceをAIが勝手に移動・再圧縮・再エンコードしてはいけない。
+ユーザーが `sources/Original/` へ直接commitした元資料をAIが勝手に移動・改名・再圧縮・再エンコードしてはいけない。
 
 ---
 
-# Route A — Japanese Original-first
+# Route A — Japanese → Original Pointer
 
 ## Goal
 
-日本語で完成している資料は、**Original SourceそのものをHuman向け正本として使う。**
-
-AIによるSource-faithful Markdown再生成はDefaultでは行わない。
+日本語OriginalはそのままHuman-readableなので、再生成せずOriginalを直接開けるようにする。
 
 ## Procedure
 
-1. SourceがJapanese routeであることを確認。
-2. 新規Originalなら `sources/Japanese/` をCanonical placementとする。
-3. Source identity / title / publisher / author / date / formatをCatalogへ登録。
-4. Human向けにOriginalを直接開けるURL / repository pathを登録。
-5. 検索用の短いDescription / Tag / Keywordを必要範囲で追加。
-6. `catalog/originals.json` と必要なResource Catalogを同期。
-7. Validation。
-8. `DONE_ORIGINAL`。
+1. Japanese routeであることをOriginal上で確認。
+2. Original identity / title / publisher / author / date / format / hashをCatalogへ登録。
+3. `sources/Japanese/` にPresentation Recordを作る。
+4. Recordには最低限 `documentId`, `originalPath`, `sourceLanguage: ja`, `presentationMode: original`, `portalAction: open-original` を持たせる。
+5. Portal Catalog / CardからOriginalを直接開く導線を用意する。
+6. Linkが有効であることを確認する。
+7. `DONE_ORIGINAL`。
 
-## Japanese completion gates
+## Completion gates
 
 ```text
-SRC → CAT → DONE_ORIGINAL
+SRC → CAT → PTR → DONE_ORIGINAL
 ```
 
-### SRC
+### Defaultで生成しない
 
-- Original Source identity確認
-- Source language確認
-- file integrity / duplicate確認
-- HumanがOriginalを直接閲覧できるか確認
+- Source-faithful Markdown
+- Translation HTML
+- Reconstructed Figure
+- Source-to-Markdown QA
+- 大規模Evidence Workspace
 
-### CAT
-
-- Catalog metadata
-- Source path / URL
-- language = Japanese
-- lifecycle = Original-first
-- Portal / Human導線に必要なmetadata
-
-## Do not generate by default
-
-Japanese routeでは通常、以下を作らない。
-
-- Source Unit Preservation Map
-- 全文Source-faithful Markdown
-- 再構築SVG
-- Source-to-Markdown Coverage QA
-- Evidence Workspaceの大規模展開
-
-## Exception
-
-ユーザーが明示的に「Markdown化」「再構築」「検索可能な派生Note作成」「別用途向けのKnowledge化」を依頼した場合のみDerived処理してよい。
-
-その場合もOriginal Sourceが正本であり、Derived ArtifactはOriginalを置き換えない。
+ユーザーが明示的に派生成果物を要求した場合だけ例外とする。
 
 ---
 
-# Route B — English → Japanese Source-faithful Rebuild
+# Route B — English → Japanese Portal HTML
 
 ## Goal
 
-英語Originalを保持した上で、原資料の情報量・説明順・具体例・数値・Code・Equation・Visual・Speaker Notesを可能な限り保持した**日本語Markdown**を作る。
+英語Originalは、Humanが日本語で読める高品質Presentationへ再構築する。
 
-単なる講演要約へ圧縮しない。
+最終Human成果物は**日本語HTML**であり、Markdownは必要ならBuild Intermediateとしてのみ使う。
 
 ## Required skills / protocol
 
-- `.ai/skills/strengthen-markdown/SKILL.md`
+- `.ai/skills/strengthen-markdown/SKILL.md` — English Sourceの日本語Source-faithful content build
 - `.ai/skills/representation-decision/SKILL.md`
-- visual生成時 `.ai/skills/knowledge-figure-design/SKILL.md`
+- `.ai/skills/knowledge-figure-design/SKILL.md` — generated / reconstructed visual時必須
+- `.ai/skills/portal-presentation-publish/SKILL.md`
 - `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`
 
-## English completion gates
+## Completion gates
 
 ```text
-SRC → MAP → TXT → VIS → NOTE → REP → QA → CAT
-→ DONE_JAPANESE_REBUILD
+SRC
+→ MAP
+→ TXT
+→ VIS
+→ NOTE
+→ REP
+→ HTML
+→ QA
+→ DEPLOY
+→ CAT
+→ DONE_JAPANESE_PRESENTATION
 ```
 
 ### SRC
 
-- English Originalを取得・特定
-- 全体Structure / page / slide / notes有無を確認
+- `sources/Original/` のEnglish Originalを直接取得
+- page / slide count、Structure、Notes有無、visual densityを確認
 
 ### MAP
 
@@ -157,56 +142,88 @@ SRC → MAP → TXT → VIS → NOTE → REP → QA → CAT
 
 ### VIS
 
-Visual-only factを確認し、Original Figure / faithful reconstruction / proseの適切な形で保持する。
+Original Figure / Screenshot / Graph / Tableを確認する。
+
+Reconstructed Diagram / Chart / Supplemental Visualを生成する場合は**必ず `knowledge-figure-design` を適用**する。
 
 ### NOTE
 
-原資料のteaching orderを基本維持した日本語Markdownを `sources/markdown/` に生成する。
+日本語Source-faithful contentを組み立てる。
+
+Markdownを使ってもよいが、これはBuild Intermediateであり正本ではない。
 
 ### REP
 
-Representation DecisionはRetention Decisionではない。何を消すかではなく、Prose / Table / Code / Original Figure / Reconstructed Diagram / Chartのどれで提示するかを決める。
+Prose / Table / Code / Original Figure / Reconstructed Diagram / Chart / Mixedの最適なPresentationを決める。
+
+### HTML
+
+`portal-presentation-publish` に従いHuman向けHTMLへ組み上げる。
 
 ### QA
 
-Source-to-Markdown差分、数値、条件、Code、Figure provenance、Omissionを検証する。
+- 全Source Unit accounted
+- 数値 / 条件 / Code / Equation / Notes確認
+- Visual provenance確認
+- generated figure review / overflow 0
+- HTML内リンク / image / responsive表示確認
+- Originalへのlink確認
+
+### DEPLOY
+
+Portalへ配置する。
+
+Canonical target:
+
+```text
+MyResourceCenter-Portal/
+└─ documents/
+   └─ English/
+      └─ <slug>/
+         ├─ index.html
+         └─ assets/
+```
 
 ### CAT
 
-Original / Derived Note / language / source relationをCatalogへ同期する。
+`sources/English/<record>` とCatalogへ:
 
-## Figure policy
+- `documentId`
+- `originalPath`
+- `sourceLanguage: en`
+- `presentationMode: translated-html`
+- `portalPath`
+- `portalUrl`
+- `deployStatus`
+- `sourceHash`
+- `generatedFrom`
 
-Reconstructed Diagram / Chart / Supplemental Visualを生成する場合は必ず `knowledge-figure-design` を適用する。
-
-Original FigureがEvidenceとして優れている場合はOriginalを優先する。
-
-Figureを作ったことを理由にSource本文を削らない。
+を記録する。
 
 ## Source boundary
 
-- Original Source = Primary Evidence / Source of Truth
-- Japanese Markdown = Derived Human-readable Artifact
-- Reconstructed Figure = Derived Presentation Artifact
-- Generated Skill = Derived Agent Artifact
+```text
+Original Source        = AI / factual Source of Truth
+Japanese / English     = Human Presentation Registry
+Portal HTML            = Human Presentation
+Evidence               = QA / traceability
+Markdown               = Legacy or build intermediate
+Generated Skill        = Derived Agent aid
+```
 
-Derived ArtifactでOriginalを上書きしない。
-
----
+AIが登録資料を根拠として作業するときは `.ai/skills/registered-source-grounding/SKILL.md` に従い、Portal HTMLではなくOriginalを直接参照する。
 
 ## Git workflow
 
-- permanent `work` branchを使用。
-- `main`へ直接Document作業しない。
+- MyResourceCenterはpermanent `work` branchを使用。
+- `main`へ直接Document処理をしない。
 - 1 execution window = 1 PR `work → main`。
-- Original fileの配置変更はユーザーの明示指示なしに行わない。
+- PortalへのDeployはPortal repository側で履歴を残す。
 
 ## Acceptance
 
-- 最初にlanguage routingしている
-- Japanese Sourceを無駄に再生成していない
-- English Sourceは必要な場合に日本語Source-faithful Noteを生成している
-- OriginalとDerivedの役割が明確
-- Source language / path / relationがCatalogで追跡できる
-- JapaneseはOriginalを直接開ける
-- English rebuildはSource-faithful Gateを満たす
+- Originalが `sources/Original/` に集約されている
+- JapaneseはPointerだけで完結する
+- Englishは日本語HTML + generated visual + deployまで完了する
+- AI一次参照先がOriginalだけに固定されている
+- Original / Presentation / QA / Build Intermediateの責務が混ざっていない
