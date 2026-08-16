@@ -1,0 +1,52 @@
+name: Build English Presentation Projection
+
+on:
+  pull_request:
+    paths:
+      - 'sources/markdown/**'
+      - 'sources/English/**'
+      - 'catalog/source-faithful-rebuild-status.json'
+      - 'tools/build_english_presentation_projection.py'
+      - '.github/workflows/build-english-presentation-projection.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.12'
+      - name: Install builder dependency
+        run: python -m pip install Markdown==3.7
+      - name: Build self-contained Japanese presentations
+        run: python tools/build_english_presentation_projection.py
+      - name: Verify projection
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path('build/english-presentations')
+          data = json.loads((root / 'index.json').read_text(encoding='utf-8'))
+          assert data['classifiedEnglishCount'] == 21
+          assert data['completedCount'] == 13
+          assert data['pendingCount'] == 8
+          for row in data['presentations']:
+              page = root / row['slug'] / 'index.html'
+              text = page.read_text(encoding='utf-8')
+              assert '日本語再構築版' in text
+              assert f"https://drive.google.com/file/d/{row['driveId']}/view" in text
+              assert 'raw.githubusercontent.com/DarumaPPAP/MyResourceCenter' not in text
+          print('OK: projection verified')
+          PY
+      - name: Upload public presentation projection
+        uses: actions/upload-artifact@v4
+        with:
+          name: english-japanese-presentations
+          path: build/english-presentations
+          if-no-files-found: error
+          retention-days: 7
