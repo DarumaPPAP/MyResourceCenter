@@ -16,6 +16,24 @@ MyResourceCenterのFinal Knowledge Note / Evidence / Collectionから、Agentが
 
 Generated Skillは削除・再生成可能なDerived Artifact。
 
+## Runtime grounding rule
+
+ユーザーが特定の登録資料を根拠として依頼した場合、Generated Skillだけで回答を完結してはいけない。
+
+`.ai/skills/registered-source-grounding/SKILL.md` を適用し、Generated SkillはRelevant Source / Chapter / Rangeを見つけるNavigationとして使う。
+
+```text
+Generated Skill
+   ↓ locate
+Original Source
+   ↓ mandatory verification
+Answer / Design / Code / Quiz / Summary
+```
+
+特に「登録した資料を元に」「この資料を参考に」「この講演資料に沿って」等はOriginal参照の明示Trigger。
+
+Generated SkillとOriginal Sourceが矛盾する場合はOriginalを優先する。
+
 ## Output
 
 ```text
@@ -112,3 +130,4 @@ python tools/validate_generated_skills.py
 - 主要Ruleに必要な例外 / Failureが維持される。
 - Evidence IDがある場合は形式が正しい。
 - Source / Collection更新時に再生成できる。
+- 特定登録資料を根拠とするRuntime依頼でOriginal Sourceへ戻る契約がある。
