@@ -1,12 +1,35 @@
-# 原資料インベントリ
+# Legacy 原資料インベントリ
 
-PDF/PPTX原本は現在Google Driveを保管場所として維持します。GitHub通常Gitには100 MiBを超える単一ファイルを保存できないため、巨大PPTXを含む現行19資料を無理にGitへ複製しません。
+このファイルは既存資料のLegacy inventory / Google Drive参照を維持するために残しています。
 
+**2026-08-16以降の新規Original Sourceは言語別フォルダを正本とします。**
+
+- Japanese Original: [`../Japanese/`](../Japanese/)
+- English Original: [`../English/`](../English/)
+- Englishから生成する日本語Knowledge Note: [`../markdown/`](../markdown/)
 - 原本メタデータ正本: `../../catalog/originals.json`
-- 変換済みMarkdown: `../markdown/`
-- Markdown用重要図: `../markdown/images/`
 
-## PDF
+## New routing policy
+
+```text
+Japanese Source
+  → sources/Japanese/
+  → OriginalをそのままHuman向け正本として利用
+  → SRC + CAT
+  → DONE_ORIGINAL
+
+English Source
+  → sources/English/
+  → 日本語Source-faithful Knowledge Noteをsources/markdown/へ生成
+  → SRC + MAP + TXT + VIS + NOTE + REP + QA + CAT
+  → DONE_JAPANESE_REBUILD
+```
+
+既存Legacy原資料をこの変更だけで自動移動しません。移行は別作業として明示的に行います。
+
+GitHubの単一ファイル上限を超えるPPTX等はGitへ無理に複製せず、Google Drive等のOriginal URLをCatalogで保持します。
+
+## Legacy PDF inventory
 
 - [large_scale_cbt_slides_siggraph_advances_2024.pdf](https://drive.google.com/file/d/1ra0PbNCNcUl7xj2NKkwrQwbzN4BnzRrV/view) — 12.2 MiB
 - [SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.pdf](https://drive.google.com/file/d/1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw/view) — 47.0 MiB
@@ -17,7 +40,7 @@ PDF/PPTX原本は現在Google Driveを保管場所として維持します。Git
 - [CEDEC2024_学園アイドルマスター_モバイル性能を限界まで引き出すレンダリングパイプライン.pdf](https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view) — 7.2 MiB
 - [Frostbite PB and unified volumetrics.pdf](https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view) — 6.6 MiB
 
-## PPTX
+## Legacy PPTX inventory
 
 - [Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx](https://drive.google.com/file/d/1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37/view) — 34.7 MiB
 - [Advances_2024_Caldera_Atvi_new_template.pptx](https://drive.google.com/file/d/1jiChGgro-bgeh398mF5V-vRUIheKanZP/view) — 139.4 MiB
