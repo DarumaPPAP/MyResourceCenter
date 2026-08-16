@@ -129,6 +129,33 @@ English routeでは:
 
 Generated Markdown / Figure / Summary / SkillはDerived Artifactであり、Original Sourceを上書きしない。
 
+## Runtime source-grounding contract
+
+登録後にユーザーが、その資料を根拠として要約・分析・設計・実装・問題作成・比較・回答等を依頼した場合は、`.ai/skills/registered-source-grounding/SKILL.md` を必ず適用する。
+
+特に次の依頼はOriginal Source参照の明示Triggerとして扱う。
+
+- 「登録した資料を元に〜」
+- 「この資料を参考に〜」
+- 「MyResourceCenterの資料から〜」
+- 「この講演資料に沿って〜」
+- 特定登録資料を根拠に成果物を作る依頼
+
+Runtimeでは:
+
+```text
+Catalog / Derived Note / Generated Skill
+        ↓ locate only
+Original Source
+        ↓ mandatory verification
+Task output
+```
+
+Japanese routeではOriginalを直接読む。
+English routeでも日本語Derived Noteだけで済ませず、Original English Sourceを必ず確認する。
+
+Originalが取得可能なのにDerived Artifactだけを読んで「資料を参照した」と扱ってはいけない。
+
 ## File handling
 
 - ユーザーがGitへ直接追加した原資料をAIが勝手に移動しない。
@@ -144,3 +171,4 @@ Generated Markdown / Figure / Summary / SkillはDerived Artifactであり、Orig
 - OriginalとDerivedの責務が混ざっていない
 - Japanese / Englishの配置先が明確
 - Legacy migrationを勝手に実行していない
+- 登録資料を根拠にするRuntime依頼ではOriginal Sourceを直接確認する契約がある
