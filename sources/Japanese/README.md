@@ -1,33 +1,48 @@
-# Japanese Sources
+# Japanese Presentation Registry
 
-日本語で作成された原資料を、そのまま保持するためのフォルダです。
+このフォルダには日本語Originalの**Human閲覧Pointer / Presentation Record**を置きます。
 
-## Policy
+元資料本体は置きません。Originalは常に `../Original/` が正本です。
 
-- 日本語原資料は **Original SourceをHuman向け正本** とする。
-- PDF / PPTX等を、AIが理由なくMarkdownへ再生成しない。
-- PDFなどGitHub上で直接Previewできる形式は、Portal / Catalogから原資料を直接開く導線を優先する。
-- 原資料のファイル名は、特別な理由がない限り変更しない。
-- AIはユーザーが直接追加した原資料を勝手に移動・再圧縮・再エンコードしない。
-- 検索性のためのCatalog metadata、短い説明、Tagは追加してよい。
-- 日本語原資料のSource-faithful Markdown再構築は、ユーザーが明示的に依頼した場合のみ行う。
+## Purpose
 
-## Completion model
-
-通常の日本語資料は次で完了とする。
+日本語資料はそのまま読めるため、再生成コストをかけずPortalからOriginalを直接開けるようにする。
 
 ```text
-Original Source
-  ↓
-SRC — source identity / readability / file integrity
-  ↓
-CAT — Catalog / Portal metadata / direct source link
-  ↓
-DONE_ORIGINAL
+sources/Original/<japanese-original>
+        ↓
+sources/Japanese/<record>
+        ↓
+Portal
+        ↓
+Originalを開く
 ```
 
-`MAP / TXT / VIS / NOTE / REP / QA` の再構築Gateは通常要求しない。
+## Record minimum
 
-## Generated notes
+推奨:
 
-日本語原資料から明示的に派生Noteを作る場合も、Original Sourceの代替や正本にはしない。派生成果物は `sources/markdown/` に置き、Originalとの関係をCatalogで追跡する。
+```json
+{
+  "documentId": "DOC-...",
+  "sourceLanguage": "ja",
+  "originalPath": "sources/Original/example.pdf",
+  "presentationMode": "original",
+  "portalAction": "open-original"
+}
+```
+
+## Do not place here
+
+- PDF / PPTX等の元資料本体
+- 再生成Markdown
+- 再生成HTML
+- 再構築Figure
+
+## Completion
+
+```text
+SRC → CAT → PTR → DONE_ORIGINAL
+```
+
+AIがこの資料を根拠に作業するときはPointerの内容ではなく `originalPath` のOriginalを直接参照します。
