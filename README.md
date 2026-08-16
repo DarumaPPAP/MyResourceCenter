@@ -1,17 +1,27 @@
 # MyResourceCenter
 
-技術資料・Webサイト・PDF/PPTXから変換したMarkdownを集約する **Source Library の正本** です。
+技術資料・Webサイト・Original Source・日本語派生Knowledge Noteを集約する **Source Library の正本** です。
 
 ## Repository responsibility
 
 ```text
-Google Drive / Sources / 未登録   ← raw intake
-          │
-          ├─ Website URL registration
-          └─ Document conversion / translation / strengthening / figure extraction
+Original Document
+  │
+  ├─ Japanese → sources/Japanese/ → Original-first / direct viewing
+  │
+  └─ English  → sources/English/
+                    ↓
+             Japanese Source-faithful Rebuild
+                    ↓
+             sources/markdown/
+
+Website URL
+  ↓
+Website registration
+
                          ↓
 MyResourceCenter                  ← private Source of Truth
-          │                          Source Fact / Evidence / Markdown / Catalog / Skills
+          │                          Original / Source Fact / Derived Note / Catalog / Skills
           ├─ publish public-safe metadata
           │              ↓
           │      MyResourceCenter-Portal  ← Human Portal / GitHub Pages
@@ -26,10 +36,12 @@ UnityAgent / MyUnityMCP
 ### MyResourceCenterに置くもの
 
 - 登録済みWebサイトとSource Fact
-- PDF/PPTX由来の日本語Knowledge Note
+- 日本語Original Source
+- 英語Original Source
+- 英語Originalから再生成した日本語Knowledge Note
 - 新規Document処理用Evidence / Checkpoint
 - Markdownに必要な重要図
-- PDF/PPTX原本のインベントリとDrive参照
+- Original Sourceのインベントリと外部参照
 - AIが検索・運用するためのJSON Catalog
 - 登録・変換・強化を再現するSkills
 - Source LibraryのValidation / Maintenance Tool
@@ -47,6 +59,47 @@ UnityAgent / MyUnityMCP
 
 Human Portalは `DarumaPPAP/MyResourceCenter-Portal`、Unity Contextは `Unity-Knowledge-Products` 側で管理します。
 
+## Document language routing
+
+Document処理は `.ai/skills/document-language-routing/SKILL.md` を最初に適用します。
+
+### Japanese — Original-first
+
+日本語で完成している資料は、AIが同じ内容を再生成せずOriginal SourceそのものをHuman向け正本として扱います。
+
+```text
+sources/Japanese/<original>
+  ↓
+SRC
+  ↓
+CAT
+  ↓
+DONE_ORIGINAL
+```
+
+- OriginalをGitHub / Portalから直接開く導線を優先
+- Catalog metadata / short description / tag / search keywordを追加
+- Source-faithful Markdownや再構築FigureはDefaultでは生成しない
+- ユーザーが明示的に派生Noteを要求した場合のみ例外
+
+### English — Japanese Rebuild
+
+英語資料はOriginalを保持し、日本語Source-faithful Knowledge Noteを生成します。
+
+```text
+sources/English/<original>
+  ↓
+SRC → MAP → TXT → VIS → NOTE → REP → QA → CAT
+  ↓
+sources/markdown/<Japanese Note>
+  ↓
+DONE_JAPANESE_REBUILD
+```
+
+OriginalがPrimary Evidenceであり、日本語Markdown / Figure / Generated SkillはDerived Artifactです。
+
+既存Legacy Originalは、このルール変更だけで自動移動しません。新規追加分から `sources/Japanese/` / `sources/English/` を正本とします。
+
 ## Human Portal
 
 人間向け公開Portalは別Repositoryへ分離しています。
@@ -56,21 +109,23 @@ Human Portalは `DarumaPPAP/MyResourceCenter-Portal`、Unity Contextは `Unity-K
 
 `MyResourceCenter` 側ではPortal UIを二重管理しません。公開可能なmetadataだけをPortalへ同期します。Evidence Ledgerやprivate Source trackingはPortalへ投影しません。
 
+Japanese Originalは、PortalからSourceそのものを直接開ける導線を優先します。
+
 ## AI Index
 
-AIはHTMLをスクレイピングせず、原則JSON Catalogから対象を絞り込んでMarkdown本文を読みます。
+AIはHTMLをスクレイピングせず、原則JSON Catalogから対象を絞り込みます。
 
 - `catalog/resources.json` — 一般Source RegistryのShard Manifest
 - `catalog/websites.json` — 外部WebリソースのShard Manifest
-- `catalog/documents.json` — 変換済みMarkdown metadata
-- `catalog/originals.json` — PDF/PPTX原本インベントリ
+- `catalog/documents.json` — Derived Markdown metadata
+- `catalog/originals.json` — PDF/PPTX等Original inventory
 - `catalog/taxonomy.json` — Domain / Tag / EngineのCanonical Registry
 - `catalog/relations.json` — Resource間のKnowledge Relation
-- `catalog/collections.json` — 人間向けReading Guide
+- `catalog/collections.json` — Human向けReading Guide
 - `catalog/source-integrity.json` — Source Integrity Baseline Registry
 - `catalog/meta.json` — 件数とschema versionの正本
 
-現在件数は `catalog/meta.json` を参照してください。READMEへ件数を重複記載して更新漏れを作らない方針です。
+現在件数は `catalog/meta.json` を参照してください。READMEへ件数を重複記載しません。
 
 ## Knowledge Organization
 
@@ -93,11 +148,6 @@ Validation:
 python tools/validate_relations.py
 python tools/validate_collections.py
 python tools/test_knowledge_organization.py
-```
-
-Health 2.0:
-
-```bash
 python tools/generate_health_report.py
 ```
 
@@ -105,77 +155,54 @@ Healthは改善余地の指標であり、ValidationやMerge Gateの代替には
 
 ## Documents
 
-- `sources/markdown/` — 変換・日本語化・強化済みKnowledge Note
-- `sources/markdown/images/` — Markdown埋め込み用重要図
-- `sources/evidence/` — 新規 / 全面再強化DocumentのEvidence Ledger / Source Unit Checkpoint
+- `sources/Japanese/` — 日本語Original Source。原則そのまま閲覧
+- `sources/English/` — 英語Original Source。日本語Rebuildの入力
+- `sources/markdown/` — 主にEnglish Sourceから生成した日本語Knowledge Note
+- `sources/markdown/images/` — Derived Markdown埋め込み用重要図
+- `sources/evidence/` — English Rebuild等のEvidence Ledger / Source Unit Checkpoint
 - `sources/websites/registered-websites.md` — GitHub上で確認できるWeb一覧
-- `sources/originals/README.md` — 原本一覧
+- `sources/originals/README.md` — Legacy Original inventory / migration note
 - `generated/skills/` — Knowledge Note / Collectionから生成する再生成可能Agent Skill
 
-> 100 MiBを超えるPPTXが複数存在するため、原本バイナリは通常Gitへ無理に複製せずGoogle Driveを保管場所として維持します。GitHubにはインベントリと変換成果物を置きます。
+> GitHubの単一ファイル上限を超えるOriginalは無理にcommitせず、Google Drive等のOriginal URL / IDをCatalogへ保持します。
 
-## Knowledge Note V2 — Progressive Synthesis
+## Knowledge Note V2 / Source-faithful Rebuild
 
-新規Documentおよび全面再強化するDocumentは **Knowledge Note V2** を基準にします。
+Knowledge Note生成は、**English Sourceを日本語で再利用可能にする場合がDefault対象**です。
 
-V2の目的は「要約を少し詳しくする」ことでも、Sourceをそのまま長文化することでもありません。
-
-**原資料を毎回開き直さなくても主要な技術判断・実装構造・性能条件・失敗理由・制約を追え、同時に人間が重要事項を理解しやすいKnowledge Document**を作ります。
-
-中心原則は **Lossless Source Preservation + Progressive Synthesis** です。
+目的は単純要約ではなく、原資料の説明順・具体例・数値・比較・失敗理由・制約を追える日本語Knowledge Documentを作ることです。
 
 ```text
+English Original
+  ↓
 Structure Scan
   ↓
-Source Unit processing
+Source Unit / Preservation Map
   ↓
-Evidence Ledger + Checkpoint
+Evidence
   ↓
-Provisional understanding / Mutable outline / Draft
+Japanese Source-faithful Draft
   ↓
-Coverage Review
+Representation / Visual Review
   ↓
-Presentation Review
+QA
   ↓
-Final Knowledge Note
+Final Japanese Knowledge Note
 ```
-
-主な要件:
-
-- Source Coverage Mapは維持するが、Coverage完成まで本文作成を禁止するWriting Gateにはしない
-- Coverage未完了でも十分なEvidenceがあるSectionからProvisional Draftを開始できる
-- `coverage_status: complete` はWriting permissionではなくFinalization permission
-- Source Layer / Knowledge Layer / Presentation Layerを分離する
-- Critical / Important / Supporting / ReferenceでHuman Documentの情報密度を変える
-- Problem → Requirements → Attempts → Rejected alternatives → Adopted design → Result → ConstraintをSourceにある範囲で保持
-- Architecture / Pipeline / Data / Buffer / Algorithm / Code / Equationを重要度に応じて保持
-- Performance値はGPU / Platform / Resolution / Quality / Scene条件とセットで保持
-- Failure Mode / Artifact / Worst caseをKnowledgeとして保持
-- Source順ではなく、人間が理解しやすい順へ再構成してよい
-- `情報境界`でfull / partial extractionと外部補完を明記
-- Genericな一般論やChecklistによる文字数水増しは禁止
-- 固定文字数・固定Heading数は品質Hard GateではなくDiagnostic Signalとして扱う
 
 正本:
 
-- `.ai/skills/strengthen-markdown/SKILL.md`
-- `.ai/skills/strengthen-markdown/references/knowledge-note-v2.md`
+- `.ai/skills/document-language-routing/SKILL.md`
 - `.ai/skills/register-document/SKILL.md`
-- `docs/progressive-knowledge-synthesis.md`
+- `.ai/skills/strengthen-markdown/SKILL.md`
+- `.ai/skills/representation-decision/SKILL.md`
+- `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`
 
-Processing Workspace:
-
-```bash
-python tools/knowledge_processing_state.py init --help
-python tools/validate_progressive_knowledge.py
-python tools/test_progressive_knowledge.py
-```
-
-V1資料は即座に無効にはせず、原本を再読しながらV2へ段階移行します。単純にmarkerだけをV2へ変更してはいけません。
+Japanese Originalに同じPipelineを自動適用しません。
 
 ## Agent Knowledge Skill
 
-`book-to-skill`のProgressive Disclosure / on-demand chapter / fold-in思想を参考に、Final Knowledge NoteまたはCollectionからAgent向け派生Skillを生成できます。
+Final Knowledge NoteまたはCollectionからAgent向け派生Skillを生成できます。
 
 ```text
 Final Knowledge Note / Collection
@@ -192,9 +219,7 @@ generated/skills/<slug>/
 
 - Skill: `.ai/skills/compile-knowledge-skill/SKILL.md`
 - Generated SkillはSource of Truthではなく再生成可能なDerived Artifact
-- 詳細Knowledgeはchapterへ分離し、質問に必要なものだけon-demandで読む
-- Skill → Evidence → Knowledge Note → Original Sourceへ戻れるTraceabilityを優先する
-- Collectionから複数Source統合Skillを生成できる設計とする
+- Skill → Evidence → Knowledge Note → Original Sourceへ戻れるTraceabilityを優先
 
 Validation:
 
@@ -204,42 +229,38 @@ python tools/validate_generated_skills.py
 
 ## Registration Skills
 
+- `.ai/skills/document-language-routing/SKILL.md` — 最初にJapanese / English Routeを決定
 - `.ai/skills/register-website/SKILL.md`
 - `.ai/skills/register-document/SKILL.md`
 - `.ai/skills/strengthen-markdown/SKILL.md`
+- `.ai/skills/representation-decision/SKILL.md`
 - `.ai/skills/compile-knowledge-skill/SKILL.md`
-- `.ai/skills/knowledge-figure-design/SKILL.md` — Knowledge Note向け日本語SVG設計。Architecture / Flow / Sequence / State / ER / Timeline / Chart等27 Diagram Type対応。
+- `.ai/skills/knowledge-figure-design/SKILL.md`
 - `.ai/skills/library-maintenance/SKILL.md`
 
-### Knowledge Figure flow
+### Derived Knowledge Figure flow
 
 ```text
-Source Fact
+English Source Fact
    ↓
 strengthen-markdown
    ↓ figure is useful?
+representation-decision
+   ↓
 knowledge-figure-design
-   ↓
-Diagram Type selection (27 types)
-   ↓
-Diagram Model
-   ↓
-SVG layout / routing
    ↓
 Source Integrity + Visual QA
    ↓
-Markdown + catalog/documents.json
+Japanese Markdown
 ```
 
-図は装飾目的で増やさず、文章・表より速く正確に理解できる場合だけ作成します。再構成図はSource Factを保持し、原資料にない数値・因果・性能差を追加しません。
-
-資料登録時は **Google Drive `KnowledgeLibrary/Sources/未登録` を最初に確認**し、対象が存在する場合にのみ変換を開始します。
+図は装飾目的で増やさず、Original Figureの方がEvidenceとして優れる場合はOriginalを優先します。
 
 ## Validation
 
-`tools/validate_library.py` と `.github/workflows/validate-library.yml` がSource Library / Catalog / Markdown参照 / Knowledge Figure Skill構成の整合性を検証します。
+`tools/validate_library.py` と `.github/workflows/validate-library.yml` がSource Library / Catalog / Markdown参照 / Skill構成の整合性を検証します。
 
-Progressive Knowledge追加Validation:
+追加Validation:
 
 ```bash
 python tools/test_progressive_knowledge.py
@@ -247,12 +268,4 @@ python tools/validate_progressive_knowledge.py
 python tools/validate_generated_skills.py
 ```
 
-Knowledge Note V2では以下をHard Gateとして重視します。
-
-- Source scope / coverage status
-- 原資料カバレッジ
-- Information boundary
-- Critical EvidenceのFinalization整合
-- Catalog / image / Source boundary整合
-
-一方、文字数・Heading数・Topic固有Section数はQuality diagnosisとして `tools/audit_knowledge_depth.py` で確認し、それ自体をMerge Hard Gateにはしません。
+Original / Derived / Source language / pathの責務を混在させないことを優先します。
