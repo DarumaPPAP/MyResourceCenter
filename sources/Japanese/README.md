@@ -1,43 +1,26 @@
 # Japanese Presentation Registry
 
-このフォルダには日本語Originalの**Human閲覧Pointer / Presentation Record**を置きます。
+このフォルダには日本語Originalの**Human閲覧Pointer / Presentation Record**を置きます。元資料本体は `../Original/` が正本です。
 
-元資料本体は置きません。Originalは常に `../Original/` が正本です。
+## Current index
 
-## Purpose
+- Registry: `index.json`
+- Classified: **57 documents**
+  - PDF: 52
+  - PPTX: 5
+- Storage: Git LFS
 
-日本語資料はそのまま読めるため、再生成コストをかけずPortalからOriginalを直接開けるようにする。
+日本語資料は再生成せず、PortalからOriginalを直接開きます。
 
 ```text
-sources/Original/<japanese-original>
+sources/Original/PDF|pptx/<japanese-original>
         ↓
-sources/Japanese/<record>
+sources/Japanese/index.json
         ↓
 Portal
         ↓
 Originalを開く
 ```
-
-## Record minimum
-
-推奨:
-
-```json
-{
-  "documentId": "DOC-...",
-  "sourceLanguage": "ja",
-  "originalPath": "sources/Original/example.pdf",
-  "presentationMode": "original",
-  "portalAction": "open-original"
-}
-```
-
-## Do not place here
-
-- PDF / PPTX等の元資料本体
-- 再生成Markdown
-- 再生成HTML
-- 再構築Figure
 
 ## Completion
 
@@ -45,4 +28,6 @@ Originalを開く
 SRC → CAT → PTR → DONE_ORIGINAL
 ```
 
-AIがこの資料を根拠に作業するときはPointerの内容ではなく `originalPath` のOriginalを直接参照します。
+AIが登録資料を根拠に作業するときはRegistryやPortalではなくOriginalを直接参照します。
+
+ファイル名だけでは主言語を断定できない資料は `sources/Original/unclassified.json` に残し、Original本文を確認できる時点で再分類します。
