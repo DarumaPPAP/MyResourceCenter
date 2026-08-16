@@ -1,15 +1,17 @@
 # English Presentation Registry
 
-このフォルダにはEnglish Originalから生成・Deployした**日本語HTML PresentationのDeployment Record**を置きます。
+このフォルダにはEnglish Originalから生成・Deployする**日本語HTML PresentationのDeployment Record**を置きます。元資料本体は `../Original/` が正本です。
 
-元資料本体は置きません。Originalは常に `../Original/` が正本です。
+## Current index
 
-## Purpose
-
-英語資料は日本語で読めるHuman Presentationへ再構築し、PortalへDeployする。
+- Registry: `index.json`
+- Classified: **21 documents**
+  - PDF: 8
+  - PPTX: 13
+- Storage: Git LFS
 
 ```text
-sources/Original/<english-original>
+sources/Original/PDF|pptx/<english-original>
         ↓
 Source-faithful Japanese rebuild
         ↓
@@ -20,25 +22,7 @@ MyResourceCenter-Portal/documents/English/<slug>/index.html
 sources/English/<deployment-record>
 ```
 
-## Record minimum
-
-推奨:
-
-```json
-{
-  "documentId": "DOC-...",
-  "sourceLanguage": "en",
-  "originalPath": "sources/Original/example.pptx",
-  "presentationMode": "translated-html",
-  "portalPath": "documents/English/example/index.html",
-  "portalUrl": "https://...",
-  "deployStatus": "deployed",
-  "sourceHash": "...",
-  "generatedFrom": "original"
-}
-```
-
-## English rebuild requirements
+## Rebuild requirements
 
 - Original全Page / Slideを確認
 - Relevant Speaker Notes / Appendix / Figure / Table / Codeを確認
@@ -48,11 +32,6 @@ sources/English/<deployment-record>
 - Static HTMLとしてPortalへDeploy
 - OriginalへのlinkをHTML内に常設
 
-## Do not place here
+`index.json` はLanguage RoutingのRegistryであり、AIのEvidenceではありません。AIが登録資料を根拠に作業するときは必ずOriginalへ戻ります。
 
-- PDF / PPTX等の元資料本体
-- AI Source of Truthとして扱う本文
-
-HTML本体はPortal repositoryに置き、このフォルダはDeploy先とOriginalを結ぶRegistryとして使います。
-
-AIが登録資料を根拠に作業するときはPortal HTMLではなく `originalPath` のOriginalを直接参照します。
+ファイル名だけでは主言語を断定できない資料は `sources/Original/unclassified.json` に残します。
