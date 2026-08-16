@@ -1,180 +1,114 @@
 ---
 name: representation-decision
-description: English Sourceから日本語Derived Noteを作る際に、保持済みSource FactをProse・Table・Code・Original Figure・Reconstructed Diagram・Chartのどの形で提示するか決める。Japanese Original-first routeでは通常使用しない。
+description: English Originalを日本語Portal HTMLへ再構築するとき、保持済みSource FactをProse・Table・Code・Original Figure・Reconstructed Diagram・Chart・Mixedのどれで提示するか決める。Retentionの可否は決めない。
 ---
 
 # representation-decision
 
-## Applicability
-
-最初に `.ai/skills/document-language-routing/SKILL.md` のRouteを確認する。
-
-- **Japanese / Original-first**: 通常このSkillを適用しない。Original SourceをそのままHuman向け正本として使う。
-- **English / Japanese Rebuild**: このSkillを適用する。
-- Japanese Sourceでもユーザーが明示的にDerived Markdown / Figure作成を依頼した場合のみ例外的に使用可。
-
 ## Purpose
 
-このSkillは**何を残すかを選別するためのものではない。**
+このSkillは**何を残すかを選別しない。**
 
-English Source-faithful Rebuildで保持すべきSource FactはUpstreamで確定済みとし、その情報を:
+English Originalから保持すべきSource FactはUpstreamで確定済みとし、Portal HTMLで最も正確かつ読みやすいPresentationを決める。
 
-- prose
-- table
-- code
-- original-figure
-- reconstructed-diagram
-- chart
-- mixed
+## Candidate representations
 
-のどの形式で最も正確かつ分かりやすく提示するかを決める。
-
-**Representation Decisionで低PriorityになったFactをDerived Markdownから削除してはいけない。**
+- `prose`
+- `table`
+- `code`
+- `original-figure`
+- `reconstructed-diagram`
+- `chart`
+- `mixed`
 
 ## Core rule
 
 ```text
-English Original Source
+Original Source Unit
   ↓
 Preservation Map
-  ↓
+  ↓ retention確定
 Japanese Source-faithful Content
   ↓
 Representation Decision
-  ├─ prose
-  ├─ table
-  ├─ code
-  ├─ original-figure
-  ├─ reconstructed-diagram
-  ├─ chart
-  └─ mixed
   ↓
-Presentation Enhancement
+Portal HTML Presentation
 ```
 
-RetentionとPresentationを分離する。
+Representation Decisionで低PriorityになったFactを消してはいけない。
 
-## Source Figure rule
+## Original Figure
 
-### `original-figure`
-
-次の場合はOriginal Figureを優先する。
+次は `original-figure` を優先する。
 
 - Screenshot自体がEvidence
 - UI配置が重要
 - Before / AfterのVisual差が重要
 - Graph形状が重要
-- Source固有の画像・写真・比較Visual
-- 再構成すると情報が落ちるRiskがある
+- 写真 / render result / comparison visualが重要
+- 再構成すると情報欠落Riskが高い
 
-### `reconstructed-diagram`
+## Reconstructed / Supplemental Visual
 
-次の場合に再構成を検討する。
+次の場合は生成を検討する。
 
-- Source FigureのTextが小さい / 読みにくい
-- 複数Slideで1つのPipelineを説明している
-- Component / Flow / Memory / Stateを日本語で整理すると理解が速い
+- Original Figureの文字が小さく日本語化が必要
+- 複数Slideで一つのPipeline / Flowを説明している
+- Architecture / Sequence / State / Memory / Buffer等を日本語で整理すると理解が速い
 - Source Factだけで安全に再構成できる
 
-Original Figureにしかない固有情報を落とす場合は不合格。
+生成する場合は必ず `.ai/skills/knowledge-figure-design/SKILL.md` を適用する。
 
-### `supplemental visual`
+## Prose
 
-Sourceに存在しないVisualでも、Source Factを安全に統合でき理解をかなり助ける場合は追加可。
+- 説明
+- 因果
+- Context
+- Trade-off
+- Caveat
+- Sourceの教育的な段階説明
 
-Source Figureの代替ではなく追加資料。
+## Table
 
-## Candidate representations
+- List / Attributes
+- Exact comparison
+- Numeric condition
+- Feature matrix
+- Platform / Tool / Protocol一覧
 
-### prose
-説明、因果、Context、Trade-off、Caveat、Sourceの教育的な段階説明。
+Source Listを代表例だけに減らしてはいけない。
 
-### table
-List、Attributes、Exact comparison、Numeric condition、Feature matrix、Platform / Tool / Protocol一覧。
+## Code
 
-Source Listを代表例だけへ減らしてTable化しない。
+- Source Code
+- Pseudocode
+- API / Command
+- Data schema
+- Algorithm syntax
 
-### code
-Code、Pseudocode、API / Command、Data schema、Algorithm syntax。
+## Mixed
 
-### original-figure
-Source VisualそのものがEvidence。
+HTMLではMixedを積極的に使ってよい。
 
-### reconstructed-diagram
-Architecture、Pipeline、Data Flow、State、Timeline、Dependency、Memory / Buffer、Algorithm step、Failure → Mitigation。
-
-### chart
-Performance、Memory、Trend、Distribution、Budget。
-
-### mixed
-Source本文を残しながらTable / Figure / Codeを追加する。
-
-**mixedを積極的に使う。** FigureがあるからProseを消さない。
-
-## No fixed figure count
-
-禁止:
-
-- 3枚固定
-- 5枚固定
-- 章ごと1枚
-- 20ページごと1枚
-- 見栄えの最低枚数
-
-Meaningful Source Visualの保持とSupplemental Visual生成は別物として扱う。
+FigureがあるからProseを消すのではなく、Source本文 + Visual / Table / Codeの複数経路で理解できるようにする。
 
 ## Decision criteria
 
-- `sourceFidelity`
-- `comprehension`
-- `precision`
-- `structuralFidelity`
-- `searchability`
-- `reuse`
-- `distortionRisk`
+優先順:
 
-最優先は`sourceFidelity`。
-
-## Decision record
-
-推奨:
-
-```json
-{
-  "id": "REP-001",
-  "topic": "solver-comparison",
-  "sourceRanges": ["slides 43-52"],
-  "sourcePreservation": "prose+table",
-  "bestRepresentation": "mixed",
-  "visualRequired": true,
-  "visualRole": "supplemental",
-  "artifact": "sources/markdown/images/example_ja.svg",
-  "reason": "Sourceの段階説明は本文に保持し、比較だけ図で補助する"
-}
-```
-
-`visualRole`:
-
-- `source-original`
-- `source-reconstructed`
-- `supplemental`
-
-## Integration
-
-- `original-figure` → provenanceを保持
-- `reconstructed-diagram` / `chart` → `.ai/skills/knowledge-figure-design/SKILL.md`
-- `table` / `code` / `prose` → Source-faithful Bodyへ
-- `mixed` → Proseを残したまま補助表現を追加
+1. `sourceFidelity`
+2. `precision`
+3. `comprehension`
+4. `structuralFidelity`
+5. `readability`
+6. `reuse`
+7. `distortionRisk`
 
 ## Acceptance
 
-- Japanese Original-first routeへ不要なFigure再生成を要求していない
-- Representation DecisionがRetention Decisionになっていない
-- Unique Source Factを候補選定で削除していない
-- Source Listを勝手に減らしていない
-- Source Figureの固有情報を保持している
-- Supplemental FigureとSource Figureを区別している
-- Visualを追加しても本文が薄くなっていない
-- Figure数を先決めしていない
-
-**最適化対象は情報量ではなく、English Sourceを日本語Derived Noteとしてどう正確に見せるか。**
+- Retention Decisionになっていない
+- Unique Source Factを削除していない
+- Original Figureの固有情報を保持している
+- generated visualはknowledge-figure-designへRoutingしている
+- Sourceの教育的な段階説明がProse側に残る
+- 最終RepresentationがPortal HTMLで読める形になっている
