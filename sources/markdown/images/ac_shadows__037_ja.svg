@@ -1,19 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-<rect width="1600" height="900" fill="#0f172a"/>
-<text x="80" y="90" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="42" font-weight="700">AC Shadows - Probe Volume Buffers</text>
-<text x="80" y="135" fill="#94a3b8" font-family="Arial, sans-serif" font-size="24">Source reconstruction: slides/pages 36-37</text>
-<rect x="80" y="210" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
-<text x="115" y="255" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Volume</text>
-<text x="125" y="295" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">5 cascades × 16×16×8 = 10,240 probes</text>
-<text x="125" y="327" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">2 m - 32 m spacing; largest grid covers 512 m</text>
-<text x="125" y="359" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Toroidal addressing; per-probe world-space relocation offset.</text>
-<rect x="80" y="380" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
-<text x="115" y="425" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Per-probe buffers</text>
-<text x="125" y="465" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">G-buffer: 20×20, 14 B/pixel (64-bit material + 32-bit normals/sun shadow + 16-bit depth)</text>
-<text x="125" y="497" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Visibility: 10×10 (+1 border =&gt; 12×12), 2 B/pixel</text>
-<text x="125" y="529" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Radiance: 10×10 (+1 border), 8 B/pixel; Irradiance: 5×5 (+1 border), 8 B/pixel</text>
-<rect x="80" y="550" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
-<text x="115" y="595" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Memory</text>
-<text x="125" y="635" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">G-buffer 55 MB + Visibility 2.8 MB + Radiance 11 MB + Irradiance 3.8 MB</text>
-<text x="125" y="667" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Total probe-buffer memory: ~73 MB for ~10k probes.</text>
-<text x="80" y="850" fill="#64748b" font-family="Arial, sans-serif" font-size="20">Reconstructed from SIGGRAPH 2025 source; values preserved from source tables.</text></svg>
+<!-- knowledge-figure-design type: High-Level -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:29px;font-weight:800;fill:#ff8a3d}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}</style>
+<text x="72" y="54" class="eyebrow">HIGH-LEVEL</text><text x="72" y="100" class="title" data-bounds="strict">AC Shadows — Probe Volume &amp; Memory</text><text x="72" y="154" class="sub" data-bounds="strict">5 cascades / 10,240 probesの構造と約73MBのbuffer内訳を分離して読む</text>
+<rect x="72" y="240" width="346" height="238" rx="8" class="focal" data-bounds="strict"/><g data-fit="text" data-box="98,260,294,176"><text x="98" y="278" class="h">Probe Layout</text><text x="98" y="316" class="metric">10,240 probes</text><text x="98" y="354" class="body"><tspan x="98">5 cascades × 16×16×8</tspan></text><text x="98" y="385" class="body">spacing 2–32 m</text><text x="98" y="416" class="body">largest coverage 512 m</text></g>
+<rect x="442" y="240" width="346" height="238" rx="8" class="node" data-bounds="strict"/><g data-fit="text" data-box="468,260,294,176"><text x="468" y="278" class="h">G-buffer</text><text x="468" y="316" class="metric">55 MB</text><text x="468" y="354" class="body">20×20</text><text x="468" y="385" class="body">14 B / pixel</text></g>
+<rect x="812" y="240" width="346" height="238" rx="8" class="node" data-bounds="strict"/><g data-fit="text" data-box="838,260,294,176"><text x="838" y="278" class="h">Visibility</text><text x="838" y="316" class="metric">2.8 MB</text><text x="838" y="354" class="body">10×10 + border → 12×12</text><text x="838" y="385" class="body">2 B / pixel</text></g>
+<rect x="1182" y="240" width="346" height="238" rx="8" class="node" data-bounds="strict"/><g data-fit="text" data-box="1208,260,294,176"><text x="1208" y="278" class="h">Radiance</text><text x="1208" y="316" class="metric">11 MB</text><text x="1208" y="354" class="body">10×10 + border</text><text x="1208" y="385" class="body">8 B / pixel</text></g>
+<rect x="72" y="502" width="346" height="238" rx="8" class="node" data-bounds="strict"/><g data-fit="text" data-box="98,522,294,176"><text x="98" y="540" class="h">Irradiance</text><text x="98" y="578" class="metric">3.8 MB</text><text x="98" y="616" class="body">5×5 + border</text><text x="98" y="647" class="body">8 B / pixel</text></g>
+<rect x="442" y="502" width="346" height="238" rx="8" class="node" data-bounds="strict"/><g data-fit="text" data-box="468,522,294,176"><text x="468" y="540" class="h">Addressing</text><text x="468" y="578" class="body">Toroidal addressing</text><text x="468" y="609" class="body"><tspan x="468">per-probe relocation</tspan><tspan x="468" dy="25">offset</tspan></text></g><text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text></svg>

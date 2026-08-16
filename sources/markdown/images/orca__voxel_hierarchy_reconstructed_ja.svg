@@ -1,16 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
-<rect width="1200" height="560" fill="#111"/>
-<g font-family="sans-serif" fill="#f5f5f5">
-<text x="45" y="55" font-size="30" font-weight="bold">Multi-scale Voxel Hierarchy / GPU HashMap</text>
-<g text-anchor="middle" font-size="22">
-<rect x="80" y="135" width="220" height="80" rx="10" fill="#333"/><text x="190" y="182">細かい Voxel</text>
-<rect x="385" y="135" width="220" height="80" rx="10" fill="#333"/><text x="495" y="182">中間 Voxel</text>
-<rect x="690" y="135" width="220" height="80" rx="10" fill="#333"/><text x="800" y="182">粗い Voxel</text>
-</g>
-<g stroke="#ddd" stroke-width="4" fill="none"><path d="M300 175 H385"/><path d="M605 175 H690"/></g>
-<text x="80" y="290" font-size="23">1. first-hit を全 scale へ identify / allocate</text>
-<text x="80" y="340" font-size="23">2. smallest voxel に path radiance を注入</text>
-<text x="80" y="390" font-size="23">3. 16.16 fixed-point atomic add で child へ downrez</text>
-<text x="80" y="440" font-size="23">4. lookup は小→大。複数 hit は coarse voxel で aggregate</text>
-<text x="80" y="495" font-size="20">Source notation: scale range 8^-A … 8^B（例 A=-2, B=3）</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Nested -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:29px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.warn{fill:#272318;stroke:#e2b85c;stroke-width:2}.danger{fill:#281b1d;stroke:#e27c7c;stroke-width:2}.success{fill:#19241e;stroke:#78c995;stroke-width:2}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.link{fill:none;stroke:#67a7ff;stroke-width:3}.axis{stroke:#778190;stroke-width:2}.rule{stroke:#343c49;stroke-width:2}</style>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker><marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"/></marker></defs><text x="72" y="54" class="eyebrow">NESTED</text><text x="72" y="100" class="title" data-bounds="strict">ORCA — GPU HashMap + Multi-scale Voxel Hierarchy</text><text x="72" y="154" class="sub" data-bounds="strict">同じfirst hitを複数scaleへ登録し、fine miss時にcoarse voxelへfallbackする</text><rect x="160" y="230" width="1280" height="500" rx="8" class="node" data-bounds="strict"/><text x="184" y="270" class="h">GPU HashMap</text><text x="184" y="302" class="small">map-address hash + checksum hash + linear probing</text><rect x="265" y="322" width="1070" height="346" rx="8" class="node2" data-bounds="strict"/><text x="289" y="362" class="h">Spatial / Direction Key</text><text x="289" y="394" class="small">position・incoming direction・voxel scaleをquantize</text><rect x="370" y="414" width="860" height="192" rx="8" class="node" data-bounds="strict"/><text x="394" y="454" class="h">Fine Voxel</text><text x="394" y="486" class="small">first-hit radianceを最小scaleへinsert</text><rect x="475" y="506" width="650" height="38" rx="8" class="focal" data-bounds="strict"/><text x="499" y="546" class="h">Coarse Voxel</text><text x="499" y="578" class="small">16.16 fixed-point atomicでaggregate / downrez</text><text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text></svg>

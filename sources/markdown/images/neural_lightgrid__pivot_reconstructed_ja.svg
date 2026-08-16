@@ -1,41 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
-  <rect width="1200" height="520" fill="#111318"/>
-  <text x="60" y="60" fill="#ffffff" font-size="30" font-family="sans-serif" font-weight="700">Neural Light Grid — Production Pivot</text>
-  <text x="60" y="95" fill="#b7c0cc" font-size="18" font-family="sans-serif">Source slides 21–48 の失敗→要求縮小→weighting function への転換</text>
-  <g font-family="sans-serif">
-    <rect x="60" y="150" width="240" height="220" rx="16" fill="#202632" stroke="#77849a"/>
-    <text x="85" y="190" fill="#ffffff" font-size="22" font-weight="700">Idea 1</text>
-    <text x="85" y="225" fill="#d8dee8" font-size="18">Radiance → MLP</text>
-    <text x="85" y="260" fill="#d8dee8" font-size="16">1 inch bake</text>
-    <text x="85" y="290" fill="#d8dee8" font-size="16">128 bricks ≈ 1 ms / PS4</text>
-    <text x="85" y="320" fill="#ffb4a9" font-size="16">Bake 1–2 h</text>
-    <text x="85" y="350" fill="#ffb4a9" font-size="16">Training ≈ 16 h</text>
-
-    <rect x="360" y="150" width="240" height="220" rx="16" fill="#202632" stroke="#77849a"/>
-    <text x="385" y="190" fill="#ffffff" font-size="22" font-weight="700">Idea 2</text>
-    <text x="385" y="225" fill="#d8dee8" font-size="18">Latent + shared decoder</text>
-    <text x="385" y="260" fill="#d8dee8" font-size="16">6×512 decoder</text>
-    <text x="385" y="290" fill="#ffb4a9" font-size="16">≈ 3 ms / 4×4×4 brick</text>
-    <text x="385" y="320" fill="#ffb4a9" font-size="16">128 bricks &gt; 300 ms</text>
-    <text x="385" y="350" fill="#ffb4a9" font-size="16">quality still insufficient</text>
-
-    <rect x="660" y="150" width="210" height="220" rx="16" fill="#202632" stroke="#77849a"/>
-    <text x="685" y="190" fill="#ffffff" font-size="22" font-weight="700">Pivot</text>
-    <text x="685" y="225" fill="#d8dee8" font-size="17">「MLに求め過ぎた」</text>
-    <text x="685" y="260" fill="#d8dee8" font-size="16">lower-frequency signal</text>
-    <text x="685" y="290" fill="#d8dee8" font-size="16">existing Light Grid</text>
-    <text x="685" y="320" fill="#d8dee8" font-size="16">async lookup</text>
-
-    <rect x="930" y="150" width="210" height="220" rx="16" fill="#16352c" stroke="#72d3aa"/>
-    <text x="955" y="190" fill="#ffffff" font-size="22" font-weight="700">Shipping direction</text>
-    <text x="955" y="225" fill="#d8fff0" font-size="16">probe valueを置換しない</text>
-    <text x="955" y="260" fill="#d8fff0" font-size="16">weight Φp(x) を改善</text>
-    <text x="955" y="295" fill="#d8fff0" font-size="16">global solve → local</text>
-    <text x="955" y="330" fill="#d8fff0" font-size="16">small modelへ落とす</text>
-  </g>
-  <g stroke="#9aa7b8" stroke-width="4" fill="none">
-    <path d="M310 260 H345"/><path d="M610 260 H645"/><path d="M880 260 H915"/>
-  </g>
-  <g fill="#9aa7b8"><path d="M345 260 l-12 -8 v16z"/><path d="M645 260 l-12 -8 v16z"/><path d="M915 260 l-12 -8 v16z"/></g>
-  <text x="60" y="455" fill="#9aa7b8" font-size="15" font-family="sans-serif">source-reconstructed: sourceの因果・数値を読みやすく再配置。Source screenshotの複製ではない。</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Process -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:29px;font-weight:800;fill:#ff8a3d}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.warn{fill:#272318;stroke:#e2b85c;stroke-width:2}.danger{fill:#281b1d;stroke:#e27c7c;stroke-width:2}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}</style><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker></defs>
+<text x="72" y="54" class="eyebrow">PROCESS</text><text x="72" y="100" class="title" data-bounds="strict">Neural Light Grid — Research Pivot</text><text x="72" y="154" class="sub" data-bounds="strict">高周波radianceのML再構成を捨て、低周波Light Gridのweighting最適化へ移る</text>
+<rect x="72" y="260" width="343" height="360" rx="8" class="danger" data-bounds="strict"/><text x="96" y="298" class="eyebrow">STEP 01</text><g data-fit="text" data-box="98,314,291,264"><text x="98" y="332" class="h">Idea 1: Per-Voxel MLP</text><text x="98" y="370" class="body">1-inch lighting</text><text x="98" y="401" class="body">128 bricks/frame ≈ 1 ms PS4</text><text x="98" y="432" class="body"><tspan x="98">small scene bake 1–2 h /</tspan><tspan x="98" dy="25">train ≈16 h</tspan></text></g><path d="M415 440L443 440" class="edge" marker-end="url(#arr)"/>
+<rect x="443" y="260" width="343" height="360" rx="8" class="danger" data-bounds="strict"/><text x="467" y="298" class="eyebrow">STEP 02</text><g data-fit="text" data-box="469,314,291,264"><text x="469" y="332" class="h">Idea 2: GQN-like Latent</text><text x="469" y="370" class="body"><tspan x="469">6×512 decoder ≈3 ms / 4³</tspan><tspan x="469" dy="25">brick PS4</tspan></text><text x="469" y="426" class="body">128 bricksなら &gt;300 ms</text><text x="469" y="457" class="body">wider modelもquality target未達</text></g><path d="M786 440L814 440" class="edge" marker-end="url(#arr)"/>
+<rect x="814" y="260" width="343" height="360" rx="8" class="warn" data-bounds="strict"/><text x="838" y="298" class="eyebrow">STEP 03</text><g data-fit="text" data-box="840,314,291,264"><text x="840" y="332" class="h">Pivot</text><text x="840" y="370" class="body"><tspan x="840">high-frequency reconstructio</tspan><tspan x="840" dy="25">nを諦める</tspan></text><text x="840" y="426" class="body">production runtime costを優先</text></g><path d="M1157 440L1185 440" class="edge" marker-end="url(#arr)"/>
+<rect x="1185" y="260" width="343" height="360" rx="8" class="focal" data-bounds="strict"/><text x="1209" y="298" class="eyebrow">STEP 04</text><g data-fit="text" data-box="1211,314,291,264"><text x="1211" y="332" class="h">Light Grid Weighting</text><text x="1211" y="370" class="body">probe valueは明示的に保持</text><text x="1211" y="401" class="body"><tspan x="1211">spatial weighting functionを学</tspan><tspan x="1211" dy="25">習 / 圧縮</tspan></text></g><text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text></svg>

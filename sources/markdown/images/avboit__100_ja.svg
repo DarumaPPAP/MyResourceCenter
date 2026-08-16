@@ -2,23 +2,55 @@
 <!-- knowledge-figure-design type: Bar chart -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
 <rect width="1600" height="900" fill="#111318"/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+
+<style>
+text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}
+.title{font-size:38px;font-weight:700}
+.sub{font-size:19px;fill:#a8b0bd}
+.h{font-size:23px;font-weight:700}
+.body{font-size:17px}
+.small{font-size:15px;fill:#a8b0bd}
+.metric{font-size:29px;font-weight:800;fill:#ff8a3d}
+.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}
+.node2{fill:#202631;stroke:#343c49;stroke-width:2}
+.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}
+.warn{fill:#272318;stroke:#e2b85c;stroke-width:2}
+.danger{fill:#281b1d;stroke:#e27c7c;stroke-width:2}
+.success{fill:#19241e;stroke:#78c995;stroke-width:2}
+.edge{fill:none;stroke:#a8b0bd;stroke-width:3}
+.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+.link{fill:none;stroke:#67a7ff;stroke-width:3}
+.axis{stroke:#778190;stroke-width:2}
+.rule{stroke:#343c49;stroke-width:2}
+</style>
+
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"/></marker>
+</defs>
 <text x="72" y="54" class="eyebrow">BAR CHART</text>
 <text x="72" y="100" class="title" data-bounds="strict">AVBOIT — Packed Extinction Performance</text>
-<text x="72" y="154" class="sub" data-bounds="strict">正確なspinlockより、飽和位置だけを保存する設計が高速</text>
-<line x1="470" y1="240" x2="470" y2="540" class="axis"/>
-<text x="72" y="290" class="body" data-bounds="strict">MRT RGB10 MUL</text>
-<rect x="470" y="267" width="386" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="870" y="291" class="small" data-bounds="strict">0.81 ms</text>
-<text x="72" y="360" class="body" data-bounds="strict">U8 + Spinlock</text>
-<rect x="470" y="337" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
-<text x="1414" y="361" class="small" data-bounds="strict">1.95 ms</text>
-<text x="72" y="430" class="body" data-bounds="strict">U8 Overflow-Min</text>
-<rect x="470" y="407" width="434" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="918" y="431" class="small" data-bounds="strict">0.91 ms</text>
-<text x="72" y="500" class="body" data-bounds="strict">RGB 10|10|10</text>
-<rect x="470" y="477" width="453" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="937" y="501" class="small" data-bounds="strict">0.95 ms</text>
-<text x="72" y="846" class="small" data-bounds="strict">条件：1080p PS5、17M overdraw pixels。原資料に記載された値のみ使用。</text>
+<text x="72" y="154" class="sub" data-bounds="strict">同一条件のms比較。Spinlock完全修復よりOverflow-Minが高速</text>
+<line x1="470" y1="213" x2="470" y2="457" class="axis"/>
+<text x="72" y="250" class="body" data-bounds="strict">MRT RGB10 MUL</text>
+<rect x="470" y="229" width="358.7" height="28" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="842.7142857142858" y="251" class="small" data-bounds="strict">0.81 ms</text>
+<text x="72" y="308" class="body" data-bounds="strict">U8 + Spinlock</text>
+<rect x="470" y="287" width="863.6" height="28" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="1347.5714285714284" y="309" class="small" data-bounds="strict">1.95 ms</text>
+<text x="72" y="366" class="body" data-bounds="strict">U8 Overflow-Min</text>
+<rect x="470" y="345" width="403.0" height="28" rx="4" fill="#ff8a3d" data-bounds="strict"/>
+<text x="887.0" y="367" class="small" data-bounds="strict">0.91 ms</text>
+<text x="72" y="424" class="body" data-bounds="strict">RGB 10|10|10</text>
+<rect x="470" y="403" width="420.7" height="28" rx="4" fill="#a8b0bd" data-bounds="strict"/>
+<text x="904.7142857142858" y="425" class="small" data-bounds="strict">0.95 ms</text>
+<rect x="72" y="660" width="1456" height="135" rx="8" class="node2" data-bounds="strict"/>
+<g data-fit="text" data-box="98,680,1404,73">
+<text x="98" y="698" class="h">測定条件</text>
+<text x="98" y="736" class="body"><tspan x="98" dy="0">PS5 / 1080p / 17M overdraw pixels。Source記載値のみ。</tspan></text>
+</g>
+<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

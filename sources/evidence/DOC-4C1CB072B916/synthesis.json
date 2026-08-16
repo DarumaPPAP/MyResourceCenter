@@ -1,0 +1,15 @@
+{
+  "documentId": "DOC-4C1CB072B916",
+  "sourceOrderSections": [
+    "context / baked lighting",
+    "SH and least-squares",
+    "lightmaps / AHD / IrradZ",
+    "hemispherical occlusion / HHD",
+    "IrradZ encoding with hemispherical least-squares",
+    "dynamic lightset blending",
+    "SH hemisphere multiply / HLSH",
+    "AO visibility-cone multiply",
+    "conclusions / references"
+  ],
+  "sourceBoundary": "Primary Source PDF only; no external correction or modernization."
+}

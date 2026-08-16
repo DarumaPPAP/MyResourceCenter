@@ -3,9 +3,9 @@
 > Reset date: 2026-08-15  
 > Canonical policy: `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`  
 > Scope: Legacy 28 + CEDEC 2026 54 = **82 documents**  
-> Source-faithful completion: **13 / 82**  
-> Pending: **69 / 82**  
-> Current processing point: **Legacy #014 — Hemispherical Lighting Insights — Call of Duty Production Lessons**
+> Source-faithful completion: **14 / 82**  
+> Pending: **68 / 82**  
+> Current processing point: **Legacy #015 — FAST AS HELL — idTech 8 Global Illumination**
 
 ## Reset policy
 
@@ -491,13 +491,59 @@
 - FAQ slides 57–59を削除せず、direction quantization **4 bits ×2 = 256 slots**、SHARC **4%** vs ORCA **6.25%** seed、**64% double-duty**、SHARC 10-bounce/long-term vs ORCA 4-bounce/instantaneousの役割分離を保持。
 - 未検証・out-of-scope案（voxel-size-dependent direction quantization、RIS candidate selection、SHARCを外した10-bounce ORCA）を確定仕様へ変換していない。
 
+### Legacy #014 — Hemispherical Lighting Insights — Call of Duty Production Lessons
+
+- Status: `DONE_SOURCE_FAITHFUL`
+- Primary Source: `SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.pdf`
+- Google Drive ID: `1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw`
+- Original size: **49,258,808 bytes**
+- Document ID: `DOC-4C1CB072B916`
+- Source Units: **66 PDF pages**
+- Visual review: **66 / 66**
+- Presenter narration: **embedded in PDF page layout; no separate notes stream**
+- Canonical Markdown: `sources/markdown/SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.md`
+- Evidence: `sources/evidence/DOC-4C1CB072B916/`
+- Preservation Map: `reports/source-faithful/legacy-014-hemispheres-preservation-map.md`
+- QA: `reports/source-faithful/legacy-014-hemispheres-qa.md`
+- Reconstructed visuals:
+  - `sources/markdown/images/hemisphere__hhd_model_reconstructed_ja.svg`
+  - `sources/markdown/images/hemisphere__least_squares_reconstructed_ja.svg`
+  - `sources/markdown/images/hemisphere__sh_occlusion_reconstructed_ja.svg`
+  - `sources/markdown/images/hemisphere__ao_cone_reconstructed_ja.svg`
+- Catalog Resource: `RES-20260816-014`
+- AIResourceDatabase Resources: **Synced / row 95 read-back verified**
+- KnowledgePortal SourceData: **Synced / row 95 read-back verified**
+- KnowledgePortal Catalog: **Synced / row 3486 read-back verified**
+- Gates: **8 / 8 CLOSED**
+
+## Legacy #014 preservation totals
+
+- normalized: **32**
+- merged-with-adjacent: **3**
+- visual-preserved: **30**
+- omitted-with-reason: **1**
+- unreadable: **0**
+- accounted: **66 / 66**
+
+## Legacy #014 fidelity notes
+
+- Call of Dutyのsecondary diffuse lightingをlightmaps / light grid / surface probesで構成するSource framingと、mobile〜current-gen〜high-end PCへscaleするproduction contextを保持。
+- AHD `Ca + max(n·d,0)Cd`のnonlinear interpolation問題からIrradZへ移る流れを保持し、IrradZ block encoding **2.5 bytes/texel**をSource値として記録。
+- constant ambient radianceのoptimal AHDが`Ca=1/2, Cd=1/2, d=nv`のhemisphere lightになる点と、ambient + off-axis directionalではAHDに**No exact solution**である点を保持。
+- HHDはambientをhemisphere termへ置換し、IrradZ `Iz / wa / d`を再利用する。self-bounce approximationもSource範囲で保持。
+- hemispherical Gram matrixによる例は **RMSE 0.0473464 → 0.0165971**。searched direction + hemisphere errorのRGB RMSE **1.514 / 1.805 / 1.597** vs旧 **3.795 / 4.874 / 5.159**を保持。
+- AHD/HHD 5-probe comparisonはmixedであり、HHDを常に低errorとはしていない。production上の主要利点は**HHD → linear SH → blend → HHD**のlightset blending。
+- quadratic SH full rotationのSource記載 **57 multiplications/FMAs [Hable14]**と、oriented quadratic→linear multiplyで回避するlow-end HHD / high-end HLSH pathを保持。
+- Runtime AOをvisibility coneとして扱い、`cos(alpha)=(1-visibility)/cos(theta)`からcone Gramへ一般化する流れを保持。HLSH cone multiplyはapproximationで、cone centreがhemisphere normalから離れるほどaccuracyが下がる境界を保持。
+- p.65 Q&Aのみ`omitted-with-reason`。p.66 Referencesはsource citation contextとしてaccount済み。
+
 ## Progress
 
 - Total documents: **82**
-- Completed: **13**
-- Pending: **69**
-- Closed Gate Units: **104 / 656**
-- Legacy: **13 / 28**
+- Completed: **14**
+- Pending: **68**
+- Closed Gate Units: **112 / 656**
+- Legacy: **14 / 28**
 - CEDEC 2026: **0 / 54**
 
 ## Batch status
@@ -508,16 +554,16 @@
 | L02 | Legacy | 004-006 | DONE | 3/3 | — |
 | L03 | Legacy | 007-009 | DONE | 3/3 | — |
 | L04 | Legacy | 010-012 | DONE | 3/3 | — |
-| L05 | Legacy | 013-015 | ACTIVE | 1/3 | #014 Hemispherical Lighting |
+| L05 | Legacy | 013-015 | ACTIVE | 2/3 | #015 FAST AS HELL — idTech 8 GI |
 | L06-L10 | Legacy | 016-028 | TODO | 0 | after L05 |
 | C01-C18 | CEDEC 2026 | 001-054 | TODO | 0 | after Legacy |
 
-## Next Primary Source — Legacy #014
+## Next Primary Source — Legacy #015
 
-**Hemispherical Lighting Insights — Call of Duty Production Lessons**
+**FAST AS HELL — idTech 8 Global Illumination**
 
-- Original: `SIGGRAPH Advances 2024 - Hemispheres Presentation Notes.pdf`
-- Google Drive ID: `1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw`
+- Original: `SOUSA_SIGGRAPH_2025_Final.pptx`
+- Google Drive ID: `1caexXCgoO1zDddHUl8bPsrsr5LNdIYa5`
 - Next gate: **SRC**
 
 ## Completion gates

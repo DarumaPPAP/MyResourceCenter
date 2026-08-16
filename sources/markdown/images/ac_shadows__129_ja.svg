@@ -1,17 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-<rect width="1600" height="900" fill="#0f172a"/>
-<text x="80" y="90" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="42" font-weight="700">AC Shadows - GPU Timings</text>
-<text x="80" y="135" fill="#94a3b8" font-family="Arial, sans-serif" font-size="24">Source reconstruction: performance slides/pages 129-131</text>
-<rect x="80" y="210" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
-<text x="115" y="255" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Probe update (No-Async total)</text>
-<text x="125" y="295" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">PS5 1.24 ms / PS5 Pro 0.66 ms / XSX 0.92 ms / XSS 1.12 ms / RTX 4070 0.97 ms</text>
-<text x="125" y="327" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Console quality mode: 1024 probes except XSS 512; RTX 4070 512.</text>
-<rect x="80" y="380" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
-<text x="115" y="425" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Diffuse GI (quarter resolution)</text>
-<text x="125" y="465" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">PS5 7.12 ms / PS5 Pro 3.25 ms / XSX 4.98 ms / XSS 5.22 ms / RTX 4070 2.65 ms</text>
-<text x="125" y="497" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Lighting is the largest listed stage on consoles.</text>
-<rect x="80" y="550" width="1440" height="150" rx="18" fill="#172554" stroke="#334155" stroke-width="2"/>
-<text x="115" y="595" fill="#93c5fd" font-family="Arial, sans-serif" font-size="28" font-weight="700">Specular GI (half resolution)</text>
-<text x="125" y="635" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">PS5 Pro 3.77 ms / RTX 4070 3.22 ms</text>
-<text x="125" y="667" fill="#e2e8f0" font-family="Arial, sans-serif" font-size="23">Specular RT available on PS5 Pro quality mode and PC in the source configuration.</text>
-<text x="80" y="850" fill="#64748b" font-family="Arial, sans-serif" font-size="20">Source profiling: internal 1440p except Xbox Series S diffuse test at 900p.</text></svg>
+<!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.axis{stroke:#778190;stroke-width:2}</style>
+<text x="72" y="54" class="eyebrow">BAR CHART</text><text x="72" y="100" class="title" data-bounds="strict">AC Shadows — GPU Timings</text><text x="72" y="154" class="sub" data-bounds="strict">Source performance tablesを同じplatform軸で比較する</text>
+<rect x="800" y="178" width="18" height="18" rx="3" fill="#a8b0bd"/><text x="828" y="193" class="small">Probe update</text><rect x="1010" y="178" width="18" height="18" rx="3" fill="#ff8a3d"/><text x="1038" y="193" class="small">Diffuse GI</text>
+<text x="72" y="254" class="body" data-bounds="strict">PS5</text><rect x="520" y="220" width="141.5" height="17" rx="3" fill="#a8b0bd" data-bounds="strict"/><text x="671.5" y="235" class="small">1.24</text><rect x="520" y="245" width="812.5" height="17" rx="3" fill="#ff8a3d" data-bounds="strict"/><text x="1342.5" y="260" class="small">7.12</text>
+<text x="72" y="336" class="body" data-bounds="strict">PS5 Pro</text><rect x="520" y="302" width="75.3" height="17" rx="3" fill="#a8b0bd" data-bounds="strict"/><text x="605.3" y="317" class="small">0.66</text><rect x="520" y="327" width="370.9" height="17" rx="3" fill="#ff8a3d" data-bounds="strict"/><text x="900.9" y="342" class="small">3.25</text>
+<text x="72" y="418" class="body" data-bounds="strict">Xbox Series X</text><rect x="520" y="384" width="105" height="17" rx="3" fill="#a8b0bd" data-bounds="strict"/><text x="635" y="399" class="small">0.92</text><rect x="520" y="409" width="568.3" height="17" rx="3" fill="#ff8a3d" data-bounds="strict"/><text x="1098.3" y="424" class="small">4.98</text>
+<text x="72" y="500" class="body" data-bounds="strict">Xbox Series S</text><rect x="520" y="466" width="127.8" height="17" rx="3" fill="#a8b0bd" data-bounds="strict"/><text x="657.8" y="481" class="small">1.12</text><rect x="520" y="491" width="595.7" height="17" rx="3" fill="#ff8a3d" data-bounds="strict"/><text x="1125.7" y="506" class="small">5.22</text>
+<text x="72" y="582" class="body" data-bounds="strict">RTX 4070</text><rect x="520" y="548" width="110.7" height="17" rx="3" fill="#a8b0bd" data-bounds="strict"/><text x="640.7" y="563" class="small">0.97</text><rect x="520" y="573" width="302.4" height="17" rx="3" fill="#ff8a3d" data-bounds="strict"/><text x="832.4" y="588" class="small">2.65</text><text x="1450" y="635" class="small" text-anchor="end" data-bounds="strict">ms</text><text x="72" y="690" class="eyebrow" data-bounds="strict">CONDITIONS</text><text x="72" y="725" class="body" data-bounds="strict">Internal 1440p。Xbox Series S diffuse testのみ900p。Diffuse GIはquarter resolution。</text><text x="72" y="755" class="body" data-bounds="strict">Specular GIは別pass: PS5 Pro 3.77 ms / RTX 4070 3.22 ms（half resolution）。</text><text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text></svg>

@@ -1,0 +1,10 @@
+{"pages": [20, 21], "fact": "IrradZ stores Iz, luminance ambient weight wa and octahedral highlight direction; block-encoded lightmap is stated as 2.5 bytes/texel."}
+{"pages": [23, 24], "fact": "Constant ambient radiance has hemispherical occlusion; optimal AHD becomes Ca=1/2, Cd=1/2, d=nv, i.e. a hemisphere light."}
+{"pages": [25, 26], "fact": "AHD cannot exactly represent the shown ambient + off-axis directional case; HHD replaces ambient term with a hemisphere term."}
+{"pages": [31, 32], "fact": "Hemispherical Gram matrix evaluates error only on Ω+; example RMSE 0.0473464 (sphere) vs 0.0165971 (hemisphere)."}
+{"pages": [33, 38], "fact": "Optimal-linear direction is contaminated by hemisphere-light energy; searched direction + hemispherical error RGB RMSE is 1.514/1.805/1.597 vs 3.795/4.874/5.159."}
+{"pages": [39], "fact": "AHD vs HHD probe table is mixed; source does not claim HHD always lower-error."}
+{"pages": [40, 43], "fact": "Primary production advantage of HHD is blending: project to linear SH, blend, then solve back to HHD."}
+{"pages": [48, 51], "fact": "Quadratic SH rotations are stated as 57 multiplications/FMAs; optimized oriented quadratic-to-linear multiply avoids full rotation, with low-end HHD and high-end HLSH paths."}
+{"pages": [55, 57], "fact": "Runtime AO is treated as a visibility cone; cone Gram matrix generalizes hemisphere multiply and HLSH approximates full SH cone multiply."}
+{"pages": [58, 64], "fact": "Visual sequence shows no occlusion → hemisphere occlusion → AO scale → AO cone; source concludes hemispherical occlusion and hemisphere-domain error are important."}
