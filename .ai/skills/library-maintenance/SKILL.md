@@ -1,26 +1,102 @@
 # library-maintenance
 
 ## Purpose
-MyResourceCenterをprivate Source of Truthとして維持し、AI向けCatalog・Markdown・原資料追跡情報を壊さず運用する。
+MyResourceCenterをprivate Source of Truthとして維持し、Original / Catalog / Presentation Registry / Evidence / Skillsの責務を混在させない。
 
 ## Responsibility boundary
-- `MyResourceCenter`: Source Fact / Markdown / Figure / Catalog / Skills / Validationの正本。
-- `MyResourceCenter-Portal`: Human向けHTML / CSS / JS / GitHub Pagesと、公開可能なmetadataの投影先。
-- `Unity-Knowledge-Products`: MyResourceCenterのSourceをUnity実装Contextへ変換した派生Knowledge。
+
+- `MyResourceCenter`: Original Source、Catalog、Japanese / English Presentation Registry、Evidence、Skills、Validation。
+- `MyResourceCenter-Portal`: Human向けHTML / CSS / JS / GitHub Pages。English日本語Presentationの実体を配置する。
+- `Unity-Knowledge-Products`: OriginalをUnity実装Contextへ変換した派生Knowledge。
+
+## Canonical document model
+
+```text
+sources/Original/        ← all original documents / AI Source of Truth
+sources/Japanese/        ← Japanese presentation pointers only
+sources/English/         ← English→Japanese HTML deployment records only
+sources/evidence/        ← English rebuild QA / traceability
+sources/markdown/        ← Legacy / optional build intermediate
+```
+
+Originalの保存先をSource languageで分けない。
+
+## Japanese presentation
+
+日本語資料はOriginalを直接Humanへ見せる。
+
+```text
+Original
+  ↓
+Japanese Registry
+  ↓
+Portal action: open-original
+```
+
+- HTML本文を再生成しない。
+- Markdown本文を再生成しない。
+- Figureを再生成しない。
+- Pointer / Catalog / Portal direct linkだけを維持する。
+
+## English presentation
+
+英語資料はHuman向けに日本語HTMLへ再構築する。
+
+```text
+Original English
+  ↓
+Source-faithful Japanese rebuild
+  ↓
+knowledge-figure-design when needed
+  ↓
+Portal HTML deploy
+  ↓
+English Registry
+```
+
+Final Human artifactはPortal HTML。Markdownは新規正本にしない。
+
+## Registered source reuse contract
+
+ユーザーが登録済み資料を根拠に何かを依頼した場合は `.ai/skills/registered-source-grounding/SKILL.md` を必ず適用する。
+
+Catalog / Japanese Registry / English Registry / Portal HTML / Generated SkillはNavigationに使ってよいが、最終根拠は `sources/Original/` のOriginal。
 
 ## Rules
-1. AIは `catalog/*.json` を一次Indexとして使う。
-2. Human PortalのHTML / CSS / JSをMyResourceCenterへ置かない。
-3. Website登録時は `catalog/resources*.json`, `catalog/websites*.json`, `sources/websites/registered-websites.md` を正本として更新する。
-4. Document登録時は `catalog/documents.json`, `catalog/originals.json`, Resource Catalog, Markdown / Figureを正本として更新する。
-5. 公開用Portalへ必要な情報はpublic-safe metadataへ変換して `MyResourceCenter-Portal` へ同期する。private metadataやMarkdown本文をそのまま公開しない。
-6. Portalの表示件数は正本Catalogから生成し、MyResourceCenter README等へ件数を重複ハードコードしない。
-7. Markdown内の全ローカル画像リンクが存在することを検証する。
-8. Source RegistryにはUnity固有の採用判断を入れない。Unity ContextはUnity-Knowledge-Productsへ送る。
-9. 100 MiB超の原本は通常Gitへcommitしない。Drive参照を保持する。
-10. 一時workflow、Deploy trigger、migration helperは作業完了後に削除し、恒久ファイルとして残さない。
+
+1. AIは `catalog/*.json` をIndexとして使う。
+2. AI factual groundingは `sources/Original/` またはCatalogが指すCanonical Originalへ戻る。
+3. `sources/Japanese/` にOriginal binaryを置かない。
+4. `sources/English/` にOriginal binaryを置かない。
+5. Portal HTMLをMyResourceCenterのSource of Truthにしない。
+6. English HTML / assetsは `MyResourceCenter-Portal/documents/English/<slug>/` へDeployする。
+7. generated / reconstructed visualは `knowledge-figure-design` を通す。
+8. Website登録は既存Website Catalogを正本として維持する。
+9. Original / Presentation / Evidence / Generated SkillのrelationをCatalogで追跡する。
+10. ユーザーが `sources/Original/` へ直接追加したOriginalを勝手に移動・改名・再圧縮・再エンコードしない。
+11. 既存Legacy Originalは明示Migrationまで勝手に移動しない。
+12. GitHub制約で格納不能なOriginalはCanonical external locationをCatalogに保持する。
+13. Portalへprivate metadata / Evidence内部情報をそのまま公開しない。
+14. Source RegistryにはUnity固有の採用判断を入れない。
+15. 一時workflow / migration helperは作業完了後に残さない。
+
+## Source hierarchy
+
+```text
+Original Source                    ← factual truth / AI grounding
+├─ Evidence                        ← QA / traceability
+├─ Japanese Presentation Pointer   ← Human navigation
+├─ English Japanese Portal HTML    ← Human presentation
+└─ Generated Agent Skill           ← compressed AI aid
+```
+
+Originalと矛盾するDerived / PresentationはOriginalを優先し、不整合として修正対象にする。
 
 ## Validation
-- `tools/validate_library.py` を実行する。
-- Catalog / Markdown / Figureの整合を確認する。
-- Portal同期が必要な変更では、公開対象にprivate-only情報が混入していないことを確認する。
+
+- `tools/validate_library.py`
+- Original path / source language / registry relation確認
+- Japanese pointerのOriginal link確認
+- English deployment recordとPortal pathの一致確認
+- generated visual provenance確認
+- Portal公開物へのprivate情報混入確認
