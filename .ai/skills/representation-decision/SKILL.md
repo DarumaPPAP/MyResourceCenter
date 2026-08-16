@@ -5,11 +5,19 @@ description: English Originalを日本語Portal HTMLへ再構築するとき、�
 
 # representation-decision
 
+## Required policy
+
+最初に `.ai/skills/resource-center-governance/SKILL.md` を適用する。
+
+このSkillはCanonical Storage / Language Routing / Completion Gateを変更しない。
+
 ## Purpose
 
 このSkillは**何を残すかを選別しない。**
 
 English Originalから保持すべきSource FactはUpstreamで確定済みとし、Portal HTMLで最も正確かつ読みやすいPresentationを決める。
+
+Original binaryを直接確認できていない状態では、Derived Artifactだけを根拠に新しいSource Factを確定しない。
 
 ## Candidate representations
 
@@ -104,6 +112,19 @@ FigureがあるからProseを消すのではなく、Source本文 + Visual / Tab
 6. `reuse`
 7. `distortionRisk`
 
+## Completion boundary
+
+Representation Decisionが完了してもEnglish routeはCompleteではない。
+
+```text
+REP complete
+→ HTML
+→ QA
+→ DEPLOY
+→ CAT
+→ DONE_JAPANESE_PRESENTATION
+```
+
 ## Acceptance
 
 - Retention Decisionになっていない
@@ -112,3 +133,4 @@ FigureがあるからProseを消すのではなく、Source本文 + Visual / Tab
 - generated visualはknowledge-figure-designへRoutingしている
 - Sourceの教育的な段階説明がProse側に残る
 - 最終RepresentationがPortal HTMLで読める形になっている
+- GovernanceのOriginal / Routing / Completion契約を上書きしていない
