@@ -1,174 +1,141 @@
 ---
 name: document-language-routing
-description: PDF / PPTX等の原資料をJapanese / Englishへ分類し、Original-only登録か日本語Source-faithful再生成かを決める。資料処理の最初に適用するRouting Skill。
+description: `sources/Original/` に登録されたOriginal Sourceの主言語を判定し、Human向けPresentationをJapanese pointerまたはEnglish→Japanese HTMLへRoutingする。AIの一次参照先は常にOriginalに固定する。
 ---
 
 # document-language-routing
 
 ## Purpose
 
-MyResourceCenterのDocument処理を、原資料の主言語によって2経路へ分ける。
+Documentの**保管先を言語で分けない**。
+
+すべての元資料は `sources/Original/` に集約し、Japanese / EnglishはHuman Presentationの作り方だけを分ける。
 
 ```text
-Document Source
-  ↓
-Language Detection
-  ├─ Japanese → Original-first
-  └─ English  → Japanese Source-faithful Rebuild
+sources/Original/<original>
+        ↓ language detection
+        ├─ Japanese → sources/Japanese/<presentation-record>
+        │               ↓
+        │            Portal: Originalを開く
+        │
+        └─ English  → Source-faithful Japanese rebuild
+                        ↓
+                     Portal HTML + generated images
+                        ↓
+                     sources/English/<deployment-record>
 ```
 
-このSkillは翻訳品質を決めるものではなく、**そもそも再生成が必要か**を決める。
+## Canonical roles
 
-## Canonical folders
-
-- Japanese Original: `sources/Japanese/`
-- English Original: `sources/English/`
-- Generated Japanese Knowledge Note: `sources/markdown/`
-- Generated figures: `sources/markdown/images/`
-- Evidence workspace: `sources/evidence/<DOC-ID>/`
-
-既存Legacy原資料を一括移動することは、このSkillの責務ではない。新規追加分からこのRoutingを正本とする。
+- `sources/Original/` — **唯一のDocument Source of Truth**。PDF / PPTX / DOCX等の元資料本体。
+- `sources/Japanese/` — 日本語OriginalをHumanが直接開くためのPointer / Presentation Registry。
+- `sources/English/` — 英語Originalから生成・Deployした日本語HTML PresentationのRegistry。
+- `sources/evidence/` — English rebuildのQA / Source range / Preservation記録。
+- `sources/markdown/` — Legacy / optional build intermediate。新規Documentの正本にしない。
+- `MyResourceCenter-Portal` — Human向けHTML PresentationのDeploy先。
 
 ## Language detection
 
-Sourceの**本文・講演言語**を基準にする。
+判定対象は `sources/Original/` にある元資料の本文・講演言語。
 
 ### Japanese
 
-次のいずれかを満たし、本文の主要説明が日本語ならJapanese route。
+主要な説明が日本語で、そのまま日本語話者が理解できる資料。
 
-- Slide / Page本文の大半が日本語
-- 日本語話者向けの完成資料
-- 英語Identifierやコードが多くても、説明文が日本語
+English identifier / API / codeが多くても、説明本文が日本語ならJapanese。
 
 ### English
 
-本文の主要説明が英語ならEnglish route。
+主要な説明を理解するために英語本文を読む必要がある資料。
 
-- 英語Slide / PDF / Paper / Presentation
-- 日本語の短いメモやファイル名があっても、本体が英語ならEnglish
+### Mixed
 
-### Mixed / ambiguous
+- 日本語本文だけで内容を十分理解できる → Japanese
+- 英語本文を読まないと重要情報が欠落する → English
+- 判定不能ならOriginalを追加確認し、推測で分類しない
 
-- 日英が併記されている場合は、Humanがそのまま日本語で読めるかを優先して判定する。
-- 日本語だけで内容を十分理解できる完成資料ならJapanese。
-- 日本語が補助的で、英語本文を読まないと内容が欠落するならEnglish。
-- 判定できない場合だけSourceを追加確認する。推測で分類しない。
+## Route A — Japanese Presentation Pointer
 
-## Route A — Japanese Original-first
-
-日本語資料は、完成済みのHuman-readable Sourceとして扱う。
-
-### Default rule
-
-**Markdownへ再生成しない。**
-
-AIが行うのは原則:
-
-1. Source identity確認。
-2. `sources/Japanese/` 配下に存在することを確認。
-3. Catalog metadata登録。
-4. Portal / CatalogからOriginalを直接開ける導線を用意。
-5. 必要なら短いDescription / Tag / Search keywordだけ付与。
-
-### Completion
+日本語資料は再生成しない。
 
 ```text
-SRC → CAT → DONE_ORIGINAL
+Original
+  ↓
+Catalog registration
+  ↓
+sources/Japanese/<record>
+  ↓
+Portal card/button → Originalを直接開く
 ```
 
-Japanese routeでは通常、次を要求しない。
+Defaultで禁止:
 
-- Preservation Map
-- Source Unit全文抽出
+- 全文Markdown再生成
+- 日本語HTMLへの再編集
 - Figure再構築
-- Markdown Source-faithful Body
-- Source-to-Markdown QA
+- Source-faithful変換Gateの強制
 
-### Exceptions
-
-次の場合のみ日本語資料からDerived Markdownを作ってよい。
-
-- ユーザーが明示的に再構築を依頼した
-- Accessibility / 検索 / 機械処理のためDerived Noteが必要と明示された
-- 複数Source統合など、Original閲覧とは別の派生成果物が必要
-
-その場合もOriginal Sourceが正本で、Derived Noteは代替ではない。
-
-## Route B — English → Japanese Rebuild
-
-英語資料はOriginalを保持したうえで、日本語Knowledge Noteを生成する。
-
-### Required pipeline
+Completion:
 
 ```text
-SRC
-→ MAP
-→ TXT
-→ VIS
-→ NOTE
-→ REP
-→ QA
-→ CAT
-→ DONE_JAPANESE_REBUILD
+SRC → CAT → PTR → DONE_ORIGINAL
+```
+
+`PTR` はOriginalへのHuman閲覧Pointerが有効であることを確認するGate。
+
+## Route B — English → Japanese Portal Presentation
+
+英語Originalは翻訳価値があるため、生成コストをかけて日本語Presentationを作る。
+
+```text
+Original English
+  ↓
+SRC → MAP → TXT → VIS → NOTE → REP → HTML → QA → DEPLOY → CAT
+  ↓
+MyResourceCenter-Portal/documents/English/<slug>/index.html
+  ↓
+sources/English/<deployment-record>
+  ↓
+DONE_JAPANESE_PRESENTATION
 ```
 
 English routeでは:
 
-- `.ai/skills/register-document/SKILL.md`
-- `.ai/skills/strengthen-markdown/SKILL.md`
-- `.ai/skills/representation-decision/SKILL.md`
-- 必要時 `.ai/skills/knowledge-figure-design/SKILL.md`
-- `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`
+- Original全Page / Slideを確認
+- Relevant Speaker Notes / Appendix / Figure / Table / Codeを確認
+- 日本語へSource-faithfulに再構築
+- Reconstructed / Supplemental Visualは `knowledge-figure-design` を必須適用
+- HTMLをHuman向け最終成果物として生成
+- PortalへDeploy
+- `sources/English/` にはOriginal path / Portal path / deploy status / provenanceを記録
 
-を適用する。
+Markdownを使う場合は**build intermediate**であり、Source of Truthではない。
 
-## Original Source priority
+## AI grounding rule
 
-両Route共通でOriginal Sourceが最上位のEvidence。
-
-Generated Markdown / Figure / Summary / SkillはDerived Artifactであり、Original Sourceを上書きしない。
-
-## Runtime source-grounding contract
-
-登録後にユーザーが、その資料を根拠として要約・分析・設計・実装・問題作成・比較・回答等を依頼した場合は、`.ai/skills/registered-source-grounding/SKILL.md` を必ず適用する。
-
-特に次の依頼はOriginal Source参照の明示Triggerとして扱う。
-
-- 「登録した資料を元に〜」
-- 「この資料を参考に〜」
-- 「MyResourceCenterの資料から〜」
-- 「この講演資料に沿って〜」
-- 特定登録資料を根拠に成果物を作る依頼
-
-Runtimeでは:
+言語に関係なく、AIが登録資料を根拠として作業するときは:
 
 ```text
-Catalog / Derived Note / Generated Skill
+Catalog / Japanese Registry / English Registry / Portal HTML / Generated Skill
         ↓ locate only
-Original Source
-        ↓ mandatory verification
+sources/Original/<original>
+        ↓ mandatory grounding
 Task output
 ```
 
-Japanese routeではOriginalを直接読む。
-English routeでも日本語Derived Noteだけで済ませず、Original English Sourceを必ず確認する。
-
-Originalが取得可能なのにDerived Artifactだけを読んで「資料を参照した」と扱ってはいけない。
+Japanese / English PresentationをOriginalの代替Evidenceとして扱わない。
 
 ## File handling
 
-- ユーザーがGitへ直接追加した原資料をAIが勝手に移動しない。
-- 新規登録時は配置先をJapanese / Englishで判定する。
-- 既存Legacy pathはMigration指示があるまで維持する。
-- 単一ファイルがGitHub制限を超える場合は無理にcommitせず、外部Source URL / Drive IDをCatalogへ保持する。
+- ユーザーが `sources/Original/` へ直接commitした元資料をAIが勝手に移動・改名・再圧縮・再エンコードしない。
+- Originalの言語によってOriginal fileの配置先を変えない。
+- 既存Legacy fileはMigration指示があるまで勝手に移動しない。
+- GitHub制約で格納不能なOriginalはCanonical external sourceをCatalogに保持する。
 
 ## Acceptance
 
-- Source languageが記録されている
-- Japanese sourceを自動で全文再生成していない
-- English sourceだけが通常の日本語再構築対象になっている
-- OriginalとDerivedの責務が混ざっていない
-- Japanese / Englishの配置先が明確
-- Legacy migrationを勝手に実行していない
-- 登録資料を根拠にするRuntime依頼ではOriginal Sourceを直接確認する契約がある
+- Originalが一箇所へ集約されている
+- Japanese / EnglishがPresentation responsibilityだけを持つ
+- Japanese routeで無駄な再生成をしていない
+- English routeで日本語HTML Presentationまで生成・Deployする契約がある
+- AI利用時の一次参照先がOriginalだけに固定されている
