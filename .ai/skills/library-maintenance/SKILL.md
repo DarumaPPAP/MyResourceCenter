@@ -34,6 +34,29 @@ English Originalは保持した上で日本語Source-faithful Noteを生成す�
 - Completionは `DONE_JAPANESE_REBUILD`。
 - Generated MarkdownはOriginalの代替ではない。
 
+## Registered source reuse contract
+
+ユーザーが登録済み資料を根拠として何かを依頼した場合は `.ai/skills/registered-source-grounding/SKILL.md` を必ず適用する。
+
+これは要約だけでなく、次を含む。
+
+- 分析
+- 比較
+- 問題作成
+- 設計案
+- Unity実装案
+- コード生成
+- 解説
+- 資料作成
+- 判断支援
+- 発展案
+
+Catalog / Markdown / Portal HTML / Generated Skillは対象Sourceを見つけるNavigationとして使ってよいが、Original Sourceを開かずに最終回答の根拠へしてはいけない。
+
+English Sourceでも日本語Derived Noteだけで完結せず、Original English Sourceを確認する。
+
+Originalが取得不能なら、DerivedだけをOriginalとして扱わず、その制約を明示する。
+
 ## Rules
 1. AIは `catalog/*.json` を一次Indexとして使う。
 2. Human PortalのHTML / CSS / JSをMyResourceCenterへ置かない。
@@ -50,6 +73,9 @@ English Originalは保持した上で日本語Source-faithful Noteを生成す�
 13. GitHubの単一ファイル上限を超えるOriginalは無理にcommitしない。外部保管先 / Drive IDをCatalogへ保持する。
 14. ユーザーがGitへ直接追加したOriginalをAIが勝手に移動・再圧縮・再エンコードしない。
 15. 一時workflow、Deploy trigger、migration helperは作業完了後に削除し、恒久ファイルとして残さない。
+16. 「登録資料を元に」のRuntime依頼ではOriginal Sourceを必ず直接参照する。
+17. Derived Artifactだけを読んでOriginal参照済みと扱わない。
+18. Sourceにない情報をSource Factとして混ぜない。外部補完は明示的に分離する。
 
 ## Original / Derived hierarchy
 
@@ -58,7 +84,7 @@ Original Source
   ↓ derivedFrom
 Japanese Knowledge Note
   ↓
-Generated Figure / Generated Agent Skill
+Portal HTML / Generated Figure / Generated Agent Skill
 ```
 
 Original Sourceが最上位Evidenceであり、Derived Artifactで上書きしない。
