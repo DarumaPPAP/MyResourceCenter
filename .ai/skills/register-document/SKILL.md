@@ -240,6 +240,27 @@ Source Figureに固有情報がある場合は、Original Figureまたは忠実�
 
 ## Figure policy
 
+### Mandatory routing
+
+`reconstructed-diagram` / `chart` / `supplemental visual` を生成する場合は、**必ず `.ai/skills/knowledge-figure-design/SKILL.md` を適用する。**
+
+資料作成Skill自身が、その場で簡易SVGを手書きして採用することは禁止する。
+既存Figureへskinだけを当てて現行Figure扱いにすることも禁止する。
+
+必須フロー:
+
+```text
+Source Fact / Evidence
+→ Representation Decision
+→ Diagram Model
+→ knowledge-figure-design
+→ figure-review
+→ Overflow / Readability Audit
+→ Markdown integration
+```
+
+FIG Gateは次をすべて満たすまでCLOSEしてはいけない。
+
 - Figure枚数固定禁止
 - Visual判断は積極的
 - Figureは本文の代替にしない
@@ -248,6 +269,20 @@ Source Figureに固有情報がある場合は、Original Figureまたは忠実�
 - 再構成時はSourceにないNode / Edge / Value / Causalityを追加しない
 - 新規理解補助Figureは`理解補助のため再構成`と区別する
 - 1枚が過密ならOverview / Detailへ分ける
+- Diagram Typeが実layout grammarと一致
+- `knowledge-figure-design generation: full-redesign-v2` を持つ
+- 原則 `1600×900` canvas
+- framed textに `data-fit="text"` / `data-box`
+- strict geometry / textに `data-bounds="strict"`
+- Chartのunit / hardware / resolution / quality / scene条件を混同しない
+- 通常本文の実表示を13.5px未満へ縮小しない
+- `.ai/skills/knowledge-figure-design/references/figure-review.md` を完了
+- `python tools/check_knowledge_figure_overflow.py --fix` 実行
+- `python tools/check_knowledge_figure_overflow.py` 再実行
+- **overflow/readability issues = 0**
+- GitHub Markdown縮小表示でtitle / focal / main flowを確認
+
+Overflow解消のためにtiny textへ逃げない。wrap / layout / card size / Figure分割 / information reductionを優先する。
 
 ## Adaptive execution window
 
@@ -290,9 +325,9 @@ Tracking BatchとExecution Windowを分離する。
 | EVD | Evidence抽出 + Source Unit Preservation Map作成 |
 | KCL | 追加解説用Knowledge Clusterを作る。Source本文の削減には使わない |
 | REP | 表現方法・Source Figure保持・追加Visualを判定 |
-| FIG | 必要なOriginal / Reconstructed / Supplemental Figureを用意 |
+| FIG | 必要なOriginal / Reconstructed / Supplemental Figureを用意し、再構成Visualは`knowledge-figure-design` + Figure Review + Overflow 0件まで完了 |
 | NOTE | Source-faithful Bodyを完成し、その上に補足を追加 |
-| QA | Source-to-Markdown差分、Omission、Figure、Catalog、Validation確認 |
+| QA | Source-to-Markdown差分、Omission、Figure Skill準拠、Catalog、Validation確認 |
 
 ## Procedure
 
@@ -310,17 +345,18 @@ Tracking BatchとExecution Windowを分離する。
 12. Supplementary Knowledge Cluster作成。
 13. Representation Decision。
 14. Meaningful Source Visualの保持方法決定。
-15. 追加Visualへ`knowledge-figure-design`適用。
-16. Source-faithful BodyへFigureを追加。
-17. 必要なら補足・解説を追加。
-18. 全Source UnitのPreservation Status確認。
-19. Source-to-Markdown Coverage Review。
-20. Presentation Review。
-21. Omission Review。
-22. `source_scope` / `coverage_status`確定。
-23. Markdown / images / Catalog更新。
-24. Validation。
-25. `work` → `main` PR。
+15. `reconstructed-diagram` / `chart` / `supplemental visual`へ`knowledge-figure-design`を必須適用。
+16. `figure-review.md` + Overflow / Readability Auditを完了しissues 0を確認。
+17. Source-faithful BodyへFigureを追加。
+18. 必要なら補足・解説を追加。
+19. 全Source UnitのPreservation Status確認。
+20. Source-to-Markdown Coverage Review。
+21. Presentation Review。
+22. Omission Review。
+23. `source_scope` / `coverage_status`確定。
+24. Markdown / images / Catalog更新。
+25. Validation。
+26. `work` → `main` PR。
 
 ## Finalization
 
@@ -335,6 +371,9 @@ Tracking BatchとExecution Windowを分離する。
 - `unreadable`な重要領域なし
 - Source Hash一致
 - Source-to-Markdown Review済み
+- 全reconstructed-diagram / chart / supplemental visualが`knowledge-figure-design`通過済み
+- Figure Review完了済み
+- Overflow / Readability Audit = **0 issues**
 
 **全ページを読んだだけではCompleteではない。**
 
@@ -349,5 +388,7 @@ Tracking BatchとExecution Windowを分離する。
 - 追加解説とSource Factを区別している
 - Evidence WorkspaceがHuman Markdownの代用品になっていない
 - Source Unit Preservationを確認してからCompleteにしている
+- 再構成Visualを資料作成Skillが独自簡易SVGとして生成していない
+- FIG Gateが`knowledge-figure-design` / Figure Review / Overflow 0件を満たしている
 
 **「短く理解しやすい」より「原資料の情報を失わず、Markdownで読みやすく再利用できる」を優先する。**
