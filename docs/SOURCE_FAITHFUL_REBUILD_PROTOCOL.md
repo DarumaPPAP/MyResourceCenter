@@ -1,55 +1,90 @@
 # Source-Faithful Rebuild Protocol
 
-> Effective: 2026-08-15
-> Canonical pilot: CEDEC 2026 #007
-> Primary goal: **PPTX / PDF → high-fidelity Markdown conversion**
+> Effective: 2026-08-16  
+> Scope: **English Original → Japanese Source-faithful Knowledge Note**  
+> Japanese OriginalはこのProtocolのDefault対象外。
 
 ## 1. Purpose
 
-MyResourceCenter の資料変換は、原資料から重要項目だけを抽出したKnowledge Summaryを作ることを第一目的にしない。
-
-正本は **Source-faithful Markdown** とする。
-
-原資料の説明順、具体例、数値、比較、失敗例、Code、Equation、Speaker Notes、Figure固有情報、補助的な説明を可能な限り保持してMarkdownへ移植する。その上で、読みやすさのための正規化・補足図・追加解説を加える。
+MyResourceCenterのDocument運用は、Source languageで2経路へ分かれる。
 
 ```text
-Primary Source
-    ↓
-Source Unit Review
-    ↓
-Preservation Map
-    ↓
-Source-faithful Markdown
-    ↓
-Readable Normalization
-    ↓
-Supplemental Figure / Explanation
-    ↓
-QA / Catalog
+Document Source
+  ↓
+document-language-routing
+  ├─ Japanese → Original-first / direct viewing
+  └─ English  → Japanese Source-faithful Rebuild
 ```
 
-## 2. Canonical reference
+このProtocolは後者、**English Sourceを日本語へ高忠実度で再構築する場合**だけに適用する。
 
-CEDEC 2026 #007 `GPGPU × クロスシミュレーション` を、今後の変換品質のReference Implementationとする。
+日本語で完成しているOriginal Sourceを、同じ内容のMarkdownへ再生成するためには使わない。
 
-このPilotでは110 Source Unitsに対して:
+## 2. Canonical locations
 
-- normalized: 101
-- merged-with-adjacent: 8
-- omitted-with-reason: 1
-- unreadable: 0
+- Japanese Original: `sources/Japanese/`
+- English Original: `sources/English/`
+- Japanese Rebuild Output: `sources/markdown/`
+- Figures: `sources/markdown/images/`
+- Evidence: `sources/evidence/<DOC-ID>/`
 
-を記録し、各Source Unitの扱いを説明可能にした。
+既存Legacy資料はユーザーのMigration指示があるまで一括移動しない。
 
-## 3. Retention contract
+## 3. Japanese Original-first route
 
-原則として次を削らない。
+Japanese Sourceは原資料自体がHuman-readable完成物であるため、通常は次だけ行う。
+
+```text
+SRC → CAT → DONE_ORIGINAL
+```
+
+### SRC
+
+- Source identity
+- language
+- file integrity
+- duplicate
+- direct viewing path / URL
+
+### CAT
+
+- title / author / publisher / date
+- Source path / URL
+- language = Japanese
+- tags / short description / search keywords
+- Original-first lifecycle
+
+Japanese Sourceへ以下を通常要求しない。
+
+- Preservation Map
+- 全文抽出
+- Figure再構築
+- Source-faithful Markdown
+- Source-to-Markdown QA
+
+ユーザーが明示的に派生Markdownを要求した場合だけ例外とする。
+
+## 4. English Source-faithful route
+
+英語Originalは保持したまま、日本語Derived Noteを作る。
+
+Primary goalは要約ではなく:
+
+**English Original → Source-faithful Japanese Markdown → Additive Explanation / Visuals**
+
+である。
+
+原資料の説明順、具体例、数値、比較、失敗例、Code、Equation、Speaker Notes、Figure固有情報、補助説明を可能な限り保持する。
+
+## 5. Retention contract
+
+英語Rebuildでは原則として次を削らない。
 
 - title / speaker / project / session context
 - section progression
 - body text / bullet / sub-bullet
 - definitions and beginner-oriented explanations
-- examples / analogies / anecdotes that explain a concept
+- examples / analogies / anecdotes
 - code / pseudo-code / equations
 - numeric values and measurement conditions
 - before / after comparisons
@@ -57,26 +92,26 @@ CEDEC 2026 #007 `GPGPU × クロスシミュレーション` を、今後の変�
 - trade-offs / limitations / caveats
 - feature lists / option lists
 - speaker notes when present
-- visual-only facts that cannot be recovered from text
+- visual-only facts
 - conclusion / production lessons
 
-Importance classification must **never** authorize deletion. It may only affect explanation depth, figure priority, and QA priority.
+Importance classificationは削除権限にならない。
 
-## 4. Allowed normalization
+## 6. Allowed normalization
 
-The following are allowed when no unique information is lost.
+固有情報を失わない範囲で許可:
 
 - consecutive title slides → one Markdown heading
 - repeated sentence fragments → one complete statement
 - layout-only repetition → readable list / table
 - multi-slide progressive reveal → one section preserving all revealed facts
-- source figure + text duplication → text preserved once, figure retained or reconstructed when useful
+- source figure + text duplication → text preserved once, figure retained / reconstructed when useful
 
-Any actual omission requires `omitted-with-reason` in the Preservation Map.
+実際の省略は `omitted-with-reason` が必要。
 
-## 5. Preservation Map
+## 7. Preservation Map
 
-Every source page / slide must end in exactly one state:
+English Sourceの全page / slideは必ず以下のどれかへ割り当てる。
 
 - `normalized`
 - `merged-with-adjacent`
@@ -84,13 +119,11 @@ Every source page / slide must end in exactly one state:
 - `omitted-with-reason`
 - `unreadable`
 
-`coverageStatus: complete` is forbidden unless all source units are accounted for.
+全Source Unitがaccountedでない状態でCompleteにしない。
 
-`reviewed all pages` is not equivalent to `complete`.
+## 8. Representation Decision
 
-## 6. Representation Decision
-
-Representation decides **how retained information is presented**, not whether it survives.
+Representationは**保持するかではなく、どう見せるか**を決める。
 
 Valid roles:
 
@@ -98,55 +131,91 @@ Valid roles:
 - `source-reconstructed`
 - `supplemental`
 
-Supplemental diagrams are additive. They never replace the source prose, code, table, numeric evidence, or source-specific explanation they summarize.
+Original FigureがEvidenceとして優れている場合はOriginalを優先する。
 
-## 7. Evidence / synthesis roles
+Supplemental DiagramはSource prose / code / numeric evidenceの代替にしない。
 
-Evidence supports QA and traceability. It is not a compressed substitute for the Markdown body.
+## 9. Conversion gates
 
-Synthesis is `supplementary-only`. It may provide navigation and interpretation but cannot delete, compress, reorder, or replace source units.
-
-## 8. Conversion gates
-
-A document is `DONE_SOURCE_FAITHFUL` only when all gates close.
+English documentは全Gateが閉じた場合のみ `DONE_JAPANESE_REBUILD`。
 
 | Gate | Requirement |
 |---|---|
-| SRC | Primary source acquired and full structure reviewed |
-| MAP | Every source unit assigned a Preservation Map state |
-| TXT | Text / lists / code / equations / numbers retained |
-| VIS | Visual-only facts reviewed and preserved or explicitly accounted |
-| NOTE | Source-faithful Markdown completed in source teaching order |
-| REP | Supplemental figures / tables chosen without replacing source content |
-| QA | Source-vs-Markdown spot check + boundary check |
-| CAT | Catalog / state / worklog synchronized |
+| SRC | English Primary Source acquired; full structure reviewed |
+| MAP | Every source unit assigned a Preservation state |
+| TXT | Text / lists / code / equations / numbers retained in Japanese Note |
+| VIS | Visual-only facts reviewed and preserved / accounted |
+| NOTE | Japanese Source-faithful Markdown completed in source teaching order |
+| REP | Representation chosen without replacing Source content |
+| QA | Source-vs-Japanese Note review + omission / number / code / visual checks |
+| CAT | Original / Derived relation, language, paths, Catalog synchronized |
 
-## 9. Execution window
+## 10. Figure generation
 
-Quality determines batch size.
+Reconstructed Diagram / Chart / Supplemental Visualを作る場合:
 
-- Light: 3–4 documents
-- Standard: 2–3 documents
-- Heavy / 100+ pages / image-heavy / notes-heavy: 1–2 documents
-- Extreme / >300MB / extraction-constrained: 1 document
+```text
+Source Fact / Evidence
+→ representation-decision
+→ Diagram Model
+→ knowledge-figure-design
+→ Figure Review
+→ Overflow / Readability Audit
+→ Markdown integration
+```
 
-Never increase throughput by reducing retention.
+Original Figureをわざわざ低忠実度な図へ置換しない。
 
-## 10. Migration rule for existing documents
+## 11. Original / Derived hierarchy
 
-All pre-2026-08-15 `DONE` states produced under synthesis-first rules are considered **legacy completion only** and do not count as Source-faithful completion until revalidated.
+```text
+Original Source
+  ↓ derivedFrom
+Japanese Source-faithful Note
+  ↓
+Generated Figure / Generated Skill
+```
 
-Existing Markdown / Figure / Evidence files are not deleted. They may be reused only after comparison with the Primary Source.
+Original Sourceが最上位Evidence。
 
-The rebuild sequence restarts at **Legacy #001**.
+Derived ArtifactからOriginalを上書きしない。
 
-CEDEC 2026 #007 is retained as the already-approved Reference Implementation and counts as `DONE_SOURCE_FAITHFUL`; it does not change the fact that processing order restarts from Legacy #001.
+## 12. Migration rule
 
-## 11. Git / Drive operation
+- 既存 `sources/originals/` やLegacy Markdownを自動移動・削除しない。
+- 新規Originalから `sources/Japanese/` / `sources/English/` を使用する。
+- Legacy日本語資料は再生成Backlogから外す方向をDefaultとするが、実際のBacklog migrationは別作業として実施する。
+- Legacy英語資料は日本語Rebuild対象として継続できる。
 
-- Google Drive Primary Source is mandatory when available.
-- Source Registry / Backlog remain source identity registries; old `coverageStatus` values are not migration status.
-- Migration status lives in `catalog/source-faithful-rebuild-status.json` and `docs/KNOWLEDGE_REBUILD_WORKLOG.md`.
-- Reuse permanent `work` branch.
-- One execution window = one PR, `work → main`.
-- Do not remove the prior version until the replacement is complete and reviewed.
+## 13. Git operation
+
+- permanent `work` branchを使用。
+- 1 execution window = 1 PR `work → main`。
+- `main`へ直接開発しない。
+- ユーザーがGitへ追加したOriginal SourceをAIが勝手に移動・加工しない。
+- GitHub単一ファイル上限を超えるOriginalは外部保管先をCatalogへ記録する。
+
+## 14. Acceptance
+
+### Japanese
+
+- Originalを直接閲覧できる
+- 不要な再生成をしていない
+- CatalogからSourceへ辿れる
+- `DONE_ORIGINAL`
+
+### English
+
+- Originalを保持
+- 日本語NoteがSourceの代替閲覧物として十分な情報量を持つ
+- 具体例 / failure / code / numbers / notes / visual factsが落ちていない
+- all 8 gates closed
+- `DONE_JAPANESE_REBUILD`
+
+## Canonical routing
+
+資料処理を開始するときは必ず先に:
+
+`.ai/skills/document-language-routing/SKILL.md`
+
+を読む。
