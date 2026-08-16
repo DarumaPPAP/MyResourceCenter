@@ -2,44 +2,76 @@
 <!-- knowledge-figure-design type: Data flow -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
 <rect width="1600" height="900" fill="#111318"></rect>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
+
+<style>
+text{font-family:Inter,'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}
+.title{font-size:38px;font-weight:700}
+.sub{font-size:19px;fill:#a8b0bd}
+.h{font-size:23px;font-weight:700}
+.body{font-size:17px}
+.small{font-size:15px;fill:#a8b0bd}
+.metric{font-size:29px;font-weight:800;fill:#ff8a3d}
+.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}
+.node2{fill:#202631;stroke:#343c49;stroke-width:2}
+.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}
+.warn{fill:#272318;stroke:#e2b85c;stroke-width:2}
+.danger{fill:#281b1d;stroke:#e27c7c;stroke-width:2}
+.success{fill:#19241e;stroke:#78c995;stroke-width:2}
+.edge{fill:none;stroke:#a8b0bd;stroke-width:3}
+.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+.link{fill:none;stroke:#67a7ff;stroke-width:3}
+.axis{stroke:#778190;stroke-width:2}
+.rule{stroke:#343c49;stroke-width:2}
+</style>
+
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"></path></marker>
+</defs>
 <text x="72" y="54" class="eyebrow">DATA FLOW</text>
-<text x="72" y="100" class="title" data-bounds="strict">AVBOIT — Integration Pipeline</text>
-<text x="72" y="154" class="sub" data-bounds="strict">Voxelized extinctionをfront-to-back積分し、任意順序のtransparent shadingから参照する</text>
-<path d="M 410 470 H 444" class="primary" marker-end="url(#arrA)"></path>
-<text x="410" y="454" class="small">data</text>
-<path d="M 783 470 H 817" class="primary" marker-end="url(#arrA)"></path>
-<text x="782" y="454" class="small">data</text>
-<path d="M 1156 470 H 1190" class="primary" marker-end="url(#arrA)"></path>
-<text x="1154" y="454" class="small">data</text>
-<rect x="72" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="94" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="98.0,364,286.5,238">
-<text x="98.0" y="380" class="h">Extinction Volume</text>
-<text x="98.0" y="417" class="body">Lower-resolution splat</text>
-<text x="98.0" y="442" class="body">Linear SplatでZ/Z+1へ分配</text>
+<text x="72" y="100" class="title" data-bounds="strict">AVBOIT — Atomic Extinction Integration</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Alpha乗算を加算量へ変換し、packed overflowは最初の飽和depthで止める</text>
+<path d="M 339 445 L 369 445" class="edge" marker-end="url(#arr)"></path>
+<path d="M 636 445 L 666 445" class="primary" marker-end="url(#arrA)"></path>
+<path d="M 934 445 L 964 445" class="edge" marker-end="url(#arr)"></path>
+<path d="M 1231 445 L 1261 445" class="edge" marker-end="url(#arr)"></path>
+<rect x="72" y="280" width="267" height="330" rx="8" class="node" data-bounds="strict"></rect>
+<text x="96" y="318" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="98,334,215,234">
+<text x="98" y="352" class="h">Transparent Event</text>
+<text x="98" y="390" class="body"><tspan x="98" dy="0">alpha / depth</tspan></text>
+<text x="98" y="421" class="body"><tspan x="98" dy="0">任意順のsurface</tspan></text>
 </g>
-<rect x="444" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="466" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="470.5,364,286.5,238">
-<text x="470.5" y="380" class="h">Compute Integration</text>
-<text x="470.5" y="417" class="body">Front-to-back scan</text>
-<text x="470.5" y="442" class="body">Saturation / overflow depthで停止</text>
+<rect x="369" y="280" width="267" height="330" rx="8" class="focal" data-bounds="strict"></rect>
+<text x="393" y="318" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="395,334,215,234" transform="translate(502.50 451.00) scale(0.87027) translate(-520.20 -377.50)">
+<text x="395" y="352" class="h">Log Extinction</text>
+<text x="395" y="390" class="body"><tspan x="395" dy="0">α → -log(1-α)</tspan></text>
+<text x="395" y="421" class="body"><tspan x="395" dy="0">乗算Transmittanceを加算へ変換</tspan></text>
 </g>
-<rect x="817" y="320" width="338" height="300" rx="8" class="node" data-bounds="strict"></rect>
-<text x="839" y="354" class="eyebrow">STAGE</text>
-<g data-fit="text" data-box="843.0,364,286.5,238">
-<text x="843.0" y="380" class="h">3D LUT</text>
-<text x="843.0" y="417" class="body">Integrated extinctionを保持</text>
-<text x="843.0" y="442" class="body">Surface depthでlookup</text>
+<rect x="666" y="280" width="267" height="330" rx="8" class="node" data-bounds="strict"></rect>
+<text x="690" y="318" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="692,334,215,234">
+<text x="692" y="352" class="h">Atomic Splat</text>
+<text x="692" y="390" class="body"><tspan x="692" dy="0">InterlockedAdd</tspan></text>
+<text x="692" y="421" class="body"><tspan x="692" dy="0">packed extinction</tspan><tspan x="692" dy="25">volumeへ蓄積</tspan></text>
 </g>
-<rect x="1190" y="320" width="338" height="300" rx="8" class="focal" data-bounds="strict"></rect>
-<text x="1212" y="354" class="eyebrow">OUTPUT</text>
-<g data-fit="text" data-box="1215.5,364,286.5,238">
-<text x="1215.5" y="380" class="h">Final Transparency</text>
-<text x="1215.5" y="417" class="body">Opaque後に任意順序で描画</text>
-<text x="1215.5" y="442" class="body">Backgroundとのocclusionをresolve</text>
+<rect x="964" y="280" width="267" height="330" rx="8" class="warn" data-bounds="strict"></rect>
+<text x="988" y="318" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="990,334,215,234">
+<text x="990" y="352" class="h">Overflow-Min</text>
+<text x="990" y="390" class="body"><tspan x="990" dy="0">最初に飽和したdepthを記録</tspan></text>
+<text x="990" y="421" class="body"><tspan x="990" dy="0">以後の積分をearly stop</tspan></text>
 </g>
-<text x="72" y="846" class="small" data-bounds="strict">PS5 1080p / 17M overdraw例では、RGB Linear splatでも約0.95 ms。</text>
+<rect x="1261" y="280" width="267" height="330" rx="8" class="node" data-bounds="strict"></rect>
+<text x="1285" y="318" class="eyebrow">STAGE</text>
+<g data-fit="text" data-box="1287,334,215,234">
+<text x="1287" y="352" class="h">Integrated LUT</text>
+<text x="1287" y="390" class="body"><tspan x="1287" dy="0">front-to-back積分</tspan></text>
+<text x="1287" y="421" class="body"><tspan x="1287" dy="0">surface depthでlookup</tspan></text>
+</g>
+<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

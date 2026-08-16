@@ -1,1 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620"><rect width="1200" height="620" fill="#111827"/><text x="50" y="65" fill="white" font-size="36" font-family="sans-serif">Final Integration: discrete order ではなく slice 内の解析積分</text><rect x="70" y="130" width="470" height="360" rx="16" fill="#3f1d1d" stroke="#ef4444" stroke-width="3"/><text x="105" y="180" fill="#fecaca" font-size="30" font-family="sans-serif">Wrong / order依存</text><text x="105" y="240" fill="white" font-size="24" font-family="monospace">accum.rgb += S * T</text><text x="105" y="285" fill="white" font-size="24" font-family="monospace">T *= exp(-σt D)</text><text x="105" y="355" fill="#fca5a5" font-size="23" font-family="sans-serif">slice内でTは連続変化するため</text><text x="105" y="390" fill="#fca5a5" font-size="23" font-family="sans-serif">単一点として扱うとenergy非保存</text><rect x="650" y="130" width="470" height="360" rx="16" fill="#113c2d" stroke="#34d399" stroke-width="3"/><text x="690" y="180" fill="#a7f3d0" font-size="30" font-family="sans-serif">Source correction</text><text x="690" y="250" fill="white" font-size="25" font-family="serif">∫₀ᴰ e^(−σt x) S dx</text><text x="690" y="305" fill="white" font-size="25" font-family="serif">= (S − S e^(−σt D)) / σt</text><text x="690" y="375" fill="#a7f3d0" font-size="23" font-family="sans-serif">Sはslice内constant近似</text><text x="690" y="410" fill="#a7f3d0" font-size="23" font-family="sans-serif">transmittanceのみ解析的に積分</text><text x="60" y="555" fill="#d1d5db" font-size="22" font-family="sans-serif">PPTX Notes: code-order変更だけでは不十分。モデル化を修正する。</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: High-Level -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+
+<style>
+text{font-family:Inter,'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}
+.title{font-size:38px;font-weight:700}
+.sub{font-size:19px;fill:#a8b0bd}
+.h{font-size:23px;font-weight:700}
+.body{font-size:17px}
+.small{font-size:15px;fill:#a8b0bd}
+.metric{font-size:29px;font-weight:800;fill:#ff8a3d}
+.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}
+.node2{fill:#202631;stroke:#343c49;stroke-width:2}
+.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}
+.warn{fill:#272318;stroke:#e2b85c;stroke-width:2}
+.danger{fill:#281b1d;stroke:#e27c7c;stroke-width:2}
+.success{fill:#19241e;stroke:#78c995;stroke-width:2}
+.edge{fill:none;stroke:#a8b0bd;stroke-width:3}
+.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+.link{fill:none;stroke:#67a7ff;stroke-width:3}
+.axis{stroke:#778190;stroke-width:2}
+.rule{stroke:#343c49;stroke-width:2}
+</style>
+
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"/></marker>
+</defs>
+<text x="72" y="54" class="eyebrow">HIGH-LEVEL</text>
+<text x="72" y="100" class="title" data-bounds="strict">Frostbite Volumetrics — Final Integration Fix</text>
+<text x="72" y="154" class="sub" data-bounds="strict">単純加算ではhigh-extinctionでleakするため、transmittanceを解析積分する</text>
+<rect x="72" y="250" width="690" height="410" rx="8" class="danger" data-bounds="strict"/>
+<text x="96" y="288" class="eyebrow">A</text>
+<g data-fit="text" data-box="98,304,638,314">
+<text x="98" y="322" class="h">Naive accumulation</text>
+<text x="98" y="360" class="body"><tspan x="98" dy="0">froxel scatteringを単純に足す</tspan></text>
+<text x="98" y="391" class="body"><tspan x="98" dy="0">Source自身が Wrong と明示</tspan></text>
+<text x="98" y="422" class="body"><tspan x="98" dy="0">高extinctionでlight leakage</tspan></text>
+</g>
+<rect x="838" y="250" width="690" height="410" rx="8" class="focal" data-bounds="strict"/>
+<text x="862" y="288" class="eyebrow">B</text>
+<g data-fit="text" data-box="864,304,638,314">
+<text x="864" y="322" class="h">Analytic integration</text>
+<text x="864" y="360" class="body"><tspan x="864" dy="0">constant scattered light Sを仮定</tspan></text>
+<text x="864" y="391" class="body"><tspan x="864" dy="0">exp(-σt x)との積分をclosed form化</tspan></text>
+<text x="864" y="422" class="body"><tspan x="864" dy="0">slice内のtransmittanceを正しく反映</tspan></text>
+</g>
+<text x="800" y="460" class="metric" text-anchor="middle">VS</text>
+<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
+</svg>

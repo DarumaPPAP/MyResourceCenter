@@ -1,29 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-<!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design type: High-Level -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
-<rect width="1600" height="900" fill="#111318"></rect>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"></path></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"></path></marker></defs>
-<text x="72" y="54" class="eyebrow">COMPARISON</text>
-<text x="72" y="100" class="title" data-bounds="strict">Shadow Geometry：Detailを落としてDraw Callを半減</text>
-<text x="72" y="154" class="sub" data-bounds="strict">Shadow DepthではMain Renderingと同じGeometry精度を使わず、Coarse Clusterを選ぶ</text>
-<rect x="72" y="290" width="712" height="350" rx="8" class="node" data-bounds="strict"></rect>
-<g data-fit="text" data-box="98.0,308,660.0,314">
-<text x="98.0" y="324" class="h">DRAW CALL COMPARISON</text>
-<text x="98.0" y="361" class="body">Detailed Shadow</text>
-<text x="98.0" y="386" class="body">200+</text>
-<text x="98.0" y="411" class="body">Coarse Cluster</text>
-<text x="98.0" y="436" class="body">約100</text>
-<text x="98.0" y="461" class="body">0</text>
+<rect width="1600" height="900" fill="#111318"/>
+
+<style>
+text{font-family:Inter,'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}
+.title{font-size:38px;font-weight:700}
+.sub{font-size:19px;fill:#a8b0bd}
+.h{font-size:23px;font-weight:700}
+.body{font-size:17px}
+.small{font-size:15px;fill:#a8b0bd}
+.metric{font-size:29px;font-weight:800;fill:#ff8a3d}
+.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}
+.node2{fill:#202631;stroke:#343c49;stroke-width:2}
+.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}
+.warn{fill:#272318;stroke:#e2b85c;stroke-width:2}
+.danger{fill:#281b1d;stroke:#e27c7c;stroke-width:2}
+.success{fill:#19241e;stroke:#78c995;stroke-width:2}
+.edge{fill:none;stroke:#a8b0bd;stroke-width:3}
+.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+.link{fill:none;stroke:#67a7ff;stroke-width:3}
+.axis{stroke:#778190;stroke-width:2}
+.rule{stroke:#343c49;stroke-width:2}
+</style>
+
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"/></marker>
+</defs>
+<text x="72" y="54" class="eyebrow">HIGH-LEVEL</text>
+<text x="72" y="100" class="title" data-bounds="strict">NanoMesh — Pass-Specific Geometry Detail</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Passの目的に合わせてCluster detailを変え、ShadowでFull-detailを強制しない</text>
+<rect x="72" y="250" width="690" height="410" rx="8" class="node" data-bounds="strict"/>
+<text x="96" y="288" class="eyebrow">A</text>
+<g data-fit="text" data-box="98,304,638,314">
+<text x="98" y="322" class="h">Main Camera Pass</text>
+<text x="98" y="360" class="body"><tspan x="98" dy="0">visible surface detailを優先</tspan></text>
+<text x="98" y="391" class="body"><tspan x="98" dy="0">screen-space errorに応じてfine clusterを選択</tspan></text>
 </g>
-<rect x="816" y="290" width="712" height="350" rx="8" class="focal" data-bounds="strict"></rect>
-<g data-fit="text" data-box="842.0,308,660.0,314">
-<text x="842.0" y="324" class="h">QUALITY / FOLLOW-UP</text>
-<text x="842.0" y="361" class="body">Visual Difference</text>
-<text x="842.0" y="386" class="body">ほとんどない</text>
-<text x="842.0" y="411" class="body">原資料での評価</text>
-<text x="842.0" y="436" class="body">追加最適化</text>
-<text x="842.0" y="461" class="body">Shadow Caching</text>
+<rect x="838" y="250" width="690" height="410" rx="8" class="focal" data-bounds="strict"/>
+<text x="862" y="288" class="eyebrow">B</text>
+<g data-fit="text" data-box="864,304,638,314">
+<text x="864" y="322" class="h">Shadow Pass</text>
+<text x="864" y="360" class="body"><tspan x="864" dy="0">shadow silhouetteに十分なcoarse clusterを選択</tspan></text>
+<text x="864" y="391" class="body"><tspan x="864" dy="0">不要なfine geometry processingを削減</tspan></text>
 </g>
+<text x="800" y="460" class="metric" text-anchor="middle">VS</text>
 <text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
 </svg>

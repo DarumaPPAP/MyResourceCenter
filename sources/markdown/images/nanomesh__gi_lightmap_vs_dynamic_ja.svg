@@ -1,18 +1,53 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
-<!-- knowledge-figure-design type: Bar chart -->
+<!-- knowledge-figure-design type: High-Level -->
 <!-- knowledge-figure-design generation: full-redesign-v2 -->
 <rect width="1600" height="900" fill="#111318"/>
-<style>text{font-family:Inter,'Noto Sans JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:30px;font-weight:800;fill:#ff8a3d}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.node2{fill:#202631;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}.guide{fill:none;stroke:#343c49;stroke-width:2}.axis{stroke:#778190;stroke-width:2}</style>
-<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
-<text x="72" y="54" class="eyebrow">BAR CHART</text>
-<text x="72" y="100" class="title" data-bounds="strict">Lightmap と Brick GI：Memory Trade-off</text>
-<text x="72" y="154" class="sub" data-bounds="strict">原資料の比較値を1軸に絞り、採用判断に必要なMemory差とRuntime Costを分離して読む</text>
-<line x1="470" y1="240" x2="470" y2="400" class="axis"/>
-<text x="72" y="290" class="body" data-bounds="strict">MEMORY COMPARISON</text>
-<rect x="470" y="267" width="291" height="32" rx="4" fill="#a8b0bd" data-bounds="strict"/>
-<text x="775" y="291" class="small" data-bounds="strict">160 MB+</text>
-<text x="72" y="360" class="body" data-bounds="strict">TEST / TRADE-OFF</text>
-<rect x="470" y="337" width="930" height="32" rx="4" fill="#ff8a3d" data-bounds="strict"/>
-<text x="1414" y="361" class="small" data-bounds="strict">Scene: 512 × 512 m</text>
-<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text>
+
+<style>
+text{font-family:Inter,'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}
+.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}
+.title{font-size:38px;font-weight:700}
+.sub{font-size:19px;fill:#a8b0bd}
+.h{font-size:23px;font-weight:700}
+.body{font-size:17px}
+.small{font-size:15px;fill:#a8b0bd}
+.metric{font-size:29px;font-weight:800;fill:#ff8a3d}
+.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',monospace}
+.node{fill:#181c23;stroke:#343c49;stroke-width:2}
+.node2{fill:#202631;stroke:#343c49;stroke-width:2}
+.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}
+.warn{fill:#272318;stroke:#e2b85c;stroke-width:2}
+.danger{fill:#281b1d;stroke:#e27c7c;stroke-width:2}
+.success{fill:#19241e;stroke:#78c995;stroke-width:2}
+.edge{fill:none;stroke:#a8b0bd;stroke-width:3}
+.primary{fill:none;stroke:#ff8a3d;stroke-width:4}
+.link{fill:none;stroke:#67a7ff;stroke-width:3}
+.axis{stroke:#778190;stroke-width:2}
+.rule{stroke:#343c49;stroke-width:2}
+</style>
+
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker>
+<marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker>
+<marker id="arrB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#67a7ff"/></marker>
+</defs>
+<text x="72" y="54" class="eyebrow">HIGH-LEVEL</text>
+<text x="72" y="100" class="title" data-bounds="strict">NanoMesh — Lighting Representation Decision</text>
+<text x="72" y="154" class="sub" data-bounds="strict">Lightmapのmemory / authoring負担に対し、Hierarchical Voxel / Brick GIを検討する</text>
+<rect x="72" y="250" width="690" height="410" rx="8" class="node" data-bounds="strict"/>
+<text x="96" y="288" class="eyebrow">A</text>
+<g data-fit="text" data-box="98,304,638,314">
+<text x="98" y="322" class="h">Lightmap中心</text>
+<text x="98" y="360" class="body"><tspan x="98" dy="0">Geometryを軽くしてもlightmap memoryが支配し得る</tspan></text>
+<text x="98" y="391" class="body"><tspan x="98" dy="0">大規模sceneではauthoring / storage負担が残る</tspan></text>
+</g>
+<rect x="838" y="250" width="690" height="410" rx="8" class="focal" data-bounds="strict"/>
+<text x="862" y="288" class="eyebrow">B</text>
+<g data-fit="text" data-box="864,304,638,314">
+<text x="864" y="322" class="h">Hierarchical Brick GI</text>
+<text x="864" y="360" class="body"><tspan x="864" dy="0">spaceを階層化し必要領域だけ細分化</tspan></text>
+<text x="864" y="391" class="body"><tspan x="864" dy="0">geometry virtualizationと独立にlighting</tspan><tspan x="864" dy="25">memoryを制御</tspan></text>
+</g>
+<text x="800" y="460" class="metric" text-anchor="middle">VS</text>
+<text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成。異なる単位を同一Chart軸へ載せない。</text>
 </svg>

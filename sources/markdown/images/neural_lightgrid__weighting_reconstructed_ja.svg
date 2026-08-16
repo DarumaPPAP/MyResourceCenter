@@ -1,42 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
-  <rect width="1200" height="560" fill="#111318"/>
-  <text x="60" y="60" fill="#ffffff" font-size="30" font-family="sans-serif" font-weight="700">Weighting Function — Solve せず Generate → Compress</text>
-  <text x="60" y="95" fill="#b7c0cc" font-size="18" font-family="sans-serif">Source slides 47–66</text>
-  <g font-family="sans-serif">
-    <rect x="60" y="150" width="250" height="260" rx="16" fill="#202632" stroke="#77849a"/>
-    <text x="85" y="190" fill="#ffffff" font-size="22" font-weight="700">1. Support</text>
-    <text x="85" y="230" fill="#d8dee8" font-size="17">8192 support points</text>
-    <text x="85" y="265" fill="#d8dee8" font-size="17">32 closest neighbors</text>
-    <text x="85" y="300" fill="#d8dee8" font-size="17">262,144 connections</text>
-    <text x="85" y="335" fill="#d8dee8" font-size="17">8-wide BVH / depth 3</text>
-    <text x="85" y="370" fill="#d8dee8" font-size="17">16 rays / leaf</text>
-
-    <rect x="355" y="150" width="250" height="260" rx="16" fill="#202632" stroke="#77849a"/>
-    <text x="380" y="190" fill="#ffffff" font-size="22" font-weight="700">2. Local generation</text>
-    <text x="380" y="230" fill="#d8dee8" font-size="17">visible → trilinear weight</text>
-    <text x="380" y="265" fill="#d8dee8" font-size="17">2 diffusion passes</text>
-    <text x="380" y="300" fill="#d8dee8" font-size="17">Gaussian gather</text>
-    <text x="380" y="335" fill="#d8dee8" font-size="17">wallで停止 / edgeを回る</text>
-    <text x="380" y="370" fill="#d8dee8" font-size="17">global solveを回避</text>
-
-    <rect x="650" y="150" width="220" height="260" rx="16" fill="#202632" stroke="#77849a"/>
-    <text x="675" y="190" fill="#ffffff" font-size="22" font-weight="700">3. Probe lighting</text>
-    <text x="675" y="230" fill="#d8dee8" font-size="17">256 / 8192をbake</text>
-    <text x="675" y="265" fill="#d8dee8" font-size="17">k-meansで選択</text>
-    <text x="675" y="300" fill="#d8dee8" font-size="17">visible neighborへpropagate</text>
-    <text x="675" y="335" fill="#d8dee8" font-size="17">weighted integral</text>
-    <text x="675" y="370" fill="#d8dee8" font-size="17">spatial aliasing低減</text>
-
-    <rect x="915" y="150" width="225" height="260" rx="16" fill="#16352c" stroke="#72d3aa"/>
-    <text x="940" y="190" fill="#ffffff" font-size="22" font-weight="700">4. Runtime form</text>
-    <text x="940" y="230" fill="#d8fff0" font-size="19">3 → 8 → 8 → 1</text>
-    <text x="940" y="265" fill="#d8fff0" font-size="17">LeakyReLU</text>
-    <text x="940" y="300" fill="#d8fff0" font-size="17">113 coefficients</text>
-    <text x="940" y="335" fill="#d8fff0" font-size="17">Generator Network</text>
-    <text x="940" y="370" fill="#d8fff0" font-size="17">+ Adam refinement</text>
-  </g>
-  <g stroke="#9aa7b8" stroke-width="4" fill="none"><path d="M320 280 H345"/><path d="M615 280 H640"/><path d="M880 280 H905"/></g>
-  <g fill="#9aa7b8"><path d="M345 280 l-12 -8 v16z"/><path d="M640 280 l-12 -8 v16z"/><path d="M905 280 l-12 -8 v16z"/></g>
-  <text x="60" y="475" fill="#cdd5df" font-size="16" font-family="sans-serif">Generator Network: 6-layer / 512-wide / PCA 512 input → 113 coeffs。Training data ≈ 4 TB、offline training ≈ 18 h。</text>
-  <text x="60" y="510" fill="#9aa7b8" font-size="15" font-family="sans-serif">source-reconstructed diagram</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<!-- knowledge-figure-design type: Data flow -->
+<!-- knowledge-figure-design generation: full-redesign-v2 -->
+<rect width="1600" height="900" fill="#111318"/>
+<style>text{font-family:Inter,'Noto Sans JP','Noto Sans CJK JP','Yu Gothic UI','Yu Gothic',Meiryo,sans-serif;fill:#f4f6f8}.eyebrow{font-size:15px;font-weight:700;letter-spacing:2px;fill:#778190}.title{font-size:38px;font-weight:700}.sub{font-size:19px;fill:#a8b0bd}.h{font-size:23px;font-weight:700}.body{font-size:17px}.small{font-size:15px;fill:#a8b0bd}.metric{font-size:29px;font-weight:800;fill:#ff8a3d}.node{fill:#181c23;stroke:#343c49;stroke-width:2}.focal{fill:#2b211a;stroke:#ff8a3d;stroke-width:3}.edge{fill:none;stroke:#a8b0bd;stroke-width:3}.primary{fill:none;stroke:#ff8a3d;stroke-width:4}</style><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a8b0bd"/></marker><marker id="arrA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#ff8a3d"/></marker></defs>
+<text x="72" y="54" class="eyebrow">DATA FLOW</text><text x="72" y="100" class="title" data-bounds="strict">Neural Light Grid — Weighting Function Pipeline</text><text x="72" y="154" class="sub" data-bounds="strict">Visibility supportからtiny MLPを作り、generatorで大量probeへ展開する</text><path d="M414 445L444 445" class="edge" marker-end="url(#arr)"/><path d="M785 445L815 445" class="primary" marker-end="url(#arrA)"/><path d="M1156 445L1186 445" class="edge" marker-end="url(#arr)"/>
+<rect x="72" y="280" width="342" height="330" rx="8" class="node" data-bounds="strict"/><text x="96" y="318" class="eyebrow">STAGE</text><g data-fit="text" data-box="98,334,290,234"><text x="98" y="352" class="h">Support Graph</text><text x="98" y="390" class="body">8192 support points</text><text x="98" y="421" class="body"><tspan x="98">32 neighbors → 262,144</tspan><tspan x="98" dy="25">links</tspan></text><text x="98" y="477" class="body"><tspan x="98">8-wide / 3-level BVH・16</tspan><tspan x="98" dy="25">rays/leaf</tspan></text></g>
+<rect x="444" y="280" width="342" height="330" rx="8" class="node" data-bounds="strict"/><text x="468" y="318" class="eyebrow">STAGE</text><g data-fit="text" data-box="470,334,290,234"><text x="470" y="352" class="h">Sparse Bake</text><text x="470" y="390" class="body"><tspan x="470">256 / 8192 pointsをk-</tspan><tspan x="470" dy="25">means選択</tspan></text><text x="470" y="446" class="body"><tspan x="470">visible neighborへlighting</tspan><tspan x="470" dy="25">伝播</tspan></text></g>
+<rect x="815" y="280" width="342" height="330" rx="8" class="focal" data-bounds="strict"/><text x="839" y="318" class="eyebrow">STAGE</text><g data-fit="text" data-box="841,334,290,234"><text x="841" y="352" class="h">Runtime Weight MLP</text><text x="841" y="390" class="body">3 → 8 → 8 → 1</text><text x="841" y="421" class="body">LeakyReLU</text><text x="841" y="452" class="body">113 coefficients</text></g>
+<rect x="1186" y="280" width="342" height="330" rx="8" class="node" data-bounds="strict"/><text x="1210" y="318" class="eyebrow">STAGE</text><g data-fit="text" data-box="1212,334,290,234"><text x="1212" y="352" class="h">Generator</text><text x="1212" y="390" class="body">PCA 512 input</text><text x="1212" y="421" class="body">6-layer × 512</text><text x="1212" y="452" class="body">約4 TB / 約18 h training</text><text x="1212" y="483" class="body">113 coeff output</text></g><text x="72" y="846" class="small" data-bounds="strict">原資料の技術内容を基に日本語で再構成｜MyResourceCenter knowledge-figure-design</text></svg>
