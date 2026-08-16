@@ -1,96 +1,72 @@
-# Source-Faithful Rebuild Protocol
+# English Source → Japanese Portal Presentation Protocol
 
 > Effective: 2026-08-16  
-> Scope: **English Original → Japanese Source-faithful Knowledge Note**  
-> Japanese OriginalはこのProtocolのDefault対象外。
+> Scope: **English Original → Japanese Source-faithful HTML Presentation**  
+> Japanese OriginalはDefault対象外。
 
 ## 1. Purpose
 
-MyResourceCenterのDocument運用は、Source languageで2経路へ分かれる。
+MyResourceCenterの元資料は言語に関係なく `sources/Original/` に集約する。
+
+Language routingは保管先ではなくHuman Presentationだけを分ける。
 
 ```text
-Document Source
-  ↓
-document-language-routing
-  ├─ Japanese → Original-first / direct viewing
-  └─ English  → Japanese Source-faithful Rebuild
+sources/Original/<original>
+        ↓
+        ├─ Japanese → Pointer / direct Original viewing
+        └─ English  → Japanese Source-faithful HTML / Portal deploy
 ```
 
-このProtocolは後者、**English Sourceを日本語へ高忠実度で再構築する場合**だけに適用する。
-
-日本語で完成しているOriginal Sourceを、同じ内容のMarkdownへ再生成するためには使わない。
+このProtocolはEnglish routeだけに適用する。
 
 ## 2. Canonical locations
 
-- Japanese Original: `sources/Japanese/`
-- English Original: `sources/English/`
-- Japanese Rebuild Output: `sources/markdown/`
-- Figures: `sources/markdown/images/`
+- Original Source: `sources/Original/`
+- Japanese Presentation Registry: `sources/Japanese/`
+- English Presentation Registry: `sources/English/`
 - Evidence: `sources/evidence/<DOC-ID>/`
+- Legacy / optional intermediate: `sources/markdown/`
+- Human HTML: `DarumaPPAP/MyResourceCenter-Portal/documents/English/<slug>/`
 
-既存Legacy資料はユーザーのMigration指示があるまで一括移動しない。
+## 3. Japanese route
 
-## 3. Japanese Original-first route
-
-Japanese Sourceは原資料自体がHuman-readable完成物であるため、通常は次だけ行う。
+日本語Originalは再生成しない。
 
 ```text
-SRC → CAT → DONE_ORIGINAL
+SRC → CAT → PTR → DONE_ORIGINAL
 ```
 
-### SRC
+- `SRC`: Original identity / language / integrity / hash確認
+- `CAT`: Catalog登録
+- `PTR`: PortalからOriginalを直接開くPointer確認
 
-- Source identity
-- language
-- file integrity
-- duplicate
-- direct viewing path / URL
+Japanese routeでは通常、Preservation Map / Translation / Figure rebuild / HTML本文生成を要求しない。
 
-### CAT
+## 4. English route
 
-- title / author / publisher / date
-- Source path / URL
-- language = Japanese
-- tags / short description / search keywords
-- Original-first lifecycle
+English OriginalはHumanが日本語で読めるStatic HTMLへ高忠実度で再構築する。
 
-Japanese Sourceへ以下を通常要求しない。
+Primary goal:
 
-- Preservation Map
-- 全文抽出
-- Figure再構築
-- Source-faithful Markdown
-- Source-to-Markdown QA
+**English Original → Source-faithful Japanese Content → Visual Reconstruction → Portal HTML**
 
-ユーザーが明示的に派生Markdownを要求した場合だけ例外とする。
-
-## 4. English Source-faithful route
-
-英語Originalは保持したまま、日本語Derived Noteを作る。
-
-Primary goalは要約ではなく:
-
-**English Original → Source-faithful Japanese Markdown → Additive Explanation / Visuals**
-
-である。
-
-原資料の説明順、具体例、数値、比較、失敗例、Code、Equation、Speaker Notes、Figure固有情報、補助説明を可能な限り保持する。
+単なる講演要約へ圧縮しない。
 
 ## 5. Retention contract
 
-英語Rebuildでは原則として次を削らない。
+原則保持:
 
 - title / speaker / project / session context
 - section progression
-- body text / bullet / sub-bullet
-- definitions and beginner-oriented explanations
+- body / bullet / sub-bullet
+- definitions / beginner explanations
 - examples / analogies / anecdotes
 - code / pseudo-code / equations
 - numeric values and measurement conditions
 - before / after comparisons
 - rejected alternatives / failed experiments
 - trade-offs / limitations / caveats
-- feature lists / option lists
+- feature / option / device / tool lists
 - speaker notes when present
 - visual-only facts
 - conclusion / production lessons
@@ -101,17 +77,17 @@ Importance classificationは削除権限にならない。
 
 固有情報を失わない範囲で許可:
 
-- consecutive title slides → one Markdown heading
-- repeated sentence fragments → one complete statement
-- layout-only repetition → readable list / table
-- multi-slide progressive reveal → one section preserving all revealed facts
-- source figure + text duplication → text preserved once, figure retained / reconstructed when useful
+- repeated footer / page number除去
+- progressive reveal統合
+- layout-only repetitionのTable / List化
+- OCR / text-layer改行修正
+- same-heading adjacent slide統合
 
 実際の省略は `omitted-with-reason` が必要。
 
 ## 7. Preservation Map
 
-English Sourceの全page / slideは必ず以下のどれかへ割り当てる。
+English Sourceの全page / slideを必ず次のどれかへ割り当てる。
 
 - `normalized`
 - `merged-with-adjacent`
@@ -119,103 +95,123 @@ English Sourceの全page / slideは必ず以下のどれかへ割り当てる。
 - `omitted-with-reason`
 - `unreadable`
 
-全Source Unitがaccountedでない状態でCompleteにしない。
+全Source Unit accountedでない状態をCompleteにしない。
 
-## 8. Representation Decision
+## 8. Representation
 
-Representationは**保持するかではなく、どう見せるか**を決める。
+保持済みFactを次でPresentationする。
 
-Valid roles:
+- prose
+- table
+- code
+- original-figure
+- reconstructed-diagram
+- chart
+- mixed
 
-- `source-original`
-- `source-reconstructed`
-- `supplemental`
+RepresentationはRetention Decisionではない。
 
-Original FigureがEvidenceとして優れている場合はOriginalを優先する。
+## 9. Visual generation
 
-Supplemental DiagramはSource prose / code / numeric evidenceの代替にしない。
-
-## 9. Conversion gates
-
-English documentは全Gateが閉じた場合のみ `DONE_JAPANESE_REBUILD`。
-
-| Gate | Requirement |
-|---|---|
-| SRC | English Primary Source acquired; full structure reviewed |
-| MAP | Every source unit assigned a Preservation state |
-| TXT | Text / lists / code / equations / numbers retained in Japanese Note |
-| VIS | Visual-only facts reviewed and preserved / accounted |
-| NOTE | Japanese Source-faithful Markdown completed in source teaching order |
-| REP | Representation chosen without replacing Source content |
-| QA | Source-vs-Japanese Note review + omission / number / code / visual checks |
-| CAT | Original / Derived relation, language, paths, Catalog synchronized |
-
-## 10. Figure generation
-
-Reconstructed Diagram / Chart / Supplemental Visualを作る場合:
+Reconstructed Diagram / Chart / Supplemental Visualを生成する場合は `.ai/skills/knowledge-figure-design/SKILL.md` を必須適用する。
 
 ```text
-Source Fact / Evidence
+Original Fact
 → representation-decision
 → Diagram Model
 → knowledge-figure-design
-→ Figure Review
-→ Overflow / Readability Audit
-→ Markdown integration
+→ figure-review
+→ overflow / readability audit
+→ HTML asset
 ```
 
-Original Figureをわざわざ低忠実度な図へ置換しない。
+Original FigureがEvidenceとして優れる場合はOriginalを優先する。
 
-## 11. Original / Derived hierarchy
+## 10. Completion gates
+
+English documentは全Gateが閉じた場合のみ `DONE_JAPANESE_PRESENTATION`。
+
+| Gate | Requirement |
+|---|---|
+| SRC | `sources/Original/` のEnglish Originalを取得し全体Structure確認 |
+| MAP | 全Source UnitをPreservation stateへ割当 |
+| TXT | Text / lists / code / equations / numbersを日本語Contentへ保持 |
+| VIS | Visual-only facts / Figure / Tableを確認・保持 |
+| NOTE | Source teaching orderに沿う日本語Contentを完成 |
+| REP | HTML Presentation形式を決定 |
+| HTML | Static HTML + assetsを生成 |
+| QA | Source-vs-HTML / omission / number / code / visual / link review |
+| DEPLOY | PortalへDeployし実URLを確認 |
+| CAT | Original / deployment record / language / pathsを同期 |
+
+## 11. Portal HTML requirements
+
+- 日本語で読める
+- responsive
+- Original link常設
+- Source / 補足 / 解釈を混同しない
+- Figure / Code / Tableが縮小で読める
+- private metadataを公開しない
+- GitHub PagesでStaticに閲覧できる
+
+Canonical path:
 
 ```text
-Original Source
-  ↓ derivedFrom
-Japanese Source-faithful Note
-  ↓
-Generated Figure / Generated Skill
+MyResourceCenter-Portal/
+└─ documents/
+   └─ English/
+      └─ <slug>/
+         ├─ index.html
+         └─ assets/
 ```
 
-Original Sourceが最上位Evidence。
+## 12. Original / Presentation hierarchy
 
-Derived ArtifactからOriginalを上書きしない。
+```text
+sources/Original/              ← AI / factual Source of Truth
+├─ sources/evidence/           ← QA
+├─ sources/Japanese/           ← Human direct-open pointer
+├─ sources/English/            ← Human HTML deployment record
+└─ Portal HTML                 ← Human Presentation
+```
 
-## 12. Migration rule
+Markdown / HTML / Generated SkillでOriginalを上書きしない。
 
-- 既存 `sources/originals/` やLegacy Markdownを自動移動・削除しない。
-- 新規Originalから `sources/Japanese/` / `sources/English/` を使用する。
-- Legacy日本語資料は再生成Backlogから外す方向をDefaultとするが、実際のBacklog migrationは別作業として実施する。
-- Legacy英語資料は日本語Rebuild対象として継続できる。
+## 13. Runtime grounding
 
-## 13. Git operation
+ユーザーが登録資料を元に回答・分析・設計・実装・問題作成等を依頼した場合は `.ai/skills/registered-source-grounding/SKILL.md` を適用する。
 
-- permanent `work` branchを使用。
+Portal HTMLではなく `sources/Original/` を直接参照する。
+
+## 14. Migration
+
+- 既存Legacy資料をこの変更だけで自動移動しない。
+- ユーザーが新たにcommitするOriginalから `sources/Original/` をCanonicalとする。
+- `sources/originals/` はLegacy inventoryとして残し、別Migrationで整理する。
+- Legacy Markdownは削除せずLegacy / build intermediateとして扱う。
+
+## 15. Git operation
+
+- MyResourceCenterはpermanent `work` branch。
 - 1 execution window = 1 PR `work → main`。
-- `main`へ直接開発しない。
-- ユーザーがGitへ追加したOriginal SourceをAIが勝手に移動・加工しない。
-- GitHub単一ファイル上限を超えるOriginalは外部保管先をCatalogへ記録する。
+- Original fileをユーザー指示なしに移動・加工しない。
+- Portal deployはPortal repository側の履歴として残す。
 
-## 14. Acceptance
+## 16. Acceptance
 
 ### Japanese
 
-- Originalを直接閲覧できる
+- OriginalがCanonical locationにある
+- PortalからOriginalを直接開ける
 - 不要な再生成をしていない
-- CatalogからSourceへ辿れる
 - `DONE_ORIGINAL`
 
 ### English
 
-- Originalを保持
-- 日本語NoteがSourceの代替閲覧物として十分な情報量を持つ
-- 具体例 / failure / code / numbers / notes / visual factsが落ちていない
-- all 8 gates closed
-- `DONE_JAPANESE_REBUILD`
-
-## Canonical routing
-
-資料処理を開始するときは必ず先に:
-
-`.ai/skills/document-language-routing/SKILL.md`
-
-を読む。
+- Originalを直接解析済み
+- Source-specific detailが日本語HTMLへ保持されている
+- generated visualがknowledge-figure-designを通過
+- Portalで実際に閲覧可能
+- Originalへのlinkがある
+- Registry / Catalog / Deploy先が一致
+- `DONE_JAPANESE_PRESENTATION`
