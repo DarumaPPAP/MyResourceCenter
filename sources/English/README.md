@@ -1,46 +1,58 @@
-# English Sources
+# English Presentation Registry
 
-英語で作成された原資料を保持し、日本語Source-faithful Knowledge Noteを生成するための入力フォルダです。
+このフォルダにはEnglish Originalから生成・Deployした**日本語HTML PresentationのDeployment Record**を置きます。
 
-## Policy
+元資料本体は置きません。Originalは常に `../Original/` が正本です。
 
-- English原資料自体をOriginal Sourceとして保持する。
-- Human向けには、重要資料を日本語へSource-faithful再生成する。
-- 日本語再生成物は既存互換のため `sources/markdown/` に置く。
-- 原資料の説明順、具体例、数値、Code、Equation、Speaker Notes、Visual-only factsを可能な限り保持する。
-- 再構築FigureはOriginal Sourceの代替にしない。
+## Purpose
 
-## Completion model
+英語資料は日本語で読めるHuman Presentationへ再構築し、PortalへDeployする。
 
 ```text
-English Original Source
-  ↓
-SRC
-  ↓
-MAP
-  ↓
-TXT
-  ↓
-VIS
-  ↓
-NOTE
-  ↓
-REP
-  ↓
-QA
-  ↓
-CAT
-  ↓
-DONE_JAPANESE_REBUILD
+sources/Original/<english-original>
+        ↓
+Source-faithful Japanese rebuild
+        ↓
+knowledge-figure-design when needed
+        ↓
+MyResourceCenter-Portal/documents/English/<slug>/index.html
+        ↓
+sources/English/<deployment-record>
 ```
 
-詳細は以下を参照する。
+## Record minimum
 
-- `.ai/skills/document-language-routing/SKILL.md`
-- `.ai/skills/register-document/SKILL.md`
-- `.ai/skills/strengthen-markdown/SKILL.md`
-- `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`
+推奨:
 
-## Original handling
+```json
+{
+  "documentId": "DOC-...",
+  "sourceLanguage": "en",
+  "originalPath": "sources/Original/example.pptx",
+  "presentationMode": "translated-html",
+  "portalPath": "documents/English/example/index.html",
+  "portalUrl": "https://...",
+  "deployStatus": "deployed",
+  "sourceHash": "...",
+  "generatedFrom": "original"
+}
+```
 
-AIはユーザーが直接追加した原資料を勝手に移動・再圧縮・再エンコードしない。GitHubの単一ファイル上限等で格納できない場合のみ、Catalogへ外部保管先を記録する。
+## English rebuild requirements
+
+- Original全Page / Slideを確認
+- Relevant Speaker Notes / Appendix / Figure / Table / Codeを確認
+- 日本語Source-faithful contentを作成
+- generated / reconstructed visualは `knowledge-figure-design` を必須適用
+- Figure Review / Overflow / Readability QAを実施
+- Static HTMLとしてPortalへDeploy
+- OriginalへのlinkをHTML内に常設
+
+## Do not place here
+
+- PDF / PPTX等の元資料本体
+- AI Source of Truthとして扱う本文
+
+HTML本体はPortal repositoryに置き、このフォルダはDeploy先とOriginalを結ぶRegistryとして使います。
+
+AIが登録資料を根拠に作業するときはPortal HTMLではなく `originalPath` のOriginalを直接参照します。
