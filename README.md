@@ -1,67 +1,114 @@
 # MyResourceCenter
 
-技術資料・Webサイト・Original Sourceを管理する **Source Libraryの正本** です。
+技術資料・Webサイト・Knowledgeを管理する **Original-first Resource Center** です。
 
-## Document architecture
+## Architecture
 
-Documentの元資料は言語に関係なく `sources/Original/` に集約します。
+Original Binary Documentは、ファイルサイズに関係なくGoogle Drive `/Sources` をCanonical Storageとして一元管理します。GitHubはCatalog / Knowledge / Evidence / Tooling / Human Presentation metadataを管理します。
 
 ```text
-sources/Original/                  ← AI / factual Source of Truth
-        ↓ language routing
-        ├─ Japanese
-        │    ↓
-        │  sources/Japanese/       ← pointer / presentation registry
-        │    ↓
-        │  Portal → Originalを直接開く
-        │
-        └─ English
-             ↓
-           Source-faithful Japanese rebuild
-             ↓
-           knowledge-figure-design when needed
-             ↓
-           MyResourceCenter-Portal/documents/English/<slug>/index.html
-             ↓
-           sources/English/        ← deployment registry
+Google Drive / Sources                 ← Canonical Original Storage
+  ├─ pdf/
+  ├─ pptx/
+  └─ 未登録/                            ← Intake
+          ↓ register-document
+GitHub / MyResourceCenter
+  ├─ catalog/                           ← identity / routing / taxonomy
+  ├─ sources/Japanese/                  ← Human navigation
+  ├─ sources/English/                   ← English→Japanese deploy registry
+  ├─ sources/evidence/                  ← QA / traceability
+  ├─ generated/                         ← derived artifacts
+  └─ sources/Original/                  ← Legacy Git mirror only
+          ↓ public projection
+MyResourceCenter-Portal
+  ├─ Japanese → Drive Originalを直接開く
+  └─ English  → 日本語Presentation + Drive Original
 ```
 
-**Japanese / EnglishはOriginalの保存先ではありません。Human Presentationの管理層です。**
+**PDF / PPTXの保存先をサイズによってGit / LFS / Driveへ振り分けません。**
+
+Canonical storage contract:
+
+- `catalog/original-storage.json`
 
 ## Repository responsibility
 
+### Google Drive `/Sources`
+
+- PDF / PPTX / DOCX等のOriginal Binary
+- Original filename / Drive file ID
+- サイズに依存しないCanonical storage
+
 ### MyResourceCenter
 
-- `sources/Original/` — PDF / PPTX / DOCX等の元資料本体
-- `sources/Japanese/` — 日本語OriginalへのHuman閲覧Pointer
+- `catalog/` — Original / Resource / Relation / Collection / Storage index
+- `sources/Japanese/` — Japanese OriginalへのHuman閲覧Pointer
 - `sources/English/` — English→Japanese HTMLのDeploy Record
-- `sources/evidence/` — English rebuild QA / traceability
+- `sources/evidence/` — QA / traceability
 - `sources/markdown/` — Legacy / optional build intermediate
-- `catalog/` — Original / Resource / Relation / Collection index
-- `.ai/skills/` — 登録・Grounding・再構築・Visual・Publish運用
+- `.ai/skills/` — 登録・Grounding・再構築・Publish運用
 - `generated/skills/` — 再生成可能なAgent向け派生Skill
+- `sources/Original/` — 過去にGitへ置いたOriginalのLegacy mirror。Canonicalではない
 
 ### MyResourceCenter-Portal
 
-Human向けPresentation / GitHub Pagesを管理します。
+Human向けPresentation / GitHub Pages。
 
-- Japanese: Originalを直接開く
-- English: 日本語HTMLを読む + Originalへ戻れる
-- English HTML canonical path: `documents/English/<slug>/index.html`
+- Japanese: Canonical Drive Originalを直接開く
+- English: 日本語HTMLを読む + Canonical Drive Originalへ戻れる
+- Documents: `documents.html`
 
 ### Unity-Knowledge-Products
 
 MyResourceCenterのOriginalを「Unityで実装するなら」にContextualizeする派生Knowledge。
+
+## AI grounding contract
+
+ユーザーが「登録した資料を元に〜」「この資料を参考に〜」等を依頼した場合、AIは**CatalogからCanonical Drive Originalを解決し、Original実体を直接参照**します。
+
+```text
+Catalog / Registry / Portal / Generated Skill
+        ↓ locate only
+Google Drive Canonical Original
+        ↓ mandatory grounding
+Answer / Analysis / Design / Code / Quiz / Document
+```
+
+禁止事項:
+
+- Git LFS pointerをOriginal本文として扱う
+- Markdown / HTML / SummaryをOriginal代替Evidenceとして扱う
+- Originalを取得できていないのに「資料を確認済み」と主張する
+
+Canonical Skill:
+
+- `.ai/skills/registered-source-grounding/SKILL.md`
+
+## Document registration
+
+新規OriginalはGoogle Drive `/Sources/未登録` へ追加します。
+
+```text
+未登録
+  ↓ identity / MIME / duplicate validation
+pdf | pptx
+  ↓ Drive file ID / Canonical URL registration
+Catalog
+  ↓
+Portal direct-open
+```
+
+Canonical Skill:
+
+- `.ai/skills/register-document/SKILL.md`
 
 ## Japanese route
 
 日本語Originalは再生成しません。
 
 ```text
-sources/Original/<japanese-original>
-  ↓
-SRC → CAT → PTR
-  ↓
+Drive Original
+  ↓ Catalog / Pointer
 Portal → Originalを開く
   ↓
 DONE_ORIGINAL
@@ -71,110 +118,58 @@ Defaultで作らないもの:
 
 - 全文Markdown
 - 再編集HTML
-- 再構築Figure
 - Source-to-Markdown QA
 
 ## English route
 
-English Originalは日本語Human Presentationへ再構築します。
+English OriginalはCanonical Originalを維持したまま、日本語Human Presentationへ再構築します。
 
 ```text
-sources/Original/<english-original>
-  ↓
-SRC → MAP → TXT → VIS → NOTE → REP → HTML → QA → DEPLOY → CAT
-  ↓
-MyResourceCenter-Portal/documents/English/<slug>/index.html
-  ↓
-DONE_JAPANESE_PRESENTATION
+Drive English Original
+  ├─ Portal → Original direct-open
+  └─ Source-faithful Japanese rebuild
+       ↓
+     MyResourceCenter-Portal/documents/English/<slug>/index.html
 ```
 
 - Original全Page / Slideを確認
 - Relevant Speaker Notes / Appendix / Figure / Table / Codeを確認
 - Sourceの説明順・具体例・数値・失敗例を保持
-- generated / reconstructed visualは `knowledge-figure-design` を必須適用
+- generated / reconstructed visualは `knowledge-figure-design` を適用
 - Final Human artifactはStatic HTML
 - Markdownを使う場合はBuild Intermediate
 
-## AI grounding contract
-
-ユーザーが「登録した資料を元に〜」「この資料を参考に〜」等を依頼した場合、AIは**必ずOriginalを直接参照**します。
-
-```text
-Catalog / Japanese Registry / English Registry / Portal HTML / Generated Skill
-        ↓ locate only
-sources/Original/<original>
-        ↓ mandatory grounding
-Answer / Analysis / Design / Code / Quiz / Document
-```
-
-Portal HTMLやGenerated Skillだけを読んでOriginal参照済みとは扱いません。
-
-Canonical Skill:
-
-- `.ai/skills/registered-source-grounding/SKILL.md`
-
 ## AI Index
 
-AIはCatalogを対象特定に使い、最終GroundingはOriginalへ戻ります。
-
+- `catalog/original-storage.json`
+- `catalog/originals.json`
 - `catalog/resources.json`
+- `catalog/resources-06.json`
 - `catalog/websites.json`
 - `catalog/documents.json`
-- `catalog/originals.json`
 - `catalog/taxonomy.json`
 - `catalog/relations.json`
 - `catalog/collections.json`
 - `catalog/source-integrity.json`
 - `catalog/meta.json`
 
-## Documents
-
-- `sources/Original/` — New canonical Original location
-- `sources/Japanese/` — Japanese pointer registry
-- `sources/English/` — English presentation deployment registry
-- `sources/evidence/` — Rebuild QA
-- `sources/markdown/` — Legacy / optional intermediate
-- `sources/originals/` — Legacy inventory。別Migrationまで維持
-
-既存Legacy OriginalはこのArchitecture変更だけでは自動移動しません。ユーザーが今後直接追加するOriginalから `sources/Original/` を使用します。
-
-## Skills
-
-- `.ai/skills/document-language-routing/SKILL.md`
-- `.ai/skills/registered-source-grounding/SKILL.md`
-- `.ai/skills/register-document/SKILL.md`
-- `.ai/skills/strengthen-markdown/SKILL.md`
-- `.ai/skills/representation-decision/SKILL.md`
-- `.ai/skills/knowledge-figure-design/SKILL.md`
-- `.ai/skills/portal-presentation-publish/SKILL.md`
-- `.ai/skills/compile-knowledge-skill/SKILL.md`
-- `.ai/skills/library-maintenance/SKILL.md`
-
-English Visual flow:
-
-```text
-Original Fact
-  ↓
-representation-decision
-  ↓
-knowledge-figure-design
-  ↓
-figure-review / overflow QA
-  ↓
-Portal HTML asset
-```
-
 ## Source boundaries
 
 ```text
-Original Source      = factual truth / AI Source of Truth
-Evidence             = QA / traceability
-Japanese Registry    = Human navigation
-English Portal HTML  = Human presentation
-Generated Skill      = compressed AI aid
+Google Drive Original = factual truth / AI Source of Truth
+GitHub Catalog        = identity / routing
+Evidence              = QA / traceability
+Portal HTML           = Human presentation
+Markdown              = optional intermediate
+Generated Skill       = compressed AI aid
+Git Binary Mirror     = legacy only
 ```
 
 この境界を逆転させません。
+
+## Portal
+
+https://darumappap.github.io/MyResourceCenter-Portal/
 
 ## Validation
 
@@ -184,5 +179,3 @@ python tools/validate_relations.py
 python tools/validate_collections.py
 python tools/validate_generated_skills.py
 ```
-
-English Presentationでは追加でOriginal coverage / visual provenance / HTML links / Portal deploy URLを確認します。

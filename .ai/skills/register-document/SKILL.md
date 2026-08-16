@@ -1,6 +1,6 @@
 ---
 name: register-document
-description: `sources/Original/` に登録されたPDF / PPTX等をCatalogへ登録し、主言語に応じてJapanese pointerまたはEnglish→Japanese Portal HTML presentationを生成・管理する。
+description: Google Drive `/Sources` に保存されたPDF / PPTX等のOriginalをCatalogへ登録し、主言語に応じてJapanese direct-openまたはEnglish→Japanese Portal HTML presentationを生成・管理する。
 ---
 
 # register-document
@@ -9,62 +9,63 @@ description: `sources/Original/` に登録されたPDF / PPTX等をCatalogへ登
 
 Document登録の入口。
 
-**元資料の保管先をJapanese / Englishで分けない。**
+**Originalの保存先をサイズ・言語・AI可読性で別サービスへ分岐しない。**
 
-すべての元資料は `sources/Original/` をCanonical Source of Truthとし、言語差はHuman Presentationだけに反映する。
+すべての元資料はGoogle Drive `/Sources` をCanonical Original Storageとし、GitHubはCatalog / Knowledge / Presentation metadata / Toolingを管理する。
 
 ```text
-sources/Original/<original>
-        ↓
-document-language-routing
-        ├─ Japanese → Pointer / Catalog / Portal direct-open
-        └─ English  → Japanese HTML rebuild / figures / Portal deploy
+Google Drive / Sources / 未登録
+        ↓ identity / duplicate / MIME validation
+Google Drive / Sources / pdf | pptx
+        ↓ Catalog registration
+        ├─ Japanese → Portal direct-open
+        └─ English  → Japanese HTML rebuild + Original direct-open
 ```
 
 ## Canonical locations
 
-- Original Source: `sources/Original/`
+- Original Storage root: Google Drive `/Sources`
+- PDF: Google Drive `/Sources/pdf`
+- PPTX: Google Drive `/Sources/pptx`
+- Intake: Google Drive `/Sources/未登録`
+- Storage contract: `catalog/original-storage.json`
+- Original inventory: `catalog/originals.json` + registered Original resources
+- Document metadata: `catalog/documents.json`
 - Japanese Presentation Registry: `sources/Japanese/`
 - English Presentation Registry: `sources/English/`
 - Evidence / QA workspace: `sources/evidence/<DOC-ID>/`
-- Legacy / optional build intermediate: `sources/markdown/`
-- Original inventory: `catalog/originals.json`
-- Document metadata: `catalog/documents.json`
+- Legacy Git binary mirror: `sources/Original/`
 - Human HTML deploy target: `DarumaPPAP/MyResourceCenter-Portal`
 
 ## Intake
 
-1. `sources/Original/` またはCatalogから対象Originalを特定する。
-2. file identity / MIME / size / duplicate / source hashを確認する。
-3. Source本文の主言語を判定する。
-4. `.ai/skills/document-language-routing/SKILL.md` を適用する。
-5. Routeに必要な処理だけ実行する。
+1. Google Drive `/Sources/未登録` から対象Originalを検出する。
+2. Drive file ID / filename / MIME / size / duplicateを確認する。
+3. 同一Originalが既にCatalog登録済みなら重複登録しない。
+4. MIMEに対応するCanonical folder (`pdf` / `pptx`) へ移動する。
+5. Drive file IDとCanonical URLをCatalogへ登録する。
+6. Source本文の主言語をOriginal上で確認できる場合は判定する。
+7. `.ai/skills/document-language-routing/SKILL.md` を適用する。
+8. Portal CatalogへOriginal URLを投影し、ワンクリックで開けることを確認する。
 
-ユーザーが `sources/Original/` へ直接commitした元資料をAIが勝手に移動・改名・再圧縮・再エンコードしてはいけない。
+OriginalをAIが勝手に改名・再圧縮・再エンコード・形式変換してはいけない。
 
 ---
 
-# Route A — Japanese → Original Pointer
+# Route A — Japanese → Original direct-open
 
 ## Goal
 
-日本語OriginalはそのままHuman-readableなので、再生成せずOriginalを直接開けるようにする。
+日本語Originalは再生成せず、PortalからCanonical Drive Originalを直接開けるようにする。
 
 ## Procedure
 
 1. Japanese routeであることをOriginal上で確認。
-2. Original identity / title / publisher / author / date / format / hashをCatalogへ登録。
-3. `sources/Japanese/` にPresentation Recordを作る。
-4. Recordには最低限 `documentId`, `originalPath`, `sourceLanguage: ja`, `presentationMode: original`, `portalAction: open-original` を持たせる。
-5. Portal Catalog / CardからOriginalを直接開く導線を用意する。
-6. Linkが有効であることを確認する。
-7. `DONE_ORIGINAL`。
-
-## Completion gates
-
-```text
-SRC → CAT → PTR → DONE_ORIGINAL
-```
+2. Drive file ID / title / publisher / author / date / format等をCatalogへ登録。
+3. `sources/Japanese/` にPresentation Recordを作る場合、`canonicalOriginalUrl` / `driveId` を保持する。
+4. Portal CardからDrive Originalへ直接リンクする。
+5. Linkが有効であることを確認する。
+6. `DONE_ORIGINAL`。
 
 ### Defaultで生成しない
 
@@ -72,7 +73,6 @@ SRC → CAT → PTR → DONE_ORIGINAL
 - Translation HTML
 - Reconstructed Figure
 - Source-to-Markdown QA
-- 大規模Evidence Workspace
 
 ユーザーが明示的に派生成果物を要求した場合だけ例外とする。
 
@@ -82,96 +82,42 @@ SRC → CAT → PTR → DONE_ORIGINAL
 
 ## Goal
 
-英語Originalは、Humanが日本語で読める高品質Presentationへ再構築する。
+English OriginalはCanonical Drive Originalを正本に保ったまま、日本語Human Presentationへ再構築する。
 
-最終Human成果物は**日本語HTML**であり、Markdownは必要ならBuild Intermediateとしてのみ使う。
+```text
+Google Drive English Original
+        ├─ direct-open from Portal
+        └─ Source-faithful Japanese HTML
+```
 
 ## Required skills / protocol
 
-- `.ai/skills/strengthen-markdown/SKILL.md` — English Sourceの日本語Source-faithful content build
+- `.ai/skills/registered-source-grounding/SKILL.md`
+- `.ai/skills/strengthen-markdown/SKILL.md`
 - `.ai/skills/representation-decision/SKILL.md`
-- `.ai/skills/knowledge-figure-design/SKILL.md` — generated / reconstructed visual時必須
+- `.ai/skills/knowledge-figure-design/SKILL.md`
 - `.ai/skills/portal-presentation-publish/SKILL.md`
 - `docs/SOURCE_FAITHFUL_REBUILD_PROTOCOL.md`
 
 ## Completion gates
 
 ```text
-SRC
-→ MAP
-→ TXT
-→ VIS
-→ NOTE
-→ REP
-→ HTML
-→ QA
-→ DEPLOY
-→ CAT
-→ DONE_JAPANESE_PRESENTATION
+SRC → MAP → TXT → VIS → NOTE → REP → HTML → QA → DEPLOY → CAT → DONE_JAPANESE_PRESENTATION
 ```
 
 ### SRC
 
-- `sources/Original/` のEnglish Originalを直接取得
-- page / slide count、Structure、Notes有無、visual densityを確認
+- CatalogからCanonical Drive Originalを解決し直接取得する。
+- page / slide count、Structure、Notes有無、visual densityを確認する。
+- Connector制約等でOriginalを完全に取得できない場合、読了済みとして先へ進めない。
 
-### MAP
+### MAP / TXT / VIS / NOTE / REP
 
-全Source Unitを次のいずれかへ割り当てる。
+OriginalのUnique semantic content、Figure / Screenshot / Graph / Table / Speaker Notesを確認し、Source-faithful presentationを構築する。Markdownを使う場合はBuild Intermediateであり正本ではない。
 
-- `normalized`
-- `merged-with-adjacent`
-- `visual-preserved`
-- `omitted-with-reason`
-- `unreadable`
+### HTML / QA / DEPLOY
 
-### TXT
-
-以下のUnique semantic contentを保持する。
-
-- Bullet / Sub-bullet
-- Definition / Example
-- Architecture / Pipeline
-- Code / Equation
-- Numeric condition
-- Failure / Limitation
-- Rejected Alternative
-- Production anecdote
-- Tool / Device / Feature list
-- Speaker Notes固有情報
-
-### VIS
-
-Original Figure / Screenshot / Graph / Tableを確認する。
-
-Reconstructed Diagram / Chart / Supplemental Visualを生成する場合は**必ず `knowledge-figure-design` を適用**する。
-
-### NOTE
-
-日本語Source-faithful contentを組み立てる。
-
-Markdownを使ってもよいが、これはBuild Intermediateであり正本ではない。
-
-### REP
-
-Prose / Table / Code / Original Figure / Reconstructed Diagram / Chart / Mixedの最適なPresentationを決める。
-
-### HTML
-
-`portal-presentation-publish` に従いHuman向けHTMLへ組み上げる。
-
-### QA
-
-- 全Source Unit accounted
-- 数値 / 条件 / Code / Equation / Notes確認
-- Visual provenance確認
-- generated figure review / overflow 0
-- HTML内リンク / image / responsive表示確認
-- Originalへのlink確認
-
-### DEPLOY
-
-Portalへ配置する。
+Portalへ日本語HTMLを配置し、必ずCanonical Drive Originalへの戻りリンクを付ける。
 
 Canonical target:
 
@@ -186,44 +132,38 @@ MyResourceCenter-Portal/
 
 ### CAT
 
-`sources/English/<record>` とCatalogへ:
+Catalog / Registryへ最低限以下を記録する。
 
 - `documentId`
-- `originalPath`
-- `sourceLanguage: en`
-- `presentationMode: translated-html`
+- `driveId`
+- `canonicalOriginalUrl`
+- `sourceLanguage`
+- `presentationMode`
 - `portalPath`
 - `portalUrl`
 - `deployStatus`
-- `sourceHash`
-- `generatedFrom`
-
-を記録する。
 
 ## Source boundary
 
 ```text
-Original Source        = AI / factual Source of Truth
-Japanese / English     = Human Presentation Registry
-Portal HTML            = Human Presentation
-Evidence               = QA / traceability
-Markdown               = Legacy or build intermediate
-Generated Skill        = Derived Agent aid
+Google Drive Original   = AI / factual Source of Truth
+GitHub Catalog          = identity / routing
+Japanese / English      = Human Presentation Registry
+Portal HTML             = Human Presentation
+Evidence                = QA / traceability
+Markdown                = Legacy or build intermediate
+Generated Skill         = Derived Agent aid
+GitHub sources/Original = Legacy mirror
 ```
 
-AIが登録資料を根拠として作業するときは `.ai/skills/registered-source-grounding/SKILL.md` に従い、Portal HTMLではなくOriginalを直接参照する。
-
-## Git workflow
-
-- MyResourceCenterはpermanent `work` branchを使用。
-- `main`へ直接Document処理をしない。
-- 1 execution window = 1 PR `work → main`。
-- PortalへのDeployはPortal repository側で履歴を残す。
+AIが登録資料を根拠として作業するときは `.ai/skills/registered-source-grounding/SKILL.md` に従い、Canonical Drive Originalを直接参照する。
 
 ## Acceptance
 
-- Originalが `sources/Original/` に集約されている
-- JapaneseはPointerだけで完結する
-- Englishは日本語HTML + generated visual + deployまで完了する
-- AI一次参照先がOriginalだけに固定されている
-- Original / Presentation / QA / Build Intermediateの責務が混ざっていない
+- すべてのOriginalがサイズに関係なくGoogle Drive `/Sources` の同一Storage policyで管理される。
+- Drive file ID / Canonical URLがCatalogに登録される。
+- PortalからOriginalをワンクリックで開ける。
+- JapaneseはOriginal direct-openで完結する。
+- Englishは日本語HTML + Original direct-openの二経路を持つ。
+- AI一次参照先がCanonical Drive Originalだけに固定されている。
+- Git LFS pointer / Markdown / Portal HTMLをOriginal代替にしない。

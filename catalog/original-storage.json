@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "2.0.0",
+  "canonicalStorage": "google-drive",
+  "policy": "all-original-binaries-use-one-storage-regardless-of-size",
+  "root": {
+    "id": "1vuhaa1uwMAlcLlelNda6zi48O43-NJhs",
+    "name": "Sources",
+    "url": "https://drive.google.com/drive/folders/1vuhaa1uwMAlcLlelNda6zi48O43-NJhs"
+  },
+  "folders": {
+    "pdf": {
+      "id": "1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr",
+      "url": "https://drive.google.com/drive/folders/1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr"
+    },
+    "pptx": {
+      "id": "1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r",
+      "url": "https://drive.google.com/drive/folders/1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r"
+    },
+    "intake": {
+      "id": "1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc",
+      "name": "未登録",
+      "url": "https://drive.google.com/drive/folders/1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc"
+    }
+  },
+  "inventory": {
+    "totalOriginalDocuments": 82,
+    "baseCatalog": "catalog/originals.json",
+    "baseCount": 28,
+    "supplementalCatalog": "catalog/resources-06.json",
+    "supplementalCount": 54,
+    "supplementalTag": "CEDEC2026"
+  },
+  "grounding": {
+    "sourceOfTruth": "google-drive-original",
+    "derivedArtifactsAreEvidence": false,
+    "gitLegacyMirrorIsCanonical": false,
+    "lfsPointerIsOriginalContent": false
+  },
+  "portal": {
+    "repository": "DarumaPPAP/MyResourceCenter-Portal",
+    "route": "documents.html",
+    "action": "open-canonical-drive-original"
+  }
+}
