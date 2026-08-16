@@ -4,7 +4,19 @@ Source pages: **69**
 Accounted pages: **69**  
 Visual review: **69 / 69**  
 Speaker Notes: **not separately present in source PDF**  
-Primary source: Google Drive PDF `1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft`
+Primary source: Google Drive PDF `1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft`  
+Source SHA-256: `a8f6699d4bd52f3b9bb91219f17ad664118c216e853808ffae5ee6ad03f03d94`
+
+## Rebuild v2 verification — 2026-08-16
+
+Canonical Markdown was rebuilt again from the Primary Source rather than editing from the previous summary. All **69 pages were rendered and visually re-reviewed** before promotion. The Drive alias `CEDEC2024_gkmas_pipeline.pdf` (`1BlxcIakSc33rcyHHSxvVlIsz9qTEGiUO`) and the canonical Japanese-named PDF are byte-identical: both are **7,555,985 bytes** and have the SHA-256 above.
+
+The v2 note preserves the original page order while adding two navigation layers that do not replace source content:
+
+- a short “この講演の核心” overview;
+- a Buffer-lifetime view explaining when the source’s buffers are consumed or repurposed.
+
+A grouped `Source page coverage` table was also added to the canonical note. The authoritative per-page Preservation state remains `legacy-009-gakumas-preservation-map.md`.
 
 ## Gates
 
