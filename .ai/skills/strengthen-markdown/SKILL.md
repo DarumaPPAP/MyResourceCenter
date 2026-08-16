@@ -5,6 +5,12 @@ description: English Originalを日本語Source-faithful contentへ再構築す�
 
 # strengthen-markdown
 
+## Required policy
+
+最初に `.ai/skills/resource-center-governance/SKILL.md` を適用する。
+
+このSkillはOriginal binaryを代替するMarkdownを作るためのSkillではない。Originalを読めない場合はBuildを完了扱いにしない。
+
 ## Purpose
 
 このSkillは**English Originalを日本語で再利用可能にするためのContent Build**に限定する。
@@ -14,7 +20,7 @@ Japanese OriginalにはDefault適用しない。
 また、Markdownを新しいSource of Truthにはしない。
 
 ```text
-sources/Original/<english-original>
+sources/Original/<english-original> actual binary
         ↓
 Source-faithful Japanese content
         ↓
@@ -24,6 +30,23 @@ Portal HTML
 ```
 
 Markdownを使用する場合はBuild Intermediateであり、Originalの代替ではない。
+
+## Source availability gate
+
+開始前に:
+
+- Original binaryを直接取得できる
+- `sourceLanguage = en` をOriginal本文で確認済み
+
+を必要とする。
+
+LFS pointerしか取得できない場合:
+
+```text
+BLOCKED_ORIGINAL_UNREADABLE
+```
+
+とし、既存MarkdownやPortal HTMLを入力OriginalとしてBuildを完了しない。
 
 ## Non-negotiable preservation contract
 
@@ -89,7 +112,7 @@ Figureを追加したことを理由に本文を削らない。
 
 ## Allowed normalization
 
-- OCR / text-layer由来の不自然な改行修正
+- text-layer由来の不自然な改行修正
 - 見出しLevel整理
 - Table化
 - Code fence化
@@ -136,6 +159,8 @@ Original FigureがEvidenceとして最良ならOriginalを優先する。
 
 新規Documentでは `sources/markdown/` へのMarkdown保存を必須にしない。
 
+このSkill完了だけで `DONE_JAPANESE_PRESENTATION` にしない。
+
 ## Interpretation boundary
 
 - Source-backed translation / normalization: 通常本文
@@ -148,9 +173,11 @@ Originalにない補完をSource Factとして混ぜない。
 
 ## Acceptance
 
-- English Originalを直接参照している
+- English Original binaryを直接参照している
+- LFS pointer /既存MarkdownだけからBuildしていない
 - Source順・具体例・数値・Code・Notes・Visual factが保持されている
 - Summary記事へ圧縮していない
 - generated visualがknowledge-figure-designを通っている
 - Markdownを正本扱いしていない
 - 最終出力がPortal HTMLへ接続される
+- GovernanceのCompletion Gateを短縮していない
