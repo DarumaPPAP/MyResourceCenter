@@ -1,33 +1,29 @@
-# Legacy 原資料インベントリ
+# Legacy Original Inventory
 
-このファイルは既存資料のLegacy inventory / Google Drive参照を維持するために残しています。
+このフォルダは既存資料のLegacy inventory / Google Drive参照を維持するために残しています。
 
-**2026-08-16以降の新規Original Sourceは言語別フォルダを正本とします。**
+**新規Original SourceのCanonical placementは `../Original/` です。**
 
-- Japanese Original: [`../Japanese/`](../Japanese/)
-- English Original: [`../English/`](../English/)
-- Englishから生成する日本語Knowledge Note: [`../markdown/`](../markdown/)
-- 原本メタデータ正本: `../../catalog/originals.json`
+- New Original Source: [`../Original/`](../Original/)
+- Japanese Presentation Registry: [`../Japanese/`](../Japanese/)
+- English Presentation Registry: [`../English/`](../English/)
+- Legacy / optional build intermediate: [`../markdown/`](../markdown/)
+- Original metadata: `../../catalog/originals.json`
 
-## New routing policy
+## New model
 
 ```text
-Japanese Source
-  → sources/Japanese/
-  → OriginalをそのままHuman向け正本として利用
-  → SRC + CAT
-  → DONE_ORIGINAL
-
-English Source
-  → sources/English/
-  → 日本語Source-faithful Knowledge Noteをsources/markdown/へ生成
-  → SRC + MAP + TXT + VIS + NOTE + REP + QA + CAT
-  → DONE_JAPANESE_REBUILD
+sources/Original/        ← all original documents
+        ↓
+        ├─ Japanese → sources/Japanese/ pointer → Portal opens Original
+        └─ English  → Japanese Portal HTML → sources/English/ deploy record
 ```
 
-既存Legacy原資料をこの変更だけで自動移動しません。移行は別作業として明示的に行います。
+既存Legacy Originalをこの変更だけで自動移動しません。Migrationは別作業として明示的に行います。
 
-GitHubの単一ファイル上限を超えるPPTX等はGitへ無理に複製せず、Google Drive等のOriginal URLをCatalogで保持します。
+AIが登録済み資料を根拠に作業するときは、Legacy inventoryやDerived ArtifactではなくCanonical Originalを直接参照します。
+
+GitHubの単一ファイル制約等でRepositoryへ置けないOriginalは、Canonical external locationをCatalogに保持します。
 
 ## Legacy PDF inventory
 
