@@ -1,26 +1,31 @@
 {
-  "schemaVersion": "2.0.0",
-  "canonicalStorage": "google-drive",
-  "policy": "all-original-binaries-use-one-storage-regardless-of-size",
+  "schemaVersion": "3.0.0",
+  "canonicalStorage": "github-repository",
+  "policy": "all-original-documents-use-sources-original-regardless-of-language; large-binary-transport-may-use-git-lfs",
+  "repository": "DarumaPPAP/MyResourceCenter",
   "root": {
-    "id": "1vuhaa1uwMAlcLlelNda6zi48O43-NJhs",
-    "name": "Sources",
-    "url": "https://drive.google.com/drive/folders/1vuhaa1uwMAlcLlelNda6zi48O43-NJhs"
+    "path": "sources/Original/"
   },
   "folders": {
     "pdf": {
-      "id": "1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr",
-      "url": "https://drive.google.com/drive/folders/1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr"
+      "path": "sources/Original/PDF/"
     },
     "pptx": {
-      "id": "1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r",
-      "url": "https://drive.google.com/drive/folders/1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r"
+      "path": "sources/Original/pptx/"
     },
-    "intake": {
-      "id": "1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc",
-      "name": "未登録",
-      "url": "https://drive.google.com/drive/folders/1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc"
+    "unclassified": {
+      "path": "sources/Original/unclassified.json"
     }
+  },
+  "transport": {
+    "largeBinary": "git-lfs",
+    "trackedExtensions": [
+      ".pdf",
+      ".pptx",
+      ".png"
+    ],
+    "pointerIsOriginalContent": false,
+    "pointerOnlyState": "BLOCKED_ORIGINAL_UNREADABLE"
   },
   "inventory": {
     "totalOriginalDocuments": 82,
@@ -31,14 +36,25 @@
     "supplementalTag": "CEDEC2026"
   },
   "grounding": {
-    "sourceOfTruth": "google-drive-original",
+    "sourceOfTruth": "github-original-binary",
+    "canonicalPath": "sources/Original/",
     "derivedArtifactsAreEvidence": false,
-    "gitLegacyMirrorIsCanonical": false,
-    "lfsPointerIsOriginalContent": false
+    "lfsPointerIsOriginalContent": false,
+    "toolLimitationMayChangeCanonicalStorage": false,
+    "externalCopyIsCanonical": false
+  },
+  "legacyExternalStorage": {
+    "provider": "google-drive",
+    "role": "legacy-provenance-or-migration-metadata-only",
+    "rootId": "1vuhaa1uwMAlcLlelNda6zi48O43-NJhs",
+    "rootName": "Sources",
+    "canonical": false
   },
   "portal": {
     "repository": "DarumaPPAP/MyResourceCenter-Portal",
     "route": "documents.html",
-    "action": "open-canonical-drive-original"
+    "japaneseAction": "open-github-original",
+    "englishPrimaryAction": "open-japanese-presentation",
+    "englishSecondaryAction": "open-github-original"
   }
 }

@@ -1,19 +1,36 @@
 ---
 name: portal-presentation-publish
-description: English Originalから再構築した日本語Source-faithful contentをHuman向けHTMLへ組み上げ、必要な画像をknowledge-figure-designで生成・検証し、MyResourceCenter-PortalへDeployする。
+description: English Originalから再構築した日本語Source-faithful contentをHuman向けStatic HTMLへ組み上げ、QA・Deploy・read-backまで完了して初めてEnglish PresentationをCompleteにする。
 ---
 
 # portal-presentation-publish
+
+## Required policy
+
+最初に `.ai/skills/resource-center-governance/SKILL.md` を適用する。
 
 ## Purpose
 
 English OriginalのHuman向け最終成果物を**日本語HTML Presentation**として公開する。
 
-Original SourceはMyResourceCenterに残し、HTMLはHuman Presentation Layerとして `MyResourceCenter-Portal` へ配置する。
+Canonical Originalは `MyResourceCenter/sources/Original/` に残し、Portal HTMLはHuman Presentation Layerとして `MyResourceCenter-Portal` へ配置する。
+
+Portal公開可否やTool制約によってOriginal Source of Truthを変更しない。
+
+## Required input state
+
+このSkillへ進めるのは以下が確認済みの場合だけ。
+
+- Original binaryを直接確認済み
+- `sourceLanguage = en` をOriginal本文で確認済み
+- Source-faithful rebuildの必要Gateが進行済み
+- Preservation / Evidence relationが追跡可能
+
+LFS pointerしか取得できない場合はPublish前工程を完了扱いにしない。
 
 ## Input
 
-- `sources/Original/<english-original>`
+- `sources/Original/<english-original>` actual binary identity
 - Source-faithful Japanese content
 - Preservation Map / Evidence
 - Representation Decision
@@ -41,10 +58,11 @@ MyResourceCenter側には `sources/English/<deployment-record>` を置き、Orig
 - Responsive
 - GitHub Pagesで追加Buildなしに閲覧可能なStatic HTML
 - 外部framework依存を最小化
-- Original Sourceへの導線を常設
+- Canonical GitHub Originalへの導線を常設
 - title / event / presenter / source language / original linkを明示
 - Figure / Table / Code / Equationの可読性を維持
 - Source Factと補足 / 解釈を視覚的に区別
+- private metadata / secret / internal evidence pathを公開しない
 
 ## Visual generation rule
 
@@ -73,15 +91,17 @@ Original FigureがEvidenceとして優れる場合はOriginalを保持する。
 
 ## Original link
 
-すべてのEnglish PresentationはOriginalへ戻れること。
+すべてのEnglish PresentationはCanonical GitHub Originalへ戻れること。
 
 HTML headerまたはfooterに最低限:
 
 - `Original Source`
-- Original file / canonical URL
+- Repository Original path / link
 - Source language: English
 
 を表示する。
+
+外部Drive URL等がLegacy provenanceとして存在しても、Canonical Original linkの代替にしない。
 
 ## QA
 
@@ -95,21 +115,27 @@ Deploy前に確認:
 - generated figure review完了
 - image path切れなし
 - internal anchor切れなし
-- Original link有効
+- Canonical Original link有効
 - mobile / desktopで主要本文が読める
 - HTMLにprivate metadataを露出していない
+- English Originalに対してPrimary actionが日本語Presentationになる予定である
+
+QA未完了でDeploy completeにしない。
 
 ## Deploy
 
 1. Portal repositoryへHTML / assetsを配置。
 2. Portal Catalog / cardを更新。
 3. GitHub Pagesの公開Pathを確認。
-4. `sources/English/<deployment-record>` にDeploy情報を同期。
-5. Deploy済みURLをread-back確認してからCompleteにする。
+4. English cardのPrimary actionを `日本語版を読む` にする。
+5. Secondary actionとして `Originalを見る` を提供する。
+6. `sources/English/<deployment-record>` にDeploy情報を同期。
+7. Deploy済みURLをread-backし、HTTP / HTML / Original link /主要本文を確認する。
+8. すべて通過後だけ `DONE_JAPANESE_PRESENTATION`。
 
 ## Deployment record
 
-推奨:
+最低限:
 
 ```json
 {
@@ -120,22 +146,48 @@ Deploy前に確認:
   "portalPath": "documents/English/example/index.html",
   "portalUrl": "https://...",
   "deployStatus": "deployed",
-  "sourceHash": "...",
+  "sourceIdentity": "...",
   "generatedFrom": "original"
 }
 ```
+
+## Completion state machine
+
+```text
+HTML generated but not deployed
+→ PENDING_DEPLOY
+
+Deployed but read-back / link QA failed
+→ PENDING_DEPLOY
+
+Original Viewer only
+→ PENDING_JAPANESE_PRESENTATION
+
+All QA + Deploy + read-back + Registry sync closed
+→ DONE_JAPANESE_PRESENTATION
+```
+
+禁止:
+
+- `portalPath`を書いただけでdeployed扱い
+- Build artifactだけでPortal公開済み扱い
+- Original linkだけでEnglish route完了扱い
+- Markdown完成をHTML完成扱い
 
 ## AI boundary
 
 Portal HTMLはHuman向けPresentationであり、AIのPrimary Evidenceではない。
 
-ユーザーが登録資料を元に作業を依頼した場合、`.ai/skills/registered-source-grounding/SKILL.md` に従って `sources/Original/` を直接参照する。
+ユーザーが登録資料を元に作業を依頼した場合、`.ai/skills/registered-source-grounding/SKILL.md` に従って `sources/Original/` の実体Originalを直接参照する。
 
 ## Acceptance
 
 - English Originalから日本語HTMLが生成されている
 - generated visualがknowledge-figure-designを通っている
-- Originalへ戻れる
+- Canonical Originalへ戻れる
 - Portalで実際に閲覧できる
+- English cardのPrimary actionが日本語版になっている
 - MyResourceCenter RegistryとPortal Deploy先が一致する
+- Deploy後read-backが成功している
+- 未完成状態をDONEとして扱っていない
 - HTMLをAI Source of Truthとして扱っていない
