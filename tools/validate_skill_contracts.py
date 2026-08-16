@@ -54,6 +54,12 @@ FORBIDDEN_REGRESSIONS = [
     "GitHub sources/Original = Legacy mirror",
 ]
 
+REQUIRED_LFS_ATTRIBUTES = [
+    "*.pdf filter=lfs diff=lfs merge=lfs -text",
+    "*.pptx filter=lfs diff=lfs merge=lfs -text",
+    "*.png filter=lfs diff=lfs merge=lfs -text",
+]
+
 
 def fail(errors: list[str], message: str) -> None:
     errors.append(message)
@@ -119,6 +125,23 @@ def validate_storage_contract(errors: list[str]) -> None:
         fail(errors, "pointerOnlyState must be BLOCKED_ORIGINAL_UNREADABLE")
 
 
+def validate_lfs_attributes(errors: list[str]) -> None:
+    path = ROOT / ".gitattributes"
+    if not path.exists():
+        fail(errors, "missing .gitattributes")
+        return
+
+    lines = {
+        line.strip()
+        for line in path.read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.lstrip().startswith("#")
+    }
+
+    for required in REQUIRED_LFS_ATTRIBUTES:
+        if required not in lines:
+            fail(errors, f".gitattributes missing required LFS rule: {required}")
+
+
 def validate_readmes(errors: list[str]) -> None:
     for relative in ["README.md", "sources/Original/README.md"]:
         path = ROOT / relative
@@ -137,6 +160,7 @@ def main() -> None:
     errors: list[str] = []
     validate_skill_files(errors)
     validate_storage_contract(errors)
+    validate_lfs_attributes(errors)
     validate_readmes(errors)
 
     if errors:
@@ -145,7 +169,7 @@ def main() -> None:
             print(f"- {error}")
         raise SystemExit(1)
 
-    print("OK: resource center Skill / storage contracts are consistent")
+    print("OK: resource center Skill / storage / LFS contracts are consistent")
 
 
 if __name__ == "__main__":
