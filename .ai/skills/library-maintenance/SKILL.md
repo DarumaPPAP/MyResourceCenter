@@ -1,7 +1,14 @@
 # library-maintenance
 
+## Required policy
+
+最初に `.ai/skills/resource-center-governance/SKILL.md` を適用する。
+
 ## Purpose
+
 MyResourceCenterをprivate Source of Truthとして維持し、Original / Catalog / Presentation Registry / Evidence / Skillsの責務を混在させない。
+
+Tool / Connector制約をArchitecture変更理由にしない。
 
 ## Responsibility boundary
 
@@ -19,6 +26,8 @@ sources/evidence/        ← English rebuild QA / traceability
 sources/markdown/        ← Legacy / optional build intermediate
 ```
 
+Large binaryはGit LFS管理でよい。LFS pointerはOriginal本文ではない。
+
 Originalの保存先をSource languageで分けない。
 
 ## Japanese presentation
@@ -33,9 +42,9 @@ Japanese Registry
 Portal action: open-original
 ```
 
-- HTML本文を再生成しない。
-- Markdown本文を再生成しない。
-- Figureを再生成しない。
+- HTML本文をDefault再生成しない。
+- Markdown本文をDefault再生成しない。
+- FigureをDefault再生成しない。
 - Pointer / Catalog / Portal direct linkだけを維持する。
 
 ## English presentation
@@ -49,23 +58,25 @@ Source-faithful Japanese rebuild
   ↓
 knowledge-figure-design when needed
   ↓
-Portal HTML deploy
+Portal HTML deploy + read-back
   ↓
 English Registry
 ```
 
 Final Human artifactはPortal HTML。Markdownは新規正本にしない。
 
+EnglishはHTML Deploy / QA / Registry syncまで終わらない限り `DONE_JAPANESE_PRESENTATION` にしない。
+
 ## Registered source reuse contract
 
 ユーザーが登録済み資料を根拠に何かを依頼した場合は `.ai/skills/registered-source-grounding/SKILL.md` を必ず適用する。
 
-Catalog / Japanese Registry / English Registry / Portal HTML / Generated SkillはNavigationに使ってよいが、最終根拠は `sources/Original/` のOriginal。
+Catalog / Japanese Registry / English Registry / Portal HTML / Generated SkillはNavigationに使ってよいが、最終根拠は `sources/Original/` の実体Original binary。
 
 ## Rules
 
 1. AIは `catalog/*.json` をIndexとして使う。
-2. AI factual groundingは `sources/Original/` またはCatalogが指すCanonical Originalへ戻る。
+2. AI factual groundingは `sources/Original/` の実体Originalへ戻る。
 3. `sources/Japanese/` にOriginal binaryを置かない。
 4. `sources/English/` にOriginal binaryを置かない。
 5. Portal HTMLをMyResourceCenterのSource of Truthにしない。
@@ -73,17 +84,19 @@ Catalog / Japanese Registry / English Registry / Portal HTML / Generated Skill�
 7. generated / reconstructed visualは `knowledge-figure-design` を通す。
 8. Website登録は既存Website Catalogを正本として維持する。
 9. Original / Presentation / Evidence / Generated SkillのrelationをCatalogで追跡する。
-10. ユーザーが `sources/Original/` へ直接追加したOriginalを勝手に移動・改名・再圧縮・再エンコードしない。
-11. 既存Legacy Originalは明示Migrationまで勝手に移動しない。
-12. GitHub制約で格納不能なOriginalはCanonical external locationをCatalogに保持する。
-13. Portalへprivate metadata / Evidence内部情報をそのまま公開しない。
-14. Source RegistryにはUnity固有の採用判断を入れない。
-15. 一時workflow / migration helperは作業完了後に残さない。
+10. ユーザーが `sources/Original/` へ追加したOriginalを勝手に移動・改名・再圧縮・再エンコードしない。
+11. Git LFS pointerしか取得できない場合は `BLOCKED_ORIGINAL_UNREADABLE` とし、Derivedで代替完了しない。
+12. Original本文を確認できないLanguageは `LANGUAGE_UNVERIFIED` とし、Filename推測で分類しない。
+13. Tool / Connector制約だけを理由にCanonical StorageをGoogle Drive等へ変更しない。
+14. Portalへprivate metadata / Evidence内部情報をそのまま公開しない。
+15. Source RegistryにはUnity固有の採用判断を入れない。
+16. 一時workflow / migration helperは作業完了後に残さない。
+17. Canonical Storage / Routingを変える場合はユーザー自身の明示的なArchitecture変更指示を必要とする。
 
 ## Source hierarchy
 
 ```text
-Original Source                    ← factual truth / AI grounding
+Original Binary                    ← factual truth / AI grounding
 ├─ Evidence                        ← QA / traceability
 ├─ Japanese Presentation Pointer   ← Human navigation
 ├─ English Japanese Portal HTML    ← Human presentation
@@ -95,8 +108,10 @@ Originalと矛盾するDerived / PresentationはOriginalを優先し、不整合
 ## Validation
 
 - `tools/validate_library.py`
+- `tools/validate_skill_contracts.py`
 - Original path / source language / registry relation確認
 - Japanese pointerのOriginal link確認
 - English deployment recordとPortal pathの一致確認
 - generated visual provenance確認
 - Portal公開物へのprivate情報混入確認
+- Governance invariantとの矛盾確認
