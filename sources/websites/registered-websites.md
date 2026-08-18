@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **63**
+登録件数: **64**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -50,7 +50,7 @@
 | RES-20260723-002 | Unity: ECSの性能を引き出すデータ設計の勘所 | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/ruccho/articles/unity-ecs-data-optimization) |
 | RES-20260723-003 | 【Unity】10万オブジェクトを回転させたらどこがボトルネックになるのか（後編：ISystemで一桁msへ） | Zenn | アイデア | Reviewed | [Open](https://zenn.dev/wuyukwi/articles/8577fbf1074840) |
 | RES-20260724-001 | 『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて | AUTOMATON | 有用資料 | Reviewed | [Open](https://automaton-media.com/articles/newsjp/endfield-20251112-365651/) |
-| RES-20260724-002 | 『アークナイツ：エンドフィールド』開発者、“きびきび美麗グラフィック”の秘訣を明かす。がっつり魔改造Unityによる、汎用基盤と独自技術の「いいとこどり」 | AUTOMATON | 有用資料 | ToTry | [Open](https://automaton-media.com/articles/newsjp/20260723-456355/) |
+| RES-20260724-002 | 『アークナイツ：エンドフィールド』開発者、“きびきび美麗グラフィック”の秘訣を明かす。がっつり魔改造Unityによる、汎用基盤と独自技術の「いいとこどり」 | AUTOMATON | 有用資料 | ToTry | [Open](https://automaton-media.com/articles/newsjp/endfield-20260723-456355/) |
 | RES-20260724-017 | 千葉大学 CG関連研究ニュース（詳細取得待ち） | 千葉大学 | 未分類 | Inbox | [Open](https://www.chiba-u.ac.jp/news/research-collab/cg.html) |
 | RES-20260724-018 | A Field Guide to Rendering | 4rknova | 有用資料 | Inbox | [Open](https://www.4rknova.com/blog/2026/07/19/a-field-guide-to-rendering) |
 | RES-20260724-019 | 【Unity】より良い表現のためのライティング戦略 | SlideShare | 有用資料 | Reviewed | [Open](https://www.slideshare.net/slideshow/unity-196887851/196887851) |
@@ -69,3 +69,4 @@
 | RES-20260730-012 | AI研修 Day 1【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1) |
 | RES-20260730-013 | AI研修 Day 2【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2) |
 | RES-20260730-014 | データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building) |
+| RES-20260818-001 | WAVを入れれば高音質、ではない：UnityのPCM・ADPCM・VorbisとLoad TypeをBGM・SE・Voice別に選ぶ | GameDev Tool Lab | 有用資料 | Reviewed | [Open](https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f) |
