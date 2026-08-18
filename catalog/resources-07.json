@@ -1,0 +1,37 @@
+[
+  {
+    "id": "RES-20260818-001",
+    "title": "WAVを入れれば高音質、ではない：UnityのPCM・ADPCM・VorbisとLoad TypeをBGM・SE・Voice別に選ぶ",
+    "url": "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f",
+    "canonicalUrl": "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f",
+    "publisher": "GameDev Tool Lab",
+    "authors": ["GameDev Tool Lab"],
+    "publishedAt": "2026-08-14",
+    "registeredAt": "2026-08-18",
+    "lastVerifiedAt": "2026-08-18",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": ["Audio", "GameDevelopment"],
+    "topics": ["Unity AudioClip Import / PCM / ADPCM / Vorbis / Load Type / Audio Optimization"],
+    "engines": ["Unity"],
+    "languages": ["ja"],
+    "summary": "Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。",
+    "keyFacts": [
+      "長いBGMはVorbis + Streaming、UI短音はPCM + Decompress On Load、足音・衝突・武器音はADPCMまたはPCM + Decompress On Load、中尺SEと通常会話VoiceはVorbis + Compressed In Memoryが初期候補。",
+      "Compression FormatとLoad Typeは別軸。VorbisでもDecompress On Loadならロード時に展開される。",
+      "記事が参照するUnity 6.5公式情報としてStreamingは1clipあたり約200KBのoverhead、Decompress On LoadではVorbis約10倍・ADPCM約3.5倍の展開後memory目安が紹介されている。",
+      "Addressables / AssetBundleのBundle圧縮とAudioClipの圧縮方式は別レイヤーとして扱う。"
+    ],
+    "constraints": [
+      "筆者環境で端末別benchmarkと聴感テストは未実施。推奨値は完成Presetではなく初期設定。",
+      "Web向けはLoad Typeやbrowser挙動がNative Playerと異なるためPlatform Overrideと実機確認が必要。",
+      "短音大量Streaming、Vorbis decode CPU、長尺Decompress後memory増加は最大同時再生条件で計測が必要。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260818-001.md",
+    "tags": []
+  }
+]
