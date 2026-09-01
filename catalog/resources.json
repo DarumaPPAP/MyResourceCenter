@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "count": 145,
+  "count": 150,
   "shards": [
     "resources-01.json",
     "resources-02.json",
@@ -8,6 +8,7 @@
     "resources-04.json",
     "resources-05.json",
     "resources-06.json",
-    "resources-07.json"
+    "resources-07.json",
+    "resources-08.json"
   ]
 }
