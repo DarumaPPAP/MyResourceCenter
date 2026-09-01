@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **64**
+登録件数: **69**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -70,3 +70,8 @@
 | RES-20260730-013 | AI研修 Day 2【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2) |
 | RES-20260730-014 | データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】 | MIXI Engineers | 有用資料 | Reviewed | [Open](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building) |
 | RES-20260818-001 | WAVを入れれば高音質、ではない：UnityのPCM・ADPCM・VorbisとLoad TypeをBGM・SE・Voice別に選ぶ | GameDev Tool Lab | 有用資料 | Reviewed | [Open](https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f) |
+| RES-20260901-001 | 流体シミュレーションを実装してみたい その１（レンダリング編） | SPARK CREATIVE Tech Blog | 有用資料 | Reviewed | [Open](https://tech.spark-creative.co.jp/entry/2026/01/05/091531) |
+| RES-20260901-002 | 流体シミュレーションを実装してみたい その２（シミュレーション編） | SPARK CREATIVE Tech Blog | 有用資料 | Reviewed | [Open](https://tech.spark-creative.co.jp/entry/2026/01/05/133320) |
+| RES-20260901-003 | 流体シミュレーションを実装してみたい その３（燃焼モデル編） | SPARK CREATIVE Tech Blog | 有用資料 | Reviewed | [Open](https://tech.spark-creative.co.jp/entry/2026/01/05/145355) |
+| RES-20260901-004 | 流体シミュレーションを実装してみたい その４（最適化編） | SPARK CREATIVE Tech Blog | 有用資料 | Reviewed | [Open](https://tech.spark-creative.co.jp/entry/2026/01/05/145649) |
+| RES-20260901-005 | 流体シミュレーションを実装してみたい その５（続・最適化編） | SPARK CREATIVE Tech Blog | 有用資料 | Reviewed | [Open](https://tech.spark-creative.co.jp/entry/2026/01/07/192834) |
