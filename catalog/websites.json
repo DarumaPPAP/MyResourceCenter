@@ -1,11 +1,12 @@
 {
   "schemaVersion": "1.1.0",
-  "count": 69,
+  "count": 93,
   "shards": [
     "websites-01.json",
     "websites-02.json",
     "websites-03.json",
     "websites-04.json",
-    "websites-05.json"
+    "websites-05.json",
+    "websites-06.json"
   ]
 }
