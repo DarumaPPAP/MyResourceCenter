@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **93**
+登録件数: **97**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -99,3 +99,7 @@
 | RES-20260904-022 | ナビメッシュ情報導出 | Qiita | 有用資料 | Historical | [Open](https://qiita.com/UWATechnology/items/fbcc49d041709b85718b) |
 | RES-20260904-023 | UnityアセットAPIアンインストールのテクニック | Qiita | 有用資料 | Historical | [Open](https://qiita.com/UWATechnology/items/570a17fbaf2aa0da729c) |
 | RES-20260904-024 | Unityのクリッピング規則 | Qiita | 有用資料 | Historical | [Open](https://qiita.com/UWATechnology/items/df23d35be3b1dbef442a) |
+| RES-20260904-025 | 区間クエリのためのモノイド設計 | AtCoderInfo | 有用資料 | Reviewed | [Open](https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design) |
+| RES-20260904-026 | Gemini Embedding 2で作るネイティブマルチモーダルRAG | AI Shift Tech Blog | AI知識基盤 | Reviewed | [Open](https://zenn.dev/aishift/articles/83708f752b3c87) |
+| RES-20260904-027 | クラウドLLMに頼りきらない開発体験をつくる （AI Shift Local LLM Meetup #2 レポート） | AI Shift Tech Blog | AI知識基盤 | Reviewed | [Open](https://zenn.dev/aishift/articles/b2c3b23776bdce) |
+| RES-20260904-028 | 3DとUIのハイブリッド解像度を実現する「Reso Dynamix」を公開しました | CORETECH ENGINEER BLOG | 有用資料 | Reviewed | [Open](https://blog.sge-coretech.com/entry/2025/11/28/145018) |
