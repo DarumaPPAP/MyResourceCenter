@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **98**
+登録件数: **100**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -104,3 +104,5 @@
 | RES-20260904-027 | クラウドLLMに頼りきらない開発体験をつくる （AI Shift Local LLM Meetup #2 レポート） | AI Shift Tech Blog | AI知識基盤 | Reviewed | [Open](https://zenn.dev/aishift/articles/b2c3b23776bdce) |
 | RES-20260904-028 | 3DとUIのハイブリッド解像度を実現する「Reso Dynamix」を公開しました | CORETECH ENGINEER BLOG | 有用資料 | Reviewed | [Open](https://blog.sge-coretech.com/entry/2025/11/28/145018) |
 | RES-20260907-001 | Chapter 23. High-Speed, Off-Screen Particles | NVIDIA Developer | 有用資料 | Reviewed | [Open](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles) |
+| RES-20260908-001 | 【Unity/Compute Shader】内蔵GPUで動く！領域追従APIC-SWE-FFTハイブリッド流体 前編 | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/quickbrush/articles/0b5c77222bf078) |
+| RES-20260908-002 | 【水面下のコースティクス表現】 – Caustics under surface of the water – | HEXADRIVE | 有用資料 | Reviewed | [Open](https://hexadrive.jp/lab/demo/752/) |
