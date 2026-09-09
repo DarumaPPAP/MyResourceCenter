@@ -102,4 +102,4 @@ python tools/run_knowledge_staging_acceptance.py \
   --output reports/knowledge-staging-soak.json
 ```
 
-The smoke pass checks `/livez`, `/readyz`, `/v1/knowledge/health`, the gold retrieval cases, HTTP authentication, request-body identity rejection, management-route absence, the read-only MCP tool list, and an authenticated MCP search. Load and soak modes repeat the same content-free checks and fail when the optional P95 threshold or any contract/security check fails.
+The smoke pass checks `/livez`, `/readyz`, `/v1/knowledge/health`, the gold retrieval cases, HTTP authentication, request-body identity rejection, management-route absence, the read-only MCP tool list, and an authenticated MCP search. Load and soak modes repeat the gold retrieval cases and latency checks; every run still performs the initial health and security boundary checks, and fails when the optional P95 threshold or any contract/security check fails.
