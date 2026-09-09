@@ -21,24 +21,16 @@ REQUIRED_GOVERNANCE_CONSUMERS = [
 REQUIRED_TOKENS = {
     "resource-center-governance/SKILL.md": [
         "Google Drive",
-        "Legacy mirror",
+        "GitHubへOriginal binaryを保存しない",
+        "MarkdownをRepositoryへ永続保存しない",
         "BLOCKED_ORIGINAL_UNREADABLE",
         "LANGUAGE_UNVERIFIED",
         "PENDING_JAPANESE_PRESENTATION",
         "DONE_JAPANESE_PRESENTATION",
-        "Tool limitation is not architecture",
-    ],
-    "document-language-routing/SKILL.md": [
-        "Google Drive",
-        "LANGUAGE_UNVERIFIED",
-        "PENDING_JAPANESE_PRESENTATION",
-        "Primary: 日本語版を読む",
-        "Secondary: Originalを見る",
     ],
     "registered-source-grounding/SKILL.md": [
         "Google Drive",
         "BLOCKED_ORIGINAL_UNREADABLE",
-        "Legacy mirror",
     ],
     "portal-presentation-publish/SKILL.md": [
         "Google Drive",
@@ -48,13 +40,13 @@ REQUIRED_TOKENS = {
     ],
 }
 
-FORBIDDEN_REGRESSIONS = [
-    "canonicalStorage must be github-repository",
+FORBIDDEN_ACTIVE_CONTRACTS = [
     "Canonical Originalは**GitHub repository",
     "Canonical Originalが `sources/Original/`",
     "GitHub Original Binary  = AI / factual Source of Truth",
     "GitHub Original Binary = factual truth",
-    "Tool制約でDrive等へCanonicalを切り替えない",
+    "Legacy Git binary mirror: `sources/Original/`",
+    "Legacy / optional build intermediate: `sources/markdown/`",
 ]
 
 
@@ -88,9 +80,9 @@ def validate_skill_files(errors: list[str]) -> None:
 
     for path in SKILLS.rglob("SKILL.md"):
         text = path.read_text(encoding="utf-8")
-        for forbidden in FORBIDDEN_REGRESSIONS:
+        for forbidden in FORBIDDEN_ACTIVE_CONTRACTS:
             if forbidden in text:
-                fail(errors, f"{path.relative_to(ROOT)} contains forbidden GitHub-canonical regression: {forbidden}")
+                fail(errors, f"{path.relative_to(ROOT)} contains removed storage contract: {forbidden}")
 
 
 def validate_storage_contract(errors: list[str]) -> None:
@@ -98,23 +90,15 @@ def validate_storage_contract(errors: list[str]) -> None:
     if not path.exists():
         fail(errors, "missing catalog/original-storage.json")
         return
-
     data = json.loads(path.read_text(encoding="utf-8"))
 
     if data.get("canonicalStorage") != "google-drive":
         fail(errors, "canonicalStorage must be google-drive")
-
     root = data.get("root", {})
-    if root.get("provider") != "google-drive":
-        fail(errors, "canonical root provider must be google-drive")
-    if root.get("name") != "Sources":
-        fail(errors, "canonical root name must be Sources")
-    if not root.get("id"):
-        fail(errors, "canonical Drive root id is required")
-
-    folders = data.get("folders", {})
+    if root.get("provider") != "google-drive" or root.get("name") != "Sources" or not root.get("id"):
+        fail(errors, "canonical Google Drive /Sources root is invalid")
     for key in ("pdf", "pptx", "intake"):
-        if not folders.get(key, {}).get("id"):
+        if not data.get("folders", {}).get(key, {}).get("id"):
             fail(errors, f"canonical Drive folder id missing: {key}")
 
     grounding = data.get("grounding", {})
@@ -122,48 +106,54 @@ def validate_storage_contract(errors: list[str]) -> None:
         fail(errors, "grounding.sourceOfTruth must be google-drive-original")
     if grounding.get("derivedArtifactsAreEvidence") is not False:
         fail(errors, "derivedArtifactsAreEvidence must be false")
-    if grounding.get("githubLegacyMirrorIsCanonical") is not False:
-        fail(errors, "GitHub legacy mirror must not be canonical")
+    if grounding.get("githubOriginalBinaryMirrorAllowed") is not False:
+        fail(errors, "GitHub Original binary mirror must be forbidden")
+    if grounding.get("persistedMarkdownCopyAllowed") is not False:
+        fail(errors, "persisted Markdown copy must be forbidden")
     if grounding.get("toolLimitationMayChangeCanonicalStorage") is not False:
-        fail(errors, "tool limitations must not be allowed to change canonical storage")
+        fail(errors, "tool limitations must not change canonical storage")
 
     github = data.get("github", {})
-    if github.get("legacyOriginalMirror") != "sources/Original/":
-        fail(errors, "GitHub legacy mirror path must be sources/Original/")
-    if github.get("legacyOriginalMirrorCanonical") is not False:
-        fail(errors, "GitHub legacy mirror must be explicitly non-canonical")
+    if github.get("storesOriginalBinaries") is not False:
+        fail(errors, "GitHub must not store Original binaries")
+    if github.get("storesPersistedMarkdownCopies") is not False:
+        fail(errors, "GitHub must not store persisted Markdown copies")
+    if github.get("generatedFigureRoot") != "generated/figures/legacy/":
+        fail(errors, "generatedFigureRoot must be generated/figures/legacy/")
 
 
-def validate_readmes(errors: list[str]) -> None:
-    required = {
-        "README.md": ["Google Drive", "sources/Original/", "Legacy"],
-        "sources/Original/README.md": ["Google Drive", "Legacy mirror", "Canonical"],
-    }
+def validate_removed_storage(errors: list[str]) -> None:
+    if (ROOT / "sources" / "Original").exists():
+        fail(errors, "sources/Original/ must not exist")
+    if (ROOT / "sources" / "markdown").exists():
+        fail(errors, "sources/markdown/ must not exist")
+    if not (ROOT / "generated" / "figures" / "legacy").exists():
+        fail(errors, "generated/figures/legacy/ must exist")
 
-    for relative, tokens in required.items():
-        path = ROOT / relative
-        if not path.exists():
-            fail(errors, f"missing {relative}")
-            continue
-        text = path.read_text(encoding="utf-8")
-        for token in tokens:
-            if token not in text:
-                fail(errors, f"{relative} missing storage contract token: {token}")
+
+def validate_readme(errors: list[str]) -> None:
+    path = ROOT / "README.md"
+    if not path.exists():
+        fail(errors, "missing README.md")
+        return
+    text = path.read_text(encoding="utf-8")
+    for token in ("Google Drive", "generated/figures/legacy/", "sources/evidence/"):
+        if token not in text:
+            fail(errors, f"README.md missing contract token: {token}")
 
 
 def main() -> None:
     errors: list[str] = []
     validate_skill_files(errors)
     validate_storage_contract(errors)
-    validate_readmes(errors)
-
+    validate_removed_storage(errors)
+    validate_readme(errors)
     if errors:
         print("Skill contract validation FAILED:")
         for error in errors:
             print(f"- {error}")
         raise SystemExit(1)
-
-    print("OK: resource center Skill / Google Drive storage contracts are consistent")
+    print("OK: Google Drive canonical storage; no GitHub Original/Markdown copies")
 
 
 if __name__ == "__main__":
