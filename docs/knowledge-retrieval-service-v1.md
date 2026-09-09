@@ -40,7 +40,9 @@ The control-plane commands write to KNOWLEDGE_RUNTIME_DIR or the --runtime-dir a
 
 ## Local container
 
-deploy/knowledge-service/docker-compose.yml provides a local/staging shape with a read-only service and a scheduled sync worker. Production must replace the .env values with managed secrets and provide a token refresh mechanism for Google Drive.
+deploy/knowledge-service/docker-compose.yml provides a local/staging shape with a read-only service and a scheduled sync worker. Production must replace the .env values with managed secrets. The worker accepts either a short-lived `GOOGLE_DRIVE_ACCESS_TOKEN` or a service-account JSON mounted as the Docker secret named by `GOOGLE_SERVICE_ACCOUNT_FILE`; the latter is refreshed in memory through `google-auth` and is never written to runtime state.
+
+For the compose deployment, copy `.env.example` to `.env`, set `GOOGLE_SERVICE_ACCOUNT_FILE` to an absolute path outside the repository, set `GOOGLE_DRIVE_SOURCE_FOLDER_ID`, and start the stack with `docker compose up --build`. The sync worker runs the fail-closed pipeline every 15 minutes: Drive sync → derived hybrid index build → provenance/ACL validation → promotion. A failed, partial, or blocked run leaves the previous promoted revision active.
 
 ## MCP adapter
 

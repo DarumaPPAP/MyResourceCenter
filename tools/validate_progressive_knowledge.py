@@ -113,6 +113,41 @@ def _parse_source_locator(value: object) -> list[int]:
     return sorted(numbers)
 
 
+def _source_units_from_legacy_fields(item: dict) -> list[int]:
+    """Read source locators emitted by the pre-1.1 evidence workspaces.
+
+    The canonical progressive schema uses ``sourceUnits``.  Older workspaces
+    use page/slide arrays or a human-readable ``sourceLocation`` string, so
+    validation must understand those representations while they remain in the
+    repository and the canonical index is rebuilt from them.
+    """
+    for key in ("sourcePages", "pages"):
+        value = item.get(key)
+        if isinstance(value, list):
+            units = [unit for unit in value if isinstance(unit, int) and unit > 0]
+            if units:
+                return sorted(set(units))
+        elif isinstance(value, int) and value > 0:
+            return [value]
+        elif isinstance(value, str):
+            units = _parse_source_locator(value)
+            if units:
+                return units
+
+    location = item.get("sourceLocation")
+    if isinstance(location, dict):
+        start = location.get("start")
+        end = location.get("end")
+        if isinstance(start, int) and isinstance(end, int) and start > 0 and end >= start:
+            return list(range(start, end + 1))
+    elif isinstance(location, str):
+        units = _parse_source_locator(location)
+        if units:
+            return units
+
+    return _parse_source_locator(item.get("source"))
+
+
 def _validate_fact_evidence(workspace: Path, evidence: list[dict], max_unit: int | None) -> list[str]:
     errors: list[str] = []
     seen_ids: set[str] = set()
@@ -130,6 +165,8 @@ def _validate_fact_evidence(workspace: Path, evidence: list[dict], max_unit: int
                 seen_ids.add(evidence_id)
 
         kind = item.get("kind", item.get("type"))
+        if not str(kind or "").strip() and ("fact" in item or "claim" in item):
+            kind = "fact"
         fact = item.get("fact", item.get("claim"))
         if not str(kind or "").strip():
             errors.append(f"{workspace.name}: evidence row {index} kind/type required")
@@ -138,11 +175,7 @@ def _validate_fact_evidence(workspace: Path, evidence: list[dict], max_unit: int
 
         source_units = item.get("sourceUnits")
         if not isinstance(source_units, list):
-            location = item.get("sourceLocation") if isinstance(item.get("sourceLocation"), dict) else None
-            if location and isinstance(location.get("start"), int) and isinstance(location.get("end"), int):
-                source_units = list(range(location["start"], location["end"] + 1))
-            else:
-                source_units = _parse_source_locator(item.get("source"))
+            source_units = _source_units_from_legacy_fields(item)
         if not source_units:
             errors.append(f"{workspace.name}: evidence row {index} source locator required")
         elif any(not isinstance(unit, int) or unit <= 0 or (max_unit is not None and unit > max_unit) for unit in source_units):

@@ -324,6 +324,8 @@ class KnowledgeIndexAdapter:
             )
             source_snapshots.append({"document_id": document_id, "source_revision": source_revision})
             evidence_revisions.append({"document_id": document_id, "evidence_revision": evidence_revision})
+            runtime_subjects = tuple(str(item) for item in first.get("allow_subjects") or () if item)
+            runtime_scopes = tuple(str(item) for item in first.get("allow_scopes") or () if item)
             self._documents[document_id] = {
                 "document_id": document_id,
                 "title": str(first.get("title") or document_id),
@@ -334,8 +336,8 @@ class KnowledgeIndexAdapter:
                 "workspace_path": str(first.get("workspace_path") or ""),
                 "source_type": str(first.get("source_type") or ""),
                 "visibility": policy["visibility"],
-                "allow_subjects": policy["allow_subjects"],
-                "allow_scopes": policy["allow_scopes"],
+                "allow_subjects": policy["allow_subjects"] or runtime_subjects,
+                "allow_scopes": policy["allow_scopes"] if policy["allow_subjects"] else (runtime_scopes or policy["allow_scopes"]),
                 "projects": policy["projects"],
             }
 

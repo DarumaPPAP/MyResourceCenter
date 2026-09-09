@@ -11,6 +11,9 @@ services:
       KNOWLEDGE_RUNTIME_DIR: /var/lib/knowledge
     volumes:
       - knowledge-runtime:/var/lib/knowledge
+    secrets:
+      - source: google-service-account
+        target: google-service-account.json
     restart: unless-stopped
 
   knowledge-sync:
@@ -23,6 +26,9 @@ services:
       KNOWLEDGE_RUNTIME_DIR: /var/lib/knowledge
     volumes:
       - knowledge-runtime:/var/lib/knowledge
+    secrets:
+      - source: google-service-account
+        target: google-service-account.json
     entrypoint:
       - /bin/sh
       - -c
@@ -31,3 +37,7 @@ services:
 
 volumes:
   knowledge-runtime:
+
+secrets:
+  google-service-account:
+    file: ${GOOGLE_SERVICE_ACCOUNT_FILE:?set GOOGLE_SERVICE_ACCOUNT_FILE to a secret file outside the repository}

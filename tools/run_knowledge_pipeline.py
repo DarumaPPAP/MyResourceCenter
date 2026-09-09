@@ -38,14 +38,11 @@ def main() -> int:
     parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/production")))
     parser.add_argument("--profile", choices=("lexical_baseline_v1", "hybrid_v1"), default="hybrid_v1")
     args = parser.parse_args()
-    token = os.environ.get("GOOGLE_DRIVE_ACCESS_TOKEN", "")
-    if not token:
-        raise SystemExit("GOOGLE_DRIVE_ACCESS_TOKEN is required")
     if not args.folder_id:
         raise SystemExit("GOOGLE_DRIVE_SOURCE_FOLDER_ID or --folder-id is required")
 
     sync_result = KnowledgeSyncEngine(
-        GoogleDriveRestClient(token),
+        GoogleDriveRestClient.from_environment(),
         source_folder_id=args.folder_id,
         store=JsonRuntimeStore(args.runtime_dir),
     ).sync(mode=args.mode)

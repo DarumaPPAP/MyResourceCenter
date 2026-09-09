@@ -20,14 +20,11 @@ def main() -> int:
     parser.add_argument("--folder-id", default=os.environ.get("GOOGLE_DRIVE_SOURCE_FOLDER_ID", ""))
     parser.add_argument("--state-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge")))
     args = parser.parse_args()
-    access_token = os.environ.get("GOOGLE_DRIVE_ACCESS_TOKEN", "")
-    if not access_token:
-        raise SystemExit("GOOGLE_DRIVE_ACCESS_TOKEN is required; credentials are never accepted from source files")
     if not args.folder_id:
         raise SystemExit("GOOGLE_DRIVE_SOURCE_FOLDER_ID or --folder-id is required")
 
     engine = KnowledgeSyncEngine(
-        GoogleDriveRestClient(access_token),
+        GoogleDriveRestClient.from_environment(),
         source_folder_id=args.folder_id,
         store=JsonRuntimeStore(args.state_dir / args.environment),
     )

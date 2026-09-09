@@ -14,6 +14,7 @@ import json
 import os
 import re
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -21,7 +22,7 @@ import urllib.request
 import uuid
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Mapping, Protocol, Sequence
+from typing import Any, Callable, Mapping, Protocol, Sequence
 
 
 class SourceSyncError(RuntimeError):
@@ -42,6 +43,33 @@ def _digest(*values: Any) -> str:
 
 def _stable_id(prefix: str, *values: Any) -> str:
     return f"{prefix}-{_digest(*values)[:12].upper()}"
+
+
+def _drive_acl(file: DriveFile) -> dict[str, list[str]]:
+    """Project Drive permissions into server-owned, non-public ACL metadata."""
+
+    subjects: list[str] = []
+    domain_scopes: list[str] = []
+    saw_permission = False
+    for permission in file.permissions:
+        role = str(permission.get("role") or "").casefold()
+        if role not in {"reader", "commenter", "writer", "organizer", "fileorganizer", "owner"}:
+            continue
+        saw_permission = True
+        email = str(permission.get("emailAddress") or "").strip()
+        if email and email not in subjects:
+            subjects.append(email)
+        permission_type = str(permission.get("type") or "").casefold()
+        domain = str(permission.get("domain") or "").strip().casefold()
+        if permission_type == "domain" and domain:
+            scope = f"drive:domain:{domain}"
+            if scope not in domain_scopes:
+                domain_scopes.append(scope)
+    if domain_scopes:
+        return {"allow_subjects": [], "allow_scopes": domain_scopes}
+    if subjects:
+        return {"allow_subjects": subjects, "allow_scopes": ["knowledge:read"]}
+    return {"allow_subjects": [], "allow_scopes": ["knowledge:read"] if not saw_permission else ["drive:public"]}
 
 
 def _clean_text(value: str) -> str:
@@ -112,6 +140,34 @@ class DriveClient(Protocol):
         ...
 
 
+class GoogleServiceAccountTokenProvider:
+    """Refresh a Google service-account token without persisting it."""
+
+    def __init__(self, credentials_path: str, *, scopes: Sequence[str] | None = None) -> None:
+        if not credentials_path:
+            raise ValueError("Google credentials path is required")
+        try:
+            from google.auth.transport.requests import Request
+            from google.oauth2 import service_account
+        except ImportError as error:
+            raise SourceSyncError("google-auth dependency is unavailable") from error
+        self._request_type = Request
+        self._credentials = service_account.Credentials.from_service_account_file(
+            credentials_path,
+            scopes=list(scopes or ("https://www.googleapis.com/auth/drive.readonly",)),
+        )
+        self._lock = threading.Lock()
+
+    def __call__(self) -> str:
+        with self._lock:
+            if not self._credentials.valid or self._credentials.expired:
+                self._credentials.refresh(self._request_type())
+            token = str(self._credentials.token or "")
+            if not token:
+                raise SourceSyncError("Google credential refresh returned no access token")
+            return token
+
+
 class GoogleDriveRestClient:
     """Minimal Drive v3 client using a caller-provided short-lived token."""
 
@@ -126,7 +182,7 @@ class GoogleDriveRestClient:
 
     def __init__(
         self,
-        access_token: str,
+        access_token: str | Callable[[], str],
         *,
         api_root: str | None = None,
         timeout_seconds: float = 30.0,
@@ -134,10 +190,28 @@ class GoogleDriveRestClient:
     ) -> None:
         if not access_token:
             raise ValueError("Google Drive access token is required")
-        self.access_token = access_token
+        self._token_source = access_token
         self.api_root = (api_root or self.API_ROOT).rstrip("/")
         self.timeout_seconds = timeout_seconds
         self.max_retries = max_retries
+
+    @classmethod
+    def from_environment(cls) -> "GoogleDriveRestClient":
+        access_token = os.environ.get("GOOGLE_DRIVE_ACCESS_TOKEN", "").strip()
+        if access_token:
+            return cls(access_token)
+        credentials_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "").strip()
+        if credentials_path:
+            return cls(GoogleServiceAccountTokenProvider(credentials_path))
+        raise SourceSyncError(
+            "GOOGLE_DRIVE_ACCESS_TOKEN or GOOGLE_APPLICATION_CREDENTIALS is required"
+        )
+
+    def _access_token(self) -> str:
+        token = self._token_source() if callable(self._token_source) else self._token_source
+        if not token:
+            raise SourceSyncError("Google Drive token source returned no token")
+        return token
 
     def _get_json(self, path: str, params: Mapping[str, Any]) -> Mapping[str, Any]:
         query = urllib.parse.urlencode(
@@ -147,7 +221,7 @@ class GoogleDriveRestClient:
         request = urllib.request.Request(
             f"{self.api_root}/{path.lstrip('/')}?{query}",
             headers={
-                "Authorization": f"Bearer {self.access_token}",
+                "Authorization": f"Bearer {self._access_token()}",
                 "Accept": "application/json",
             },
             method="GET",
@@ -238,7 +312,7 @@ class GoogleDriveRestClient:
         query = urllib.parse.urlencode(params)
         request = urllib.request.Request(
             f"{self.api_root}/{path}?{query}",
-            headers={"Authorization": f"Bearer {self.access_token}"},
+            headers={"Authorization": f"Bearer {self._access_token()}"},
             method="GET",
         )
         try:
@@ -544,6 +618,13 @@ class KnowledgeSyncEngine:
                 )
                 if not chunks:
                     raise UnsupportedSourceError("source produced no chunks")
+                acl = _drive_acl(file)
+                chunk_payloads = []
+                for chunk in chunks:
+                    payload = chunk.to_dict()
+                    payload["allow_subjects"] = list(acl["allow_subjects"])
+                    payload["allow_scopes"] = list(acl["allow_scopes"])
+                    chunk_payloads.append(payload)
                 runtime_files[file.file_id] = {
                     "status": "READY",
                     "file_id": file.file_id,
@@ -553,7 +634,8 @@ class KnowledgeSyncEngine:
                     "source_uri": file.source_uri,
                     "modified_time": file.modified_time,
                     "document_id": chunks[0].document_id,
-                    "chunks": [chunk.to_dict() for chunk in chunks],
+                    "chunks": chunk_payloads,
+                    "acl": acl,
                     "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
                 }
                 changed += 1
