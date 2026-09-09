@@ -1,55 +1,63 @@
 from pathlib import Path
 import json
-import re
 import sys
 
 root = Path(__file__).resolve().parents[1]
-documents = json.loads((root / 'catalog' / 'documents.json').read_text(encoding='utf-8'))
-V1_MARKER = '<!-- KNOWLEDGE_ENHANCED_V1 -->'; V2_MARKER = '<!-- KNOWLEDGE_ENHANCED_V2 -->'
-HEADING_RE = re.compile(r'^#{1,3}\s+\S+', re.MULTILINE)
-ADVISORY_V2_CHARS = 6500; ADVISORY_V2_HEADINGS = 12
-SIGNALS = {
-    'coverage': re.compile(r'^##\s+原資料カバレッジ\s*$', re.MULTILINE),
-    'technical': re.compile(r'^#{2,3}\s+.*(?:Architecture|Pipeline|Algorithm|Math|実装詳細|技術詳細|Data|Buffer|Resource|構造|データ|パイプライン|アルゴリズム).*$', re.MULTILINE | re.IGNORECASE),
-    'decision': re.compile(r'^#{2,3}\s+.*(?:採用案|捨てた案|代替案|Trade[- ]?off|比較|理由).*$', re.MULTILINE | re.IGNORECASE),
-    'performance': re.compile(r'^#{2,3}\s+.*(?:性能|Performance|GPU|CPU|Memory|Bandwidth|品質).*$', re.MULTILINE | re.IGNORECASE),
-    'failure': re.compile(r'^#{2,3}\s+.*(?:Failure|失敗|制約|Constraint|Artifact|課題|弱点).*$', re.MULTILINE | re.IGNORECASE),
-    'validation': re.compile(r'^#{2,3}\s+.*(?:再現|検証|Validation|Reproduction|Debug).*$', re.MULTILINE | re.IGNORECASE),
-    'boundary': re.compile(r'^##\s+情報境界\s*$', re.MULTILINE),
-    'figure': re.compile(r'!\[[^\]]+\]\([^)]+\)'),
+evidence_root = root / 'sources' / 'evidence'
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def read_jsonl(path):
+    rows=[]
+    if not path.exists(): return rows
+    for raw in path.read_text(encoding='utf-8').splitlines():
+        line=raw.strip()
+        if line: rows.append(json.loads(line))
+    return rows
+
+
+def audit(workspace):
+    state_path=workspace/'state.json'; evidence_path=workspace/'evidence.jsonl'; synthesis_path=workspace/'synthesis.json'
+    missing=[p.name for p in (state_path,evidence_path,synthesis_path) if not p.exists()]
+    if missing:
+        return {'documentId':workspace.name,'title':workspace.name,'sourceFile':None,'evidenceCount':0,'coverageStatus':'missing','finalizationStatus':'missing','missingFiles':missing,'health':'blocked'}
+    state=read_json(state_path); evidence=read_jsonl(evidence_path); synthesis=read_json(synthesis_path)
+    coverage=state.get('coverage') if isinstance(state.get('coverage'),dict) else {}
+    coverage_status=state.get('coverageStatus') or coverage.get('coverageStatus') or 'unknown'
+    finalization=state.get('finalizationStatus') or state.get('status') or 'unknown'
+    source=state.get('source') if isinstance(state.get('source'),dict) else {}
+    health='ready' if evidence and coverage_status == 'complete' else 'review'
+    return {
+        'documentId':state.get('documentId',workspace.name),
+        'title':state.get('title',workspace.name),
+        'sourceFile':source.get('fileName'),
+        'driveFileId':source.get('driveFileId'),
+        'evidenceCount':len(evidence),
+        'coverageStatus':coverage_status,
+        'finalizationStatus':finalization,
+        'synthesisDocumentId':synthesis.get('documentId'),
+        'missingFiles':[],
+        'health':health,
+    }
+
+
+rows=[audit(p) for p in sorted(evidence_root.iterdir()) if p.is_dir()] if evidence_root.exists() else []
+summary={
+    'workspaceCount':len(rows),
+    'readyCount':sum(r['health']=='ready' for r in rows),
+    'reviewCount':sum(r['health']=='review' for r in rows),
+    'blockedCount':sum(r['health']=='blocked' for r in rows),
+    'evidenceCount':sum(r['evidenceCount'] for r in rows),
+    'driveLocatorCount':sum(bool(r.get('driveFileId')) for r in rows),
 }
-
-def substantive_text(text):
-    text = re.sub(r'<!--.*?-->', '', text, flags=re.DOTALL)
-    text = re.sub(r'!\[[^\]]*\]\([^)]+\)', '', text)
-    return text
-
-def classify(text):
-    if V2_MARKER in text: return 'V2'
-    if V1_MARKER in text: return 'V1'
-    return 'unmarked'
-
-def audit(document):
-    path = root / document['path']; text = path.read_text(encoding='utf-8')
-    chars = len(re.sub(r'\s+', '', substantive_text(text))); headings = len(HEADING_RE.findall(text))
-    signals = {name: bool(pattern.search(text)) for name, pattern in SIGNALS.items()}; missing = [n for n,p in signals.items() if not p]; version = classify(text)
-    warnings=[]
-    if version == 'V2' and chars < ADVISORY_V2_CHARS: warnings.append(f'substantiveChars<{ADVISORY_V2_CHARS}')
-    if version == 'V2' and headings < ADVISORY_V2_HEADINGS: warnings.append(f'headings<{ADVISORY_V2_HEADINGS}')
-    # Coverage table is optional in Human Note. Detailed QA lives in evidence workspace.
-    missing_required = sorted({'boundary'}.intersection(missing))
-    if version == 'V2' and not missing_required: priority='ready'
-    elif version == 'V1' and (chars < ADVISORY_V2_CHARS or headings < ADVISORY_V2_HEADINGS or len(missing) >= 4): priority='high'
-    elif version == 'V1': priority='medium'
-    else: priority='high'
-    return {'file':document['file'],'path':document['path'],'title':document.get('title',document['file']),'version':version,'substantiveChars':chars,'headingCount':headings,'signals':signals,'missingSignals':missing,'densityWarnings':warnings,'migrationPriority':priority}
-
-rows=[audit(d) for d in documents]
-rows.sort(key=lambda r:({'high':0,'medium':1,'ready':2}.get(r['migrationPriority'],3),r['substantiveChars']))
-summary={'documentCount':len(rows),'v1Count':sum(r['version']=='V1' for r in rows),'v2Count':sum(r['version']=='V2' for r in rows),'highPriorityCount':sum(r['migrationPriority']=='high' for r in rows),'mediumPriorityCount':sum(r['migrationPriority']=='medium' for r in rows),'readyCount':sum(r['migrationPriority']=='ready' for r in rows),'densityWarningCount':sum(bool(r['densityWarnings']) for r in rows)}
 payload={'summary':summary,'documents':rows}
-if '--json' in sys.argv: print(json.dumps(payload,ensure_ascii=False,indent=2))
+if '--json' in sys.argv:
+    print(json.dumps(payload,ensure_ascii=False,indent=2))
 else:
-    print(f'Knowledge depth audit: {summary["documentCount"]} docs, V1={summary["v1Count"]}, V2={summary["v2Count"]}, high={summary["highPriorityCount"]}, medium={summary["mediumPriorityCount"]}, ready={summary["readyCount"]}, densityWarnings={summary["densityWarningCount"]}')
-    print(); print('priority\tversion\tchars\theadings\twarnings\tmissing\tfile')
-    for r in rows: print(f'{r["migrationPriority"]}\t{r["version"]}\t{r["substantiveChars"]}\t{r["headingCount"]}\t{",".join(r["densityWarnings"])}\t{",".join(r["missingSignals"])}\t{r["file"]}')
+    print(f"Evidence workspace audit: workspaces={summary['workspaceCount']}, ready={summary['readyCount']}, review={summary['reviewCount']}, blocked={summary['blockedCount']}, evidence={summary['evidenceCount']}, driveLocators={summary['driveLocatorCount']}")
+    print(); print('health\tcoverage\tevidence\tdrive\tdocumentId\tsource')
+    for r in rows:
+        print(f"{r['health']}\t{r['coverageStatus']}\t{r['evidenceCount']}\t{'yes' if r.get('driveFileId') else 'no'}\t{r['documentId']}\t{r.get('sourceFile') or ''}")
