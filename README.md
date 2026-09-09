@@ -4,24 +4,27 @@
 
 ## Architecture
 
-Original Binary Documentは `sources/Original/` をCanonical Source of Truthとして一元管理します。Large PDF / PPTX / PNGはGit LFSをtransportとして利用できます。
+Original Binary DocumentはGoogle Drive `/Sources` をCanonical Source of Truthとして一元管理します。GitHubはCatalog / Knowledge / Presentation metadata / Evidence / Toolingを管理します。
 
 ```text
+Google Drive
+└─ Sources/                           ← Canonical Original Binary
+   ├─ pdf/
+   ├─ pptx/
+   └─ 未登録/
+        ↓ register-document / language routing
 MyResourceCenter
-  ├─ sources/Original/                  ← Canonical Original Binary
-  │    ├─ PDF/
-  │    └─ pptx/
-  │         ↓ register-document / language routing
-  ├─ catalog/                           ← identity / routing / taxonomy
-  ├─ sources/Japanese/                  ← Human navigation
-  ├─ sources/English/                   ← English→Japanese deploy registry
-  ├─ sources/evidence/                  ← QA / traceability
-  ├─ sources/markdown/                  ← Legacy / optional build intermediate
-  └─ generated/                         ← derived artifacts
+  ├─ catalog/                         ← identity / routing / storage metadata
+  ├─ sources/Japanese/                ← Human navigation
+  ├─ sources/English/                 ← English→Japanese deploy registry
+  ├─ sources/evidence/                ← QA / traceability
+  ├─ sources/markdown/                ← Legacy / optional build intermediate
+  ├─ sources/Original/                ← Legacy Git binary mirror only
+  └─ generated/                       ← derived artifacts
           ↓ public projection
 MyResourceCenter-Portal
-  ├─ Japanese → Originalを直接開く
-  └─ English  → 日本語Presentation + Original
+  ├─ Japanese → Canonical Drive Originalを直接開く
+  └─ English  → 日本語Presentation + Canonical Drive Original
 ```
 
 Canonical storage contract:
@@ -32,148 +35,97 @@ Canonical governance:
 
 - `.ai/skills/resource-center-governance/SKILL.md`
 
-## Git LFS boundary
-
-```text
-Git LFS object       = Original binary
-Git blob LFS pointer = locator / metadata only
-```
-
-Pointerしか取得できない環境では資料本文を読んだ扱いにしません。
-
-```text
-BLOCKED_ORIGINAL_UNREADABLE
-```
-
-Tool / ConnectorがLFS objectを取得できないことを理由にCanonical StorageをDrive等へ変更しません。
-
 ## Repository responsibility
+
+### Google Drive `/Sources`
+
+- PDF / PPTX / DOCX等のCanonical Original Binary
+- ファイルサイズや言語でStorage policyを分岐しない
+- Canonical identityはDrive file ID + Original filenameを基本とする
 
 ### MyResourceCenter
 
-- `sources/Original/` — PDF / PPTX等のCanonical Original Binary
 - `catalog/` — Original / Resource / Relation / Collection / Storage index
 - `sources/Japanese/` — Japanese OriginalへのHuman閲覧Pointer
 - `sources/English/` — English→Japanese HTMLのDeploy Record
 - `sources/evidence/` — QA / traceability
 - `sources/markdown/` — Legacy / optional build intermediate
+- `sources/Original/` — Legacy Git binary mirror。Canonicalではない
 - `.ai/skills/` — 登録・Grounding・再構築・Publish運用
 - `generated/skills/` — 再生成可能なAgent向け派生Skill
 
 ### MyResourceCenter-Portal
 
-Human向けPresentation / GitHub Pages。
-
-- Japanese: Canonical Originalを直接開く
-- English: 日本語HTMLをPrimaryとして読む + Canonical Originalへ戻れる
+- Japanese: Canonical Drive Originalを直接開く
+- English: 日本語HTMLをPrimaryとして読む + Canonical Drive Originalへ戻れる
 - Documents: `documents.html`
-
-### Unity-Knowledge-Products
-
-MyResourceCenterのOriginalを「Unityで実装するなら」にContextualizeする派生Knowledge。
 
 ## AI grounding contract
 
-ユーザーが「登録した資料を元に〜」「この資料を参考に〜」等を依頼した場合、AIは**Canonical Original binaryを直接参照**します。
+ユーザーが「登録した資料を元に〜」「この資料を参考に〜」等を依頼した場合、AIは**Catalogから解決したCanonical Google Drive Originalを直接参照**します。
 
 ```text
 Catalog / Registry / Portal / Generated Skill
         ↓ locate only
-sources/Original/<original> actual binary
+Google Drive Original
         ↓ mandatory grounding
 Answer / Analysis / Design / Code / Quiz / Document
 ```
 
 禁止事項:
 
-- Git LFS pointerをOriginal本文として扱う
+- GitHub `sources/Original/` のLegacy mirrorをCanonical Originalとして扱う
 - Markdown / HTML / SummaryをOriginal代替Evidenceとして扱う
 - Originalを取得できていないのに「資料を確認済み」と主張する
 - Tool制約を理由にSource of Truthを変更する
 
-Canonical Skill:
-
-- `.ai/skills/registered-source-grounding/SKILL.md`
-
 ## Document registration
 
-新規Originalは `sources/Original/` へ登録します。
+新規OriginalはGoogle Drive `/Sources/未登録` から登録し、MIMEに応じて `/Sources/pdf` または `/Sources/pptx` へ整理します。
 
 ```text
-Original added
-  ↓ identity / MIME / duplicate / binary availability
-Language verification from Original content
-  ↓
+Drive Original intake
+  ↓ identity / MIME / duplicate
+Canonical Drive folder
+  ↓ language verification from Original content
 Catalog / Presentation route
 ```
 
-Canonical Skill:
-
-- `.ai/skills/register-document/SKILL.md`
-- `.ai/skills/document-language-routing/SKILL.md`
-
-FilenameだけではLanguageを確定しません。Original本文を確認できない場合は `LANGUAGE_UNVERIFIED` として `sources/Original/unclassified.json` に残します。
+FilenameだけではLanguageを確定しません。Original本文を確認できない場合は `LANGUAGE_UNVERIFIED` としてRoutingを停止します。
 
 ## Japanese route
-
-日本語OriginalはDefault再生成しません。
 
 ```text
 SRC → LANG → CAT → PTR → DONE_ORIGINAL
 ```
 
-PortalのPrimary actionはOriginal direct-openです。
-
-Defaultで作らないもの:
-
-- 全文Markdown
-- 再編集HTML
-- Source-to-Markdown QA
+PortalのPrimary actionはCanonical Drive Original direct-openです。
 
 ## English route
-
-English OriginalはCanonical Originalを維持したまま、日本語Human Presentationへ再構築します。
 
 ```text
 SRC → LANG → MAP → TXT → VIS → NOTE → REP → HTML → QA → DEPLOY → CAT
     → DONE_JAPANESE_PRESENTATION
 ```
 
-- Original全Page / Slideを確認
+- Canonical Drive Original全Page / Slideを確認
 - Relevant Speaker Notes / Appendix / Figure / Table / Code / Equationを確認
-- Sourceの説明順・具体例・数値・失敗例を保持
-- generated / reconstructed visualは `knowledge-figure-design` を適用
 - Final Human artifactはStatic HTML
 - Markdownを使う場合はBuild Intermediate
 - Deploy後read-backまで完了して初めてDONE
-
-Portal:
-
-```text
-English + deployed
-→ Primary: 日本語版を読む
-→ Secondary: Originalを見る
-
-English + pending
-→ 日本語版再構築待ち
-```
-
-Original ViewerだけではEnglish routeをCompleteにしません。
+- Portalは日本語版Primary + Drive Original Secondary
 
 ## Source boundaries
 
 ```text
-GitHub Original Binary = factual truth / AI Source of Truth
-Git LFS Pointer        = locator only
-Catalog / Registry     = identity / routing
-Evidence               = QA / traceability
-Portal HTML            = Human presentation
-Markdown               = optional intermediate / legacy derived
-Generated Skill        = compressed AI aid
-External copy metadata = legacy provenance only
+Google Drive Original   = factual truth / AI Source of Truth
+GitHub Catalog          = identity / routing
+Evidence                = QA / traceability
+Portal HTML             = Human presentation
+Markdown                = optional intermediate / legacy derived
+Generated Skill         = compressed AI aid
+GitHub Original mirror  = legacy copy only
 ```
-
-この境界をTool都合で逆転させません。
 
 ## Portal
 
@@ -196,4 +148,4 @@ python tools/validate_safe_pipeline.py
 - `.ai/skills/source-safety/SKILL.md`
 - `.ai/skills/resource-center-governance/SKILL.md`
 
-通常変更は `work` Branch → Validation → Pull Request → `main` の順で行います。
+通常変更はValidation → Pull Request → `main` の順で行います。

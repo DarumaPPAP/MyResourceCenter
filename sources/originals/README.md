@@ -1,29 +1,31 @@
 # Legacy Original Inventory
 
-このフォルダは既存資料のLegacy inventory / Google Drive参照を維持するために残しています。
+このフォルダは既存資料のLegacy inventoryとGoogle Drive参照を維持するために残しています。
 
-**新規Original SourceのCanonical placementは `../Original/` です。**
+**Canonical Original SourceはGoogle Drive `/Sources` です。** `sources/Original/` はLegacy Git binary mirrorであり正本ではありません。
 
-- New Original Source: [`../Original/`](../Original/)
+- Canonical storage contract: `../../catalog/original-storage.json`
+- Original metadata: `../../catalog/originals.json`
 - Japanese Presentation Registry: [`../Japanese/`](../Japanese/)
 - English Presentation Registry: [`../English/`](../English/)
 - Legacy / optional build intermediate: [`../markdown/`](../markdown/)
-- Original metadata: `../../catalog/originals.json`
+- Legacy Git binary mirror: [`../Original/`](../Original/)
 
-## New model
+## Model
 
 ```text
-sources/Original/        ← all original documents
+Google Drive /Sources          ← Canonical Original documents
         ↓
-        ├─ Japanese → sources/Japanese/ pointer → Portal opens Original
-        └─ English  → Japanese Portal HTML → sources/English/ deploy record
+GitHub Catalog / Registry      ← identity / routing / presentation metadata
+        ├─ Japanese → Portal opens Canonical Drive Original
+        └─ English  → Japanese Portal HTML + Drive Original link
+
+sources/Original/              ← Legacy Git mirror only
 ```
 
-既存Legacy Originalをこの変更だけで自動移動しません。Migrationは別作業として明示的に行います。
+既存GitHub Originalは、このPolicy変更だけでは自動削除しません。Drive側の存在、Drive file ID、Catalog対応を確認した別Migrationで整理します。
 
-AIが登録済み資料を根拠に作業するときは、Legacy inventoryやDerived ArtifactではなくCanonical Originalを直接参照します。
-
-GitHubの単一ファイル制約等でRepositoryへ置けないOriginalは、Canonical external locationをCatalogに保持します。
+AIが登録済み資料を根拠に作業するときは、Legacy inventoryやDerived ArtifactではなくCanonical Google Drive Originalを直接参照します。
 
 ## Legacy PDF inventory
 
@@ -41,7 +43,7 @@ GitHubの単一ファイル制約等でRepositoryへ置けないOriginalは、Ca
 - [Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024.pptx](https://drive.google.com/file/d/1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37/view) — 34.7 MiB
 - [Advances_2024_Caldera_Atvi_new_template.pptx](https://drive.google.com/file/d/1jiChGgro-bgeh398mF5V-vRUIheKanZP/view) — 139.4 MiB
 - [Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024.pptx](https://drive.google.com/file/d/1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm/view) — 76.5 MiB
-- [Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.pptx](https://drive.google.com/file/d/1nMUHUxJDiHzFET5cQwUanW4652DuL9zU/view) — 147.9 MiB
+- [Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07.2024.pptx](https://drive.google.com/file/d/1nMUHUxJDiHzFET5cQwUanW4652DuL9zU/view) — 147.9 MiB
 - [sss-siggraph-2025-advances-published.pptx](https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view) — 386.0 MiB
 - [s2025_stb_lighting_v1.1.pptx](https://drive.google.com/file/d/1rpyyQc8HvaX5lStFa-YefposJjGO4xU0/view) — 106.3 MiB
 - [SOUSA_SIGGRAPH_2025_Final.pptx](https://drive.google.com/file/d/1caexXCgoO1zDddHUl8bPsrsr5LNdIYa5/view) — 93.6 MiB
