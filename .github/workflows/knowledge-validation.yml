@@ -30,6 +30,8 @@ jobs:
         run: python tools/test_knowledge_staging_acceptance.py
       - name: Deployment shape validation
         run: python tools/validate_knowledge_deployment.py
+      - name: Deployment preflight unit tests
+        run: python tools/test_knowledge_deployment_preflight.py
       - name: Service contract tests
         run: python tools/test_knowledge_service.py
       - name: Ingestion tests
