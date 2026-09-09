@@ -9,8 +9,11 @@ from knowledge_index import CATALOG, load_json
 
 def validate(index: dict, check_rebuild: bool = True) -> list[str]:
     errors: list[str] = []
-    if index.get("schemaVersion") != "2.0.0":
-        errors.append("evidence schemaVersion must be 2.0.0")
+    # The generator emits 2.1.0 after adding source identity resolution. Keep
+    # 2.0.0 readable so older checked-in snapshots remain reviewable, while
+    # rejecting unrelated schema versions.
+    if index.get("schemaVersion") not in {"2.0.0", "2.1.0"}:
+        errors.append("evidence schemaVersion must be 2.0.0 or 2.1.0")
     if index.get("kind") != "rebuildable-evidence-index":
         errors.append("evidence kind must be rebuildable-evidence-index")
 
