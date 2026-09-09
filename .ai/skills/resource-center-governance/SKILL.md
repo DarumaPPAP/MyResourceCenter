@@ -1,135 +1,78 @@
 ---
 name: resource-center-governance
-description: MyResourceCenterの最上位運用契約。Google Drive Originalを正本とし、Language Routing、Grounding、Completion Gate、Derived Artifact境界を固定する。
+description: MyResourceCenterの最上位運用契約。Google Drive Original正本、Evidence、Language Routing、Completion Gate、Repository storage boundaryを固定する。
 ---
 
 # resource-center-governance
 
 ## Purpose
 
-MyResourceCenterのDocument運用で、個別Skill・Tool制約・一時的な実装都合によってSource of Truth / Routing / Completion条件が変わることを禁止する。
-
-次を変更するときはユーザー自身の明示的な方針変更が必要。
-
-- Canonical Original Storage
-- Japanese / English Routing
-- AI Grounding Source
-- Completion Gate
-- Derived ArtifactのEvidence境界
-
-## Precedence
-
-```text
-Explicit user instruction
-  > resource-center-governance
-  > task-specific Skill
-  > Catalog / Registry / README / Generated Skill
-  > Source content
-  > AI inference
-```
+Document運用のSource of Truth / Routing / Completion条件を固定する。変更にはユーザー自身の明示的なArchitecture変更指示が必要。
 
 ## Canonical Original invariant
 
-Canonical Originalは**Google Drive `/Sources` に保存されたOriginal binary**。
+Canonical Originalは **Google Drive `/Sources` のOriginal binary**。
+
+- Root: `/Sources`
+- PDF: `/Sources/pdf`
+- PPTX: `/Sources/pptx`
+- Intake: `/Sources/未登録`
+- Identity: Drive file ID + Original filename
+- Contract: `catalog/original-storage.json`
+
+**GitHubへOriginal binaryを保存しない。**
+**MarkdownをRepositoryへ永続保存しない。**
+
+一時的なMarkdown/text representationはRepository外のtemporary workspaceでのみ許可し、Source Fact/coverageは `sources/evidence/<DOC-ID>/`、再構築図は `generated/figures/`、Human成果物はPortalへ反映する。
+
+## Repository roles
 
 ```text
-Google Drive
-└─ Sources/
-   ├─ pdf/
-   ├─ pptx/
-   └─ 未登録/
+Google Drive Original = factual Source of Truth
+catalog/               = identity / routing / taxonomy
+sources/evidence/      = structured QA / traceability
+sources/Japanese/      = Japanese routing registry
+sources/English/       = English deployment registry
+generated/figures/     = derived visual assets
+generated/skills/      = regenerable compressed aid
+Portal HTML            = Human presentation
 ```
 
-Canonical identityはDrive file ID + Original filenameを基本とし、`catalog/original-storage.json` で解決する。
+## Grounding
 
-GitHubの責務はCatalog / Knowledge / Presentation metadata / Evidence / Tooling。`sources/Original/` に残るBinaryはLegacy mirrorでありCanonicalではない。
+AIがOriginalを読んだと扱えるのはCanonical Drive Originalを直接取得した場合だけ。取得不能なら `BLOCKED_ORIGINAL_UNREADABLE`。Derived ArtifactだけでSource-grounded完了にしない。
 
-## Tool limitation is not architecture
+Tool / Connector制約はArchitectureを変更しない。
 
-Tool / ConnectorがGoogle Drive Originalを取得できないことを理由にCanonical Storageを変更しない。
+## Language routing
 
-```text
-Canonical Drive Original exists
-        ↓
-Tool can fetch exact binary?
-  ├─ yes → continue
-  └─ no  → BLOCKED_ORIGINAL_UNREADABLE
-```
+Original本文の主要説明言語で判定する。確認不能なら `LANGUAGE_UNVERIFIED` としてRoutingを停止する。
 
-禁止:
+Japanese:
+`SRC → LANG → CAT → PTR → DONE_ORIGINAL`
 
-- Driveを読めないからGitHub/LFSをCanonicalに変更
-- Markdown / Portal HTML / SummaryをOriginal扱い
-- Legacy GitHub mirrorだけでOriginal-grounded完了にする
-- Tool都合だけでStorage / Evidence hierarchyを書き換える
+English:
+`SRC → LANG → MAP → TXT → VIS → NOTE → REP → HTML → QA → DEPLOY → CAT → DONE_JAPANESE_PRESENTATION`
 
-## Exact-original grounding
+English rebuild未完了は `PENDING_JAPANESE_PRESENTATION`。Deploy/read-back未完了は `PENDING_DEPLOY`。
 
-AIがOriginalを読んだと扱えるのは、Catalogから解決したCanonical Drive Originalの実体Binaryを取得できた場合だけ。
+## No silent fallback
 
-取得不能時は `BLOCKED_ORIGINAL_UNREADABLE` とし、Derived ArtifactだけでSource-grounded完了にしない。
+- Original取得不能 → `BLOCKED_ORIGINAL_UNREADABLE`
+- Language未確認 → `LANGUAGE_UNVERIFIED`
+- English rebuild未完了 → `PENDING_JAPANESE_PRESENTATION`
+- Deploy未確認 → `PENDING_DEPLOY`
 
-## Language classification invariant
-
-Language RoutingはOriginal本文の主要説明言語で判定する。Filename / title / event名 /既存分類はHintにのみ使用可能。
-
-Original本文を確認できない場合:
-
-```text
-LANGUAGE_UNVERIFIED
-→ Routing停止
-```
-
-## Japanese route
-
-```text
-SRC → LANG → CAT → PTR → DONE_ORIGINAL
-```
-
-Japanese OriginalはDefault再生成せず、PortalからCanonical Drive Originalを直接開けるようにする。
-
-## English route
-
-```text
-SRC → LANG → MAP → TXT → VIS → NOTE → REP → HTML → QA → DEPLOY → CAT
-    → DONE_JAPANESE_PRESENTATION
-```
-
-English Originalは日本語Source-faithful HTML PresentationをDeployし、PortalにはCanonical Drive Originalへの戻り導線も持たせる。
-
-未完成Englishは `PENDING_JAPANESE_PRESENTATION`、Deploy未確認は `PENDING_DEPLOY` とする。
-
-## Derived artifact boundary
-
-```text
-Google Drive Original    = factual Source of Truth
-GitHub Catalog/Registry  = identity / routing
-Evidence                 = QA / traceability
-Portal HTML              = Human presentation
-Markdown                 = build intermediate / legacy derived
-Generated Skill          = compressed derived aid
-GitHub Original mirror   = legacy copy only
-```
-
-Derived ArtifactやGitHub mirrorはOriginalの代替Evidenceへ昇格しない。
+Required stepをDerived Artifactで代替してCompleteにしない。
 
 ## Required consumers
 
-- `register-document`
-- `document-language-routing`
-- `registered-source-grounding`
-- `portal-presentation-publish`
-- `library-maintenance`
-- `representation-decision`
-- `strengthen-markdown`
-- `compile-knowledge-skill`
+`register-document`, `document-language-routing`, `registered-source-grounding`, `portal-presentation-publish`, `library-maintenance`, `representation-decision`, `strengthen-markdown`, `compile-knowledge-skill` はこのSkillを前提とする。
 
 ## Acceptance
 
-- Canonical OriginalがGoogle Drive `/Sources` に一意に定義されている
-- GitHub `sources/Original/` はLegacy mirrorでありCanonicalではない
-- Tool制約でStorage policyが変わらない
-- Language未確認時に推測Routingしない
-- Englishは日本語HTML DeployまでDONEにならない
-- Derived ArtifactをOriginal代替にしない
-- Blocked / Pending状態をCompleteへ偽装しない
+- Google Drive `/Sources` だけがCanonical Original
+- GitHubにOriginal binaryが存在しない
+- persisted document Markdownが存在しない
+- Evidence / Generated Figure / Portalの責務が分離されている
+- Blocked / PendingをCompleteへ偽装しない

@@ -1,7 +1,7 @@
 {
-  "schemaVersion": "4.0.0",
+  "schemaVersion": "5.0.0",
   "canonicalStorage": "google-drive",
-  "policy": "all-original-binaries-use-google-drive-regardless-of-size-or-language; github-keeps-catalog-knowledge-presentation-metadata-and-tooling",
+  "policy": "all-original-binaries-use-google-drive-regardless-of-size-or-language; github-stores-no-original-binary-or-persisted-markdown-copy",
   "root": {
     "id": "1vuhaa1uwMAlcLlelNda6zi48O43-NJhs",
     "name": "Sources",
@@ -32,13 +32,15 @@
   "grounding": {
     "sourceOfTruth": "google-drive-original",
     "derivedArtifactsAreEvidence": false,
-    "githubLegacyMirrorIsCanonical": false,
+    "githubOriginalBinaryMirrorAllowed": false,
+    "persistedMarkdownCopyAllowed": false,
     "toolLimitationMayChangeCanonicalStorage": false
   },
   "github": {
-    "role": "catalog-knowledge-presentation-metadata-tooling",
-    "legacyOriginalMirror": "sources/Original/",
-    "legacyOriginalMirrorCanonical": false
+    "role": "catalog-knowledge-presentation-metadata-evidence-tooling-generated-figures",
+    "storesOriginalBinaries": false,
+    "storesPersistedMarkdownCopies": false,
+    "generatedFigureRoot": "generated/figures/legacy/"
   },
   "portal": {
     "repository": "DarumaPPAP/MyResourceCenter-Portal",

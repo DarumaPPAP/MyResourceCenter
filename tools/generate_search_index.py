@@ -4,79 +4,66 @@ import argparse
 from pathlib import Path
 
 from generate_evidence_index import build_evidence_index
-from knowledge_index import (
-    CATALOG,
-    ROOT,
-    canonical_domains,
-    extract_summary,
-    load_json,
-    match_evidence_ids,
-    parse_markdown_sections,
-    stable_document_id,
-    stable_id,
-    write_json,
-)
+from knowledge_index import CATALOG, canonical_domains, load_json, stable_id, write_json
 
 
-def evidence_by_document(index: dict) -> dict[str, list[dict]]:
+def _document_metadata() -> dict[str, dict]:
+    path = CATALOG / "legacy-document-metadata.json"
+    if not path.exists():
+        return {}
     return {
-        document["documentId"]: document.get("evidence", [])
-        for document in index.get("documents", [])
+        str(item.get("original", "")): item
+        for item in load_json(path)
+        if isinstance(item, dict) and item.get("original")
     }
 
 
 def build_search_index(evidence_index: dict | None = None) -> dict:
-    documents = load_json(CATALOG / "documents.json")
     taxonomy = load_json(CATALOG / "taxonomy.json")
     evidence_index = evidence_index or build_evidence_index()
-    evidence_lookup = evidence_by_document(evidence_index)
+    metadata = _document_metadata()
     chunks: list[dict] = []
 
-    for document in documents:
-        path = ROOT / document.get("path", "")
-        if not path.exists():
-            continue
-
-        document_id = stable_document_id(document)
-        text = path.read_text(encoding="utf-8")
-        document_evidence = evidence_lookup.get(document_id, [])
-        tags = list(document.get("tags") or [])
+    for document in evidence_index.get("documents", []):
+        document_id = document["documentId"]
+        source = document.get("source") if isinstance(document.get("source"), dict) else {}
+        source_file = str(source.get("fileName") or "")
+        doc_meta = metadata.get(source_file, {})
+        tags = list(doc_meta.get("tags") or [])
         domains = canonical_domains(tags, taxonomy)
 
-        for section in parse_markdown_sections(text):
-            chunk_id = stable_id(
-                "CHK",
-                document_id,
-                str(section.line_start),
-                section.heading,
-            )
+        for item in document.get("evidence", []):
+            evidence_id = str(item.get("id") or "")
+            fact = str(item.get("fact") or "").strip()
+            kind = str(item.get("kind") or "evidence")
+            source_units = [unit for unit in item.get("sourceUnits", []) if isinstance(unit, int)]
+            chunk_id = stable_id("CHK", document_id, evidence_id or fact)
             chunks.append(
                 {
                     "chunkId": chunk_id,
                     "documentId": document_id,
-                    "markdownPath": document["path"],
-                    "heading": section.heading,
-                    "headingLevel": section.level,
-                    "summary": extract_summary(section.body),
+                    "workspacePath": document.get("workspacePath"),
+                    "sourceFile": source_file or None,
+                    "driveFileId": source.get("driveFileId"),
+                    "heading": kind,
+                    "summary": fact,
+                    "sourceUnits": source_units,
                     "domains": domains,
-                    "topics": [],
+                    "topics": [kind] if kind else [],
                     "tags": tags,
-                    "evidence": match_evidence_ids(section.heading, document_evidence),
-                    "markdownAnchor": f"#{section.anchor}",
-                    "lineStart": section.line_start,
-                    "lineEnd": section.line_end,
+                    "evidence": [evidence_id] if evidence_id else [],
                 }
             )
 
-    chunks.sort(key=lambda item: (item["markdownPath"], item["lineStart"], item["chunkId"]))
+    chunks.sort(key=lambda item: (item["documentId"], item["sourceUnits"], item["chunkId"]))
     return {
-        "schemaVersion": "1.0.0",
-        "kind": "rebuildable-section-index",
+        "schemaVersion": "2.0.0",
+        "kind": "rebuildable-evidence-search-index",
         "generatedFrom": [
-            "catalog/documents.json",
+            "sources/evidence/*/state.json",
+            "sources/evidence/*/evidence.jsonl",
             "catalog/taxonomy.json",
-            "sources/markdown/*.md",
-            "Evidence Index",
+            "catalog/legacy-document-metadata.json:metadata-only",
         ],
         "documentCount": len({chunk["documentId"] for chunk in chunks}),
         "chunkCount": len(chunks),
