@@ -1,33 +1,17 @@
 # Japanese Presentation Registry
 
-このフォルダには日本語Originalの**Human閲覧Pointer / Presentation Record**を置きます。元資料本体は `../Original/` が正本です。
-
-## Current index
+このフォルダは日本語OriginalのHuman閲覧Routingを管理します。Original binaryの正本はGoogle Drive `/Sources` です。
 
 - Registry: `index.json`
-- Classified: **57 documents**
-  - PDF: 52
-  - PPTX: 5
-- Storage: Git LFS
-
-日本語資料は再生成せず、PortalからOriginalを直接開きます。
+- Canonical PDF folder: Google Drive `/Sources/pdf`
+- Canonical PPTX folder: Google Drive `/Sources/pptx`
 
 ```text
-sources/Original/PDF|pptx/<japanese-original>
-        ↓
-sources/Japanese/index.json
-        ↓
-Portal
+Google Drive Original
+        ↓ Catalog / Japanese Registry
+MyResourceCenter-Portal
         ↓
 Originalを開く
 ```
 
-## Completion
-
-```text
-SRC → CAT → PTR → DONE_ORIGINAL
-```
-
-AIが登録資料を根拠に作業するときはRegistryやPortalではなくOriginalを直接参照します。
-
-ファイル名だけでは主言語を断定できない資料は `sources/Original/unclassified.json` に残し、Original本文を確認できる時点で再分類します。
+日本語資料はDefaultで全文Markdown/HTMLへ再生成しません。AIが登録資料を根拠に作業するときはRegistryではなくCanonical Drive Originalを直接参照します。

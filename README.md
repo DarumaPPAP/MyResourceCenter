@@ -2,139 +2,76 @@
 
 技術資料・Webサイト・Knowledgeを管理する **Original-first Resource Center** です。
 
-## Architecture
+## Canonical architecture
 
-Original Binary DocumentはGoogle Drive `/Sources` をCanonical Source of Truthとして一元管理します。GitHubはCatalog / Knowledge / Presentation metadata / Evidence / Toolingを管理します。
+Document Originalの唯一の正本は **Google Drive `/Sources`** です。
 
 ```text
-Google Drive
-└─ Sources/                           ← Canonical Original Binary
-   ├─ pdf/
-   ├─ pptx/
-   └─ 未登録/
-        ↓ register-document / language routing
+Google Drive /Sources                 ← Canonical Original Binary
+  ├─ pdf/
+  ├─ pptx/
+  └─ 未登録/
+        ↓ registration / grounding
 MyResourceCenter
-  ├─ catalog/                         ← identity / routing / storage metadata
-  ├─ sources/Japanese/                ← Human navigation
-  ├─ sources/English/                 ← English→Japanese deploy registry
-  ├─ sources/evidence/                ← QA / traceability
-  ├─ sources/markdown/                ← Legacy / optional build intermediate
-  ├─ sources/Original/                ← Legacy Git binary mirror only
-  └─ generated/                       ← derived artifacts
-          ↓ public projection
-MyResourceCenter-Portal
-  ├─ Japanese → Canonical Drive Originalを直接開く
-  └─ English  → 日本語Presentation + Canonical Drive Original
+  ├─ catalog/                         ← identity / routing / taxonomy
+  ├─ sources/evidence/                ← structured source coverage / QA
+  ├─ sources/Japanese/                ← Japanese presentation registry
+  ├─ sources/English/                 ← English→Japanese deployment registry
+  ├─ generated/figures/legacy/        ← reusable derived figures
+  ├─ generated/skills/                ← regenerable Agent aids
+  ├─ sources/websites/                ← Website Source Notes
+  └─ tools/                           ← validation / indexing / projection
+        ↓
+MyResourceCenter-Portal               ← Human presentation
 ```
 
-Canonical storage contract:
+Repositoryには **Original PDF/PPTX binaryを保存しません**。Document本文の **persisted Markdown copyも保存しません**。一時的なMarkdown/text representationがBuild中に必要な場合は実行環境内だけで扱い、Evidence/Portalへの反映後に破棄します。
 
-- `catalog/original-storage.json`
+Canonical storage contract: `catalog/original-storage.json`
 
-Canonical governance:
+## Grounding
 
-- `.ai/skills/resource-center-governance/SKILL.md`
-
-## Repository responsibility
-
-### Google Drive `/Sources`
-
-- PDF / PPTX / DOCX等のCanonical Original Binary
-- ファイルサイズや言語でStorage policyを分岐しない
-- Canonical identityはDrive file ID + Original filenameを基本とする
-
-### MyResourceCenter
-
-- `catalog/` — Original / Resource / Relation / Collection / Storage index
-- `sources/Japanese/` — Japanese OriginalへのHuman閲覧Pointer
-- `sources/English/` — English→Japanese HTMLのDeploy Record
-- `sources/evidence/` — QA / traceability
-- `sources/markdown/` — Legacy / optional build intermediate
-- `sources/Original/` — Legacy Git binary mirror。Canonicalではない
-- `.ai/skills/` — 登録・Grounding・再構築・Publish運用
-- `generated/skills/` — 再生成可能なAgent向け派生Skill
-
-### MyResourceCenter-Portal
-
-- Japanese: Canonical Drive Originalを直接開く
-- English: 日本語HTMLをPrimaryとして読む + Canonical Drive Originalへ戻れる
-- Documents: `documents.html`
-
-## AI grounding contract
-
-ユーザーが「登録した資料を元に〜」「この資料を参考に〜」等を依頼した場合、AIは**Catalogから解決したCanonical Google Drive Originalを直接参照**します。
+登録資料を根拠として作業するときはCatalog/RegistryからDrive file IDを解決し、Google Drive Originalを直接参照します。
 
 ```text
-Catalog / Registry / Portal / Generated Skill
-        ↓ locate only
+Catalog / Registry / Evidence / Generated Skill
+        ↓ locate
 Google Drive Original
         ↓ mandatory grounding
 Answer / Analysis / Design / Code / Quiz / Document
 ```
 
-禁止事項:
+Derived ArtifactだけでOriginal-grounded完了にしません。Originalを取得できなければ `BLOCKED_ORIGINAL_UNREADABLE` です。
 
-- GitHub `sources/Original/` のLegacy mirrorをCanonical Originalとして扱う
-- Markdown / HTML / SummaryをOriginal代替Evidenceとして扱う
-- Originalを取得できていないのに「資料を確認済み」と主張する
-- Tool制約を理由にSource of Truthを変更する
+## Evidence and search
 
-## Document registration
+検索・Evidence IndexはMarkdown本文ではなく `sources/evidence/<DOC-ID>/` の構造化Workspaceから再生成します。
 
-新規OriginalはGoogle Drive `/Sources/未登録` から登録し、MIMEに応じて `/Sources/pdf` または `/Sources/pptx` へ整理します。
-
-```text
-Drive Original intake
-  ↓ identity / MIME / duplicate
-Canonical Drive folder
-  ↓ language verification from Original content
-Catalog / Presentation route
+```bash
+python tools/generate_evidence_index.py
+python tools/generate_search_index.py
+python tools/validate_evidence_index.py
+python tools/validate_search_index.py
 ```
 
-FilenameだけではLanguageを確定しません。Original本文を確認できない場合は `LANGUAGE_UNVERIFIED` としてRoutingを停止します。
+`catalog/legacy-document-metadata.json` は過去のタグ/図版metadataを保持する移行用データであり、本文Sourceではありません。
 
-## Japanese route
+## Generated figures
 
-```text
-SRC → LANG → CAT → PTR → DONE_ORIGINAL
-```
+旧 `sources/markdown/images/` の再利用可能な図版は `generated/figures/legacy/` に移行済みです。図版はDerived Artifactであり、Source Factの正本ではありません。
 
-PortalのPrimary actionはCanonical Drive Original direct-openです。
+## Human presentation routing
 
-## English route
-
-```text
-SRC → LANG → MAP → TXT → VIS → NOTE → REP → HTML → QA → DEPLOY → CAT
-    → DONE_JAPANESE_PRESENTATION
-```
-
-- Canonical Drive Original全Page / Slideを確認
-- Relevant Speaker Notes / Appendix / Figure / Table / Code / Equationを確認
-- Final Human artifactはStatic HTML
-- Markdownを使う場合はBuild Intermediate
-- Deploy後read-backまで完了して初めてDONE
-- Portalは日本語版Primary + Drive Original Secondary
-
-## Source boundaries
-
-```text
-Google Drive Original   = factual truth / AI Source of Truth
-GitHub Catalog          = identity / routing
-Evidence                = QA / traceability
-Portal HTML             = Human presentation
-Markdown                = optional intermediate / legacy derived
-Generated Skill         = compressed AI aid
-GitHub Original mirror  = legacy copy only
-```
-
-## Portal
-
-https://darumappap.github.io/MyResourceCenter-Portal/
+- Japanese: PortalからCanonical Drive Originalを直接開く。
+- English: 日本語Source-faithful HTMLをPrimaryとし、Canonical Drive OriginalをSecondaryとして開ける。
+- EnglishはQA / Deploy / read-back完了まで `DONE_JAPANESE_PRESENTATION` にしない。
 
 ## Validation
 
 ```bash
 python tools/validate_skill_contracts.py
+python tools/test_knowledge_foundation.py
+python tools/test_knowledge_retrieval.py
 python tools/validate_library.py
 python tools/validate_relations.py
 python tools/validate_collections.py
@@ -142,10 +79,12 @@ python tools/validate_generated_skills.py
 python tools/validate_safe_pipeline.py
 ```
 
+Validationは `sources/Original/` または `sources/markdown/` が再作成された場合も失敗します。
+
 ## Agent policy
 
 - `AGENTS.md`
-- `.ai/skills/source-safety/SKILL.md`
 - `.ai/skills/resource-center-governance/SKILL.md`
+- `.ai/skills/registered-source-grounding/SKILL.md`
 
-通常変更はValidation → Pull Request → `main` の順で行います。
+通常変更は `work` Branch → Validation → Pull Request → `main` の順で行います。
