@@ -2,3 +2,4 @@ pypdf
 python-pptx
 google-auth
 jsonschema
+PyYAML
