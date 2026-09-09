@@ -194,5 +194,131 @@
     "driveId": "11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz",
     "sizeBytes": 122817449,
     "url": "https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "機軸となるツールセットとワークフロー.pdf",
+    "driveId": "1lcp3SKZN2BYUdS5mWmKeBkVK9JDj2OXf",
+    "sizeBytes": 63044091,
+    "url": "https://drive.google.com/file/d/1lcp3SKZN2BYUdS5mWmKeBkVK9JDj2OXf/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "上級 Unity クリエイター向けユニバーサルレンダーパイプライン(URP) 入門 ー Unity 6 版.pdf",
+    "driveId": "1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL",
+    "sizeBytes": 19574510,
+    "url": "https://drive.google.com/file/d/1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "プロジェクト整理とバージョン管理のベストプラクティス  ー Unity 6 版.pdf",
+    "driveId": "18L53H2nsO4aBDqqO7VWJWFBDaZPaHYRx",
+    "sizeBytes": 9163879,
+    "url": "https://drive.google.com/file/d/18L53H2nsO4aBDqqO7VWJWFBDaZPaHYRx/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "Unity におけるモバイル、XR、ウェブのパフォーマンス最適化 ー Unity 6版.pdf",
+    "driveId": "1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a",
+    "sizeBytes": 12735538,
+    "url": "https://drive.google.com/file/d/1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "Unity によるコンソールとPC向けゲームのパフォーマンス最適化 ー Unity 6版.pdf",
+    "driveId": "1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml",
+    "sizeBytes": 14678946,
+    "url": "https://drive.google.com/file/d/1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "Unity で仮想現実体験と複合現実体験を作成.pdf",
+    "driveId": "1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6",
+    "sizeBytes": 89990978,
+    "url": "https://drive.google.com/file/d/1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "ユニバーサルレンダーパイプライン(URP)で人気のシェーダーやビジュアルエフェクトを作成 ー Unity 6 版.pdf",
+    "driveId": "1cA1T5_wAejmWzrMmX83YsFxoCZGJKxKD",
+    "sizeBytes": 139693985,
+    "url": "https://drive.google.com/file/d/1cA1T5_wAejmWzrMmX83YsFxoCZGJKxKD/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "デザインパターンとSOLIDでコードをレベルアップ.pdf",
+    "driveId": "1jEI4NGOjoWdQkVLSE5qm0LPzzGlUazXK",
+    "sizeBytes": 36549200,
+    "url": "https://drive.google.com/file/d/1jEI4NGOjoWdQkVLSE5qm0LPzzGlUazXK/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "Unity 上級開発者向けUI Toolkit ー Unity 6版.pdf",
+    "driveId": "1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b",
+    "sizeBytes": 15903167,
+    "url": "https://drive.google.com/file/d/1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "Unity で高度なビジュアル エフェクトを作成するための決定版ガイド (Unity 6 対応).pdf",
+    "driveId": "1y3TPOa1FapcjN8pUZ84k1-6evX5kQtjJ",
+    "sizeBytes": 53211442,
+    "url": "https://drive.google.com/file/d/1y3TPOa1FapcjN8pUZ84k1-6evX5kQtjJ/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "Unity 6 で生産性を高めるためのヒント.pdf",
+    "driveId": "14ALhRhcdxI062VEnnjz7okljePHN3xt_",
+    "sizeBytes": 53187333,
+    "url": "https://drive.google.com/file/d/14ALhRhcdxI062VEnnjz7okljePHN3xt_/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "Unity ゲームのプロファイリングに関する決定版ガイド (Unity 6版).pdf",
+    "driveId": "1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S",
+    "sizeBytes": 26438860,
+    "url": "https://drive.google.com/file/d/1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "ScriptableObject を使って Unity でモジュラーゲーム アーキテクチャを作成する (Unity 6 対応).pdf",
+    "driveId": "1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN",
+    "sizeBytes": 8417061,
+    "url": "https://drive.google.com/file/d/1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "アーティストのための2Dゲームアート、アニメーション、ライティング（Unity 6.3 LTS版）.pdf",
+    "driveId": "14pIpD5Q738S6IrPOT9f6FJgd2J512HU1",
+    "sizeBytes": 157189907,
+    "url": "https://drive.google.com/file/d/14pIpD5Q738S6IrPOT9f6FJgd2J512HU1/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "シェーダーと視覚エフェクトのレシピ.pdf",
+    "driveId": "1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l",
+    "sizeBytes": 65030652,
+    "url": "https://drive.google.com/file/d/1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "ゲームレベルデザイン入門.pdf",
+    "driveId": "1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3",
+    "sizeBytes": 27838676,
+    "url": "https://drive.google.com/file/d/1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "上級 Unity クリエイター向けのユニバーサルレンダーパイプライン(URP) ー Unity 2022 LTS 版.pdf",
+    "driveId": "1bEGgkdhZe1vvV4fZUUoPY2UdWSREriZf",
+    "sizeBytes": 30151204,
+    "url": "https://drive.google.com/file/d/1bEGgkdhZe1vvV4fZUUoPY2UdWSREriZf/view"
+  },
+  {
+    "kind": "pdf",
+    "file": "Unity の上級開発者向けData-Oriented Technology Stack (DOTS).pdf",
+    "driveId": "1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq",
+    "sizeBytes": 3260312,
+    "url": "https://drive.google.com/file/d/1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq/view"
   }
 ]
