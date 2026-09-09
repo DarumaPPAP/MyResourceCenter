@@ -1,15 +1,15 @@
 ---
 name: resource-center-governance
-description: MyResourceCenterの最上位運用契約。Original正本、Git LFS、言語Routing、完了Gate、Tool制約時のFailure behaviorを固定し、個別Skillの解釈差や暗黙Fallbackを禁止する。
+description: MyResourceCenterの最上位運用契約。Google Drive Originalを正本とし、Language Routing、Grounding、Completion Gate、Derived Artifact境界を固定する。
 ---
 
 # resource-center-governance
 
 ## Purpose
 
-MyResourceCenterのDocument運用で、個別Skill・Tool制約・一時的な実装都合によって**Source of Truth / Routing / Completion条件が変わることを禁止**する。
+MyResourceCenterのDocument運用で、個別Skill・Tool制約・一時的な実装都合によってSource of Truth / Routing / Completion条件が変わることを禁止する。
 
-このSkillはDocument系Skillの共通Invariantであり、次を変更するときはユーザー自身の明示的な方針変更が必要。
+次を変更するときはユーザー自身の明示的な方針変更が必要。
 
 - Canonical Original Storage
 - Japanese / English Routing
@@ -28,152 +28,92 @@ Explicit user instruction
   > AI inference
 ```
 
-Task-specific SkillがこのSkillと矛盾する場合は、このSkillを優先し矛盾を修正対象として報告する。
-
 ## Canonical Original invariant
 
-Canonical Originalは**GitHub repository `DarumaPPAP/MyResourceCenter` の `sources/Original/` に登録された元資料本体**。
+Canonical Originalは**Google Drive `/Sources` に保存されたOriginal binary**。
 
 ```text
-MyResourceCenter
-└─ sources/Original/
-   ├─ PDF/
-   └─ pptx/
+Google Drive
+└─ Sources/
+   ├─ pdf/
+   ├─ pptx/
+   └─ 未登録/
 ```
 
-Large binaryはGit LFSをtransportとして使用してよい。
+Canonical identityはDrive file ID + Original filenameを基本とし、`catalog/original-storage.json` で解決する。
 
-- Git LFS object = Original binary
-- Git blob内のLFS pointer = locator / metadataでありOriginal本文ではない
-- Markdown / HTML / JSON / Summary / Generated Skill = Derived artifactでありOriginalではない
-- Google Drive等の外部Copy = Legacy / migration / backup metadataとして存在してもCanonicalへ自動昇格しない
+GitHubの責務はCatalog / Knowledge / Presentation metadata / Evidence / Tooling。`sources/Original/` に残るBinaryはLegacy mirrorでありCanonicalではない。
 
 ## Tool limitation is not architecture
 
-**Tool / ConnectorがGit LFS objectを取得できないことを理由にCanonical Storageを変更してはいけない。**
-
-Tool制約はExecution Stateだけを変える。
+Tool / ConnectorがGoogle Drive Originalを取得できないことを理由にCanonical Storageを変更しない。
 
 ```text
-Original exists in GitHub/LFS
+Canonical Drive Original exists
         ↓
-Tool can materialize exact binary?
+Tool can fetch exact binary?
   ├─ yes → continue
   └─ no  → BLOCKED_ORIGINAL_UNREADABLE
 ```
 
 禁止:
 
-- LFSを読めないからDriveをCanonicalに変更
-- Pointerしか読めないからMarkdownをOriginal扱い
-- Portal HTMLが読めるからOriginal確認済み扱い
+- Driveを読めないからGitHub/LFSをCanonicalに変更
+- Markdown / Portal HTML / SummaryをOriginal扱い
+- Legacy GitHub mirrorだけでOriginal-grounded完了にする
 - Tool都合だけでStorage / Evidence hierarchyを書き換える
 
 ## Exact-original grounding
 
-AIがOriginalを読んだと扱えるのは、実体Binaryを取得できた場合だけ。
+AIがOriginalを読んだと扱えるのは、Catalogから解決したCanonical Drive Originalの実体Binaryを取得できた場合だけ。
 
-Git LFS管理時は、可能ならPointerのOID / sizeと取得Binaryを照合する。
-
-Pointer-only環境では:
-
-- `pointer_only` / `BLOCKED_ORIGINAL_UNREADABLE` と扱う
-- 読了済みと主張しない
-- Derived ArtifactだけでSource-grounded完了にしない
-
-Local clone / Local Agentが `git lfs pull` 等で実体をmaterializeできる場合、そのWorking Tree上のOriginalを直接読んでよい。
+取得不能時は `BLOCKED_ORIGINAL_UNREADABLE` とし、Derived ArtifactだけでSource-grounded完了にしない。
 
 ## Language classification invariant
 
-Language Routingは**Original本文の主要説明言語**で判定する。
-
-Filename / title / event名 /既存分類はHintにのみ使用可能。
+Language RoutingはOriginal本文の主要説明言語で判定する。Filename / title / event名 /既存分類はHintにのみ使用可能。
 
 Original本文を確認できない場合:
 
 ```text
 LANGUAGE_UNVERIFIED
-→ sources/Original/unclassified.json
 → Routing停止
 ```
 
-推測でJapanese / Englishへ確定しない。
-
 ## Japanese route
-
-Japanese OriginalはHuman向け再生成をDefaultで行わない。
 
 ```text
 SRC → LANG → CAT → PTR → DONE_ORIGINAL
 ```
 
-`DONE_ORIGINAL` 条件:
-
-- Original identity確認
-- sourceLanguage = ja をOriginal本文で確認
-- Catalog / Registry整合
-- HumanがOriginalへ到達できるPointer確認
+Japanese OriginalはDefault再生成せず、PortalからCanonical Drive Originalを直接開けるようにする。
 
 ## English route
-
-English Originalは**日本語Source-faithful HTML PresentationのDeployまで必須**。
 
 ```text
 SRC → LANG → MAP → TXT → VIS → NOTE → REP → HTML → QA → DEPLOY → CAT
     → DONE_JAPANESE_PRESENTATION
 ```
 
-次の状態ではCompleteにしない。
+English Originalは日本語Source-faithful HTML PresentationをDeployし、PortalにはCanonical Drive Originalへの戻り導線も持たせる。
 
-- Original Viewerだけ存在
-- 日本語Markdownだけ存在
-- HTML未生成
-- HTML未Deploy
-- QA未完了
-- Original link未確認
-- Registry / Portal不一致
-
-Portal primary action:
-
-```text
-English + deployed Japanese presentation
-→ Primary: 日本語版を読む
-→ Secondary: Originalを見る
-```
-
-未完成Englishは`PENDING_JAPANESE_PRESENTATION`として明示し、完成済みと表示しない。
-
-## No silent fallback
-
-Required stepが実行不能な場合はFallbackで完了扱いにせず、Blocked / Pendingを保持する。
-
-- Original取得不能 → `BLOCKED_ORIGINAL_UNREADABLE`
-- Language未確認 → `LANGUAGE_UNVERIFIED`
-- English rebuild未完了 → `PENDING_JAPANESE_PRESENTATION`
-- Deploy未確認 → `PENDING_DEPLOY`
+未完成Englishは `PENDING_JAPANESE_PRESENTATION`、Deploy未確認は `PENDING_DEPLOY` とする。
 
 ## Derived artifact boundary
 
 ```text
-Original Binary          = factual Source of Truth
-Catalog / Registry       = identity / routing
+Google Drive Original    = factual Source of Truth
+GitHub Catalog/Registry  = identity / routing
 Evidence                 = QA / traceability
-Japanese Portal HTML     = Human presentation
+Portal HTML              = Human presentation
 Markdown                 = build intermediate / legacy derived
 Generated Skill          = compressed derived aid
+GitHub Original mirror   = legacy copy only
 ```
 
-Derived ArtifactはOriginalの代替Evidenceへ昇格しない。
-
-## Mutation rule
-
-Canonical StorageやRoutingの変更は、Tool制約・CI失敗・Connector不足を理由に自動実施しない。
-
-Architecture変更が必要に見える場合でも、既存Invariantを維持したままBlocked原因として記録する。
+Derived ArtifactやGitHub mirrorはOriginalの代替Evidenceへ昇格しない。
 
 ## Required consumers
-
-Document運用に関係する以下SkillはこのSkillを前提とする。
 
 - `register-document`
 - `document-language-routing`
@@ -186,8 +126,8 @@ Document運用に関係する以下SkillはこのSkillを前提とする。
 
 ## Acceptance
 
-- Canonical Originalが `sources/Original/` に一意に定義されている
-- Git LFS pointerとOriginal binaryが区別されている
+- Canonical OriginalがGoogle Drive `/Sources` に一意に定義されている
+- GitHub `sources/Original/` はLegacy mirrorでありCanonicalではない
 - Tool制約でStorage policyが変わらない
 - Language未確認時に推測Routingしない
 - Englishは日本語HTML DeployまでDONEにならない
