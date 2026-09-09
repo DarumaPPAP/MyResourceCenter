@@ -24,6 +24,7 @@ from .contracts import (
     new_trace_id,
 )
 from .index import KnowledgeIndexAdapter
+from .observability import KnowledgeMetrics
 
 
 def _hash_query(query: str) -> str:
@@ -71,9 +72,16 @@ class KnowledgeAuditLogger:
 class KnowledgeService:
     """Thin application boundary over a backend-agnostic index adapter."""
 
-    def __init__(self, index: KnowledgeIndexAdapter, *, audit_logger: KnowledgeAuditLogger | None = None) -> None:
+    def __init__(
+        self,
+        index: KnowledgeIndexAdapter,
+        *,
+        audit_logger: KnowledgeAuditLogger | None = None,
+        metrics: KnowledgeMetrics | None = None,
+    ) -> None:
         self.index = index
         self.audit = audit_logger or KnowledgeAuditLogger()
+        self.metrics = metrics or KnowledgeMetrics()
 
     def _is_allowed(self, chunk: dict[str, Any], identity: KnowledgeIdentity) -> bool:
         allow_subjects = tuple(chunk.get("allow_subjects") or ())
@@ -150,7 +158,7 @@ class KnowledgeService:
         query_id = new_query_id()
         trace_id = request.correlation_id or new_trace_id()
         started = time.perf_counter()
-        index_health = self.index.health()
+        index_health = self.index.health(request.retrieval_profile)
         state_status, state_error = self._state_status(str(index_health["state"]))
         candidates: list[dict[str, Any]] = []
         filtered_count = 0
@@ -214,7 +222,7 @@ class KnowledgeService:
 
         latency_ms = max(0, int((time.perf_counter() - started) * 1000))
         diagnostics = KnowledgeDiagnostics(
-            backend="lexical",
+            backend=str(index_health.get("backend") or "lexical"),
             latency_ms=latency_ms,
             candidate_count=len(candidates),
             returned_count=len(results),
@@ -229,6 +237,11 @@ class KnowledgeService:
             results=results,
             diagnostics=diagnostics,
             error=error_payload(error) if error else None,
+        )
+        self.metrics.record_retrieval(
+            status=response.status,
+            backend=diagnostics.backend,
+            latency_ms=diagnostics.latency_ms,
         )
         self.audit.record(
             identity=identity,
@@ -260,4 +273,6 @@ class KnowledgeService:
         return document
 
     def index_status(self) -> dict[str, Any]:
-        return self.index.health()
+        status = self.index.health()
+        status["metrics"] = self.metrics.snapshot()
+        return status

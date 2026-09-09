@@ -1,0 +1,100 @@
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from knowledge_service.ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine
+
+
+def run_tool(name: str, runtime_dir: Path, *extra: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "tools" / name),
+            "--runtime-dir",
+            str(runtime_dir),
+            *extra,
+        ],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run sync, index build, validation, and promotion atomically")
+    parser.add_argument("--environment", default="production")
+    parser.add_argument("--mode", choices=("full", "incremental"), default="incremental")
+    parser.add_argument("--folder-id", default=os.environ.get("GOOGLE_DRIVE_SOURCE_FOLDER_ID", ""))
+    parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/production")))
+    parser.add_argument("--profile", choices=("lexical_baseline_v1", "hybrid_v1"), default="hybrid_v1")
+    args = parser.parse_args()
+    token = os.environ.get("GOOGLE_DRIVE_ACCESS_TOKEN", "")
+    if not token:
+        raise SystemExit("GOOGLE_DRIVE_ACCESS_TOKEN is required")
+    if not args.folder_id:
+        raise SystemExit("GOOGLE_DRIVE_SOURCE_FOLDER_ID or --folder-id is required")
+
+    sync_result = KnowledgeSyncEngine(
+        GoogleDriveRestClient(token),
+        source_folder_id=args.folder_id,
+        store=JsonRuntimeStore(args.runtime_dir),
+    ).sync(mode=args.mode)
+    output: dict[str, object] = {"sync": sync_result.__dict__}
+    if sync_result.status != "READY":
+        output["status"] = "not_promoted"
+        print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+        return 1
+
+    built = run_tool("build_knowledge_index.py", args.runtime_dir, "--environment", args.environment, "--profile", args.profile)
+    if built.returncode != 0:
+        output.update({"status": "build_failed", "build_stderr": built.stderr[-2000:]})
+        print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+        return 1
+    build_payload = json.loads(built.stdout)
+    revision = str(build_payload["selected_index_revision"])
+    output["build"] = build_payload
+
+    validated = run_tool(
+        "validate_knowledge_revision.py",
+        args.runtime_dir,
+        "--environment",
+        args.environment,
+        "--revision",
+        revision,
+    )
+    if validated.returncode != 0:
+        output.update({"status": "validation_failed", "validation_stdout": validated.stdout[-2000:], "validation_stderr": validated.stderr[-2000:]})
+        print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+        return 1
+    output["validation"] = json.loads(validated.stdout)
+
+    promoted = run_tool(
+        "promote_knowledge_revision.py",
+        args.runtime_dir,
+        "--environment",
+        args.environment,
+        "--revision",
+        revision,
+    )
+    if promoted.returncode != 0:
+        output.update({"status": "promotion_failed", "promotion_stderr": promoted.stderr[-2000:]})
+        print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+        return 1
+    output["promotion"] = json.loads(promoted.stdout)
+    output["status"] = "promoted"
+    print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

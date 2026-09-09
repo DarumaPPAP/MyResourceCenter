@@ -20,7 +20,27 @@ The service exposes no rebuild, publish, rollback, or source-sync endpoint. Thos
 
 Every successful result contains `document_id`, `chunk_id`, `source_revision`, `source_units`, `citation`, and `provenance`. A result that cannot be traced to `sources/evidence/` is rejected with `PROVENANCE_INCOMPLETE`.
 
-The current adapter is a deterministic lexical baseline. Dense/Hybrid implementations may be added behind `KnowledgeIndexAdapter`; Qdrant payloads and embedding dimensions are not part of the API.
+The service supports the deterministic lexical_baseline_v1 profile and a provider-backed hybrid_v1 profile. The default local provider is a reproducible hash embedding for tests; production deployments configure an OpenAI-compatible embedding endpoint through secrets. Dense payloads and embedding dimensions remain behind KnowledgeIndexAdapter and are not part of the client contract.
+
+## Operational source sync and index promotion
+
+The source worker keeps only derived normalized records in the runtime directory. Google Drive Original files are fetched in memory and remain the Source of Truth.
+
+~~~bash
+python tools/run_knowledge_sync.py --environment staging --mode full
+python tools/run_knowledge_sync.py --environment staging --mode incremental
+python tools/run_knowledge_pipeline.py --environment staging --mode incremental --profile hybrid_v1
+python tools/build_knowledge_index.py --environment staging --profile hybrid_v1
+python tools/validate_knowledge_revision.py --environment staging --revision <revision>
+python tools/promote_knowledge_revision.py --environment staging --revision <revision>
+python tools/rollback_knowledge_revision.py --environment staging --to <known-good-revision> --reason <incident-id>
+~~~
+
+The control-plane commands write to KNOWLEDGE_RUNTIME_DIR or the --runtime-dir argument. They are not exposed through HTTP or MCP.
+
+## Local container
+
+deploy/knowledge-service/docker-compose.yml provides a local/staging shape with a read-only service and a scheduled sync worker. Production must replace the .env values with managed secrets and provide a token refresh mechanism for Google Drive.
 
 ## MCP adapter
 

@@ -10,6 +10,7 @@ from urllib.parse import unquote, urlparse
 
 from .contracts import KnowledgeAuthorizationError, KnowledgeContractError, KnowledgeIdentity, KnowledgeSearchRequest
 from .mcp import KnowledgeMcpAdapter
+from .rate_limit import KnowledgeRateLimiter
 from .service import KnowledgeService
 
 
@@ -40,10 +41,17 @@ class KnowledgeHTTPServer(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
 
-    def __init__(self, address: tuple[str, int], service: KnowledgeService, authenticator: KnowledgeAuthenticator):
+    def __init__(
+        self,
+        address: tuple[str, int],
+        service: KnowledgeService,
+        authenticator: KnowledgeAuthenticator,
+        rate_limiter: KnowledgeRateLimiter | None = None,
+    ):
         self.knowledge_service = service
         self.knowledge_authenticator = authenticator
         self.knowledge_mcp = KnowledgeMcpAdapter(service)
+        self.knowledge_rate_limiter = rate_limiter
         super().__init__(address, KnowledgeRequestHandler)
 
 
@@ -84,6 +92,8 @@ class KnowledgeRequestHandler(BaseHTTPRequestHandler):
             return HTTPStatus.UNAUTHORIZED
         if error.code == "FORBIDDEN_SCOPE":
             return HTTPStatus.FORBIDDEN
+        if error.code == "RATE_LIMITED":
+            return HTTPStatus.TOO_MANY_REQUESTS
         if error.code == "DOCUMENT_NOT_FOUND":
             return HTTPStatus.NOT_FOUND
         if error.code in {"BACKEND_TIMEOUT", "BACKEND_PARTIAL_FAILURE", "INDEX_UNAVAILABLE", "ORIGINAL_UNREADABLE"}:
@@ -113,6 +123,9 @@ class KnowledgeRequestHandler(BaseHTTPRequestHandler):
     def do_POST(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
         try:
+            limiter = self.server.knowledge_rate_limiter
+            if limiter and not limiter.allow(self.client_address[0]):
+                raise KnowledgeContractError("RATE_LIMITED", "request rate limit exceeded")
             payload = self._read_json()
             if path == "/v1/knowledge/search":
                 identity = self.server.knowledge_authenticator.resolve(self.headers)
@@ -150,5 +163,6 @@ def create_server(
     authenticator: KnowledgeAuthenticator,
     host: str = "127.0.0.1",
     port: int = 8080,
+    rate_limiter: KnowledgeRateLimiter | None = None,
 ) -> KnowledgeHTTPServer:
-    return KnowledgeHTTPServer((host, port), service, authenticator)
+    return KnowledgeHTTPServer((host, port), service, authenticator, rate_limiter)

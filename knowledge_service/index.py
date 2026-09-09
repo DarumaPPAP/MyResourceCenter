@@ -11,6 +11,10 @@ from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from .contracts import KnowledgeContractError, KnowledgeScope, KnowledgeSearchRequest
+from .dense import InMemoryDenseIndex
+from .embeddings import DeterministicEmbeddingProvider, EmbeddingProvider
+from .hybrid import reciprocal_rank_fusion
+from .ingestion import load_runtime_chunks
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -24,7 +28,7 @@ from knowledge_index import CATALOG, load_json  # noqa: E402
 
 
 TOKEN_RE = re.compile(r"[A-Za-z0-9_+#.-]+|[\u3040-\u30ff\u3400-\u9fff]+")
-SUPPORTED_PROFILES = frozenset({"agent_grounding_v1", "lexical_baseline_v1"})
+SUPPORTED_PROFILES = frozenset({"agent_grounding_v1", "lexical_baseline_v1", "hybrid_v1"})
 INDEX_STATES = frozenset({"READY", "STALE", "REBUILDING", "UNAVAILABLE", "BLOCKED_ORIGINAL_UNREADABLE", "VALIDATION_FAILED"})
 _STOPWORDS = frozenset(
     {
@@ -100,11 +104,14 @@ class KnowledgeIndexAdapter:
         search_index: dict[str, Any] | None = None,
         access_policy_path: Path | None = None,
         state_path: Path | None = None,
+        embedding_provider: EmbeddingProvider | None = None,
+        runtime_state_dir: Path | None = None,
     ) -> None:
         self.root = root.resolve()
         self.catalog = self.root / "catalog"
         self.access_policy_path = access_policy_path or self.catalog / "knowledge-access.json"
         self.state_path = state_path or self.catalog / "knowledge-index-state.json"
+        self.runtime_state_dir = runtime_state_dir.resolve() if runtime_state_dir else None
         self._evidence_input = evidence_index
         self._search_input = search_index
         self._chunks: list[dict[str, Any]] = []
@@ -112,7 +119,11 @@ class KnowledgeIndexAdapter:
         self._policy: dict[str, Any] = {}
         self._source_snapshots: list[dict[str, Any]] = []
         self._evidence_revisions: list[dict[str, str]] = []
+        self.embedding_provider = embedding_provider or DeterministicEmbeddingProvider()
+        self.dense_index = InMemoryDenseIndex()
+        self.hybrid_index_revision = ""
         self.index_revision = ""
+        self.active_profile = "lexical_baseline_v1"
         self.state = "UNAVAILABLE"
         self.source_sync_state = "unknown"
         self._build()
@@ -123,6 +134,11 @@ class KnowledgeIndexAdapter:
         self._policy = _load_json_if_exists(self.access_policy_path, {})
         if not isinstance(self._policy, dict):
             raise ValueError("knowledge access policy must be an object")
+        if self.runtime_state_dir:
+            runtime_chunks = load_runtime_chunks(self.runtime_state_dir)
+            if runtime_chunks:
+                self._build_from_runtime(runtime_chunks)
+                return
 
         originals = _load_json_if_exists(self.catalog / "originals.json", [])
         original_by_drive = {
@@ -230,9 +246,17 @@ class KnowledgeIndexAdapter:
                         refs.append(document_chunks[neighbor_index]["chunk_id"])
                 chunk["relation_refs"] = tuple(refs)
 
+        self._finalize_index(source_snapshots, evidence_revisions)
+
+    def _finalize_index(
+        self,
+        source_snapshots: list[dict[str, Any]],
+        evidence_revisions: list[dict[str, str]],
+    ) -> None:
         self._chunks.sort(key=lambda item: (item["document_id"], item["source_units"], item["chunk_id"]))
         self._source_snapshots = source_snapshots
         self._evidence_revisions = evidence_revisions
+        self.dense_index.build(self._chunks, self.embedding_provider)
         self.index_revision = "idx-" + hashlib.sha256(
             _canonical(
                 {
@@ -253,9 +277,111 @@ class KnowledgeIndexAdapter:
                 }
             ).encode("utf-8")
         ).hexdigest()[:16].upper()
+        self.hybrid_index_revision = "idx-" + hashlib.sha256(
+            _canonical(
+                {
+                    "lexical_index_revision": self.index_revision,
+                    "embedding_model": self.embedding_provider.model_version,
+                    "embedding_dimensions": self.dense_index.dimensions or self.embedding_provider.dimensions,
+                    "search_backend": "hybrid",
+                }
+            ).encode("utf-8")
+        ).hexdigest()[:16].upper()
         self.state, self.source_sync_state = self._load_index_state()
         if not self._chunks and self.state == "READY":
             self.state = "UNAVAILABLE"
+
+    def _build_from_runtime(self, runtime_chunks: list[dict[str, Any]]) -> None:
+        """Build the same contract projection from a successful sync run."""
+
+        by_document: dict[str, list[dict[str, Any]]] = {}
+        for raw in runtime_chunks:
+            document_id = str(raw.get("document_id") or "")
+            if not document_id or not raw.get("chunk_id") or not raw.get("content"):
+                continue
+            by_document.setdefault(document_id, []).append(raw)
+
+        source_snapshots: list[dict[str, Any]] = []
+        evidence_revisions: list[dict[str, str]] = []
+        for document_id in sorted(by_document):
+            first = by_document[document_id][0]
+            policy = self._policy_for_document(document_id)
+            source_revision = str(first.get("source_revision") or "")
+            document_chunks = by_document[document_id]
+            evidence_revision = _sha256(
+                {
+                    "document_id": document_id,
+                    "source_revision": source_revision,
+                    "chunks": [
+                        {
+                            "chunk_id": item.get("chunk_id"),
+                            "content": item.get("content"),
+                            "source_units": item.get("source_units"),
+                        }
+                        for item in document_chunks
+                    ],
+                }
+            )
+            source_snapshots.append({"document_id": document_id, "source_revision": source_revision})
+            evidence_revisions.append({"document_id": document_id, "evidence_revision": evidence_revision})
+            self._documents[document_id] = {
+                "document_id": document_id,
+                "title": str(first.get("title") or document_id),
+                "source_uri": str(first.get("source_uri") or ""),
+                "drive_file_id": str(first.get("drive_file_id") or ""),
+                "source_revision": source_revision,
+                "evidence_revision": evidence_revision,
+                "workspace_path": str(first.get("workspace_path") or ""),
+                "source_type": str(first.get("source_type") or ""),
+                "visibility": policy["visibility"],
+                "allow_subjects": policy["allow_subjects"],
+                "allow_scopes": policy["allow_scopes"],
+                "projects": policy["projects"],
+            }
+
+        chunks_by_document: dict[str, list[dict[str, Any]]] = {}
+        for raw in runtime_chunks:
+            document_id = str(raw.get("document_id") or "")
+            document = self._documents.get(document_id)
+            if document is None:
+                continue
+            source_units = tuple(str(value) for value in raw.get("source_units") or () if value)
+            chunk = {
+                "chunk_id": str(raw.get("chunk_id") or ""),
+                "document_id": document_id,
+                "title": document["title"],
+                "content": str(raw.get("content") or "").strip(),
+                "heading": str(raw.get("heading") or "evidence"),
+                "source_uri": document["source_uri"],
+                "drive_file_id": document["drive_file_id"],
+                "source_revision": document["source_revision"],
+                "source_units": source_units,
+                "domains": tuple(str(item) for item in raw.get("domains") or () if item),
+                "topics": tuple(str(item) for item in raw.get("topics") or () if item),
+                "tags": tuple(str(item) for item in raw.get("tags") or () if item),
+                "projects": tuple(document["projects"]),
+                "visibility": document["visibility"],
+                "allow_subjects": tuple(document["allow_subjects"]),
+                "allow_scopes": tuple(document["allow_scopes"]),
+                "workspace_path": document["workspace_path"],
+                "evidence_id": str(raw.get("evidence_id") or ""),
+                "relation_refs": (),
+                "source_type": document["source_type"],
+            }
+            if not chunk["chunk_id"] or not chunk["content"] or not chunk["evidence_id"] or not chunk["source_units"]:
+                chunk["provenance_incomplete"] = True
+            self._chunks.append(chunk)
+            chunks_by_document.setdefault(document_id, []).append(chunk)
+
+        for document_chunks in chunks_by_document.values():
+            document_chunks.sort(key=lambda item: (item["source_units"], item["chunk_id"]))
+            for index, chunk in enumerate(document_chunks):
+                refs = []
+                for neighbor_index in (index - 1, index + 1):
+                    if 0 <= neighbor_index < len(document_chunks):
+                        refs.append(document_chunks[neighbor_index]["chunk_id"])
+                chunk["relation_refs"] = tuple(refs)
+        self._finalize_index(source_snapshots, evidence_revisions)
 
     def _load_document_state(self, document: Mapping[str, Any]) -> dict[str, Any]:
         workspace = str(document.get("workspacePath") or "")
@@ -285,7 +411,9 @@ class KnowledgeIndexAdapter:
         if state not in INDEX_STATES:
             raise ValueError(f"invalid knowledge index status: {state}")
         current_revision = data.get("current_index_revision")
-        if current_revision and current_revision != self.index_revision and state == "READY":
+        self.active_profile = str(data.get("active_profile") or "lexical_baseline_v1")
+        valid_revisions = {self.index_revision, self.hybrid_index_revision}
+        if current_revision and current_revision not in valid_revisions and state == "READY":
             return "STALE", "revision_mismatch"
         return state, str(data.get("source_sync_state", "unknown"))
 
@@ -297,15 +425,25 @@ class KnowledgeIndexAdapter:
     def document_count(self) -> int:
         return len(self._documents)
 
-    def health(self) -> dict[str, Any]:
+    def health(self, profile: str | None = None) -> dict[str, Any]:
+        selected_profile = profile or self.active_profile
+        is_hybrid = selected_profile == "hybrid_v1"
         return {
-            "ready": self.state in {"READY", "STALE", "REBUILDING"} and bool(self._chunks),
-            "index_revision": self.index_revision or None,
+            "ready": (
+                self.state in {"READY", "STALE", "REBUILDING"}
+                and bool(self._chunks)
+                and (not is_hybrid or self.dense_index.ready)
+            ),
+            "index_revision": (self.hybrid_index_revision if is_hybrid else self.index_revision) or None,
             "state": self.state,
             "source_sync_state": self.source_sync_state,
-            "backend": "lexical",
+            "backend": "hybrid" if is_hybrid else "lexical",
+            "active_profile": selected_profile,
             "document_count": self.document_count,
             "chunk_count": self.chunk_count,
+            "embedding_model": self.embedding_provider.model_version if is_hybrid else None,
+            "embedding_dimensions": self.dense_index.dimensions if is_hybrid else None,
+            "dense": self.dense_index.health() if is_hybrid else None,
         }
 
     def revision_record(self) -> dict[str, Any]:
@@ -322,6 +460,10 @@ class KnowledgeIndexAdapter:
             "chunking_config": chunking_config,
             "embedding_model": None,
             "search_backend": "lexical",
+            "hybrid_index_revision": self.hybrid_index_revision,
+            "hybrid_embedding_model": self.embedding_provider.model_version,
+            "hybrid_embedding_dimensions": self.dense_index.dimensions,
+            "hybrid_backend": "in-memory-dense",
             "validation_status": "passed" if self._chunks else "failed",
             "chunk_count": self.chunk_count,
             "document_count": self.document_count,
@@ -412,20 +554,36 @@ class KnowledgeIndexAdapter:
     def search_candidates(self, request: KnowledgeSearchRequest) -> list[dict[str, Any]]:
         if request.retrieval_profile not in SUPPORTED_PROFILES:
             raise KnowledgeContractError("INVALID_QUERY", "retrieval_profile is not supported")
-        candidates = []
+        eligible: list[dict[str, Any]] = []
+        lexical_candidates: list[dict[str, Any]] = []
         for chunk in self._chunks:
             if not self.matches_scope(chunk, request.scope):
                 continue
             if not self.matches_filters(chunk, request.filters):
                 continue
+            eligible.append(dict(chunk))
             score = self.score(chunk, request.query)
             if score <= 0:
                 continue
             candidate = dict(chunk)
             candidate["score"] = score
-            candidates.append(candidate)
-        candidates.sort(key=lambda item: (-float(item["score"]), item["document_id"], item["source_units"], item["chunk_id"]))
-        return candidates
+            lexical_candidates.append(candidate)
+        lexical_candidates.sort(
+            key=lambda item: (-float(item["score"]), item["document_id"], item["source_units"], item["chunk_id"])
+        )
+        if request.retrieval_profile != "hybrid_v1":
+            return lexical_candidates
+        dense_candidates = self.dense_index.search(
+            request.query,
+            eligible,
+            self.embedding_provider,
+            max(request.top_k * 4, 20),
+        )
+        return reciprocal_rank_fusion(
+            lexical_candidates,
+            dense_candidates,
+            top_k=max(request.top_k * 4, 20),
+        )
 
     @staticmethod
     def _citation(chunk: Mapping[str, Any]) -> dict[str, str]:

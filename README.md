@@ -54,7 +54,7 @@ python tools/validate_evidence_index.py
 python tools/validate_search_index.py
 ```
 
-The read-only Knowledge/RAG service is the external retrieval boundary. It returns lexical-baseline evidence with citations, `source_revision`, `index_revision`, and server-side ACL trimming; it never generates the final answer. See [`docs/knowledge-retrieval-service-v1.md`](docs/knowledge-retrieval-service-v1.md).
+The read-only Knowledge/RAG service is the external retrieval boundary. It returns lexical or hybrid evidence with citations, source_revision, index_revision, and server-side ACL trimming. Final grounded answer generation remains in UnityAgent. See docs/knowledge-retrieval-service-v1.md.
 
 `catalog/legacy-document-metadata.json` は過去のタグ/図版metadataを保持する移行用データであり、本文Sourceではありません。
 

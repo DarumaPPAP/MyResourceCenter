@@ -1,0 +1,617 @@
+from __future__ import annotations
+
+"""Google Drive source synchronization and derived knowledge records.
+
+The synchronizer stores only normalized, derived records in its runtime state
+directory. Original binaries remain in Google Drive and are fetched in memory
+for each processing run.
+"""
+
+import hashlib
+import html
+import io
+import json
+import os
+import re
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import uuid
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Mapping, Protocol, Sequence
+
+
+class SourceSyncError(RuntimeError):
+    """Safe, operator-facing source synchronization error."""
+
+
+class UnsupportedSourceError(SourceSyncError):
+    pass
+
+
+def _canonical(value: Any) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def _digest(*values: Any) -> str:
+    return hashlib.sha256(_canonical(values).encode("utf-8")).hexdigest()
+
+
+def _stable_id(prefix: str, *values: Any) -> str:
+    return f"{prefix}-{_digest(*values)[:12].upper()}"
+
+
+def _clean_text(value: str) -> str:
+    value = html.unescape(value).replace("\r\n", "\n").replace("\r", "\n")
+    value = re.sub(r"[ \t]+\n", "\n", value)
+    value = re.sub(r"\n{3,}", "\n\n", value)
+    return value.strip()
+
+
+@dataclass(frozen=True)
+class DriveFile:
+    file_id: str
+    name: str
+    mime_type: str
+    modified_time: str
+    version: str | None = None
+    md5_checksum: str | None = None
+    web_view_link: str | None = None
+    trashed: bool = False
+    permissions: tuple[Mapping[str, Any], ...] = ()
+
+    @classmethod
+    def from_payload(cls, payload: Mapping[str, Any]) -> "DriveFile":
+        file_id = str(payload.get("id") or "").strip()
+        name = str(payload.get("name") or file_id).strip()
+        mime_type = str(payload.get("mimeType") or "application/octet-stream").strip()
+        if not file_id:
+            raise SourceSyncError("Drive file did not include an id")
+        raw_permissions = payload.get("permissions") or ()
+        permissions = tuple(item for item in raw_permissions if isinstance(item, Mapping))
+        return cls(
+            file_id=file_id,
+            name=name,
+            mime_type=mime_type,
+            modified_time=str(payload.get("modifiedTime") or ""),
+            version=str(payload["version"]) if payload.get("version") is not None else None,
+            md5_checksum=str(payload["md5Checksum"]) if payload.get("md5Checksum") else None,
+            web_view_link=str(payload["webViewLink"]) if payload.get("webViewLink") else None,
+            trashed=bool(payload.get("trashed", False)),
+            permissions=permissions,
+        )
+
+    @property
+    def source_revision(self) -> str:
+        return "drive:" + _digest(
+            self.file_id,
+            self.version,
+            self.modified_time,
+            self.md5_checksum,
+        )[:24]
+
+    @property
+    def source_uri(self) -> str:
+        return self.web_view_link or f"https://drive.google.com/file/d/{self.file_id}/view"
+
+
+class DriveClient(Protocol):
+    def get_start_page_token(self) -> str:
+        ...
+
+    def list_files(self, folder_id: str, page_token: str | None = None) -> tuple[list[DriveFile], str | None]:
+        ...
+
+    def list_changes(self, page_token: str) -> tuple[list[DriveFile], str | None]:
+        ...
+
+    def download(self, file: DriveFile) -> bytes:
+        ...
+
+
+class GoogleDriveRestClient:
+    """Minimal Drive v3 client using a caller-provided short-lived token."""
+
+    API_ROOT = "https://www.googleapis.com/drive/v3"
+    GOOGLE_DOC_MIMES = frozenset(
+        {
+            "application/vnd.google-apps.document",
+            "application/vnd.google-apps.presentation",
+            "application/vnd.google-apps.spreadsheet",
+        }
+    )
+
+    def __init__(
+        self,
+        access_token: str,
+        *,
+        api_root: str | None = None,
+        timeout_seconds: float = 30.0,
+        max_retries: int = 2,
+    ) -> None:
+        if not access_token:
+            raise ValueError("Google Drive access token is required")
+        self.access_token = access_token
+        self.api_root = (api_root or self.API_ROOT).rstrip("/")
+        self.timeout_seconds = timeout_seconds
+        self.max_retries = max_retries
+
+    def _get_json(self, path: str, params: Mapping[str, Any]) -> Mapping[str, Any]:
+        query = urllib.parse.urlencode(
+            [(key, value) for key, value in params.items() if value is not None],
+            doseq=True,
+        )
+        request = urllib.request.Request(
+            f"{self.api_root}/{path.lstrip('/')}?{query}",
+            headers={
+                "Authorization": f"Bearer {self.access_token}",
+                "Accept": "application/json",
+            },
+            method="GET",
+        )
+        last_error: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                    payload = json.loads(response.read().decode("utf-8"))
+                if not isinstance(payload, Mapping):
+                    raise SourceSyncError("Google Drive returned a non-object response")
+                return payload
+            except SourceSyncError:
+                raise
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError, ValueError) as error:
+                last_error = error
+                if attempt >= self.max_retries:
+                    break
+        raise SourceSyncError("Google Drive request failed") from last_error
+
+    def list_files(self, folder_id: str, page_token: str | None = None) -> tuple[list[DriveFile], str | None]:
+        query = f"'{folder_id}' in parents and trashed = false"
+        payload = self._get_json(
+            "files",
+            {
+                "q": query,
+                "pageToken": page_token,
+                "pageSize": 1000,
+                "orderBy": "modifiedTime",
+                "includeItemsFromAllDrives": "true",
+                "supportsAllDrives": "true",
+                "fields": "nextPageToken,files(id,name,mimeType,modifiedTime,version,md5Checksum,webViewLink,trashed,permissions(id,type,emailAddress,role,domain))",
+            },
+        )
+        files = [DriveFile.from_payload(item) for item in payload.get("files", []) if isinstance(item, Mapping)]
+        return files, str(payload["nextPageToken"]) if payload.get("nextPageToken") else None
+
+    def get_start_page_token(self) -> str:
+        payload = self._get_json(
+            "changes/startPageToken",
+            {"supportsAllDrives": "true"},
+        )
+        token = payload.get("startPageToken")
+        if not token:
+            raise SourceSyncError("Google Drive did not return a start page token")
+        return str(token)
+
+    def list_changes(self, page_token: str) -> tuple[list[DriveFile], str | None]:
+        payload = self._get_json(
+            "changes",
+            {
+                "pageToken": page_token,
+                "pageSize": 1000,
+                "includeRemoved": "true",
+                "supportsAllDrives": "true",
+                "includeItemsFromAllDrives": "true",
+                "fields": "nextPageToken,newStartPageToken,changes(fileId,removed,file(id,name,mimeType,modifiedTime,version,md5Checksum,webViewLink,trashed,permissions(id,type,emailAddress,role,domain)))",
+            },
+        )
+        files: list[DriveFile] = []
+        for item in payload.get("changes", []):
+            if not isinstance(item, Mapping):
+                continue
+            file_payload = item.get("file")
+            if isinstance(file_payload, Mapping):
+                files.append(DriveFile.from_payload(file_payload))
+            elif item.get("removed") and item.get("fileId"):
+                files.append(
+                    DriveFile(
+                        file_id=str(item["fileId"]),
+                        name=str(item["fileId"]),
+                        mime_type="application/octet-stream",
+                        modified_time="",
+                        trashed=True,
+                    )
+                )
+        next_token = payload.get("nextPageToken") or payload.get("newStartPageToken")
+        return files, str(next_token) if next_token else None
+
+    def download(self, file: DriveFile) -> bytes:
+        if file.mime_type in self.GOOGLE_DOC_MIMES:
+            export_type = "text/plain"
+            path = f"files/{urllib.parse.quote(file.file_id, safe='')}/export"
+            params = {"mimeType": export_type}
+        else:
+            path = f"files/{urllib.parse.quote(file.file_id, safe='')}"
+            params = {"alt": "media", "supportsAllDrives": "true"}
+        query = urllib.parse.urlencode(params)
+        request = urllib.request.Request(
+            f"{self.api_root}/{path}?{query}",
+            headers={"Authorization": f"Bearer {self.access_token}"},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                return response.read()
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as error:
+            raise SourceSyncError("Google Drive file download failed") from error
+
+
+@dataclass(frozen=True)
+class NormalizedSourceUnit:
+    source_unit_id: str
+    unit_type: str
+    ordinal: int
+    heading_path: tuple[str, ...]
+    text: str
+    source_locator: str
+    extraction_quality: str = "high"
+
+
+@dataclass(frozen=True)
+class DerivedChunk:
+    chunk_id: str
+    document_id: str
+    title: str
+    content: str
+    heading: str
+    source_units: tuple[str, ...]
+    source_uri: str
+    drive_file_id: str
+    source_revision: str
+    workspace_path: str
+    evidence_id: str
+    domains: tuple[str, ...] = ()
+    topics: tuple[str, ...] = ()
+    tags: tuple[str, ...] = ()
+    visibility: str = "project"
+    allow_subjects: tuple[str, ...] = ()
+    allow_scopes: tuple[str, ...] = ("knowledge:read",)
+    projects: tuple[str, ...] = ("*",)
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "chunk_id": self.chunk_id,
+            "document_id": self.document_id,
+            "title": self.title,
+            "content": self.content,
+            "heading": self.heading,
+            "source_units": list(self.source_units),
+            "source_uri": self.source_uri,
+            "drive_file_id": self.drive_file_id,
+            "source_revision": self.source_revision,
+            "workspace_path": self.workspace_path,
+            "evidence_id": self.evidence_id,
+            "domains": list(self.domains),
+            "topics": list(self.topics),
+            "tags": list(self.tags),
+            "visibility": self.visibility,
+            "allow_subjects": list(self.allow_subjects),
+            "allow_scopes": list(self.allow_scopes),
+            "projects": list(self.projects),
+        }
+
+
+def parse_source_units(file: DriveFile, content: bytes) -> list[NormalizedSourceUnit]:
+    """Parse supported formats without persisting the Original binary."""
+
+    if file.mime_type == "application/pdf" or file.name.casefold().endswith(".pdf"):
+        try:
+            from pypdf import PdfReader
+        except ImportError as error:
+            raise UnsupportedSourceError("PDF parser dependency is unavailable") from error
+        units: list[NormalizedSourceUnit] = []
+        for ordinal, page in enumerate(PdfReader(io.BytesIO(content)).pages, start=1):
+            text = _clean_text(page.extract_text() or "")
+            if not text:
+                continue
+            units.append(
+                NormalizedSourceUnit(
+                    source_unit_id=_stable_id("UNIT", file.file_id, file.source_revision, "page", ordinal, text),
+                    unit_type="page",
+                    ordinal=ordinal,
+                    heading_path=(),
+                    text=text,
+                    source_locator=f"page:{ordinal}",
+                    extraction_quality="high",
+                )
+            )
+        if not units:
+            raise UnsupportedSourceError("PDF contained no extractable text")
+        return units
+
+    if file.mime_type == "application/vnd.openxmlformats-officedocument.presentationml.presentation" or file.name.casefold().endswith(".pptx"):
+        try:
+            from pptx import Presentation
+        except ImportError as error:
+            raise UnsupportedSourceError("PPTX parser dependency is unavailable") from error
+        units = []
+        presentation = Presentation(io.BytesIO(content))
+        for ordinal, slide in enumerate(presentation.slides, start=1):
+            text = _clean_text("\n".join(shape.text for shape in slide.shapes if hasattr(shape, "text")))
+            if not text:
+                continue
+            units.append(
+                NormalizedSourceUnit(
+                    source_unit_id=_stable_id("UNIT", file.file_id, file.source_revision, "slide", ordinal, text),
+                    unit_type="slide",
+                    ordinal=ordinal,
+                    heading_path=(),
+                    text=text,
+                    source_locator=f"slide:{ordinal}",
+                    extraction_quality="high",
+                )
+            )
+        if not units:
+            raise UnsupportedSourceError("PPTX contained no extractable text")
+        return units
+
+    if file.mime_type.startswith("text/") or file.name.casefold().endswith((".md", ".txt", ".html", ".json")) or file.mime_type in {
+        "application/vnd.google-apps.document",
+        "application/vnd.google-apps.presentation",
+        "application/vnd.google-apps.spreadsheet",
+    }:
+        text = _clean_text(content.decode("utf-8"))
+        if not text:
+            raise UnsupportedSourceError("source contained no text")
+        blocks = [block.strip() for block in re.split(r"\n\s*\n", text) if block.strip()]
+        units = []
+        offset = 0
+        heading_path: tuple[str, ...] = ()
+        for ordinal, block in enumerate(blocks, start=1):
+            heading_match = re.match(r"^(#{1,6})\s+(.+)$", block.splitlines()[0])
+            if heading_match:
+                heading_path = (heading_match.group(2).strip(),)
+            source_locator = f"block:{ordinal}"
+            units.append(
+                NormalizedSourceUnit(
+                    source_unit_id=_stable_id("UNIT", file.file_id, file.source_revision, "block", ordinal, block),
+                    unit_type="section",
+                    ordinal=ordinal,
+                    heading_path=heading_path,
+                    text=block,
+                    source_locator=source_locator,
+                    extraction_quality="high",
+                )
+            )
+            offset += len(block)
+        return units
+
+    raise UnsupportedSourceError(f"unsupported source format: {file.mime_type}")
+
+
+def chunk_source_units(
+    file: DriveFile,
+    units: Sequence[NormalizedSourceUnit],
+    *,
+    chunk_size_characters: int = 3200,
+    overlap_characters: int = 400,
+) -> list[DerivedChunk]:
+    if chunk_size_characters < 256:
+        raise ValueError("chunk_size_characters must be at least 256")
+    if overlap_characters < 0 or overlap_characters >= chunk_size_characters:
+        raise ValueError("overlap_characters must be smaller than chunk_size_characters")
+    document_id = _stable_id("DOC", file.file_id)
+    chunks: list[DerivedChunk] = []
+    for unit in units:
+        text = unit.text
+        start = 0
+        ordinal = 0
+        while start < len(text):
+            end = min(len(text), start + chunk_size_characters)
+            piece = text[start:end].strip()
+            if piece:
+                evidence_id = _stable_id("EVD", document_id, file.source_revision, unit.source_unit_id, ordinal, piece)
+                chunks.append(
+                    DerivedChunk(
+                        chunk_id=_stable_id("CHK", evidence_id),
+                        document_id=document_id,
+                        title=file.name,
+                        content=piece,
+                        heading=" / ".join(unit.heading_path) or unit.unit_type,
+                        source_units=(unit.source_locator,),
+                        source_uri=file.source_uri,
+                        drive_file_id=file.file_id,
+                        source_revision=file.source_revision,
+                        workspace_path=f"runtime/knowledge/{document_id}",
+                        evidence_id=evidence_id,
+                    )
+                )
+            if end >= len(text):
+                break
+            start = end - overlap_characters
+            ordinal += 1
+    return chunks
+
+
+class JsonRuntimeStore:
+    """Atomic JSON state store for derived runtime records."""
+
+    def __init__(self, directory: Path) -> None:
+        self.directory = directory
+        self.path = directory / "knowledge-runtime.json"
+
+    def load(self) -> dict[str, Any]:
+        if not self.path.exists():
+            return {"schema_version": 1, "files": {}, "change_cursor": None}
+        try:
+            value = json.loads(self.path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            raise SourceSyncError("runtime knowledge state is unreadable") from error
+        if not isinstance(value, dict) or not isinstance(value.get("files", {}), dict):
+            raise SourceSyncError("runtime knowledge state has an invalid shape")
+        return value
+
+    def save(self, value: Mapping[str, Any]) -> None:
+        self.directory.mkdir(parents=True, exist_ok=True)
+        fd, temporary_name = tempfile.mkstemp(prefix=".knowledge-runtime-", suffix=".json", dir=self.directory)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as stream:
+                json.dump(value, stream, ensure_ascii=False, sort_keys=True, indent=2)
+                stream.write("\n")
+                stream.flush()
+                os.fsync(stream.fileno())
+            os.replace(temporary_name, self.path)
+        finally:
+            if os.path.exists(temporary_name):
+                os.unlink(temporary_name)
+
+
+@dataclass(frozen=True)
+class SyncRunResult:
+    run_id: str
+    mode: str
+    source_revision: str
+    changed_count: int
+    unchanged_count: int
+    deleted_count: int
+    failed_count: int
+    blocked_count: int
+    status: str
+
+
+class KnowledgeSyncEngine:
+    def __init__(
+        self,
+        client: DriveClient,
+        *,
+        source_folder_id: str,
+        store: JsonRuntimeStore,
+        chunk_size_characters: int = 3200,
+        overlap_characters: int = 400,
+    ) -> None:
+        if not source_folder_id:
+            raise ValueError("source_folder_id is required")
+        self.client = client
+        self.source_folder_id = source_folder_id
+        self.store = store
+        self.chunk_size_characters = chunk_size_characters
+        self.overlap_characters = overlap_characters
+
+    def _discover(self, state: Mapping[str, Any], mode: str) -> tuple[list[DriveFile], str | None]:
+        if mode == "incremental" and state.get("change_cursor"):
+            return self.client.list_changes(str(state["change_cursor"]))
+        initial_cursor = None
+        if hasattr(self.client, "get_start_page_token"):
+            initial_cursor = self.client.get_start_page_token()
+        files: list[DriveFile] = []
+        page_token: str | None = None
+        while True:
+            page, page_token = self.client.list_files(self.source_folder_id, page_token)
+            files.extend(page)
+            if not page_token:
+                break
+        return files, initial_cursor or state.get("change_cursor")
+
+    def sync(self, *, mode: str = "incremental") -> SyncRunResult:
+        if mode not in {"full", "incremental"}:
+            raise ValueError("mode must be full or incremental")
+        state = self.store.load()
+        files, next_cursor = self._discover(state, mode)
+        runtime_files = dict(state.get("files") or {})
+        run_id = f"sync-{uuid.uuid4().hex}"
+        changed = unchanged = deleted = failed = blocked = 0
+
+        for file in files:
+            previous = runtime_files.get(file.file_id)
+            if file.trashed:
+                if file.file_id in runtime_files:
+                    del runtime_files[file.file_id]
+                    deleted += 1
+                continue
+            if previous and previous.get("source_revision") == file.source_revision and previous.get("status") == "READY":
+                unchanged += 1
+                continue
+            try:
+                raw_content = self.client.download(file)
+                units = parse_source_units(file, raw_content)
+                chunks = chunk_source_units(
+                    file,
+                    units,
+                    chunk_size_characters=self.chunk_size_characters,
+                    overlap_characters=self.overlap_characters,
+                )
+                if not chunks:
+                    raise UnsupportedSourceError("source produced no chunks")
+                runtime_files[file.file_id] = {
+                    "status": "READY",
+                    "file_id": file.file_id,
+                    "name": file.name,
+                    "mime_type": file.mime_type,
+                    "source_revision": file.source_revision,
+                    "source_uri": file.source_uri,
+                    "modified_time": file.modified_time,
+                    "document_id": chunks[0].document_id,
+                    "chunks": [chunk.to_dict() for chunk in chunks],
+                    "updated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+                }
+                changed += 1
+            except UnsupportedSourceError as error:
+                blocked += 1
+                if previous:
+                    previous = dict(previous)
+                    previous["status"] = "BLOCKED_ORIGINAL_UNREADABLE"
+                    previous["last_error_code"] = "ORIGINAL_UNREADABLE"
+                    previous["last_error_message_safe"] = str(error)
+                    runtime_files[file.file_id] = previous
+            except (SourceSyncError, OSError, UnicodeError) as error:
+                failed += 1
+                if previous:
+                    previous = dict(previous)
+                    previous["status"] = "FETCH_FAILED"
+                    previous["last_error_code"] = "BACKEND_PARTIAL_FAILURE"
+                    previous["last_error_message_safe"] = str(error)
+                    runtime_files[file.file_id] = previous
+
+        source_revisions = sorted(
+            str(item.get("source_revision"))
+            for item in runtime_files.values()
+            if isinstance(item, Mapping) and item.get("status") == "READY"
+        )
+        aggregate_revision = "src-" + _digest(source_revisions)[:16].upper()
+        next_state = {
+            "schema_version": 1,
+            "source_folder_id": self.source_folder_id,
+            "change_cursor": next_cursor,
+            "last_run_id": run_id,
+            "last_run_mode": mode,
+            "last_run_status": "FAILED" if failed else ("BLOCKED" if blocked else "READY"),
+            "last_run_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "current_source_revision": aggregate_revision,
+            "files": runtime_files,
+        }
+        self.store.save(next_state)
+        status = "FAILED" if failed else ("PARTIAL" if blocked else "READY")
+        return SyncRunResult(
+            run_id=run_id,
+            mode=mode,
+            source_revision=aggregate_revision,
+            changed_count=changed,
+            unchanged_count=unchanged,
+            deleted_count=deleted,
+            failed_count=failed,
+            blocked_count=blocked,
+            status=status,
+        )
+
+
+def load_runtime_chunks(state_dir: Path) -> list[dict[str, Any]]:
+    state = JsonRuntimeStore(state_dir).load()
+    chunks: list[dict[str, Any]] = []
+    for item in state.get("files", {}).values():
+        if not isinstance(item, Mapping) or item.get("status") != "READY":
+            continue
+        raw_chunks = item.get("chunks") or []
+        chunks.extend(dict(chunk) for chunk in raw_chunks if isinstance(chunk, Mapping))
+    return chunks

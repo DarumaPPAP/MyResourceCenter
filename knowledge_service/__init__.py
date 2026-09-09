@@ -11,6 +11,12 @@ from .contracts import (
     KnowledgeIdentity,
     KnowledgeSearchRequest,
 )
+from .embeddings import (
+    DeterministicEmbeddingProvider,
+    EmbeddingProvider,
+    OpenAICompatibleEmbeddingProvider,
+)
+from .ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine
 from .index import KnowledgeIndexAdapter
 from .service import KnowledgeService
 
@@ -18,6 +24,12 @@ __all__ = [
     "ERROR_CODES",
     "KNOWLEDGE_STATUSES",
     "KnowledgeIdentity",
+    "EmbeddingProvider",
+    "DeterministicEmbeddingProvider",
+    "OpenAICompatibleEmbeddingProvider",
+    "GoogleDriveRestClient",
+    "JsonRuntimeStore",
+    "KnowledgeSyncEngine",
     "KnowledgeIndexAdapter",
     "KnowledgeSearchRequest",
     "KnowledgeService",

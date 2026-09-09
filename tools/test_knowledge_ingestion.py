@@ -1,0 +1,159 @@
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from knowledge_service.ingestion import (
+    DriveFile,
+    JsonRuntimeStore,
+    KnowledgeSyncEngine,
+    chunk_source_units,
+    load_runtime_chunks,
+    parse_source_units,
+)
+from knowledge_service.contracts import KnowledgeIdentity, KnowledgeSearchRequest
+from knowledge_service.index import KnowledgeIndexAdapter
+from knowledge_service.service import KnowledgeService
+
+
+class FakeDriveClient:
+    def __init__(self, files, contents):
+        self.files = list(files)
+        self.contents = dict(contents)
+        self.cursor_calls = 0
+
+    def get_start_page_token(self):
+        return "cursor-start"
+
+    def list_files(self, _folder_id, _page_token=None):
+        return list(self.files), None
+
+    def list_changes(self, _page_token):
+        self.cursor_calls += 1
+        return list(self.files), "cursor-next"
+
+    def download(self, file):
+        return self.contents[file.file_id]
+
+
+def drive_file(file_id="drive-1", name="rendering.md", modified_time="2026-09-10T00:00:00Z"):
+    return DriveFile(
+        file_id=file_id,
+        name=name,
+        mime_type="text/markdown",
+        modified_time=modified_time,
+        version="1",
+        md5_checksum="hash-1",
+    )
+
+
+class KnowledgeIngestionTests(unittest.TestCase):
+    def test_text_source_units_and_chunks_are_deterministic(self):
+        file = drive_file()
+        content = b"# Rendering\n\nGPU visibility and meshlet culling."
+        first_units = parse_source_units(file, content)
+        second_units = parse_source_units(file, content)
+        self.assertEqual(first_units, second_units)
+        first_chunks = chunk_source_units(file, first_units, chunk_size_characters=256, overlap_characters=20)
+        second_chunks = chunk_source_units(file, second_units, chunk_size_characters=256, overlap_characters=20)
+        self.assertEqual([item.to_dict() for item in first_chunks], [item.to_dict() for item in second_chunks])
+        self.assertEqual(first_chunks[0].source_revision, file.source_revision)
+
+    def test_full_sync_writes_derived_state_without_original_binary(self):
+        file = drive_file()
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            engine = KnowledgeSyncEngine(
+                FakeDriveClient([file], {file.file_id: b"# Rendering\n\nGPU visibility"}),
+                source_folder_id="folder-1",
+                store=JsonRuntimeStore(state_dir),
+            )
+            result = engine.sync(mode="full")
+            self.assertEqual(result.status, "READY")
+            self.assertEqual(result.changed_count, 1)
+            state = json.loads((state_dir / "knowledge-runtime.json").read_text(encoding="utf-8"))
+            self.assertEqual(state["files"][file.file_id]["status"], "READY")
+            self.assertNotIn("binary", state["files"][file.file_id])
+            self.assertGreater(len(load_runtime_chunks(state_dir)), 0)
+
+    def test_incremental_sync_skips_same_revision_and_uses_cursor(self):
+        file = drive_file()
+        client = FakeDriveClient([file], {file.file_id: b"same"})
+        with tempfile.TemporaryDirectory() as directory:
+            engine = KnowledgeSyncEngine(
+                client,
+                source_folder_id="folder-1",
+                store=JsonRuntimeStore(Path(directory)),
+            )
+            first = engine.sync(mode="full")
+            second = engine.sync(mode="incremental")
+            self.assertEqual(first.status, "READY")
+            self.assertEqual(second.unchanged_count, 1)
+            self.assertEqual(client.cursor_calls, 1)
+            self.assertEqual(JsonRuntimeStore(Path(directory)).load()["change_cursor"], "cursor-next")
+
+    def test_changed_file_gets_new_revision_and_deleted_file_is_removed(self):
+        file = drive_file()
+        with tempfile.TemporaryDirectory() as directory:
+            client = FakeDriveClient([file], {file.file_id: b"old"})
+            engine = KnowledgeSyncEngine(
+                client,
+                source_folder_id="folder-1",
+                store=JsonRuntimeStore(Path(directory)),
+            )
+            engine.sync(mode="full")
+            client.files = [drive_file(modified_time="2026-09-10T01:00:00Z")]
+            client.contents[file.file_id] = b"new"
+            changed = engine.sync(mode="incremental")
+            self.assertEqual(changed.changed_count, 1)
+            changed_state = JsonRuntimeStore(Path(directory)).load()
+            self.assertEqual(len(load_runtime_chunks(Path(directory))), 1)
+            self.assertNotEqual(
+                changed_state["files"][file.file_id]["source_revision"],
+                drive_file().source_revision,
+            )
+            deleted = DriveFile(
+                file_id=file.file_id,
+                name=file.name,
+                mime_type=file.mime_type,
+                modified_time=file.modified_time,
+                trashed=True,
+            )
+            client.files = [deleted]
+            result = engine.sync(mode="incremental")
+            self.assertEqual(result.deleted_count, 1)
+            self.assertEqual(load_runtime_chunks(Path(directory)), [])
+
+    def test_runtime_records_are_searchable_only_after_a_runtime_index_is_built(self):
+        file = drive_file()
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            engine = KnowledgeSyncEngine(
+                FakeDriveClient([file], {file.file_id: b"# Rendering\n\nGPU visibility"}),
+                source_folder_id="folder-1",
+                store=JsonRuntimeStore(state_dir),
+            )
+            engine.sync(mode="full")
+            index = KnowledgeIndexAdapter(
+                ROOT,
+                runtime_state_dir=state_dir,
+                state_path=state_dir / "index-state.json",
+            )
+            response = KnowledgeService(index).search(
+                KnowledgeSearchRequest("GPU visibility", top_k=3, retrieval_profile="hybrid_v1"),
+                KnowledgeIdentity("runtime-test", ("knowledge:read",)),
+            )
+            self.assertEqual(response.status, "success")
+            self.assertEqual(response.diagnostics.backend, "hybrid")
+            self.assertEqual(response.results[0].drive_file_id, file.file_id)
+
+
+if __name__ == "__main__":
+    unittest.main()

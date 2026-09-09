@@ -10,8 +10,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from knowledge_service.contracts import KnowledgeIdentity  # noqa: E402
+from knowledge_service.embeddings import configured_embedding_provider  # noqa: E402
 from knowledge_service.http import KnowledgeAuthenticator, create_server  # noqa: E402
 from knowledge_service.index import KnowledgeIndexAdapter  # noqa: E402
+from knowledge_service.rate_limit import KnowledgeRateLimiter  # noqa: E402
 from knowledge_service.service import KnowledgeAuditLogger, KnowledgeService  # noqa: E402
 
 
@@ -27,9 +29,22 @@ def main() -> int:
     parser.add_argument("--subject", default="local-development")
     parser.add_argument("--audit-log", type=Path)
     parser.add_argument("--index-state", type=Path)
+    parser.add_argument("--rate-limit", type=int, default=int(os.environ.get("KNOWLEDGE_RATE_LIMIT", "120")))
+    parser.add_argument(
+        "--runtime-dir",
+        type=Path,
+        default=Path(os.environ["KNOWLEDGE_RUNTIME_DIR"]) if os.environ.get("KNOWLEDGE_RUNTIME_DIR") else None,
+        help="Derived runtime state directory produced by run_knowledge_sync.py",
+    )
     args = parser.parse_args()
 
-    index = KnowledgeIndexAdapter(ROOT, state_path=args.index_state or ROOT / "catalog/knowledge-index-state.json")
+    embedding_provider = configured_embedding_provider()
+    index = KnowledgeIndexAdapter(
+        ROOT,
+        state_path=args.index_state or ROOT / "catalog/knowledge-index-state.json",
+        runtime_state_dir=args.runtime_dir,
+        embedding_provider=embedding_provider,
+    )
     identity = KnowledgeIdentity(args.subject, ("knowledge:read",))
     service = KnowledgeService(index, audit_logger=KnowledgeAuditLogger(args.audit_log))
     server = create_server(
@@ -37,6 +52,7 @@ def main() -> int:
         KnowledgeAuthenticator({args.token: identity}, require_auth=True),
         host=args.host,
         port=args.port,
+        rate_limiter=KnowledgeRateLimiter(limit=args.rate_limit),
     )
     print(f"Knowledge service listening on http://{args.host}:{args.port}")
     try:

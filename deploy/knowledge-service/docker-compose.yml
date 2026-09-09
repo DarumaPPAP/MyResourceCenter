@@ -1,0 +1,33 @@
+services:
+  knowledge-service:
+    build:
+      context: ../..
+      dockerfile: deploy/knowledge-service/Dockerfile
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      KNOWLEDGE_RUNTIME_DIR: /var/lib/knowledge
+    volumes:
+      - knowledge-runtime:/var/lib/knowledge
+    restart: unless-stopped
+
+  knowledge-sync:
+    build:
+      context: ../..
+      dockerfile: deploy/knowledge-service/Dockerfile
+    env_file:
+      - .env
+    environment:
+      KNOWLEDGE_RUNTIME_DIR: /var/lib/knowledge
+    volumes:
+      - knowledge-runtime:/var/lib/knowledge
+    entrypoint:
+      - /bin/sh
+      - -c
+      - while true; do python tools/run_knowledge_pipeline.py --environment production --mode incremental --profile hybrid_v1; sleep 900; done
+    restart: unless-stopped
+
+volumes:
+  knowledge-runtime:
