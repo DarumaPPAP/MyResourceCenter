@@ -68,6 +68,19 @@ class KnowledgeHybridTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "query embedding key"):
                 OpenAICompatibleEmbeddingProvider.from_environment(role="query")
 
+    def test_embedding_provider_rejects_legacy_key(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "KNOWLEDGE_EMBEDDING_ENDPOINT": "https://embeddings.example.test/v1",
+                "KNOWLEDGE_EMBEDDING_API_KEY": "legacy-key",
+                "KNOWLEDGE_EMBEDDING_MODEL": "embed-v1",
+            },
+            clear=True,
+        ):
+            with self.assertRaisesRegex(ValueError, "legacy embedding key"):
+                OpenAICompatibleEmbeddingProvider.from_environment(role="query")
+
     def test_embedding_circuit_breaker_opens_and_recovers(self):
         class FlakyProvider:
             model_version = "flaky-v1"

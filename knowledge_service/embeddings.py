@@ -327,7 +327,9 @@ class OpenAICompatibleEmbeddingProvider:
         )
         if not configured_role_key and os.environ.get(other_role_key_name, "").strip():
             raise ValueError(f"{role} embedding key is required; the other role key cannot be reused")
-        api_key = configured_role_key or os.environ.get("KNOWLEDGE_EMBEDDING_API_KEY", "").strip()
+        if not configured_role_key and os.environ.get("KNOWLEDGE_EMBEDDING_API_KEY", "").strip():
+            raise ValueError(f"{role} embedding key is required; the legacy embedding key is not supported")
+        api_key = configured_role_key
         model = os.environ.get("KNOWLEDGE_EMBEDDING_MODEL", "").strip()
         raw_dimensions = os.environ.get("KNOWLEDGE_EMBEDDING_DIMENSIONS", "").strip()
         dimensions = int(raw_dimensions) if raw_dimensions else None
