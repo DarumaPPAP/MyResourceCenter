@@ -7,6 +7,7 @@
 Generated Skill生成はCanonical Storage / Language Routing / Completion Gateを変更しない。
 
 ## Purpose
+
 MyResourceCenterのOriginal / Evidence / Collectionから、Agentが必要な知識だけon-demandで読む派生Knowledge Skillを生成する。
 
 Generated Skillは高速Lookup用であり、Source of Truthではない。
@@ -14,12 +15,12 @@ Generated Skillは高速Lookup用であり、Source of Truthではない。
 ## Source of Truth
 
 ```text
-sources/Original/<original> actual binary  ← factual Source of Truth
+Canonical Google Drive Original  ← factual Source of Truth
       ↓
 Evidence / Collection / Generated Skill
 ```
 
-Git LFS pointer、Japanese Pointer、English Portal HTMLをGenerated Skillの一次Sourceにはしない。
+GitHub `sources/Original/` のLegacy mirror、Japanese Pointer、English Portal HTMLをGenerated Skillの一次Sourceにはしない。
 
 Original binaryを取得できない場合はGenerated SkillだけからOriginal-grounded更新を完了しない。
 
@@ -30,7 +31,7 @@ Original binaryを取得できない場合はGenerated SkillだけからOriginal
 ```text
 Generated Skill
    ↓ locate document / relevant range
-sources/Original/<original> actual binary
+Canonical Google Drive Original
    ↓ mandatory verification
 Answer / Design / Code / Quiz / Summary
 ```
@@ -52,9 +53,7 @@ generated/skills/<slug>/
 
 ### Single document
 
-Original + Evidenceを基に生成する。
-
-English資料にPortal HTMLが存在しても、それをfactual sourceとして再圧縮しない。
+Canonical Drive Original + Evidenceを基に生成する。English資料にPortal HTMLが存在しても、それをfactual sourceとして再圧縮しない。
 
 ### Collection
 
@@ -69,7 +68,8 @@ OriginalまたはEvidence更新時に影響Chapterだけ再生成してよい。
 Generated Skillから最低限:
 
 - `documentId`
-- `originalPath`
+- `driveId`
+- `canonicalOriginalUrl`
 - relevant source range / evidence ID
 
 へ戻れるようにする。
@@ -90,7 +90,8 @@ Compressionは許可する。Distortionは許可しない。
 <!-- GENERATED_FROM_MYRESOURCECENTER -->
 <!--
 source_document: DOC-... | none
-original_path: sources/Original/... | none
+drive_id: ... | none
+canonical_original_url: ... | none
 source_collection: ... | none
 regenerable: true
 -->
@@ -106,8 +107,8 @@ python tools/validate_skill_contracts.py
 ## Acceptance
 
 - Generated SkillがSource of Truthを名乗らない
-- Originalへ逆引きできる
-- LFS pointer / Japanese Pointer / Portal HTMLだけを根拠に生成していない
-- Runtimeで登録資料を根拠にする場合Original binaryへ戻る
+- Canonical Drive Originalへ逆引きできる
+- GitHub Legacy mirror / Japanese Pointer / Portal HTMLだけを根拠に生成していない
+- Runtimeで登録資料を根拠にする場合Canonical Drive Originalへ戻る
 - Source / Collection更新時に再生成できる
 - Governance invariantを上書きしていない
