@@ -7,7 +7,7 @@ import sys
 root = Path(__file__).resolve().parents[1]
 cat = root / 'catalog'
 meta = json.loads((cat / 'meta.json').read_text(encoding='utf-8'))
-docs = json.loads((cat / 'documents.json').read_text(encoding='utf-8'))
+docs = json.loads((cat / 'legacy-document-metadata.json').read_text(encoding='utf-8'))
 originals = json.loads((cat / 'originals.json').read_text(encoding='utf-8'))
 
 FIGURE_TYPE_RE = re.compile(r'knowledge-figure-design type:\s*(.+?)\s*-->')
@@ -138,6 +138,6 @@ if errors:
     for e in errors: print('-', e)
     sys.exit(1)
 
-print(f'OK: {len(resources)} resources, {len(web)} websites, {len(docs)} document metadata records, {len(display_unique)} generated figures; Canonical Originals resolve through Google Drive catalog')
+print(f'OK: {len(resources)} resources, {len(web)} websites, {len(docs)} legacy metadata records, {len(display_unique)} generated figures; Canonical Originals resolve through Google Drive catalog')
 print('\n--- Evidence workspace health audit ---')
 subprocess.run([sys.executable, str(root / 'tools' / 'audit_knowledge_depth.py')], check=True)
