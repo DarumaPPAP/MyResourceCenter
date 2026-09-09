@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 
 from knowledge_service.ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine, SourceSyncError
 from knowledge_service.operations import OperationLeaseUnavailable, RuntimeOperationLease
+from tools.validate_knowledge_evaluation import validate as validate_evaluation
 
 
 def run_tool(name: str, runtime_dir: Path, *extra: str) -> subprocess.CompletedProcess[str]:
@@ -37,12 +38,28 @@ def run_tool(name: str, runtime_dir: Path, *extra: str) -> subprocess.CompletedP
 
 
 def execute(args: argparse.Namespace) -> int:
+    gold_errors, gold_summary = validate_evaluation(args.cases)
+    if gold_errors:
+        print(
+            json.dumps(
+                {
+                    "status": "gold_validation_failed",
+                    "gold_set": gold_summary,
+                    "errors": gold_errors[:50],
+                },
+                ensure_ascii=False,
+                indent=2,
+                sort_keys=True,
+            )
+        )
+        return 1
+
     sync_result = KnowledgeSyncEngine(
         GoogleDriveRestClient.from_environment(),
         source_folder_id=args.folder_id,
         store=JsonRuntimeStore(args.runtime_dir),
     ).sync(mode=args.mode)
-    output: dict[str, object] = {"sync": sync_result.__dict__}
+    output: dict[str, object] = {"gold_set": gold_summary, "sync": sync_result.__dict__}
     if sync_result.status != "READY":
         output["status"] = "not_promoted"
         print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
