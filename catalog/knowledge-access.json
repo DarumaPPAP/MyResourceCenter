@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Server-owned security trimming defaults for the Knowledge retrieval projection.",
+  "default": {
+    "visibility": "project",
+    "allowScopes": ["knowledge:read"],
+    "projects": ["*"]
+  },
+  "documents": {}
+}

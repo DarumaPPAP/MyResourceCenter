@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myresourcecenter.local/contracts/knowledge-index-state-v1.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": ["READY", "STALE", "REBUILDING", "UNAVAILABLE", "BLOCKED_ORIGINAL_UNREADABLE", "VALIDATION_FAILED"]
+    },
+    "source_sync_state": {"type": "string"},
+    "current_index_revision": {"type": ["string", "null"]},
+    "updated_at": {"type": "string"}
+  },
+  "required": ["status"]
+}
