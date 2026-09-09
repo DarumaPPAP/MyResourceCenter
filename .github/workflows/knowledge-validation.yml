@@ -32,5 +32,11 @@ jobs:
         run: python tools/test_knowledge_hybrid.py
       - name: Operations tests
         run: python tools/test_knowledge_operations.py
+      - name: Observability tests
+        run: python tools/test_knowledge_observability.py
+      - name: Progressive knowledge validation
+        run: python tools/validate_progressive_knowledge.py
+      - name: Deterministic catalog migration check
+        run: python tools/migrate_catalog_v1_to_v1_1.py --check
       - name: Existing retrieval evaluation
         run: python tools/evaluate_knowledge_retrieval.py

@@ -14,7 +14,7 @@ from typing import Any, Iterable, Mapping
 
 from .contracts import KnowledgeContractError, KnowledgeScope, KnowledgeSearchRequest
 from .dense import DenseIndex, configured_dense_index
-from .embeddings import DeterministicEmbeddingProvider, EmbeddingProvider
+from .embeddings import CachedEmbeddingProvider, DeterministicEmbeddingProvider, EmbeddingProvider
 from .hybrid import reciprocal_rank_fusion
 from .ingestion import load_runtime_chunks, load_runtime_chunks_from_state
 
@@ -46,6 +46,10 @@ def _canonical(value: Any) -> str:
 
 def _sha256(value: Any) -> str:
     return "sha256:" + hashlib.sha256(_canonical(value).encode("utf-8")).hexdigest()
+
+
+def _content_hash(value: str) -> str:
+    return "sha256:" + hashlib.sha256(value.encode("utf-8")).hexdigest()
 
 
 def _tokens(value: str) -> tuple[str, ...]:
@@ -127,13 +131,40 @@ class KnowledgeIndexAdapter:
         self._policy: dict[str, Any] = {}
         self._source_snapshots: list[dict[str, Any]] = []
         self._evidence_revisions: list[dict[str, str]] = []
-        self.embedding_provider = embedding_provider or DeterministicEmbeddingProvider()
+        base_embedding_provider = embedding_provider or DeterministicEmbeddingProvider()
+        cache_path = (
+            self.runtime_state_dir / "embedding-cache.json"
+            if self.runtime_state_dir and runtime_snapshot_mode == "latest"
+            else None
+        )
+        cache_entries = int(os.environ.get("KNOWLEDGE_EMBEDDING_CACHE_MAX_ENTRIES", "10000"))
+        self.embedding_provider = CachedEmbeddingProvider(base_embedding_provider, cache_path, max_entries=cache_entries)
         configured_min_score = os.environ.get("KNOWLEDGE_HYBRID_DENSE_MIN_SCORE", "0.35")
         self.hybrid_dense_min_score = (
             float(configured_min_score) if hybrid_dense_min_score is None else float(hybrid_dense_min_score)
         )
         if not 0.0 <= self.hybrid_dense_min_score <= 1.0:
             raise ValueError("hybrid_dense_min_score must be between 0 and 1")
+        lexical_weight = float(os.environ.get("KNOWLEDGE_HYBRID_LEXICAL_WEIGHT", "0.5"))
+        dense_weight = float(os.environ.get("KNOWLEDGE_HYBRID_DENSE_WEIGHT", "0.5"))
+        rank_constant = float(os.environ.get("KNOWLEDGE_HYBRID_RANK_CONSTANT", "60"))
+        if lexical_weight < 0 or dense_weight < 0 or lexical_weight + dense_weight <= 0 or rank_constant <= 0:
+            raise ValueError("invalid hybrid fusion configuration")
+        self.hybrid_fusion = {
+            "method": "reciprocal_rank_fusion",
+            "lexical_weight": lexical_weight,
+            "dense_weight": dense_weight,
+            "rank_constant": rank_constant,
+            "reranker": os.environ.get("KNOWLEDGE_HYBRID_RERANKER", "none").strip() or "none",
+            "reranker_version": os.environ.get("KNOWLEDGE_HYBRID_RERANKER_VERSION", "v1").strip() or "v1",
+        }
+        self.filter_policy_version = "acl-before-dense-v1"
+        self.chunking_config = {
+            "strategy": "evidence_unit_with_bounded_merge",
+            "max_characters": 3200,
+            "overlap_characters": 400,
+            "preserve_source_units": True,
+        }
         self.dense_index = dense_index or configured_dense_index()
         self.hybrid_index_revision = ""
         self.index_revision = ""
@@ -232,6 +263,7 @@ class KnowledgeIndexAdapter:
                 "document_id": document_id,
                 "title": document["title"],
                 "content": content,
+                "content_hash": str(raw.get("contentHash") or raw.get("content_hash") or _content_hash(content)),
                 "heading": str(raw.get("heading") or "evidence"),
                 "source_uri": document["source_uri"],
                 "drive_file_id": document["drive_file_id"],
@@ -335,14 +367,14 @@ class KnowledgeIndexAdapter:
                 {
                     "source_snapshot": source_snapshots,
                     "evidence_revisions": evidence_revisions,
-                    "chunking_config": {"strategy": "evidence_unit", "preserve_source_units": True},
+                    "chunking_config": self.chunking_config,
                     "embedding_model": None,
                     "search_backend": "lexical",
                     "validation_status": "passed" if self._chunks else "failed",
                     "chunks": [
                         {
                             "chunk_id": item["chunk_id"],
-                            "content_hash": _sha256(item["content"]),
+                            "content_hash": item.get("content_hash") or _content_hash(item["content"]),
                             "evidence_id": item["evidence_id"],
                         }
                         for item in self._chunks
@@ -361,6 +393,8 @@ class KnowledgeIndexAdapter:
                     "search_backend": "hybrid",
                     "dense_backend": dense_health.get("backend"),
                     "dense_min_score": self.hybrid_dense_min_score,
+                    "fusion": self.hybrid_fusion,
+                    "filter_policy_version": self.filter_policy_version,
                 }
             ).encode("utf-8")
         ).hexdigest()[:16].upper()
@@ -430,6 +464,10 @@ class KnowledgeIndexAdapter:
                 "document_id": document_id,
                 "title": document["title"],
                 "content": str(raw.get("content") or "").strip(),
+                "content_hash": str(
+                    raw.get("content_hash")
+                    or _content_hash(str(raw.get("content") or "").strip())
+                ),
                 "heading": str(raw.get("heading") or "evidence"),
                 "source_uri": document["source_uri"],
                 "drive_file_id": document["drive_file_id"],
@@ -525,12 +563,14 @@ class KnowledgeIndexAdapter:
             "embedding_dimensions": self.dense_index.dimensions if is_hybrid else None,
             "dense_min_score": self.hybrid_dense_min_score if is_hybrid else None,
             "dense": self.dense_index.health() if is_hybrid else None,
+            "hybrid_fusion": self.hybrid_fusion if is_hybrid else None,
+            "filter_policy_version": self.filter_policy_version,
         }
 
     def revision_record(self) -> dict[str, Any]:
         """Return publishable revision metadata without exposing backend payloads."""
 
-        chunking_config = {"strategy": "evidence_unit", "preserve_source_units": True}
+        chunking_config = self.chunking_config
         return {
             "index_revision": self.index_revision,
             "source_snapshot": _sha256(self._source_snapshots),
@@ -546,6 +586,8 @@ class KnowledgeIndexAdapter:
             "hybrid_embedding_dimensions": self.dense_index.dimensions,
             "hybrid_backend": self.dense_index.health().get("backend"),
             "hybrid_dense_min_score": self.hybrid_dense_min_score,
+            "hybrid_fusion": self.hybrid_fusion,
+            "filter_policy_version": self.filter_policy_version,
             "validation_status": "passed" if self._chunks else "failed",
             "chunk_count": self.chunk_count,
             "document_count": self.document_count,
@@ -676,6 +718,9 @@ class KnowledgeIndexAdapter:
             lexical_candidates,
             dense_candidates,
             top_k=max(request.top_k * 4, 20),
+            lexical_weight=float(self.hybrid_fusion["lexical_weight"]),
+            dense_weight=float(self.hybrid_fusion["dense_weight"]),
+            rank_constant=float(self.hybrid_fusion["rank_constant"]),
         )
 
     @staticmethod

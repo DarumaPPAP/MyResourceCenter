@@ -20,7 +20,13 @@ The service exposes no rebuild, publish, rollback, or source-sync endpoint. Thos
 
 Every successful result contains `document_id`, `chunk_id`, `source_revision`, `source_units`, `citation`, and `provenance`. A result that cannot be traced to `sources/evidence/` is rejected with `PROVENANCE_INCOMPLETE`.
 
+The service resolves identity only at the authenticated transport boundary. For local operation, `KNOWLEDGE_SERVICE_TOKEN` maps to `--subject`; for per-user ACLs, production injects `KNOWLEDGE_IDENTITY_MAP_FILE` or `KNOWLEDGE_TOKEN_IDENTITIES`, whose entries map bearer tokens to server-side `subject`, `scopes`, and optional `client_id`. Request-body identity fields are rejected and never override this map. With Compose, `docker-compose.identity-map.yml` mounts the map as a Docker Secret; combine it with the service-account overlay when both are required.
+
 The service supports the deterministic lexical_baseline_v1 profile and a provider-backed hybrid_v1 profile. The default local provider is a reproducible hash embedding for tests; production deployments configure an OpenAI-compatible embedding endpoint through secrets. Dense payloads and embedding dimensions remain behind KnowledgeIndexAdapter and are not part of the client contract. `KNOWLEDGE_HYBRID_DENSE_MIN_SCORE` is recorded in the hybrid revision and prevents dense-only negative queries from becoming false positives. For larger deployments, set `KNOWLEDGE_DENSE_BACKEND=qdrant` and provide the internal `KNOWLEDGE_QDRANT_URL`/API key; the adapter creates revision-scoped collections so validated revisions remain rollbackable without exposing Qdrant details to UnityAgent. The retrieval container uses `KNOWLEDGE_DENSE_READ_ONLY=true` and only attaches to the already-built collection; the scheduled sync worker sets it to `false` while building a candidate.
+
+Document embeddings are cached by provider model and SHA-256 input hash under the runtime volume during candidate builds. The cache contains vectors and opaque hashes only; source text and query text are not persisted. Query vectors are process-local.
+
+Embedding provider calls use bounded retry plus a circuit breaker (`KNOWLEDGE_EMBEDDING_CIRCUIT_FAILURE_THRESHOLD` / `KNOWLEDGE_EMBEDDING_CIRCUIT_COOLDOWN_SECONDS`). An open circuit makes hybrid candidate builds fail closed; it never promotes a partial dense index.
 
 ## Operational source sync and index promotion
 
@@ -29,9 +35,11 @@ The source worker keeps only derived normalized records in the runtime directory
 ~~~bash
 python tools/run_knowledge_sync.py --environment staging --mode full
 python tools/run_knowledge_sync.py --environment staging --mode incremental
-python tools/run_knowledge_pipeline.py --environment staging --mode incremental --profile hybrid_v1
+python tools/run_knowledge_pipeline.py --environment staging --mode incremental --profile hybrid_v1 --cases /secure/gold/knowledge-evaluation.json
+# 手動実行する場合も、validate → evaluate → promote の順序を守る
 python tools/build_knowledge_index.py --environment staging --profile hybrid_v1
 python tools/validate_knowledge_revision.py --environment staging --revision <revision>
+python tools/evaluate_knowledge_revision.py --environment staging --revision <revision> --cases /secure/gold/knowledge-evaluation.json
 python tools/promote_knowledge_revision.py --environment staging --revision <revision>
 python tools/rollback_knowledge_revision.py --environment staging --to <known-good-revision> --reason <incident-id>
 ~~~
@@ -40,9 +48,9 @@ The control-plane commands write to KNOWLEDGE_RUNTIME_DIR or the --runtime-dir a
 
 ## Local container
 
-deploy/knowledge-service/docker-compose.yml provides a local/staging shape with a read-only service and a scheduled sync worker. Production must replace the .env values with managed secrets. The worker accepts either a short-lived `GOOGLE_DRIVE_ACCESS_TOKEN` or a service-account JSON mounted as the Docker secret named by `GOOGLE_SERVICE_ACCOUNT_FILE`; the latter is refreshed in memory through `google-auth` and is never written to runtime state.
+deploy/knowledge-service/docker-compose.yml provides a local/staging shape with a read-only service and a scheduled sync worker. Production must replace the .env values with managed secrets. The worker accepts either a short-lived `GOOGLE_DRIVE_ACCESS_TOKEN` or a service-account JSON supplied through `docker-compose.service-account.yml`; the host-side `GOOGLE_SERVICE_ACCOUNT_FILE` is used only to create the Docker Secret, while the container reads `/run/secrets/google-service-account.json`. The credential is refreshed in memory through `google-auth` and is never written to runtime state.
 
-For the compose deployment, copy `.env.example` to `.env`, set `GOOGLE_SERVICE_ACCOUNT_FILE` to an absolute path outside the repository, set `GOOGLE_DRIVE_SOURCE_FOLDER_ID`, and start the stack with `docker compose up --build`. The sync worker runs the fail-closed pipeline every 15 minutes: Drive sync → derived hybrid index build → provenance/ACL validation → promotion. A failed, partial, or blocked run leaves the previous promoted revision active. The service reads the promoted `index-state.json` and its revision snapshot, refreshes after atomic promotion without restarting, and writes content-free audit events under `/var/lib/knowledge`; the image health check reports readiness from the same state.
+For the compose deployment, copy `.env.example` to `.env`, set `GOOGLE_DRIVE_ACCESS_TOKEN` and `GOOGLE_DRIVE_SOURCE_FOLDER_ID`, and start token mode with `docker compose up --build`. The base file mounts the checked-in evaluation set into the sync worker; production should replace that mount with an approved, versioned gold set. For service-account mode, leave the access token empty, set `GOOGLE_SERVICE_ACCOUNT_FILE` to an absolute path outside the repository, and start with `docker compose -f docker-compose.yml -f docker-compose.service-account.yml up --build`. For server-side per-user ACL identity mapping, set `KNOWLEDGE_IDENTITY_MAP_HOST_FILE` and add `-f docker-compose.identity-map.yml`; combine both overlays if needed. The sync worker runs the fail-closed pipeline every 15 minutes: Drive sync → derived hybrid index build → provenance/ACL validation → evaluation gate → promotion. A failed, partial, or blocked run leaves the previous promoted revision active. The service reads the promoted `index-state.json` and its revision snapshot, refreshes after atomic promotion without restarting, and writes content-free audit events under `/var/lib/knowledge`; the image health check reports readiness from the same state.
 
 ## MCP adapter
 

@@ -27,6 +27,8 @@ def main() -> int:
         raise SystemExit("revision record does not select the requested revision")
     if record.get("validation_status") != "passed":
         raise SystemExit("only a validated revision can be promoted")
+    if record.get("evaluation_status") != "passed":
+        raise SystemExit("only a revision with a passed evaluation gate can be promoted")
     runtime_state = JsonRuntimeStore(args.runtime_dir).load()
     if runtime_state.get("last_run_status") != "READY":
         raise SystemExit("source sync is not fully ready; partial or blocked sources cannot be promoted")

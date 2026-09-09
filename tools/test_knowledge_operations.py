@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from knowledge_service.ingestion import DriveFile, JsonRuntimeStore, KnowledgeSyncEngine
+from knowledge_service.ingestion import DriveFile, JsonRuntimeStore, KnowledgeSyncEngine, load_runtime_chunks
 from knowledge_service.index import KnowledgeIndexAdapter
 
 
@@ -61,12 +61,52 @@ class KnowledgeOperationsTests(unittest.TestCase):
             client = FakeDriveClient(file, b"# One\n\nGPU visibility")
             engine = KnowledgeSyncEngine(client, source_folder_id="folder", store=JsonRuntimeStore(state_dir))
             engine.sync(mode="full")
+            cases_path = state_dir / "evaluation-cases.json"
+
+            def write_cases(query: str) -> None:
+                chunks = load_runtime_chunks(state_dir)
+                cases_path.write_text(
+                    json.dumps(
+                        {
+                            "cases": [
+                                {
+                                    "id": "runtime-exact",
+                                    "query": query,
+                                    "expectedDocuments": [chunks[0]["document_id"]],
+                                    "expectedSourceUnits": list(chunks[0]["source_units"]),
+                                    "expectedSourceRevisions": [chunks[0]["source_revision"]],
+                                    "topK": 3,
+                                },
+                                {
+                                    "id": "runtime-negative",
+                                    "query": "unrelated quantum banana corpus",
+                                    "expectedDocuments": [],
+                                    "answerable": False,
+                                    "topK": 3,
+                                },
+                            ]
+                        },
+                        ensure_ascii=False,
+                    ),
+                    encoding="utf-8",
+                )
+
+            write_cases("GPU visibility")
 
             built = run_tool("build_knowledge_index.py", state_dir, "--profile", "hybrid_v1")
             self.assertEqual(built.returncode, 0, built.stderr)
             first_revision = json.loads(built.stdout)["selected_index_revision"]
             validated = run_tool("validate_knowledge_revision.py", state_dir, "--revision", first_revision)
             self.assertEqual(validated.returncode, 0, validated.stderr)
+            evaluated = run_tool(
+                "evaluate_knowledge_revision.py",
+                state_dir,
+                "--revision",
+                first_revision,
+                "--cases",
+                str(cases_path),
+            )
+            self.assertEqual(evaluated.returncode, 0, evaluated.stderr + evaluated.stdout)
             promoted = run_tool("promote_knowledge_revision.py", state_dir, "--revision", first_revision)
             self.assertEqual(promoted.returncode, 0, promoted.stderr)
             first_status = json.loads((state_dir / "index-state.json").read_text(encoding="utf-8"))
@@ -91,6 +131,7 @@ class KnowledgeOperationsTests(unittest.TestCase):
             )
             client.content = b"# Two\n\nMeshlet visibility"
             engine.sync(mode="full")
+            write_cases("Meshlet visibility")
             built_again = run_tool("build_knowledge_index.py", state_dir, "--profile", "hybrid_v1")
             second_revision = json.loads(built_again.stdout)["selected_index_revision"]
             self.assertNotEqual(first_revision, second_revision)
@@ -98,6 +139,15 @@ class KnowledgeOperationsTests(unittest.TestCase):
                 run_tool("validate_knowledge_revision.py", state_dir, "--revision", second_revision).returncode,
                 0,
             )
+            evaluated_again = run_tool(
+                "evaluate_knowledge_revision.py",
+                state_dir,
+                "--revision",
+                second_revision,
+                "--cases",
+                str(cases_path),
+            )
+            self.assertEqual(evaluated_again.returncode, 0, evaluated_again.stderr + evaluated_again.stdout)
             self.assertEqual(
                 run_tool("promote_knowledge_revision.py", state_dir, "--revision", second_revision).returncode,
                 0,

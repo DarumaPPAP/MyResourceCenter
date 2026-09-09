@@ -1,0 +1,16 @@
+services:
+  knowledge-service:
+    environment:
+      KNOWLEDGE_IDENTITY_MAP_FILE: /run/secrets/knowledge-identity-map.json
+    secrets:
+      - source: knowledge-identity-map
+        target: knowledge-identity-map.json
+
+  knowledge-sync:
+    secrets:
+      - source: knowledge-identity-map
+        target: knowledge-identity-map.json
+
+secrets:
+  knowledge-identity-map:
+    file: ${KNOWLEDGE_IDENTITY_MAP_HOST_FILE:?set KNOWLEDGE_IDENTITY_MAP_HOST_FILE to a secret file outside the repository}

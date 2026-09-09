@@ -110,6 +110,7 @@ class KnowledgeService:
             "document_id",
             "title",
             "content",
+            "content_hash",
             "source_uri",
             "drive_file_id",
             "source_revision",

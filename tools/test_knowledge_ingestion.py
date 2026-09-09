@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import io
 import sys
 import tempfile
 import unittest
@@ -21,6 +22,12 @@ from knowledge_service.ingestion import (
 from knowledge_service.contracts import KnowledgeIdentity, KnowledgeSearchRequest
 from knowledge_service.index import KnowledgeIndexAdapter
 from knowledge_service.service import KnowledgeService
+try:
+    from pptx import Presentation
+    from pptx.util import Inches
+except ImportError:  # pragma: no cover - optional parser dependency
+    Presentation = None
+    Inches = None
 
 
 class FakeDriveClient:
@@ -65,6 +72,29 @@ class KnowledgeIngestionTests(unittest.TestCase):
         second_chunks = chunk_source_units(file, second_units, chunk_size_characters=256, overlap_characters=20)
         self.assertEqual([item.to_dict() for item in first_chunks], [item.to_dict() for item in second_chunks])
         self.assertEqual(first_chunks[0].source_revision, file.source_revision)
+        self.assertTrue(first_chunks[0].content_hash.startswith("sha256:"))
+
+    @unittest.skipIf(Presentation is None, "python-pptx is not installed")
+    def test_pptx_preserves_slide_and_notes_source_units(self):
+        presentation = Presentation()
+        slide = presentation.slides.add_slide(presentation.slide_layouts[5])
+        shape = slide.shapes.add_textbox(Inches(1), Inches(1), Inches(4), Inches(1))
+        shape.text = "Slide rendering guidance"
+        slide.notes_slide.notes_text_frame.text = "Speaker note with the operator detail"
+        payload = io.BytesIO()
+        presentation.save(payload)
+        file = DriveFile(
+            file_id="drive-pptx",
+            name="rendering.pptx",
+            mime_type="application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            modified_time="2026-09-10T00:00:00Z",
+            version="1",
+        )
+        units = parse_source_units(file, payload.getvalue())
+        locators = {unit.source_locator for unit in units}
+        self.assertIn("slide:1", locators)
+        self.assertIn("notes:1", locators)
+        self.assertTrue(any("Speaker note" in unit.text for unit in units))
 
     def test_full_sync_writes_derived_state_without_original_binary(self):
         file = drive_file()

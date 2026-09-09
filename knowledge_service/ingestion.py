@@ -33,6 +33,10 @@ class UnsupportedSourceError(SourceSyncError):
     pass
 
 
+DEFAULT_CHUNK_SIZE_CHARACTERS = 3200
+DEFAULT_OVERLAP_CHARACTERS = 400
+
+
 def _canonical(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
 
@@ -351,6 +355,7 @@ class DerivedChunk:
     source_revision: str
     workspace_path: str
     evidence_id: str
+    content_hash: str
     domains: tuple[str, ...] = ()
     topics: tuple[str, ...] = ()
     tags: tuple[str, ...] = ()
@@ -372,6 +377,7 @@ class DerivedChunk:
             "source_revision": self.source_revision,
             "workspace_path": self.workspace_path,
             "evidence_id": self.evidence_id,
+            "content_hash": self.content_hash,
             "domains": list(self.domains),
             "topics": list(self.topics),
             "tags": list(self.tags),
@@ -418,20 +424,37 @@ def parse_source_units(file: DriveFile, content: bytes) -> list[NormalizedSource
         units = []
         presentation = Presentation(io.BytesIO(content))
         for ordinal, slide in enumerate(presentation.slides, start=1):
-            text = _clean_text("\n".join(shape.text for shape in slide.shapes if hasattr(shape, "text")))
-            if not text:
-                continue
-            units.append(
-                NormalizedSourceUnit(
-                    source_unit_id=_stable_id("UNIT", file.file_id, file.source_revision, "slide", ordinal, text),
-                    unit_type="slide",
-                    ordinal=ordinal,
-                    heading_path=(),
-                    text=text,
-                    source_locator=f"slide:{ordinal}",
-                    extraction_quality="high",
+            slide_text = _clean_text("\n".join(shape.text for shape in slide.shapes if hasattr(shape, "text")))
+            if slide_text:
+                units.append(
+                    NormalizedSourceUnit(
+                        source_unit_id=_stable_id("UNIT", file.file_id, file.source_revision, "slide", ordinal, slide_text),
+                        unit_type="slide",
+                        ordinal=ordinal,
+                        heading_path=(),
+                        text=slide_text,
+                        source_locator=f"slide:{ordinal}",
+                        extraction_quality="high",
+                    )
                 )
-            )
+            notes_text = ""
+            try:
+                notes_frame = slide.notes_slide.notes_text_frame
+                notes_text = _clean_text(notes_frame.text or "") if notes_frame is not None else ""
+            except (AttributeError, IndexError, ValueError):
+                notes_text = ""
+            if notes_text:
+                units.append(
+                    NormalizedSourceUnit(
+                        source_unit_id=_stable_id("UNIT", file.file_id, file.source_revision, "notes", ordinal, notes_text),
+                        unit_type="notes",
+                        ordinal=ordinal,
+                        heading_path=(),
+                        text=notes_text,
+                        source_locator=f"notes:{ordinal}",
+                        extraction_quality="high",
+                    )
+                )
         if not units:
             raise UnsupportedSourceError("PPTX contained no extractable text")
         return units
@@ -474,8 +497,8 @@ def chunk_source_units(
     file: DriveFile,
     units: Sequence[NormalizedSourceUnit],
     *,
-    chunk_size_characters: int = 3200,
-    overlap_characters: int = 400,
+    chunk_size_characters: int = DEFAULT_CHUNK_SIZE_CHARACTERS,
+    overlap_characters: int = DEFAULT_OVERLAP_CHARACTERS,
 ) -> list[DerivedChunk]:
     if chunk_size_characters < 256:
         raise ValueError("chunk_size_characters must be at least 256")
@@ -505,6 +528,7 @@ def chunk_source_units(
                         source_revision=file.source_revision,
                         workspace_path=f"runtime/knowledge/{document_id}",
                         evidence_id=evidence_id,
+                        content_hash="sha256:" + hashlib.sha256(piece.encode("utf-8")).hexdigest(),
                     )
                 )
             if end >= len(text):
@@ -567,8 +591,8 @@ class KnowledgeSyncEngine:
         *,
         source_folder_id: str,
         store: JsonRuntimeStore,
-        chunk_size_characters: int = 3200,
-        overlap_characters: int = 400,
+        chunk_size_characters: int = DEFAULT_CHUNK_SIZE_CHARACTERS,
+        overlap_characters: int = DEFAULT_OVERLAP_CHARACTERS,
     ) -> None:
         if not source_folder_id:
             raise ValueError("source_folder_id is required")

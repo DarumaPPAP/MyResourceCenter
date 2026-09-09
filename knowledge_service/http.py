@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 from typing import Any, Mapping
 from urllib.parse import unquote, urlparse
 
@@ -23,6 +24,45 @@ class KnowledgeAuthenticator:
     def __init__(self, tokens: Mapping[str, KnowledgeIdentity], *, require_auth: bool = True) -> None:
         self._tokens = dict(tokens)
         self.require_auth = require_auth
+
+    @classmethod
+    def from_identity_map(cls, payload: Any) -> "KnowledgeAuthenticator":
+        """Build a server-side token-to-identity map without exposing tokens."""
+
+        raw_entries: Any = payload.get("tokens") if isinstance(payload, Mapping) and "tokens" in payload else payload
+        if isinstance(raw_entries, Mapping):
+            entries = [
+                {**spec, "token": token}
+                for token, spec in raw_entries.items()
+                if isinstance(spec, Mapping)
+            ]
+        elif isinstance(raw_entries, list):
+            entries = raw_entries
+        else:
+            raise ValueError("identity map must contain token entries")
+
+        identities: dict[str, KnowledgeIdentity] = {}
+        for entry in entries:
+            if not isinstance(entry, Mapping):
+                raise ValueError("identity map contains an invalid entry")
+            token = str(entry.get("token") or "").strip()
+            subject = str(entry.get("subject") or "").strip()
+            scopes = entry.get("scopes") or ()
+            client_id = str(entry.get("client_id") or "").strip() or None
+            if not token or not subject or not isinstance(scopes, (list, tuple)):
+                raise ValueError("identity map contains incomplete identity data")
+            identities[token] = KnowledgeIdentity(subject, tuple(str(scope) for scope in scopes if scope), client_id)
+        if not identities:
+            raise ValueError("identity map contains no identities")
+        return cls(identities, require_auth=True)
+
+    @classmethod
+    def from_json_file(cls, path: Path) -> "KnowledgeAuthenticator":
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            raise ValueError("identity map could not be loaded") from error
+        return cls.from_identity_map(payload)
 
     def resolve(self, headers: Mapping[str, str], *, required: bool | None = None) -> KnowledgeIdentity | None:
         must_authenticate = self.require_auth if required is None else required

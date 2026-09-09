@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import sys
+import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -9,7 +11,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from knowledge_service.dense import InMemoryDenseIndex, QdrantDenseConfig, QdrantDenseIndex, cosine_similarity
-from knowledge_service.embeddings import DeterministicEmbeddingProvider
+from knowledge_service.embeddings import CachedEmbeddingProvider, CircuitBreakingEmbeddingProvider, DeterministicEmbeddingProvider, EmbeddingProviderError
 from knowledge_service.hybrid import reciprocal_rank_fusion
 from knowledge_service.index import KnowledgeIndexAdapter
 from knowledge_service.service import KnowledgeService
@@ -17,6 +19,81 @@ from knowledge_service.contracts import KnowledgeIdentity, KnowledgeSearchReques
 
 
 class KnowledgeHybridTests(unittest.TestCase):
+    def test_embedding_circuit_breaker_opens_and_recovers(self):
+        class FlakyProvider:
+            model_version = "flaky-v1"
+            dimensions = 16
+
+            def __init__(self):
+                self.fail = True
+                self.calls = 0
+                self.delegate = DeterministicEmbeddingProvider(dimensions=16)
+
+            def embed_documents(self, texts):
+                self.calls += 1
+                if self.fail:
+                    raise EmbeddingProviderError("provider down")
+                return self.delegate.embed_documents(texts)
+
+            def embed_query(self, text):
+                self.calls += 1
+                if self.fail:
+                    raise EmbeddingProviderError("provider down")
+                return self.delegate.embed_query(text)
+
+            def health(self):
+                return {"ready": not self.fail, "provider": "flaky", "model_version": self.model_version, "dimensions": self.dimensions}
+
+        provider = FlakyProvider()
+        circuit = CircuitBreakingEmbeddingProvider(provider, failure_threshold=2, cooldown_seconds=0.01)
+        with self.assertRaises(EmbeddingProviderError):
+            circuit.embed_query("one")
+        with self.assertRaises(EmbeddingProviderError):
+            circuit.embed_query("two")
+        with self.assertRaises(EmbeddingProviderError):
+            circuit.embed_query("three")
+        self.assertEqual(provider.calls, 2)
+        self.assertTrue(circuit.health()["circuit"]["open"])
+        provider.fail = False
+        time.sleep(0.02)
+        self.assertEqual(len(circuit.embed_query("recovered")), 16)
+        self.assertFalse(circuit.health()["circuit"]["open"])
+
+    def test_embedding_cache_reuses_document_hashes_without_persisting_text(self):
+        class CountingProvider:
+            model_version = "counting-v1"
+            dimensions = 16
+
+            def __init__(self):
+                self.document_calls = 0
+                self.query_calls = 0
+                self.delegate = DeterministicEmbeddingProvider(dimensions=16)
+
+            def embed_documents(self, texts):
+                self.document_calls += 1
+                return self.delegate.embed_documents(texts)
+
+            def embed_query(self, text):
+                self.query_calls += 1
+                return self.delegate.embed_query(text)
+
+            def health(self):
+                return {"ready": True, "provider": "counting", "model_version": self.model_version, "dimensions": self.dimensions}
+
+        with tempfile.TemporaryDirectory() as directory:
+            provider = CountingProvider()
+            cache_path = Path(directory) / "embedding-cache.json"
+            cached = CachedEmbeddingProvider(provider, cache_path)
+            cached.embed_documents(["GPU visibility", "GPU visibility", "meshlet"])
+            self.assertEqual(provider.document_calls, 1)
+            cached.embed_query("visibility")
+            cached.embed_query("visibility")
+            self.assertEqual(provider.query_calls, 1)
+            restored = CachedEmbeddingProvider(provider, cache_path)
+            restored.embed_documents(["GPU visibility", "meshlet"])
+            self.assertEqual(provider.document_calls, 1)
+            self.assertNotIn("GPU visibility", cache_path.read_text(encoding="utf-8"))
+
     def test_deterministic_embedding_is_reproducible_and_normalized(self):
         provider = DeterministicEmbeddingProvider(dimensions=32)
         first = provider.embed_query("GPU driven rendering")

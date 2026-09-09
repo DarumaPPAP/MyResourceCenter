@@ -47,6 +47,25 @@ class KnowledgeServiceTests(unittest.TestCase):
         explicit = runtime_dir / "custom-state.json"
         self.assertEqual(resolve_index_state_path(runtime_dir, explicit), explicit)
 
+    def test_identity_map_resolves_server_side_user_acl(self):
+        authenticator = KnowledgeAuthenticator.from_identity_map(
+            {
+                "tokens": [
+                    {
+                        "token": "opaque-alice-token",
+                        "subject": "alice@example.com",
+                        "scopes": ["knowledge:read", "drive:domain:example.com"],
+                        "client_id": "unity-agent",
+                    }
+                ]
+            }
+        )
+        identity = authenticator.resolve({"Authorization": "Bearer opaque-alice-token"})
+        self.assertIsNotNone(identity)
+        self.assertEqual(identity.subject, "alice@example.com")
+        self.assertEqual(identity.client_id, "unity-agent")
+        self.assertIn("drive:domain:example.com", identity.scopes)
+
     def test_success_response_is_provenance_complete_and_revision_aware(self):
         service, adapter = self.make_service()
         response = service.search(

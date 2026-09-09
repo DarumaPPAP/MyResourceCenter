@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
 from pathlib import Path
@@ -25,6 +26,20 @@ def resolve_index_state_path(runtime_dir: Path | None, explicit: Path | None) ->
     return ROOT / "catalog/knowledge-index-state.json"
 
 
+def resolve_authenticator(identity_map: Path | None, fallback_token: str, fallback_subject: str) -> KnowledgeAuthenticator:
+    if identity_map:
+        return KnowledgeAuthenticator.from_json_file(identity_map)
+    raw_map = os.environ.get("KNOWLEDGE_TOKEN_IDENTITIES", "").strip()
+    if raw_map:
+        return KnowledgeAuthenticator.from_identity_map(json.loads(raw_map))
+    if not fallback_token:
+        raise ValueError("KNOWLEDGE_SERVICE_TOKEN or an identity map is required")
+    return KnowledgeAuthenticator(
+        {fallback_token: KnowledgeIdentity(fallback_subject, ("knowledge:read",))},
+        require_auth=True,
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Run the MyResourceCenter read-only Knowledge/RAG service")
     parser.add_argument("--host", default="127.0.0.1")
@@ -35,6 +50,12 @@ def main() -> int:
         help="Bearer token for local development; do not use a static token in production",
     )
     parser.add_argument("--subject", default="local-development")
+    parser.add_argument(
+        "--identity-map",
+        type=Path,
+        default=Path(os.environ["KNOWLEDGE_IDENTITY_MAP_FILE"]) if os.environ.get("KNOWLEDGE_IDENTITY_MAP_FILE") else None,
+        help="JSON secret mapping bearer tokens to server-side subject/scopes/client_id",
+    )
     parser.add_argument(
         "--audit-log",
         type=Path,
@@ -58,11 +79,10 @@ def main() -> int:
         runtime_snapshot_mode="promoted" if args.runtime_dir else "latest",
         embedding_provider=embedding_provider,
     )
-    identity = KnowledgeIdentity(args.subject, ("knowledge:read",))
     service = KnowledgeService(index, audit_logger=KnowledgeAuditLogger(args.audit_log))
     server = create_server(
         service,
-        KnowledgeAuthenticator({args.token: identity}, require_auth=True),
+        resolve_authenticator(args.identity_map, args.token, args.subject),
         host=args.host,
         port=args.port,
         rate_limiter=KnowledgeRateLimiter(limit=args.rate_limit),

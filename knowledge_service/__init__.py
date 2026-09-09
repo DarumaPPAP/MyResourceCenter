@@ -12,6 +12,8 @@ from .contracts import (
     KnowledgeSearchRequest,
 )
 from .embeddings import (
+    CachedEmbeddingProvider,
+    CircuitBreakingEmbeddingProvider,
     DeterministicEmbeddingProvider,
     EmbeddingProvider,
     OpenAICompatibleEmbeddingProvider,
@@ -26,6 +28,8 @@ __all__ = [
     "KNOWLEDGE_STATUSES",
     "KnowledgeIdentity",
     "EmbeddingProvider",
+    "CachedEmbeddingProvider",
+    "CircuitBreakingEmbeddingProvider",
     "DeterministicEmbeddingProvider",
     "OpenAICompatibleEmbeddingProvider",
     "QdrantDenseConfig",

@@ -4,6 +4,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -37,6 +38,7 @@ def main() -> int:
         {
             "environment": args.environment,
             "profile": args.profile,
+            "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "selected_index_revision": selected_revision,
             "validation_status": "pending",
             "evaluation_status": "not_required",

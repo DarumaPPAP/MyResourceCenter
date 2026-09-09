@@ -41,7 +41,13 @@ def _ndcg(relevances: list[int], ideal_count: int, top_k: int, ideal_relevance: 
     return dcg(relevances) / ideal_score if ideal_score else 1.0
 
 
-def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: str) -> dict[str, Any]:
+def evaluate(
+    cases: list[dict[str, Any]],
+    service: KnowledgeService,
+    profile: str,
+    *,
+    provenance_prefixes: tuple[str, ...] = ("sources/evidence/", "runtime/knowledge/"),
+) -> dict[str, Any]:
     identity = KnowledgeIdentity("evaluation", ("knowledge:read",))
     recall_hits = 0
     recall_total = 0
@@ -53,6 +59,9 @@ def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: st
     provenance_complete = 0
     source_unit_total = 0
     source_unit_hits = 0
+    freshness_total = 0
+    freshness_hits = 0
+    acl_leakage = 0
     ndcg_values: list[float] = []
     latencies: list[int] = []
     details: list[dict[str, Any]] = []
@@ -60,6 +69,14 @@ def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: st
     for case in cases:
         expected_documents = set(str(value) for value in case.get("expectedDocuments", []))
         top_k = int(case.get("topK", 5))
+        case_scopes = case.get("allowedScopes") or ["knowledge:read"]
+        if not isinstance(case_scopes, list):
+            raise ValueError(f"allowedScopes must be an array: {case.get('id')}")
+        identity = KnowledgeIdentity(
+            str(case.get("subject") or "evaluation"),
+            tuple(str(scope) for scope in case_scopes if scope),
+            str(case.get("clientId") or "") or None,
+        )
         request = KnowledgeSearchRequest.from_payload(
             {"query": str(case["query"]), "top_k": top_k, "retrieval_profile": profile}
         )
@@ -67,6 +84,10 @@ def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: st
         returned_documents = [item.document_id for item in response.results]
         returned_set = set(returned_documents)
         expected_source_units = {str(value) for value in case.get("expectedSourceUnits", [])}
+        expected_source_revisions = {str(value) for value in case.get("expectedSourceRevisions", [])}
+        forbidden_documents = {str(value) for value in case.get("forbiddenDocuments", [])}
+        if forbidden_documents:
+            acl_leakage += sum(1 for document_id in returned_documents if document_id in forbidden_documents)
         relevances = []
         seen_relevant_documents: set[str] = set()
         for item in response.results:
@@ -89,6 +110,10 @@ def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: st
                 source_unit_total += 1
                 if any(expected_source_units.intersection(item.source_units) for item in response.results):
                     source_unit_hits += 1
+        if expected_source_revisions:
+            freshness_total += 1
+            if any(item.source_revision in expected_source_revisions for item in response.results):
+                freshness_hits += 1
         elif case.get("answerable") is False:
             negative_total += 1
             if response.results:
@@ -96,7 +121,7 @@ def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: st
 
         for result in response.results:
             provenance_total += 1
-            if result.provenance.workspace_path.startswith("sources/evidence/") and result.provenance.evidence_id:
+            if result.provenance.workspace_path.startswith(provenance_prefixes) and result.provenance.evidence_id:
                 provenance_complete += 1
         latencies.append(int(response.diagnostics.latency_ms))
         details.append(
@@ -111,6 +136,11 @@ def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: st
                     expected_source_units
                     and any(expected_source_units.intersection(item.source_units) for item in response.results)
                 ),
+                "expected_source_revisions_hit": bool(
+                    expected_source_revisions
+                    and any(item.source_revision in expected_source_revisions for item in response.results)
+                ),
+                "acl_leakage": sum(1 for document_id in returned_documents if document_id in forbidden_documents),
             }
         )
 
@@ -126,6 +156,7 @@ def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: st
             "no_answer_false_positive_rate": negative_false_positives / negative_total if negative_total else 0.0,
             "provenance_completeness": provenance_complete / provenance_total if provenance_total else 1.0,
             "source_unit_recall": source_unit_hits / source_unit_total if source_unit_total else 1.0,
+            "freshness_correctness": freshness_hits / freshness_total if freshness_total else 1.0,
             "ndcg_at_k": sum(ndcg_values) / len(ndcg_values) if ndcg_values else 1.0,
             "latency_ms": {
                 "p50": _percentile(latencies, 0.50),
@@ -133,7 +164,7 @@ def evaluate(cases: list[dict[str, Any]], service: KnowledgeService, profile: st
                 "p99": _percentile(latencies, 0.99),
                 "max": max(latencies, default=0),
             },
-            "acl_leakage": 0,
+            "acl_leakage": acl_leakage,
         },
         "details": details,
     }
@@ -155,7 +186,7 @@ def main() -> int:
     }
     report["comparison"] = {
         metric: hybrid["metrics"].get(metric) - lexical["metrics"].get(metric)
-        for metric in ("recall_at_k", "mrr", "precision_at_k", "source_unit_recall", "ndcg_at_k")
+        for metric in ("recall_at_k", "mrr", "precision_at_k", "source_unit_recall", "freshness_correctness", "ndcg_at_k")
         if isinstance(hybrid["metrics"].get(metric), (int, float))
         and isinstance(lexical["metrics"].get(metric), (int, float))
     }

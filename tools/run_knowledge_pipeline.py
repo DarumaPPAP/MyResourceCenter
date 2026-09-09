@@ -37,7 +37,18 @@ def main() -> int:
     parser.add_argument("--folder-id", default=os.environ.get("GOOGLE_DRIVE_SOURCE_FOLDER_ID", ""))
     parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/production")))
     parser.add_argument("--profile", choices=("lexical_baseline_v1", "hybrid_v1"), default="hybrid_v1")
+    parser.add_argument(
+        "--cases",
+        type=Path,
+        default=Path(os.environ["KNOWLEDGE_EVALUATION_CASES"]) if os.environ.get("KNOWLEDGE_EVALUATION_CASES") else None,
+        help="gold evaluation set used before promotion",
+    )
     args = parser.parse_args()
+    if args.cases is None:
+        if args.environment == "dev":
+            args.cases = ROOT / "catalog/knowledge-evaluation.json"
+        else:
+            raise SystemExit("--cases or KNOWLEDGE_EVALUATION_CASES is required outside dev")
     if not args.folder_id:
         raise SystemExit("GOOGLE_DRIVE_SOURCE_FOLDER_ID or --folder-id is required")
 
@@ -74,6 +85,22 @@ def main() -> int:
         print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
         return 1
     output["validation"] = json.loads(validated.stdout)
+
+    evaluated = run_tool(
+        "evaluate_knowledge_revision.py",
+        args.runtime_dir,
+        "--environment",
+        args.environment,
+        "--revision",
+        revision,
+        "--cases",
+        str(args.cases),
+    )
+    if evaluated.returncode != 0:
+        output.update({"status": "evaluation_failed", "evaluation_stdout": evaluated.stdout[-4000:], "evaluation_stderr": evaluated.stderr[-2000:]})
+        print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
+        return 1
+    output["evaluation"] = json.loads(evaluated.stdout)
 
     promoted = run_tool(
         "promote_knowledge_revision.py",
