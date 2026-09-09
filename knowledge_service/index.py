@@ -531,6 +531,8 @@ class KnowledgeIndexAdapter:
             for key in (
                 "updated_at",
                 "last_sync_run_id",
+                "last_sync_started_at",
+                "last_sync_finished_at",
                 "last_successful_sync_at",
                 "last_sync_duration_ms",
                 "sync_counts",

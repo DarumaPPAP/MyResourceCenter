@@ -46,6 +46,8 @@ def execute(args: argparse.Namespace) -> int:
         "source_revision": runtime_state.get("current_source_revision"),
         "revision_record": str(revision_record_path(args.runtime_dir, args.revision).name),
         "last_sync_run_id": runtime_state.get("last_run_id"),
+        "last_sync_started_at": runtime_state.get("last_run_started_at"),
+        "last_sync_finished_at": runtime_state.get("last_run_finished_at"),
         "last_successful_sync_at": runtime_state.get("last_successful_sync_at"),
         "last_sync_duration_ms": runtime_state.get("last_run_duration_ms"),
         "sync_counts": {

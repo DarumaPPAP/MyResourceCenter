@@ -588,6 +588,8 @@ class SyncRunResult:
     blocked_count: int
     status: str
     duration_ms: int
+    started_at: str
+    finished_at: str
 
 
 class KnowledgeSyncEngine:
@@ -627,6 +629,7 @@ class KnowledgeSyncEngine:
         if mode not in {"full", "incremental"}:
             raise ValueError("mode must be full or incremental")
         started = time.perf_counter()
+        started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         state = self.store.load()
         files, next_cursor = self._discover(state, mode)
         runtime_files = dict(state.get("files") or {})
@@ -698,6 +701,7 @@ class KnowledgeSyncEngine:
             if isinstance(item, Mapping) and item.get("status") == "READY"
         )
         aggregate_revision = "src-" + _digest(source_revisions)[:16].upper()
+        finished_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         next_state = {
             "schema_version": 1,
             "source_folder_id": self.source_folder_id,
@@ -705,7 +709,9 @@ class KnowledgeSyncEngine:
             "last_run_id": run_id,
             "last_run_mode": mode,
             "last_run_status": "FAILED" if failed else ("BLOCKED" if blocked else "READY"),
-            "last_run_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "last_run_at": finished_at,
+            "last_run_started_at": started_at,
+            "last_run_finished_at": finished_at,
             "last_run_duration_ms": max(0, int((time.perf_counter() - started) * 1000)),
             "last_run_changed_count": changed,
             "last_run_unchanged_count": unchanged,
@@ -732,6 +738,8 @@ class KnowledgeSyncEngine:
             blocked_count=blocked,
             status=status,
             duration_ms=int(next_state["last_run_duration_ms"]),
+            started_at=started_at,
+            finished_at=finished_at,
         )
 
 

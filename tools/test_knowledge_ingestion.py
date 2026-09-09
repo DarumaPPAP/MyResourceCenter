@@ -134,6 +134,8 @@ class KnowledgeIngestionTests(unittest.TestCase):
             self.assertEqual(state["files"][file.file_id]["status"], "READY")
             self.assertEqual(state["last_run_changed_count"], 1)
             self.assertEqual(state["last_run_failed_count"], 0)
+            self.assertTrue(state["last_run_started_at"])
+            self.assertTrue(state["last_run_finished_at"])
             self.assertTrue(state["last_successful_sync_at"])
             self.assertNotIn("binary", state["files"][file.file_id])
             self.assertGreater(len(load_runtime_chunks(state_dir)), 0)

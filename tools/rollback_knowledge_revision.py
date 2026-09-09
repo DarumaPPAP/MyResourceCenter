@@ -42,6 +42,8 @@ def execute(args: argparse.Namespace) -> int:
         "revision_record": str(revision_record_path(args.runtime_dir, args.revision).name),
         "rollback_reason": args.reason,
         "last_sync_run_id": snapshot.get("last_run_id"),
+        "last_sync_started_at": snapshot.get("last_run_started_at"),
+        "last_sync_finished_at": snapshot.get("last_run_finished_at"),
         "last_successful_sync_at": snapshot.get("last_successful_sync_at"),
         "last_sync_duration_ms": snapshot.get("last_run_duration_ms"),
         "sync_counts": {
