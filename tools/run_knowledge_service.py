@@ -71,7 +71,7 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    embedding_provider = configured_embedding_provider()
+    embedding_provider = configured_embedding_provider(role="query")
     index = KnowledgeIndexAdapter(
         ROOT,
         state_path=resolve_index_state_path(args.runtime_dir, args.index_state),

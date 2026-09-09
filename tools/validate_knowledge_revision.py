@@ -40,7 +40,7 @@ def execute(args: argparse.Namespace) -> int:
         ROOT,
         state_path=args.runtime_dir / ".validate-state.json",
         runtime_state_dir=args.runtime_dir,
-        embedding_provider=configured_embedding_provider(),
+        embedding_provider=configured_embedding_provider(role="index"),
     )
     selected = index.hybrid_index_revision if profile == "hybrid_v1" else index.index_revision
     errors: list[str] = []

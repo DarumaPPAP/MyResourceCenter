@@ -23,7 +23,7 @@ def execute(args: argparse.Namespace) -> int:
         ROOT,
         state_path=state_dir / ".build-state.json",
         runtime_state_dir=state_dir,
-        embedding_provider=configured_embedding_provider(),
+        embedding_provider=configured_embedding_provider(role="index"),
     )
     record = index.revision_record()
     selected_revision = record["hybrid_index_revision"] if args.profile == "hybrid_v1" else record["index_revision"]

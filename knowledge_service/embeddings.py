@@ -310,13 +310,24 @@ class OpenAICompatibleEmbeddingProvider:
         self.dimensions = config.dimensions or 0
 
     @classmethod
-    def from_environment(cls) -> "OpenAICompatibleEmbeddingProvider":
+    def from_environment(cls, *, role: str = "query") -> "OpenAICompatibleEmbeddingProvider":
+        if role not in {"query", "index"}:
+            raise ValueError("embedding role must be query or index")
         endpoint = os.environ.get("KNOWLEDGE_EMBEDDING_ENDPOINT", "").strip()
-        api_key = (
-            os.environ.get("KNOWLEDGE_EMBEDDING_QUERY_API_KEY", "").strip()
-            or os.environ.get("KNOWLEDGE_EMBEDDING_INDEX_API_KEY", "").strip()
-            or os.environ.get("KNOWLEDGE_EMBEDDING_API_KEY", "").strip()
+        role_key_name = (
+            "KNOWLEDGE_EMBEDDING_QUERY_API_KEY"
+            if role == "query"
+            else "KNOWLEDGE_EMBEDDING_INDEX_API_KEY"
         )
+        configured_role_key = os.environ.get(role_key_name, "").strip()
+        other_role_key_name = (
+            "KNOWLEDGE_EMBEDDING_INDEX_API_KEY"
+            if role == "query"
+            else "KNOWLEDGE_EMBEDDING_QUERY_API_KEY"
+        )
+        if not configured_role_key and os.environ.get(other_role_key_name, "").strip():
+            raise ValueError(f"{role} embedding key is required; the other role key cannot be reused")
+        api_key = configured_role_key or os.environ.get("KNOWLEDGE_EMBEDDING_API_KEY", "").strip()
         model = os.environ.get("KNOWLEDGE_EMBEDDING_MODEL", "").strip()
         raw_dimensions = os.environ.get("KNOWLEDGE_EMBEDDING_DIMENSIONS", "").strip()
         dimensions = int(raw_dimensions) if raw_dimensions else None
@@ -390,8 +401,11 @@ class OpenAICompatibleEmbeddingProvider:
         }
 
 
-def configured_embedding_provider() -> EmbeddingProvider:
+def configured_embedding_provider(*, role: str = "query") -> EmbeddingProvider:
     """Resolve the provider without ever accepting credentials from source data."""
+
+    if role not in {"query", "index"}:
+        raise ValueError("embedding role must be query or index")
 
     configured = [
         os.environ.get(name, "").strip()
@@ -405,7 +419,7 @@ def configured_embedding_provider() -> EmbeddingProvider:
     ]
     provider: EmbeddingProvider
     if any(configured):
-        provider = OpenAICompatibleEmbeddingProvider.from_environment()
+        provider = OpenAICompatibleEmbeddingProvider.from_environment(role=role)
     else:
         provider = DeterministicEmbeddingProvider()
     return CircuitBreakingEmbeddingProvider(

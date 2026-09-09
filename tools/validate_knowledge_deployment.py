@@ -91,6 +91,12 @@ def main() -> int:
             raise AssertionError(f".env.sync.example is missing {required}")
     if "GOOGLE_DRIVE" in service_env or "GOOGLE_APPLICATION_CREDENTIALS" in service_env:
         raise AssertionError("retrieval service env must not contain Drive credentials")
+    if "KNOWLEDGE_EMBEDDING_INDEX_API_KEY" in service_env or "KNOWLEDGE_EMBEDDING_API_KEY" in service_env:
+        raise AssertionError("retrieval service env must not contain index or legacy embedding credentials")
+    if "KNOWLEDGE_EMBEDDING_QUERY_API_KEY" in sync_env:
+        raise AssertionError("sync worker env must not contain query embedding credentials")
+    if "KNOWLEDGE_EMBEDDING_API_KEY" in sync_env:
+        raise AssertionError("sync worker env must not contain legacy embedding credentials")
 
     print("Knowledge deployment static validation passed")
     return 0

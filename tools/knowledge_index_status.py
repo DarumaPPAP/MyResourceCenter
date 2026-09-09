@@ -24,7 +24,7 @@ def main() -> int:
         state_path=args.runtime_dir / "index-state.json",
         runtime_state_dir=args.runtime_dir,
         runtime_snapshot_mode="promoted",
-        embedding_provider=configured_embedding_provider(),
+        embedding_provider=configured_embedding_provider(role="query"),
     )
     print(json.dumps(index.health(), ensure_ascii=False, sort_keys=True, indent=2))
     return 0 if index.health().get("ready") else 1

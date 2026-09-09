@@ -41,6 +41,33 @@ class KnowledgeHybridTests(unittest.TestCase):
             provider = OpenAICompatibleEmbeddingProvider.from_environment()
         self.assertEqual(provider.config.api_key, "query-key")
 
+    def test_embedding_provider_uses_index_key_only_for_index_role(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "KNOWLEDGE_EMBEDDING_ENDPOINT": "https://embeddings.example.test/v1",
+                "KNOWLEDGE_EMBEDDING_QUERY_API_KEY": "query-key",
+                "KNOWLEDGE_EMBEDDING_INDEX_API_KEY": "index-key",
+                "KNOWLEDGE_EMBEDDING_MODEL": "embed-v1",
+            },
+            clear=True,
+        ):
+            provider = OpenAICompatibleEmbeddingProvider.from_environment(role="index")
+        self.assertEqual(provider.config.api_key, "index-key")
+
+    def test_embedding_provider_rejects_other_role_key(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "KNOWLEDGE_EMBEDDING_ENDPOINT": "https://embeddings.example.test/v1",
+                "KNOWLEDGE_EMBEDDING_INDEX_API_KEY": "index-key",
+                "KNOWLEDGE_EMBEDDING_MODEL": "embed-v1",
+            },
+            clear=True,
+        ):
+            with self.assertRaisesRegex(ValueError, "query embedding key"):
+                OpenAICompatibleEmbeddingProvider.from_environment(role="query")
+
     def test_embedding_circuit_breaker_opens_and_recovers(self):
         class FlakyProvider:
             model_version = "flaky-v1"
