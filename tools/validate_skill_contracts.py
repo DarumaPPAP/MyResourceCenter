@@ -20,7 +20,8 @@ REQUIRED_GOVERNANCE_CONSUMERS = [
 
 REQUIRED_TOKENS = {
     "resource-center-governance/SKILL.md": [
-        "sources/Original/",
+        "Google Drive",
+        "Legacy mirror",
         "BLOCKED_ORIGINAL_UNREADABLE",
         "LANGUAGE_UNVERIFIED",
         "PENDING_JAPANESE_PRESENTATION",
@@ -28,36 +29,32 @@ REQUIRED_TOKENS = {
         "Tool limitation is not architecture",
     ],
     "document-language-routing/SKILL.md": [
+        "Google Drive",
         "LANGUAGE_UNVERIFIED",
         "PENDING_JAPANESE_PRESENTATION",
         "Primary: 日本語版を読む",
         "Secondary: Originalを見る",
     ],
     "registered-source-grounding/SKILL.md": [
+        "Google Drive",
         "BLOCKED_ORIGINAL_UNREADABLE",
-        "Git LFS pointer",
-        "sources/Original/",
+        "Legacy mirror",
     ],
     "portal-presentation-publish/SKILL.md": [
+        "Google Drive",
         "DONE_JAPANESE_PRESENTATION",
         "PENDING_DEPLOY",
         "read-back",
-        "Primary action",
     ],
 }
 
 FORBIDDEN_REGRESSIONS = [
-    "Google Drive `/Sources` をCanonical Original Storage",
-    "Canonical Drive Original",
-    "Catalogに登録されたGoogle Drive Originalへ固定",
-    "Google Drive Original   = AI / factual Source of Truth",
-    "GitHub sources/Original = Legacy mirror",
-]
-
-REQUIRED_LFS_ATTRIBUTES = [
-    "*.pdf filter=lfs diff=lfs merge=lfs -text",
-    "*.pptx filter=lfs diff=lfs merge=lfs -text",
-    "*.png filter=lfs diff=lfs merge=lfs -text",
+    "canonicalStorage must be github-repository",
+    "Canonical Originalは**GitHub repository",
+    "Canonical Originalが `sources/Original/`",
+    "GitHub Original Binary  = AI / factual Source of Truth",
+    "GitHub Original Binary = factual truth",
+    "Tool制約でDrive等へCanonicalを切り替えない",
 ]
 
 
@@ -93,7 +90,7 @@ def validate_skill_files(errors: list[str]) -> None:
         text = path.read_text(encoding="utf-8")
         for forbidden in FORBIDDEN_REGRESSIONS:
             if forbidden in text:
-                fail(errors, f"{path.relative_to(ROOT)} contains forbidden legacy contract: {forbidden}")
+                fail(errors, f"{path.relative_to(ROOT)} contains forbidden GitHub-canonical regression: {forbidden}")
 
 
 def validate_storage_contract(errors: list[str]) -> None:
@@ -104,63 +101,60 @@ def validate_storage_contract(errors: list[str]) -> None:
 
     data = json.loads(path.read_text(encoding="utf-8"))
 
-    if data.get("canonicalStorage") != "github-repository":
-        fail(errors, "canonicalStorage must be github-repository")
+    if data.get("canonicalStorage") != "google-drive":
+        fail(errors, "canonicalStorage must be google-drive")
 
-    if data.get("root", {}).get("path") != "sources/Original/":
-        fail(errors, "canonical root path must be sources/Original/")
+    root = data.get("root", {})
+    if root.get("provider") != "google-drive":
+        fail(errors, "canonical root provider must be google-drive")
+    if root.get("name") != "Sources":
+        fail(errors, "canonical root name must be Sources")
+    if not root.get("id"):
+        fail(errors, "canonical Drive root id is required")
+
+    folders = data.get("folders", {})
+    for key in ("pdf", "pptx", "intake"):
+        if not folders.get(key, {}).get("id"):
+            fail(errors, f"canonical Drive folder id missing: {key}")
 
     grounding = data.get("grounding", {})
-    if grounding.get("sourceOfTruth") != "github-original-binary":
-        fail(errors, "grounding.sourceOfTruth must be github-original-binary")
-    if grounding.get("lfsPointerIsOriginalContent") is not False:
-        fail(errors, "grounding.lfsPointerIsOriginalContent must be false")
+    if grounding.get("sourceOfTruth") != "google-drive-original":
+        fail(errors, "grounding.sourceOfTruth must be google-drive-original")
+    if grounding.get("derivedArtifactsAreEvidence") is not False:
+        fail(errors, "derivedArtifactsAreEvidence must be false")
+    if grounding.get("githubLegacyMirrorIsCanonical") is not False:
+        fail(errors, "GitHub legacy mirror must not be canonical")
     if grounding.get("toolLimitationMayChangeCanonicalStorage") is not False:
         fail(errors, "tool limitations must not be allowed to change canonical storage")
 
-    transport = data.get("transport", {})
-    if transport.get("pointerIsOriginalContent") is not False:
-        fail(errors, "transport.pointerIsOriginalContent must be false")
-    if transport.get("pointerOnlyState") != "BLOCKED_ORIGINAL_UNREADABLE":
-        fail(errors, "pointerOnlyState must be BLOCKED_ORIGINAL_UNREADABLE")
-
-
-def validate_lfs_attributes(errors: list[str]) -> None:
-    path = ROOT / ".gitattributes"
-    if not path.exists():
-        fail(errors, "missing .gitattributes")
-        return
-
-    lines = {
-        line.strip()
-        for line in path.read_text(encoding="utf-8").splitlines()
-        if line.strip() and not line.lstrip().startswith("#")
-    }
-
-    for required in REQUIRED_LFS_ATTRIBUTES:
-        if required not in lines:
-            fail(errors, f".gitattributes missing required LFS rule: {required}")
+    github = data.get("github", {})
+    if github.get("legacyOriginalMirror") != "sources/Original/":
+        fail(errors, "GitHub legacy mirror path must be sources/Original/")
+    if github.get("legacyOriginalMirrorCanonical") is not False:
+        fail(errors, "GitHub legacy mirror must be explicitly non-canonical")
 
 
 def validate_readmes(errors: list[str]) -> None:
-    for relative in ["README.md", "sources/Original/README.md"]:
+    required = {
+        "README.md": ["Google Drive", "sources/Original/", "Legacy"],
+        "sources/Original/README.md": ["Google Drive", "Legacy mirror", "Canonical"],
+    }
+
+    for relative, tokens in required.items():
         path = ROOT / relative
         if not path.exists():
             fail(errors, f"missing {relative}")
             continue
         text = path.read_text(encoding="utf-8")
-        if "sources/Original/" not in text:
-            fail(errors, f"{relative} must identify sources/Original/")
-        for forbidden in FORBIDDEN_REGRESSIONS:
-            if forbidden in text:
-                fail(errors, f"{relative} contains forbidden legacy contract: {forbidden}")
+        for token in tokens:
+            if token not in text:
+                fail(errors, f"{relative} missing storage contract token: {token}")
 
 
 def main() -> None:
     errors: list[str] = []
     validate_skill_files(errors)
     validate_storage_contract(errors)
-    validate_lfs_attributes(errors)
     validate_readmes(errors)
 
     if errors:
@@ -169,7 +163,7 @@ def main() -> None:
             print(f"- {error}")
         raise SystemExit(1)
 
-    print("OK: resource center Skill / storage / LFS contracts are consistent")
+    print("OK: resource center Skill / Google Drive storage contracts are consistent")
 
 
 if __name__ == "__main__":
