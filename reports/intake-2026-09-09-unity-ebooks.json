@@ -1,0 +1,14 @@
+{
+  "date": "2026-09-09",
+  "source": "google-drive:/Sources/未登録",
+  "destination": "google-drive:/Sources/pdf",
+  "language": "ja",
+  "format": "PDF",
+  "registered": 18,
+  "inventoryBefore": 82,
+  "inventoryAfter": 100,
+  "pdfBefore": 61,
+  "pdfAfter": 79,
+  "japaneseBefore": 57,
+  "japaneseAfter": 75
+}
