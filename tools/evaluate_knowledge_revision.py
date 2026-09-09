@@ -30,6 +30,8 @@ def _gate(hybrid: dict[str, Any], lexical: dict[str, Any]) -> dict[str, Any]:
         "provenance_completeness": float(hybrid_metrics.get("provenance_completeness", 0.0)) >= 1.0,
         "freshness_correctness": float(hybrid_metrics.get("freshness_correctness", 0.0)) >= 1.0,
         "acl_leakage": int(hybrid_metrics.get("acl_leakage", 1)) == 0,
+        "expected_status_accuracy": float(hybrid_metrics.get("expected_status_accuracy", 0.0)) >= 1.0,
+        "expected_document_match_accuracy": float(hybrid_metrics.get("expected_document_match_accuracy", 0.0)) >= 1.0,
         "recall_not_below_lexical": float(hybrid_metrics.get("recall_at_k", 0.0))
         >= float(lexical_metrics.get("recall_at_k", 0.0)),
         "mrr_not_below_lexical": float(hybrid_metrics.get("mrr", 0.0))
@@ -45,6 +47,8 @@ def _gate(hybrid: dict[str, Any], lexical: dict[str, Any]) -> dict[str, Any]:
             "provenance_completeness_min": 1.0,
             "freshness_correctness_min": 1.0,
             "acl_leakage_max": 0,
+            "expected_status_accuracy_min": 1.0,
+            "expected_document_match_accuracy_min": 1.0,
         },
     }
 

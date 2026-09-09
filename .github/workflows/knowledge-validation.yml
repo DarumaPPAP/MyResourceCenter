@@ -44,5 +44,7 @@ jobs:
         run: python tools/validate_progressive_knowledge.py
       - name: Deterministic catalog migration check
         run: python tools/migrate_catalog_v1_to_v1_1.py --check
+      - name: Evaluation gold set validation
+        run: python tools/validate_knowledge_evaluation.py
       - name: Existing retrieval evaluation
         run: python tools/evaluate_knowledge_retrieval.py

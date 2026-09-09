@@ -76,7 +76,13 @@ python tools/test_knowledge_retrieval.py
 python tools/evaluate_knowledge_retrieval.py
 ```
 
-The evaluation command runs the same gold set against `lexical_baseline_v1` and `hybrid_v1`, returning both profiles plus a numeric comparison. It records Recall@k, MRR, Precision@k, nDCG@k, source-unit recall, no-answer false positives, provenance completeness, ACL leakage, and latency P50/P95/P99.
+The evaluation command runs the same gold set against `lexical_baseline_v1` and `hybrid_v1`, returning both profiles plus a numeric comparison. It records Recall@k, MRR, Precision@k, nDCG@k, source-unit recall, no-answer false positives, provenance completeness, ACL leakage, expected-status accuracy, and latency P50/P95/P99.
+
+The checked-in gold set contains the seven required evaluation groups: `exact_term`, `semantic`, `cross_document`, `negative`, `ambiguous`, `permission`, and `freshness`. Cross-document and ambiguous cases use `expectedDocumentsMode: all`, so every expected source document must appear within top-k. Permission cases specify an expected `blocked` status and a low-privilege scope; they are excluded from the normal privileged staging workload and can be run with the separate restricted-token option below. Freshness cases pin the expected Source Revision and fail when a source update is not reflected.
+
+```bash
+python tools/validate_knowledge_evaluation.py
+```
 
 `catalog/knowledge-access.json` is the server-owned default access policy. Document visibility and allowed scopes are not taken from request filters or body fields.
 
@@ -91,6 +97,12 @@ python tools/run_knowledge_staging_acceptance.py \
   --mode smoke \
   --output reports/knowledge-staging-smoke.json
 
+export KNOWLEDGE_LIMITED_TOKEN="<injected-low-privilege-token>"
+python tools/run_knowledge_staging_acceptance.py \
+  --base-url https://knowledge-staging.example.internal \
+  --permission-token-env KNOWLEDGE_LIMITED_TOKEN \
+  --mode smoke --output reports/knowledge-staging-acl-smoke.json
+
 python tools/run_knowledge_staging_acceptance.py \
   --base-url https://knowledge-staging.example.internal \
   --mode load --requests 1000 --concurrency 20 --p95-slo-ms 500 \
@@ -102,4 +114,4 @@ python tools/run_knowledge_staging_acceptance.py \
   --output reports/knowledge-staging-soak.json
 ```
 
-The smoke pass checks `/livez`, `/readyz`, `/v1/knowledge/health`, the gold retrieval cases, HTTP authentication, request-body identity rejection, management-route absence, the read-only MCP tool list, and an authenticated MCP search. Load and soak modes repeat the gold retrieval cases and latency checks; every run still performs the initial health and security boundary checks, and fails when the optional P95 threshold or any contract/security check fails.
+The smoke pass checks `/livez`, `/readyz`, `/v1/knowledge/health`, the gold retrieval cases, HTTP authentication, request-body identity rejection, management-route absence, the read-only MCP tool list, and an authenticated MCP search. When `--permission-token-env` is supplied, the permission cases are replayed with that low-privilege token and must return the declared `blocked` status without results or metadata. Load and soak modes repeat the gold retrieval cases and latency checks; every run still performs the initial health and security boundary checks, and fails when the optional P95 threshold or any contract/security check fails.

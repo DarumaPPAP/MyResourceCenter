@@ -16,6 +16,10 @@ from knowledge_service.index import KnowledgeIndexAdapter  # noqa: E402
 from knowledge_service.service import KnowledgeService  # noqa: E402
 
 
+EXPECTED_STATUSES = {"success", "empty", "partial", "stale", "blocked", "unavailable"}
+EXPECTED_DOCUMENT_MODES = {"any", "all"}
+
+
 def load_cases(path: Path) -> list[dict[str, Any]]:
     payload = json.loads(path.read_text(encoding="utf-8"))
     cases = payload.get("cases") if isinstance(payload, dict) else None
@@ -49,7 +53,7 @@ def evaluate(
     provenance_prefixes: tuple[str, ...] = ("sources/evidence/", "runtime/knowledge/"),
 ) -> dict[str, Any]:
     identity = KnowledgeIdentity("evaluation", ("knowledge:read",))
-    recall_hits = 0
+    recall_sum = 0.0
     recall_total = 0
     reciprocal_ranks: list[float] = []
     precision_values: list[float] = []
@@ -62,6 +66,10 @@ def evaluate(
     freshness_total = 0
     freshness_hits = 0
     acl_leakage = 0
+    expected_status_total = 0
+    expected_status_hits = 0
+    expected_document_match_total = 0
+    expected_document_match_hits = 0
     ndcg_values: list[float] = []
     latencies: list[int] = []
     details: list[dict[str, Any]] = []
@@ -69,6 +77,14 @@ def evaluate(
     for case in cases:
         expected_documents = set(str(value) for value in case.get("expectedDocuments", []))
         top_k = int(case.get("topK", 5))
+        document_match_mode = str(case.get("expectedDocumentsMode") or "any")
+        if document_match_mode not in EXPECTED_DOCUMENT_MODES:
+            raise ValueError(f"expectedDocumentsMode must be any or all: {case.get('id')}")
+        expected_status = case.get("expectedStatus")
+        if expected_status is not None:
+            expected_status = str(expected_status)
+            if expected_status not in EXPECTED_STATUSES:
+                raise ValueError(f"expectedStatus is not supported: {case.get('id')}")
         case_scopes = case.get("allowedScopes") or ["knowledge:read"]
         if not isinstance(case_scopes, list):
             raise ValueError(f"allowedScopes must be an array: {case.get('id')}")
@@ -83,6 +99,18 @@ def evaluate(
         response = service.search(request, identity)
         returned_documents = [item.document_id for item in response.results]
         returned_set = set(returned_documents)
+        status_hit = expected_status is None or response.status == expected_status
+        if expected_status is not None:
+            expected_status_total += 1
+            expected_status_hits += int(status_hit)
+        expected_document_match = (
+            expected_documents.issubset(returned_set)
+            if document_match_mode == "all"
+            else bool(expected_documents.intersection(returned_set))
+        ) if expected_documents else True
+        if expected_documents:
+            expected_document_match_total += 1
+            expected_document_match_hits += int(expected_document_match)
         expected_source_units = {str(value) for value in case.get("expectedSourceUnits", [])}
         expected_source_revisions = {str(value) for value in case.get("expectedSourceRevisions", [])}
         forbidden_documents = {str(value) for value in case.get("forbiddenDocuments", [])}
@@ -97,8 +125,8 @@ def evaluate(
             relevances.append(1 if relevant else 0)
         if expected_documents:
             recall_total += 1
-            if expected_documents.intersection(returned_set):
-                recall_hits += 1
+            document_hits = expected_documents.intersection(returned_set)
+            recall_sum += len(document_hits) / len(expected_documents)
             first_rank = next((index + 1 for index, item in enumerate(returned_documents) if item in expected_documents), None)
             reciprocal_ranks.append(1.0 / first_rank if first_rank else 0.0)
             precision_values.append(
@@ -129,8 +157,14 @@ def evaluate(
                 "id": case.get("id"),
                 "kind": case.get("kind"),
                 "status": response.status,
+                "expected_status": expected_status,
+                "expected_status_hit": status_hit,
                 "returned_documents": returned_documents,
                 "returned_count": len(response.results),
+                "expected_documents_mode": document_match_mode,
+                "expected_documents_hit": expected_document_match,
+                "expected_document_count": len(expected_documents),
+                "returned_expected_document_count": len(expected_documents.intersection(returned_set)),
                 "latency_ms": response.diagnostics.latency_ms,
                 "expected_source_units_hit": bool(
                     expected_source_units
@@ -150,7 +184,7 @@ def evaluate(
         "indexRevision": service.index.hybrid_index_revision if profile == "hybrid_v1" else service.index.index_revision,
         "cases": len(cases),
         "metrics": {
-            "recall_at_k": recall_hits / recall_total if recall_total else 1.0,
+            "recall_at_k": recall_sum / recall_total if recall_total else 1.0,
             "mrr": sum(reciprocal_ranks) / len(reciprocal_ranks) if reciprocal_ranks else 1.0,
             "precision_at_k": sum(precision_values) / len(precision_values) if precision_values else 1.0,
             "no_answer_false_positive_rate": negative_false_positives / negative_total if negative_total else 0.0,
@@ -165,6 +199,12 @@ def evaluate(
                 "max": max(latencies, default=0),
             },
             "acl_leakage": acl_leakage,
+            "expected_status_accuracy": expected_status_hits / expected_status_total if expected_status_total else 1.0,
+            "expected_document_match_accuracy": (
+                expected_document_match_hits / expected_document_match_total
+                if expected_document_match_total
+                else 1.0
+            ),
         },
         "details": details,
     }

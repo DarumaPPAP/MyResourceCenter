@@ -58,7 +58,12 @@ def publish(*, root: Path = ROOT, revision_dir: Path | None = None, state_path: 
     )
     evaluation = evaluate(load_cases(cases_path or root / "catalog/knowledge-evaluation.json"), KnowledgeService(adapter))
     metrics = evaluation["metrics"]
-    if metrics["provenance_completeness"] < 1.0 or metrics["acl_leakage"] != 0:
+    if (
+        metrics["provenance_completeness"] < 1.0
+        or metrics["acl_leakage"] != 0
+        or metrics.get("expected_status_accuracy", 0.0) < 1.0
+        or metrics.get("expected_document_match_accuracy", 0.0) < 1.0
+    ):
         raise RuntimeError("golden retrieval evaluation failed; Current was not changed")
 
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")

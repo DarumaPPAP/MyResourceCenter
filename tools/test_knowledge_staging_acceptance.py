@@ -34,6 +34,53 @@ class KnowledgeStagingAcceptanceTests(unittest.TestCase):
         self.assertEqual(failures, [])
         self.assertTrue(safe["passed"])
 
+    def test_result_validator_checks_all_documents_status_and_freshness(self):
+        case = {
+            "id": "cross",
+            "kind": "cross_document",
+            "expectedDocuments": ["DOC-A", "DOC-B"],
+            "expectedDocumentsMode": "all",
+            "expectedSourceRevisions": ["source-2"],
+            "expectedStatus": "success",
+        }
+        failures, safe = _result_failures(
+            {
+                "status": "success",
+                "results": [
+                    {"document_id": "DOC-A", "source_revision": "source-1", "provenance": {"workspace_path": "sources/evidence/DOC-A", "evidence_id": "E-A"}},
+                    {"document_id": "DOC-B", "source_revision": "source-2", "provenance": {"workspace_path": "sources/evidence/DOC-B", "evidence_id": "E-B"}},
+                ],
+                "diagnostics": {"trace_id": "trace-2"},
+                "index_revision": "idx-2",
+            },
+            case,
+            "hybrid_v1",
+        )
+        self.assertEqual(failures, [])
+        self.assertTrue(safe["expected_documents_hit"])
+        self.assertTrue(safe["expected_source_revision_hit"])
+
+    def test_result_validator_accepts_explicit_permission_block(self):
+        case = {
+            "id": "permission",
+            "kind": "permission",
+            "expectedDocuments": [],
+            "expectedStatus": "blocked",
+            "answerable": False,
+        }
+        failures, safe = _result_failures(
+            {
+                "status": "blocked",
+                "results": [],
+                "diagnostics": {"trace_id": "trace-3"},
+                "index_revision": "idx-3",
+            },
+            case,
+            "hybrid_v1",
+        )
+        self.assertEqual(failures, [])
+        self.assertTrue(safe["expected_status_hit"])
+
     def test_summary_exposes_latency_and_failure_without_content(self):
         summary = summarize_records(
             [

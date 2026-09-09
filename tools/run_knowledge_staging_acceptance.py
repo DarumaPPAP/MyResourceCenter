@@ -116,16 +116,29 @@ def _result_failures(payload: Mapping[str, Any], case: Mapping[str, Any], profil
         results = []
     status = str(payload.get("status") or "")
     expected_documents = {str(value) for value in case.get("expectedDocuments", [])}
+    expected_document_mode = str(case.get("expectedDocumentsMode") or "any")
+    expected_status = str(case.get("expectedStatus") or "")
     is_negative = case.get("answerable") is False or not expected_documents
     returned_documents = [str(item.get("document_id")) for item in results if isinstance(item, Mapping) and item.get("document_id")]
-    if is_negative:
-        if status != "empty" or results:
-            failures.append("negative_query_returned_evidence")
-    else:
-        if status != "success":
-            failures.append(f"unexpected_status:{status or 'missing'}")
-        if not expected_documents.intersection(returned_documents):
-            failures.append("expected_document_missing")
+    if expected_status and status != expected_status:
+        failures.append(f"unexpected_status:{status or 'missing'}")
+    if expected_status in {"blocked", "partial", "stale", "unavailable"} and results:
+        failures.append("unexpected_results_for_non_success_status")
+    if not expected_status:
+        if is_negative:
+            if status != "empty" or results:
+                failures.append("negative_query_returned_evidence")
+        else:
+            if status != "success":
+                failures.append(f"unexpected_status:{status or 'missing'}")
+            returned_set = set(returned_documents)
+            documents_match = (
+                expected_documents.issubset(returned_set)
+                if expected_document_mode == "all"
+                else bool(expected_documents.intersection(returned_set))
+            )
+            if not documents_match:
+                failures.append("expected_document_missing")
     expected_units = {str(value) for value in case.get("expectedSourceUnits", [])}
     if expected_units and not any(
         expected_units.intersection({str(unit) for unit in item.get("source_units", [])})
@@ -133,6 +146,13 @@ def _result_failures(payload: Mapping[str, Any], case: Mapping[str, Any], profil
         if isinstance(item, Mapping)
     ):
         failures.append("expected_source_unit_missing")
+    expected_revisions = {str(value) for value in case.get("expectedSourceRevisions", [])}
+    if expected_revisions and not any(
+        str(item.get("source_revision") or "") in expected_revisions
+        for item in results
+        if isinstance(item, Mapping)
+    ):
+        failures.append("expected_source_revision_missing")
     provenance_complete = True
     for item in results:
         if not isinstance(item, Mapping):
@@ -153,8 +173,26 @@ def _result_failures(payload: Mapping[str, Any], case: Mapping[str, Any], profil
         "kind": str(case.get("kind") or "unknown"),
         "profile": profile,
         "status": status,
+        "expected_status": expected_status or None,
+        "expected_status_hit": not expected_status or status == expected_status,
         "returned_count": len(results),
         "document_ids": returned_documents[:20],
+        "expected_documents_mode": expected_document_mode,
+        "expected_document_count": len(expected_documents),
+        "returned_expected_document_count": len(expected_documents.intersection(set(returned_documents))),
+        "expected_documents_hit": (
+            expected_documents.issubset(set(returned_documents))
+            if expected_document_mode == "all"
+            else bool(expected_documents.intersection(set(returned_documents)))
+        ) if expected_documents else True,
+        "expected_source_revision_hit": bool(
+            expected_revisions
+            and any(
+                str(item.get("source_revision") or "") in expected_revisions
+                for item in results
+                if isinstance(item, Mapping)
+            )
+        ) if expected_revisions else True,
         "index_revision": payload.get("index_revision"),
         "provenance_complete": provenance_complete,
         "passed": not failures,
@@ -326,6 +364,11 @@ def main() -> int:
     parser.add_argument("--interval-seconds", type=float, default=60)
     parser.add_argument("--timeout-seconds", type=float, default=10)
     parser.add_argument("--p95-slo-ms", type=int, default=0, help="Optional p95 threshold; zero disables the threshold")
+    parser.add_argument(
+        "--permission-token-env",
+        default="",
+        help="Optional environment variable for a low-privilege bearer token used only by permission cases",
+    )
     parser.add_argument("--skip-security-tests", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
@@ -342,26 +385,34 @@ def main() -> int:
     if not token:
         parser.error(f"the bearer token must be supplied through {args.token_env}; it is never accepted as a CLI argument")
     cases = load_cases(args.cases)
-    if not cases:
-        parser.error("the evaluation case file must not be empty")
+    active_cases = [case for case in cases if not bool(case.get("skipStagingAcceptance"))]
+    if not active_cases:
+        parser.error("the evaluation case file must contain at least one staging case")
+    skipped_case_ids = [str(case.get("id") or "unknown") for case in cases if case not in active_cases]
+    permission_cases = [case for case in cases if str(case.get("kind") or "") == "permission"]
+    permission_token = ""
+    if args.permission_token_env:
+        permission_token = os.environ.get(args.permission_token_env, "").strip()
+        if not permission_token:
+            parser.error(f"the permission bearer token must be supplied through {args.permission_token_env}")
 
     started_at = utc_now()
     probe = StagingProbe(args.base_url, token, args.timeout_seconds)
     health = probe_health(probe)
     security = {"passed": True, "checks": []}
     if not args.skip_security_tests:
-        security = probe_security(probe, str(cases[0].get("query") or "health check"))
+        security = probe_security(probe, str(active_cases[0].get("query") or "health check"))
 
     if args.mode == "smoke":
-        records = run_cases(probe, cases, args.profile, len(cases), 1)
+        records = run_cases(probe, active_cases, args.profile, len(active_cases), 1)
     elif args.mode == "load":
-        records = run_cases(probe, cases, args.profile, args.requests, args.concurrency)
+        records = run_cases(probe, active_cases, args.profile, args.requests, args.concurrency)
     else:
         records = []
         deadline = time.monotonic() + args.duration_seconds
-        batch_size = max(len(cases), args.concurrency)
+        batch_size = max(len(active_cases), args.concurrency)
         while time.monotonic() < deadline or not records:
-            records.extend(run_cases(probe, cases, args.profile, batch_size, args.concurrency))
+            records.extend(run_cases(probe, active_cases, args.profile, batch_size, args.concurrency))
             remaining = deadline - time.monotonic()
             if remaining > 0 and args.interval_seconds > 0:
                 time.sleep(min(args.interval_seconds, remaining))
@@ -372,6 +423,17 @@ def main() -> int:
         workload.setdefault("failure_samples", []).append(
             {"case_id": "__slo__", "failures": [f"p95_above_slo:{args.p95_slo_ms}"], "http_status": 200}
         )
+    permission_workload: dict[str, Any] = {
+        "configured": bool(permission_token),
+        "case_ids": [str(case.get("id") or "unknown") for case in permission_cases],
+        "passed": True,
+        "workload": None,
+    }
+    if permission_token and permission_cases:
+        permission_probe = StagingProbe(args.base_url, permission_token, args.timeout_seconds)
+        permission_records = run_cases(permission_probe, permission_cases, args.profile, len(permission_cases), 1)
+        permission_workload["workload"] = summarize_records(permission_records)
+        permission_workload["passed"] = bool(permission_workload["workload"]["passed"])
     report = {
         "schemaVersion": "1.0.0",
         "tool": "knowledge-staging-acceptance-v1",
@@ -379,12 +441,20 @@ def main() -> int:
         "mode": args.mode,
         "base_url": probe.base_url,
         "profile": args.profile,
+        "case_count": len(active_cases),
+        "skipped_case_ids": skipped_case_ids,
         "started_at": started_at,
         "finished_at": utc_now(),
         "health": health,
         "security": security,
         "workload": workload,
-        "passed": bool(health["passed"] and security["passed"] and workload["passed"]),
+        "permission_acceptance": permission_workload,
+        "passed": bool(
+            health["passed"]
+            and security["passed"]
+            and workload["passed"]
+            and permission_workload["passed"]
+        ),
     }
     rendered = json.dumps(report, ensure_ascii=False, indent=2) + "\n"
     if args.output:

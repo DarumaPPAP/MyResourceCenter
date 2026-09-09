@@ -23,6 +23,47 @@
       "expectedDocuments": [],
       "answerable": false,
       "topK": 5
+    },
+    {
+      "id": "cross-document-volumetric-rendering",
+      "kind": "cross_document",
+      "query": "volumetric rendering",
+      "expectedDocuments": ["DOC-FD9778E67484", "DOC-B169DDB37E0D"],
+      "expectedDocumentsMode": "all",
+      "topK": 20
+    },
+    {
+      "id": "ambiguous-rendering-performance",
+      "kind": "ambiguous",
+      "query": "lighting rendering",
+      "expectedDocuments": [
+        "DOC-B169DDB37E0D",
+        "DOC-39C21B4FE243",
+        "DOC-5298706AD10C",
+        "DOC-FD9778E67484"
+      ],
+      "expectedDocumentsMode": "all",
+      "topK": 20
+    },
+    {
+      "id": "permission-private-probe-volume",
+      "kind": "permission",
+      "query": "probe volume memory 73MB",
+      "expectedDocuments": [],
+      "forbiddenDocuments": ["DOC-C29B55EBE666"],
+      "allowedScopes": ["knowledge:read:limited"],
+      "expectedStatus": "blocked",
+      "answerable": false,
+      "skipStagingAcceptance": true,
+      "topK": 5
+    },
+    {
+      "id": "freshness-neural-light-grid",
+      "kind": "freshness",
+      "query": "precomputed lighting",
+      "expectedDocuments": ["DOC-39C21B4FE243"],
+      "expectedSourceRevisions": ["sha256:e157fc561dc3a6cf881a86dc30ca4ec8de155ff2521034d47c2d320b64001650"],
+      "topK": 5
     }
   ]
 }
