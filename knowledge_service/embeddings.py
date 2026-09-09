@@ -312,7 +312,11 @@ class OpenAICompatibleEmbeddingProvider:
     @classmethod
     def from_environment(cls) -> "OpenAICompatibleEmbeddingProvider":
         endpoint = os.environ.get("KNOWLEDGE_EMBEDDING_ENDPOINT", "").strip()
-        api_key = os.environ.get("KNOWLEDGE_EMBEDDING_API_KEY", "").strip()
+        api_key = (
+            os.environ.get("KNOWLEDGE_EMBEDDING_QUERY_API_KEY", "").strip()
+            or os.environ.get("KNOWLEDGE_EMBEDDING_INDEX_API_KEY", "").strip()
+            or os.environ.get("KNOWLEDGE_EMBEDDING_API_KEY", "").strip()
+        )
         model = os.environ.get("KNOWLEDGE_EMBEDDING_MODEL", "").strip()
         raw_dimensions = os.environ.get("KNOWLEDGE_EMBEDDING_DIMENSIONS", "").strip()
         dimensions = int(raw_dimensions) if raw_dimensions else None
@@ -393,6 +397,8 @@ def configured_embedding_provider() -> EmbeddingProvider:
         os.environ.get(name, "").strip()
         for name in (
             "KNOWLEDGE_EMBEDDING_ENDPOINT",
+            "KNOWLEDGE_EMBEDDING_QUERY_API_KEY",
+            "KNOWLEDGE_EMBEDDING_INDEX_API_KEY",
             "KNOWLEDGE_EMBEDDING_API_KEY",
             "KNOWLEDGE_EMBEDDING_MODEL",
         )

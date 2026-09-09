@@ -52,10 +52,22 @@ def main() -> int:
     if "run_knowledge_pipeline.py" not in entrypoint or "--profile hybrid_v1" not in entrypoint:
         raise AssertionError("sync worker must run the gated hybrid pipeline")
 
+    if service.get("env_file") != [".env.service"]:
+        raise AssertionError("retrieval service must load only .env.service")
+    if sync.get("env_file") != [".env.sync"]:
+        raise AssertionError("sync worker must load only .env.sync")
+
+    service_account_services = service_account.get("services")
+    if not isinstance(service_account_services, dict) or set(service_account_services) != {"knowledge-sync"}:
+        raise AssertionError("service-account overlay must configure only the sync worker")
+    identity_map_services = identity_map.get("services")
+    if not isinstance(identity_map_services, dict) or set(identity_map_services) != {"knowledge-service"}:
+        raise AssertionError("identity-map overlay must configure only the retrieval service")
+
     for overlay, name in ((service_account, "service-account"), (identity_map, "identity-map")):
         overlay_services = overlay.get("services")
-        if not isinstance(overlay_services, dict) or set(overlay_services) != {"knowledge-service", "knowledge-sync"}:
-            raise AssertionError(f"{name} overlay must configure both service containers")
+        if not isinstance(overlay_services, dict):
+            raise AssertionError(f"{name} overlay must define services")
         secrets = overlay.get("secrets")
         if not isinstance(secrets, dict) or len(secrets) != 1:
             raise AssertionError(f"{name} overlay must define exactly one host secret")
@@ -67,9 +79,18 @@ def main() -> int:
     if "/readyz" not in dockerfile:
         raise AssertionError("Dockerfile healthcheck must use /readyz")
     env_example = (DEPLOY / ".env.example").read_text(encoding="utf-8")
-    for required in ("GOOGLE_DRIVE_SOURCE_FOLDER_ID", "KNOWLEDGE_EVALUATION_CASES", "KNOWLEDGE_DENSE_READ_ONLY"):
-        if required not in env_example:
-            raise AssertionError(f".env.example is missing {required}")
+    service_env = (DEPLOY / ".env.service.example").read_text(encoding="utf-8")
+    sync_env = (DEPLOY / ".env.sync.example").read_text(encoding="utf-8")
+    if "GOOGLE_DRIVE_ACCESS_TOKEN" in env_example or "KNOWLEDGE_EMBEDDING" in env_example:
+        raise AssertionError(".env.example must not contain runtime credentials")
+    for required in ("KNOWLEDGE_SERVICE_TOKEN", "KNOWLEDGE_DENSE_READ_ONLY", "KNOWLEDGE_EMBEDDING_QUERY_API_KEY"):
+        if required not in service_env:
+            raise AssertionError(f".env.service.example is missing {required}")
+    for required in ("GOOGLE_DRIVE_ACCESS_TOKEN", "GOOGLE_DRIVE_SOURCE_FOLDER_ID", "KNOWLEDGE_EVALUATION_CASES", "KNOWLEDGE_DENSE_READ_ONLY", "KNOWLEDGE_EMBEDDING_INDEX_API_KEY"):
+        if required not in sync_env:
+            raise AssertionError(f".env.sync.example is missing {required}")
+    if "GOOGLE_DRIVE" in service_env or "GOOGLE_APPLICATION_CREDENTIALS" in service_env:
+        raise AssertionError("retrieval service env must not contain Drive credentials")
 
     print("Knowledge deployment static validation passed")
     return 0

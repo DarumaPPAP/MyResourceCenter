@@ -4,6 +4,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -11,7 +12,13 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from knowledge_service.dense import InMemoryDenseIndex, QdrantDenseConfig, QdrantDenseIndex, cosine_similarity
-from knowledge_service.embeddings import CachedEmbeddingProvider, CircuitBreakingEmbeddingProvider, DeterministicEmbeddingProvider, EmbeddingProviderError
+from knowledge_service.embeddings import (
+    CachedEmbeddingProvider,
+    CircuitBreakingEmbeddingProvider,
+    DeterministicEmbeddingProvider,
+    EmbeddingProviderError,
+    OpenAICompatibleEmbeddingProvider,
+)
 from knowledge_service.hybrid import reciprocal_rank_fusion
 from knowledge_service.index import KnowledgeIndexAdapter
 from knowledge_service.service import KnowledgeService
@@ -19,6 +26,21 @@ from knowledge_service.contracts import KnowledgeIdentity, KnowledgeSearchReques
 
 
 class KnowledgeHybridTests(unittest.TestCase):
+    def test_embedding_provider_prefers_query_key_over_index_key(self):
+        with patch.dict(
+            "os.environ",
+            {
+                "KNOWLEDGE_EMBEDDING_ENDPOINT": "https://embeddings.example.test/v1",
+                "KNOWLEDGE_EMBEDDING_QUERY_API_KEY": "query-key",
+                "KNOWLEDGE_EMBEDDING_INDEX_API_KEY": "index-key",
+                "KNOWLEDGE_EMBEDDING_API_KEY": "legacy-key",
+                "KNOWLEDGE_EMBEDDING_MODEL": "embed-v1",
+            },
+            clear=False,
+        ):
+            provider = OpenAICompatibleEmbeddingProvider.from_environment()
+        self.assertEqual(provider.config.api_key, "query-key")
+
     def test_embedding_circuit_breaker_opens_and_recovers(self):
         class FlakyProvider:
             model_version = "flaky-v1"
