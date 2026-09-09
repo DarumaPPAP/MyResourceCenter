@@ -8,7 +8,7 @@ from knowledge_index import CATALOG, canonical_domains, load_json, stable_id, wr
 
 
 def _document_metadata() -> dict[str, dict]:
-    path = CATALOG / "documents.json"
+    path = CATALOG / "legacy-document-metadata.json"
     if not path.exists():
         return {}
     return {
@@ -63,7 +63,7 @@ def build_search_index(evidence_index: dict | None = None) -> dict:
             "sources/evidence/*/state.json",
             "sources/evidence/*/evidence.jsonl",
             "catalog/taxonomy.json",
-            "catalog/documents.json:metadata-only",
+            "catalog/legacy-document-metadata.json:metadata-only",
         ],
         "documentCount": len({chunk["documentId"] for chunk in chunks}),
         "chunkCount": len(chunks),
