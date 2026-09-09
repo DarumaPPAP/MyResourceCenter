@@ -1,12 +1,16 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from check_source_integrity import compare_state
-from migrate_catalog_v1_to_v1_1 import STATUS_MAP
 from validate_taxonomy import (
     build_alias_map,
     is_legacy_unknown_tag_source,
     validate_catalog_value,
 )
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def expect(actual, expected, label: str) -> None:
@@ -14,11 +18,15 @@ def expect(actual, expected, label: str) -> None:
         raise AssertionError(f"{label}: expected {expected!r}, got {actual!r}")
 
 
-def test_status_migration() -> None:
-    expect(STATUS_MAP["Reviewed"], ("Reviewed", "Reference"), "Reviewed migration")
-    expect(STATUS_MAP["ToTry"], ("Triaged", "ToTry"), "ToTry migration")
-    expect(STATUS_MAP["Inbox"], ("Inbox", "Reference"), "Inbox migration")
-    expect(STATUS_MAP["Adopted"], ("Reviewed", "Adopted"), "Adopted migration")
+def test_storage_contract() -> None:
+    storage = json.loads((ROOT / "catalog" / "original-storage.json").read_text(encoding="utf-8"))
+    expect(storage["canonicalStorage"], "google-drive", "canonical storage")
+    expect(storage["grounding"]["sourceOfTruth"], "google-drive-original", "grounding source")
+    expect(storage["github"]["storesOriginalBinaries"], False, "GitHub Original binaries")
+    expect(storage["github"]["storesPersistedMarkdownCopies"], False, "GitHub persisted Markdown")
+    expect((ROOT / "sources" / "Original").exists(), False, "legacy Original mirror removed")
+    expect((ROOT / "sources" / "markdown").exists(), False, "legacy Markdown removed")
+    expect((ROOT / "generated" / "figures" / "legacy").exists(), True, "legacy figures preserved")
 
 
 def test_source_change_states() -> None:
@@ -117,7 +125,7 @@ def test_legacy_taxonomy_boundary() -> None:
 
 
 def main() -> None:
-    test_status_migration()
+    test_storage_contract()
     test_source_change_states()
     test_taxonomy_case_enforcement()
     test_legacy_taxonomy_boundary()
