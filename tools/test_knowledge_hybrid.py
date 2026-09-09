@@ -70,6 +70,20 @@ class KnowledgeHybridTests(unittest.TestCase):
         self.assertTrue(hybrid.index_revision.startswith("idx-"))
         self.assertGreaterEqual(len(hybrid.results), 1)
 
+    def test_hybrid_confidence_floor_keeps_negative_query_empty(self):
+        index = KnowledgeIndexAdapter(ROOT, hybrid_dense_min_score=0.35)
+        service = KnowledgeService(index)
+        response = service.search(
+            KnowledgeSearchRequest(
+                "quantum banana database with no matching source",
+                top_k=5,
+                retrieval_profile="hybrid_v1",
+            ),
+            KnowledgeIdentity("hybrid-negative", ("knowledge:read",)),
+        )
+        self.assertEqual(response.status, "empty")
+        self.assertEqual(response.results, ())
+
 
 if __name__ == "__main__":
     unittest.main()

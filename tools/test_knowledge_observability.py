@@ -15,11 +15,13 @@ from knowledge_service.rate_limit import KnowledgeRateLimiter
 class KnowledgeObservabilityTests(unittest.TestCase):
     def test_metrics_are_content_free_and_report_latency(self):
         metrics = KnowledgeMetrics()
-        metrics.record_retrieval(status="success", backend="hybrid", latency_ms=10)
+        metrics.record_retrieval(status="success", backend="hybrid", latency_ms=10, filtered_count=2)
         metrics.record_retrieval(status="empty", backend="hybrid", latency_ms=20)
         snapshot = metrics.snapshot()
         self.assertEqual(snapshot["counters"]["retrieval_requests_total|status=success|backend=hybrid"], 1)
+        self.assertEqual(snapshot["counters"]["retrieval_acl_filtered_total"], 2)
         self.assertEqual(snapshot["retrieval_latency_ms"]["p95"], 10)
+        self.assertIn("p99", snapshot["retrieval_latency_ms"])
         self.assertNotIn("query", json_keys(snapshot))
 
     def test_rate_limiter_blocks_after_limit(self):

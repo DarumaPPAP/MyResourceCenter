@@ -56,7 +56,7 @@ def _drive_acl(file: DriveFile) -> dict[str, list[str]]:
         if role not in {"reader", "commenter", "writer", "organizer", "fileorganizer", "owner"}:
             continue
         saw_permission = True
-        email = str(permission.get("emailAddress") or "").strip()
+        email = str(permission.get("emailAddress") or "").strip().casefold()
         if email and email not in subjects:
             subjects.append(email)
         permission_type = str(permission.get("type") or "").casefold()
@@ -66,7 +66,12 @@ def _drive_acl(file: DriveFile) -> dict[str, list[str]]:
             if scope not in domain_scopes:
                 domain_scopes.append(scope)
     if domain_scopes:
-        return {"allow_subjects": [], "allow_scopes": domain_scopes}
+        scopes = list(domain_scopes)
+        if subjects:
+            # Drive permissions are additive: an explicitly shared external
+            # user remains valid even when a domain permission is also present.
+            scopes.append("knowledge:read")
+        return {"allow_subjects": subjects, "allow_scopes": scopes}
     if subjects:
         return {"allow_subjects": subjects, "allow_scopes": ["knowledge:read"]}
     return {"allow_subjects": [], "allow_scopes": ["knowledge:read"] if not saw_permission else ["drive:public"]}

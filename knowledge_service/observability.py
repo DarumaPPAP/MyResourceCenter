@@ -14,9 +14,20 @@ class KnowledgeMetrics:
         self._counters: Counter[str] = Counter()
         self._latency_ms: list[int] = []
 
-    def record_retrieval(self, *, status: str, backend: str, latency_ms: int) -> None:
+    def record_retrieval(
+        self,
+        *,
+        status: str,
+        backend: str,
+        latency_ms: int,
+        filtered_count: int = 0,
+        error_code: str | None = None,
+    ) -> None:
         with self._lock:
             self._counters[f"retrieval_requests_total|status={status}|backend={backend}"] += 1
+            self._counters["retrieval_acl_filtered_total"] += max(0, int(filtered_count))
+            if error_code:
+                self._counters[f"retrieval_errors_total|code={error_code}"] += 1
             self._latency_ms.append(max(0, int(latency_ms)))
             if len(self._latency_ms) > 2048:
                 del self._latency_ms[: len(self._latency_ms) - 2048]
@@ -31,13 +42,19 @@ class KnowledgeMetrics:
     def snapshot(self) -> dict[str, Any]:
         with self._lock:
             latencies = sorted(self._latency_ms)
-            p95_index = max(0, int(len(latencies) * 0.95) - 1) if latencies else 0
+            def percentile(fraction: float) -> int:
+                if not latencies:
+                    return 0
+                index = min(len(latencies) - 1, max(0, int(len(latencies) * fraction) - 1))
+                return latencies[index]
+
             return {
                 "counters": dict(sorted(self._counters.items())),
                 "retrieval_latency_ms": {
                     "count": len(latencies),
-                    "p50": latencies[len(latencies) // 2] if latencies else 0,
-                    "p95": latencies[p95_index] if latencies else 0,
+                    "p50": percentile(0.50),
+                    "p95": percentile(0.95),
+                    "p99": percentile(0.99),
                     "max": latencies[-1] if latencies else 0,
                 },
                 "generated_at_epoch": int(time.time()),

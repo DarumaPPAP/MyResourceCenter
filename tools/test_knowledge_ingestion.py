@@ -187,6 +187,38 @@ class KnowledgeIngestionTests(unittest.TestCase):
             self.assertEqual(denied.status, "blocked")
             self.assertEqual(denied.error["code"], "FORBIDDEN_SCOPE")
 
+    def test_drive_domain_permission_requires_matching_server_scope(self):
+        file = DriveFile(
+            file_id="drive-domain",
+            name="domain.md",
+            mime_type="text/markdown",
+            modified_time="2026-09-10T00:00:00Z",
+            version="1",
+            md5_checksum="domain",
+            permissions=(
+                {"type": "domain", "role": "reader", "domain": "example.com"},
+            ),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            KnowledgeSyncEngine(
+                FakeDriveClient([file], {file.file_id: b"# Domain\n\nshared rendering"}),
+                source_folder_id="folder-1",
+                store=JsonRuntimeStore(state_dir),
+            ).sync(mode="full")
+            index = KnowledgeIndexAdapter(ROOT, runtime_state_dir=state_dir, state_path=state_dir / "index-state.json")
+            service = KnowledgeService(index)
+            allowed = service.search(
+                KnowledgeSearchRequest("shared rendering", top_k=1),
+                KnowledgeIdentity("alice@example.com", ("drive:domain:example.com",)),
+            )
+            denied = service.search(
+                KnowledgeSearchRequest("shared rendering", top_k=1),
+                KnowledgeIdentity("alice@example.com", ("knowledge:read",)),
+            )
+            self.assertEqual(allowed.status, "success")
+            self.assertEqual(denied.status, "blocked")
+
 
 if __name__ == "__main__":
     unittest.main()

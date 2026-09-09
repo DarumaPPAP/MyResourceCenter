@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sys
 import unicodedata
@@ -106,6 +107,7 @@ class KnowledgeIndexAdapter:
         state_path: Path | None = None,
         embedding_provider: EmbeddingProvider | None = None,
         runtime_state_dir: Path | None = None,
+        hybrid_dense_min_score: float | None = None,
     ) -> None:
         self.root = root.resolve()
         self.catalog = self.root / "catalog"
@@ -120,6 +122,12 @@ class KnowledgeIndexAdapter:
         self._source_snapshots: list[dict[str, Any]] = []
         self._evidence_revisions: list[dict[str, str]] = []
         self.embedding_provider = embedding_provider or DeterministicEmbeddingProvider()
+        configured_min_score = os.environ.get("KNOWLEDGE_HYBRID_DENSE_MIN_SCORE", "0.35")
+        self.hybrid_dense_min_score = (
+            float(configured_min_score) if hybrid_dense_min_score is None else float(hybrid_dense_min_score)
+        )
+        if not 0.0 <= self.hybrid_dense_min_score <= 1.0:
+            raise ValueError("hybrid_dense_min_score must be between 0 and 1")
         self.dense_index = InMemoryDenseIndex()
         self.hybrid_index_revision = ""
         self.index_revision = ""
@@ -281,10 +289,11 @@ class KnowledgeIndexAdapter:
             _canonical(
                 {
                     "lexical_index_revision": self.index_revision,
-                    "embedding_model": self.embedding_provider.model_version,
-                    "embedding_dimensions": self.dense_index.dimensions or self.embedding_provider.dimensions,
-                    "search_backend": "hybrid",
-                }
+            "embedding_model": self.embedding_provider.model_version,
+            "embedding_dimensions": self.dense_index.dimensions or self.embedding_provider.dimensions,
+            "search_backend": "hybrid",
+            "dense_min_score": self.hybrid_dense_min_score,
+        }
             ).encode("utf-8")
         ).hexdigest()[:16].upper()
         self.state, self.source_sync_state = self._load_index_state()
@@ -445,6 +454,7 @@ class KnowledgeIndexAdapter:
             "chunk_count": self.chunk_count,
             "embedding_model": self.embedding_provider.model_version if is_hybrid else None,
             "embedding_dimensions": self.dense_index.dimensions if is_hybrid else None,
+            "dense_min_score": self.hybrid_dense_min_score if is_hybrid else None,
             "dense": self.dense_index.health() if is_hybrid else None,
         }
 
@@ -466,6 +476,7 @@ class KnowledgeIndexAdapter:
             "hybrid_embedding_model": self.embedding_provider.model_version,
             "hybrid_embedding_dimensions": self.dense_index.dimensions,
             "hybrid_backend": "in-memory-dense",
+            "hybrid_dense_min_score": self.hybrid_dense_min_score,
             "validation_status": "passed" if self._chunks else "failed",
             "chunk_count": self.chunk_count,
             "document_count": self.document_count,
@@ -581,6 +592,16 @@ class KnowledgeIndexAdapter:
             self.embedding_provider,
             max(request.top_k * 4, 20),
         )
+        # Dense-only retrieval needs a confidence floor so an arbitrary
+        # negative query cannot turn the nearest vector neighbor into a false
+        # positive. When lexical evidence exists, lower-score dense neighbors
+        # may still contribute to hybrid ordering.
+        if not lexical_candidates:
+            dense_candidates = [
+                item
+                for item in dense_candidates
+                if float(item.get("dense_score", 0.0)) >= self.hybrid_dense_min_score
+            ]
         return reciprocal_rank_fusion(
             lexical_candidates,
             dense_candidates,

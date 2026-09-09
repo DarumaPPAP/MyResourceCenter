@@ -86,7 +86,12 @@ class KnowledgeService:
     def _is_allowed(self, chunk: dict[str, Any], identity: KnowledgeIdentity) -> bool:
         allow_subjects = tuple(chunk.get("allow_subjects") or ())
         if allow_subjects and identity.subject not in allow_subjects and "knowledge:admin" not in identity.scopes:
-            return False
+            # Drive domain/public scopes may authorize a principal that is not
+            # listed as an individual user. A generic read scope must never
+            # bypass an explicit per-user ACL.
+            drive_scopes = tuple(scope for scope in chunk.get("allow_scopes") or () if str(scope).startswith("drive:"))
+            if not drive_scopes or not identity.has_scope(*drive_scopes):
+                return False
         visibility = str(chunk.get("visibility") or "project")
         if visibility == "private":
             required_scopes = tuple(chunk.get("allow_scopes") or ()) or ("knowledge:read:private",)
@@ -242,6 +247,8 @@ class KnowledgeService:
             status=response.status,
             backend=diagnostics.backend,
             latency_ms=diagnostics.latency_ms,
+            filtered_count=diagnostics.filtered_count,
+            error_code=diagnostics.error_code,
         )
         self.audit.record(
             identity=identity,

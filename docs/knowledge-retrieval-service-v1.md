@@ -20,7 +20,7 @@ The service exposes no rebuild, publish, rollback, or source-sync endpoint. Thos
 
 Every successful result contains `document_id`, `chunk_id`, `source_revision`, `source_units`, `citation`, and `provenance`. A result that cannot be traced to `sources/evidence/` is rejected with `PROVENANCE_INCOMPLETE`.
 
-The service supports the deterministic lexical_baseline_v1 profile and a provider-backed hybrid_v1 profile. The default local provider is a reproducible hash embedding for tests; production deployments configure an OpenAI-compatible embedding endpoint through secrets. Dense payloads and embedding dimensions remain behind KnowledgeIndexAdapter and are not part of the client contract.
+The service supports the deterministic lexical_baseline_v1 profile and a provider-backed hybrid_v1 profile. The default local provider is a reproducible hash embedding for tests; production deployments configure an OpenAI-compatible embedding endpoint through secrets. Dense payloads and embedding dimensions remain behind KnowledgeIndexAdapter and are not part of the client contract. `KNOWLEDGE_HYBRID_DENSE_MIN_SCORE` is recorded in the hybrid revision and prevents dense-only negative queries from becoming false positives.
 
 ## Operational source sync and index promotion
 
@@ -61,5 +61,7 @@ python tools/test_knowledge_service.py
 python tools/test_knowledge_retrieval.py
 python tools/evaluate_knowledge_retrieval.py
 ```
+
+The evaluation command runs the same gold set against `lexical_baseline_v1` and `hybrid_v1`, returning both profiles plus a numeric comparison. It records Recall@k, MRR, Precision@k, nDCG@k, source-unit recall, no-answer false positives, provenance completeness, ACL leakage, and latency P50/P95/P99.
 
 `catalog/knowledge-access.json` is the server-owned default access policy. Document visibility and allowed scopes are not taken from request filters or body fields.
