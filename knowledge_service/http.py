@@ -126,6 +126,29 @@ class KnowledgeRequestHandler(BaseHTTPRequestHandler):
         except (UnicodeDecodeError, json.JSONDecodeError) as error:
             raise KnowledgeContractError("INVALID_QUERY", "request body must be valid JSON") from error
 
+    def _with_transport_correlation(self, payload: Any) -> Any:
+        """Prefer the transport trace over a caller-controlled body value."""
+
+        correlation_id = self.headers.get("X-Correlation-ID") or self.headers.get("X-Trace-ID")
+        if not correlation_id or not isinstance(payload, Mapping):
+            return payload
+        enriched = dict(payload)
+        if urlparse(self.path).path == "/mcp":
+            params = enriched.get("params")
+            if not isinstance(params, Mapping) or params.get("name") != "knowledge_search":
+                return enriched
+            arguments = params.get("arguments")
+            if not isinstance(arguments, Mapping):
+                return enriched
+            enriched_params = dict(params)
+            enriched_arguments = dict(arguments)
+            enriched_arguments["correlation_id"] = correlation_id
+            enriched_params["arguments"] = enriched_arguments
+            enriched["params"] = enriched_params
+            return enriched
+        enriched["correlation_id"] = correlation_id
+        return enriched
+
     @staticmethod
     def _error_status(error: KnowledgeContractError) -> int:
         if error.code == "AUTH_REQUIRED":
@@ -145,6 +168,14 @@ class KnowledgeRequestHandler(BaseHTTPRequestHandler):
 
     def do_GET(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
+        if path == "/livez":
+            self._send_json(HTTPStatus.OK, {"status": "alive"})
+            return
+        if path == "/readyz":
+            health = self.server.knowledge_service.index_status()
+            status = HTTPStatus.OK if health.get("ready") else HTTPStatus.SERVICE_UNAVAILABLE
+            self._send_json(status, {"status": "ready" if health.get("ready") else "not_ready", "health": health})
+            return
         if path == "/v1/knowledge/health":
             self._send_json(HTTPStatus.OK, self.server.knowledge_service.index_status())
             return
@@ -166,7 +197,7 @@ class KnowledgeRequestHandler(BaseHTTPRequestHandler):
             limiter = self.server.knowledge_rate_limiter
             if limiter and not limiter.allow(self.client_address[0]):
                 raise KnowledgeContractError("RATE_LIMITED", "request rate limit exceeded")
-            payload = self._read_json()
+            payload = self._with_transport_correlation(self._read_json())
             if path == "/v1/knowledge/search":
                 identity = self.server.knowledge_authenticator.resolve(self.headers)
                 if identity is None:

@@ -52,7 +52,7 @@
       "additionalProperties": false,
       "required": ["workspace_path", "evidence_id"],
       "properties": {
-        "workspace_path": {"type": "string", "pattern": "^sources/evidence/"},
+        "workspace_path": {"type": "string", "pattern": "^(sources/evidence/|runtime/knowledge/)"},
         "evidence_id": {"type": "string", "minLength": 1}
       }
     },

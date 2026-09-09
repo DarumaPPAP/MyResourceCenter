@@ -15,12 +15,14 @@ The local development token is `dev-token`. Production deployments must replace 
 - `POST /v1/knowledge/search`
 - `GET /v1/knowledge/documents/{document_id}`
 - `GET /v1/knowledge/health`
+- `GET /livez`（プロセス生存確認、認証不要）
+- `GET /readyz`（promoted index / dense backendのreadiness、認証不要）
 
 The service exposes no rebuild, publish, rollback, or source-sync endpoint. Those operations belong to a separately authorized control plane.
 
-Every successful result contains `document_id`, `chunk_id`, `source_revision`, `source_units`, `citation`, and `provenance`. A result that cannot be traced to `sources/evidence/` is rejected with `PROVENANCE_INCOMPLETE`.
+Every successful result contains `document_id`, `chunk_id`, `source_revision`, `source_units`, `citation`, and `provenance`. A result that cannot be traced to the logical `sources/evidence/` or `runtime/knowledge/` workspace is rejected with `PROVENANCE_INCOMPLETE`.
 
-The service resolves identity only at the authenticated transport boundary. For local operation, `KNOWLEDGE_SERVICE_TOKEN` maps to `--subject`; for per-user ACLs, production injects `KNOWLEDGE_IDENTITY_MAP_FILE` or `KNOWLEDGE_TOKEN_IDENTITIES`, whose entries map bearer tokens to server-side `subject`, `scopes`, and optional `client_id`. Request-body identity fields are rejected and never override this map. With Compose, `docker-compose.identity-map.yml` mounts the map as a Docker Secret; combine it with the service-account overlay when both are required.
+The service resolves identity only at the authenticated transport boundary. For local operation, `KNOWLEDGE_SERVICE_TOKEN` maps to `--subject`; for per-user ACLs, production injects `KNOWLEDGE_IDENTITY_MAP_FILE` or `KNOWLEDGE_TOKEN_IDENTITIES`, whose entries map bearer tokens to server-side `subject`, `scopes`, and optional `client_id`. Request-body identity fields are rejected and never override this map. `X-Correlation-ID` or `X-Trace-ID` is preferred over a body correlation value and is propagated to diagnostics and safe audit records. With Compose, `docker-compose.identity-map.yml` mounts the map as a Docker Secret; combine it with the service-account overlay when both are required.
 
 The service supports the deterministic lexical_baseline_v1 profile and a provider-backed hybrid_v1 profile. The default local provider is a reproducible hash embedding for tests; production deployments configure an OpenAI-compatible embedding endpoint through secrets. Dense payloads and embedding dimensions remain behind KnowledgeIndexAdapter and are not part of the client contract. `KNOWLEDGE_HYBRID_DENSE_MIN_SCORE` is recorded in the hybrid revision and prevents dense-only negative queries from becoming false positives. For larger deployments, set `KNOWLEDGE_DENSE_BACKEND=qdrant` and provide the internal `KNOWLEDGE_QDRANT_URL`/API key; the adapter creates revision-scoped collections so validated revisions remain rollbackable without exposing Qdrant details to UnityAgent. The retrieval container uses `KNOWLEDGE_DENSE_READ_ONLY=true` and only attaches to the already-built collection; the scheduled sync worker sets it to `false` while building a candidate.
 

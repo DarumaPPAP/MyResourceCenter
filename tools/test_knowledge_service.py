@@ -160,6 +160,20 @@ class KnowledgeServiceTests(unittest.TestCase):
         self.assertEqual(response.error["code"], "PROVENANCE_INCOMPLETE")
         self.assertEqual(response.results, ())
 
+    def test_unknown_provenance_workspace_fails_closed(self):
+        malformed = copy.deepcopy(self.evidence)
+        malformed["documents"][0]["workspacePath"] = "untrusted/source"
+        service, _ = self.make_service(
+            evidence_index=malformed,
+            search_index=build_search_index(malformed),
+        )
+        response = service.search(
+            KnowledgeSearchRequest.from_payload({"query": "precomputed lighting", "top_k": 20}),
+            KnowledgeIdentity("unity-agent", ("knowledge:read",)),
+        )
+        self.assertEqual(response.status, "blocked")
+        self.assertEqual(response.error["code"], "PROVENANCE_INCOMPLETE")
+
     def test_request_identity_fields_are_rejected(self):
         with self.assertRaises(KnowledgeContractError) as raised:
             KnowledgeSearchRequest.from_payload({"query": "safe", "user_id": "attacker"})
@@ -200,6 +214,11 @@ class KnowledgeServiceTests(unittest.TestCase):
             with urlopen(f"{base}/v1/knowledge/health") as response:
                 health = json.loads(response.read().decode("utf-8"))
             self.assertTrue(health["ready"])
+            with urlopen(f"{base}/livez") as response:
+                self.assertEqual(json.loads(response.read().decode("utf-8"))["status"], "alive")
+            with urlopen(f"{base}/readyz") as response:
+                readiness = json.loads(response.read().decode("utf-8"))
+            self.assertEqual(readiness["status"], "ready")
             with self.assertRaises(HTTPError) as raised:
                 urlopen(
                     Request(
@@ -213,12 +232,17 @@ class KnowledgeServiceTests(unittest.TestCase):
             request = Request(
                 f"{base}/v1/knowledge/search",
                 data=json.dumps({"query": "lighting", "top_k": 1}).encode("utf-8"),
-                headers={"Content-Type": "application/json", "Authorization": "Bearer test-token"},
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer test-token",
+                    "X-Correlation-ID": "trace-from-transport",
+                },
                 method="POST",
             )
             with urlopen(request) as response:
                 payload = json.loads(response.read().decode("utf-8"))
             self.assertEqual(payload["status"], "success")
+            self.assertEqual(payload["diagnostics"]["trace_id"], "trace-from-transport")
         finally:
             server.shutdown()
             server.server_close()

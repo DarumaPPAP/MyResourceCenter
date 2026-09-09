@@ -27,6 +27,9 @@ from .index import KnowledgeIndexAdapter
 from .observability import KnowledgeMetrics
 
 
+PROVENANCE_WORKSPACE_PREFIXES = ("sources/evidence/", "runtime/knowledge/")
+
+
 def _hash_query(query: str) -> str:
     return "sha256:" + hashlib.sha256(query.encode("utf-8")).hexdigest()
 
@@ -117,10 +120,12 @@ class KnowledgeService:
             "workspace_path",
             "evidence_id",
         )
+        workspace_path = str(chunk.get("workspace_path") or "")
         return (
             not chunk.get("provenance_incomplete")
             and all(str(chunk.get(field) or "").strip() for field in required)
             and bool(chunk.get("source_units"))
+            and workspace_path.startswith(PROVENANCE_WORKSPACE_PREFIXES)
         )
 
     @staticmethod
