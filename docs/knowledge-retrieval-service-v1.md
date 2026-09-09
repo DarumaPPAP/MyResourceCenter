@@ -79,3 +79,27 @@ python tools/evaluate_knowledge_retrieval.py
 The evaluation command runs the same gold set against `lexical_baseline_v1` and `hybrid_v1`, returning both profiles plus a numeric comparison. It records Recall@k, MRR, Precision@k, nDCG@k, source-unit recall, no-answer false positives, provenance completeness, ACL leakage, and latency P50/P95/P99.
 
 `catalog/knowledge-access.json` is the server-owned default access policy. Document visibility and allowed scopes are not taken from request filters or body fields.
+
+## Staging acceptance runner
+
+After the real staging service is connected, run the read-boundary acceptance runner. The bearer token is read only from `KNOWLEDGE_SMOKE_TOKEN`; it is never accepted as a command-line argument and is not written to the report. Reports contain health, status, document IDs, revision IDs, safe provenance flags, security check results, and latency summaries, but no query text, retrieved content, or response body.
+
+```bash
+export KNOWLEDGE_SMOKE_TOKEN="<injected-by-secret-manager>"
+python tools/run_knowledge_staging_acceptance.py \
+  --base-url https://knowledge-staging.example.internal \
+  --mode smoke \
+  --output reports/knowledge-staging-smoke.json
+
+python tools/run_knowledge_staging_acceptance.py \
+  --base-url https://knowledge-staging.example.internal \
+  --mode load --requests 1000 --concurrency 20 --p95-slo-ms 500 \
+  --output reports/knowledge-staging-load.json
+
+python tools/run_knowledge_staging_acceptance.py \
+  --base-url https://knowledge-staging.example.internal \
+  --mode soak --duration-seconds 86400 --interval-seconds 60 \
+  --output reports/knowledge-staging-soak.json
+```
+
+The smoke pass checks `/livez`, `/readyz`, `/v1/knowledge/health`, the gold retrieval cases, HTTP authentication, request-body identity rejection, management-route absence, the read-only MCP tool list, and an authenticated MCP search. Load and soak modes repeat the same content-free checks and fail when the optional P95 threshold or any contract/security check fails.
