@@ -10,7 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from knowledge_service.ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine
+from knowledge_service.ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine, SourceSyncError
+from knowledge_service.operations import OperationLeaseUnavailable, RuntimeOperationLease
 
 
 def main() -> int:
@@ -23,12 +24,21 @@ def main() -> int:
     if not args.folder_id:
         raise SystemExit("GOOGLE_DRIVE_SOURCE_FOLDER_ID or --folder-id is required")
 
-    engine = KnowledgeSyncEngine(
-        GoogleDriveRestClient.from_environment(),
-        source_folder_id=args.folder_id,
-        store=JsonRuntimeStore(args.state_dir / args.environment),
-    )
-    result = engine.sync(mode=args.mode)
+    runtime_dir = args.state_dir / args.environment
+    try:
+        with RuntimeOperationLease(runtime_dir, f"sync:{args.environment}"):
+            engine = KnowledgeSyncEngine(
+                GoogleDriveRestClient.from_environment(),
+                source_folder_id=args.folder_id,
+                store=JsonRuntimeStore(runtime_dir),
+            )
+            result = engine.sync(mode=args.mode)
+    except OperationLeaseUnavailable as error:
+        print(json.dumps({"status": "lease_unavailable", "error": str(error)}, ensure_ascii=False))
+        return 75
+    except SourceSyncError as error:
+        print(json.dumps({"status": "source_unavailable", "error": str(error)}, ensure_ascii=False))
+        return 1
     print(json.dumps(result.__dict__, ensure_ascii=False, sort_keys=True, indent=2))
     return 0 if result.status in {"READY", "PARTIAL"} else 1
 

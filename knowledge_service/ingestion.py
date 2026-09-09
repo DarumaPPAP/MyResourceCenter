@@ -319,16 +319,21 @@ class GoogleDriveRestClient:
             path = f"files/{urllib.parse.quote(file.file_id, safe='')}"
             params = {"alt": "media", "supportsAllDrives": "true"}
         query = urllib.parse.urlencode(params)
-        request = urllib.request.Request(
-            f"{self.api_root}/{path}?{query}",
-            headers={"Authorization": f"Bearer {self._access_token()}"},
-            method="GET",
-        )
-        try:
-            with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
-                return response.read()
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as error:
-            raise SourceSyncError("Google Drive file download failed") from error
+        last_error: Exception | None = None
+        for attempt in range(self.max_retries + 1):
+            request = urllib.request.Request(
+                f"{self.api_root}/{path}?{query}",
+                headers={"Authorization": f"Bearer {self._access_token()}"},
+                method="GET",
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=self.timeout_seconds) as response:
+                    return response.read()
+            except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, OSError) as error:
+                last_error = error
+                if attempt >= self.max_retries:
+                    break
+        raise SourceSyncError("Google Drive file download failed") from last_error
 
 
 @dataclass(frozen=True)
@@ -582,6 +587,7 @@ class SyncRunResult:
     failed_count: int
     blocked_count: int
     status: str
+    duration_ms: int
 
 
 class KnowledgeSyncEngine:
@@ -620,6 +626,7 @@ class KnowledgeSyncEngine:
     def sync(self, *, mode: str = "incremental") -> SyncRunResult:
         if mode not in {"full", "incremental"}:
             raise ValueError("mode must be full or incremental")
+        started = time.perf_counter()
         state = self.store.load()
         files, next_cursor = self._discover(state, mode)
         runtime_files = dict(state.get("files") or {})
@@ -699,9 +706,19 @@ class KnowledgeSyncEngine:
             "last_run_mode": mode,
             "last_run_status": "FAILED" if failed else ("BLOCKED" if blocked else "READY"),
             "last_run_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+            "last_run_duration_ms": max(0, int((time.perf_counter() - started) * 1000)),
+            "last_run_changed_count": changed,
+            "last_run_unchanged_count": unchanged,
+            "last_run_deleted_count": deleted,
+            "last_run_failed_count": failed,
+            "last_run_blocked_count": blocked,
             "current_source_revision": aggregate_revision,
             "files": runtime_files,
         }
+        if not failed and not blocked:
+            next_state["last_successful_sync_at"] = next_state["last_run_at"]
+        elif state.get("last_successful_sync_at"):
+            next_state["last_successful_sync_at"] = state["last_successful_sync_at"]
         self.store.save(next_state)
         status = "FAILED" if failed else ("PARTIAL" if blocked else "READY")
         return SyncRunResult(
@@ -714,6 +731,7 @@ class KnowledgeSyncEngine:
             failed_count=failed,
             blocked_count=blocked,
             status=status,
+            duration_ms=int(next_state["last_run_duration_ms"]),
         )
 
 

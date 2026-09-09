@@ -11,10 +11,15 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from knowledge_service.ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine
+from knowledge_service.ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine, SourceSyncError
+from knowledge_service.operations import OperationLeaseUnavailable, RuntimeOperationLease
 
 
 def run_tool(name: str, runtime_dir: Path, *extra: str) -> subprocess.CompletedProcess[str]:
+    child_environment = os.environ.copy()
+    # The parent pipeline owns the lease for the complete sync → promote
+    # transaction. Child tools must not attempt to acquire it again.
+    child_environment["KNOWLEDGE_OPERATION_LEASE_HELD"] = "1"
     return subprocess.run(
         [
             sys.executable,
@@ -27,31 +32,11 @@ def run_tool(name: str, runtime_dir: Path, *extra: str) -> subprocess.CompletedP
         capture_output=True,
         text=True,
         check=False,
+        env=child_environment,
     )
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Run sync, index build, validation, and promotion atomically")
-    parser.add_argument("--environment", default="production")
-    parser.add_argument("--mode", choices=("full", "incremental"), default="incremental")
-    parser.add_argument("--folder-id", default=os.environ.get("GOOGLE_DRIVE_SOURCE_FOLDER_ID", ""))
-    parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/production")))
-    parser.add_argument("--profile", choices=("lexical_baseline_v1", "hybrid_v1"), default="hybrid_v1")
-    parser.add_argument(
-        "--cases",
-        type=Path,
-        default=Path(os.environ["KNOWLEDGE_EVALUATION_CASES"]) if os.environ.get("KNOWLEDGE_EVALUATION_CASES") else None,
-        help="gold evaluation set used before promotion",
-    )
-    args = parser.parse_args()
-    if args.cases is None:
-        if args.environment == "dev":
-            args.cases = ROOT / "catalog/knowledge-evaluation.json"
-        else:
-            raise SystemExit("--cases or KNOWLEDGE_EVALUATION_CASES is required outside dev")
-    if not args.folder_id:
-        raise SystemExit("GOOGLE_DRIVE_SOURCE_FOLDER_ID or --folder-id is required")
-
+def execute(args: argparse.Namespace) -> int:
     sync_result = KnowledgeSyncEngine(
         GoogleDriveRestClient.from_environment(),
         source_folder_id=args.folder_id,
@@ -118,6 +103,39 @@ def main() -> int:
     output["status"] = "promoted"
     print(json.dumps(output, ensure_ascii=False, indent=2, sort_keys=True))
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run sync, index build, validation, and promotion atomically")
+    parser.add_argument("--environment", default="production")
+    parser.add_argument("--mode", choices=("full", "incremental"), default="incremental")
+    parser.add_argument("--folder-id", default=os.environ.get("GOOGLE_DRIVE_SOURCE_FOLDER_ID", ""))
+    parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/production")))
+    parser.add_argument("--profile", choices=("lexical_baseline_v1", "hybrid_v1"), default="hybrid_v1")
+    parser.add_argument(
+        "--cases",
+        type=Path,
+        default=Path(os.environ["KNOWLEDGE_EVALUATION_CASES"]) if os.environ.get("KNOWLEDGE_EVALUATION_CASES") else None,
+        help="gold evaluation set used before promotion",
+    )
+    args = parser.parse_args()
+    if args.cases is None:
+        if args.environment == "dev":
+            args.cases = ROOT / "catalog/knowledge-evaluation.json"
+        else:
+            raise SystemExit("--cases or KNOWLEDGE_EVALUATION_CASES is required outside dev")
+    if not args.folder_id:
+        raise SystemExit("GOOGLE_DRIVE_SOURCE_FOLDER_ID or --folder-id is required")
+
+    try:
+        with RuntimeOperationLease(args.runtime_dir, f"pipeline:{args.environment}"):
+            return execute(args)
+    except OperationLeaseUnavailable as error:
+        print(json.dumps({"status": "lease_unavailable", "error": str(error)}, ensure_ascii=False))
+        return 75
+    except SourceSyncError as error:
+        print(json.dumps({"status": "source_unavailable", "error": str(error)}, ensure_ascii=False))
+        return 1
 
 
 if __name__ == "__main__":

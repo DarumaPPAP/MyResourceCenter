@@ -20,6 +20,8 @@ The local development token is `dev-token`. Production deployments must replace 
 
 The service exposes no rebuild, publish, rollback, or source-sync endpoint. Those operations belong to a separately authorized control plane.
 
+Health includes the promoted revision plus safe operational fields such as `last_successful_sync_at`, `last_sync_duration_ms`, sync counts, and `last_evaluation_at` when the control plane has recorded them. It never includes source text, tokens, API keys, or backend connection strings.
+
 Every successful result contains `document_id`, `chunk_id`, `source_revision`, `source_units`, `citation`, and `provenance`. A result that cannot be traced to the logical `sources/evidence/` or `runtime/knowledge/` workspace is rejected with `PROVENANCE_INCOMPLETE`.
 
 The service resolves identity only at the authenticated transport boundary. For local operation, `KNOWLEDGE_SERVICE_TOKEN` maps to `--subject`; for per-user ACLs, production injects `KNOWLEDGE_IDENTITY_MAP_FILE` or `KNOWLEDGE_TOKEN_IDENTITIES`, whose entries map bearer tokens to server-side `subject`, `scopes`, and optional `client_id`. Request-body identity fields are rejected and never override this map. `X-Correlation-ID` or `X-Trace-ID` is preferred over a body correlation value and is propagated to diagnostics and safe audit records. With Compose, `docker-compose.identity-map.yml` mounts the map as a Docker Secret; combine it with the service-account overlay when both are required.
@@ -47,6 +49,8 @@ python tools/rollback_knowledge_revision.py --environment staging --to <known-go
 ~~~
 
 The control-plane commands write to KNOWLEDGE_RUNTIME_DIR or the --runtime-dir argument. They are not exposed through HTTP or MCP.
+
+Sync/build/validate/evaluate/promote/rollback CLIはruntime directoryのプロセスleaseを共有し、同一runtimeへの並行更新を拒否します。pipeline実行時はsyncからpromotionまで同じleaseを保持します。OSがプロセス終了時にleaseを解放するため、異常終了後も手動でlock fileを削除する必要はありません。promotionとrollbackは本文・credentialを含まない`operation-audit.jsonl`へrevision、前revision、reasonを追記します。
 
 ## Local container
 

@@ -6,6 +6,7 @@ import argparse
 import json
 import os
 import sys
+import time
 from pathlib import Path
 from typing import Any
 
@@ -15,7 +16,7 @@ if str(ROOT) not in sys.path:
 
 from evaluate_knowledge_retrieval import evaluate, load_cases  # noqa: E402
 from knowledge_service.index import KnowledgeIndexAdapter  # noqa: E402
-from knowledge_service.operations import read_json, revision_record_path, write_json_atomic  # noqa: E402
+from knowledge_service.operations import OperationLeaseUnavailable, RuntimeOperationLease, read_json, revision_record_path, write_json_atomic  # noqa: E402
 from knowledge_service.service import KnowledgeService  # noqa: E402
 
 
@@ -48,19 +49,7 @@ def _gate(hybrid: dict[str, Any], lexical: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Evaluate and gate a candidate Knowledge Index Revision")
-    parser.add_argument("--environment", default="dev")
-    parser.add_argument(
-        "--runtime-dir",
-        type=Path,
-        default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/dev")),
-    )
-    parser.add_argument("--revision", required=True)
-    parser.add_argument("--cases", type=Path, default=ROOT / "catalog/knowledge-evaluation.json")
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-
+def execute(args: argparse.Namespace) -> int:
     record_path = revision_record_path(args.runtime_dir, args.revision)
     record = read_json(record_path)
     cases = load_cases(args.cases)
@@ -101,6 +90,7 @@ def main() -> int:
     record["evaluation_status"] = "passed" if gate["passed"] else "failed"
     record["evaluation"] = {
         "environment": args.environment,
+        "evaluated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "cases": len(cases),
         "gate": gate,
         "metrics": hybrid["metrics"],
@@ -113,6 +103,28 @@ def main() -> int:
     else:
         print(rendered, end="")
     return 0 if gate["passed"] else 1
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Evaluate and gate a candidate Knowledge Index Revision")
+    parser.add_argument("--environment", default="dev")
+    parser.add_argument(
+        "--runtime-dir",
+        type=Path,
+        default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/dev")),
+    )
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--cases", type=Path, default=ROOT / "catalog/knowledge-evaluation.json")
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if os.environ.get("KNOWLEDGE_OPERATION_LEASE_HELD") == "1":
+        return execute(args)
+    try:
+        with RuntimeOperationLease(args.runtime_dir, f"evaluate:{args.revision}"):
+            return execute(args)
+    except OperationLeaseUnavailable as error:
+        print(json.dumps({"status": "lease_unavailable", "error": str(error)}, ensure_ascii=False))
+        return 75
 
 
 if __name__ == "__main__":

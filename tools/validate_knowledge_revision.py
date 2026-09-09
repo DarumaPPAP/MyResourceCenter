@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 from knowledge_service.contracts import KnowledgeIdentity, KnowledgeSearchRequest
 from knowledge_service.embeddings import configured_embedding_provider
 from knowledge_service.index import KnowledgeIndexAdapter
-from knowledge_service.operations import read_json, revision_record_path, write_json_atomic
+from knowledge_service.operations import OperationLeaseUnavailable, RuntimeOperationLease, read_json, revision_record_path, write_json_atomic
 from knowledge_service.service import KnowledgeService
 
 
@@ -32,13 +32,7 @@ REQUIRED_FIELDS = (
 )
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate a candidate Knowledge Index Revision")
-    parser.add_argument("--environment", default="dev")
-    parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/dev")))
-    parser.add_argument("--revision", required=True)
-    args = parser.parse_args()
-
+def execute(args: argparse.Namespace) -> int:
     record_path = revision_record_path(args.runtime_dir, args.revision)
     record = read_json(record_path)
     profile = str(record.get("profile") or "hybrid_v1")
@@ -90,6 +84,22 @@ def main() -> int:
     write_json_atomic(record_path, record)
     print(json.dumps({"status": "passed", "revision": args.revision, "validation": record["validation"]}, ensure_ascii=False, indent=2))
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate a candidate Knowledge Index Revision")
+    parser.add_argument("--environment", default="dev")
+    parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/dev")))
+    parser.add_argument("--revision", required=True)
+    args = parser.parse_args()
+    if os.environ.get("KNOWLEDGE_OPERATION_LEASE_HELD") == "1":
+        return execute(args)
+    try:
+        with RuntimeOperationLease(args.runtime_dir, f"validate:{args.revision}"):
+            return execute(args)
+    except OperationLeaseUnavailable as error:
+        print(json.dumps({"status": "lease_unavailable", "error": str(error)}, ensure_ascii=False))
+        return 75
 
 
 if __name__ == "__main__":

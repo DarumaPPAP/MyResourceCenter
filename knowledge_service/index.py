@@ -171,6 +171,7 @@ class KnowledgeIndexAdapter:
         self.active_profile = "lexical_baseline_v1"
         self.state = "UNAVAILABLE"
         self.source_sync_state = "unknown"
+        self._index_state_metadata: dict[str, Any] = {}
         self._refresh_lock = threading.RLock()
         self._runtime_input_signature: tuple[Any, ...] | None = None
         self._build()
@@ -523,7 +524,21 @@ class KnowledgeIndexAdapter:
     def _load_index_state(self) -> tuple[str, str]:
         data = _load_json_if_exists(self.state_path, {})
         if not isinstance(data, dict):
+            self._index_state_metadata = {}
             return "READY", "unknown"
+        self._index_state_metadata = {
+            key: data.get(key)
+            for key in (
+                "updated_at",
+                "last_sync_run_id",
+                "last_successful_sync_at",
+                "last_sync_duration_ms",
+                "sync_counts",
+                "last_evaluation_at",
+                "rollback_reason",
+            )
+            if data.get(key) is not None
+        }
         state = str(data.get("status", "READY")).upper()
         if state not in INDEX_STATES:
             raise ValueError(f"invalid knowledge index status: {state}")
@@ -565,6 +580,7 @@ class KnowledgeIndexAdapter:
             "dense": self.dense_index.health() if is_hybrid else None,
             "hybrid_fusion": self.hybrid_fusion if is_hybrid else None,
             "filter_policy_version": self.filter_policy_version,
+            **self._index_state_metadata,
         }
 
     def revision_record(self) -> dict[str, Any]:

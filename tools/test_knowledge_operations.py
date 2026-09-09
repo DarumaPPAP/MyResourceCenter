@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 
 from knowledge_service.ingestion import DriveFile, JsonRuntimeStore, KnowledgeSyncEngine, load_runtime_chunks
 from knowledge_service.index import KnowledgeIndexAdapter
+from knowledge_service.operations import RuntimeOperationLease, append_operation_audit
 
 
 class FakeDriveClient:
@@ -47,6 +48,25 @@ def run_tool(name: str, state_dir: Path, *extra: str) -> subprocess.CompletedPro
 
 
 class KnowledgeOperationsTests(unittest.TestCase):
+    def test_runtime_operation_lease_and_control_plane_audit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            runtime_dir = Path(directory)
+            lease_path = runtime_dir / RuntimeOperationLease.path_name
+            with RuntimeOperationLease(runtime_dir, "test-operation"):
+                self.assertTrue(lease_path.exists())
+            self.assertEqual(lease_path.read_text(encoding="utf-8"), "")
+            with RuntimeOperationLease(runtime_dir, "second-operation"):
+                pass
+
+            append_operation_audit(
+                runtime_dir,
+                {"event": "index_rolled_back", "revision": "idx-known-good", "reason": "test"},
+            )
+            event = json.loads((runtime_dir / "operation-audit.jsonl").read_text(encoding="utf-8"))
+            self.assertEqual(event["event"], "index_rolled_back")
+            self.assertEqual(event["revision"], "idx-known-good")
+            self.assertNotIn("content", event)
+
     def test_build_validate_promote_and_rollback(self):
         file = DriveFile(
             file_id="drive-ops",
@@ -112,6 +132,9 @@ class KnowledgeOperationsTests(unittest.TestCase):
             first_status = json.loads((state_dir / "index-state.json").read_text(encoding="utf-8"))
             self.assertEqual(first_status["current_index_revision"], first_revision)
             self.assertEqual(first_status["active_profile"], "hybrid_v1")
+            self.assertGreaterEqual(first_status["last_sync_duration_ms"], 0)
+            self.assertTrue(first_status["last_successful_sync_at"])
+            self.assertTrue(first_status["last_evaluation_at"])
             active_index = KnowledgeIndexAdapter(
                 ROOT,
                 state_path=state_dir / "index-state.json",
@@ -169,6 +192,13 @@ class KnowledgeOperationsTests(unittest.TestCase):
             self.assertTrue(current_index.health().get("ready"))
             self.assertEqual(current_index.active_profile, "hybrid_v1")
             self.assertEqual(current_index._chunks[0]["content"], "# One")
+            events = [
+                json.loads(line)
+                for line in (state_dir / "operation-audit.jsonl").read_text(encoding="utf-8").splitlines()
+                if line.strip()
+            ]
+            self.assertEqual([event["event"] for event in events], ["index_promoted", "index_promoted", "index_rolled_back"])
+            self.assertEqual(events[-1]["reason"], "ops-test")
 
 
 if __name__ == "__main__":

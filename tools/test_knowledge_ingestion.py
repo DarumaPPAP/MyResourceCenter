@@ -5,7 +5,10 @@ import io
 import sys
 import tempfile
 import unittest
+import urllib.error
+import urllib.request
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -13,6 +16,7 @@ if str(ROOT) not in sys.path:
 
 from knowledge_service.ingestion import (
     DriveFile,
+    GoogleDriveRestClient,
     JsonRuntimeStore,
     KnowledgeSyncEngine,
     chunk_source_units,
@@ -62,6 +66,23 @@ def drive_file(file_id="drive-1", name="rendering.md", modified_time="2026-09-10
 
 
 class KnowledgeIngestionTests(unittest.TestCase):
+    def test_drive_download_retries_transient_failure(self):
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *_args):
+                return False
+
+            def read(self):
+                return b"retry-success"
+
+        with patch.object(urllib.request, "urlopen", side_effect=[urllib.error.URLError("temporary"), Response()]) as opened:
+            client = GoogleDriveRestClient("token", api_root="https://drive.example.test", max_retries=1)
+            content = client.download(drive_file())
+        self.assertEqual(content, b"retry-success")
+        self.assertEqual(opened.call_count, 2)
+
     def test_text_source_units_and_chunks_are_deterministic(self):
         file = drive_file()
         content = b"# Rendering\n\nGPU visibility and meshlet culling."
@@ -108,8 +129,12 @@ class KnowledgeIngestionTests(unittest.TestCase):
             result = engine.sync(mode="full")
             self.assertEqual(result.status, "READY")
             self.assertEqual(result.changed_count, 1)
+            self.assertGreaterEqual(result.duration_ms, 0)
             state = json.loads((state_dir / "knowledge-runtime.json").read_text(encoding="utf-8"))
             self.assertEqual(state["files"][file.file_id]["status"], "READY")
+            self.assertEqual(state["last_run_changed_count"], 1)
+            self.assertEqual(state["last_run_failed_count"], 0)
+            self.assertTrue(state["last_successful_sync_at"])
             self.assertNotIn("binary", state["files"][file.file_id])
             self.assertGreater(len(load_runtime_chunks(state_dir)), 0)
 

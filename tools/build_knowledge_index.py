@@ -14,16 +14,10 @@ if str(ROOT) not in sys.path:
 from knowledge_service.index import KnowledgeIndexAdapter
 from knowledge_service.embeddings import configured_embedding_provider
 from knowledge_service.ingestion import JsonRuntimeStore
-from knowledge_service.operations import revision_directory, revision_record_path, write_json_atomic
+from knowledge_service.operations import OperationLeaseUnavailable, RuntimeOperationLease, revision_directory, revision_record_path, write_json_atomic
 
 
-def main() -> int:
-    parser = argparse.ArgumentParser(description="Build a validated candidate Knowledge Index Revision")
-    parser.add_argument("--environment", default="dev")
-    parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/dev")))
-    parser.add_argument("--profile", choices=("lexical_baseline_v1", "hybrid_v1"), default="hybrid_v1")
-    args = parser.parse_args()
-
+def execute(args: argparse.Namespace) -> int:
     state_dir = args.runtime_dir
     index = KnowledgeIndexAdapter(
         ROOT,
@@ -65,6 +59,22 @@ def main() -> int:
         )
     )
     return 0
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Build a validated candidate Knowledge Index Revision")
+    parser.add_argument("--environment", default="dev")
+    parser.add_argument("--runtime-dir", type=Path, default=Path(os.environ.get("KNOWLEDGE_RUNTIME_DIR", ROOT / "var/knowledge/dev")))
+    parser.add_argument("--profile", choices=("lexical_baseline_v1", "hybrid_v1"), default="hybrid_v1")
+    args = parser.parse_args()
+    if os.environ.get("KNOWLEDGE_OPERATION_LEASE_HELD") == "1":
+        return execute(args)
+    try:
+        with RuntimeOperationLease(args.runtime_dir, f"build:{args.environment}"):
+            return execute(args)
+    except OperationLeaseUnavailable as error:
+        print(json.dumps({"status": "lease_unavailable", "error": str(error)}, ensure_ascii=False))
+        return 75
 
 
 if __name__ == "__main__":
