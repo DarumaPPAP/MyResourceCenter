@@ -23,6 +23,7 @@ from knowledge_service.http import KnowledgeAuthenticator, create_server  # noqa
 from knowledge_service.index import KnowledgeIndexAdapter  # noqa: E402
 from knowledge_service.mcp import KnowledgeMcpAdapter, tool_definitions  # noqa: E402
 from knowledge_service.service import KnowledgeService  # noqa: E402
+from run_knowledge_service import resolve_index_state_path  # noqa: E402
 
 
 class KnowledgeServiceTests(unittest.TestCase):
@@ -36,6 +37,15 @@ class KnowledgeServiceTests(unittest.TestCase):
         search_index = kwargs.pop("search_index", self.search_index)
         adapter = KnowledgeIndexAdapter(ROOT, evidence_index=evidence_index, search_index=search_index, **kwargs)
         return KnowledgeService(adapter), adapter
+
+    def test_runtime_service_uses_promoted_runtime_state(self):
+        runtime_dir = ROOT / "var" / "knowledge" / "test-runtime"
+        self.assertEqual(
+            resolve_index_state_path(runtime_dir, None),
+            runtime_dir / "index-state.json",
+        )
+        explicit = runtime_dir / "custom-state.json"
+        self.assertEqual(resolve_index_state_path(runtime_dir, explicit), explicit)
 
     def test_success_response_is_provenance_complete_and_revision_aware(self):
         service, adapter = self.make_service()

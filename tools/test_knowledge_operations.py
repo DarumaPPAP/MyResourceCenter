@@ -72,6 +72,14 @@ class KnowledgeOperationsTests(unittest.TestCase):
             first_status = json.loads((state_dir / "index-state.json").read_text(encoding="utf-8"))
             self.assertEqual(first_status["current_index_revision"], first_revision)
             self.assertEqual(first_status["active_profile"], "hybrid_v1")
+            active_index = KnowledgeIndexAdapter(
+                ROOT,
+                state_path=state_dir / "index-state.json",
+                runtime_state_dir=state_dir,
+                runtime_snapshot_mode="promoted",
+            )
+            self.assertTrue(active_index.health("hybrid_v1").get("ready"))
+            self.assertEqual(active_index._chunks[0]["content"], "# One")
 
             client.file = DriveFile(
                 file_id=file.file_id,
@@ -94,14 +102,19 @@ class KnowledgeOperationsTests(unittest.TestCase):
                 run_tool("promote_knowledge_revision.py", state_dir, "--revision", second_revision).returncode,
                 0,
             )
+            self.assertTrue(active_index.refresh_if_changed())
+            self.assertEqual(active_index._chunks[0]["content"], "# Two")
             rolled_back = run_tool("rollback_knowledge_revision.py", state_dir, "--to", first_revision, "--reason", "ops-test")
             self.assertEqual(rolled_back.returncode, 0, rolled_back.stderr)
+            self.assertTrue(active_index.refresh_if_changed())
+            self.assertEqual(active_index._chunks[0]["content"], "# One")
             final_state = json.loads((state_dir / "index-state.json").read_text(encoding="utf-8"))
             self.assertEqual(final_state["current_index_revision"], first_revision)
             current_index = KnowledgeIndexAdapter(
                 ROOT,
                 state_path=state_dir / "index-state.json",
                 runtime_state_dir=state_dir,
+                runtime_snapshot_mode="promoted",
             )
             self.assertTrue(current_index.health().get("ready"))
             self.assertEqual(current_index.active_profile, "hybrid_v1")

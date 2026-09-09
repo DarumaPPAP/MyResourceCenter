@@ -16,7 +16,8 @@ from .embeddings import (
     EmbeddingProvider,
     OpenAICompatibleEmbeddingProvider,
 )
-from .ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine
+from .dense import QdrantDenseConfig, QdrantDenseIndex
+from .ingestion import GoogleDriveRestClient, JsonRuntimeStore, KnowledgeSyncEngine, load_runtime_chunks_from_state
 from .index import KnowledgeIndexAdapter
 from .service import KnowledgeService
 
@@ -27,9 +28,12 @@ __all__ = [
     "EmbeddingProvider",
     "DeterministicEmbeddingProvider",
     "OpenAICompatibleEmbeddingProvider",
+    "QdrantDenseConfig",
+    "QdrantDenseIndex",
     "GoogleDriveRestClient",
     "JsonRuntimeStore",
     "KnowledgeSyncEngine",
+    "load_runtime_chunks_from_state",
     "KnowledgeIndexAdapter",
     "KnowledgeSearchRequest",
     "KnowledgeService",

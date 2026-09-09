@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from knowledge_service.dense import InMemoryDenseIndex, cosine_similarity
+from knowledge_service.dense import InMemoryDenseIndex, QdrantDenseConfig, QdrantDenseIndex, cosine_similarity
 from knowledge_service.embeddings import DeterministicEmbeddingProvider
 from knowledge_service.hybrid import reciprocal_rank_fusion
 from knowledge_service.index import KnowledgeIndexAdapter
@@ -83,6 +83,49 @@ class KnowledgeHybridTests(unittest.TestCase):
         )
         self.assertEqual(response.status, "empty")
         self.assertEqual(response.results, ())
+
+    def test_qdrant_adapter_scopes_collection_to_lexical_revision(self):
+        index = QdrantDenseIndex(QdrantDenseConfig("http://qdrant.test"))
+        calls = []
+
+        def fake_request(method, path, payload=None):
+            calls.append((method, path, payload))
+            if method == "GET":
+                return None
+            if method == "POST":
+                return {"result": [{"score": 0.91, "payload": {"chunk_id": "A"}}]}
+            return {}
+
+        index._request = fake_request
+        provider = DeterministicEmbeddingProvider(dimensions=16)
+        records = [{"chunk_id": "A", "title": "Rendering", "content": "GPU visibility"}]
+        index.build(records, provider, revision="idx-ABC123")
+        self.assertTrue(index.ready)
+        self.assertTrue(any("idxABC123" in path for _, path, _ in calls))
+        hits = index.search("GPU visibility", records, provider, top_k=1)
+        self.assertEqual(hits[0]["chunk_id"], "A")
+        self.assertAlmostEqual(hits[0]["dense_score"], 0.91)
+
+    def test_qdrant_read_only_mode_attaches_without_writes(self):
+        index = QdrantDenseIndex(QdrantDenseConfig("http://qdrant.test", read_only=True))
+        calls = []
+
+        def fake_request(method, path, payload=None):
+            calls.append((method, path, payload))
+            return {
+                "result": {
+                    "points_count": 1,
+                    "config": {"params": {"vectors": {"size": 16}}},
+                }
+            }
+
+        index._request = fake_request
+        provider = DeterministicEmbeddingProvider(dimensions=16)
+        records = [{"chunk_id": "A", "title": "Rendering", "content": "GPU visibility"}]
+        index.build(records, provider, revision="idx-ABC123")
+        self.assertTrue(index.ready)
+        self.assertEqual([method for method, _, _ in calls], ["GET"])
+        self.assertEqual(index.health()["record_count"], 1)
 
 
 if __name__ == "__main__":

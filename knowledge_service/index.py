@@ -7,15 +7,16 @@ import json
 import os
 import re
 import sys
+import threading
 import unicodedata
 from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 from .contracts import KnowledgeContractError, KnowledgeScope, KnowledgeSearchRequest
-from .dense import InMemoryDenseIndex
+from .dense import DenseIndex, configured_dense_index
 from .embeddings import DeterministicEmbeddingProvider, EmbeddingProvider
 from .hybrid import reciprocal_rank_fusion
-from .ingestion import load_runtime_chunks
+from .ingestion import load_runtime_chunks, load_runtime_chunks_from_state
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -107,13 +108,18 @@ class KnowledgeIndexAdapter:
         state_path: Path | None = None,
         embedding_provider: EmbeddingProvider | None = None,
         runtime_state_dir: Path | None = None,
+        runtime_snapshot_mode: str = "latest",
         hybrid_dense_min_score: float | None = None,
+        dense_index: DenseIndex | None = None,
     ) -> None:
         self.root = root.resolve()
         self.catalog = self.root / "catalog"
         self.access_policy_path = access_policy_path or self.catalog / "knowledge-access.json"
         self.state_path = state_path or self.catalog / "knowledge-index-state.json"
         self.runtime_state_dir = runtime_state_dir.resolve() if runtime_state_dir else None
+        if runtime_snapshot_mode not in {"latest", "promoted"}:
+            raise ValueError("runtime_snapshot_mode must be latest or promoted")
+        self.runtime_snapshot_mode = runtime_snapshot_mode
         self._evidence_input = evidence_index
         self._search_input = search_index
         self._chunks: list[dict[str, Any]] = []
@@ -128,25 +134,31 @@ class KnowledgeIndexAdapter:
         )
         if not 0.0 <= self.hybrid_dense_min_score <= 1.0:
             raise ValueError("hybrid_dense_min_score must be between 0 and 1")
-        self.dense_index = InMemoryDenseIndex()
+        self.dense_index = dense_index or configured_dense_index()
         self.hybrid_index_revision = ""
         self.index_revision = ""
         self.active_profile = "lexical_baseline_v1"
         self.state = "UNAVAILABLE"
         self.source_sync_state = "unknown"
+        self._refresh_lock = threading.RLock()
+        self._runtime_input_signature: tuple[Any, ...] | None = None
         self._build()
+        self._runtime_input_signature = self._current_runtime_input_signature()
 
     def _build(self) -> None:
+        self._chunks = []
+        self._documents = {}
+        self._source_snapshots = []
+        self._evidence_revisions = []
         evidence_index = self._evidence_input or build_evidence_index()
         search_index = self._search_input or build_search_index(evidence_index)
         self._policy = _load_json_if_exists(self.access_policy_path, {})
         if not isinstance(self._policy, dict):
             raise ValueError("knowledge access policy must be an object")
-        if self.runtime_state_dir:
-            runtime_chunks = load_runtime_chunks(self.runtime_state_dir)
-            if runtime_chunks:
-                self._build_from_runtime(runtime_chunks)
-                return
+        runtime_chunks = self._runtime_chunks_for_mode()
+        if runtime_chunks is not None:
+            self._build_from_runtime(runtime_chunks)
+            return
 
         originals = _load_json_if_exists(self.catalog / "originals.json", [])
         original_by_drive = {
@@ -256,6 +268,60 @@ class KnowledgeIndexAdapter:
 
         self._finalize_index(source_snapshots, evidence_revisions)
 
+    @staticmethod
+    def _path_signature(path: Path) -> tuple[Any, ...]:
+        try:
+            stat = path.stat()
+        except OSError:
+            return (str(path), None, None)
+        return (str(path), stat.st_mtime_ns, stat.st_size)
+
+    def _promoted_runtime_snapshot_path(self) -> Path | None:
+        if not self.runtime_state_dir:
+            return None
+        state = _load_json_if_exists(self.state_path, {})
+        if not isinstance(state, dict):
+            return None
+        revision = str(state.get("current_index_revision") or "")
+        if not revision or Path(revision).name != revision:
+            return None
+        return self.runtime_state_dir / "index-revisions" / revision / "runtime.json"
+
+    def _runtime_chunks_for_mode(self) -> list[dict[str, Any]] | None:
+        if not self.runtime_state_dir:
+            return None
+        if self.runtime_snapshot_mode == "latest":
+            return load_runtime_chunks(self.runtime_state_dir)
+        snapshot_path = self._promoted_runtime_snapshot_path()
+        if snapshot_path is None:
+            return []
+        snapshot = _load_json_if_exists(snapshot_path, {})
+        return load_runtime_chunks_from_state(snapshot) if isinstance(snapshot, dict) else []
+
+    def _current_runtime_input_signature(self) -> tuple[Any, ...] | None:
+        if not self.runtime_state_dir:
+            return None
+        if self.runtime_snapshot_mode == "latest":
+            return (self._path_signature(self.runtime_state_dir / "knowledge-runtime.json"),)
+        snapshot_path = self._promoted_runtime_snapshot_path()
+        return (
+            self._path_signature(self.state_path),
+            self._path_signature(snapshot_path) if snapshot_path else None,
+        )
+
+    def refresh_if_changed(self) -> bool:
+        """Reload the promoted runtime snapshot after an atomic promotion."""
+
+        if self.runtime_snapshot_mode != "promoted" or not self.runtime_state_dir:
+            return False
+        with self._refresh_lock:
+            current = self._current_runtime_input_signature()
+            if current == self._runtime_input_signature:
+                return False
+            self._build()
+            self._runtime_input_signature = self._current_runtime_input_signature()
+            return True
+
     def _finalize_index(
         self,
         source_snapshots: list[dict[str, Any]],
@@ -264,7 +330,6 @@ class KnowledgeIndexAdapter:
         self._chunks.sort(key=lambda item: (item["document_id"], item["source_units"], item["chunk_id"]))
         self._source_snapshots = source_snapshots
         self._evidence_revisions = evidence_revisions
-        self.dense_index.build(self._chunks, self.embedding_provider)
         self.index_revision = "idx-" + hashlib.sha256(
             _canonical(
                 {
@@ -285,15 +350,18 @@ class KnowledgeIndexAdapter:
                 }
             ).encode("utf-8")
         ).hexdigest()[:16].upper()
+        self.dense_index.build(self._chunks, self.embedding_provider, revision=self.index_revision)
+        dense_health = self.dense_index.health()
         self.hybrid_index_revision = "idx-" + hashlib.sha256(
             _canonical(
                 {
                     "lexical_index_revision": self.index_revision,
-            "embedding_model": self.embedding_provider.model_version,
-            "embedding_dimensions": self.dense_index.dimensions or self.embedding_provider.dimensions,
-            "search_backend": "hybrid",
-            "dense_min_score": self.hybrid_dense_min_score,
-        }
+                    "embedding_model": self.embedding_provider.model_version,
+                    "embedding_dimensions": self.dense_index.dimensions or self.embedding_provider.dimensions,
+                    "search_backend": "hybrid",
+                    "dense_backend": dense_health.get("backend"),
+                    "dense_min_score": self.hybrid_dense_min_score,
+                }
             ).encode("utf-8")
         ).hexdigest()[:16].upper()
         self.state, self.source_sync_state = self._load_index_state()
@@ -437,6 +505,7 @@ class KnowledgeIndexAdapter:
         return len(self._documents)
 
     def health(self, profile: str | None = None) -> dict[str, Any]:
+        self.refresh_if_changed()
         selected_profile = profile or self.active_profile
         is_hybrid = selected_profile == "hybrid_v1"
         return {
@@ -475,7 +544,7 @@ class KnowledgeIndexAdapter:
             "hybrid_index_revision": self.hybrid_index_revision,
             "hybrid_embedding_model": self.embedding_provider.model_version,
             "hybrid_embedding_dimensions": self.dense_index.dimensions,
-            "hybrid_backend": "in-memory-dense",
+            "hybrid_backend": self.dense_index.health().get("backend"),
             "hybrid_dense_min_score": self.hybrid_dense_min_score,
             "validation_status": "passed" if self._chunks else "failed",
             "chunk_count": self.chunk_count,
@@ -565,6 +634,7 @@ class KnowledgeIndexAdapter:
         return min(1.0, (matched_weight / total_weight) * 0.85 + phrase_bonus)
 
     def search_candidates(self, request: KnowledgeSearchRequest) -> list[dict[str, Any]]:
+        self.refresh_if_changed()
         if request.retrieval_profile not in SUPPORTED_PROFILES:
             raise KnowledgeContractError("INVALID_QUERY", "retrieval_profile is not supported")
         eligible: list[dict[str, Any]] = []

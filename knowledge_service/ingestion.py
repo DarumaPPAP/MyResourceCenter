@@ -693,8 +693,7 @@ class KnowledgeSyncEngine:
         )
 
 
-def load_runtime_chunks(state_dir: Path) -> list[dict[str, Any]]:
-    state = JsonRuntimeStore(state_dir).load()
+def load_runtime_chunks_from_state(state: Mapping[str, Any]) -> list[dict[str, Any]]:
     chunks: list[dict[str, Any]] = []
     for item in state.get("files", {}).values():
         if not isinstance(item, Mapping) or item.get("status") != "READY":
@@ -702,3 +701,7 @@ def load_runtime_chunks(state_dir: Path) -> list[dict[str, Any]]:
         raw_chunks = item.get("chunks") or []
         chunks.extend(dict(chunk) for chunk in raw_chunks if isinstance(chunk, Mapping))
     return chunks
+
+
+def load_runtime_chunks(state_dir: Path) -> list[dict[str, Any]]:
+    return load_runtime_chunks_from_state(JsonRuntimeStore(state_dir).load())

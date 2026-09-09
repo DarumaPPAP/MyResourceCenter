@@ -9,6 +9,8 @@ services:
       - .env
     environment:
       KNOWLEDGE_RUNTIME_DIR: /var/lib/knowledge
+      KNOWLEDGE_AUDIT_LOG: /var/lib/knowledge/audit.jsonl
+      KNOWLEDGE_DENSE_READ_ONLY: "true"
     volumes:
       - knowledge-runtime:/var/lib/knowledge
     secrets:
@@ -24,6 +26,7 @@ services:
       - .env
     environment:
       KNOWLEDGE_RUNTIME_DIR: /var/lib/knowledge
+      KNOWLEDGE_DENSE_READ_ONLY: "false"
     volumes:
       - knowledge-runtime:/var/lib/knowledge
     secrets:

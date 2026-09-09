@@ -262,6 +262,7 @@ class KnowledgeService:
         return response
 
     def get_document(self, document_id: str, identity: KnowledgeIdentity) -> dict[str, Any]:
+        self.index.refresh_if_changed()
         if not document_id or any(char in document_id for char in "\r\n/"):
             raise KnowledgeContractError("INVALID_QUERY", "document_id is invalid")
         document = self.index.document(document_id)
