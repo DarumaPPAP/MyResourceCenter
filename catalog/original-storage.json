@@ -22,9 +22,9 @@
     }
   },
   "inventory": {
-    "totalOriginalDocuments": 82,
+    "totalOriginalDocuments": 100,
     "baseCatalog": "catalog/originals.json",
-    "baseCount": 28,
+    "baseCount": 46,
     "supplementalCatalog": "catalog/resources-06.json",
     "supplementalCount": 54,
     "supplementalTag": "CEDEC2026"
