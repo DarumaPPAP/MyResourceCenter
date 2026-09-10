@@ -31,14 +31,16 @@ Canonical storage contract: `catalog/original-storage.json`
 
 ## Grounding
 
-登録資料を根拠として作業するときはCatalog/RegistryからDrive file IDを解決し、Google Drive Originalを直接参照します。
+通常の探索・回答では、Catalog/Evidenceから手動生成したローカル参照Snapshotを先に使います。Snapshotにない情報、古い情報、または原文のページ／スライド確認が必要な場合だけ、Catalog/RegistryからDrive file IDを解決してGoogle Drive Originalを直接参照します。
 
 ```text
-Catalog / Registry / Evidence / Generated Skill
-        ↓ locate
+Catalog / Registry / Evidence
+        ↓ manual refresh when needed
+Local Reference Snapshot / Brief
+        ↓ normal navigation and candidate selection
+Answer / Investigation Plan / Context
+        ↓ only when source confirmation is required
 Google Drive Original
-        ↓ mandatory grounding
-Answer / Analysis / Design / Code / Quiz / Document
 ```
 
 Derived ArtifactだけでOriginal-grounded完了にしません。Originalを取得できなければ `BLOCKED_ORIGINAL_UNREADABLE` です。
@@ -52,9 +54,13 @@ python tools/generate_evidence_index.py
 python tools/generate_search_index.py
 python tools/validate_evidence_index.py
 python tools/validate_search_index.py
+python tools/build_reference_snapshot.py
+python tools/validate_reference_snapshot.py
 ```
 
-The read-only Knowledge/RAG service is the external retrieval boundary. It returns lexical-baseline evidence with citations, `source_revision`, `index_revision`, and server-side ACL trimming; it never generates the final answer. See [`docs/knowledge-retrieval-service-v1.md`](docs/knowledge-retrieval-service-v1.md).
+`tools/build_reference_snapshot.py` は、常時稼働サービスを起動せずにCatalog・Collections・Relations・構造化Evidenceから、ローカルで再利用できる `catalog/reference-snapshot.json` と `generated/reference/reference-brief.md` を生成します。通常の参照ではこのSnapshotを使い、原文アクセスは明示的な再確認に限定します。詳細は [`docs/local-reference-navigator.md`](docs/local-reference-navigator.md) を参照してください。
+
+従来のKnowledge/RAG Service関連ファイルは履歴・将来の大規模運用向けの任意部品として残しますが、個人運用の既定経路では使用しません。
 
 `catalog/legacy-document-metadata.json` は過去のタグ/図版metadataを保持する移行用データであり、本文Sourceではありません。
 
