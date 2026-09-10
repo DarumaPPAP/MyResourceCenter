@@ -99,6 +99,7 @@ class DriveFile:
     web_view_link: str | None = None
     trashed: bool = False
     permissions: tuple[Mapping[str, Any], ...] = ()
+    parents: tuple[str, ...] | None = None
 
     @classmethod
     def from_payload(cls, payload: Mapping[str, Any]) -> "DriveFile":
@@ -109,6 +110,12 @@ class DriveFile:
             raise SourceSyncError("Drive file did not include an id")
         raw_permissions = payload.get("permissions") or ()
         permissions = tuple(item for item in raw_permissions if isinstance(item, Mapping))
+        raw_parents = payload.get("parents")
+        parents = (
+            tuple(str(item).strip() for item in raw_parents if str(item).strip())
+            if isinstance(raw_parents, (list, tuple))
+            else None
+        )
         return cls(
             file_id=file_id,
             name=name,
@@ -119,6 +126,7 @@ class DriveFile:
             web_view_link=str(payload["webViewLink"]) if payload.get("webViewLink") else None,
             trashed=bool(payload.get("trashed", False)),
             permissions=permissions,
+            parents=parents,
         )
 
     @property
@@ -262,7 +270,7 @@ class GoogleDriveRestClient:
                 "orderBy": "modifiedTime",
                 "includeItemsFromAllDrives": "true",
                 "supportsAllDrives": "true",
-                "fields": "nextPageToken,files(id,name,mimeType,modifiedTime,version,md5Checksum,webViewLink,trashed,permissions(id,type,emailAddress,role,domain))",
+                "fields": "nextPageToken,files(id,name,mimeType,modifiedTime,version,md5Checksum,webViewLink,trashed,parents,permissions(id,type,emailAddress,role,domain))",
             },
         )
         files = [DriveFile.from_payload(item) for item in payload.get("files", []) if isinstance(item, Mapping)]
@@ -287,17 +295,14 @@ class GoogleDriveRestClient:
                 "includeRemoved": "true",
                 "supportsAllDrives": "true",
                 "includeItemsFromAllDrives": "true",
-                "fields": "nextPageToken,newStartPageToken,changes(fileId,removed,file(id,name,mimeType,modifiedTime,version,md5Checksum,webViewLink,trashed,permissions(id,type,emailAddress,role,domain)))",
+                "fields": "nextPageToken,newStartPageToken,changes(fileId,removed,file(id,name,mimeType,modifiedTime,version,md5Checksum,webViewLink,trashed,parents,permissions(id,type,emailAddress,role,domain)))",
             },
         )
         files: list[DriveFile] = []
         for item in payload.get("changes", []):
             if not isinstance(item, Mapping):
                 continue
-            file_payload = item.get("file")
-            if isinstance(file_payload, Mapping):
-                files.append(DriveFile.from_payload(file_payload))
-            elif item.get("removed") and item.get("fileId"):
+            if item.get("removed") and item.get("fileId"):
                 files.append(
                     DriveFile(
                         file_id=str(item["fileId"]),
@@ -307,6 +312,10 @@ class GoogleDriveRestClient:
                         trashed=True,
                     )
                 )
+                continue
+            file_payload = item.get("file")
+            if isinstance(file_payload, Mapping):
+                files.append(DriveFile.from_payload(file_payload))
         next_token = payload.get("nextPageToken") or payload.get("newStartPageToken")
         return files, str(next_token) if next_token else None
 
@@ -636,9 +645,35 @@ class KnowledgeSyncEngine:
         run_id = f"sync-{uuid.uuid4().hex}"
         changed = unchanged = deleted = failed = blocked = 0
 
+        if mode == "full":
+            # A successful full listing is authoritative for the registered
+            # source folder. Remove runtime records that no longer appear so
+            # deleted or moved Drive files cannot remain searchable forever.
+            discovered_ids = {file.file_id for file in files if not file.trashed}
+            for file_id in set(runtime_files) - discovered_ids:
+                del runtime_files[file_id]
+                deleted += 1
+
         for file in files:
             previous = runtime_files.get(file.file_id)
             if file.trashed:
+                if file.file_id in runtime_files:
+                    del runtime_files[file.file_id]
+                    deleted += 1
+                continue
+            if file.parents is None:
+                # A changes response without parents cannot prove that the
+                # file belongs to the registered source. Fail closed rather
+                # than silently adding an unscoped document.
+                blocked += 1
+                if file.file_id in runtime_files:
+                    del runtime_files[file.file_id]
+                    deleted += 1
+                continue
+            if self.source_folder_id not in file.parents:
+                # The Drive changes feed is not folder-scoped. Enforce the
+                # registered /Sources boundary before downloading or indexing
+                # a changed file.
                 if file.file_id in runtime_files:
                     del runtime_files[file.file_id]
                     deleted += 1

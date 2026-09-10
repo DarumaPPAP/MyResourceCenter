@@ -76,6 +76,7 @@ class KnowledgeOperationsTests(unittest.TestCase):
             modified_time="2026-09-10T00:00:00Z",
             version="1",
             md5_checksum="one",
+            parents=("folder",),
         )
         with tempfile.TemporaryDirectory() as directory:
             state_dir = Path(directory)
@@ -161,6 +162,7 @@ class KnowledgeOperationsTests(unittest.TestCase):
                 modified_time="2026-09-10T01:00:00Z",
                 version="2",
                 md5_checksum="two",
+                parents=("folder",),
             )
             client.content = b"# Two\n\nMeshlet visibility"
             engine.sync(mode="full")

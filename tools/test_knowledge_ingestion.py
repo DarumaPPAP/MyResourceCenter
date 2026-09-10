@@ -39,6 +39,7 @@ class FakeDriveClient:
         self.files = list(files)
         self.contents = dict(contents)
         self.cursor_calls = 0
+        self.download_calls = []
 
     def get_start_page_token(self):
         return "cursor-start"
@@ -51,10 +52,11 @@ class FakeDriveClient:
         return list(self.files), "cursor-next"
 
     def download(self, file):
+        self.download_calls.append(file.file_id)
         return self.contents[file.file_id]
 
 
-def drive_file(file_id="drive-1", name="rendering.md", modified_time="2026-09-10T00:00:00Z"):
+def drive_file(file_id="drive-1", name="rendering.md", modified_time="2026-09-10T00:00:00Z", parents=("folder-1",)):
     return DriveFile(
         file_id=file_id,
         name=name,
@@ -62,6 +64,7 @@ def drive_file(file_id="drive-1", name="rendering.md", modified_time="2026-09-10
         modified_time=modified_time,
         version="1",
         md5_checksum="hash-1",
+        parents=parents,
     )
 
 
@@ -82,6 +85,41 @@ class KnowledgeIngestionTests(unittest.TestCase):
             content = client.download(drive_file())
         self.assertEqual(content, b"retry-success")
         self.assertEqual(opened.call_count, 2)
+
+    def test_drive_changes_preserve_parent_scope_and_removed_tombstones(self):
+        payload = {
+            "changes": [
+                {
+                    "fileId": "drive-removed",
+                    "removed": True,
+                    "file": {
+                        "id": "drive-removed",
+                        "name": "stale.md",
+                        "mimeType": "text/markdown",
+                        "parents": ["folder-1"],
+                    },
+                }
+            ],
+            "newStartPageToken": "cursor-next",
+        }
+        client = GoogleDriveRestClient("token", api_root="https://drive.example.test")
+        with patch.object(client, "_get_json", return_value=payload) as get_json:
+            files, cursor = client.list_changes("cursor-start")
+        self.assertEqual(cursor, "cursor-next")
+        self.assertEqual(get_json.call_count, 1)
+        self.assertEqual(files[0].file_id, "drive-removed")
+        self.assertTrue(files[0].trashed)
+        self.assertIsNone(files[0].parents)
+
+        scoped = DriveFile.from_payload(
+            {
+                "id": "drive-scoped",
+                "name": "scoped.md",
+                "mimeType": "text/markdown",
+                "parents": ["folder-1"],
+            }
+        )
+        self.assertEqual(scoped.parents, ("folder-1",))
 
     def test_text_source_units_and_chunks_are_deterministic(self):
         file = drive_file()
@@ -188,6 +226,75 @@ class KnowledgeIngestionTests(unittest.TestCase):
             self.assertEqual(result.deleted_count, 1)
             self.assertEqual(load_runtime_chunks(Path(directory)), [])
 
+    def test_incremental_sync_does_not_add_or_keep_out_of_scope_files(self):
+        in_scope = drive_file()
+        out_of_scope = drive_file(
+            file_id="drive-outside",
+            name="outside.md",
+            parents=("another-folder",),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            client = FakeDriveClient([in_scope], {in_scope.file_id: b"# In scope\n\nregistered source"})
+            engine = KnowledgeSyncEngine(
+                client,
+                source_folder_id="folder-1",
+                store=JsonRuntimeStore(state_dir),
+            )
+            engine.sync(mode="full")
+            initial_chunk_count = len(load_runtime_chunks(state_dir))
+            client.files = [out_of_scope]
+            client.contents[out_of_scope.file_id] = b"# Outside\n\nmust not index"
+
+            result = engine.sync(mode="incremental")
+
+            self.assertEqual(result.changed_count, 0)
+            self.assertNotIn(out_of_scope.file_id, JsonRuntimeStore(state_dir).load()["files"])
+            self.assertEqual(len(load_runtime_chunks(state_dir)), initial_chunk_count)
+
+    def test_sync_blocks_changes_without_parent_scope(self):
+        unscoped = drive_file(parents=None)
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            client = FakeDriveClient([unscoped], {unscoped.file_id: b"must not download"})
+            result = KnowledgeSyncEngine(
+                client,
+                source_folder_id="folder-1",
+                store=JsonRuntimeStore(state_dir),
+            ).sync(mode="full")
+
+            self.assertEqual(result.status, "PARTIAL")
+            self.assertEqual(result.blocked_count, 1)
+            self.assertEqual(client.download_calls, [])
+            self.assertEqual(load_runtime_chunks(state_dir), [])
+
+    def test_full_sync_removes_files_missing_from_authoritative_listing(self):
+        first = drive_file()
+        second = drive_file(file_id="drive-2", name="second.md")
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            client = FakeDriveClient(
+                [first, second],
+                {
+                    first.file_id: b"# First\n\nfirst source",
+                    second.file_id: b"# Second\n\nsecond source",
+                },
+            )
+            engine = KnowledgeSyncEngine(
+                client,
+                source_folder_id="folder-1",
+                store=JsonRuntimeStore(state_dir),
+            )
+            engine.sync(mode="full")
+            client.files = [first]
+
+            result = engine.sync(mode="full")
+
+            self.assertEqual(result.deleted_count, 1)
+            self.assertNotIn(second.file_id, JsonRuntimeStore(state_dir).load()["files"])
+            self.assertTrue(load_runtime_chunks(state_dir))
+            self.assertTrue(all(chunk["drive_file_id"] != second.file_id for chunk in load_runtime_chunks(state_dir)))
+
     def test_runtime_records_are_searchable_only_after_a_runtime_index_is_built(self):
         file = drive_file()
         with tempfile.TemporaryDirectory() as directory:
@@ -219,6 +326,7 @@ class KnowledgeIngestionTests(unittest.TestCase):
             modified_time="2026-09-10T00:00:00Z",
             version="1",
             md5_checksum="private",
+            parents=("folder-1",),
             permissions=(
                 {"type": "user", "role": "reader", "emailAddress": "alice@example.com"},
             ),
@@ -252,6 +360,7 @@ class KnowledgeIngestionTests(unittest.TestCase):
             modified_time="2026-09-10T00:00:00Z",
             version="1",
             md5_checksum="domain",
+            parents=("folder-1",),
             permissions=(
                 {"type": "domain", "role": "reader", "domain": "example.com"},
             ),
