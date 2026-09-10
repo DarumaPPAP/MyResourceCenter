@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 import json
+import subprocess
 import sys
 import tempfile
 import threading
@@ -46,6 +47,24 @@ class KnowledgeServiceTests(unittest.TestCase):
         )
         explicit = runtime_dir / "custom-state.json"
         self.assertEqual(resolve_index_state_path(runtime_dir, explicit), explicit)
+
+    def test_service_rejects_dev_token_outside_dev_environment(self):
+        result = subprocess.run(
+            [
+                sys.executable,
+                str(ROOT / "tools" / "run_knowledge_service.py"),
+                "--environment",
+                "production",
+                "--token",
+                "dev-token",
+            ],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("dev-token is only permitted in the dev environment", result.stderr)
 
     def test_identity_map_resolves_server_side_user_acl(self):
         authenticator = KnowledgeAuthenticator.from_identity_map(

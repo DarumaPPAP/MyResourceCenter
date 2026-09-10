@@ -61,6 +61,19 @@ class KnowledgeDeploymentPreflightTests(unittest.TestCase):
             self.assertIn("sync worker env must not declare query or legacy embedding credentials", errors)
             self.assertIn("KNOWLEDGE_IDENTITY_MAP_HOST_FILE must point outside the repository", errors)
 
+    def test_non_dev_rejects_local_token_fallback(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary) / "repo"
+            root.mkdir()
+            service, sync, compose = self.write_envs(
+                root,
+                service="KNOWLEDGE_ENVIRONMENT=production\nKNOWLEDGE_SERVICE_TOKEN=dev-token\nKNOWLEDGE_DENSE_READ_ONLY=true\n",
+                sync="KNOWLEDGE_DENSE_READ_ONLY=false\n",
+                compose="",
+            )
+            errors = validate(service_env_path=service, sync_env_path=sync, compose_env_path=compose, environment="production", root=root)
+            self.assertIn("dev-token is not permitted outside the dev environment", errors)
+
 
 if __name__ == "__main__":
     unittest.main()
