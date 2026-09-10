@@ -1,6 +1,6 @@
 # Current Goal: Local Reference Navigator
 
-MyResourceCenterを、個人運用で常時サーバーを必要とするRAG基盤ではなく、必要時の明示的なSource確認から再利用可能なローカル参照資料を生成するResource Centerとして運用する。
+MyResourceCenterを、常時稼働する外部検索基盤に依存せず、必要時の明示的なSource確認から再利用可能なローカル参照資料を生成するResource Centerとして運用する。
 
 ## Goal statement
 
@@ -9,7 +9,7 @@ Catalog・Collections・Relations・構造化Evidenceから決定論的なRefere
 ## Non-goals
 
 - 常時稼働サーバーの運用
-- Embedding API、Qdrant、Vector DBの導入
+- 外部検索サーバー、埋め込みAPI、ベクトルDBの導入
 - Catalog未確認の内容を自動で事実化すること
 - SnapshotだけでOriginal-grounded完了と扱うこと
 

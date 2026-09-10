@@ -1,6 +1,6 @@
 # Local Reference Navigator
 
-MyResourceCenterは、個人運用で常時サーバーを動かすためのRAGサービスではなく、必要なときに一度だけ確認して、軽量な参照資料へ変換するSource of Truthとして利用できます。
+MyResourceCenterは、常時稼働する外部検索基盤ではなく、必要なときに一度だけ確認して、軽量な参照資料へ変換するSource of Truthとして利用できます。
 
 ## 役割分担
 
@@ -28,7 +28,7 @@ python tools/build_reference_snapshot.py
 python tools/validate_reference_snapshot.py
 ```
 
-生成されたJSONまたはMarkdownをUnityAgentのローカル参照パスへ置きます。UnityAgentは通常の依頼でDrive、Embedding、Qdrant、HTTP Knowledge Serviceへ接続しません。
+生成されたJSONまたはMarkdownをUnityAgentのローカル参照パスへ置きます。UnityAgentは通常の依頼でDriveや外部検索サービスへ接続しません。
 
 ## 参照レベル
 
@@ -65,4 +65,4 @@ python tools/validate_reference_snapshot.py
 - 不具合では検索と仮説整理を一回にまとめられる
 - 検証の順番を確率・コスト・安全性で決められる
 - 低信頼候補を大量に回答コンテキストへ入れない
-- サーバー、Embedding、ベクトルDB、常時同期を不要にできる
+- サーバー、外部検索API、常時同期を不要にできる

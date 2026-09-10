@@ -60,7 +60,7 @@ python tools/validate_reference_snapshot.py
 
 `tools/build_reference_snapshot.py` は、常時稼働サービスを起動せずにCatalog・Collections・Relations・構造化Evidenceから、ローカルで再利用できる `catalog/reference-snapshot.json` と `generated/reference/reference-brief.md` を生成します。通常の参照ではこのSnapshotを使い、原文アクセスは明示的な再確認に限定します。詳細は [`docs/local-reference-navigator.md`](docs/local-reference-navigator.md) を参照してください。
 
-従来のKnowledge/RAG Service関連ファイルは履歴・将来の大規模運用向けの任意部品として残しますが、個人運用の既定経路では使用しません。
+旧外部検索サービスの実装・契約・運用資料は現行構成から削除しています。個人運用の参照経路はReference Snapshotに統一します。
 
 `catalog/legacy-document-metadata.json` は過去のタグ/図版metadataを保持する移行用データであり、本文Sourceではありません。
 
