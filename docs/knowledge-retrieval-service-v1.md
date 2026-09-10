@@ -60,6 +60,42 @@ For the compose deployment, copy `.env.example` to `.env` for host-path interpol
 
 Before starting staging or production, run `python tools/check_knowledge_deployment_preflight.py --environment staging --service-env .env.service --sync-env .env.sync --compose-env .env`. The preflight checks required Drive, identity, Embedding, Qdrant, evaluation, and read-only settings, verifies that host secret files exist outside the repository, and rejects cross-role or legacy embedding keys. It never prints secret values and never contacts an external provider.
 
+## Release gate and gradual rollout
+
+The deployment preflight validates configuration shape; the release gate validates the runtime artifact that is about to be exposed. It is intentionally provider-neutral: it does not start Docker, call a cloud API, or change traffic. An external deployment system must treat a non-zero result as a hard stop.
+
+Run the gate against the target environment after the candidate has completed `validate → evaluate` and before changing the service image or traffic:
+
+```bash
+python tools/check_knowledge_release.py \
+  --environment staging \
+  --runtime-dir /var/lib/knowledge \
+  --revision <candidate-revision> \
+  --rollback-revision <known-good-revision> \
+  --output /secure/reports/knowledge-release-gate.json
+```
+
+Production requires an explicit, separately named known-good rollback revision. The candidate and rollback records must both have passed provenance, ACL, hybrid-readiness, evaluation, and source-sync checks; the gate also rejects a revision path that is not a single safe identifier. The JSON report contains only revision IDs, statuses, counts, numeric evaluation metrics, and error codes. It contains no source text, query text, credentials, or provider payloads. The gate takes the same runtime lease as sync and promotion, so it fails closed when another operation is mutating the runtime.
+
+The rollout operator should use the following sequence and retain each report with the immutable application image digest:
+
+1. Run the deployment preflight and release gate in staging.
+2. Roll out one staging service instance, wait for `/readyz`, then run retrieval smoke, ACL smoke, load, and the required soak window. UnityAgent must also pass its grounded-answer smoke/load/soak acceptance with the real AnswerModel provider.
+3. Obtain the change approval, run the production deployment preflight and release gate, and deploy the immutable image to one canary instance. Increase traffic only after readiness and acceptance remain green; stop the rollout on any readiness, error-rate, latency, ACL, provenance, or grounding failure.
+4. Complete the rollout and keep the previous image digest and rollback revision available for the defined retention period.
+
+If a release or index must be reverted, stop further traffic increase, restore the prior application image through the deployment system if the code changed, and restore the known-good index through the control-plane command. The service reloads the atomically written promoted state without requiring a process restart:
+
+```bash
+python tools/rollback_knowledge_revision.py \
+  --environment production \
+  --runtime-dir /var/lib/knowledge \
+  --to <known-good-revision> \
+  --reason <incident-id>
+```
+
+After rollback, verify `/readyz`, `/v1/knowledge/health`, retrieval/ACL smoke, and UnityAgent answer acceptance before reopening traffic. A failed sync, build, validation, evaluation, release gate, or rollout leaves the last promoted revision active; none of those management actions is exposed through HTTP or MCP.
+
 ## MCP adapter
 
 `POST /mcp` provides read-only JSON-RPC tools backed by the same application service:
