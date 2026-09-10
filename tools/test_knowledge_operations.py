@@ -14,6 +14,7 @@ if str(ROOT) not in sys.path:
 from knowledge_service.ingestion import DriveFile, JsonRuntimeStore, KnowledgeSyncEngine, load_runtime_chunks
 from knowledge_service.index import KnowledgeIndexAdapter
 from knowledge_service.operations import RuntimeOperationLease, append_operation_audit
+from check_knowledge_release import validate as validate_release
 
 
 class FakeDriveClient:
@@ -135,6 +136,15 @@ class KnowledgeOperationsTests(unittest.TestCase):
             self.assertGreaterEqual(first_status["last_sync_duration_ms"], 0)
             self.assertTrue(first_status["last_successful_sync_at"])
             self.assertTrue(first_status["last_evaluation_at"])
+            release_errors, release_report = validate_release(
+                state_dir,
+                first_revision,
+                environment="dev",
+                profile="hybrid_v1",
+                require_rollback=False,
+            )
+            self.assertEqual(release_errors, [])
+            self.assertTrue(release_report["passed"])
             active_index = KnowledgeIndexAdapter(
                 ROOT,
                 state_path=state_dir / "index-state.json",
@@ -175,6 +185,16 @@ class KnowledgeOperationsTests(unittest.TestCase):
                 run_tool("promote_knowledge_revision.py", state_dir, "--revision", second_revision).returncode,
                 0,
             )
+            release_errors, release_report = validate_release(
+                state_dir,
+                second_revision,
+                environment="dev",
+                profile="hybrid_v1",
+                rollback_revision=first_revision,
+                require_rollback=True,
+            )
+            self.assertEqual(release_errors, [])
+            self.assertTrue(release_report["passed"])
             self.assertTrue(active_index.refresh_if_changed())
             self.assertEqual(active_index._chunks[0]["content"], "# Two")
             rolled_back = run_tool("rollback_knowledge_revision.py", state_dir, "--to", first_revision, "--reason", "ops-test")

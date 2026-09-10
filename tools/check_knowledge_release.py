@@ -222,7 +222,13 @@ def validate(
     selected_rollback = rollback_revision or current_revision or None
     rollback: dict[str, Any] = {}
     if selected_rollback and selected_rollback == revision:
-        errors.append("rollback_revision_equals_candidate")
+        if rollback_revision:
+            errors.append("rollback_revision_equals_candidate")
+        else:
+            # A post-promotion inspection may see the candidate as the
+            # current pointer. It is not a rollback target; production still
+            # fails below unless an older known-good revision is supplied.
+            selected_rollback = None
     if require_rollback and not selected_rollback:
         errors.append("rollback_revision_required")
     if selected_rollback:
