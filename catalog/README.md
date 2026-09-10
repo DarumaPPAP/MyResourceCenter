@@ -9,6 +9,7 @@ MyResourceCenterを探索・Routingするための機械可読Indexです。Docu
 - `legacy-document-metadata.json`: Markdown時代に生成されたDocument tags / figure metadataの移行用metadata。本文Sourceではない。
 - `evidence.json`: `sources/evidence/*` から再生成するEvidence Index。
 - `search-index.json`: Evidence Indexから再生成する検索Index。
+- `reference-snapshot.json`: Catalog metadata・Relations・構造化Evidenceから再生成する個人運用向けのローカル参照Snapshot。原文本文は含めない。
 - `meta.json`: Registry / derived asset counts。
 
 ## Source hierarchy
@@ -21,6 +22,7 @@ legacy-document-metadata   = migration metadata only
 generated/figures/         = derived visual assets
 Portal HTML                = Human presentation
 Generated Skill            = compressed derived aid
+Reference Snapshot         = local navigation / candidate selection aid
 ```
 
 `legacy-document-metadata.json` 内に旧 `sources/markdown/...` pathが残っていても、それはmigration provenanceであり実ファイルへのactive dependencyではありません。Validatorは画像参照を `generated/figures/legacy/` へ解決します。
