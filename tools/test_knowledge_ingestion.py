@@ -228,14 +228,70 @@ class KnowledgeIngestionTests(unittest.TestCase):
             self.assertEqual(result.status, "READY")
             self.assertEqual(result.changed_count, 1)
             self.assertEqual(state["source_folder_ids"], ["folder-1", "folder-pdf"])
+            self.assertEqual(state["source_folder_parents"], {"folder-1": [], "folder-pdf": [root_id]})
             self.assertEqual(state["files"][nested_file.file_id]["parent_ids"], ["folder-pdf"])
             self.assertEqual(load_runtime_chunks(state_dir)[0]["drive_file_id"], nested_file.file_id)
 
     def test_incremental_folder_move_removes_nested_runtime_records(self):
         root_id = "folder-1"
         nested_folder = DriveFile(
+            file_id="folder-docs",
+            name="docs",
+            mime_type=GOOGLE_FOLDER_MIME,
+            modified_time="2026-09-10T00:00:00Z",
+            parents=(root_id,),
+        )
+        deeply_nested_folder = DriveFile(
             file_id="folder-markdown",
             name="Markdown",
+            mime_type=GOOGLE_FOLDER_MIME,
+            modified_time="2026-09-10T00:00:00Z",
+            parents=(nested_folder.file_id,),
+        )
+        nested_file = drive_file(
+            file_id="drive-nested",
+            name="nested.md",
+            parents=(deeply_nested_folder.file_id,),
+        )
+        moved_folder = DriveFile(
+            file_id=nested_folder.file_id,
+            name=nested_folder.name,
+            mime_type=GOOGLE_FOLDER_MIME,
+            modified_time="2026-09-10T01:00:00Z",
+            parents=("outside-folder",),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            client = RecursiveFakeDriveClient(
+                {
+                    root_id: [nested_folder],
+                    nested_folder.file_id: [deeply_nested_folder],
+                    deeply_nested_folder.file_id: [nested_file],
+                },
+                {nested_file.file_id: b"# Nested\n\nregistered nested source"},
+            )
+            engine = KnowledgeSyncEngine(
+                client,
+                source_folder_id=root_id,
+                store=JsonRuntimeStore(state_dir),
+            )
+            engine.sync(mode="full")
+            client.changes = [moved_folder]
+
+            result = engine.sync(mode="incremental")
+
+            state = JsonRuntimeStore(state_dir).load()
+            self.assertEqual(result.status, "READY")
+            self.assertEqual(result.deleted_count, 1)
+            self.assertNotIn(nested_file.file_id, state["files"])
+            self.assertEqual(state["source_folder_ids"], [root_id])
+            self.assertEqual(load_runtime_chunks(state_dir), [])
+
+    def test_incremental_removed_nested_folder_tombstone_removes_descendants(self):
+        root_id = "folder-1"
+        nested_folder = DriveFile(
+            file_id="folder-pdf",
+            name="pdf",
             mime_type=GOOGLE_FOLDER_MIME,
             modified_time="2026-09-10T00:00:00Z",
             parents=(root_id,),
@@ -245,12 +301,12 @@ class KnowledgeIngestionTests(unittest.TestCase):
             name="nested.md",
             parents=(nested_folder.file_id,),
         )
-        moved_folder = DriveFile(
+        tombstone = DriveFile(
             file_id=nested_folder.file_id,
-            name=nested_folder.name,
-            mime_type=GOOGLE_FOLDER_MIME,
-            modified_time="2026-09-10T01:00:00Z",
-            parents=("outside-folder",),
+            name=nested_folder.file_id,
+            mime_type="application/octet-stream",
+            modified_time="",
+            trashed=True,
         )
         with tempfile.TemporaryDirectory() as directory:
             state_dir = Path(directory)
@@ -264,7 +320,7 @@ class KnowledgeIngestionTests(unittest.TestCase):
                 store=JsonRuntimeStore(state_dir),
             )
             engine.sync(mode="full")
-            client.changes = [moved_folder]
+            client.changes = [tombstone]
 
             result = engine.sync(mode="incremental")
 

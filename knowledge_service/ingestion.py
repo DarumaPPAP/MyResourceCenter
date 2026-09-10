@@ -628,22 +628,36 @@ class KnowledgeSyncEngine:
         self,
         state: Mapping[str, Any],
         mode: str,
-    ) -> tuple[list[DriveFile], str | None, tuple[str, ...]]:
+    ) -> tuple[list[DriveFile], str | None, tuple[str, ...], dict[str, tuple[str, ...]]]:
         if mode == "incremental" and state.get("change_cursor"):
             files, next_cursor = self.client.list_changes(str(state["change_cursor"]))
             raw_folder_ids = state.get("source_folder_ids") or ()
+            if isinstance(raw_folder_ids, str):
+                raw_folder_ids = (raw_folder_ids,)
             folder_ids = {
                 str(folder_id).strip()
                 for folder_id in raw_folder_ids
                 if str(folder_id).strip()
             }
             folder_ids.add(self.source_folder_id)
-            return files, next_cursor, tuple(sorted(folder_ids))
+            raw_folder_parents = state.get("source_folder_parents") or {}
+            folder_parent_ids: dict[str, tuple[str, ...]] = {}
+            if isinstance(raw_folder_parents, Mapping):
+                for folder_id, parents in raw_folder_parents.items():
+                    if isinstance(parents, str):
+                        parents = (parents,)
+                    if not isinstance(parents, Sequence):
+                        parents = ()
+                    normalized = tuple(sorted({str(parent).strip() for parent in parents if str(parent).strip()}))
+                    folder_parent_ids[str(folder_id).strip()] = normalized
+            folder_parent_ids.setdefault(self.source_folder_id, ())
+            return files, next_cursor, tuple(sorted(folder_ids)), folder_parent_ids
         initial_cursor = None
         if hasattr(self.client, "get_start_page_token"):
             initial_cursor = self.client.get_start_page_token()
         discovered_files: dict[str, DriveFile] = {}
         folder_ids: set[str] = set()
+        folder_parent_ids: dict[str, tuple[str, ...]] = {self.source_folder_id: ()}
         pending_folder_ids = [self.source_folder_id]
         while pending_folder_ids:
             folder_id = pending_folder_ids.pop(0)
@@ -655,6 +669,7 @@ class KnowledgeSyncEngine:
                 page, page_token = self.client.list_files(folder_id, page_token)
                 for file in page:
                     if file.is_folder:
+                        folder_parent_ids[file.file_id] = tuple(file.parents or (folder_id,))
                         if file.file_id not in folder_ids and file.file_id not in pending_folder_ids:
                             pending_folder_ids.append(file.file_id)
                     else:
@@ -665,13 +680,15 @@ class KnowledgeSyncEngine:
             [discovered_files[file_id] for file_id in sorted(discovered_files)],
             initial_cursor or state.get("change_cursor"),
             tuple(sorted(folder_ids)),
+            folder_parent_ids,
         )
 
     def _resolve_incremental_source_folders(
         self,
         files: Sequence[DriveFile],
         known_folder_ids: set[str],
-    ) -> tuple[set[str], set[str], int]:
+        known_folder_parents: Mapping[str, Any] | None = None,
+    ) -> tuple[set[str], dict[str, tuple[str, ...]], set[str], int]:
         """Update the registered folder closure from folder changes.
 
         Drive's changes feed is global, so a changed nested folder can add or
@@ -681,34 +698,70 @@ class KnowledgeSyncEngine:
 
         scope = set(known_folder_ids)
         scope.add(self.source_folder_id)
+        folder_parent_ids: dict[str, tuple[str, ...]] = {self.source_folder_id: ()}
+        for folder_id in scope:
+            raw_parents = (known_folder_parents or {}).get(folder_id, ())
+            if isinstance(raw_parents, str):
+                raw_parents = (raw_parents,)
+            if not isinstance(raw_parents, Sequence):
+                raw_parents = ()
+            folder_parent_ids[folder_id] = tuple(
+                sorted({str(parent).strip() for parent in raw_parents if str(parent).strip()})
+            )
         removed: set[str] = set()
         blocked = 0
-        folder_changes = [file for file in files if file.is_folder]
+        blocked_folder_ids: set[str] = set()
+        folder_changes = {
+            file.file_id: file
+            for file in files
+            if file.is_folder or file.file_id in scope
+        }
+
+        def remove_subtree(folder_id: str) -> set[str]:
+            pending = [folder_id]
+            removed_now: set[str] = set()
+            while pending:
+                current = pending.pop()
+                if current in removed_now or current == self.source_folder_id:
+                    continue
+                removed_now.add(current)
+                for child_id, parents in folder_parent_ids.items():
+                    if child_id not in removed_now and any(parent in removed_now for parent in parents):
+                        pending.append(child_id)
+            for current in removed_now:
+                scope.discard(current)
+                folder_parent_ids.pop(current, None)
+            removed.update(removed_now)
+            return removed_now
+
         changed = True
         while changed:
             changed = False
-            for file in sorted(folder_changes, key=lambda item: item.file_id):
+            for file in sorted(folder_changes.values(), key=lambda item: item.file_id):
                 if file.file_id == self.source_folder_id:
                     if file.trashed:
                         blocked += 1
                     continue
                 if file.trashed:
                     if file.file_id in scope:
-                        scope.remove(file.file_id)
-                        removed.add(file.file_id)
-                        changed = True
+                        changed = bool(remove_subtree(file.file_id)) or changed
                     continue
                 in_scope = file.parents is not None and any(parent in scope for parent in file.parents)
-                if in_scope and file.file_id not in scope:
-                    scope.add(file.file_id)
-                    changed = True
-                elif not in_scope and file.file_id in scope:
-                    scope.remove(file.file_id)
-                    removed.add(file.file_id)
-                    if file.parents is None:
+                if in_scope:
+                    if file.file_id not in scope:
+                        scope.add(file.file_id)
+                        changed = True
+                    normalized_parents = tuple(sorted(set(file.parents)))
+                    if folder_parent_ids.get(file.file_id) != normalized_parents:
+                        folder_parent_ids[file.file_id] = normalized_parents
+                        changed = True
+                elif file.file_id in scope:
+                    removed_now = remove_subtree(file.file_id)
+                    if file.parents is None and file.file_id not in blocked_folder_ids:
+                        blocked_folder_ids.add(file.file_id)
                         blocked += 1
-                    changed = True
-        return scope, removed, blocked
+                    changed = bool(removed_now) or changed
+        return scope, folder_parent_ids, removed, blocked
 
     def sync(self, *, mode: str = "incremental") -> SyncRunResult:
         if mode not in {"full", "incremental"}:
@@ -716,16 +769,18 @@ class KnowledgeSyncEngine:
         started = time.perf_counter()
         started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         state = self.store.load()
-        files, next_cursor, discovered_folder_ids = self._discover(state, mode)
+        files, next_cursor, discovered_folder_ids, discovered_folder_parents = self._discover(state, mode)
         runtime_files = dict(state.get("files") or {})
         run_id = f"sync-{uuid.uuid4().hex}"
         changed = unchanged = deleted = failed = blocked = 0
         source_folder_ids = set(discovered_folder_ids)
+        source_folder_parents = dict(discovered_folder_parents)
 
         if mode == "incremental":
-            source_folder_ids, removed_folder_ids, folder_blocked = self._resolve_incremental_source_folders(
+            source_folder_ids, source_folder_parents, removed_folder_ids, folder_blocked = self._resolve_incremental_source_folders(
                 files,
                 source_folder_ids,
+                source_folder_parents,
             )
             blocked += folder_blocked
             if removed_folder_ids:
@@ -838,6 +893,11 @@ class KnowledgeSyncEngine:
             "schema_version": 1,
             "source_folder_id": self.source_folder_id,
             "source_folder_ids": sorted(source_folder_ids),
+            "source_folder_parents": {
+                folder_id: list(source_folder_parents[folder_id])
+                for folder_id in sorted(source_folder_parents)
+                if folder_id in source_folder_ids
+            },
             "change_cursor": next_cursor,
             "last_run_id": run_id,
             "last_run_mode": mode,
