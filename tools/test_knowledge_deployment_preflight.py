@@ -35,7 +35,7 @@ class KnowledgeDeploymentPreflightTests(unittest.TestCase):
             root.mkdir()
             service, sync, compose = self.write_envs(
                 root,
-                service="KNOWLEDGE_SERVICE_TOKEN=service-token\nKNOWLEDGE_DENSE_READ_ONLY=true\n",
+                service="KNOWLEDGE_ENVIRONMENT=production\nKNOWLEDGE_SERVICE_TOKEN=service-token\nKNOWLEDGE_DENSE_READ_ONLY=true\n",
                 sync="KNOWLEDGE_DENSE_READ_ONLY=false\n",
                 compose="",
             )
@@ -52,7 +52,7 @@ class KnowledgeDeploymentPreflightTests(unittest.TestCase):
             secret.write_text("{}", encoding="utf-8")
             service, sync, compose = self.write_envs(
                 root,
-                service="KNOWLEDGE_SERVICE_TOKEN=service-token\nKNOWLEDGE_EMBEDDING_INDEX_API_KEY=wrong\nKNOWLEDGE_DENSE_READ_ONLY=true\n",
+                service="KNOWLEDGE_ENVIRONMENT=dev\nKNOWLEDGE_SERVICE_TOKEN=service-token\nKNOWLEDGE_EMBEDDING_INDEX_API_KEY=wrong\nKNOWLEDGE_DENSE_READ_ONLY=true\n",
                 sync="KNOWLEDGE_EMBEDDING_QUERY_API_KEY=wrong\nKNOWLEDGE_DENSE_READ_ONLY=false\n",
                 compose=f"KNOWLEDGE_IDENTITY_MAP_HOST_FILE={secret}\n",
             )

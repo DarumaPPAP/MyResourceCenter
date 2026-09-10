@@ -94,6 +94,14 @@ def validate(
     if sync_read_only != "false":
         errors.append("sync worker must set KNOWLEDGE_DENSE_READ_ONLY=false")
 
+    declared_environment = service.get("KNOWLEDGE_ENVIRONMENT", "").strip().casefold()
+    if environment in {"staging", "production"} and declared_environment != environment:
+        errors.append("retrieval service must declare the target KNOWLEDGE_ENVIRONMENT")
+    if declared_environment and declared_environment not in {"dev", "staging", "production"}:
+        errors.append("retrieval service KNOWLEDGE_ENVIRONMENT is invalid")
+    if environment in {"staging", "production"} and service.get("KNOWLEDGE_SERVICE_TOKEN", "").strip() == "dev-token":
+        errors.append("dev-token is not permitted outside the dev environment")
+
     if any(name in service for name in ("GOOGLE_DRIVE_ACCESS_TOKEN", "GOOGLE_APPLICATION_CREDENTIALS")):
         errors.append("retrieval service env must not declare Drive credentials")
     if any(name in service for name in ("KNOWLEDGE_EMBEDDING_INDEX_API_KEY", "KNOWLEDGE_EMBEDDING_API_KEY")):
@@ -104,7 +112,7 @@ def validate(
     if environment in {"staging", "production"}:
         service_auth = any(
             configured(service.get(name))
-            for name in ("KNOWLEDGE_SERVICE_TOKEN", "KNOWLEDGE_IDENTITY_MAP_FILE")
+            for name in ("KNOWLEDGE_SERVICE_TOKEN", "KNOWLEDGE_IDENTITY_MAP_FILE", "KNOWLEDGE_TOKEN_IDENTITIES")
         ) or configured(compose.get("KNOWLEDGE_IDENTITY_MAP_HOST_FILE"))
         if not service_auth:
             errors.append("staging/production requires a service token or identity map")

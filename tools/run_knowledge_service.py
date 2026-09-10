@@ -41,12 +41,19 @@ def resolve_authenticator(identity_map: Path | None, fallback_token: str, fallba
 
 
 def main() -> int:
+    configured_environment = os.environ.get("KNOWLEDGE_ENVIRONMENT", "dev").strip().casefold()
     parser = argparse.ArgumentParser(description="Run the MyResourceCenter read-only Knowledge/RAG service")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8080)
     parser.add_argument(
+        "--environment",
+        choices=("dev", "staging", "production"),
+        default=configured_environment,
+        help="Deployment environment; non-dev environments never use the local dev token fallback",
+    )
+    parser.add_argument(
         "--token",
-        default=os.environ.get("KNOWLEDGE_SERVICE_TOKEN", "dev-token"),
+        default=os.environ.get("KNOWLEDGE_SERVICE_TOKEN", "dev-token" if configured_environment == "dev" else ""),
         help="Bearer token for local development; do not use a static token in production",
     )
     parser.add_argument("--subject", default="local-development")
@@ -70,6 +77,10 @@ def main() -> int:
         help="Derived runtime state directory produced by run_knowledge_sync.py",
     )
     args = parser.parse_args()
+    if configured_environment not in {"dev", "staging", "production"}:
+        parser.error("KNOWLEDGE_ENVIRONMENT must be dev, staging, or production")
+    if args.environment != "dev" and args.token.strip() == "dev-token":
+        parser.error("dev-token is only permitted in the dev environment")
 
     embedding_provider = configured_embedding_provider(role="query")
     index = KnowledgeIndexAdapter(
