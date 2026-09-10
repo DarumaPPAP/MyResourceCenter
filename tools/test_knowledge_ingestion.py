@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
 
 from knowledge_service.ingestion import (
     DriveFile,
+    GOOGLE_FOLDER_MIME,
     GoogleDriveRestClient,
     JsonRuntimeStore,
     KnowledgeSyncEngine,
@@ -53,6 +54,25 @@ class FakeDriveClient:
 
     def download(self, file):
         self.download_calls.append(file.file_id)
+        return self.contents[file.file_id]
+
+
+class RecursiveFakeDriveClient:
+    def __init__(self, listings, contents, changes=None):
+        self.listings = {key: list(value) for key, value in listings.items()}
+        self.contents = dict(contents)
+        self.changes = list(changes or [])
+
+    def get_start_page_token(self):
+        return "cursor-start"
+
+    def list_files(self, folder_id, _page_token=None):
+        return list(self.listings.get(folder_id, [])), None
+
+    def list_changes(self, _page_token):
+        return list(self.changes), "cursor-next"
+
+    def download(self, file):
         return self.contents[file.file_id]
 
 
@@ -177,6 +197,83 @@ class KnowledgeIngestionTests(unittest.TestCase):
             self.assertTrue(state["last_successful_sync_at"])
             self.assertNotIn("binary", state["files"][file.file_id])
             self.assertGreater(len(load_runtime_chunks(state_dir)), 0)
+
+    def test_full_sync_discovers_nested_source_folders(self):
+        root_id = "folder-1"
+        nested_folder = DriveFile(
+            file_id="folder-pdf",
+            name="pdf",
+            mime_type=GOOGLE_FOLDER_MIME,
+            modified_time="2026-09-10T00:00:00Z",
+            parents=(root_id,),
+        )
+        nested_file = drive_file(
+            file_id="drive-nested",
+            name="nested.md",
+            parents=(nested_folder.file_id,),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            client = RecursiveFakeDriveClient(
+                {root_id: [nested_folder], nested_folder.file_id: [nested_file]},
+                {nested_file.file_id: b"# Nested\n\nregistered nested source"},
+            )
+            result = KnowledgeSyncEngine(
+                client,
+                source_folder_id=root_id,
+                store=JsonRuntimeStore(state_dir),
+            ).sync(mode="full")
+
+            state = JsonRuntimeStore(state_dir).load()
+            self.assertEqual(result.status, "READY")
+            self.assertEqual(result.changed_count, 1)
+            self.assertEqual(state["source_folder_ids"], ["folder-1", "folder-pdf"])
+            self.assertEqual(state["files"][nested_file.file_id]["parent_ids"], ["folder-pdf"])
+            self.assertEqual(load_runtime_chunks(state_dir)[0]["drive_file_id"], nested_file.file_id)
+
+    def test_incremental_folder_move_removes_nested_runtime_records(self):
+        root_id = "folder-1"
+        nested_folder = DriveFile(
+            file_id="folder-markdown",
+            name="Markdown",
+            mime_type=GOOGLE_FOLDER_MIME,
+            modified_time="2026-09-10T00:00:00Z",
+            parents=(root_id,),
+        )
+        nested_file = drive_file(
+            file_id="drive-nested",
+            name="nested.md",
+            parents=(nested_folder.file_id,),
+        )
+        moved_folder = DriveFile(
+            file_id=nested_folder.file_id,
+            name=nested_folder.name,
+            mime_type=GOOGLE_FOLDER_MIME,
+            modified_time="2026-09-10T01:00:00Z",
+            parents=("outside-folder",),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            state_dir = Path(directory)
+            client = RecursiveFakeDriveClient(
+                {root_id: [nested_folder], nested_folder.file_id: [nested_file]},
+                {nested_file.file_id: b"# Nested\n\nregistered nested source"},
+            )
+            engine = KnowledgeSyncEngine(
+                client,
+                source_folder_id=root_id,
+                store=JsonRuntimeStore(state_dir),
+            )
+            engine.sync(mode="full")
+            client.changes = [moved_folder]
+
+            result = engine.sync(mode="incremental")
+
+            state = JsonRuntimeStore(state_dir).load()
+            self.assertEqual(result.status, "READY")
+            self.assertEqual(result.deleted_count, 1)
+            self.assertNotIn(nested_file.file_id, state["files"])
+            self.assertEqual(state["source_folder_ids"], [root_id])
+            self.assertEqual(load_runtime_chunks(state_dir), [])
 
     def test_incremental_sync_skips_same_revision_and_uses_cursor(self):
         file = drive_file()

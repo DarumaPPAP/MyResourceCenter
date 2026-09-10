@@ -35,6 +35,7 @@ class UnsupportedSourceError(SourceSyncError):
 
 DEFAULT_CHUNK_SIZE_CHARACTERS = 3200
 DEFAULT_OVERLAP_CHARACTERS = 400
+GOOGLE_FOLDER_MIME = "application/vnd.google-apps.folder"
 
 
 def _canonical(value: Any) -> str:
@@ -141,6 +142,10 @@ class DriveFile:
     @property
     def source_uri(self) -> str:
         return self.web_view_link or f"https://drive.google.com/file/d/{self.file_id}/view"
+
+    @property
+    def is_folder(self) -> bool:
+        return self.mime_type == GOOGLE_FOLDER_MIME
 
 
 class DriveClient(Protocol):
@@ -619,20 +624,91 @@ class KnowledgeSyncEngine:
         self.chunk_size_characters = chunk_size_characters
         self.overlap_characters = overlap_characters
 
-    def _discover(self, state: Mapping[str, Any], mode: str) -> tuple[list[DriveFile], str | None]:
+    def _discover(
+        self,
+        state: Mapping[str, Any],
+        mode: str,
+    ) -> tuple[list[DriveFile], str | None, tuple[str, ...]]:
         if mode == "incremental" and state.get("change_cursor"):
-            return self.client.list_changes(str(state["change_cursor"]))
+            files, next_cursor = self.client.list_changes(str(state["change_cursor"]))
+            raw_folder_ids = state.get("source_folder_ids") or ()
+            folder_ids = {
+                str(folder_id).strip()
+                for folder_id in raw_folder_ids
+                if str(folder_id).strip()
+            }
+            folder_ids.add(self.source_folder_id)
+            return files, next_cursor, tuple(sorted(folder_ids))
         initial_cursor = None
         if hasattr(self.client, "get_start_page_token"):
             initial_cursor = self.client.get_start_page_token()
-        files: list[DriveFile] = []
-        page_token: str | None = None
-        while True:
-            page, page_token = self.client.list_files(self.source_folder_id, page_token)
-            files.extend(page)
-            if not page_token:
-                break
-        return files, initial_cursor or state.get("change_cursor")
+        discovered_files: dict[str, DriveFile] = {}
+        folder_ids: set[str] = set()
+        pending_folder_ids = [self.source_folder_id]
+        while pending_folder_ids:
+            folder_id = pending_folder_ids.pop(0)
+            if folder_id in folder_ids:
+                continue
+            folder_ids.add(folder_id)
+            page_token: str | None = None
+            while True:
+                page, page_token = self.client.list_files(folder_id, page_token)
+                for file in page:
+                    if file.is_folder:
+                        if file.file_id not in folder_ids and file.file_id not in pending_folder_ids:
+                            pending_folder_ids.append(file.file_id)
+                    else:
+                        discovered_files[file.file_id] = file
+                if not page_token:
+                    break
+        return (
+            [discovered_files[file_id] for file_id in sorted(discovered_files)],
+            initial_cursor or state.get("change_cursor"),
+            tuple(sorted(folder_ids)),
+        )
+
+    def _resolve_incremental_source_folders(
+        self,
+        files: Sequence[DriveFile],
+        known_folder_ids: set[str],
+    ) -> tuple[set[str], set[str], int]:
+        """Update the registered folder closure from folder changes.
+
+        Drive's changes feed is global, so a changed nested folder can add or
+        remove an entire subtree from the registered source. Unknown parent
+        metadata on a known folder is treated as a fail-closed removal.
+        """
+
+        scope = set(known_folder_ids)
+        scope.add(self.source_folder_id)
+        removed: set[str] = set()
+        blocked = 0
+        folder_changes = [file for file in files if file.is_folder]
+        changed = True
+        while changed:
+            changed = False
+            for file in sorted(folder_changes, key=lambda item: item.file_id):
+                if file.file_id == self.source_folder_id:
+                    if file.trashed:
+                        blocked += 1
+                    continue
+                if file.trashed:
+                    if file.file_id in scope:
+                        scope.remove(file.file_id)
+                        removed.add(file.file_id)
+                        changed = True
+                    continue
+                in_scope = file.parents is not None and any(parent in scope for parent in file.parents)
+                if in_scope and file.file_id not in scope:
+                    scope.add(file.file_id)
+                    changed = True
+                elif not in_scope and file.file_id in scope:
+                    scope.remove(file.file_id)
+                    removed.add(file.file_id)
+                    if file.parents is None:
+                        blocked += 1
+                    changed = True
+        return scope, removed, blocked
 
     def sync(self, *, mode: str = "incremental") -> SyncRunResult:
         if mode not in {"full", "incremental"}:
@@ -640,10 +716,28 @@ class KnowledgeSyncEngine:
         started = time.perf_counter()
         started_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
         state = self.store.load()
-        files, next_cursor = self._discover(state, mode)
+        files, next_cursor, discovered_folder_ids = self._discover(state, mode)
         runtime_files = dict(state.get("files") or {})
         run_id = f"sync-{uuid.uuid4().hex}"
         changed = unchanged = deleted = failed = blocked = 0
+        source_folder_ids = set(discovered_folder_ids)
+
+        if mode == "incremental":
+            source_folder_ids, removed_folder_ids, folder_blocked = self._resolve_incremental_source_folders(
+                files,
+                source_folder_ids,
+            )
+            blocked += folder_blocked
+            if removed_folder_ids:
+                for file_id, previous in list(runtime_files.items()):
+                    parent_ids = {
+                        str(parent_id).strip()
+                        for parent_id in (previous.get("parent_ids") or ())
+                        if str(parent_id).strip()
+                    }
+                    if parent_ids.intersection(removed_folder_ids):
+                        del runtime_files[file_id]
+                        deleted += 1
 
         if mode == "full":
             # A successful full listing is authoritative for the registered
@@ -655,6 +749,8 @@ class KnowledgeSyncEngine:
                 deleted += 1
 
         for file in files:
+            if file.is_folder:
+                continue
             previous = runtime_files.get(file.file_id)
             if file.trashed:
                 if file.file_id in runtime_files:
@@ -670,7 +766,7 @@ class KnowledgeSyncEngine:
                     del runtime_files[file.file_id]
                     deleted += 1
                 continue
-            if self.source_folder_id not in file.parents:
+            if not any(parent in source_folder_ids for parent in file.parents):
                 # The Drive changes feed is not folder-scoped. Enforce the
                 # registered /Sources boundary before downloading or indexing
                 # a changed file.
@@ -707,6 +803,7 @@ class KnowledgeSyncEngine:
                     "source_revision": file.source_revision,
                     "source_uri": file.source_uri,
                     "modified_time": file.modified_time,
+                    "parent_ids": list(file.parents),
                     "document_id": chunks[0].document_id,
                     "chunks": chunk_payloads,
                     "acl": acl,
@@ -740,6 +837,7 @@ class KnowledgeSyncEngine:
         next_state = {
             "schema_version": 1,
             "source_folder_id": self.source_folder_id,
+            "source_folder_ids": sorted(source_folder_ids),
             "change_cursor": next_cursor,
             "last_run_id": run_id,
             "last_run_mode": mode,

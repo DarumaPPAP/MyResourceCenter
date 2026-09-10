@@ -36,7 +36,7 @@ Embedding provider calls use bounded retry plus a circuit breaker (`KNOWLEDGE_EM
 
 The source worker keeps only derived normalized records in the runtime directory. Google Drive Original files are fetched in memory and remain the Source of Truth.
 
-The registered `/Sources` folder is the ingestion boundary. A full listing is authoritative and removes runtime records that are no longer present. The incremental Drive changes feed is broader than one folder, so every changed file is checked against its returned `parents` before download; known out-of-scope files are ignored, and a non-deleted change without parent metadata is blocked fail-closed. No unregistered file is silently added to the index.
+The registered `/Sources` folder and its recursively discovered child folders are the ingestion boundary. A full listing traverses that folder closure, records it in runtime state, and removes records that are no longer present. The incremental Drive changes feed is broader than one folder, so every changed file is checked against its returned `parents` before download; known out-of-scope files are ignored, and a non-deleted change without parent metadata is blocked fail-closed. A moved child folder removes its stored descendants from the next candidate. No unregistered file is silently added to the index.
 
 ~~~bash
 python tools/run_knowledge_sync.py --environment staging --mode full
