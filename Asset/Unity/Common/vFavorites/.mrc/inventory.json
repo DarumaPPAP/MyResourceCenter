@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "assetPath": "Asset/Unity/Common/vFavorites",
+  "category": "Unity",
+  "pipeline": "Common",
+  "totalFiles": 18,
+  "totalBytes": 714605,
+  "filesByExtension": {
+    ".asmdef": 1,
+    ".asset": 1,
+    ".cs": 6,
+    ".meta": 9,
+    ".pdf": 1
+  },
+  "archives": [],
+  "detected": {
+    "editorExtension": true,
+    "uiToolkit": false,
+    "imgui": true,
+    "shaderCode": false,
+    "computeShader": false,
+    "unrealPlugin": false,
+    "unrealProject": false,
+    "cuda": false,
+    "vulkan": false,
+    "directX": false
+  },
+  "editorWindows": []
+}

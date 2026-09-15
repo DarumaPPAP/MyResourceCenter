@@ -1,0 +1,26 @@
+{
+  "schemaVersion": "1.0.0",
+  "algorithm": "sha256",
+  "assetPath": "Asset/Unity/Common/vHierarchy",
+  "assetFingerprint": "602a80f019ae4c05b7b0231d9535666dcc29289eba44979fba58a81808abefdf",
+  "sourceFiles": {
+    "VHierarchy.cs": "1cc0d4e38812719fa7e183ae19519eadf15f068659a69688e85a3ad6f3dd7fac",
+    "VHierarchyCache.cs": "0cc643ccb92dbb3e30703a268d51cec624cae7ff526c1578d2ed961917519e4e",
+    "VHierarchyComponentEditor.cs": "b470cad079df113a62b60447915c7a8d60832c3de15d53c18b85542ea64b49c1",
+    "VHierarchyComponentWindow.cs": "7c58dae2c05acf827d563eeb47537240eec464e7b1e366534bf6742f417a64fd",
+    "VHierarchyController.cs": "612f4c8ed422e8e07a1a56a0d55980610665b0da31e4934746f46ef5b51ed0b5",
+    "VHierarchyData.cs": "641ab4244cfb5f00ec41a7f8d218f16b96a12492ef7a5c792f0b724184e3dc11",
+    "VHierarchyDataComponent.cs": "e8363d8ee80674aa607ad1fa5acfd5e1e0a32cbdd6d1ce5145198a652ab46ae9",
+    "VHierarchyGUI.cs": "a335c8065080187ac23c29d182439acc88038b4c918531c6d33b603edcec5672",
+    "VHierarchyIconEditor.cs": "b470cad079df113a62b60447915c7a8d60832c3de15d53c18b85542ea64b49c1",
+    "VHierarchyLibs.cs": "eeb772ea2d55567b699d47a0226446d9bd87995c973b701e48445e20a280d057",
+    "VHierarchyLightingWindow.cs": "b470cad079df113a62b60447915c7a8d60832c3de15d53c18b85542ea64b49c1",
+    "VHierarchyMenu.cs": "97e10dbb36b2eabe7b0cef7817cc05f1a8f665e5ec8a2807ea2dd50dd08e8c10",
+    "VHierarchyMenuItems.cs": "b470cad079df113a62b60447915c7a8d60832c3de15d53c18b85542ea64b49c1",
+    "VHierarchyNavbar.cs": "f93e05a89108d0ddce033118a2d4471c953ef12188b07b41b76311532abb08b2",
+    "VHierarchyPalette.cs": "b2df6f30311bdc84160b6137f994e6d4df571f2d97343cc3bc93faf249e7af6f",
+    "VHierarchyPaletteEditor.cs": "2f825a4b46367b0c6e8eb08aa6f188455b497e62d6e8ed0a28814f1abd7f5327",
+    "VHierarchyPaletteWindow.cs": "9df48e0549aabdb1f546a75545ace70c801519b221729c128ac3df33e281ae18",
+    "VHierarchySceneSelectorWindow.cs": "45cdbd53010a8a228aa9e6fa6515b2ceabe45afb1855675426eb27cabba05752"
+  }
+}

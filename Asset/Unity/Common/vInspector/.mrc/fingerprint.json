@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "algorithm": "sha256",
+  "assetPath": "Asset/Unity/Common/vInspector",
+  "assetFingerprint": "10d4e327ae583746a443facf1bc9fa61dba8691ad931dccf113200dd51ec54e9",
+  "sourceFiles": {
+    "VInspector.cs": "ec4919fff5fcbc32d1536847ba0b4eda1c117627b7d186773682a7f57b7ea69a",
+    "VInspectorAttributes.cs": "b93bf6dbe65b87f8767eab0c46955c67d2ef4816084f26a50a44bf888153eebb",
+    "VInspectorClipboard.cs": "7fa5cdd326e377b6e0b22a91d838d44b351509c59e5fa8b485a4f4498e3de8f7",
+    "VInspectorComponentHeader.cs": "9ee079eb4049f45b90cbac43fb81220d8c7ef9a10f6b5744b242eb54d8d0d557",
+    "VInspectorComponentWindow.cs": "ba7ff7dfb9cb33ac24b55889c47a5b62f69c8a36b07bae705549e76807be4dde",
+    "VInspectorData.cs": "50a68e3bd92ebb440661d1072c3d109be97a53922ab337e92d8b202672592c32",
+    "VInspectorDrawers.cs": "fcd2caaf48ddc7b2b263ea512b7188abcce4fbebeaa9ce59487d6ae860ab7eb4",
+    "VInspectorEditor.cs": "314a3b2ad2ba4dc8e4b03d4e419ae4a53f9cb24a3d71d351cddb7f716ce8ae12",
+    "VInspectorLibs.cs": "5a71530a9d60443f39f5a86659ab33b6a0beb584206aad0c99cbe2382dfb7d0e",
+    "VInspectorMenu.cs": "53a310525424231a58ca755c642297771f1a4eecba883a03224176038fa4a1bd",
+    "VInspectorNavbar.cs": "1ba48f29757374911ff2cc8969411237a9916e39585fd8b2d72c1bb2510b4754",
+    "VInspectorResettableVariables.cs": "6175cbc353c0ecb0baba7845641b38c4da7a6978ba335173991a9d5bcc74b047",
+    "VInspectorSelectionHistory.cs": "2a350a343fad4202e01cdf103e6caa440001fb802a0ba794f17369f3155c6673",
+    "VInspectorSerializedDictionary.cs": "64fdcd2b6bbd0333f2eebd59fef74fa881cd4d8a91afec4452ec757fdd6a1bfe",
+    "VInspectorState.cs": "b47a9326f041d18be60b367e008588ba80257d9636f01ae90abf4dbd4d1074cd"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "AST-UNITY-3EB3E8F1070D",
+  "name": "vFavorites",
+  "category": "Unity",
+  "path": "Asset/Unity/Common/vFavorites",
+  "reviewState": "Triaged",
+  "useState": "Reference",
+  "confidence": "Unverified",
+  "freshness": "Current",
+  "analysisPolicy": {
+    "aiAccess": "unknown"
+  },
+  "storagePolicy": {
+    "git": "manual"
+  },
+  "fingerprint": "8ca89dc68efed78d55dea537d2f25a837d419abefdc0973fa766883b9cc25825",
+  "inventorySummary": {
+    "totalFiles": 18,
+    "totalBytes": 714605,
+    "detected": {
+      "editorExtension": true,
+      "uiToolkit": false,
+      "imgui": true,
+      "shaderCode": false,
+      "computeShader": false,
+      "unrealPlugin": false,
+      "unrealProject": false,
+      "cuda": false,
+      "vulkan": false,
+      "directX": false
+    },
+    "editorWindows": []
+  },
+  "unity": {
+    "pipeline": "Common"
+  }
+}

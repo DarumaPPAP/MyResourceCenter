@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "algorithm": "sha256",
+  "assetPath": "Asset/Unity/Common/vFavorites",
+  "assetFingerprint": "8ca89dc68efed78d55dea537d2f25a837d419abefdc0973fa766883b9cc25825",
+  "sourceFiles": {
+    "VFavorites.cs": "4bfb54e6a8123130fcd31b7abb703f3f68cbc5d0a6bda68194de884013fedb40",
+    "VFavoritesData.cs": "4e1af2a45c85c565c123a7cf9eb3433353189fb3a15d1661e37d47e6bd57577a",
+    "VFavoritesLibs.cs": "0dad5e434e2ed9d94ad74011d6059512be9b341e6665b29530970d97ae8ed0a4",
+    "VFavoritesMenu.cs": "f785862527e55b7d0bf9bd5485a1005f37f5f5eb309423df93077f6b44caf69b",
+    "VFavoritesMenuItems.cs": "b470cad079df113a62b60447915c7a8d60832c3de15d53c18b85542ea64b49c1",
+    "VFavoritesState.cs": "97fffe533c8d411ff0fb6a8d9d14bb2e7a725b514882529277d78f140c6ea163"
+  }
+}

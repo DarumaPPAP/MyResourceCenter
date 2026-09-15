@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "AST-UNITY-CE2A6687EE6E",
+  "name": "vInspector",
+  "category": "Unity",
+  "path": "Asset/Unity/Common/vInspector",
+  "reviewState": "Triaged",
+  "useState": "Reference",
+  "confidence": "Unverified",
+  "freshness": "Current",
+  "analysisPolicy": {
+    "aiAccess": "unknown"
+  },
+  "storagePolicy": {
+    "git": "manual"
+  },
+  "fingerprint": "10d4e327ae583746a443facf1bc9fa61dba8691ad931dccf113200dd51ec54e9",
+  "inventorySummary": {
+    "totalFiles": 34,
+    "totalBytes": 405597,
+    "detected": {
+      "editorExtension": true,
+      "uiToolkit": true,
+      "imgui": true,
+      "shaderCode": false,
+      "computeShader": false,
+      "unrealPlugin": false,
+      "unrealProject": false,
+      "cuda": false,
+      "vulkan": false,
+      "directX": false
+    },
+    "editorWindows": [
+      "VInspectorComponentWindow"
+    ]
+  },
+  "unity": {
+    "pipeline": "Common"
+  }
+}

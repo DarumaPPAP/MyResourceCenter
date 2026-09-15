@@ -1,4 +1,127 @@
 {
   "schemaVersion": "1.0.0",
-  "assets": []
+  "assets": [
+    {
+      "schemaVersion": "1.0.0",
+      "id": "AST-UNITY-3EB3E8F1070D",
+      "name": "vFavorites",
+      "category": "Unity",
+      "path": "Asset/Unity/Common/vFavorites",
+      "reviewState": "Triaged",
+      "useState": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Current",
+      "analysisPolicy": {
+        "aiAccess": "unknown"
+      },
+      "storagePolicy": {
+        "git": "manual"
+      },
+      "fingerprint": "8ca89dc68efed78d55dea537d2f25a837d419abefdc0973fa766883b9cc25825",
+      "inventorySummary": {
+        "totalFiles": 18,
+        "totalBytes": 714605,
+        "detected": {
+          "editorExtension": true,
+          "uiToolkit": false,
+          "imgui": true,
+          "shaderCode": false,
+          "computeShader": false,
+          "unrealPlugin": false,
+          "unrealProject": false,
+          "cuda": false,
+          "vulkan": false,
+          "directX": false
+        },
+        "editorWindows": []
+      },
+      "unity": {
+        "pipeline": "Common"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "AST-UNITY-5BADAD2765A6",
+      "name": "vHierarchy",
+      "category": "Unity",
+      "path": "Asset/Unity/Common/vHierarchy",
+      "reviewState": "Triaged",
+      "useState": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Current",
+      "analysisPolicy": {
+        "aiAccess": "unknown"
+      },
+      "storagePolicy": {
+        "git": "manual"
+      },
+      "fingerprint": "602a80f019ae4c05b7b0231d9535666dcc29289eba44979fba58a81808abefdf",
+      "inventorySummary": {
+        "totalFiles": 42,
+        "totalBytes": 518765,
+        "detected": {
+          "editorExtension": true,
+          "uiToolkit": false,
+          "imgui": true,
+          "shaderCode": false,
+          "computeShader": false,
+          "unrealPlugin": false,
+          "unrealProject": false,
+          "cuda": false,
+          "vulkan": false,
+          "directX": false
+        },
+        "editorWindows": [
+          "AddIconWindow",
+          "AdjustColorsWindow",
+          "VHierarchyComponentWindow",
+          "VHierarchyPaletteWindow",
+          "VHierarchySceneSelectorWindow"
+        ]
+      },
+      "unity": {
+        "pipeline": "Common"
+      }
+    },
+    {
+      "schemaVersion": "1.0.0",
+      "id": "AST-UNITY-CE2A6687EE6E",
+      "name": "vInspector",
+      "category": "Unity",
+      "path": "Asset/Unity/Common/vInspector",
+      "reviewState": "Triaged",
+      "useState": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Current",
+      "analysisPolicy": {
+        "aiAccess": "unknown"
+      },
+      "storagePolicy": {
+        "git": "manual"
+      },
+      "fingerprint": "10d4e327ae583746a443facf1bc9fa61dba8691ad931dccf113200dd51ec54e9",
+      "inventorySummary": {
+        "totalFiles": 34,
+        "totalBytes": 405597,
+        "detected": {
+          "editorExtension": true,
+          "uiToolkit": true,
+          "imgui": true,
+          "shaderCode": false,
+          "computeShader": false,
+          "unrealPlugin": false,
+          "unrealProject": false,
+          "cuda": false,
+          "vulkan": false,
+          "directX": false
+        },
+        "editorWindows": [
+          "VInspectorComponentWindow"
+        ]
+      },
+      "unity": {
+        "pipeline": "Common"
+      }
+    }
+  ]
 }
