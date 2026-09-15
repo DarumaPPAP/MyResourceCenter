@@ -6,6 +6,8 @@ MyResourceCenterを探索・Routingするための機械可読Indexです。Docu
 - `originals.json`: Legacy 28 documentsのDrive file ID / URL inventory。
 - `resources.json` + `resources-*.json`: Source Registry。
 - `websites.json` + `websites-*.json`: Website Registry。
+- `assets.json`: Asset-unit Reference Registry。Asset本文はここへ保存しない。
+- `asset-schema-v1.json`: Asset Catalog schema / path contract。
 - `legacy-document-metadata.json`: Markdown時代に生成されたDocument tags / figure metadataの移行用metadata。本文Sourceではない。
 - `evidence.json`: `sources/evidence/*` から再生成するEvidence Index。
 - `search-index.json`: Evidence Indexから再生成する検索Index。
@@ -23,6 +25,8 @@ generated/figures/         = derived visual assets
 Portal HTML                = Human presentation
 Generated Skill            = compressed derived aid
 Reference Snapshot         = local navigation / candidate selection aid
+Asset/                     = native Asset reference vault
+catalog/assets.json        = Asset identity / policy / shallow inventory summary
 ```
 
 `legacy-document-metadata.json` 内に旧 `sources/markdown/...` pathが残っていても、それはmigration provenanceであり実ファイルへのactive dependencyではありません。Validatorは画像参照を `generated/figures/legacy/` へ解決します。
