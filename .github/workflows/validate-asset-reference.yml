@@ -24,3 +24,5 @@ jobs:
         run: python tools/test_asset_analysis.py
       - name: Validate Asset analysis cache
         run: python tools/validate_asset_analysis.py
+      - name: Test Asset Query Protocol and Adaptation
+        run: python tools/test_asset_query_protocol.py
