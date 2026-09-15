@@ -30,6 +30,10 @@ jobs:
         run: python tools/validate_generated_skills.py
       - name: Validate Catalog Schema v1.1
         run: python tools/validate_catalog_schema.py
+      - name: Test Asset Reference behavior
+        run: python tools/test_asset_reference.py
+      - name: Validate Asset Reference catalog
+        run: python tools/validate_asset_catalog.py
       - name: Validate taxonomy registry
         run: python tools/validate_taxonomy.py
       - name: Verify deterministic catalog migration

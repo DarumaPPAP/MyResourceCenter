@@ -1,0 +1,17 @@
+{
+  "schemaVersion": "1.0.0",
+  "defaultAiAccess": "unknown",
+  "aiAccessStates": {
+    "allowed": "Asset content may be used for approved AI-assisted analysis.",
+    "metadata_only": "Only catalog/sidecar metadata may be used; asset content must not be sent for AI analysis.",
+    "blocked": "Asset content must not be used for AI-assisted analysis.",
+    "unknown": "Treat as blocked until a human explicitly reviews the license/ownership status."
+  },
+  "recommendedDefaults": {
+    "selfCreated": "allowed",
+    "internalOwned": "allowed",
+    "ossVerified": "allowed",
+    "unityAssetStore": "blocked",
+    "unknown": "unknown"
+  }
+}

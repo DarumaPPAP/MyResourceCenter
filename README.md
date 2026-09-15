@@ -20,6 +20,10 @@ MyResourceCenter
   ├─ generated/figures/legacy/        ← reusable derived figures
   ├─ generated/skills/                ← regenerable Agent aids
   ├─ sources/websites/                ← Website Source Notes
+  ├─ Asset/                           ← Asset-unit reference vault
+  │  ├─ Unity/{Common,Builtin,URP,HDRP}/
+  │  ├─ Unreal/
+  │  └─ GPU/
   └─ tools/                           ← validation / indexing / projection
         ↓
 MyResourceCenter-Portal               ← Human presentation
@@ -28,6 +32,32 @@ MyResourceCenter-Portal               ← Human presentation
 Repositoryには **Original PDF/PPTX binaryを保存しません**。Document本文の **persisted Markdown copyも保存しません**。一時的なMarkdown/text representationがBuild中に必要な場合は実行環境内だけで扱い、Evidence/Portalへの反映後に破棄します。
 
 Canonical storage contract: `catalog/original-storage.json`
+
+
+## Asset Reference Vault
+
+`Asset/` は開発時に参照するAssetを **必ずAsset単位** で登録する領域です。Document OriginalのGoogle Drive運用とは別系統で扱います。
+
+```text
+Asset/
+├─ Unity/
+│  ├─ Common/<AssetName>/   ← Built-in / URP / HDRPすべてで利用可能
+│  ├─ Builtin/<AssetName>/
+│  ├─ URP/<AssetName>/
+│  └─ HDRP/<AssetName>/
+├─ Unreal/<AssetName>/
+└─ GPU/<AssetName>/
+```
+
+Asset内部のNative構造は変更しません。登録時はShallow ScanとFingerprint生成だけを行い、AIによる深い解析はユーザー要求時まで遅延します。
+
+```bash
+python tools/register_asset.py Asset/Unity/URP/MyAsset
+python tools/register_asset.py --scan-all
+python tools/validate_asset_catalog.py
+```
+
+詳細は [`Asset/README.md`](Asset/README.md) と [`docs/asset-reference-system.md`](docs/asset-reference-system.md) を参照してください。
 
 ## Grounding
 
@@ -80,6 +110,8 @@ python tools/validate_reference_snapshot.py
 python tools/validate_skill_contracts.py
 python tools/test_knowledge_foundation.py
 python tools/test_knowledge_retrieval.py
+python tools/test_asset_reference.py
+python tools/validate_asset_catalog.py
 python tools/validate_library.py
 python tools/validate_relations.py
 python tools/validate_collections.py

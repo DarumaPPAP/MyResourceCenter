@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mrc://catalog/asset-schema-v1",
+  "title": "MyResourceCenter Asset Catalog",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "assets"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "schemaVersion",
+          "id",
+          "name",
+          "category",
+          "path",
+          "reviewState",
+          "useState",
+          "confidence",
+          "freshness",
+          "analysisPolicy",
+          "storagePolicy",
+          "fingerprint",
+          "inventorySummary"
+        ],
+        "properties": {
+          "schemaVersion": {
+            "const": "1.0.0"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^AST-[A-Z]+-[A-F0-9]{12}$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "category": {
+            "enum": [
+              "Unity",
+              "Unreal",
+              "GPU"
+            ]
+          },
+          "path": {
+            "type": "string",
+            "pattern": "^(Asset/Unity/(Common|Builtin|URP|HDRP)/[^/]+|Asset/(Unreal|GPU)/[^/]+)$"
+          },
+          "unity": {
+            "type": "object",
+            "required": [
+              "pipeline"
+            ],
+            "properties": {
+              "pipeline": {
+                "enum": [
+                  "Common",
+                  "Builtin",
+                  "URP",
+                  "HDRP"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "reviewState": {
+            "enum": [
+              "Inbox",
+              "Triaged",
+              "Reviewed",
+              "NeedsReview",
+              "Archived"
+            ]
+          },
+          "useState": {
+            "enum": [
+              "Reference",
+              "ToTry",
+              "Experimental",
+              "Adopted",
+              "Rejected",
+              "Historical"
+            ]
+          },
+          "confidence": {
+            "enum": [
+              "High",
+              "Medium",
+              "Low",
+              "Unverified"
+            ]
+          },
+          "freshness": {
+            "enum": [
+              "Current",
+              "Aging",
+              "Stale",
+              "Unknown"
+            ]
+          },
+          "analysisPolicy": {
+            "type": "object",
+            "required": [
+              "aiAccess"
+            ],
+            "properties": {
+              "aiAccess": {
+                "enum": [
+                  "allowed",
+                  "metadata_only",
+                  "blocked",
+                  "unknown"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "storagePolicy": {
+            "type": "object",
+            "required": [
+              "git"
+            ],
+            "properties": {
+              "git": {
+                "enum": [
+                  "full",
+                  "metadata_only",
+                  "manual"
+                ]
+              }
+            },
+            "additionalProperties": false
+          },
+          "fingerprint": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "inventorySummary": {
+            "type": "object"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "category": {
+                  "const": "Unity"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "unity"
+              ]
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "unity"
+                ]
+              }
+            }
+          }
+        ],
+        "additionalProperties": true
+      }
+    }
+  },
+  "additionalProperties": false
+}
