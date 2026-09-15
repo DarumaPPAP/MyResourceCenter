@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "AST-UNITY-5BADAD2765A6",
+  "name": "vHierarchy",
+  "category": "Unity",
+  "path": "Asset/Unity/Common/vHierarchy",
+  "reviewState": "Triaged",
+  "useState": "Reference",
+  "confidence": "Unverified",
+  "freshness": "Current",
+  "analysisPolicy": {
+    "aiAccess": "unknown"
+  },
+  "storagePolicy": {
+    "git": "manual"
+  },
+  "fingerprint": "602a80f019ae4c05b7b0231d9535666dcc29289eba44979fba58a81808abefdf",
+  "inventorySummary": {
+    "totalFiles": 42,
+    "totalBytes": 518765,
+    "detected": {
+      "editorExtension": true,
+      "uiToolkit": false,
+      "imgui": true,
+      "shaderCode": false,
+      "computeShader": false,
+      "unrealPlugin": false,
+      "unrealProject": false,
+      "cuda": false,
+      "vulkan": false,
+      "directX": false
+    },
+    "editorWindows": [
+      "AddIconWindow",
+      "AdjustColorsWindow",
+      "VHierarchyComponentWindow",
+      "VHierarchyPaletteWindow",
+      "VHierarchySceneSelectorWindow"
+    ]
+  },
+  "unity": {
+    "pipeline": "Common"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": "1.0.0",
+  "assetPath": "Asset/Unity/Common/vInspector",
+  "category": "Unity",
+  "pipeline": "Common",
+  "totalFiles": 34,
+  "totalBytes": 405597,
+  "filesByExtension": {
+    ".asmdef": 1,
+    ".cs": 15,
+    ".meta": 17,
+    ".pdf": 1
+  },
+  "archives": [],
+  "detected": {
+    "editorExtension": true,
+    "uiToolkit": true,
+    "imgui": true,
+    "shaderCode": false,
+    "computeShader": false,
+    "unrealPlugin": false,
+    "unrealProject": false,
+    "cuda": false,
+    "vulkan": false,
+    "directX": false
+  },
+  "editorWindows": [
+    "VInspectorComponentWindow"
+  ]
+}
