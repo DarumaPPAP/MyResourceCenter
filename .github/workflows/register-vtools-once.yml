@@ -1,0 +1,36 @@
+name: Register vTools Assets Once
+
+on:
+  push:
+    branches: [asset-register-vtools]
+
+permissions:
+  contents: write
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: asset-register-vtools
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Register Assets
+        run: |
+          python tools/register_asset.py Asset/Unity/Common/vFavorites
+          python tools/register_asset.py Asset/Unity/Common/vHierarchy
+          python tools/register_asset.py Asset/Unity/Common/vInspector
+      - name: Validate
+        run: |
+          python tools/validate_asset_catalog.py
+          python tools/test_asset_reference.py
+      - name: Commit generated registration metadata
+        run: |
+          rm .github/workflows/register-vtools-once.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A catalog/assets.json Asset/Unity/Common/vFavorites/.mrc Asset/Unity/Common/vHierarchy/.mrc Asset/Unity/Common/vInspector/.mrc .github/workflows/register-vtools-once.yml
+          git commit -m "Register vTools reference assets"
+          git push origin HEAD:asset-register-vtools
