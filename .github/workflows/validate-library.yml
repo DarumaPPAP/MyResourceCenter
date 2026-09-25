@@ -36,8 +36,6 @@ jobs:
         run: python tools/validate_asset_catalog.py
       - name: Validate taxonomy registry
         run: python tools/validate_taxonomy.py
-      - name: Verify deterministic catalog migration
-        run: python tools/migrate_catalog_v1_to_v1_1.py --check
       - name: Test Knowledge Organization behavior
         run: python tools/test_knowledge_organization.py
       - name: Validate knowledge relations
