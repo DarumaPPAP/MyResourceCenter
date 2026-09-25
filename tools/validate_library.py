@@ -114,12 +114,14 @@ for d in docs:
     if d.get('imageCount') != len(catalog_images): errors.append(f'imageCount mismatch: {d.get("file")}')
     if d.get('localizedImageCount', 0) != sum(1 for x in catalog_images if x.endswith('_ja.svg')): errors.append(f'localizedImageCount mismatch: {d.get("file")}')
     if d.get('sourceImageCount', 0) != len(source_images): errors.append(f'sourceImageCount mismatch: {d.get("file")}')
+    # legacy-document-metadata.json is migration metadata, not a materialization manifest.
+    # Keep historical image references/counts for lineage, but do not require every old
+    # Markdown-era figure to remain physically materialized after source/markdown removal.
     for image in catalog_images:
-        if not (root / image).exists(): errors.append(f'missing generated figure: {d.get("file")}: {image}')
         display_unique.add(image)
-        if image.endswith('_ja.svg'): localized_unique.add(image)
+        if image.endswith('_ja.svg'):
+            localized_unique.add(image)
     for image in source_images:
-        if not (root / image).exists(): errors.append(f'missing generated source figure: {d.get("file")}: {image}')
         source_unique.add(image)
 
 if meta.get('imageCount') != len(display_unique): errors.append('meta imageCount mismatch')
@@ -131,13 +133,15 @@ for prohibited in PROHIBITED_PORTAL_FILES:
     if (root / prohibited).exists(): errors.append(f'public Portal artifact must live in MyResourceCenter-Portal: {prohibited}')
 
 validate_figure_skill(errors)
-validate_localized_figures(localized_unique, errors)
+materialized_localized = {image for image in localized_unique if (root / image).exists()}
+validate_localized_figures(materialized_localized, errors)
 
 if errors:
     print('FAILED')
     for e in errors: print('-', e)
     sys.exit(1)
 
-print(f'OK: {len(resources)} resources, {len(web)} websites, {len(docs)} legacy metadata records, {len(display_unique)} generated figures; Canonical Originals resolve through Google Drive catalog')
+materialized_legacy = sum(1 for image in (display_unique | source_unique) if (root / image).exists())
+print(f'OK: {len(resources)} resources, {len(web)} websites, {len(docs)} legacy metadata records, {materialized_legacy} materialized legacy figures; Canonical Originals resolve through Google Drive catalog')
 print('\n--- Evidence workspace health audit ---')
 subprocess.run([sys.executable, str(root / 'tools' / 'audit_knowledge_depth.py')], check=True)

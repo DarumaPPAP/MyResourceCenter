@@ -1,19 +1,44 @@
 # Contributing / Library Operations
 
 ## Web resource
-`register-website` Skillに従う。
+
+register-website Skillに従う。
 
 ## Document resource
-Google Drive `KnowledgeLibrary/Sources/未登録` → format別原本保管 → Markdown化 → strengthen → figure extraction → Catalog更新 → Validation → Merge の順。
+
+Google Drive KnowledgeLibrary/Sources/未登録 → format別Original保管 → Source-faithful processing → figure/evidence → Catalog更新 → Validation → PR → Merge の順。
+
+Document Originalは KnowledgeLibrary/Sources に残し、GitHubへOriginal binaryやpersisted全文Markdownを複製しない。
+
+## Asset resource
+
+.ai/skills/asset-library-intake/SKILL.md に従う。
+
+- 実物Artifactの正本: Google Drive KnowledgeLibrary/Assets
+- Intake: KnowledgeLibrary/Assets/00_Inbox
+- Unity packageは主用途で UnityPackages/{Tools,Shaders,Other} へ分類
+- 1 Artifact = 1 Primary placement。分類目的の二重Copyは禁止
+- Repository Asset/ はlicense / ownership / AI policy確認後の任意解析Snapshot
+- Drive ArtifactをGitへ自動Mirrorしない
+
+## Operational / improvement log
+
+.ai/skills/improvement-log/SKILL.md に従う。
+
+- 通常Evidence: KnowledgeLibrary/Logs/{UnityAgent,Codex,Other}/{Runs,Failures,Evals,Improvements}
+- 機密情報を含む可能性がある場合: KnowledgeLibrary_Restricted/Logs
+- LogはEvidenceでありPolicy正本ではない
+- 改善はIssue/PR + Validationを経由し、Logから直接自己変更しない
 
 ## Separation contract
-- `MyResourceCenter`: private Source of Truth。Source Fact / general knowledge / converted documents / figures / catalogs / skills / validationを保持する。
-- `MyResourceCenter-Portal`: Human向け公開Portal。HTML / CSS / JS / GitHub Pages / public-safe metadataのみを保持する。
-- `Unity-Knowledge-Products`: Unity implementation contextを保持する。
 
-同じ成果物を複数repoへ二重管理しない。
+- MyResourceCenter: private Catalog / Knowledge / Evidence / Skills / Validation / optional analyzable snapshots
+- MyResourceCenter-Portal: Human向けPublic Portal。HTML / CSS / JS / public-safe metadataのみ
+- Unity-Knowledge-Products: Unity implementation context
 
-- Portal UIは `MyResourceCenter-Portal` のみで管理する。
-- Markdown本文・図版・原資料追跡情報は `MyResourceCenter` のみを正本とする。
-- Portalへ同期する場合はpublic-safe metadataへ限定する。
+同じ成果物を複数repoへ無条件に二重管理しない。
+
+- Portal UIは MyResourceCenter-Portal のみで管理する。
+- Sources由来の公開情報はallowlist projectionだけPortalへ渡す。
+- KnowledgeLibrary/Assets、KnowledgeLibrary/Logs、KnowledgeLibrary_Restricted はPortalへ同期しない。
 - Unity-Knowledge-ProductsはResource ID / URL / MyResourceCenter pathを参照して派生Knowledgeを作る。

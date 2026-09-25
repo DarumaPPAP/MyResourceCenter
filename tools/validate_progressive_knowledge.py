@@ -131,6 +131,10 @@ def _validate_fact_evidence(workspace: Path, evidence: list[dict], max_unit: int
 
         kind = item.get("kind", item.get("type"))
         fact = item.get("fact", item.get("claim"))
+        # Legacy source-faithful evidence sometimes stored a fact + page locator
+        # without an explicit kind. Treat that shape as a factual evidence row.
+        if not str(kind or "").strip() and str(fact or "").strip():
+            kind = "fact"
         if not str(kind or "").strip():
             errors.append(f"{workspace.name}: evidence row {index} kind/type required")
         if not str(fact or "").strip():
@@ -138,9 +142,16 @@ def _validate_fact_evidence(workspace: Path, evidence: list[dict], max_unit: int
 
         source_units = item.get("sourceUnits")
         if not isinstance(source_units, list):
-            location = item.get("sourceLocation") if isinstance(item.get("sourceLocation"), dict) else None
+            source_units = item.get("sourcePages")
+        if not isinstance(source_units, list):
+            source_units = item.get("pages")
+        if not isinstance(source_units, list):
+            raw_location = item.get("sourceLocation")
+            location = raw_location if isinstance(raw_location, dict) else None
             if location and isinstance(location.get("start"), int) and isinstance(location.get("end"), int):
                 source_units = list(range(location["start"], location["end"] + 1))
+            elif isinstance(raw_location, str):
+                source_units = _parse_source_locator(raw_location)
             else:
                 source_units = _parse_source_locator(item.get("source"))
         if not source_units:
