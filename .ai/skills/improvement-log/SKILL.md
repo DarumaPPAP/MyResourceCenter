@@ -53,7 +53,7 @@ GitHub Issue / PR
 Policy / Implementation change
 ```
 
-Logだけを根拠にPolicy、Skill、Workflow、Implementationを自動変更しない。改善は必ずReview可能なGit差分へ変換する。
+Logだけを根拠にPolicy、Skill、Workflow、Implementationを直接自己変更しない。改善は必ずReview可能なGit差分へ変換する。
 
 ## Safety
 
