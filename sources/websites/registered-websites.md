@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **100**
+登録件数: **102**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -106,3 +106,5 @@
 | RES-20260907-001 | Chapter 23. High-Speed, Off-Screen Particles | NVIDIA Developer | 有用資料 | Reviewed | [Open](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles) |
 | RES-20260908-001 | 【Unity/Compute Shader】内蔵GPUで動く！領域追従APIC-SWE-FFTハイブリッド流体 前編 | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/quickbrush/articles/0b5c77222bf078) |
 | RES-20260908-002 | 【水面下のコースティクス表現】 – Caustics under surface of the water – | HEXADRIVE | 有用資料 | Reviewed | [Open](https://hexadrive.jp/lab/demo/752/) |
+| RES-20260924-001 | Motion Reference（詳細確認待ち） | 未確認 | 未分類 | Inbox | [Open](https://motion-reference.takayustudio.jp/index.html) |
+| RES-20260924-002 | Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/gamedev_toollab/articles/2432eab062040a) |
