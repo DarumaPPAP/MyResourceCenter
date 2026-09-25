@@ -1,0 +1,147 @@
+{
+  "schemaVersion": "1.0.0",
+  "provider": "google-drive",
+  "library": {
+    "id": "1moUIav1dHcqV03B0I8s1-2AoqrcJLAGj",
+    "name": "KnowledgeLibrary",
+    "role": "shared-knowledge-and-artifact-library",
+    "children": {
+      "sources": {
+        "id": "1vuhaa1uwMAlcLlelNda6zi48O43-NJhs",
+        "name": "Sources",
+        "role": "canonical-document-original-storage",
+        "folders": {
+          "pdf": {"id": "1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr", "name": "pdf"},
+          "pptx": {"id": "1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r", "name": "pptx"},
+          "intake": {"id": "1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc", "name": "未登録"}
+        }
+      },
+      "assets": {
+        "id": "13xkbNO-11NQPwg-Z_bHjCa_2Q_TSmnSZ",
+        "name": "Assets",
+        "role": "inspectable-reusable-artifact-storage",
+        "folders": {
+          "intake": {"id": "1GUp5wy7Qp3r6tcluQFLG9ZSKNA1CgXQV", "name": "00_Inbox"},
+          "unity": {
+            "id": "11MEiW4PeLc9r2D-WyJ8KWRZ6_1AKqitq",
+            "name": "Unity",
+            "folders": {
+              "unityPackages": {
+                "id": "17pUXIVpkd7H0BtKMI4D6moQ52NnIX-7m",
+                "name": "UnityPackages",
+                "categories": {
+                  "intake": {"id": "14UvF4clWoovzsDSjQwcmt_JxdYQof_X4", "name": "00_Inbox"},
+                  "tools": {"id": "1Z43SIPnllPZaT_V4HhDKGyovj47dm9Lw", "name": "Tools"},
+                  "shaders": {
+                    "id": "1W-0PVHhnTeZOanYPL4eToZpRCpiaujLf",
+                    "name": "Shaders",
+                    "categories": {
+                      "lighting": {"id": "1ZM6S6tirz7BcuBk3IfmUMJebc_J_Y_nd", "name": "Lighting"},
+                      "effects": {"id": "1TN7KJ8TCQq_m14k0PkMUh7oOikJXVwdR", "name": "Effects"},
+                      "postProcess": {"id": "1zKh8kbG516Mu4P8vG8IdE6wID_hYJ6-8", "name": "PostProcess"},
+                      "environment": {"id": "1O0R6_HXhW54Qft2JMLGN_gO_GQM2VDkm", "name": "Environment"},
+                      "vfx": {"id": "1fDiAGEYapwv8_plaV--Om-w5nNt1KF2D", "name": "VFX"}
+                    }
+                  },
+                  "other": {"id": "11dp_1zj7LZB3iR3CwO7kM7NiwzcjRwqt", "name": "Other"}
+                }
+              },
+              "projectSnapshots": {"id": "1RXNcXG5IaIan3L6gCDFyjH4DHdgnZtAI", "name": "ProjectSnapshots"},
+              "profilerCaptures": {"id": "1s8W_P3mUYuE23NfX5n7YAgVS7SO0jM1g", "name": "ProfilerCaptures"},
+              "externalAssets": {"id": "1M0IWkJj6xYKYLzl6P9pxf8UY8FfUgTI3", "name": "ExternalAssets"}
+            }
+          },
+          "dcc3d": {"id": "1D2F67_uEH5e0Yn8crZ_yfeasSIYnXhva", "name": "3D_DCC"},
+          "audio": {"id": "1w42ayZc9SHn9kaRzkgmiMTiFf415Cli3", "name": "Audio"},
+          "ai": {"id": "1O8lzUd5r8pnE3APBi6LZmMzD0Z7w_ueN", "name": "AI"},
+          "other": {"id": "1nZvKqs4pR9XOnH9icvvPjjOOvKdc3VRX", "name": "Other"}
+        }
+      },
+      "logs": {
+        "id": "1mCa0TI80Gpb31-IoyhXWDJbVH_JLPdPV",
+        "name": "Logs",
+        "role": "operational-self-improvement-evidence",
+        "agents": {
+          "UnityAgent": {
+            "id": "1bFVOdlCZV2S4RB_-NhZ_2djB2Bp1-ctk",
+            "buckets": {
+              "Runs": "1JhBu4JaYnkkqiUWIbV1o-O_3WFzYawUA",
+              "Failures": "1FNKXwJ_x7QjAz7dyc6lG1fZPqnJemRYX",
+              "Evals": "18pct2jXdoz-2aEBqvPUbFLncZziX2N50",
+              "Improvements": "1vLkKhv0fwKkokQ0YMRybYoVuOFAF8-Xe"
+            }
+          },
+          "Codex": {
+            "id": "1PN3IKBEEpKEWVYjowF1qO_NdQfGp_hdX",
+            "buckets": {
+              "Runs": "1N-O_yrboaG4z4I6FS6DVmMy6LQO7_BXp",
+              "Failures": "1w0-4YkHu0KggRggZPTBr1Ajxg6xAb38P",
+              "Evals": "1L-jfc0QIigMT8W1CfZeSmDd1OGMkV2AB",
+              "Improvements": "1CI-lFTuVvuRvCDO1rwwxeWNlceHnCOXX"
+            }
+          },
+          "Other": {
+            "id": "1BsrTeiGeAgjgt8KW85C7eumr2rscUHkf",
+            "buckets": {
+              "Runs": "1Br0WCv4MiSJfJc8bHHz_HrhyZuDqfu-l",
+              "Failures": "14ke5RgKX2bEVWDia_4E85ou5GemonvoZ",
+              "Evals": "14PisnlND2ww7SRoulnjw3unNSR3NWIW2",
+              "Improvements": "1gzgLpQJ6SBU5VIZDDiYRhkO-YiMFDzaN"
+            }
+          }
+        }
+      }
+    }
+  },
+  "restricted": {
+    "id": "1VD5S-aK8-cDUakeNPqBpAZrTbC7TounW",
+    "name": "KnowledgeLibrary_Restricted",
+    "shared": false,
+    "logs": {
+      "id": "1M_Ws_4oSR6IuU2Zkc7YSkMEi0RhrotI6",
+      "agents": {
+        "UnityAgent": {
+          "id": "1fPyx8DCNTjjetdYWPxw5YRXKX5HzplXn",
+          "buckets": {
+            "Runs": "1ZUpbp7812zBnc1ziuCpwIH68uZrMYvMr",
+            "Failures": "11J9ALZG-c-suddGWDhILd2D68eEX0j3P",
+            "Evals": "1RtpIZiRz9nFJJS3wgchEKf4pwTsn5F0T",
+            "Improvements": "1CC0erHCJCmTgRlzr-vBoqzMoDo843Evn"
+          }
+        },
+        "Codex": {
+          "id": "1xqwvar3vx83w6_E_wfUPsrj8oYvqiuS2",
+          "buckets": {
+            "Runs": "1PK_rCNwnJoY7TocJghATlrUzWPD-cIZQ",
+            "Failures": "1ELJMczrY0NzS7GMFTe9VAnEJ4JTCRRbd",
+            "Evals": "10TQqPwIGGOFtCok3lw9BjmLGEUHpTbeV",
+            "Improvements": "1_7ocJCiNnndwgeiIpUR0wabkZMFTt6Mh"
+          }
+        },
+        "Other": {
+          "id": "1mn5JqmQowvV2q9rXtP4XKtVlnE7HJ8gw",
+          "buckets": {
+            "Runs": "1p9_3Bc8Z4W7ffdJ5ebpevpQpyoVG1zYO",
+            "Failures": "1VSXd17aAEz4ZJouI8LhoAgWg6VCMmG1D",
+            "Evals": "1mKrt6aWUSsTJnmoi5IzeAjqPtLbUe5gZ",
+            "Improvements": "1lby5UKc3jKD9NUjvOG7k_yfLIUJ6sFk-"
+          }
+        }
+      }
+    }
+  },
+  "publication": {
+    "portalRepository": "DarumaPPAP/MyResourceCenter-Portal",
+    "publicDriveScope": "sources-derived-metadata-only",
+    "assetsPublic": false,
+    "logsPublic": false,
+    "restrictedPublic": false
+  },
+  "invariants": {
+    "driveAssetsAreCanonicalArtifacts": true,
+    "gitAssetSnapshotsAreOptional": true,
+    "automaticDriveAssetMirroringToGit": false,
+    "logsMayDirectlyMutatePolicy": false,
+    "restrictedContentMayEnterPublicProjection": false
+  }
+}
