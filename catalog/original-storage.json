@@ -1,25 +1,23 @@
 {
-  "schemaVersion": "5.0.0",
+  "schemaVersion": "5.1.0",
   "canonicalStorage": "google-drive",
   "policy": "all-original-binaries-use-google-drive-regardless-of-size-or-language; github-stores-no-original-binary-or-persisted-markdown-copy",
+  "knowledgeLibraryContract": "catalog/knowledge-library.json",
+  "libraryRoot": {
+    "id": "1moUIav1dHcqV03B0I8s1-2AoqrcJLAGj",
+    "name": "KnowledgeLibrary",
+    "provider": "google-drive"
+  },
   "root": {
     "id": "1vuhaa1uwMAlcLlelNda6zi48O43-NJhs",
     "name": "Sources",
+    "path": "KnowledgeLibrary/Sources",
     "provider": "google-drive"
   },
   "folders": {
-    "pdf": {
-      "id": "1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr",
-      "name": "pdf"
-    },
-    "pptx": {
-      "id": "1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r",
-      "name": "pptx"
-    },
-    "intake": {
-      "id": "1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc",
-      "name": "未登録"
-    }
+    "pdf": {"id": "1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr", "name": "pdf"},
+    "pptx": {"id": "1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r", "name": "pptx"},
+    "intake": {"id": "1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc", "name": "未登録"}
   },
   "inventory": {
     "totalOriginalDocuments": 100,
@@ -45,6 +43,7 @@
   "portal": {
     "repository": "DarumaPPAP/MyResourceCenter-Portal",
     "route": "documents.html",
+    "publicDriveScope": "KnowledgeLibrary/Sources-derived-metadata-only",
     "japaneseAction": "open-canonical-drive-original",
     "englishPrimaryAction": "open-japanese-presentation",
     "englishSecondaryAction": "open-canonical-drive-original"
