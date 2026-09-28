@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **102**
+登録件数: **104**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -108,3 +108,5 @@
 | RES-20260908-002 | 【水面下のコースティクス表現】 – Caustics under surface of the water – | HEXADRIVE | 有用資料 | Reviewed | [Open](https://hexadrive.jp/lab/demo/752/) |
 | RES-20260924-001 | Motion Reference（詳細確認待ち） | 未確認 | 未分類 | Inbox | [Open](https://motion-reference.takayustudio.jp/index.html) |
 | RES-20260924-002 | Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/gamedev_toollab/articles/2432eab062040a) |
+| RES-20260928-001 | 縮小バッファによる半透明パーティクル描画についてのメモ | ながむしメモ | 有用資料 | Reviewed | [Open](https://nagakagachi.hatenablog.com/entry/2021/12/12/193138) |
+| RES-20260928-002 | How to Implement Undo/Redo for a Half-Edge Data Structure? | Alex on software development | 有用資料 | Reviewed | [Open](https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/) |
