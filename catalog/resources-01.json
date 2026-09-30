@@ -1,22 +1,474 @@
 [
-{"id":"RES-20260714-001","title":"Unity6の新機能 STPについての話 / CA.unity #9","url":"https://developers.cyberagent.co.jp/blog/archives/54536/","canonicalUrl":"https://developers.cyberagent.co.jp/blog/archives/54536/","publisher":"CyberAgent Developers Blog","kind":"website","topics":["STP / RenderGraph / URP / UI描画"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["STP","RenderGraph","URP","UI","Depth","MotionVector","CameraStack"]},
-{"id":"RES-20260714-002","title":"『学園アイドルマスター』モバイルでも“ライティングと反射”を描き切る！ライブの臨場感と迫力を追求したレンダリングパイプライン","url":"https://gamemakers.jp/article/2025_01_29_90729/","canonicalUrl":"https://gamemakers.jp/article/2025_01_29_90729/","publisher":"ゲームメーカーズ","kind":"website","topics":["モバイルレンダリング / ライティング / 反射"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["学マス","ライティング","反射","モバイル","ライブ","URP"]},
-{"id":"RES-20260714-003","title":"「学園アイドルマスター」の3Dグラフィックについて語る","url":"https://blog.tachibanai.one/article/2025-02-11_01","canonicalUrl":"https://blog.tachibanai.one/article/2025-02-11_01","publisher":"いんたーねっと☆えくすぷろーらー！","kind":"website","topics":["3Dグラフィック / キャラクター表現"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["学マス","3D","キャラクター","考察"]},
-{"id":"RES-20260714-004","title":"学園アイドルマスターのアイドルをより輝かせるライティング手法","url":"https://learning.unity3d.jp/10126/","canonicalUrl":"https://learning.unity3d.jp/10126/","publisher":"Unity Learning Materials","kind":"website","topics":["キャラクターライティング"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["学マス","ライティング","キャラクター","リムライト"]},
-{"id":"RES-20260714-005","title":"『学園アイドルマスター』はアイドルの新たな魅力をいかに引き出したか？ キャラクターモデリングや背景づくりなどその手法をあますことなく解説！","url":"https://cgworld.jp/article/202410-cedec-imas.html","canonicalUrl":"https://cgworld.jp/article/202410-cedec-imas.html","publisher":"CGWORLD","kind":"website","topics":["モデリング / シェーダ / ライティング / アニメーション"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["学マス","モデリング","Def","ランプ","GraphicsBuffer","頂点カラー","デカール"]},
-{"id":"RES-20260714-006","title":"Unity ECSでスキンメッシュをアニメーションさせる","url":"https://technote.qualiarts.jp/article/108","canonicalUrl":"https://technote.qualiarts.jp/article/108","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["ECS / スキニング / アニメーション"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["ECS","スキニング","Animation","群衆","CPU最適化"]},
-{"id":"RES-20260714-007","title":"IDOLY PRIDEが魅せる初音ミクコラボへのこだわり 2025年夏編","url":"https://technote.qualiarts.jp/article/97","canonicalUrl":"https://technote.qualiarts.jp/article/97","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["キャラクター表現 / コラボ演出"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["IDOLY PRIDE","初音ミク","コラボ","キャラクター表現"]},
-{"id":"RES-20260714-008","title":"IDOLY PRIDE新機能360°ライブのこだわり","url":"https://technote.qualiarts.jp/article/93","canonicalUrl":"https://technote.qualiarts.jp/article/93","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["360度ライブ / カメラ / レンダリング"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["360ライブ","カメラ","ライブ","LOD","背景"]},
-{"id":"RES-20260714-009","title":"Unity Timelineでポストエフェクト制作を効率化するテクニック","url":"https://technote.qualiarts.jp/article/89","canonicalUrl":"https://technote.qualiarts.jp/article/89","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["Timeline / Volume / EditorTool"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["Timeline","VolumeProfile","SubAsset","EditorTool","PostEffect"]},
-{"id":"RES-20260714-010","title":"QualiArts Article 84（詳細取得待ち）","url":"https://technote.qualiarts.jp/article/84","canonicalUrl":"https://technote.qualiarts.jp/article/84","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["未分類"],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["QualiArts","未調査"]},
-{"id":"RES-20260714-011","title":"QualiArts Article 82（詳細取得待ち）","url":"https://technote.qualiarts.jp/article/82","canonicalUrl":"https://technote.qualiarts.jp/article/82","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["未分類"],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["QualiArts","未調査"]},
-{"id":"RES-20260714-012","title":"QualiArts Article 77（詳細取得待ち）","url":"https://technote.qualiarts.jp/article/77","canonicalUrl":"https://technote.qualiarts.jp/article/77","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["未分類"],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["QualiArts","未調査"]},
-{"id":"RES-20260714-013","title":"「IDOLY PRIDE」の着替えのカメラ実装の紹介","url":"https://technote.qualiarts.jp/article/71","canonicalUrl":"https://technote.qualiarts.jp/article/71","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["Cinemachine / Orbital Camera / Physical Camera"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["Cinemachine","OrbitalCamera","PhysicalCamera","焦点距離","着替え"]},
-{"id":"RES-20260714-014","title":"QualiArts Article 65（詳細取得待ち）","url":"https://technote.qualiarts.jp/article/65","canonicalUrl":"https://technote.qualiarts.jp/article/65","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["未分類"],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["QualiArts","未調査"]},
-{"id":"RES-20260714-015","title":"ライブ制作の課題を解決！Unityで高速化した画像比較ツール","url":"https://technote.qualiarts.jp/article/63","canonicalUrl":"https://technote.qualiarts.jp/article/63","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["画像比較 / PSNR / Burst / Jobs / 品質検証"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["画像比較","PSNR","Burst","Jobs","回帰テスト","ライブ"]},
-{"id":"RES-20260714-016","title":"ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！","url":"https://gamemakers.jp/article/2024_10_04_77250/","canonicalUrl":"https://gamemakers.jp/article/2024_10_04_77250/","publisher":"ゲームメーカーズ","kind":"website","topics":["カリング / 描画最適化"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["最適化","カリング","FrustumCulling","描画"]},
-{"id":"RES-20260714-017","title":"ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか","url":"https://gamemakers.jp/article/2024_08_09_75452/","canonicalUrl":"https://gamemakers.jp/article/2024_08_09_75452/","publisher":"ゲームメーカーズ","kind":"website","topics":["最適化基礎 / カリング / LOD / ライトベイク"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["最適化","LOD","カリング","ライトベイク","フレーム予算"]},
-{"id":"RES-20260714-018","title":"『IDOLY PRIDE』の安定運用を支える多機能管理ツール","url":"https://technote.qualiarts.jp/article/74","canonicalUrl":"https://technote.qualiarts.jp/article/74","publisher":"QualiArtsエンジニアブログ","kind":"website","topics":["運用管理ツール / ゲーム運営"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["管理ツール","運用","IDOLY PRIDE","Dashboard","品質管理"]},
-{"id":"RES-20260715-001","title":"シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」","url":"https://blog.sge-coretech.com/entry/2025/04/24/163531","canonicalUrl":"https://blog.sge-coretech.com/entry/2025/04/24/163531","publisher":"CORETECH ENGINEER BLOG","kind":"website","topics":["RenderGraph / 縮小バッファ / 半透明 / Overdraw"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["RenderGraph","URP","透明","Overdraw","Downscale","Switch","Blend"]},
-{"id":"RES-20260715-002","title":"DirectXの話 第122回 縮小深度バッファを利用したオクルージョンカリング","url":"https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC122%E5%9B%9E","canonicalUrl":"https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC122%E5%9B%9E","publisher":"もんしょの巣穴","kind":"website","topics":["Occlusion Culling / Hierarchical Z / AABB"],"reviewState":"Triaged","useState":"ToTry","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["Occlusion","Hi-Z","Depth Pyramid","AABB","GPU Culling"]}
+  {
+    "id": "RES-20260714-001",
+    "title": "Unity6の新機能 STPについての話 / CA.unity #9",
+    "url": "https://developers.cyberagent.co.jp/blog/archives/54536/",
+    "canonicalUrl": "https://developers.cyberagent.co.jp/blog/archives/54536/",
+    "publisher": "CyberAgent Developers Blog",
+    "kind": "website",
+    "topics": [
+      "STP / RenderGraph / URP / UI描画"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "STP",
+      "RenderGraph",
+      "URP",
+      "UI",
+      "Depth",
+      "MotionVector",
+      "CameraStack"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-002",
+    "title": "『学園アイドルマスター』モバイルでも“ライティングと反射”を描き切る！ライブの臨場感と迫力を追求したレンダリングパイプライン",
+    "url": "https://gamemakers.jp/article/2025_01_29_90729/",
+    "canonicalUrl": "https://gamemakers.jp/article/2025_01_29_90729/",
+    "publisher": "ゲームメーカーズ",
+    "kind": "website",
+    "topics": [
+      "モバイルレンダリング / ライティング / 反射"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "学マス",
+      "ライティング",
+      "反射",
+      "モバイル",
+      "ライブ",
+      "URP"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-003",
+    "title": "「学園アイドルマスター」の3Dグラフィックについて語る",
+    "url": "https://blog.tachibanai.one/article/2025-02-11_01",
+    "canonicalUrl": "https://blog.tachibanai.one/article/2025-02-11_01",
+    "publisher": "いんたーねっと☆えくすぷろーらー！",
+    "kind": "website",
+    "topics": [
+      "3Dグラフィック / キャラクター表現"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "学マス",
+      "3D",
+      "キャラクター",
+      "考察"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-004",
+    "title": "学園アイドルマスターのアイドルをより輝かせるライティング手法",
+    "url": "https://learning.unity3d.jp/10126/",
+    "canonicalUrl": "https://learning.unity3d.jp/10126/",
+    "publisher": "Unity Learning Materials",
+    "kind": "website",
+    "topics": [
+      "キャラクターライティング"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "学マス",
+      "ライティング",
+      "キャラクター",
+      "リムライト"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-005",
+    "title": "『学園アイドルマスター』はアイドルの新たな魅力をいかに引き出したか？ キャラクターモデリングや背景づくりなどその手法をあますことなく解説！",
+    "url": "https://cgworld.jp/article/202410-cedec-imas.html",
+    "canonicalUrl": "https://cgworld.jp/article/202410-cedec-imas.html",
+    "publisher": "CGWORLD",
+    "kind": "website",
+    "topics": [
+      "モデリング / シェーダ / ライティング / アニメーション"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "学マス",
+      "モデリング",
+      "Def",
+      "ランプ",
+      "GraphicsBuffer",
+      "頂点カラー",
+      "デカール"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-006",
+    "title": "Unity ECSでスキンメッシュをアニメーションさせる",
+    "url": "https://technote.qualiarts.jp/article/108",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/108",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "ECS / スキニング / アニメーション"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "ECS",
+      "スキニング",
+      "Animation",
+      "群衆",
+      "CPU最適化"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-007",
+    "title": "IDOLY PRIDEが魅せる初音ミクコラボへのこだわり 2025年夏編",
+    "url": "https://technote.qualiarts.jp/article/97",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/97",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "キャラクター表現 / コラボ演出"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "IDOLY PRIDE",
+      "初音ミク",
+      "コラボ",
+      "キャラクター表現"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-008",
+    "title": "IDOLY PRIDE新機能360°ライブのこだわり",
+    "url": "https://technote.qualiarts.jp/article/93",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/93",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "360度ライブ / カメラ / レンダリング"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "360ライブ",
+      "カメラ",
+      "ライブ",
+      "LOD",
+      "背景"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-009",
+    "title": "Unity Timelineでポストエフェクト制作を効率化するテクニック",
+    "url": "https://technote.qualiarts.jp/article/89",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/89",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "Timeline / Volume / EditorTool"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Timeline",
+      "VolumeProfile",
+      "SubAsset",
+      "EditorTool",
+      "PostEffect"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-010",
+    "title": "QualiArts Article 84（詳細取得待ち）",
+    "url": "https://technote.qualiarts.jp/article/84",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/84",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "未分類"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "QualiArts",
+      "未調査"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-011",
+    "title": "QualiArts Article 82（詳細取得待ち）",
+    "url": "https://technote.qualiarts.jp/article/82",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/82",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "未分類"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "QualiArts",
+      "未調査"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-012",
+    "title": "QualiArts Article 77（詳細取得待ち）",
+    "url": "https://technote.qualiarts.jp/article/77",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/77",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "未分類"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "QualiArts",
+      "未調査"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-013",
+    "title": "「IDOLY PRIDE」の着替えのカメラ実装の紹介",
+    "url": "https://technote.qualiarts.jp/article/71",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/71",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "Cinemachine / Orbital Camera / Physical Camera"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Cinemachine",
+      "OrbitalCamera",
+      "PhysicalCamera",
+      "焦点距離",
+      "着替え"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-014",
+    "title": "QualiArts Article 65（詳細取得待ち）",
+    "url": "https://technote.qualiarts.jp/article/65",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/65",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "未分類"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "QualiArts",
+      "未調査"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-015",
+    "title": "ライブ制作の課題を解決！Unityで高速化した画像比較ツール",
+    "url": "https://technote.qualiarts.jp/article/63",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/63",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "画像比較 / PSNR / Burst / Jobs / 品質検証"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "画像比較",
+      "PSNR",
+      "Burst",
+      "Jobs",
+      "回帰テスト",
+      "ライブ"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-016",
+    "title": "ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！",
+    "url": "https://gamemakers.jp/article/2024_10_04_77250/",
+    "canonicalUrl": "https://gamemakers.jp/article/2024_10_04_77250/",
+    "publisher": "ゲームメーカーズ",
+    "kind": "website",
+    "topics": [
+      "カリング / 描画最適化"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "最適化",
+      "カリング",
+      "FrustumCulling",
+      "描画"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-017",
+    "title": "ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか",
+    "url": "https://gamemakers.jp/article/2024_08_09_75452/",
+    "canonicalUrl": "https://gamemakers.jp/article/2024_08_09_75452/",
+    "publisher": "ゲームメーカーズ",
+    "kind": "website",
+    "topics": [
+      "最適化基礎 / カリング / LOD / ライトベイク"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "最適化",
+      "LOD",
+      "カリング",
+      "ライトベイク",
+      "フレーム予算"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260714-018",
+    "title": "『IDOLY PRIDE』の安定運用を支える多機能管理ツール",
+    "url": "https://technote.qualiarts.jp/article/74",
+    "canonicalUrl": "https://technote.qualiarts.jp/article/74",
+    "publisher": "QualiArtsエンジニアブログ",
+    "kind": "website",
+    "topics": [
+      "運用管理ツール / ゲーム運営"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "管理ツール",
+      "運用",
+      "IDOLY PRIDE",
+      "Dashboard",
+      "品質管理"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260715-001",
+    "title": "シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」",
+    "url": "https://blog.sge-coretech.com/entry/2025/04/24/163531",
+    "canonicalUrl": "https://blog.sge-coretech.com/entry/2025/04/24/163531",
+    "publisher": "CORETECH ENGINEER BLOG",
+    "kind": "website",
+    "topics": [
+      "RenderGraph / 縮小バッファ / 半透明 / Overdraw"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "RenderGraph",
+      "URP",
+      "透明",
+      "Overdraw",
+      "Downscale",
+      "Switch",
+      "Blend"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260715-002",
+    "title": "DirectXの話 第122回 縮小深度バッファを利用したオクルージョンカリング",
+    "url": "https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC122%E5%9B%9E",
+    "canonicalUrl": "https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC122%E5%9B%9E",
+    "publisher": "もんしょの巣穴",
+    "kind": "website",
+    "topics": [
+      "Occlusion Culling / Hierarchical Z / AABB"
+    ],
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Occlusion",
+      "Hi-Z",
+      "Depth Pyramid",
+      "AABB",
+      "GPU Culling"
+    ],
+    "visibility": "public-metadata"
+  }
 ]

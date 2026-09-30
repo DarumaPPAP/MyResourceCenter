@@ -1,0 +1,203 @@
+{
+  "COL-TEMPORAL-RENDERING": {
+    "anchors": [
+      "TAA",
+      "TemporalUpscaling",
+      "Reprojection",
+      "Disocclusion",
+      "Temporal AA",
+      "Temporal Anti Aliasing"
+    ],
+    "support": [
+      "TAA",
+      "TemporalUpscaling",
+      "Reprojection",
+      "Disocclusion"
+    ],
+    "category": "Rendering"
+  },
+  "COL-GPU-DRIVEN": {
+    "anchors": [
+      "GPUDriven",
+      "MeshShader",
+      "Meshlet",
+      "GPUCulling",
+      "GPU Driven",
+      "Mesh Shader"
+    ],
+    "support": [
+      "GPUDriven",
+      "MeshShader",
+      "Meshlet",
+      "GPUCulling"
+    ],
+    "category": "Rendering"
+  },
+  "COL-OIT": {
+    "anchors": [
+      "OIT",
+      "AVBOIT",
+      "WBOIT",
+      "MBOIT",
+      "Order Independent Transparency"
+    ],
+    "support": [
+      "OIT",
+      "Transparency",
+      "Transparency",
+      "Voxel",
+      "Blending"
+    ],
+    "category": "Rendering"
+  },
+  "COL-MOBILE-RENDERING": {
+    "anchors": [
+      "MobileRendering",
+      "Mobile rendering",
+      "モバイルレンダリング",
+      "モバイル描画"
+    ],
+    "support": [
+      "MobileRendering",
+      "Optimization",
+      "VRS",
+      "RenderGraph",
+      "Mobile",
+      "モバイル",
+      "Mobile GPU"
+    ],
+    "category": "Rendering"
+  },
+  "COL-CHARACTER-RENDERING": {
+    "anchors": [
+      "CharacterRendering",
+      "Character rendering",
+      "キャラクターレンダリング",
+      "キャラクター描画"
+    ],
+    "support": [
+      "CharacterRendering",
+      "Lighting",
+      "Modeling",
+      "Character",
+      "キャラクター"
+    ],
+    "category": "Rendering"
+  },
+  "COL-VOXEL-GEOMETRY": {
+    "anchors": [
+      "SurfaceNets",
+      "DualContouring",
+      "Voxel",
+      "NanoMesh",
+      "Surface Nets",
+      "Dual Contouring"
+    ],
+    "support": [
+      "SurfaceNets",
+      "DualContouring",
+      "Voxel",
+      "Geometry"
+    ],
+    "category": "Rendering"
+  },
+  "COL-UNITY-ECS": {
+    "anchors": [
+      "ECS",
+      "EntitiesGraphics",
+      "DOTSInstancing",
+      "DOTS",
+      "Entity Component System"
+    ],
+    "support": [
+      "Unity",
+      "ECS",
+      "EntitiesGraphics",
+      "DOTSInstancing"
+    ],
+    "category": "Rendering"
+  },
+  "COL-SHADER-OPTIMIZATION": {
+    "anchors": [
+      "ShaderOptimization",
+      "SpecularAA",
+      "Sharpening",
+      "Shader Optimization"
+    ],
+    "support": [
+      "Shader",
+      "Optimization",
+      "SpecularAA",
+      "Sharpening"
+    ],
+    "category": "Rendering"
+  },
+  "COL-RENDERING-ARCHITECTURE": {
+    "anchors": [
+      "RenderingPipeline",
+      "RenderGraph",
+      "Multipass",
+      "Forward",
+      "Deferred",
+      "Rendering Pipeline"
+    ],
+    "support": [
+      "RenderingPipeline",
+      "RenderGraph",
+      "Multipass",
+      "Architecture"
+    ],
+    "category": "Rendering"
+  },
+  "COL-GAME-DEVELOPMENT-AI": {
+    "anchors": [
+      "MachineLearning",
+      "LLM",
+      "GenerativeAI",
+      "Machine Learning",
+      "生成AI"
+    ],
+    "support": [
+      "MachineLearning",
+      "LLM",
+      "GenerativeAI",
+      "GameDevelopment"
+    ],
+    "category": "AI"
+  },
+  "COL-AI-AGENT-ENGINEERING": {
+    "anchors": [
+      "AIAgent",
+      "RAG",
+      "ToolUse",
+      "HumanInTheLoop",
+      "AI Agent",
+      "AIエージェント"
+    ],
+    "support": [
+      "AIAgent",
+      "RAG",
+      "ToolUse",
+      "HumanInTheLoop"
+    ],
+    "category": "AI"
+  },
+  "COL-DEVELOPMENT-TOOLS": {
+    "anchors": [
+      "DevelopmentTools",
+      "EditorTool",
+      "VersionControl",
+      "Git",
+      "BuildSystem",
+      "CI",
+      "コードレビュー"
+    ],
+    "support": [
+      "DevelopmentTools",
+      "EditorTool",
+      "Quality",
+      "VersionControl"
+    ],
+    "category": "Tools"
+  }
+}

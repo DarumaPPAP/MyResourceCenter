@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-CAD21B690AF5446E",
-  "source_revision": "sha256:3f76e20ea1ce75b43fef8988b7109a62f69d1c4613395a0038bdc26537f0656f",
+  "snapshot_revision": "ref-CFCAAEB645796805",
+  "source_revision": "sha256:dd0707f940aacd34a8fb1abe8ff01244cfde77641c36063cb5ac1b7c2004dd0a",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 181,
-    "default_eligible_resources": 69,
-    "investigation_eligible_resources": 95,
+    "resources": 220,
+    "default_eligible_resources": 72,
+    "investigation_eligible_resources": 133,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -1273,12 +1273,17 @@
     },
     {
       "resource_id": "RES-20260716-009",
-      "title": "Physically Based and Unified Volumetric Rendering in Frostbite",
+      "title": "Frostbite PB and unified volumetrics",
       "source_uri": "https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk",
       "drive_file_id": "1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Volumetric Rendering",
+        "Froxel",
+        "Temporal Integration",
+        "Volumetric Shadow"
+      ],
       "tags": [
         "Frostbite",
         "Froxel",
@@ -1287,9 +1292,15 @@
         "Scattering",
         "Transmittance",
         "Volumetric Shadow",
-        "Particle Voxelization"
+        "Particle Voxelization",
+        "Volumetric",
+        "ParticipatingMedia",
+        "TemporalIntegration",
+        "VolumetricShadow",
+        "ParticleVoxelization",
+        "SIGGRAPH"
       ],
-      "summary": "Catalog entry: Physically Based and Unified Volumetric Rendering in Frostbite。Tags: Frostbite, Froxel, Volumetric Fog, Temporal, Scattering, Transmittance",
+      "summary": "Catalog entry: Frostbite PB and unified volumetrics。Topics: Volumetric Rendering, Froxel, Temporal Integration, Volumetric Shadow。Tags: Frostbite, Froxel, Volumetric Fog, Temporal, Scattering, Transmittance",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1541,8 +1552,13 @@
       "source_uri": "https://docs.google.com/document/d/1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw/edit?pli=1&tab=t.0",
       "drive_file_id": "1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Dynamic GI",
+        "Surface Cache",
+        "Ray Tracing",
+        "URP"
+      ],
       "tags": [
         "SurfaceCacheGI",
         "DynamicGI",
@@ -1553,7 +1569,7 @@
         "TemporalFiltering",
         "VRAM"
       ],
-      "summary": "Catalog entry: Unity Surface Cache GI - Getting Started。Tags: SurfaceCacheGI, DynamicGI, URP, RayTracing, ComputeShader, BVH",
+      "summary": "Catalog entry: Unity Surface Cache GI - Getting Started。Topics: Dynamic GI, Surface Cache, Ray Tracing, URP。Tags: SurfaceCacheGI, DynamicGI, URP, RayTracing, ComputeShader, BVH",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1783,10 +1799,13 @@
       "source_uri": "https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view",
       "drive_file_id": "1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Autodesk Flow Studio",
+        "DCC"
+      ],
       "tags": [],
-      "summary": "Catalog entry: Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～",
+      "summary": "Catalog entry: Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～。Topics: Autodesk Flow Studio, DCC",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1806,10 +1825,12 @@
       "source_uri": "https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view",
       "drive_file_id": "13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Unity CoreCLR"
+      ],
       "tags": [],
-      "summary": "Catalog entry: 自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行",
+      "summary": "Catalog entry: 自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行。Topics: Unity CoreCLR",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1829,10 +1850,12 @@
       "source_uri": "https://drive.google.com/file/d/1GuaNUJBB893aE_fiUBrm7c2RKJMtdyhJ/view",
       "drive_file_id": "1GuaNUJBB893aE_fiUBrm7c2RKJMtdyhJ",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Procedural Asset"
+      ],
       "tags": [],
-      "summary": "Catalog entry: 使いやすいエフェクト素材の効率的な制作とライブラリ化",
+      "summary": "Catalog entry: 使いやすいエフェクト素材の効率的な制作とライブラリ化。Topics: Procedural Asset",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -1852,10 +1875,13 @@
       "source_uri": "https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view",
       "drive_file_id": "1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Card Logic",
+        "Code Generation"
+      ],
       "tags": [],
-      "summary": "Catalog entry: Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計",
+      "summary": "Catalog entry: Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計。Topics: Card Logic, Code Generation",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1875,10 +1901,13 @@
       "source_uri": "https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view",
       "drive_file_id": "1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Perforce",
+        "AI"
+      ],
       "tags": [],
-      "summary": "Catalog entry: Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―",
+      "summary": "Catalog entry: Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―。Topics: Perforce, AI",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1898,10 +1927,12 @@
       "source_uri": "https://drive.google.com/file/d/16av5icVtUG7XF3-SfM39aFeryfwEh3G9/view",
       "drive_file_id": "16av5icVtUG7XF3-SfM39aFeryfwEh3G9",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Vertex Animation Texture"
+      ],
       "tags": [],
-      "summary": "Catalog entry: グラフィックス基盤によるVAT活用 ─『使える技術』として組織に届ける",
+      "summary": "Catalog entry: グラフィックス基盤によるVAT活用 ─『使える技術』として組織に届ける。Topics: Vertex Animation Texture",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -1921,10 +1952,13 @@
       "source_uri": "https://drive.google.com/file/d/18Fj-tyOjoie39IXprJsSVwW6Ip2aHjPX/view",
       "drive_file_id": "18Fj-tyOjoie39IXprJsSVwW6Ip2aHjPX",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Cinemachine",
+        "360° Live"
+      ],
       "tags": [],
-      "summary": "Catalog entry: Cinemachineを活用した魅力的なカメラワークを実現するための技術",
+      "summary": "Catalog entry: Cinemachineを活用した魅力的なカメラワークを実現するための技術。Topics: Cinemachine, 360° Live",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -1944,10 +1978,12 @@
       "source_uri": "https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view",
       "drive_file_id": "1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Development Agent"
+      ],
       "tags": [],
-      "summary": "Catalog entry: モバイルゲーム開発におけるエージェント技術活用への試行錯誤",
+      "summary": "Catalog entry: モバイルゲーム開発におけるエージェント技術活用への試行錯誤。Topics: Development Agent",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1967,10 +2003,12 @@
       "source_uri": "https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view",
       "drive_file_id": "1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Sound Direction"
+      ],
       "tags": [],
-      "summary": "Catalog entry: ダンジョン飯の音響",
+      "summary": "Catalog entry: ダンジョン飯の音響。Topics: Sound Direction",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1990,10 +2028,12 @@
       "source_uri": "https://drive.google.com/file/d/10IuJqaUNjtcVHONb66e2leHyb3a2UkZv/view",
       "drive_file_id": "10IuJqaUNjtcVHONb66e2leHyb3a2UkZv",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Engineering Organization"
+      ],
       "tags": [],
-      "summary": "Catalog entry: 『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密",
+      "summary": "Catalog entry: 『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密。Topics: Engineering Organization",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2013,10 +2053,12 @@
       "source_uri": "https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit",
       "drive_file_id": "16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "AI Adoption"
+      ],
       "tags": [],
-      "summary": "Catalog entry: なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―",
+      "summary": "Catalog entry: なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―。Topics: AI Adoption",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2036,10 +2078,13 @@
       "source_uri": "https://drive.google.com/file/d/131nCmLyqyOLKTcntqW-hy1ftysMv3MHh/view",
       "drive_file_id": "131nCmLyqyOLKTcntqW-hy1ftysMv3MHh",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "TA Career",
+        "Pipeline"
+      ],
       "tags": [],
-      "summary": "Catalog entry: 学生・若手必見！テクニカルアーティスト大全",
+      "summary": "Catalog entry: 学生・若手必見！テクニカルアーティスト大全。Topics: TA Career, Pipeline",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2059,10 +2104,12 @@
       "source_uri": "https://drive.google.com/file/d/1iFchQtPcphKhr0cjYAWOUCulV_he8ctj/view",
       "drive_file_id": "1iFchQtPcphKhr0cjYAWOUCulV_he8ctj",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Top-down Battle VFX"
+      ],
       "tags": [],
-      "summary": "Catalog entry: 『派手さと遊びやすさ！』～俯瞰型バトルで挑んだVFXアーティストの工夫～",
+      "summary": "Catalog entry: 『派手さと遊びやすさ！』～俯瞰型バトルで挑んだVFXアーティストの工夫～。Topics: Top-down Battle VFX",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -2082,10 +2129,12 @@
       "source_uri": "https://docs.google.com/presentation/d/1OEjiWOW4HaDS2W3V3RpBSV6WVQbrVXeZ/edit",
       "drive_file_id": "1OEjiWOW4HaDS2W3V3RpBSV6WVQbrVXeZ",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Interactive Music"
+      ],
       "tags": [],
-      "summary": "Catalog entry: 縦でも横でもない第3のインタラクティブ音楽―同一MIDIによる調性感情リアルタイム制御―",
+      "summary": "Catalog entry: 縦でも横でもない第3のインタラクティブ音楽―同一MIDIによる調性感情リアルタイム制御―。Topics: Interactive Music",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -2203,12 +2252,18 @@
     },
     {
       "resource_id": "RES-20260726-001",
-      "title": "学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン",
+      "title": "学園アイドルマスターにおけるモバイルの性能を限 界まで引き出すレンダリングパイプライン",
       "source_uri": "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view",
       "drive_file_id": "1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Mobile Tile-Based Deferred",
+        "Hybrid Rendering",
+        "Reflection",
+        "TAA",
+        "FSR"
+      ],
       "tags": [
         "学マス",
         "QualiArts",
@@ -2225,16 +2280,21 @@
         "DownscaleTransparent",
         "TAA",
         "FSR",
-        "DecalLight"
+        "DecalLight",
+        "Unity",
+        "SSR",
+        "CEDEC"
       ],
-      "summary": "Catalog entry: 学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン。Tags: 学マス, QualiArts, CEDEC2024, MobileRendering, TileBasedDeferred, Memoryless",
+      "summary": "Catalog entry: 学園アイドルマスターにおけるモバイルの性能を限 界まで引き出すレンダリングパイプライン。Topics: Mobile Tile-Based Deferred, Hybrid Rendering, Reflection, TAA。Tags: 学マス, QualiArts, CEDEC2024, MobileRendering, TileBasedDeferred, Memoryless",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
       "confidence": "Unverified",
       "freshness": "Unknown",
       "source_note": null,
-      "collection_ids": [],
+      "collection_ids": [
+        "COL-MOBILE-RENDERING"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -2247,8 +2307,13 @@
       "source_uri": "https://docs.google.com/document/d/1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4/edit",
       "drive_file_id": "1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Knowledge Product",
+        "Task Contract",
+        "Execution Profile",
+        "Safe Import"
+      ],
       "tags": [
         "KnowledgeProduct",
         "TaskContract",
@@ -2259,7 +2324,7 @@
         "TAA",
         "ProjectContext"
       ],
-      "summary": "Catalog entry: Unity AI Knowledge Product・Execution Profile・Safe Tool分離 Decision。Tags: KnowledgeProduct, TaskContract, ExecutionProfile, GenericPlanning, PersonalFullControl, TeamSafeImport",
+      "summary": "Catalog entry: Unity AI Knowledge Product・Execution Profile・Safe Tool分離 Decision。Topics: Knowledge Product, Task Contract, Execution Profile, Safe Import。Tags: KnowledgeProduct, TaskContract, ExecutionProfile, GenericPlanning, PersonalFullControl, TeamSafeImport",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Adopted",
@@ -2437,7 +2502,9 @@
       "confidence": "Unverified",
       "freshness": "Unknown",
       "source_note": null,
-      "collection_ids": [],
+      "collection_ids": [
+        "COL-VOXEL-GEOMETRY"
+      ],
       "relation_refs": [
         {
           "resource_id": "RES-20260730-002",
@@ -2591,7 +2658,9 @@
       "confidence": "Unverified",
       "freshness": "Unknown",
       "source_note": null,
-      "collection_ids": [],
+      "collection_ids": [
+        "COL-VOXEL-GEOMETRY"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -2877,20 +2946,27 @@
     },
     {
       "resource_id": "RES-20260808-001",
-      "title": "コードレビュー支援ツール「Lyra」— LLM業務システムの運用設計",
+      "title": "コードレビュー支援ツール開発から学ぶ",
       "source_uri": "https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view",
       "drive_file_id": "1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "LLM Code Review",
+        "Structured Output",
+        "Multi-Agent"
+      ],
       "tags": [
         "LLM",
         "CodeReview",
         "MultiAgent",
         "StructuredOutput",
-        "Operations"
+        "Operations",
+        "GitHub",
+        "CloudWatch",
+        "AIQuality"
       ],
-      "summary": "Catalog entry: コードレビュー支援ツール「Lyra」— LLM業務システムの運用設計。Tags: LLM, CodeReview, MultiAgent, StructuredOutput, Operations",
+      "summary": "Catalog entry: コードレビュー支援ツール開発から学ぶ。Topics: LLM Code Review, Structured Output, Multi-Agent。Tags: LLM, CodeReview, MultiAgent, StructuredOutput, Operations, GitHub",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2910,15 +2986,21 @@
       "source_uri": "https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view",
       "drive_file_id": "1g-VSA86GwGztXt8If9EQqstzJuNpEoia",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Scenario Writing",
+        "Dify",
+        "Prompt Engineering"
+      ],
       "tags": [
         "Dify",
         "ScenarioWriting",
         "PromptEngineering",
-        "HumanInTheLoop"
+        "HumanInTheLoop",
+        "LLM",
+        "StructuredOutput"
       ],
-      "summary": "Catalog entry: ゲームシナリオライターを支援するAIツール開発の実践。Tags: Dify, ScenarioWriting, PromptEngineering, HumanInTheLoop",
+      "summary": "Catalog entry: ゲームシナリオライターを支援するAIツール開発の実践。Topics: Scenario Writing, Dify, Prompt Engineering。Tags: Dify, ScenarioWriting, PromptEngineering, HumanInTheLoop, LLM, StructuredOutput",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2934,19 +3016,26 @@
     },
     {
       "resource_id": "RES-20260808-003",
-      "title": "Shadowverse: Worlds Beyond アーキテクチャ再設計",
+      "title": "Cygames 流 最新スマートフォンゲームの技術設計",
       "source_uri": "https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view",
       "drive_file_id": "1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Unity",
+        "MagicOnion",
+        "Server Architecture"
+      ],
       "tags": [
         "Unity",
         "MagicOnion",
         "Architecture",
-        "Automation"
+        "Automation",
+        "ServerAuthoritative",
+        "Mobile",
+        "ShadowverseWorldsBeyond"
       ],
-      "summary": "Catalog entry: Shadowverse: Worlds Beyond アーキテクチャ再設計。Tags: Unity, MagicOnion, Architecture, Automation",
+      "summary": "Catalog entry: Cygames 流 最新スマートフォンゲームの技術設計。Topics: Unity, MagicOnion, Server Architecture。Tags: Unity, MagicOnion, Architecture, Automation, ServerAuthoritative, Mobile",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2962,19 +3051,24 @@
     },
     {
       "resource_id": "RES-20260808-004",
-      "title": "ウマ娘 映像制作のさらなる高品質化",
+      "title": "ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化へ",
       "source_uri": "https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view",
       "drive_file_id": "17eZIHclD776Re25YT9o7CnpRtSngdgn6",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Video Production",
+        "Compositing Tooling"
+      ],
       "tags": [
         "Unity",
         "VideoProduction",
         "Compositing",
-        "EditorTool"
+        "EditorTool",
+        "UnityRecorder",
+        "AfterEffects"
       ],
-      "summary": "Catalog entry: ウマ娘 映像制作のさらなる高品質化。Tags: Unity, VideoProduction, Compositing, EditorTool",
+      "summary": "Catalog entry: ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化へ。Topics: Video Production, Compositing Tooling。Tags: Unity, VideoProduction, Compositing, EditorTool, UnityRecorder, AfterEffects",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2990,19 +3084,27 @@
     },
     {
       "resource_id": "RES-20260808-005",
-      "title": "グラフィックスエンジニアのためのニューラルシェーディング入門",
+      "title": "グラフィックスエンジニアのための ニューラルシェーディング入門",
       "source_uri": "https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view",
       "drive_file_id": "1mqFbheaRYRkKpu6hkipHc7hffWyH--La",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Neural Shading",
+        "Slang",
+        "Cooperative Vector"
+      ],
       "tags": [
         "NeuralShading",
         "Slang",
         "CooperativeVector",
-        "GPU"
+        "GPU",
+        "SlangPy",
+        "MLP",
+        "NeuralTexture",
+        "NeuralGI"
       ],
-      "summary": "Catalog entry: グラフィックスエンジニアのためのニューラルシェーディング入門。Tags: NeuralShading, Slang, CooperativeVector, GPU",
+      "summary": "Catalog entry: グラフィックスエンジニアのための ニューラルシェーディング入門。Topics: Neural Shading, Slang, Cooperative Vector。Tags: NeuralShading, Slang, CooperativeVector, GPU, SlangPy, MLP",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -3018,19 +3120,26 @@
     },
     {
       "resource_id": "RES-20260808-006",
-      "title": "Shadowverse: Worlds Beyond エフェクト・3D背景のVisual設計",
+      "title": "派手さと見やすさは両立できるエフェクト_3D背景の超進化したビジュアル設計",
       "source_uri": "https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view",
       "drive_file_id": "1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "VFX",
+        "3D Background",
+        "Readability"
+      ],
       "tags": [
         "VFX",
         "3DBackground",
         "Readability",
-        "VisualDesign"
+        "VisualDesign",
+        "ShadowverseWorldsBeyond",
+        "Shader",
+        "PostEffect"
       ],
-      "summary": "Catalog entry: Shadowverse: Worlds Beyond エフェクト・3D背景のVisual設計。Tags: VFX, 3DBackground, Readability, VisualDesign",
+      "summary": "Catalog entry: 派手さと見やすさは両立できるエフェクト_3D背景の超進化したビジュアル設計。Topics: VFX, 3D Background, Readability。Tags: VFX, 3DBackground, Readability, VisualDesign, ShadowverseWorldsBeyond, Shader",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -3046,26 +3155,36 @@
     },
     {
       "resource_id": "RES-20260808-007",
-      "title": "Endless Ragnarokの開発速度と品質を守るCI運用",
+      "title": "Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用",
       "source_uri": "https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view",
       "drive_file_id": "1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "CI",
+        "Datadog",
+        "Static Analysis",
+        "SnapshotQA"
+      ],
       "tags": [
         "CI",
         "Datadog",
         "StaticAnalysis",
-        "SnapshotQA"
+        "SnapshotQA",
+        "CD",
+        "Jenkins",
+        "VisualRegression"
       ],
-      "summary": "Catalog entry: Endless Ragnarokの開発速度と品質を守るCI運用。Tags: CI, Datadog, StaticAnalysis, SnapshotQA",
+      "summary": "Catalog entry: Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用。Topics: CI, Datadog, Static Analysis, SnapshotQA。Tags: CI, Datadog, StaticAnalysis, SnapshotQA, CD, Jenkins",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
       "confidence": "Unverified",
       "freshness": "Unknown",
       "source_note": null,
-      "collection_ids": [],
+      "collection_ids": [
+        "COL-DEVELOPMENT-TOOLS"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": true,
@@ -3074,19 +3193,26 @@
     },
     {
       "resource_id": "RES-20260808-008",
-      "title": "Endless RagnarokのBattle制作事例",
+      "title": "GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例",
       "source_uri": "https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view",
       "drive_file_id": "1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Combat Design",
+        "Companion AI",
+        "Assist Mode"
+      ],
       "tags": [
         "CombatDesign",
         "CompanionAI",
         "AssistMode",
-        "Iteration"
+        "Iteration",
+        "BehaviorTree",
+        "FSM",
+        "Relink"
       ],
-      "summary": "Catalog entry: Endless RagnarokのBattle制作事例。Tags: CombatDesign, CompanionAI, AssistMode, Iteration",
+      "summary": "Catalog entry: GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例。Topics: Combat Design, Companion AI, Assist Mode。Tags: CombatDesign, CompanionAI, AssistMode, Iteration, BehaviorTree, FSM",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -3102,19 +3228,28 @@
     },
     {
       "resource_id": "RES-20260808-009",
-      "title": "Endless Ragnarok — ArtとGame DesignをつなぐVFX設計",
+      "title": "アートとゲームデザインを繋ぐVFX設計",
       "source_uri": "https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view",
       "drive_file_id": "11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "VFX",
+        "Readability",
+        "Information Density"
+      ],
       "tags": [
         "VFX",
         "Readability",
         "InformationDensity",
-        "CombatDesign"
+        "CombatDesign",
+        "InformationDesign",
+        "Anchor",
+        "VisualHierarchy",
+        "Multiplayer",
+        "Relink"
       ],
-      "summary": "Catalog entry: Endless Ragnarok — ArtとGame DesignをつなぐVFX設計。Tags: VFX, Readability, InformationDensity, CombatDesign",
+      "summary": "Catalog entry: アートとゲームデザインを繋ぐVFX設計。Topics: VFX, Readability, Information Density。Tags: VFX, Readability, InformationDensity, CombatDesign, InformationDesign, Anchor",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -3130,16 +3265,18 @@
     },
     {
       "resource_id": "RES-20260812-001",
-      "title": "続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術",
+      "title": "続！ニューラルネットワークを用いた 音声信号によるリップシンク （口パク生成）技術",
       "source_uri": "https://drive.google.com/file/d/1ssd2tIg1parmC8DhOnTqiIuSEKcOE9iX/view",
       "drive_file_id": "1ssd2tIg1parmC8DhOnTqiIuSEKcOE9iX",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術。Tags: CEDEC2026",
+      "summary": "Catalog entry: 続！ニューラルネットワークを用いた 音声信号によるリップシンク （口パク生成）技術。Topics: 続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3155,16 +3292,18 @@
     },
     {
       "resource_id": "RES-20260812-002",
-      "title": "Wwise Acoustics (JPN)",
+      "title": "WwiseとUnrealによる Wwise Acoustics活用法",
       "source_uri": "https://drive.google.com/file/d/1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg/view",
       "drive_file_id": "1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Wwise Acoustics (JPN)"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: Wwise Acoustics (JPN)。Tags: CEDEC2026",
+      "summary": "Catalog entry: WwiseとUnrealによる Wwise Acoustics活用法。Topics: Wwise Acoustics (JPN)。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3180,16 +3319,18 @@
     },
     {
       "resource_id": "RES-20260812-003",
-      "title": "REALITY-asset-flow",
+      "title": "CEDEC2026_REALITY-asset-flow",
       "source_uri": "https://drive.google.com/file/d/1szfKfyl5pDaViOhGHo3HMXSzHMMZCkAc/view",
       "drive_file_id": "1szfKfyl5pDaViOhGHo3HMXSzHMMZCkAc",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "REALITY-asset-flow"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: REALITY-asset-flow。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_REALITY-asset-flow。Topics: REALITY-asset-flow。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3205,16 +3346,18 @@
     },
     {
       "resource_id": "RES-20260812-004",
-      "title": "02 CEDEC 音のXR体験 大規模イマーシブシステム構築紹介",
+      "title": "大阪・関西万博における 大規模イマーシブシステム構築",
       "source_uri": "https://drive.google.com/file/d/1ky7YRXXV0xMdgeAxXSIb1v1k9zJN2JZy/view",
       "drive_file_id": "1ky7YRXXV0xMdgeAxXSIb1v1k9zJN2JZy",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "02 CEDEC 音のXR体験 大規模イマーシブシステム構築紹介"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 02 CEDEC 音のXR体験 大規模イマーシブシステム構築紹介。Tags: CEDEC2026",
+      "summary": "Catalog entry: 大阪・関西万博における 大規模イマーシブシステム構築。Topics: 02 CEDEC 音のXR体験 大規模イマーシブシステム構築紹介。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3230,16 +3373,18 @@
     },
     {
       "resource_id": "RES-20260812-005",
-      "title": "CEDEC Forza Horizon 6 copy",
+      "title": "CEDEC_Forza_Horizon_6_copy",
       "source_uri": "https://drive.google.com/file/d/1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat/view",
       "drive_file_id": "1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "CEDEC Forza Horizon 6 copy"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: CEDEC Forza Horizon 6 copy。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC_Forza_Horizon_6_copy。Topics: CEDEC Forza Horizon 6 copy。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3255,16 +3400,18 @@
     },
     {
       "resource_id": "RES-20260812-006",
-      "title": "01 CEDEC 音のXR体験 概要紹介",
+      "title": "大規模イマーシブオーディオの設計と実装",
       "source_uri": "https://drive.google.com/file/d/1ms7jwDrHNh4pFYrXvE6foZvz665AI8Ci/view",
       "drive_file_id": "1ms7jwDrHNh4pFYrXvE6foZvz665AI8Ci",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "01 CEDEC 音のXR体験 概要紹介"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 01 CEDEC 音のXR体験 概要紹介。Tags: CEDEC2026",
+      "summary": "Catalog entry: 大規模イマーシブオーディオの設計と実装。Topics: 01 CEDEC 音のXR体験 概要紹介。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3284,12 +3431,14 @@
       "source_uri": "https://drive.google.com/file/d/14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw/view",
       "drive_file_id": "14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践。Tags: CEDEC2026",
+      "summary": "Catalog entry: GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践。Topics: GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3305,16 +3454,20 @@
     },
     {
       "resource_id": "RES-20260812-008",
-      "title": "When AAA Fits in Your Hand — Efficient High Quality GI, AO and DOF on Mobile",
+      "title": "When AAA Fits in Your Hand - Efficient High Quality GI, AO and DOF on Mobile - Jose Schneider",
       "source_uri": "https://drive.google.com/file/d/1xCFGRnfIEqsL_QJeAol9NKVo1e0gczU3/view",
       "drive_file_id": "1xCFGRnfIEqsL_QJeAol9NKVo1e0gczU3",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Mobile RTXGI",
+        "GTAO",
+        "Diaphragm DOF optimization"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: When AAA Fits in Your Hand — Efficient High Quality GI, AO and DOF on Mobile。Tags: CEDEC2026",
+      "summary": "Catalog entry: When AAA Fits in Your Hand - Efficient High Quality GI, AO and DOF on Mobile - Jose Schneider。Topics: Mobile RTXGI, GTAO, Diaphragm DOF optimization。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3334,12 +3487,14 @@
       "source_uri": "https://drive.google.com/file/d/1o4ac9OZbTpmKnJG7WHGceGfTX6m3cBst/view",
       "drive_file_id": "1o4ac9OZbTpmKnJG7WHGceGfTX6m3cBst",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Creativity in the age of AI - CEDEC - Fawzi Mesmar"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: Creativity in the age of AI - CEDEC - Fawzi Mesmar。Tags: CEDEC2026",
+      "summary": "Catalog entry: Creativity in the age of AI - CEDEC - Fawzi Mesmar。Topics: Creativity in the age of AI - CEDEC - Fawzi Mesmar。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3355,16 +3510,18 @@
     },
     {
       "resource_id": "RES-20260812-010",
-      "title": "フルスクラッチ3D生成AI 荒木",
+      "title": "CEDEC2026_フルスクラッチ3D生成AI_荒木",
       "source_uri": "https://drive.google.com/file/d/1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR/view",
       "drive_file_id": "1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "フルスクラッチ3D生成AI 荒木"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: フルスクラッチ3D生成AI 荒木。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_フルスクラッチ3D生成AI_荒木。Topics: フルスクラッチ3D生成AI 荒木。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3380,16 +3537,18 @@
     },
     {
       "resource_id": "RES-20260812-011",
-      "title": "NINJA GAIDEN 4 — 120fps達成の道",
+      "title": "120fps達成の道",
       "source_uri": "https://drive.google.com/file/d/1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz/view",
       "drive_file_id": "1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "120 FPS production optimization"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: NINJA GAIDEN 4 — 120fps達成の道。Tags: CEDEC2026",
+      "summary": "Catalog entry: 120fps達成の道。Topics: 120 FPS production optimization。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -3405,16 +3564,18 @@
     },
     {
       "resource_id": "RES-20260812-012",
-      "title": "【提出用】長期運営で肥大化したExcelマスターデータの解消に向けた移行事例",
+      "title": "長期運営で肥大化したExcel マスターデータの解消に向けた移行事例",
       "source_uri": "https://drive.google.com/file/d/1kceQPOtu9T1waylbAmVrKTNwOqwCSfrz/view",
       "drive_file_id": "1kceQPOtu9T1waylbAmVrKTNwOqwCSfrz",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "【提出用】長期運営で肥大化したExcelマスターデータの解消に向けた移行事例"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 【提出用】長期運営で肥大化したExcelマスターデータの解消に向けた移行事例。Tags: CEDEC2026",
+      "summary": "Catalog entry: 長期運営で肥大化したExcel マスターデータの解消に向けた移行事例。Topics: 【提出用】長期運営で肥大化したExcelマスターデータの解消に向けた移行事例。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3430,16 +3591,18 @@
     },
     {
       "resource_id": "RES-20260812-013",
-      "title": "「壊れないテスト」から「10分で作り直せるテスト」へ — LLM×ノーコードの自動テスト手法",
+      "title": "「壊れないテスト」から 「10分で作り直せるテスト」へ",
       "source_uri": "https://drive.google.com/file/d/12bsaVMrX9VUd9WtEKYp93162wCvGP4RT/view",
       "drive_file_id": "12bsaVMrX9VUd9WtEKYp93162wCvGP4RT",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "LLM-assisted no-code E2E testing"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 「壊れないテスト」から「10分で作り直せるテスト」へ — LLM×ノーコードの自動テスト手法。Tags: CEDEC2026",
+      "summary": "Catalog entry: 「壊れないテスト」から 「10分で作り直せるテスト」へ。Topics: LLM-assisted no-code E2E testing。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3459,12 +3622,14 @@
       "source_uri": "https://drive.google.com/file/d/1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU/view",
       "drive_file_id": "1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~。Tags: CEDEC2026",
+      "summary": "Catalog entry: 【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~。Topics: 【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3480,16 +3645,18 @@
     },
     {
       "resource_id": "RES-20260812-015",
-      "title": "REALITY 課題発見から始めるプロダクト密着型TA組織立ち上げ",
+      "title": "CEDEC2026_REALITY_課題発見から始めるプロダクト密着型TA組織立ち上げ",
       "source_uri": "https://drive.google.com/file/d/1b9ZSX_zE9aUgLvmZwEZll3i5TA-OND46/view",
       "drive_file_id": "1b9ZSX_zE9aUgLvmZwEZll3i5TA-OND46",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "REALITY 課題発見から始めるプロダクト密着型TA組織立ち上げ"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: REALITY 課題発見から始めるプロダクト密着型TA組織立ち上げ。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_REALITY_課題発見から始めるプロダクト密着型TA組織立ち上げ。Topics: REALITY 課題発見から始めるプロダクト密着型TA組織立ち上げ。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3509,12 +3676,14 @@
       "source_uri": "https://drive.google.com/file/d/10zFNOHQodVxP2TelEIiGj-JzTC9ugEy1/view",
       "drive_file_id": "10zFNOHQodVxP2TelEIiGj-JzTC9ugEy1",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "AI画像認識を活用した ゲーム内決済処理検証の自動化"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: AI画像認識を活用した ゲーム内決済処理検証の自動化。Tags: CEDEC2026",
+      "summary": "Catalog entry: AI画像認識を活用した ゲーム内決済処理検証の自動化。Topics: AI画像認識を活用した ゲーム内決済処理検証の自動化。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3530,16 +3699,18 @@
     },
     {
       "resource_id": "RES-20260812-017",
-      "title": "スクリプト不要、仕込みも最小限。動画と生成AIで挑むゲームQAの現在地",
+      "title": "スクリプト不要、仕込みも最小限。 動画と生成AIで挑む ゲームQAの現在地",
       "source_uri": "https://drive.google.com/file/d/1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd/view",
       "drive_file_id": "1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "スクリプト不要、仕込みも最小限。動画と生成AIで挑むゲームQAの現在地"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: スクリプト不要、仕込みも最小限。動画と生成AIで挑むゲームQAの現在地。Tags: CEDEC2026",
+      "summary": "Catalog entry: スクリプト不要、仕込みも最小限。 動画と生成AIで挑む ゲームQAの現在地。Topics: スクリプト不要、仕込みも最小限。動画と生成AIで挑むゲームQAの現在地。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3555,16 +3726,20 @@
     },
     {
       "resource_id": "RES-20260812-018",
-      "title": "ラクしたいので作ってみた — サウンド内製波形ファイル管理ツール育成日記",
+      "title": "ラクしたいので作ってみた",
       "source_uri": "https://drive.google.com/file/d/19JfTQGZd3vbohqRKnwKv5LNn9BtyAKfJ/view",
       "drive_file_id": "19JfTQGZd3vbohqRKnwKv5LNn9BtyAKfJ",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Wwise",
+        "WAAPI",
+        "Python audio tooling"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: ラクしたいので作ってみた — サウンド内製波形ファイル管理ツール育成日記。Tags: CEDEC2026",
+      "summary": "Catalog entry: ラクしたいので作ってみた。Topics: Wwise, WAAPI, Python audio tooling。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3580,16 +3755,19 @@
     },
     {
       "resource_id": "RES-20260812-019",
-      "title": "球面調和関数の新展開 — 回転・積分・勾配計算の最新技術",
+      "title": "球面調和関数の新展開 -回転・積分・勾配計算の最新技術-",
       "source_uri": "https://drive.google.com/file/d/1l8I9r1qvAKohf0R18p6EVnlPKho0QRuy/view",
       "drive_file_id": "1l8I9r1qvAKohf0R18p6EVnlPKho0QRuy",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Spherical Harmonics",
+        "Zonal Harmonics"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 球面調和関数の新展開 — 回転・積分・勾配計算の最新技術。Tags: CEDEC2026",
+      "summary": "Catalog entry: 球面調和関数の新展開 -回転・積分・勾配計算の最新技術-。Topics: Spherical Harmonics, Zonal Harmonics。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3605,16 +3783,19 @@
     },
     {
       "resource_id": "RES-20260812-020",
-      "title": "「作ること」と「価値を生むこと」はなぜズレるのか — アウトプットと価値の断絶を乗り越える",
+      "title": "「作ること」と 「価値を生むこと」は なぜズレるのか",
       "source_uri": "https://drive.google.com/file/d/187oCS2D4G1QCmurWFwAgJCSb010ZzKRw/view",
       "drive_file_id": "187oCS2D4G1QCmurWFwAgJCSb010ZzKRw",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Product value",
+        "outcome vs output"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 「作ること」と「価値を生むこと」はなぜズレるのか — アウトプットと価値の断絶を乗り越える。Tags: CEDEC2026",
+      "summary": "Catalog entry: 「作ること」と 「価値を生むこと」は なぜズレるのか。Topics: Product value, outcome vs output。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3630,16 +3811,18 @@
     },
     {
       "resource_id": "RES-20260812-021",
-      "title": "Developing with Unity AI — Practical Use Cases",
+      "title": "slides-export",
       "source_uri": "https://drive.google.com/file/d/1bIeCjU0r52I7iOKz4Gml2vLNQD-5OEqz/view",
       "drive_file_id": "1bIeCjU0r52I7iOKz4Gml2vLNQD-5OEqz",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Unity AI practical use cases"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: Developing with Unity AI — Practical Use Cases。Tags: CEDEC2026",
+      "summary": "Catalog entry: slides-export。Topics: Unity AI practical use cases。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3655,16 +3838,18 @@
     },
     {
       "resource_id": "RES-20260812-022",
-      "title": "Unity 3D&2Dグラフィックス最新情報",
+      "title": "Unity 3D&2D グラフィックス 最新情報",
       "source_uri": "https://drive.google.com/file/d/1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d/view",
       "drive_file_id": "1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Unity 3D&2Dグラフィックス最新情報"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: Unity 3D&2Dグラフィックス最新情報。Tags: CEDEC2026",
+      "summary": "Catalog entry: Unity 3D&2D グラフィックス 最新情報。Topics: Unity 3D&2Dグラフィックス最新情報。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3680,16 +3865,19 @@
     },
     {
       "resource_id": "RES-20260812-023",
-      "title": "ゲームオーディオ実装の現在と未来 — サウンドミドルウェアは何を支え、どこへ向かうのか",
+      "title": "ゲームオーディオ実装の現在と未来は？ サウンドミドルウェアは何を支え、 どこへ向かうのか",
       "source_uri": "https://drive.google.com/file/d/1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO/view",
       "drive_file_id": "1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Game audio",
+        "engine vs middleware"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: ゲームオーディオ実装の現在と未来 — サウンドミドルウェアは何を支え、どこへ向かうのか。Tags: CEDEC2026",
+      "summary": "Catalog entry: ゲームオーディオ実装の現在と未来は？ サウンドミドルウェアは何を支え、 どこへ向かうのか。Topics: Game audio, engine vs middleware。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3705,16 +3893,18 @@
     },
     {
       "resource_id": "RES-20260812-024",
-      "title": "「SOL-AVES」とゲームで実践した描画最適化事例 20260723",
+      "title": "「SOL-AVES」とゲームで実践した 描画最適化事例",
       "source_uri": "https://drive.google.com/file/d/12DkBA-ojCvgQN-abfTVYtqDz-cMw3fWm/view",
       "drive_file_id": "12DkBA-ojCvgQN-abfTVYtqDz-cMw3fWm",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "「SOL-AVES」とゲームで実践した描画最適化事例 20260723"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 「SOL-AVES」とゲームで実践した描画最適化事例 20260723。Tags: CEDEC2026",
+      "summary": "Catalog entry: 「SOL-AVES」とゲームで実践した 描画最適化事例。Topics: 「SOL-AVES」とゲームで実践した描画最適化事例 20260723。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3730,16 +3920,19 @@
     },
     {
       "resource_id": "RES-20260812-025",
-      "title": "CODE VEIN II — バイクのリアルな物理表現と手触り設計",
+      "title": "CEDEC2026_Mori_Bike_提出用_前半",
       "source_uri": "https://drive.google.com/file/d/1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK/view",
       "drive_file_id": "1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "UE5 Chaos Vehicle",
+        "motorcycle physics"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: CODE VEIN II — バイクのリアルな物理表現と手触り設計。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_Mori_Bike_提出用_前半。Topics: UE5 Chaos Vehicle, motorcycle physics。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3755,16 +3948,18 @@
     },
     {
       "resource_id": "RES-20260812-026",
-      "title": "CODE VEIN II — テーブル＋モジュール＋ランチャー方式のバレットシステム",
+      "title": "CEDEC2026_Mori_Bullet_提出用_後半",
       "source_uri": "https://drive.google.com/file/d/1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D/view",
       "drive_file_id": "1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Data-driven bullet system"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: CODE VEIN II — テーブル＋モジュール＋ランチャー方式のバレットシステム。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_Mori_Bullet_提出用_後半。Topics: Data-driven bullet system。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3780,16 +3975,18 @@
     },
     {
       "resource_id": "RES-20260812-027",
-      "title": "LIVING with LIVLIES を支える技術 アップロード用",
+      "title": "『LIVING with LIVLIES』運用を支える技術",
       "source_uri": "https://drive.google.com/file/d/1Y-R-DwBYPMKwS9C820yJ70hj8_VaX6N0/view",
       "drive_file_id": "1Y-R-DwBYPMKwS9C820yJ70hj8_VaX6N0",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "LIVING with LIVLIES を支える技術 アップロード用"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: LIVING with LIVLIES を支える技術 アップロード用。Tags: CEDEC2026",
+      "summary": "Catalog entry: 『LIVING with LIVLIES』運用を支える技術。Topics: LIVING with LIVLIES を支える技術 アップロード用。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3805,16 +4002,18 @@
     },
     {
       "resource_id": "RES-20260812-028",
-      "title": "【坂見耕輔】Pokémon TCG Pocketのバトルを支える強化学習AI技術 - Google スライド",
+      "title": "Pokémon TCG Pocketのバトルを⽀える 強化学習AI技術",
       "source_uri": "https://drive.google.com/file/d/1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV/view",
       "drive_file_id": "1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "【坂見耕輔】Pokémon TCG Pocketのバトルを支える強化学習AI技術 - Google スライド"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 【坂見耕輔】Pokémon TCG Pocketのバトルを支える強化学習AI技術 - Google スライド。Tags: CEDEC2026",
+      "summary": "Catalog entry: Pokémon TCG Pocketのバトルを⽀える 強化学習AI技術。Topics: 【坂見耕輔】Pokémon TCG Pocketのバトルを支える強化学習AI技術 - Google スライド。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3830,16 +4029,18 @@
     },
     {
       "resource_id": "RES-20260812-029",
-      "title": "UIの実装に強くなる！ゲームでUIを動かすための知識と考え方",
+      "title": "UIの実装に強くなる！",
       "source_uri": "https://drive.google.com/file/d/1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5/view",
       "drive_file_id": "1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Game UI implementation literacy"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: UIの実装に強くなる！ゲームでUIを動かすための知識と考え方。Tags: CEDEC2026",
+      "summary": "Catalog entry: UIの実装に強くなる！。Topics: Game UI implementation literacy。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3855,16 +4056,18 @@
     },
     {
       "resource_id": "RES-20260812-030",
-      "title": "AIネイティブゲームの面白さはどこで決まるのか",
+      "title": "AIネイティブゲームの面白さは どこで決まるのか",
       "source_uri": "https://drive.google.com/file/d/1gTU7-a3An9wlC3AVzKAhA3RrM9PVfsgn/view",
       "drive_file_id": "1gTU7-a3An9wlC3AVzKAhA3RrM9PVfsgn",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "AIネイティブゲームの面白さはどこで決まるのか"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: AIネイティブゲームの面白さはどこで決まるのか。Tags: CEDEC2026",
+      "summary": "Catalog entry: AIネイティブゲームの面白さは どこで決まるのか。Topics: AIネイティブゲームの面白さはどこで決まるのか。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3880,16 +4083,18 @@
     },
     {
       "resource_id": "RES-20260812-031",
-      "title": "HEXADRIVE Ritaro WarterColorToon",
+      "title": "CEDEC2026_HEXADRIVE_Ritaro_WarterColorToon",
       "source_uri": "https://drive.google.com/file/d/1gFN8l2A4BNnbgUU3oKv_oZxaQUMDFXLo/view",
       "drive_file_id": "1gFN8l2A4BNnbgUU3oKv_oZxaQUMDFXLo",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "HEXADRIVE Ritaro WarterColorToon"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: HEXADRIVE Ritaro WarterColorToon。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_HEXADRIVE_Ritaro_WarterColorToon。Topics: HEXADRIVE Ritaro WarterColorToon。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3905,16 +4110,18 @@
     },
     {
       "resource_id": "RES-20260812-032",
-      "title": "ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版",
+      "title": "CEDEC2026_ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版",
       "source_uri": "https://drive.google.com/file/d/14H8ECh-O866I5cARXLfWZfikDimyAS1F/view",
       "drive_file_id": "14H8ECh-O866I5cARXLfWZfikDimyAS1F",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版。Topics: ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3930,16 +4137,18 @@
     },
     {
       "resource_id": "RES-20260812-033",
-      "title": "大量のデータから「いい感じに」抽選する時系列バケット式抽選法",
+      "title": "大量のデータから「いい感じに」抽選する時 系列バケット式抽選法",
       "source_uri": "https://drive.google.com/file/d/16YCdrP1NAUyg_EWqol3deC41VaHkhsop/view",
       "drive_file_id": "16YCdrP1NAUyg_EWqol3deC41VaHkhsop",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "大量のデータから「いい感じに」抽選する時系列バケット式抽選法"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 大量のデータから「いい感じに」抽選する時系列バケット式抽選法。Tags: CEDEC2026",
+      "summary": "Catalog entry: 大量のデータから「いい感じに」抽選する時 系列バケット式抽選法。Topics: 大量のデータから「いい感じに」抽選する時系列バケット式抽選法。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3955,16 +4164,20 @@
     },
     {
       "resource_id": "RES-20260812-034",
-      "title": "内製ゲームエンジンのスマートフォンデバイスへの対応 — ハイエンド向けレンダリングをモバイルで実現する技術",
+      "title": "CEDEC2026_game_engine",
       "source_uri": "https://drive.google.com/file/d/1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV/view",
       "drive_file_id": "1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "C++ engine porting",
+        "iOS",
+        "Metal"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 内製ゲームエンジンのスマートフォンデバイスへの対応 — ハイエンド向けレンダリングをモバイルで実現する技術。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_game_engine。Topics: C++ engine porting, iOS, Metal。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -3984,12 +4197,14 @@
       "source_uri": "https://drive.google.com/file/d/1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ/view",
       "drive_file_id": "1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合。Tags: CEDEC2026",
+      "summary": "Catalog entry: 『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合。Topics: 『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4005,16 +4220,20 @@
     },
     {
       "resource_id": "RES-20260812-036",
-      "title": "TB級アセット時代の開発基盤再構成 — COW・CAS・コンテナ技術で実現するAIワークフロー",
+      "title": "TB級アセット時代の開発基盤再構成: COWファイルシステム・コンテンツアドレス型差分配布・コンテナ技術 で実現するAIワークフロー",
       "source_uri": "https://drive.google.com/file/d/1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ/view",
       "drive_file_id": "1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "VHDX",
+        "COW",
+        "CAS workspace distribution"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: TB級アセット時代の開発基盤再構成 — COW・CAS・コンテナ技術で実現するAIワークフロー。Tags: CEDEC2026",
+      "summary": "Catalog entry: TB級アセット時代の開発基盤再構成: COWファイルシステム・コンテンツアドレス型差分配布・コンテナ技術 で実現するAIワークフロー。Topics: VHDX, COW, CAS workspace distribution。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4030,16 +4249,20 @@
     },
     {
       "resource_id": "RES-20260812-037",
-      "title": "『モンスターストライク』の運営に伴走する — データ民主化への3つのアプローチ",
+      "title": "『モンスターストライク』 の運営に伴走する！",
       "source_uri": "https://drive.google.com/file/d/144DJBRmrXRklb0etsYoKPKljSyN6BPPo/view",
       "drive_file_id": "144DJBRmrXRklb0etsYoKPKljSyN6BPPo",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Data democratization",
+        "BI",
+        "AI bot"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 『モンスターストライク』の運営に伴走する — データ民主化への3つのアプローチ。Tags: CEDEC2026",
+      "summary": "Catalog entry: 『モンスターストライク』 の運営に伴走する！。Topics: Data democratization, BI, AI bot。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4055,16 +4278,18 @@
     },
     {
       "resource_id": "RES-20260812-038",
-      "title": "【EIZO】モニター色管理による制作環境の効率化 ColorEdge初のOLEDモデル登場！ CEDEC2026",
+      "title": "モニター色管理による制作環境の効率化/ ColorEdge初のOLEDモデル登場！",
       "source_uri": "https://drive.google.com/file/d/1ivLkFzmx9FJ4RJdUDnuVOwy5F6f-HLKD/view",
       "drive_file_id": "1ivLkFzmx9FJ4RJdUDnuVOwy5F6f-HLKD",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "【EIZO】モニター色管理による制作環境の効率化 ColorEdge初のOLEDモデル登場！ CEDEC2026"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 【EIZO】モニター色管理による制作環境の効率化 ColorEdge初のOLEDモデル登場！ CEDEC2026。Tags: CEDEC2026",
+      "summary": "Catalog entry: モニター色管理による制作環境の効率化/ ColorEdge初のOLEDモデル登場！。Topics: 【EIZO】モニター色管理による制作環境の効率化 ColorEdge初のOLEDモデル登場！ CEDEC2026。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4080,16 +4305,18 @@
     },
     {
       "resource_id": "RES-20260812-039",
-      "title": "『プラグマタ』における髪・表情表現の開発事例",
+      "title": "PRAGMATA Making Diana",
       "source_uri": "https://drive.google.com/file/d/1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo/view",
       "drive_file_id": "1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "『プラグマタ』における髪・表情表現の開発事例"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 『プラグマタ』における髪・表情表現の開発事例。Tags: CEDEC2026",
+      "summary": "Catalog entry: PRAGMATA Making Diana。Topics: 『プラグマタ』における髪・表情表現の開発事例。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4105,16 +4332,18 @@
     },
     {
       "resource_id": "RES-20260812-040",
-      "title": "脱Jenkins、 インターン生が挑んだCIツールGitHub Actions移行",
+      "title": "脱Jenkins、 インターン生が挑んだCIツール GitHub Actions移行",
       "source_uri": "https://drive.google.com/file/d/1awwUC_Nd2jP9ZgDmoFcJ1_7uWIHmxz7k/view",
       "drive_file_id": "1awwUC_Nd2jP9ZgDmoFcJ1_7uWIHmxz7k",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "脱Jenkins、 インターン生が挑んだCIツールGitHub Actions移行"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 脱Jenkins、 インターン生が挑んだCIツールGitHub Actions移行。Tags: CEDEC2026",
+      "summary": "Catalog entry: 脱Jenkins、 インターン生が挑んだCIツール GitHub Actions移行。Topics: 脱Jenkins、 インターン生が挑んだCIツールGitHub Actions移行。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4130,16 +4359,18 @@
     },
     {
       "resource_id": "RES-20260812-041",
-      "title": "BuildSystemInTheAutonomousAgentEra",
+      "title": "Build System in the Autonomous Agents Era",
       "source_uri": "https://drive.google.com/file/d/1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc/view",
       "drive_file_id": "1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "BuildSystemInTheAutonomousAgentEra"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: BuildSystemInTheAutonomousAgentEra。Tags: CEDEC2026",
+      "summary": "Catalog entry: Build System in the Autonomous Agents Era。Topics: BuildSystemInTheAutonomousAgentEra。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4155,16 +4386,18 @@
     },
     {
       "resource_id": "RES-20260812-042",
-      "title": "Expanding to Diverse Battlefields-Marvel Rivals Architecture Built to Support Mass Monster Assault",
+      "title": "多様な戦場へ拡張する ⼤量モンスター戦を⽀える Marvel Rivals のアーキテクチャ",
       "source_uri": "https://drive.google.com/file/d/1i1FK7Ig1EzsaNEIl1vlLyiTF-k33dC_t/view",
       "drive_file_id": "1i1FK7Ig1EzsaNEIl1vlLyiTF-k33dC_t",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Expanding to Diverse Battlefields-Marvel Rivals Architecture Built to Support Mass Monster Assault"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: Expanding to Diverse Battlefields-Marvel Rivals Architecture Built to Support Mass Monster Assault。Tags: CEDEC2026",
+      "summary": "Catalog entry: 多様な戦場へ拡張する ⼤量モンスター戦を⽀える Marvel Rivals のアーキテクチャ。Topics: Expanding to Diverse Battlefields-Marvel Rivals Architecture Built to Support Mass Monster Assault。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4180,16 +4413,18 @@
     },
     {
       "resource_id": "RES-20260812-043",
-      "title": "『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！",
+      "title": "CEDEC2026_『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！",
       "source_uri": "https://drive.google.com/file/d/1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8/view",
       "drive_file_id": "1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！。Topics: 『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4205,16 +4440,21 @@
     },
     {
       "resource_id": "RES-20260812-044",
-      "title": "AI Agent導入のラストマイル — Agentはなぜ本番で止まるのか",
+      "title": "AI Agent導⼊のラストマイル",
       "source_uri": "https://drive.google.com/file/d/1uIWchYADc5p09gCRYiGKgcMyV64T3_it/view",
       "drive_file_id": "1uIWchYADc5p09gCRYiGKgcMyV64T3_it",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Enterprise AI agents",
+        "Knowledge",
+        "Skill",
+        "Data"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: AI Agent導入のラストマイル — Agentはなぜ本番で止まるのか。Tags: CEDEC2026",
+      "summary": "Catalog entry: AI Agent導⼊のラストマイル。Topics: Enterprise AI agents, Knowledge, Skill, Data。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4230,16 +4470,18 @@
     },
     {
       "resource_id": "RES-20260812-045",
-      "title": "【当日用】260723 CEDEC2026 レベル職人に依存しない！ ギミックを活かしたパズルゲームのレベル自動生成",
+      "title": "レベル職人に依存しない！ ギミックを活かした パズルゲームのレベル自動生成",
       "source_uri": "https://drive.google.com/file/d/1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK/view",
       "drive_file_id": "1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "【当日用】260723 CEDEC2026 レベル職人に依存しない！ ギミックを活かしたパズルゲームのレベル自動生成"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 【当日用】260723 CEDEC2026 レベル職人に依存しない！ ギミックを活かしたパズルゲームのレベル自動生成。Tags: CEDEC2026",
+      "summary": "Catalog entry: レベル職人に依存しない！ ギミックを活かした パズルゲームのレベル自動生成。Topics: 【当日用】260723 CEDEC2026 レベル職人に依存しない！ ギミックを活かしたパズルゲームのレベル自動生成。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4255,16 +4497,18 @@
     },
     {
       "resource_id": "RES-20260812-046",
-      "title": "20年続く社内勉強会 ALMの運用哲学",
+      "title": "20年続く社内勉強会 ALM (All Layer Meeting) の運用哲学",
       "source_uri": "https://drive.google.com/file/d/17-yrGrVPJOjvxko_4l1rP3qxOM5KLPRg/view",
       "drive_file_id": "17-yrGrVPJOjvxko_4l1rP3qxOM5KLPRg",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "20年続く社内勉強会 ALMの運用哲学"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 20年続く社内勉強会 ALMの運用哲学。Tags: CEDEC2026",
+      "summary": "Catalog entry: 20年続く社内勉強会 ALM (All Layer Meeting) の運用哲学。Topics: 20年続く社内勉強会 ALMの運用哲学。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4280,16 +4524,18 @@
     },
     {
       "resource_id": "RES-20260812-047",
-      "title": "ミアレシティがメガシンカ⁉ 『Pokémon LEGENDS Z-A』の描画技術",
+      "title": "ミアレシティがメガシンカ!? 『Pokémon LEGENDS Z-A』の描画技術",
       "source_uri": "https://drive.google.com/file/d/1orsyVBEVxIxgSGwnscSMjXTFNjakatNO/view",
       "drive_file_id": "1orsyVBEVxIxgSGwnscSMjXTFNjakatNO",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "ミアレシティがメガシンカ⁉ 『Pokémon LEGENDS Z-A』の描画技術"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: ミアレシティがメガシンカ⁉ 『Pokémon LEGENDS Z-A』の描画技術。Tags: CEDEC2026",
+      "summary": "Catalog entry: ミアレシティがメガシンカ!? 『Pokémon LEGENDS Z-A』の描画技術。Topics: ミアレシティがメガシンカ⁉ 『Pokémon LEGENDS Z-A』の描画技術。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4305,16 +4551,18 @@
     },
     {
       "resource_id": "RES-20260812-048",
-      "title": "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ CEDiL用",
+      "title": "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ_CEDiL用",
       "source_uri": "https://drive.google.com/file/d/1CwsHvlKO86aDHQh2QqZEGIf1jdH3uyt6/view",
       "drive_file_id": "1CwsHvlKO86aDHQh2QqZEGIf1jdH3uyt6",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ CEDiL用"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ CEDiL用。Tags: CEDEC2026",
+      "summary": "Catalog entry: 「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ_CEDiL用。Topics: 「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ CEDiL用。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4330,16 +4578,19 @@
     },
     {
       "resource_id": "RES-20260812-049",
-      "title": "高品質な表現をもっと現実的に — Enlighten & Bone Dynamics 最新技術と導入事例",
+      "title": "高品質な表現を、もっと現実的に。 ライティングと揺れもの表現を進化させる Enlighten & Bone Dynamics の最新技術と導入事例",
       "source_uri": "https://drive.google.com/file/d/1ydyK0Uy7ZLLm8be6638JbIflCoeUZt-6/view",
       "drive_file_id": "1ydyK0Uy7ZLLm8be6638JbIflCoeUZt-6",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Enlighten GI",
+        "Bone Dynamics"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 高品質な表現をもっと現実的に — Enlighten & Bone Dynamics 最新技術と導入事例。Tags: CEDEC2026",
+      "summary": "Catalog entry: 高品質な表現を、もっと現実的に。 ライティングと揺れもの表現を進化させる Enlighten & Bone Dynamics の最新技術と導入事例。Topics: Enlighten GI, Bone Dynamics。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4355,16 +4606,19 @@
     },
     {
       "resource_id": "RES-20260812-050",
-      "title": "GS2-Studio — 運営型ゲームの開発を再構成するモデル・コード・UI生成",
+      "title": "GS2-Studio の紹介",
       "source_uri": "https://drive.google.com/file/d/1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr/view",
       "drive_file_id": "1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Backend orchestration",
+        "Unity code generation"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: GS2-Studio — 運営型ゲームの開発を再構成するモデル・コード・UI生成。Tags: CEDEC2026",
+      "summary": "Catalog entry: GS2-Studio の紹介。Topics: Backend orchestration, Unity code generation。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4380,16 +4634,20 @@
     },
     {
       "resource_id": "RES-20260812-051",
-      "title": "「カミとミコ」開発におけるCMSとFigma活用 — エンジニアなしでゲーム内容を更新する",
+      "title": "世界創造謎解きアドベンチャーゲーム 「カミとミコ」開発における CMSとFigma活用",
       "source_uri": "https://drive.google.com/file/d/1dsJvLZ2s9nNg5tkC6XUqxcG_6_Nerxju/view",
       "drive_file_id": "1dsJvLZ2s9nNg5tkC6XUqxcG_6_Nerxju",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "Headless CMS",
+        "Figma",
+        "React workflow"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 「カミとミコ」開発におけるCMSとFigma活用 — エンジニアなしでゲーム内容を更新する。Tags: CEDEC2026",
+      "summary": "Catalog entry: 世界創造謎解きアドベンチャーゲーム 「カミとミコ」開発における CMSとFigma活用。Topics: Headless CMS, Figma, React workflow。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4409,12 +4667,14 @@
       "source_uri": "https://drive.google.com/file/d/16wnioqm_60l4h2QwXe0luS11tapMct_p/view",
       "drive_file_id": "16wnioqm_60l4h2QwXe0luS11tapMct_p",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "『モンスターハンターストーリーズ3』LLM×VLMで拡張する自動プレイエージェントの構築と運用"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 『モンスターハンターストーリーズ3』LLM×VLMで拡張する自動プレイエージェントの構築と運用。Tags: CEDEC2026",
+      "summary": "Catalog entry: 『モンスターハンターストーリーズ3』LLM×VLMで拡張する自動プレイエージェントの構築と運用。Topics: 『モンスターハンターストーリーズ3』LLM×VLMで拡張する自動プレイエージェントの構築と運用。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4430,16 +4690,18 @@
     },
     {
       "resource_id": "RES-20260812-053",
-      "title": "100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて",
+      "title": "CEDEC2026_100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて",
       "source_uri": "https://drive.google.com/file/d/12XC7oTvPkVmWpykGZI_Hn-EZZFvcOIBf/view",
       "drive_file_id": "12XC7oTvPkVmWpykGZI_Hn-EZZFvcOIBf",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて。Tags: CEDEC2026",
+      "summary": "Catalog entry: CEDEC2026_100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて。Topics: 100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4459,12 +4721,14 @@
       "source_uri": "https://drive.google.com/file/d/1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w/view",
       "drive_file_id": "1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w",
       "publisher": null,
-      "kind": "drive",
-      "topics": [],
+      "kind": "document",
+      "topics": [
+        "『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～"
+      ],
       "tags": [
         "CEDEC2026"
       ],
-      "summary": "Catalog entry: 『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～。Tags: CEDEC2026",
+      "summary": "Catalog entry: 『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～。Topics: 『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～。Tags: CEDEC2026",
       "key_facts": [],
       "review_state": "NeedsReview",
       "use_state": "Reference",
@@ -4476,6 +4740,315 @@
       "eligibility": {
         "default": false,
         "investigation": false
+      }
+    },
+    {
+      "resource_id": "RES-20260815-003",
+      "title": "Ray tracing the world of Assassin's Creed Shadows",
+      "source_uri": "https://drive.google.com/file/d/1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL/view",
+      "drive_file_id": "1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "RayTracing",
+        "RTGI",
+        "GPUDriven",
+        "SceneDescription",
+        "PlatformScalability",
+        "Ubisoft"
+      ],
+      "summary": "Catalog entry: Ray tracing the world of Assassin's Creed Shadows。Tags: RayTracing, RTGI, GPUDriven, SceneDescription, PlatformScalability, Ubisoft",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-004",
+      "title": "Advances_2024_Caldera_Atvi_new_template",
+      "source_uri": "https://drive.google.com/file/d/1jiChGgro-bgeh398mF5V-vRUIheKanZP/view",
+      "drive_file_id": "1jiChGgro-bgeh398mF5V-vRUIheKanZP",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "OpenUSD",
+        "Dataset",
+        "Warzone",
+        "SceneGraph",
+        "AssetPipeline",
+        "PlayerData",
+        "Validation"
+      ],
+      "summary": "Catalog entry: Advances_2024_Caldera_Atvi_new_template。Tags: OpenUSD, Dataset, Warzone, SceneGraph, AssetPipeline, PlayerData",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-005",
+      "title": "Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07",
+      "source_uri": "https://drive.google.com/file/d/1nMUHUxJDiHzFET5cQwUanW4652DuL9zU/view",
+      "drive_file_id": "1nMUHUxJDiHzFET5cQwUanW4652DuL9zU",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "MachineLearning",
+        "NeuralLighting",
+        "LightGrid",
+        "PrecomputedLighting",
+        "ProbeWeighting"
+      ],
+      "summary": "Catalog entry: Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07。Tags: MachineLearning, NeuralLighting, LightGrid, PrecomputedLighting, ProbeWeighting",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-006",
+      "title": "Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024",
+      "source_uri": "https://drive.google.com/file/d/1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37/view",
+      "drive_file_id": "1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "VisibilityBuffer",
+        "VRS",
+        "WaveIntrinsics",
+        "QuadUtilization",
+        "GPUOptimization",
+        "AlanWake2"
+      ],
+      "summary": "Catalog entry: Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024。Tags: VisibilityBuffer, VRS, WaveIntrinsics, QuadUtilization, GPUOptimization, AlanWake2",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-007",
+      "title": "AlexanderMueller_Smolder_Siggraph26",
+      "source_uri": "https://drive.google.com/file/d/14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe/view",
+      "drive_file_id": "14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "Volumetric",
+        "Smolder",
+        "Raymarching",
+        "MBOIT",
+        "OpenVDB",
+        "GPUCompute",
+        "WaveIntrinsics",
+        "AdaptiveSampling",
+        "007FirstLight"
+      ],
+      "summary": "Catalog entry: AlexanderMueller_Smolder_Siggraph26。Tags: Volumetric, Smolder, Raymarching, MBOIT, OpenVDB, GPUCompute",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-008",
+      "title": "Apers_Advances-s2024_Shipping-Dynamic-GI",
+      "source_uri": "https://drive.google.com/file/d/1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk/view",
+      "drive_file_id": "1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "GI",
+        "Surfels",
+        "GIBS",
+        "Frostbite",
+        "DynamicGI",
+        "Production"
+      ],
+      "summary": "Catalog entry: Apers_Advances-s2024_Shipping-Dynamic-GI。Tags: GI, Surfels, GIBS, Frostbite, DynamicGI, Production",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-010",
+      "title": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024",
+      "source_uri": "https://drive.google.com/file/d/1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm/view",
+      "drive_file_id": "1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "ShaderAuthoring",
+        "Serac",
+        "HLSL",
+        "Frostbite",
+        "ComponentReplacement",
+        "CodeGeneration",
+        "NodeGraph",
+        "DXC"
+      ],
+      "summary": "Catalog entry: Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024。Tags: ShaderAuthoring, Serac, HLSL, Frostbite, ComponentReplacement, CodeGeneration",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-012",
+      "title": "Frostbite PB and unified volumetrics",
+      "source_uri": "https://drive.google.com/file/d/1OkbS7E0wkly1drrra9afwBK1Zco8bT_k/view",
+      "drive_file_id": "1OkbS7E0wkly1drrra9afwBK1Zco8bT_k",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "Volumetric",
+        "Froxel",
+        "VBuffer",
+        "ParticipatingMedia",
+        "TemporalIntegration",
+        "VolumetricShadow",
+        "Performance",
+        "Frostbite"
+      ],
+      "summary": "Catalog entry: Frostbite PB and unified volumetrics。Tags: Volumetric, Froxel, VBuffer, ParticipatingMedia, TemporalIntegration, VolumetricShadow",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-013",
+      "title": "ORCA Siggraph r3.4_ Advances",
+      "source_uri": "https://drive.google.com/file/d/1olyBBMv7ioCNT0VayTXI48rbunSXM1jx/view",
+      "drive_file_id": "1olyBBMv7ioCNT0VayTXI48rbunSXM1jx",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "PathTracing",
+        "ORCA",
+        "RadianceCache",
+        "GPUHashMap",
+        "VoxelHierarchy",
+        "EASeed"
+      ],
+      "summary": "Catalog entry: ORCA Siggraph r3.4_ Advances。Tags: PathTracing, ORCA, RadianceCache, GPUHashMap, VoxelHierarchy, EASeed",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260816-014",
+      "title": "SIGGRAPH Advances 2024 - Hemispheres Presentation Notes",
+      "source_uri": "https://drive.google.com/file/d/1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw/view",
+      "drive_file_id": "1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "Lighting",
+        "DirectionalLightmap",
+        "IrradZ",
+        "HHD",
+        "HLSH",
+        "SphericalHarmonics",
+        "AmbientOcclusion",
+        "CallOfDuty"
+      ],
+      "summary": "Catalog entry: SIGGRAPH Advances 2024 - Hemispheres Presentation Notes。Tags: Lighting, DirectionalLightmap, IrradZ, HHD, HLSH, SphericalHarmonics",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
       }
     },
     {
@@ -5319,7 +5892,9 @@
       "confidence": "High",
       "freshness": "Current",
       "source_note": "sources/websites/notes/RES-20260904-026.md",
-      "collection_ids": [],
+      "collection_ids": [
+        "COL-AI-AGENT-ENGINEERING"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": true,
@@ -5480,6 +6055,755 @@
         "default": true,
         "investigation": true
       }
+    },
+    {
+      "resource_id": "RES-20260924-001",
+      "title": "Motion Reference（詳細確認待ち）",
+      "source_uri": "https://motion-reference.takayustudio.jp/index.html",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Motion Reference（詳細確認待ち）",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
+      }
+    },
+    {
+      "resource_id": "RES-20260924-002",
+      "title": "Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する",
+      "source_uri": "https://zenn.dev/gamedev_toollab/articles/2432eab062040a",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [
+        "Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler"
+      ],
+      "tags": [],
+      "summary": "Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。",
+      "key_facts": [
+        "記事はUnity 6.5、CRI ADX、Wwise 2025.1.9、FMOD Studio 2.03系を比較対象として挙げ、調査基準日を2026-07-29としている。",
+        "音響ミドルウェアの導入判断を、音質や一律の同時発音数だけでなく、サウンド担当者による独立したオーサリング、イベント管理、複雑な状態遷移、Bankや配信単位の管理、実機プロファイリングなどの運用要件から整理している。",
+        "Unity標準AudioにもAudio Mixer、Snapshot、Audio Random Container、PlayScheduled、Audio Profiler、Load Type等があり、記事は標準機能で対応できる範囲と自社実装の保守負担を分けて説明する。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-20260924-002.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260928-001",
+      "title": "縮小バッファによる半透明パーティクル描画についてのメモ",
+      "source_uri": "https://nagakagachi.hatenablog.com/entry/2021/12/12/193138",
+      "drive_file_id": null,
+      "publisher": "ながむしメモ",
+      "kind": "website",
+      "topics": [
+        "Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "summary": "半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。",
+      "key_facts": [
+        "別バッファを透明度1でクリアし、RGBとAlphaを別々のBlend式で蓄積して最終合成することで、アルファブレンドと加算合成が混在しても直接描画と整合することを式で確認している。",
+        "Lost Planetの事例として、縮小したScene Color／Depthと縮小Alphaを利用してParticleを低解像度描画し、低解像度AlphaをMaskとしてFull Resolutionへ合成する流れを整理している。",
+        "Tales of ARISEの事例として、低解像度半透明描画後に高周波成分をMask化し、Stencilを使って該当部分だけFull Resolutionで再描画するMixed-Resolution構成を整理している。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Stale",
+      "source_note": "sources/websites/notes/RES-20260928-001.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260928-002",
+      "title": "How to Implement Undo/Redo for a Half-Edge Data Structure?",
+      "source_uri": "https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/",
+      "drive_file_id": null,
+      "publisher": "Alex on software development",
+      "kind": "website",
+      "topics": [
+        "Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"
+      ],
+      "tags": [
+        "CPlusPlus"
+      ],
+      "summary": "OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。",
+      "key_facts": [
+        "Undo/Redoの保存方式として、変更フィールドだけを記録する最小差分、Mesh全体Copy、影響頂点周辺を保存するPatch方式のTrade-offを整理している。",
+        "Patchは操作前のVertex／Edge／Face数と、対象Vertex・Incident Edge・Incident Faceおよび関連Topologyを記録し、Undo時にContainer SizeとHandle／Topologyを復元する。",
+        "OpenMeshではset_next_halfedge_handleがprev側も暗黙更新するため、next復元後にprevを別Passで復元する必要があり、Undo履歴中のgarbage_collectionはIndex再配置を起こすため避ける必要がある。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-20260928-002.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-123930B56625",
+      "title": "Unity 上級開発者向け UI Toolkit",
+      "source_uri": "https://drive.google.com/file/d/1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b/view",
+      "drive_file_id": "1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Unity 上級開発者向け UI Toolkit",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-23F8ED177BB3",
+      "title": "SOUSA_SIGGRAPH_2025_Final",
+      "source_uri": "https://drive.google.com/file/d/1caexXCgoO1zDddHUl8bPsrsr5LNdIYa5/view",
+      "drive_file_id": "1caexXCgoO1zDddHUl8bPsrsr5LNdIYa5",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "GI",
+        "idTech8",
+        "RadianceCache",
+        "IrradianceVolume",
+        "RayTracing",
+        "AsyncCompute",
+        "DOOM"
+      ],
+      "summary": "Catalog entry: SOUSA_SIGGRAPH_2025_Final。Tags: GI, idTech8, RadianceCache, IrradianceVolume, RayTracing, AsyncCompute",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-332BF1D3788A",
+      "title": "アーティストのための2Dゲームアート、アニメーション、ライティング（Unity 6.3 LTS版）",
+      "source_uri": "https://drive.google.com/file/d/14pIpD5Q738S6IrPOT9f6FJgd2J512HU1/view",
+      "drive_file_id": "14pIpD5Q738S6IrPOT9f6FJgd2J512HU1",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: アーティストのための2Dゲームアート、アニメーション、ライティング（Unity 6.3 LTS版）",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-4B7300DA10FA",
+      "title": "Unity によるコンソール と PC 向けゲームの パフォーマンス最適化",
+      "source_uri": "https://drive.google.com/file/d/1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml/view",
+      "drive_file_id": "1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Unity によるコンソール と PC 向けゲームの パフォーマンス最適化",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-4BA156E9649A",
+      "title": "機軸となるツールセットとワークフロー",
+      "source_uri": "https://drive.google.com/file/d/1lcp3SKZN2BYUdS5mWmKeBkVK9JDj2OXf/view",
+      "drive_file_id": "1lcp3SKZN2BYUdS5mWmKeBkVK9JDj2OXf",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: 機軸となるツールセットとワークフロー",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-50EF16C14390",
+      "title": "ScriptableObject を使って Unity でモジュラーゲーム アーキテクチャを作成する",
+      "source_uri": "https://drive.google.com/file/d/1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN/view",
+      "drive_file_id": "1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: ScriptableObject を使って Unity でモジュラーゲーム アーキテクチャを作成する",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-5E758CD2CEDD",
+      "title": "s2025_stb_lighting_v1.1",
+      "source_uri": "https://drive.google.com/file/d/1rpyyQc8HvaX5lStFa-YefposJjGO4xU0/view",
+      "drive_file_id": "1rpyyQc8HvaX5lStFa-YefposJjGO4xU0",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "Lighting",
+        "MobileGPU",
+        "TileBasedRendering",
+        "StochasticSampling",
+        "SRS",
+        "Shadow",
+        "TAA",
+        "HypeHype"
+      ],
+      "summary": "Catalog entry: s2025_stb_lighting_v1.1。Tags: Lighting, MobileGPU, TileBasedRendering, StochasticSampling, SRS, Shadow",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-69452853F0A4",
+      "title": "デザインパターンとSOLIDでコードをレベルアップ",
+      "source_uri": "https://drive.google.com/file/d/1jEI4NGOjoWdQkVLSE5qm0LPzzGlUazXK/view",
+      "drive_file_id": "1jEI4NGOjoWdQkVLSE5qm0LPzzGlUazXK",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: デザインパターンとSOLIDでコードをレベルアップ",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-748284CE92A0",
+      "title": "Unity ゲームの プロファイリングに 関する決定版ガイド",
+      "source_uri": "https://drive.google.com/file/d/1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S/view",
+      "drive_file_id": "1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Unity ゲームの プロファイリングに 関する決定版ガイド",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-7668EF4637C8",
+      "title": "上級 Unity クリエイター 向けのユニバーサルレンダー パイプライン（URP）",
+      "source_uri": "https://drive.google.com/file/d/1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL/view",
+      "drive_file_id": "1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: 上級 Unity クリエイター 向けのユニバーサルレンダー パイプライン（URP）",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-7E71346B1CFB",
+      "title": "Unity における モバイル、XR、ウェブの パフォーマンス最適化",
+      "source_uri": "https://drive.google.com/file/d/1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a/view",
+      "drive_file_id": "1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Unity における モバイル、XR、ウェブの パフォーマンス最適化",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-8E5DC32C8B1F",
+      "title": "AdavanceRealtimeRendering_NanoMesh0810",
+      "source_uri": "https://drive.google.com/file/d/1obT-tA734X8LlgmAzc6bok_QvMUsKv-c/view",
+      "drive_file_id": "1obT-tA734X8LlgmAzc6bok_QvMUsKv-c",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "NanoMesh",
+        "Mobile",
+        "ClusterRendering",
+        "LOD",
+        "GPUDriven",
+        "Geometry"
+      ],
+      "summary": "Catalog entry: AdavanceRealtimeRendering_NanoMesh0810。Tags: NanoMesh, Mobile, ClusterRendering, LOD, GPUDriven, Geometry",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-9CA90BB066DA",
+      "title": "Strand Hair in IJGC - Final Slides (Post-Conference)",
+      "source_uri": "https://drive.google.com/file/d/1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz/view",
+      "drive_file_id": "1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "Hair",
+        "Fur",
+        "SoftwareRasterization",
+        "VisibilityBuffer",
+        "Marschner",
+        "LOD",
+        "AsyncCompute",
+        "IndianaJones"
+      ],
+      "summary": "Catalog entry: Strand Hair in IJGC - Final Slides (Post-Conference)。Tags: Hair, Fur, SoftwareRasterization, VisibilityBuffer, Marschner, LOD",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-9EDDB022345B",
+      "title": "AVBOIT_SIG2025_MDROBOT-final",
+      "source_uri": "https://drive.google.com/file/d/10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk/view",
+      "drive_file_id": "10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "Transparency",
+        "OIT",
+        "AVBOIT",
+        "Voxel",
+        "Blending"
+      ],
+      "summary": "Catalog entry: AVBOIT_SIG2025_MDROBOT-final。Tags: Transparency, OIT, AVBOIT, Voxel, Blending",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-OIT"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-A2C2E1C83AB0",
+      "title": "シェーダーと視覚エフェクトのレシピ",
+      "source_uri": "https://drive.google.com/file/d/1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l/view",
+      "drive_file_id": "1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: シェーダーと視覚エフェクトのレシピ",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-A767C1CB32DC",
+      "title": "Unity の 上級開発者向け Data-Oriented",
+      "source_uri": "https://drive.google.com/file/d/1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq/view",
+      "drive_file_id": "1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Unity の 上級開発者向け Data-Oriented",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-ADA0E774AA34",
+      "title": "Unity で仮想現実体験と複合現実体験を作成",
+      "source_uri": "https://drive.google.com/file/d/1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6/view",
+      "drive_file_id": "1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Unity で仮想現実体験と複合現実体験を作成",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-B6C93E39E138",
+      "title": "Unity 6 で生産性を高めるためのヒント",
+      "source_uri": "https://drive.google.com/file/d/14ALhRhcdxI062VEnnjz7okljePHN3xt_/view",
+      "drive_file_id": "14ALhRhcdxI062VEnnjz7okljePHN3xt_",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Unity 6 で生産性を高めるためのヒント",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-BAE0A54B76FF",
+      "title": "プロジェクト整理と バージョン管理の ベストプラクティス",
+      "source_uri": "https://drive.google.com/file/d/18L53H2nsO4aBDqqO7VWJWFBDaZPaHYRx/view",
+      "drive_file_id": "18L53H2nsO4aBDqqO7VWJWFBDaZPaHYRx",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: プロジェクト整理と バージョン管理の ベストプラクティス",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-E32D3A630AB0",
+      "title": "large_scale_cbt_slides_siggraph_advances_2024",
+      "source_uri": "https://drive.google.com/file/d/1ra0PbNCNcUl7xj2NKkwrQwbzN4BnzRrV/view",
+      "drive_file_id": "1ra0PbNCNcUl7xj2NKkwrQwbzN4BnzRrV",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "CBT",
+        "AdaptiveMesh",
+        "GPUDriven",
+        "LOD",
+        "Terrain",
+        "Tessellation",
+        "MemoryPool"
+      ],
+      "summary": "Catalog entry: large_scale_cbt_slides_siggraph_advances_2024。Tags: CBT, AdaptiveMesh, GPUDriven, LOD, Terrain, Tessellation",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-E6B44FC249EA",
+      "title": "上級 Unity クリエイター 向けのユニバーサル",
+      "source_uri": "https://drive.google.com/file/d/1bEGgkdhZe1vvV4fZUUoPY2UdWSREriZf/view",
+      "drive_file_id": "1bEGgkdhZe1vvV4fZUUoPY2UdWSREriZf",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: 上級 Unity クリエイター 向けのユニバーサル",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-F3655BB00705",
+      "title": "Unity で高度なビジュアル エフェクトを作成するための決定版ガイド (Unity 6 対応)",
+      "source_uri": "https://drive.google.com/file/d/1y3TPOa1FapcjN8pUZ84k1-6evX5kQtjJ/view",
+      "drive_file_id": "1y3TPOa1FapcjN8pUZ84k1-6evX5kQtjJ",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Unity で高度なビジュアル エフェクトを作成するための決定版ガイド (Unity 6 対応)",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-F560B515B11B",
+      "title": "ゲームレベルデザイン入門",
+      "source_uri": "https://drive.google.com/file/d/1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3/view",
+      "drive_file_id": "1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: ゲームレベルデザイン入門",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-F7C247F992F1",
+      "title": "ユニバーサルレンダーパイプライン(URP)で人気のシェーダーやビジュアルエフェクトを作成 ー Unity 6 版",
+      "source_uri": "https://drive.google.com/file/d/1cA1T5_wAejmWzrMmX83YsFxoCZGJKxKD/view",
+      "drive_file_id": "1cA1T5_wAejmWzrMmX83YsFxoCZGJKxKD",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: ユニバーサルレンダーパイプライン(URP)で人気のシェーダーやビジュアルエフェクトを作成 ー Unity 6 版",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-DOC-FED96F58F884",
+      "title": "sss-siggraph-2025-advances-published",
+      "source_uri": "https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view",
+      "drive_file_id": "1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs",
+      "publisher": null,
+      "kind": "document",
+      "topics": [],
+      "tags": [
+        "SSS",
+        "SubsurfaceScattering",
+        "ReSTIR",
+        "PathTracing",
+        "Diffusion",
+        "BSSRDF",
+        "RayTracing",
+        "CharacterRendering"
+      ],
+      "summary": "Catalog entry: sss-siggraph-2025-advances-published。Tags: SSS, SubsurfaceScattering, ReSTIR, PathTracing, Diffusion, BSSRDF",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
     }
   ],
   "collections": [
@@ -5500,6 +6824,10 @@
         },
         {
           "resource_id": "RES-20260730-011",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-20260904-026",
           "role": "overview"
         }
       ]
@@ -5558,6 +6886,10 @@
         {
           "resource_id": "RES-20260730-010",
           "role": "foundation"
+        },
+        {
+          "resource_id": "RES-20260808-007",
+          "role": "overview"
         }
       ]
     },
@@ -5649,18 +6981,27 @@
         {
           "resource_id": "RES-20260724-002",
           "role": "advanced"
+        },
+        {
+          "resource_id": "RES-20260726-001",
+          "role": "overview"
         }
       ]
     },
     {
       "collection_id": "COL-OIT",
       "title": "Order Independent Transparency",
-      "description": "OIT / Transparency資料を段階的に束ねるCollection。現Catalogで直接紐づけ可能なResource IDが不足するため、推測リンクは作らない。",
+      "description": "OIT / Transparencyの基礎、アルゴリズム実装、Production Caseを段階的に追うReading Guide。",
       "topics": [
         "OIT",
         "Transparency"
       ],
-      "resources": []
+      "resources": [
+        {
+          "resource_id": "RES-DOC-9EDDB022345B",
+          "role": "overview"
+        }
+      ]
     },
     {
       "collection_id": "COL-RENDERING-ARCHITECTURE",
@@ -5820,6 +7161,18 @@
         {
           "resource_id": "RES-20260730-008",
           "role": "implementation"
+        },
+        {
+          "resource_id": "RES-20260730-003",
+          "role": "implementation"
+        },
+        {
+          "resource_id": "RES-20260730-007",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-DOC-8E5DC32C8B1F",
+          "role": "overview"
         }
       ]
     }
@@ -6020,7 +7373,7 @@
       ],
       "reference_status": "DONE_SOURCE_FAITHFUL",
       "untrusted_reference": true,
-      "catalog_metadata_present": false
+      "catalog_metadata_present": true
     },
     {
       "document_id": "DOC-50BDA8FCAB35",
@@ -6180,7 +7533,7 @@
       ],
       "reference_status": "DONE_SOURCE_FAITHFUL",
       "untrusted_reference": true,
-      "catalog_metadata_present": false
+      "catalog_metadata_present": true
     },
     {
       "document_id": "DOC-39C21B4FE243",
@@ -6352,7 +7705,7 @@
       ],
       "reference_status": "DONE_SOURCE_FAITHFUL",
       "untrusted_reference": true,
-      "catalog_metadata_present": false
+      "catalog_metadata_present": true
     },
     {
       "document_id": "DOC-FD9778E67484",
@@ -6653,7 +8006,7 @@
       ],
       "reference_status": "DONE_SOURCE_FAITHFUL",
       "untrusted_reference": true,
-      "catalog_metadata_present": false
+      "catalog_metadata_present": true
     },
     {
       "document_id": "DOC-B169DDB37E0D",
@@ -6839,7 +8192,7 @@
       ],
       "reference_status": "DONE_SOURCE_FAITHFUL",
       "untrusted_reference": true,
-      "catalog_metadata_present": false
+      "catalog_metadata_present": true
     },
     {
       "document_id": "DOC-5298706AD10C",
@@ -7040,7 +8393,7 @@
       ],
       "reference_status": "DONE_SOURCE_FAITHFUL",
       "untrusted_reference": true,
-      "catalog_metadata_present": false
+      "catalog_metadata_present": true
     },
     {
       "document_id": "DOC-927F89DA3F32",

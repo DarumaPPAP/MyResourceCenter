@@ -4,29 +4,126 @@
   "collections": {
     "resources": {
       "manifest": "catalog/resources.json",
-      "publicFields": ["id","title","url","canonicalUrl","kind","topic","topics","reviewState","useState","tags"]
+      "publicFields": [
+        "id",
+        "title",
+        "url",
+        "canonicalUrl",
+        "kind",
+        "topic",
+        "topics",
+        "reviewState",
+        "useState",
+        "tags"
+      ]
     },
     "websites": {
       "manifest": "catalog/websites.json",
-      "publicFields": ["id","title","url","canonicalUrl","publisher","authors","publishedAt","kind","contentType","domains","topics","engines","languages","summary","reviewState","useState","confidence","freshness","tags"]
+      "publicFields": [
+        "id",
+        "title",
+        "url",
+        "canonicalUrl",
+        "publisher",
+        "authors",
+        "publishedAt",
+        "kind",
+        "contentType",
+        "domains",
+        "topics",
+        "engines",
+        "languages",
+        "summary",
+        "reviewState",
+        "useState",
+        "confidence",
+        "freshness",
+        "tags"
+      ]
     },
     "documents": {
       "source": "catalog/legacy-document-metadata.json",
-      "publicFields": ["title","sourceFormat","level","engine","tags"]
+      "publicFields": [
+        "title",
+        "sourceFormat",
+        "level",
+        "engine",
+        "tags"
+      ]
     },
     "taxonomy": {
       "objectSource": "catalog/taxonomy.json",
-      "publicFields": ["schemaVersion","domains","tags","engines"]
+      "publicFields": [
+        "schemaVersion",
+        "domains",
+        "tags",
+        "engines"
+      ]
     },
     "relations": {
       "source": "catalog/relations.json",
-      "publicFields": ["from","to","relation"]
+      "publicFields": [
+        "from",
+        "to",
+        "relation"
+      ]
     },
     "collections": {
       "source": "catalog/collections.json",
-      "publicFields": ["id","title","description","topics","resources"],
-      "nestedPublicFields": {"resources":["id","role"]}
+      "publicFields": [
+        "id",
+        "title",
+        "description",
+        "topics",
+        "resources",
+        "category"
+      ],
+      "nestedPublicFields": {
+        "resources": [
+          "id",
+          "role"
+        ]
+      }
+    },
+    "document-presentation": {
+      "source": "catalog/document-presentation.json",
+      "publicFields": [
+        "resourceId",
+        "documentId",
+        "title",
+        "sourceFormat",
+        "thumbnail",
+        "engine",
+        "level",
+        "tags",
+        "canonicalUrl"
+      ]
     }
   },
-  "forbiddenPrivateFields": ["path","original","images","sourceImages","sourceNote","driveFileId","driveId","drivePath","localPath","privateSource","privateRepository","internalNote","rawMarkdown","secret","token","password","authorization","customer","projectSecret","keyFacts","constraints","evidence","searchIndex","lineage"]
+  "forbiddenPrivateFields": [
+    "path",
+    "original",
+    "images",
+    "sourceImages",
+    "sourceNote",
+    "driveFileId",
+    "driveId",
+    "drivePath",
+    "localPath",
+    "privateSource",
+    "privateRepository",
+    "internalNote",
+    "rawMarkdown",
+    "secret",
+    "token",
+    "password",
+    "authorization",
+    "customer",
+    "projectSecret",
+    "keyFacts",
+    "constraints",
+    "evidence",
+    "searchIndex",
+    "lineage"
+  ]
 }

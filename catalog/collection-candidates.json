@@ -1,0 +1,94 @@
+[
+  {
+    "id": "CAN-COL-94D65A5D33C4DBD3",
+    "suggestedTitle": "RayTracing",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260722-001",
+      "RES-20260815-003",
+      "RES-DOC-23F8ED177BB3",
+      "RES-DOC-FED96F58F884"
+    ],
+    "sharedTopics": [
+      "RayTracing"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260815-003",
+        "role": "production-case"
+      },
+      {
+        "id": "RES-DOC-23F8ED177BB3",
+        "role": "research"
+      },
+      {
+        "id": "RES-DOC-FED96F58F884",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260815-003",
+        "role": "production-case",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Ray tracing the world of Assassin's Creed Shadows",
+            "matched": "Ray tracing the world of Assassin's Creed Shadows"
+          },
+          {
+            "field": "engine",
+            "value": "Anvil / Assassin’s Creed Shadows",
+            "matched": "Assassin's Creed Shadows"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-23F8ED177BB3",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "SOUSA_SIGGRAPH_2025_Final",
+            "matched": "siggraph"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-FED96F58F884",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "sss-siggraph-2025-advances-published",
+            "matched": "siggraph"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "production-case",
+        "research"
+      ],
+      "reason": "foundation: learn the prerequisites → production-case: study its production application → research: examine research directions"
+    },
+    "status": "pending-review"
+  }
+]

@@ -1,22 +1,538 @@
 [
-{"id":"RES-20260724-016","title":"縦でも横でもない第3のインタラクティブ音楽―同一MIDIによる調性感情リアルタイム制御―","url":"https://docs.google.com/presentation/d/1OEjiWOW4HaDS2W3V3RpBSV6WVQbrVXeZ/edit","kind":"drive","topic":"Interactive Music","reviewState":"Triaged","useState":"ToTry","tags":[]},
-{"id":"RES-20260724-017","title":"千葉大学 CG関連研究ニュース（詳細取得待ち）","url":"https://www.chiba-u.ac.jp/news/research-collab/cg.html","canonicalUrl":"https://www.chiba-u.ac.jp/news/research-collab/cg.html","publisher":"千葉大学","kind":"website","topics":["Computer Graphics / Research"],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["千葉大学","CG","研究"]},
-{"id":"RES-20260724-018","title":"A Field Guide to Rendering","url":"https://www.4rknova.com/blog/2026/07/19/a-field-guide-to-rendering","canonicalUrl":"https://www.4rknova.com/blog/2026/07/19/a-field-guide-to-rendering","publisher":"4rknova","kind":"website","topics":["Rendering Fundamentals / Graphics Pipeline"],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["Rendering","GraphicsPipeline","WebGL","Shader"]},
-{"id":"RES-20260724-019","title":"【Unity】より良い表現のためのライティング戦略","url":"https://www.slideshare.net/slideshow/unity-196887851/196887851","canonicalUrl":"https://www.slideshare.net/slideshow/unity-196887851/196887851","publisher":"SlideShare","kind":"website","topics":["Unity Lighting / GI / Probe / Color Space"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["Unity","Lighting","GI","Lightmap","LightProbe","ReflectionProbe","ColorSpace","LWRP","HDRP"]},
-{"id":"RES-20260726-001","title":"学園アイドルマスターにおけるモバイルの性能を限界まで引き出すレンダリングパイプライン","url":"https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view","kind":"drive","topic":"Mobile Tile-Based Deferred / Hybrid Rendering / Reflection / TAA / FSR","reviewState":"Triaged","useState":"ToTry","tags":["学マス","QualiArts","CEDEC2024","MobileRendering","TileBasedDeferred","Memoryless","RenderGraph","HybridRendering","DepthID","HiZSSR","PlanarReflection","PBRDecal","DownscaleTransparent","TAA","FSR","DecalLight"]},
-{"id":"RES-20260729-001","title":"Unity AI Knowledge Product・Execution Profile・Safe Tool分離 Decision","url":"https://docs.google.com/document/d/1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4/edit","kind":"drive","topic":"Knowledge Product / Task Contract / Execution Profile / Safe Import","reviewState":"Reviewed","useState":"Adopted","tags":["KnowledgeProduct","TaskContract","ExecutionProfile","GenericPlanning","PersonalFullControl","TeamSafeImport","TAA","ProjectContext"]},
-{"id":"RES-20260729-002","title":"Unity Knowledge Products 全Portal Coverage HTML群","url":"https://github.com/DarumaPPAP/Unity-Knowledge-Products","canonicalUrl":"https://github.com/DarumaPPAP/Unity-Knowledge-Products","publisher":"DarumaPPAP","kind":"website","topics":["Unity Knowledge Product / Rendering / Visual"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["KnowledgeProduct","HTML","Coverage","67Resources","37Products","Rendering","Animation","VFX","Camera","Tools","Architecture","AI","DCC","Audio","Organization","Backlog"]},
-{"id":"RES-20260730-001","title":"Voxel Smoothing using SurfaceNets in Unity","url":"https://www.reddit.com/r/VoxelGameDev/comments/831wuj/voxel_smoothing_using_surfacenets_in_unity/?tl=ja","canonicalUrl":"https://www.reddit.com/r/VoxelGameDev/comments/831wuj/voxel_smoothing_using_surfacenets_in_unity/?tl=ja","publisher":"Reddit r/VoxelGameDev","kind":"website","topics":["Voxel Meshing / Surface Nets / Unity"],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["SurfaceNets","Voxel","Unity","CSharp","MeshSmoothing","Reddit"]},
-{"id":"RES-20260730-002","title":"Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)","url":"https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa","canonicalUrl":"https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa","publisher":"Qiita","kind":"website","topics":["Voxel Meshing / Naive Surface Nets / Unity"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["NaiveSurfaceNets","Unity","CSharp","NativeArray","MarchingCubes","VoxelMesh"]},
-{"id":"RES-20260730-003","title":"Implementing Surface Nets in Godot","url":"https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff","canonicalUrl":"https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff","publisher":"Medium","kind":"website","topics":["Voxel Meshing / Surface Nets / Godot"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["SurfaceNets","Godot","GDScript","SignedField","QuadMesh","DestructibleTerrain"]},
-{"id":"RES-20260730-004","title":"Voxels and Seamless LOD Transitions","url":"https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/","canonicalUrl":"https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/","publisher":"dexyfex.com","kind":"website","topics":["Voxel LOD / Seamless Chunk Transitions"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["VoxelLOD","SeamlessLOD","Octree","Geomorphing","Chunk","ComputeShader"]},
-{"id":"RES-20260730-005","title":"Smooth Voxel Terrain (Part 2)","url":"https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/","canonicalUrl":"https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/","publisher":"0 FPS","kind":"website","topics":["Isosurface Extraction / Surface Nets / Dual Methods"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["SurfaceNets","NaiveSurfaceNets","MarchingCubes","DualContouring","Isosurface","NonManifold"]},
-{"id":"RES-20260730-006","title":"Dual Contouring Tutorial","url":"https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/","canonicalUrl":"https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/","publisher":"BorisTheBrave.Com","kind":"website","topics":["Isosurface Extraction / Dual Contouring"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["DualContouring","HermiteData","QEF","SharpFeatures","Octree","NonManifold"]},
-{"id":"RES-20260730-007","title":"I Wish I Found Surface Nets Sooner!","url":"https://www.reddit.com/r/VoxelGameDev/comments/pklhuo/i_wish_i_found_surface_nets_sooner/?tl=ja","canonicalUrl":"https://www.reddit.com/r/VoxelGameDev/comments/pklhuo/i_wish_i_found_surface_nets_sooner/?tl=ja","publisher":"Reddit r/VoxelGameDev","kind":"website","topics":["Voxel Meshing / Surface Nets / Community"],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["SurfaceNets","VoxelGameDev","ProceduralTerrain","MeshGeneration","Reddit"]},
-{"id":"RES-20260730-008","title":"Understanding Surface Nets","url":"https://cerbion.net/blog/understanding-surface-nets/","canonicalUrl":"https://cerbion.net/blog/understanding-surface-nets/","publisher":"Cerbion.NET","kind":"website","topics":["Voxel Meshing / Surface Nets / Unity"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["SurfaceNets","Unity","CSharp","VoxelTerrain","MeshSmoothing","Shrinkage"]},
-{"id":"RES-20260730-009","title":"チャンク化による高速ダウンロードを可能にするツールと最適化の考察","url":"https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja","canonicalUrl":"https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja","publisher":"Epic Games / Unreal Engine","kind":"website","topics":["Asset Chunking / On-Demand Download / Dependency Audit"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["ChunkedDownload","AssetManager","PrimaryAssetLabel","AssetAudit","OnDemandDownload","BattleBreakers"]},
-{"id":"RES-20260730-010","title":"Git 研修【MIXI 26新卒技術研修】","url":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git","canonicalUrl":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git","publisher":"MIXI Engineers","kind":"website","topics":["Git / Version Control / Internal Model / Team Workflow"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["Git","VersionControl","GitInternals","Branching","Reset","TeamWorkflow","CI/CD"]},
-{"id":"RES-20260730-011","title":"セキュリティ研修【MIXI 26新卒技術研修】","url":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security","canonicalUrl":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security","publisher":"MIXI Engineers","kind":"website","topics":["Information Security / OWASP / Access Control / AI Security"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["InformationSecurity","CIA","OWASP","AccessControl","ZeroTrust","SecureDevelopment","AIDataLeak","Secrets"]},
-{"id":"RES-20260730-012","title":"AI研修 Day 1【MIXI 26新卒技術研修】","url":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1","canonicalUrl":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1","publisher":"MIXI Engineers","kind":"website","topics":["ML Fundamentals / Model Lifecycle / MLOps"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["MachineLearning","Inference","Training","Evaluation","MLOps","ModelOptimization","Deployment","Monitoring"]},
-{"id":"RES-20260730-013","title":"AI研修 Day 2【MIXI 26新卒技術研修】","url":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2","canonicalUrl":"https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2","publisher":"MIXI Engineers","kind":"website","topics":["LLM / RAG / Tool Use / AI Agent / Evaluation"],"reviewState":"Reviewed","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["LLM","Transformer","Attention","Tokenization","RAG","FunctionCalling","StructuredOutput","AIAgent","ReAct","HumanInTheLoop","LLMEvaluation"]}
+  {
+    "id": "RES-20260724-016",
+    "title": "縦でも横でもない第3のインタラクティブ音楽―同一MIDIによる調性感情リアルタイム制御―",
+    "url": "https://docs.google.com/presentation/d/1OEjiWOW4HaDS2W3V3RpBSV6WVQbrVXeZ/edit",
+    "kind": "document",
+    "topic": "Interactive Music",
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "tags": [],
+    "canonicalUrl": "https://docs.google.com/presentation/d/1OEjiWOW4HaDS2W3V3RpBSV6WVQbrVXeZ/edit",
+    "topics": [
+      "Interactive Music"
+    ],
+    "documentId": "DOC-DF596829D485",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260724-017",
+    "title": "千葉大学 CG関連研究ニュース（詳細取得待ち）",
+    "url": "https://www.chiba-u.ac.jp/news/research-collab/cg.html",
+    "canonicalUrl": "https://www.chiba-u.ac.jp/news/research-collab/cg.html",
+    "publisher": "千葉大学",
+    "kind": "website",
+    "topics": [
+      "Computer Graphics / Research"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "千葉大学",
+      "CG",
+      "研究"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260724-018",
+    "title": "A Field Guide to Rendering",
+    "url": "https://www.4rknova.com/blog/2026/07/19/a-field-guide-to-rendering",
+    "canonicalUrl": "https://www.4rknova.com/blog/2026/07/19/a-field-guide-to-rendering",
+    "publisher": "4rknova",
+    "kind": "website",
+    "topics": [
+      "Rendering Fundamentals / Graphics Pipeline"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Rendering",
+      "GraphicsPipeline",
+      "WebGL",
+      "Shader"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260724-019",
+    "title": "【Unity】より良い表現のためのライティング戦略",
+    "url": "https://www.slideshare.net/slideshow/unity-196887851/196887851",
+    "canonicalUrl": "https://www.slideshare.net/slideshow/unity-196887851/196887851",
+    "publisher": "SlideShare",
+    "kind": "website",
+    "topics": [
+      "Unity Lighting / GI / Probe / Color Space"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Unity",
+      "Lighting",
+      "GI",
+      "Lightmap",
+      "LightProbe",
+      "ReflectionProbe",
+      "ColorSpace",
+      "LWRP",
+      "HDRP"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260726-001",
+    "title": "学園アイドルマスターにおけるモバイルの性能を限 界まで引き出すレンダリングパイプライン",
+    "url": "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view",
+    "kind": "document",
+    "topic": "Mobile Tile-Based Deferred / Hybrid Rendering / Reflection / TAA / FSR",
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "tags": [
+      "学マス",
+      "QualiArts",
+      "CEDEC2024",
+      "MobileRendering",
+      "TileBasedDeferred",
+      "Memoryless",
+      "RenderGraph",
+      "HybridRendering",
+      "DepthID",
+      "HiZSSR",
+      "PlanarReflection",
+      "PBRDecal",
+      "DownscaleTransparent",
+      "TAA",
+      "FSR",
+      "DecalLight",
+      "Unity",
+      "SSR",
+      "CEDEC"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view",
+    "engine": "Unity / custom mobile pipeline",
+    "level": "production / optimization",
+    "topics": [
+      "Mobile Tile-Based Deferred",
+      "Hybrid Rendering",
+      "Reflection",
+      "TAA",
+      "FSR"
+    ],
+    "documentId": "DOC-927F89DA3F32",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "Unity/URP mobile pipelineをTile-based Deferred、Memoryless GBuffer、Actor Forward split、quarter-resolution transparency、TAA、hybrid reflection、Monitor-driven decal lights、device-specific production issuesのSource順で再構築。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "DOC-927F89DA3F32",
+        "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view"
+      ]
+    }
+  },
+  {
+    "id": "RES-20260729-001",
+    "title": "Unity AI Knowledge Product・Execution Profile・Safe Tool分離 Decision",
+    "url": "https://docs.google.com/document/d/1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4/edit",
+    "kind": "document",
+    "topic": "Knowledge Product / Task Contract / Execution Profile / Safe Import",
+    "reviewState": "Reviewed",
+    "useState": "Adopted",
+    "tags": [
+      "KnowledgeProduct",
+      "TaskContract",
+      "ExecutionProfile",
+      "GenericPlanning",
+      "PersonalFullControl",
+      "TeamSafeImport",
+      "TAA",
+      "ProjectContext"
+    ],
+    "canonicalUrl": "https://docs.google.com/document/d/1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4/edit",
+    "topics": [
+      "Knowledge Product",
+      "Task Contract",
+      "Execution Profile",
+      "Safe Import"
+    ],
+    "documentId": "DOC-D0D33C4C4D6D",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260729-002",
+    "title": "Unity Knowledge Products 全Portal Coverage HTML群",
+    "url": "https://github.com/DarumaPPAP/Unity-Knowledge-Products",
+    "canonicalUrl": "https://github.com/DarumaPPAP/Unity-Knowledge-Products",
+    "publisher": "DarumaPPAP",
+    "kind": "website",
+    "topics": [
+      "Unity Knowledge Product / Rendering / Visual"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "KnowledgeProduct",
+      "HTML",
+      "Coverage",
+      "67Resources",
+      "37Products",
+      "Rendering",
+      "Animation",
+      "VFX",
+      "Camera",
+      "Tools",
+      "Architecture",
+      "AI",
+      "DCC",
+      "Audio",
+      "Organization",
+      "Backlog"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-001",
+    "title": "Voxel Smoothing using SurfaceNets in Unity",
+    "url": "https://www.reddit.com/r/VoxelGameDev/comments/831wuj/voxel_smoothing_using_surfacenets_in_unity/?tl=ja",
+    "canonicalUrl": "https://www.reddit.com/r/VoxelGameDev/comments/831wuj/voxel_smoothing_using_surfacenets_in_unity/?tl=ja",
+    "publisher": "Reddit r/VoxelGameDev",
+    "kind": "website",
+    "topics": [
+      "Voxel Meshing / Surface Nets / Unity"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "SurfaceNets",
+      "Voxel",
+      "Unity",
+      "CSharp",
+      "MeshSmoothing",
+      "Reddit"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-002",
+    "title": "Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)",
+    "url": "https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa",
+    "canonicalUrl": "https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa",
+    "publisher": "Qiita",
+    "kind": "website",
+    "topics": [
+      "Voxel Meshing / Naive Surface Nets / Unity"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "NaiveSurfaceNets",
+      "Unity",
+      "CSharp",
+      "NativeArray",
+      "MarchingCubes",
+      "VoxelMesh"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-003",
+    "title": "Implementing Surface Nets in Godot",
+    "url": "https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff",
+    "canonicalUrl": "https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff",
+    "publisher": "Medium",
+    "kind": "website",
+    "topics": [
+      "Voxel Meshing / Surface Nets / Godot"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "SurfaceNets",
+      "Godot",
+      "GDScript",
+      "SignedField",
+      "QuadMesh",
+      "DestructibleTerrain"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-004",
+    "title": "Voxels and Seamless LOD Transitions",
+    "url": "https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/",
+    "canonicalUrl": "https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/",
+    "publisher": "dexyfex.com",
+    "kind": "website",
+    "topics": [
+      "Voxel LOD / Seamless Chunk Transitions"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "VoxelLOD",
+      "SeamlessLOD",
+      "Octree",
+      "Geomorphing",
+      "Chunk",
+      "ComputeShader"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-005",
+    "title": "Smooth Voxel Terrain (Part 2)",
+    "url": "https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/",
+    "canonicalUrl": "https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/",
+    "publisher": "0 FPS",
+    "kind": "website",
+    "topics": [
+      "Isosurface Extraction / Surface Nets / Dual Methods"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "SurfaceNets",
+      "NaiveSurfaceNets",
+      "MarchingCubes",
+      "DualContouring",
+      "Isosurface",
+      "NonManifold"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-006",
+    "title": "Dual Contouring Tutorial",
+    "url": "https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/",
+    "canonicalUrl": "https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/",
+    "publisher": "BorisTheBrave.Com",
+    "kind": "website",
+    "topics": [
+      "Isosurface Extraction / Dual Contouring"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "DualContouring",
+      "HermiteData",
+      "QEF",
+      "SharpFeatures",
+      "Octree",
+      "NonManifold"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-007",
+    "title": "I Wish I Found Surface Nets Sooner!",
+    "url": "https://www.reddit.com/r/VoxelGameDev/comments/pklhuo/i_wish_i_found_surface_nets_sooner/?tl=ja",
+    "canonicalUrl": "https://www.reddit.com/r/VoxelGameDev/comments/pklhuo/i_wish_i_found_surface_nets_sooner/?tl=ja",
+    "publisher": "Reddit r/VoxelGameDev",
+    "kind": "website",
+    "topics": [
+      "Voxel Meshing / Surface Nets / Community"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "SurfaceNets",
+      "VoxelGameDev",
+      "ProceduralTerrain",
+      "MeshGeneration",
+      "Reddit"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-008",
+    "title": "Understanding Surface Nets",
+    "url": "https://cerbion.net/blog/understanding-surface-nets/",
+    "canonicalUrl": "https://cerbion.net/blog/understanding-surface-nets/",
+    "publisher": "Cerbion.NET",
+    "kind": "website",
+    "topics": [
+      "Voxel Meshing / Surface Nets / Unity"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "SurfaceNets",
+      "Unity",
+      "CSharp",
+      "VoxelTerrain",
+      "MeshSmoothing",
+      "Shrinkage"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-009",
+    "title": "チャンク化による高速ダウンロードを可能にするツールと最適化の考察",
+    "url": "https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja",
+    "canonicalUrl": "https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja",
+    "publisher": "Epic Games / Unreal Engine",
+    "kind": "website",
+    "topics": [
+      "Asset Chunking / On-Demand Download / Dependency Audit"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "ChunkedDownload",
+      "AssetManager",
+      "PrimaryAssetLabel",
+      "AssetAudit",
+      "OnDemandDownload",
+      "BattleBreakers"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-010",
+    "title": "Git 研修【MIXI 26新卒技術研修】",
+    "url": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git",
+    "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git",
+    "publisher": "MIXI Engineers",
+    "kind": "website",
+    "topics": [
+      "Git / Version Control / Internal Model / Team Workflow"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Git",
+      "VersionControl",
+      "GitInternals",
+      "Branching",
+      "Reset",
+      "TeamWorkflow",
+      "CI/CD"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-011",
+    "title": "セキュリティ研修【MIXI 26新卒技術研修】",
+    "url": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security",
+    "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security",
+    "publisher": "MIXI Engineers",
+    "kind": "website",
+    "topics": [
+      "Information Security / OWASP / Access Control / AI Security"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "InformationSecurity",
+      "CIA",
+      "OWASP",
+      "AccessControl",
+      "ZeroTrust",
+      "SecureDevelopment",
+      "AIDataLeak",
+      "Secrets"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-012",
+    "title": "AI研修 Day 1【MIXI 26新卒技術研修】",
+    "url": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1",
+    "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1",
+    "publisher": "MIXI Engineers",
+    "kind": "website",
+    "topics": [
+      "ML Fundamentals / Model Lifecycle / MLOps"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "MachineLearning",
+      "Inference",
+      "Training",
+      "Evaluation",
+      "MLOps",
+      "ModelOptimization",
+      "Deployment",
+      "Monitoring"
+    ],
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20260730-013",
+    "title": "AI研修 Day 2【MIXI 26新卒技術研修】",
+    "url": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2",
+    "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2",
+    "publisher": "MIXI Engineers",
+    "kind": "website",
+    "topics": [
+      "LLM / RAG / Tool Use / AI Agent / Evaluation"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "LLM",
+      "Transformer",
+      "Attention",
+      "Tokenization",
+      "RAG",
+      "FunctionCalling",
+      "StructuredOutput",
+      "AIAgent",
+      "ReAct",
+      "HumanInTheLoop",
+      "LLMEvaluation"
+    ],
+    "visibility": "public-metadata"
+  }
 ]

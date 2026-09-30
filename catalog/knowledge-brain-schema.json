@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "resourceKinds": [
+    "website",
+    "document"
+  ],
+  "identity": {
+    "resource": "RES-*",
+    "evidence": "DOC-*",
+    "original": "Drive file ID",
+    "collection": "COL-*",
+    "documentMappingRequired": [
+      "resourceId",
+      "documentId",
+      "driveId",
+      "canonicalUrl"
+    ]
+  },
+  "titlePriority": [
+    "manual-override",
+    "native-heading",
+    "filename-fallback"
+  ],
+  "summaryClassification": "source-grounded-derived",
+  "collectionAssignmentStates": [
+    "assigned",
+    "candidate",
+    "unassigned"
+  ],
+  "collectionRoles": [
+    "foundation",
+    "overview",
+    "implementation",
+    "production-case",
+    "optimization",
+    "failure-case",
+    "research",
+    "advanced"
+  ],
+  "candidateStatus": [
+    "pending-review",
+    "approved",
+    "rejected"
+  ],
+  "candidatePromotion": "review-only",
+  "originalAccess": "read-only",
+  "projectionSeparation": [
+    "generated/ai/resource-index.json",
+    "catalog/document-presentation.json"
+  ],
+  "publicBoundary": "security/public-schema.json allowlist; never expose Drive topology or private Evidence"
+}

@@ -5,7 +5,9 @@ import json
 import tempfile
 from pathlib import Path
 
-from build_public_projection import ROOT, SCHEMA_PATH, build
+from build_public_projection import ROOT, SCHEMA_PATH, build, validate_png_asset
+from resource_identity import unsafe_url_values
+from thumbnail_artifact import validate_thumbnail_asset,no_symlink_path,stable_thumbnail_path
 
 
 def load_json(path: Path):
@@ -56,6 +58,7 @@ def validate(path: Path) -> list[str]:
             continue
 
         data = load_json(target)
+        if unsafe_url_values(data): errors.append(f'{name}: unsafe or credential-bearing public URL')
         allowed = set(config["publicFields"])
 
         if "objectSource" in config:
@@ -82,6 +85,10 @@ def validate(path: Path) -> list[str]:
             if unknown:
                 errors.append(f"{name}[{index}] unknown public fields: {sorted(unknown)}")
             errors.extend(validate_nested_allowlists(name, index, row, config))
+            if name == 'document-presentation' and row.get('thumbnail'):
+                asset=path/row['thumbnail']
+                if not stable_thumbnail_path(row['thumbnail'],row.get('documentId')) or not no_symlink_path(asset,path) or not validate_thumbnail_asset(asset):
+                    errors.append(f'{name}[{index}]: invalid PNG/WebP artifact')
             for key in walk_keys(row):
                 if key.lower() in forbidden:
                     errors.append(f"{name}[{index}] forbidden private field: {key}")

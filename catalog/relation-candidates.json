@@ -1,0 +1,577 @@
+[
+  {
+    "id": "CAN-REL-01F425239CE367A4",
+    "from": "RES-20260715-001",
+    "to": "RES-20260717-002",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendergraph",
+          "urp"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-059422263A62A5DB",
+    "from": "RES-20260714-001",
+    "to": "RES-20260717-002",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendergraph",
+          "urp"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-08E56518408B1351",
+    "from": "RES-20260714-010",
+    "to": "RES-20260714-014",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "qualiarts",
+          "未分類",
+          "未調査"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-0CBD283E48F09C54",
+    "from": "RES-20260715-001",
+    "to": "RES-20260717-006",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "overdraw",
+          "rendergraph"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-0E6D74CD9D79CA87",
+    "from": "RES-20260714-001",
+    "to": "RES-20260715-001",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendergraph",
+          "urp"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-10CCC3C19163B74A",
+    "from": "RES-20260730-001",
+    "to": "RES-20260730-007",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "reddit",
+          "surfacenets",
+          "voxelmeshing"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-125FEDF59FC8ADB8",
+    "from": "RES-20260730-007",
+    "to": "RES-20260730-008",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "surfacenets",
+          "voxelmeshing"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-1562E075CAA2C884",
+    "from": "RES-20260808-008",
+    "to": "RES-20260808-009",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "combatdesign",
+          "relink"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-1FCE8CC950D7BCF1",
+    "from": "RES-20260907-001",
+    "to": "RES-20260928-001",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "alphablending",
+          "mixedresolutionrendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-2077FCAC68839CF5",
+    "from": "RES-20260808-001",
+    "to": "RES-20260808-002",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "llm",
+          "structuredoutput"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-3927A4296F3ADECF",
+    "from": "RES-20260730-013",
+    "to": "RES-20260808-001",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "llm",
+          "structuredoutput"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-3D5DA519EE1A8883",
+    "from": "RES-20260730-001",
+    "to": "RES-20260730-003",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "surfacenets",
+          "voxelmeshing"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-558BB613F140247E",
+    "from": "RES-20260714-011",
+    "to": "RES-20260714-014",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "qualiarts",
+          "未分類",
+          "未調査"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-563D7834CB22C3F3",
+    "from": "RES-20260714-012",
+    "to": "RES-20260714-014",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "qualiarts",
+          "未分類",
+          "未調査"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-626ED199CCD5DCDA",
+    "from": "RES-20260714-010",
+    "to": "RES-20260714-012",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "qualiarts",
+          "未分類",
+          "未調査"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-6D5E647224AFB0E0",
+    "from": "RES-DOC-8E5DC32C8B1F",
+    "to": "RES-DOC-E32D3A630AB0",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "gpudriven",
+          "lod"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-7331C4A9B93EB787",
+    "from": "RES-20260717-003",
+    "to": "RES-20260908-001",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "computeshader",
+          "fftocean"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-8F87C70F3C7116FA",
+    "from": "RES-20260808-006",
+    "to": "RES-20260808-009",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "readability",
+          "vfx"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-9053AF28F578B066",
+    "from": "RES-20260729-002",
+    "to": "RES-20260904-018",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-946384A38A64E122",
+    "from": "RES-20260714-003",
+    "to": "RES-20260714-004",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "キャラクター",
+          "学マス"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-AC457025D7BDA19B",
+    "from": "RES-20260714-004",
+    "to": "RES-20260714-005",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "ライティング",
+          "学マス"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-AC5CF8477B923669",
+    "from": "RES-20260717-002",
+    "to": "RES-20260722-001",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "computeshader",
+          "urp"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-B11CD7798E55C86B",
+    "from": "RES-20260730-003",
+    "to": "RES-20260730-008",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "surfacenets",
+          "voxelmeshing"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-B3E63DDCD0079AB6",
+    "from": "RES-20260730-001",
+    "to": "RES-20260730-008",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "csharp",
+          "meshsmoothing",
+          "surfacenets",
+          "voxelmeshing"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-C215B65ADA35D1E4",
+    "from": "RES-20260730-010",
+    "to": "RES-20260808-007",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "cd",
+          "ci"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-C9923B1CCED6C3D5",
+    "from": "RES-20260717-004",
+    "to": "RES-20260717-006",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "multipass",
+          "rendergraph"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-D289523153315450",
+    "from": "RES-20260729-002",
+    "to": "RES-20260904-001",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "camera",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-D2B67BD6E3AEEC51",
+    "from": "RES-20260730-013",
+    "to": "RES-20260808-002",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "humanintheloop",
+          "llm",
+          "structuredoutput"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-EF629BB487882235",
+    "from": "RES-20260730-003",
+    "to": "RES-20260730-007",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "surfacenets",
+          "voxelmeshing"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-F50787ADF26ECD43",
+    "from": "RES-20260714-010",
+    "to": "RES-20260714-011",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "qualiarts",
+          "未分類",
+          "未調査"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-F5E97E8F0E3EFBDB",
+    "from": "RES-20260716-001",
+    "to": "RES-20260716-004",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "catmullrom",
+          "taa"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-FA757AD3266796ED",
+    "from": "RES-20260714-011",
+    "to": "RES-20260714-012",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "qualiarts",
+          "未分類",
+          "未調査"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-FFC4BF92C40682EE",
+    "from": "RES-20260716-009",
+    "to": "RES-20260816-012",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "frostbite",
+          "froxel",
+          "participatingmedia",
+          "temporalintegration",
+          "volumetric",
+          "volumetricshadow"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  }
+]

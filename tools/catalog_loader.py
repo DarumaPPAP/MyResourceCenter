@@ -75,6 +75,7 @@ def load_originals() -> list[dict]:
     originals = list(load_json(CATALOG / "originals.json", []))
     refs = load_json(CEDEC_ORIGINALS, [])
     resources = {row.get("id"): row for row in load_resources()}
+    identities = {row.get("resourceId"): row for row in load_json(CATALOG / "document-identities.json", [])}
     known = {row.get("driveId") for row in originals if row.get("driveId")}
     for ref in refs:
         resource = resources.get(ref.get("resourceId"), {})
@@ -85,7 +86,7 @@ def load_originals() -> list[dict]:
             continue
         originals.append({
             "kind": "drive",
-            "file": resource.get("title") or ref.get("resourceId"),
+            "file": identities.get(ref.get("resourceId"), {}).get("filename") or resource.get("title") or ref.get("resourceId"),
             "driveId": drive_id,
             "sizeBytes": None,
             "url": url,

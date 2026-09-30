@@ -30,3 +30,7 @@ catalog/assets.json        = Asset identity / policy / shallow inventory summary
 ```
 
 `legacy-document-metadata.json` 内に旧 `sources/markdown/...` pathが残っていても、それはmigration provenanceであり実ファイルへのactive dependencyではありません。Validatorは画像参照を `generated/figures/legacy/` へ解決します。
+
+## Knowledge Brain contracts
+
+`knowledge-brain-schema.json` is the additive shared Resource contract. `document-identities.json` preserves DOC↔RES↔Drive mapping; `resource-assignments.json` records one evaluation per Resource. `collection-assignment-candidates.json`, `collection-candidates.json`, and `relation-candidates.json` never promote themselves to canonical knowledge. `document-presentation.json` is private; publish only the generated allowlist projection. `generated/ai/resource-index.json` is separate private retrieval metadata with Original pointers and summary classification. See `docs/knowledge-brain.md`.

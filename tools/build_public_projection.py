@@ -4,10 +4,14 @@ import argparse
 import json
 import os
 import subprocess
+import shutil
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 from knowledge_index import stable_document_id
+from resource_identity import unsafe_url_values
+from thumbnail_artifact import validate_thumbnail_asset,stable_thumbnail_path,no_symlink_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
@@ -62,17 +66,26 @@ def apply_nested_allowlists(item: dict, config: dict) -> dict:
     return item
 
 
-def build(output: Path) -> dict:
-    schema = load_json(SCHEMA_PATH)
+def validate_png_asset(path: Path) -> bool:
+    return path.suffix == '.png' and validate_thumbnail_asset(path)
+
+
+def build(output: Path, *, root=None) -> dict:
+    source_root = Path(root) if root is not None else ROOT
+    schema = load_json(source_root / "security/public-schema.json" if root is not None else SCHEMA_PATH)
     if schema.get("policy") != "allowlist-only":
         raise RuntimeError("public schema must use allowlist-only policy")
 
     output.mkdir(parents=True, exist_ok=True)
     counts = {}
+    visible_ids = {row['id'] for row in load_manifest_rows(source_root / 'catalog/resources.json')
+                   if row.get('visibility', 'public-metadata') == 'public-metadata'}
+    collection_rules = load_json(source_root / 'catalog/collection-rules.json')
+
 
     for name, config in schema["collections"].items():
         if "objectSource" in config:
-            source = load_json(ROOT / config["objectSource"])
+            source = load_json(source_root / config["objectSource"])
             projected = project_row(source, config["publicFields"])
             (output / f"{name}.json").write_text(
                 json.dumps(projected, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -84,12 +97,20 @@ def build(output: Path) -> dict:
             continue
 
         if "manifest" in config:
-            rows = load_manifest_rows(ROOT / config["manifest"])
+            rows = load_manifest_rows(source_root / config["manifest"])
         else:
-            rows = load_json(ROOT / config["source"])
+            rows = load_json(source_root / config["source"])
 
         public_rows = []
         for row in rows:
+            if name in {'resources', 'websites'} and row.get('id') not in visible_ids:
+                continue
+            if name == 'document-presentation' and (
+                row.get('publicationState') != 'public-metadata-approved' or row.get('resourceId') not in visible_ids
+            ):
+                continue
+            if name == 'relations' and not {row.get('from'), row.get('to')} <= visible_ids:
+                continue
             item = apply_nested_allowlists(
                 project_row(row, config["publicFields"]),
                 config,
@@ -98,6 +119,26 @@ def build(output: Path) -> dict:
                 # Use the same deterministic DOC-* identity as PR3 Section/Chunk Index.
                 # The private path participates only in ID generation and is never projected.
                 item = {"id": stable_document_id(row), **item}
+            if name == 'collections':
+                item['resources'] = [member for member in item.get('resources', []) if member.get('id') in visible_ids]
+                item['category'] = collection_rules.get(row['id'], {}).get('category', 'Tools')
+            if name == 'document-presentation':
+                thumbnail = item.get('thumbnail')
+                if thumbnail:
+                    if not stable_thumbnail_path(thumbnail,row['documentId']) or not re.fullmatch(r'assets/generated/documents/DOC-[A-Za-z0-9_-]+\.(?:png|webp)', thumbnail):
+                        raise ValueError('thumbnail must use the stable document asset path')
+                    source = source_root / thumbnail
+                    if not no_symlink_path(source,source_root):
+                        raise ValueError('thumbnail artifact missing or outside generated document assets')
+                    if not validate_thumbnail_asset(source):
+                        raise ValueError('thumbnail must contain a bounded valid PNG/WebP')
+                    destination = output / thumbnail
+                    destination.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(source, destination)
+                # Missing images remain an explicit, normal presentation fallback.
+                item['thumbnail'] = thumbnail or None
+            if unsafe_url_values(item):
+                raise ValueError('unsafe or credential-bearing public URL')
             public_rows.append(item)
 
         (output / f"{name}.json").write_text(
