@@ -15,3 +15,15 @@ Validatorはexact DOC-ID path、PNG/WebPだけ、no symlink/traversal、4MiB上�
 116 presentation、RES/DOC/Drive identity、COL-OITを含むcanonical collections12、canonical relations23、既存AI compactの値は保持。Drive変更なし。今回のPRはMergeしない。
 
 残存制約：Original34件は32MiB取得上限、旧16件はSources正本未確認。全文coverage・language/English routingのpendingは従来どおり。Pillowはbuild/validation依存でbrowser runtime依存はなし。CI結果は両PRの最新headのChecksを参照する。
+
+## Multi-Collection Candidate Discovery 修正（2026-10-01）
+
+何らかのCanonical Collection所属済みというだけでResourceを探索から除外する処理を撤去した。全Resourceからspecific canonical topicを探索し、既存Canonical CollectionのtopicsまたはRuleのspecific anchorsが明示するTopicだけを重複抑止する。Generic topic、support、Title類似だけでは抑止しない。Candidate Quality Gate、Role推定、ID/history、Canonical membership/Role、Relation、Identity、Thumbnail、Registration、Public Projection schemaは維持。
+
+必須Regression Test2件は変更前にRED（無関係な所属で候補0件、既存同Topicに重複候補1件）、修正後GREEN。Specific anchor/support境界とValidator受理/拒否も追加。Candidate35、Validator10を含む8 Python suites139 tests、Baseline33＋追加13コマンド全PASS。独立レビューで指摘なし。
+
+実Catalog再生成差分：全Catalog JSONとAI Compactはbyte一致。New Collection CandidateはRayTracing1件・4資料のまま、TAAなし。Canonical Collections12、membership/Role、assignments、Relation23、Relation Candidate33、Identity116、Presentation116を保持。生成対象のpublic JSON7件＋画像66件（計73ファイル）もbyte一致。
+
+Portal manifestのsourceCommitはpublic artifactの生成元commitとして維持する。根拠：tools/build_public_projection.pyのsource_commit()/manifestは生成時にcommitとgeneratedAtを記録し、Portal docs/portal-detail-collection-v1.mdは「生成元MyResourceCenter Head」と説明。Portal tools/validate_portal.pyは40文字SHAと件数を検証し、最新remote headとの一致要件はない。公開内容が完全一致したため既存artifact生成元a3d8e5fe792015580e54a63edbd4434fc2837e47を保持し、Portal PR71への変更は行わない。Portal Validator/Viewer/Trend/Node回帰は再実行済み。
+
+既存Backend PR103だけを更新し、最新headのCI結果をPR本文へ記録する。Mergeは行わない。

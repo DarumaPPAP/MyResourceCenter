@@ -1,7 +1,7 @@
 import copy
 import unittest
 from validate_knowledge_brain import validate_data
-from collection_assignment import backfill,new_collection_candidates
+from collection_assignment import backfill,new_collection_candidates,merge_candidate_queue
 from knowledge_brain import build_compact
 
 class ValidationTests(unittest.TestCase):
@@ -44,6 +44,26 @@ class ValidationTests(unittest.TestCase):
             self.assertTrue(self.validate(**modified),field)
         modified=copy.deepcopy(inputs);modified['collection_candidates'][0]['suggestedReadingPath'][0]['role']='research'
         self.assertTrue(self.validate(**modified))
+
+    def test_candidate_with_unrelated_canonical_membership_is_valid(self):
+        inputs=self.candidate_inputs();resources=inputs['resources']
+        collections=[{'id':'COL-AUDIO','title':'Audio','topics':['Audio'],
+                      'resources':[{'id':r['id'],'role':'overview'} for r in resources]}]
+        _,assignments,assignment_candidates,_=backfill(resources,collections,{})
+        inputs.update(collections=collections,assignments=assignments,
+                      assignment_candidates=assignment_candidates,
+                      compact=build_compact(resources,[],collections,[]))
+        self.assertEqual(self.validate(**inputs),[])
+
+    def test_pending_duplicate_of_canonical_topic_is_invalid(self):
+        inputs=self.candidate_inputs()
+        collections=[{'id':'COL-RAY','title':'Ray tracing','topics':['RayTracing'],'resources':[]}]
+        _,assignments,assignment_candidates,_=backfill(inputs['resources'],collections,{})
+        inputs.update(collections=collections,assignments=assignments,
+                      assignment_candidates=merge_candidate_queue(assignment_candidates,[]),
+                      compact=build_compact(inputs['resources'],[],collections,[]))
+        self.assertEqual(self.validate(**inputs),
+                         ['Collection candidate requires diverse evidenced roles and explainable progression'])
 
     def test_same_topic_all_overview_pending_cluster_is_not_a_reading_guide(self):
         inputs=self.candidate_inputs();candidate=inputs['collection_candidates'][0]

@@ -170,16 +170,24 @@ def suggest_candidate_role(resource, shared_topics=()):
             if matches[role]: return {'resourceId':resource['id'],'role':role,'evidence':matches[role]}
     return None
 
-def new_collection_candidates(resources, assignments, canonical_terms):
-    assigned={a['resourceId'] for a in assignments if a['collectionAssignment']=='assigned'}
+def represented_collection_topics(collections, rules, canonical_topics):
+    """Explicit canonical scope only; broad support cannot represent a topic."""
+    rules=rules or {}
+    represented={normalize(term) for collection in collections
+                 for term in list(collection.get('topics') or [])+
+                 list(rules.get(collection['id'],{}).get('anchors') or [])}
+    return represented&set(canonical_topics)
+
+def new_collection_candidates(resources, assignments, canonical_terms, *, collections=(), rules=None):
     role_labels={normalize(cue) for cues in ROLE_CUES.values() for cue in cues}|{normalize(role) for role in ROLES}
     excluded=GENERIC|role_labels
     canonical={normalize(t):t for t in sorted(canonical_terms) if normalize(t) not in excluded}
+    discoverable=set(canonical)-represented_collection_topics(collections,rules,canonical)
     by_id={r['id']:r for r in resources}
     groups={}
     for resource in resources:
-        if resource['id'] in assigned: continue
-        for topic in sorted(tokens(resource)&set(canonical)):
+        # Membership elsewhere does not prevent discovery of another topic.
+        for topic in sorted(tokens(resource)&discoverable):
             groups.setdefault(topic,[]).append(resource['id'])
     output=[]
     seen=set()

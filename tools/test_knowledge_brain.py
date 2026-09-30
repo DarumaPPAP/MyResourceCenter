@@ -178,6 +178,51 @@ class CollectionCandidateQualityTests(unittest.TestCase):
     def cluster(self, titles, topic='FluidSimulation', **metadata):
         return [res('RES-'+str(i), title=title, tags=[topic], **metadata) for i,title in enumerate(titles)]
 
+    def build_candidate_fixture(self, resources, collections, rules):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);catalog=root/'catalog';catalog.mkdir()
+            for name,value in {
+                'resources.json':{'shards':['resources-00.json']},
+                'resources-00.json':resources,'collections.json':collections,
+                'collection-rules.json':rules,'relations.json':[],
+                'taxonomy.json':{'tags':['FluidSimulation','Audio','Graphics']},
+            }.items():
+                (catalog/name).write_text(json.dumps(value))
+            build(root)
+            self.assertEqual(json.loads((catalog/'collections.json').read_text()),collections)
+            return json.loads((catalog/'collection-candidates.json').read_text())
+
+    def test_unrelated_canonical_membership_does_not_block_new_topic_candidate(self):
+        resources=self.cluster(['Fluid basics','Fluid implementation','Fluid production case study'])
+        collections=[{'id':'COL-OTHER','topics':['Audio'],
+                      'resources':[{'id':r['id'],'role':'overview'} for r in resources]}]
+        queue=self.build_candidate_fixture(resources,collections,{'COL-OTHER':{'anchors':['Audio']}})
+        self.assertEqual(len(queue),1)
+        self.assertEqual(queue[0]['members'],sorted(r['id'] for r in resources))
+        self.assertEqual([s['role'] for s in queue[0]['suggestedReadingPath']],
+                         ['foundation','implementation','production-case'])
+
+    def test_existing_canonical_topic_blocks_duplicate_new_collection(self):
+        incoming=self.cluster(['Fluid basics','Fluid implementation','Fluid production case study'])
+        existing=[{**r,'id':r['id']+'-old'} for r in incoming]
+        collections=[{'id':'COL-FLUID','topics':['FluidSimulation'],
+                      'resources':[{'id':r['id'],'role':role} for r,role in zip(
+                          existing,['foundation','implementation','production-case'])]}]
+        self.assertEqual(self.build_candidate_fixture(existing+incoming,collections,
+                         {'COL-FLUID':{'anchors':['FluidSimulation']}}),[])
+
+    def test_specific_anchor_blocks_duplicate_but_support_and_generic_scope_do_not(self):
+        resources=self.cluster(['Fluid basics','Fluid implementation','Fluid production case study'])
+        collection={'id':'COL-OTHER','topics':['Graphics'],'resources':[]}
+        for rule,expected in [({'anchors':['Fluid Simulation']},0),
+                              ({'anchors':['Graphics'],'support':['FluidSimulation']},1)]:
+            with self.subTest(rule=rule):
+                before=copy.deepcopy((resources,collection,rule))
+                queue=new_collection_candidates(resources,[],{'FluidSimulation'},
+                    collections=[collection],rules={'COL-OTHER':rule})
+                self.assertEqual(len(queue),expected)
+                self.assertEqual((resources,collection,rule),before)
+
     def test_three_overviews_do_not_form_a_reading_guide(self):
         resources=self.cluster(['Fluid overview','Fluid overview part 2','Fluid overview part 3'])
         self.assertEqual(new_collection_candidates(resources,[],{'FluidSimulation'}),[])

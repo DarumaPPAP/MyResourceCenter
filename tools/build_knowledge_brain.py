@@ -18,7 +18,7 @@ def build(root=ROOT):
     relations=load_json(catalog/'relations.json')
     taxonomy=load_json(catalog/'taxonomy.json')
     terms=set(taxonomy['tags'])|{topic for c in collections for topic in c['topics']}
-    new_candidates=new_collection_candidates(resources,assignments,terms)
+    new_candidates=new_collection_candidates(resources,assignments,terms,collections=collections,rules=rules)
     relation_queue=relation_candidates(resources,relations)
     assignment_candidates=merge_candidate_queue(assignment_candidates,assignment_decisions)
     new_candidates=merge_candidate_queue(new_candidates,load_json(catalog/'collection-candidates.json',[]))

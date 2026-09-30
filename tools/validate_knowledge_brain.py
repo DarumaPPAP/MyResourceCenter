@@ -62,7 +62,7 @@ def validate_data(*,resources,identities,collections,relations,rules,assignments
         if c.get('status')=='pending-review':
             # Rebuild only from actual resource metadata. Closed legacy records
             # remain review history and are not retroactively promoted/rejected.
-            expected=next((item for item in new_collection_candidates(resources,assignments,c.get('sharedTopics',[])) if item['id']==c.get('id')),None)
+            expected=next((item for item in new_collection_candidates(resources,assignments,c.get('sharedTopics',[]),collections=collections,rules=rules) if item['id']==c.get('id')),None)
             if expected is None or any(c.get(field)!=value for field,value in expected.items()):
                 errors.append('Collection candidate requires diverse evidenced roles and explainable progression')
     for c in relation_candidates:
@@ -79,7 +79,7 @@ def validate():
     if not original_ids<={d['driveId'] for d in identities}:errors.append('registered Original missing from RES/DOC mapping')
     taxonomy=load_json(CATALOG/'taxonomy.json');collections=load_json(CATALOG/'collections.json')
     terms=set(taxonomy['tags'])|{t for c in collections for t in c['topics']}
-    expected=new_collection_candidates(resources,load_json(CATALOG/'resource-assignments.json'),terms)
+    expected=new_collection_candidates(resources,load_json(CATALOG/'resource-assignments.json'),terms,collections=collections,rules=load_json(CATALOG/'collection-rules.json'))
     if load_json(CATALOG/'collection-candidates.json')!=merge_candidate_queue(expected,load_json(CATALOG/'collection-candidates.json')):errors.append('new Collection candidates deterministic rebuild mismatch')
     presentation=load_json(CATALOG/'document-presentation.json')
     if {d.get('resourceId') for d in presentation}!={d['resourceId'] for d in identities} or len(presentation)!=len(identities):errors.append('Document presentation coverage mismatch')
