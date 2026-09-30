@@ -1,7 +1,7 @@
 import copy
 import unittest
 from validate_knowledge_brain import validate_data
-from collection_assignment import backfill
+from collection_assignment import backfill,new_collection_candidates
 from knowledge_brain import build_compact
 
 class ValidationTests(unittest.TestCase):
@@ -31,6 +31,30 @@ class ValidationTests(unittest.TestCase):
         queue=[{'id':'CAN-REL-X','from':'RES-A','to':'RES-missing','relation':'related','reason':'why','evidence':[],'status':'pending-review'}]
         self.assertTrue(self.validate(relation_candidates=queue))
         self.assertTrue(self.validate(relation_candidates=queue*2))
+    def candidate_inputs(self):
+        resources=[{'id':f'RES-{i}','kind':'website','title':title,'url':f'https://example.com/{i}','topics':['RayTracing'],'tags':[]} for i,title in enumerate(['Ray tracing basics','Ray tracing implementation','Ray tracing production case'])]
+        _,assignments,_,_=backfill(resources,[],{})
+        candidates=new_collection_candidates(resources,assignments,{'RayTracing'})
+        return {'resources':resources,'identities':[],'assignments':assignments,'collection_candidates':candidates,'compact':build_compact(resources,[],[],[])}
+
+    def test_pending_reading_guide_requires_actual_role_evidence_and_progression(self):
+        inputs=self.candidate_inputs();self.assertEqual(self.validate(**inputs),[])
+        for field in ('roleEvidence','progressionReason'):
+            modified=copy.deepcopy(inputs);modified['collection_candidates'][0].pop(field)
+            self.assertTrue(self.validate(**modified),field)
+        modified=copy.deepcopy(inputs);modified['collection_candidates'][0]['suggestedReadingPath'][0]['role']='research'
+        self.assertTrue(self.validate(**modified))
+
+    def test_same_topic_all_overview_pending_cluster_is_not_a_reading_guide(self):
+        inputs=self.candidate_inputs();candidate=inputs['collection_candidates'][0]
+        candidate['suggestedReadingPath']=[{'id':r['id'],'role':'overview'} for r in inputs['resources']]
+        self.assertTrue(self.validate(**inputs))
+
+    def test_closed_legacy_history_is_preserved_without_retroactive_role_gate(self):
+        inputs=self.candidate_inputs();candidate=inputs['collection_candidates'][0]
+        candidate.pop('roleEvidence');candidate.pop('progressionReason');candidate['status']='rejected'
+        self.assertEqual(self.validate(**inputs),[])
+
     def test_private_payload_inside_summary_is_rejected(self):
         idx=copy.deepcopy(self.compact);idx['resources'][0]['derivedSummary']={'text':'x','classification':'source-grounded-derived','basis':[{'token':'private'}]}
         self.assertTrue(self.validate(compact=idx))

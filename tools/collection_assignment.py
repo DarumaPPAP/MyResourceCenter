@@ -5,9 +5,30 @@ import re
 import unicodedata
 from itertools import combinations
 from knowledge_index import stable_id
+from knowledge_brain import safe_summary
 
 ROLES=('foundation','overview','implementation','production-case','optimization','failure-case','research','advanced')
 GENERIC={'unity','unreal','shader','optimization','graphics','gamedevelopment','programming','ai','tools','architecture','quality','geometry','lighting','transparency','modeling'}
+
+# Candidate roles are suggestions backed by local metadata, never canonical roles.
+# Explicit cues only: a resource with no supported cue gets no invented overview.
+ROLE_CUES={
+    'foundation':('introduction','intro','basics','basic','primer','getting started','foundation','入門','基礎'),
+    'overview':('overview','概要','概説'),
+    'implementation':('implementation','implementing','algorithm','architecture','pipeline','実装'),
+    'production-case':('production','production case','case study','導入事例','制作事例'),
+    'optimization':('optimization','performance','profiling','高速化','軽量化','最適化'),
+    'failure-case':('failure case','failure analysis','postmortem','pitfalls','失敗事例','失敗分析'),
+    'research':('siggraph','paper','research','novel','研究','論文'),
+    'advanced':('advanced','応用','高度'),
+}
+ROLE_SPECIFICITY=('failure-case','production-case','optimization','advanced','research','implementation','foundation','overview')
+ROLE_PURPOSE={
+    'foundation':'learn the prerequisites', 'overview':'orient within the topic',
+    'implementation':'build the technique', 'production-case':'study its production application',
+    'optimization':'improve measured performance', 'failure-case':'understand limitations and failures',
+    'research':'examine research directions', 'advanced':'extend to advanced material',
+}
 
 def normalize(value):
     return re.sub(r'[^\w]+','',unicodedata.normalize('NFKC',str(value)).casefold())
@@ -96,9 +117,65 @@ def backfill(resources, collections, rules, assignment_decisions=()):
         'unassignedResources':sum(a['collectionAssignment']=='unassigned' for a in assignments),
         'candidateResources':sum(a['collectionAssignment']=='candidate' for a in assignments)}
 
+def role_cue_match(value, cue):
+    """Match whole English words or an exact canonical metadata label."""
+    if normalize(value)==normalize(cue): return True
+    if cue.isascii():
+        return bool(re.search(r'(?<![A-Za-z0-9])'+re.escape(cue)+r'(?![A-Za-z0-9])',str(value),re.I))
+    return cue in str(value)
+
+def suggest_candidate_role(resource, shared_topics=()):
+    """Return a supported suggestion and replayable evidence, or None.
+
+    Shared topics establish the domain only; they cannot also establish a role.
+    The existing summary allowlist verifies source-grounded-derived provenance.
+    """
+    shared={normalize(topic) for topic in shared_topics}
+    signals=[]
+    for field in ('tags','topics','topic'):
+        values=resource.get(field) or []
+        if isinstance(values,str): values=[values]
+        for value in values:
+            for part in str(value).split('/'):
+                value=part.strip()
+                if value and normalize(value) not in shared: signals.append((field,value,None))
+    signals.append(('title',str(resource.get('title') or ''),None))
+    summary=safe_summary(resource)
+    if summary: signals.append(('derivedSummary',summary['text'],summary['basis']))
+    # Preserve the input priority: canonical tags/topics, title, trusted summary.
+    for field in ('tags','topics','topic','title','derivedSummary'):
+        matches={role:[] for role in ROLES}
+        for signal_field,value,basis in signals:
+            if field!=signal_field: continue
+            for role,cues in ROLE_CUES.items():
+                for cue in cues:
+                    if not role_cue_match(value,cue): continue
+                    evidence={'field':field,'value':value,'matched':cue}
+                    if basis: evidence['basis']=list(basis)
+                    matches[role].append(evidence)
+        # A named game-world rendering talk needs independent engine/game context;
+        # generic "rendering in Unity" or a level label cannot imply production.
+        if field=='title':
+            title=str(resource.get('title') or '')
+            game_world=re.search(r'\b(?:rendering|lighting|ray tracing|graphics)\b.*\bthe world of\s+(.+)',title,re.I)
+            if game_world:
+                game=normalize(game_world.group(1))
+                engine=resource.get('engine') or ''
+                if game and game in {normalize(part.strip()) for part in str(engine).split('/')}:
+                    matches['production-case'].extend([
+                        {'field':'title','value':title,'matched':game_world.group(0)},
+                        {'field':'engine','value':engine,'matched':game_world.group(1)},
+                    ])
+        for role in ROLE_SPECIFICITY:
+            if matches[role]: return {'resourceId':resource['id'],'role':role,'evidence':matches[role]}
+    return None
+
 def new_collection_candidates(resources, assignments, canonical_terms):
     assigned={a['resourceId'] for a in assignments if a['collectionAssignment']=='assigned'}
-    canonical={normalize(t):t for t in canonical_terms if normalize(t) not in GENERIC}
+    role_labels={normalize(cue) for cues in ROLE_CUES.values() for cue in cues}|{normalize(role) for role in ROLES}
+    excluded=GENERIC|role_labels
+    canonical={normalize(t):t for t in sorted(canonical_terms) if normalize(t) not in excluded}
+    by_id={r['id']:r for r in resources}
     groups={}
     for resource in resources:
         if resource['id'] in assigned: continue
@@ -108,12 +185,21 @@ def new_collection_candidates(resources, assignments, canonical_terms):
     seen=set()
     for topic,members in sorted(groups.items()):
         members=sorted(set(members))
-        if len(members)<3 or tuple(members) in seen: continue
+        evidence=[suggest_candidate_role(by_id[m],[canonical[topic]]) for m in members]
+        evidence=[item for item in evidence if item is not None]
+        members=sorted(item['resourceId'] for item in evidence)
+        roles={item['role'] for item in evidence}
+        if len(members)<3 or len(roles)<2 or tuple(members) in seen: continue
         seen.add(tuple(members))
+        evidence.sort(key=lambda item:(ROLES.index(item['role']),item['resourceId']))
+        role_order=[role for role in ROLES if role in roles]
+        progression=' → '.join(f'{role}: {ROLE_PURPOSE[role]}' for role in role_order)
         output.append({'id':stable_id('CAN-COL',topic,*members),'suggestedTitle':canonical[topic],
-                       'reason':'three or more unassigned resources share an explicit canonical topic',
+                       'reason':'three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression',
                        'members':members,'sharedTopics':[canonical[topic]],
-                       'suggestedReadingPath':[{'id':m,'role':'overview'} for m in members],
+                       'suggestedReadingPath':[{'id':item['resourceId'],'role':item['role']} for item in evidence],
+                       'roleEvidence':evidence,
+                       'progressionReason':{'roleOrder':role_order,'reason':progression},
                        'status':'pending-review'})
     return output
 
@@ -138,6 +224,9 @@ def merge_candidate_queue(generated, existing):
         entry=copy.deepcopy(candidate)
         previous=decisions.get(entry['id'],{})
         if previous.get('status') in {'approved','rejected'}:
+            # Retain review metadata (reviewReason, reviewedAt, future review fields)
+            # while refreshing generated evidence/reason under the current rules.
+            entry={**copy.deepcopy(previous),**entry}
             entry['status']=previous['status']
         result.append(entry)
     generated_ids={c['id'] for c in generated}

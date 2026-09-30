@@ -43,6 +43,7 @@ Title priorityは `Manual override → Native first-page/first-slide main headin
 Filename fallbackにTitle provenanceを残し、fallbackだけでOriginal inspection完了にしない。
 
 Thumbnailは実OriginalのPDF Page 1 / PPTX Slide 1から生成するStatic derived artifact。安定IDによる `assets/generated/documents/<stable-id>.<image-extension>` を使用し、rendererが返した安全な画像だけを公開する。
+Render結果のlossless PNGは一時workspace内だけで扱い、公開用はfull-page WebP（long edge1200px / quality85）へ分離する。Codec不在時だけ検証済みstatic PNGへfallbackする。許可拡張子PNG/WebP、exact DOC-ID path、実画像content、no symlink/traversal、4MiB上限、bounded dimensionsを検証する。WebP公開検証はpinned Pillowで完全decodeを必須とし、PNGはmetadata/animationを拒否して全pixel streamを検証する。
 表示はfixed container / `object-fit: contain` / neutral background / lazy loadingとしcropしない。Missing / failed / renderer unavailableには明示fallbackを用いる。Browser runtimeでOriginalを毎回Renderしない。ThumbnailはEvidenceではない。
 
 処理状態は独立に記録する:
@@ -82,6 +83,7 @@ Collection評価だけを理由にOriginal全文を毎回再取得しない。
 既存Resource全件と `COL-OIT` / AVBOITを監査し、強いTags / Topics / Evidenceが確認できた欠落だけを補う。
 
 未所属Resourceが意味のあるClusterを作る場合は `catalog/collection-candidates.json` に新Collection候補を保存する。
+成立条件はspecific canonical topic、独立Role根拠付きmember3件以上、2種類以上のsuggested reading roles、説明可能な読み順。全overview / generic topicだけでは生成しない。Roleはtitle / canonical tag/topic / engine context / trusted source-grounded-derived summaryから候補として推定し、共通TopicだけをRole根拠にしない。roleEvidence / progressionReasonはprivate queue内に保持し、Publicへ公開しない。Original再読は行わず、approved/rejected履歴を保持する。
 CandidateにはID / suggested title / reason / member RES IDs / shared topics / suggested reading path / suggested roles / statusを持たせる。
 `Pending review → Review → Approved → catalog/collections.json` の順で扱い、自動でCanonical Collectionを作らない。
 

@@ -74,6 +74,26 @@ class ProjectionTests(unittest.TestCase):
         asset.write_bytes(b'%PDF original source bytes')
         with self.assertRaises(ValueError):self.build()
 
+    def test_valid_webp_delivery_uses_same_stable_document_identity(self):
+        from PIL import Image
+        self.docs[0]['thumbnail']='assets/generated/documents/DOC-A.webp'
+        (self.root/'catalog/document-presentation.json').write_text(json.dumps(self.docs))
+        asset=self.root/self.docs[0]['thumbnail'];asset.parent.mkdir(parents=True)
+        Image.new('RGB',(1200,800),'white').save(asset,'WEBP',quality=85)
+        try:output=self.build()
+        except ValueError as exc:self.fail(f'valid bounded WebP delivery rejected: {exc}')
+        self.assertTrue((output/self.docs[0]['thumbnail']).is_file())
+        self.assertEqual(validate(output),[])
+
+    def test_standalone_boundary_rejects_cross_document_and_arbitrary_paths(self):
+        from PIL import Image
+        output=self.build();path=output/'document-presentation.json'
+        for thumbnail in ['assets/generated/documents/DOC-B.webp','unexpected.webp']:
+            asset=output/thumbnail;asset.parent.mkdir(parents=True,exist_ok=True)
+            Image.new('RGB',(100,100)).save(asset,'WEBP')
+            rows=json.loads(path.read_text());rows[0]['thumbnail']=thumbnail;path.write_text(json.dumps(rows))
+            self.assertTrue(validate(output))
+
     def test_missing_thumbnail_artifact_rejected(self):
         self.docs[0]['thumbnail']='assets/generated/documents/DOC-A.png'
         (self.root/'catalog/document-presentation.json').write_text(json.dumps(self.docs))

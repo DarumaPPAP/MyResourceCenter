@@ -7,6 +7,7 @@ from resource_identity import validate_identity
 from document_presentation import resolve_title
 from collection_assignment import backfill,new_collection_candidates,relation_candidates as generate_relation_candidates,merge_candidate_queue,ROLES
 from knowledge_brain import validate_compact
+from thumbnail_artifact import stable_thumbnail_path,validate_thumbnail_asset,no_symlink_path
 
 SOURCE_STATES={'PENDING_ORIGINAL_RETRIEVAL','PENDING_SOURCE_VERIFICATION','SOURCE_READABLE','SOURCE_UNVERIFIED','BLOCKED_ORIGINAL_UNREADABLE','BLOCKED_TRANSPORT_SIZE_LIMIT'}
 THUMB_STATES=SOURCE_STATES|{'RENDERED','PENDING_RENDERER','FAILED'}
@@ -31,10 +32,10 @@ def validate_data(*,resources,identities,collections,relations,rules,assignments
             if not re.fullmatch(r'[a-f0-9]{64}',str(d.get('sourceSha256',''))) or d.get('firstUnit')!=1:errors.append(f'{label}: acquired Original hash/first-unit provenance required')
         thumbnail=d.get('thumbnail')
         if thumbnail:
-            if d.get('thumbnailStatus')!='RENDERED' or thumbnail!=f'assets/generated/documents/{label}.png':errors.append(f'{label}: invalid stable thumbnail/provenance')
+            if d.get('thumbnailStatus')!='RENDERED' or not stable_thumbnail_path(thumbnail,label):errors.append(f'{label}: invalid stable thumbnail/provenance')
             if asset_root is not None:
                 p=asset_root/thumbnail
-                if not p.is_file() or p.is_symlink() or not p.read_bytes().startswith(b'\x89PNG\r\n\x1a\n'):errors.append(f'{label}: missing/invalid thumbnail artifact')
+                if not no_symlink_path(p,asset_root) or not validate_thumbnail_asset(p):errors.append(f'{label}: missing/invalid thumbnail artifact')
         elif d.get('thumbnailStatus')=='RENDERED':errors.append(f'{label}: rendered thumbnail cannot be absent')
     ids=[a.get('resourceId') for a in assignments]
     if len(ids)!=len(set(ids)) or set(ids)!=resource_ids:errors.append('every Resource requires one Collection evaluation')
@@ -58,6 +59,12 @@ def validate_data(*,resources,identities,collections,relations,rules,assignments
         members=c.get('members',[])
         if len(members)<3 or len(members)!=len(set(members)) or not set(members)<=resource_ids or not c.get('sharedTopics'):errors.append('invalid Collection cluster candidate')
         if any(m.get('id') not in members or m.get('role') not in ROLES for m in c.get('suggestedReadingPath',[])):errors.append('invalid suggested reading path')
+        if c.get('status')=='pending-review':
+            # Rebuild only from actual resource metadata. Closed legacy records
+            # remain review history and are not retroactively promoted/rejected.
+            expected=next((item for item in new_collection_candidates(resources,assignments,c.get('sharedTopics',[])) if item['id']==c.get('id')),None)
+            if expected is None or any(c.get(field)!=value for field,value in expected.items()):
+                errors.append('Collection candidate requires diverse evidenced roles and explainable progression')
     for c in relation_candidates:
         if c.get('from') not in resource_ids or c.get('to') not in resource_ids or c.get('from')==c.get('to') or c.get('relation')!='related' or not c.get('evidence'):errors.append('invalid Relation candidate')
     if relation_candidates!=merge_candidate_queue(generate_relation_candidates(resources,relations),relation_candidates):errors.append('Relation candidates deterministic rebuild mismatch')

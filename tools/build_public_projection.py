@@ -6,13 +6,12 @@ import os
 import subprocess
 import shutil
 import re
-import struct
-import zlib
 from datetime import datetime, timezone
 from pathlib import Path
 
 from knowledge_index import stable_document_id
 from resource_identity import unsafe_url_values
+from thumbnail_artifact import validate_thumbnail_asset,stable_thumbnail_path,no_symlink_path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
@@ -68,22 +67,7 @@ def apply_nested_allowlists(item: dict, config: dict) -> dict:
 
 
 def validate_png_asset(path: Path) -> bool:
-    data=path.read_bytes()
-    if not data.startswith(b'\x89PNG\r\n\x1a\n'):return False
-    offset=8;first=True;image_data=False
-    while offset+12<=len(data):
-        length=struct.unpack('>I',data[offset:offset+4])[0]
-        kind=data[offset+4:offset+8];end=offset+12+length
-        if end>len(data):return False
-        payload=data[offset+8:end-4]
-        if zlib.crc32(kind+payload)&0xffffffff!=struct.unpack('>I',data[end-4:end])[0]:return False
-        if first:
-            if kind!=b'IHDR' or length!=13 or not all(struct.unpack('>II',payload[:8])):return False
-            first=False
-        if kind==b'IDAT':image_data=True
-        if kind==b'IEND':return length==0 and end==len(data) and image_data
-        offset=end
-    return False
+    return path.suffix == '.png' and validate_thumbnail_asset(path)
 
 
 def build(output: Path, *, root=None) -> dict:
@@ -141,14 +125,13 @@ def build(output: Path, *, root=None) -> dict:
             if name == 'document-presentation':
                 thumbnail = item.get('thumbnail')
                 if thumbnail:
-                    expected = f"assets/generated/documents/{row['documentId']}.png"
-                    if thumbnail != expected or not re.fullmatch(r'assets/generated/documents/DOC-[A-Za-z0-9_-]+\.png', thumbnail):
+                    if not stable_thumbnail_path(thumbnail,row['documentId']) or not re.fullmatch(r'assets/generated/documents/DOC-[A-Za-z0-9_-]+\.(?:png|webp)', thumbnail):
                         raise ValueError('thumbnail must use the stable document asset path')
                     source = source_root / thumbnail
-                    if not source.is_file() or source.is_symlink() or not source.resolve().is_relative_to((source_root / 'assets/generated/documents').resolve()):
+                    if not no_symlink_path(source,source_root):
                         raise ValueError('thumbnail artifact missing or outside generated document assets')
-                    if not validate_png_asset(source):
-                        raise ValueError('thumbnail must contain a complete valid PNG')
+                    if not validate_thumbnail_asset(source):
+                        raise ValueError('thumbnail must contain a bounded valid PNG/WebP')
                     destination = output / thumbnail
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(source, destination)

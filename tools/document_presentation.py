@@ -265,13 +265,14 @@ def _pdf_title(path):
     return _main_heading(lines, float(page.get("height"))), True
 
 
+from thumbnail_artifact import write_delivery_thumbnail
+
 def _pdf_thumbnail(path, output_dir, document_id):
     fitz = _fitz()
     executable = shutil.which("pdftoppm")
     if fitz is None and executable is None:
         return None
     output_dir.mkdir(parents=True, exist_ok=True)
-    destination = output_dir / f"{document_id}.png"
     # Render in a temporary directory and replace atomically; a stale/symlink
     # destination cannot redirect the renderer's write to an unrelated file.
     with tempfile.TemporaryDirectory(prefix=".thumbnail-", dir=output_dir) as temp:
@@ -279,15 +280,14 @@ def _pdf_thumbnail(path, output_dir, document_id):
         if fitz is not None:
             with fitz.open(path) as document:
                 page = document[0]
-                scale = 720 / max(page.rect.width, page.rect.height)
+                scale = 1200 / max(page.rect.width, page.rect.height)
                 page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False).save(temporary_image)
         else:
-            _run([executable, "-f", "1", "-l", "1", "-singlefile", "-scale-to", "720",
+            _run([executable, "-f", "1", "-l", "1", "-singlefile", "-scale-to", "1200",
                   "-png", str(path), str(temporary_image.with_suffix(""))])
         if not temporary_image.is_file() or temporary_image.stat().st_size < 24:
             raise ValueError("PDF renderer produced no image")
-        temporary_image.replace(destination)
-    return f"assets/generated/documents/{document_id}.png"
+        return write_delivery_thumbnail(temporary_image,output_dir,document_id)
 
 
 def _pptx_render_safe(path):

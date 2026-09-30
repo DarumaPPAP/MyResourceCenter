@@ -7,6 +7,7 @@ from pathlib import Path
 
 from build_public_projection import ROOT, SCHEMA_PATH, build, validate_png_asset
 from resource_identity import unsafe_url_values
+from thumbnail_artifact import validate_thumbnail_asset,no_symlink_path,stable_thumbnail_path
 
 
 def load_json(path: Path):
@@ -86,8 +87,8 @@ def validate(path: Path) -> list[str]:
             errors.extend(validate_nested_allowlists(name, index, row, config))
             if name == 'document-presentation' and row.get('thumbnail'):
                 asset=path/row['thumbnail']
-                if asset.is_symlink() or not asset.is_file() or not asset.resolve().is_relative_to(path.resolve()) or not validate_png_asset(asset):
-                    errors.append(f'{name}[{index}]: invalid PNG artifact')
+                if not stable_thumbnail_path(row['thumbnail'],row.get('documentId')) or not no_symlink_path(asset,path) or not validate_thumbnail_asset(asset):
+                    errors.append(f'{name}[{index}]: invalid PNG/WebP artifact')
             for key in walk_keys(row):
                 if key.lower() in forbidden:
                     errors.append(f"{name}[{index}] forbidden private field: {key}")

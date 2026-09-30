@@ -494,9 +494,10 @@ class DocumentPresentationTests(OriginalFixture, unittest.TestCase):
         self.assertEqual(result["thumbnailStatus"], "RENDERED")
         self.assertEqual(result["displayTitle"], "First Slide Title Second Line")
         self.assertEqual(path.read_bytes(), before, "conversion must not rewrite Original")
-        data = (self.output / "DOC-001.png").read_bytes()
-        self.assertGreater(len(data), 1000)
-        width, height = struct.unpack(">II", data[16:24])
+        from PIL import Image
+        image=self.output/Path(result["thumbnail"]).name
+        data=image.read_bytes();self.assertGreater(len(data),1000)
+        with Image.open(image) as decoded:width,height=decoded.size
         self.assertAlmostEqual(width / height, 4 / 3, places=2)
 
     def test_missing_original_does_not_claim_readable_or_hash(self):
@@ -521,6 +522,18 @@ def has_pdf_extractor():
 
 @unittest.skipUnless(has_pdf_extractor(), "native PDF heading needs optional fitz or pdftotext")
 class NativePdfTests(OriginalFixture, unittest.TestCase):
+    def test_pdf_delivery_preserves_page_with_1200px_webp(self):
+        from PIL import Image
+        path=self.root/'delivery.pdf';write_pdf(path);before=path.read_bytes()
+        result=self.inspect(path)
+        self.assertTrue(result['thumbnail'].endswith('.webp'))
+        asset=self.output/Path(result['thumbnail']).name
+        with Image.open(asset) as image:
+            self.assertEqual(max(image.size),1200)
+            self.assertAlmostEqual(image.width/image.height,0.5,places=2)
+        self.assertEqual(path.read_bytes(),before)
+        self.assertFalse((self.output/'DOC-001.png').exists())
+
     def test_pdf_multiline_heading_excludes_larger_footer_and_second_page(self):
         path = self.root / "source.pdf"
         write_pdf(path)
@@ -583,12 +596,13 @@ class NativePdfTests(OriginalFixture, unittest.TestCase):
         write_pdf(path)
         result = self.inspect(path)
         self.assertEqual(result["thumbnailStatus"], "RENDERED")
-        self.assertEqual(result["thumbnail"], "assets/generated/documents/DOC-001.png")
-        image = self.output / "DOC-001.png"
+        self.assertEqual(result["thumbnail"], "assets/generated/documents/DOC-001.webp")
+        from PIL import Image
+        image = self.output / "DOC-001.webp"
         data = image.read_bytes()
-        self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"))
+        self.assertTrue(data.startswith(b"RIFF"))
         self.assertGreater(len(data), 1000)
-        width, height = struct.unpack(">II", data[16:24])
+        with Image.open(image) as decoded:width,height=decoded.size
         self.assertAlmostEqual(width / height, 0.5, places=2)
         again = self.inspect(path)
         self.assertEqual(again["thumbnail"], result["thumbnail"])
