@@ -1,9 +1,20 @@
 # register-website
 
+## Required policy
+
+最初に `.ai/skills/resource-center-governance/SKILL.md` を適用する。
+共通RES Identity / Collection評価 / Candidate lifecycle / AI compact / Publication firewallは `.ai/skills/resource-center-governance/references/knowledge-brain-contract.md` を参照する。LogicをこのSkillで重複実装しない。
+
 ## Purpose
-Web URLをMyResourceCenterへ登録する。Web本文を勝手にUnity Context化せず、MyResourceCenterをSource Factの正本として維持する。
+Web URLをMyResourceCenterへ登録する。Web本文を勝手にUnity Context化せず、Canonical Web URLをSource FactへのPointerとして維持する。Source Note / AI SummaryはSource本文の代替ではない。
 
 Catalog Schema v1.1ではWebsiteを単なるBookmarkではなく、Source Factへ到達するための構造化Resourceとして登録する。
+
+## Actual title at registration
+
+登録時に実ページから `Structured Data article headline → Article main heading → valid h1 → og:title → HTML title → manual/input title → URL` の順でTitleを取得する。
+取得不能ならfallback / provenance / pendingを保持する。AI創作Titleや未確認Source-grounded summaryを作らない。
+全Websiteの定期巡回・Title定期自動更新を行わない。個別Refreshは選択されたResourceだけを扱う。
 
 ## Input
 - URL
@@ -102,10 +113,10 @@ Source Noteでは全Sectionを無理に埋めない。SourceにないFactを一�
 6. Source Factと推測を分離する。本文未取得なら `reviewState=Inbox` / `confidence=Unverified` / `freshness=Unknown` とし、推測で埋めない。
 7. 利用上の状態を `useState` として独立に決める。本文確認状態を `useState` で代用しない。
 8. 必要なSourceだけWebsite Source Note V1を作成し、`sourceNote` にRepository相対Pathを保存する。不要なら `null` とする。
-9. 新しいResource IDを発行し `catalog/resources.json` / Shard群 と `catalog/websites.json` / Shard群を更新する。
-10. `sources/websites/registered-websites.md` を再生成する。
-11. `python tools/validate_taxonomy.py` と `python tools/validate_library.py` を実行する。
-12. Human Portal更新が必要な場合は、公開可能なWebsite metadataとpublic-safe taxonomyだけをPublication Firewall経由で `MyResourceCenter-Portal` の公開Catalogへ同期する。Private Catalogを直接Portalへコピーしない。MyResourceCenterへ `websites.html` を生成しない。
+9. `python tools/register_knowledge_resource.py website --help` で共有CLI入力を確認し、共通RES IDで `catalog/resources.json` / Shard群 と `catalog/websites.json` / Shard群を更新する。実ページTitleとSource-grounded-derived summaryのprovenanceを保持する。
+10. 全ResourceにCollection evaluationを行い、High assignment / Medium candidate / Low reason付きunassignedを記録する。複数Collection membershipを許可し、Relation / 新Collectionはcandidate queueまで。`python tools/build_knowledge_brain.py` で共有Projectionを再生成し、`sources/websites/registered-websites.md` を再生成する。
+11. `python tools/validate_knowledge_brain.py`、`python tools/validate_taxonomy.py` と `python tools/validate_library.py` を実行する。Collection evaluation未実施をRegistration Completeにしない。
+12. `python tools/build_public_projection.py --output /tmp/public-catalog` でPublic版を生成する。Human Portal更新が必要な場合は、公開可能なWebsite metadataとpublic-safe taxonomyだけをPublication Firewall経由で `MyResourceCenter-Portal` の公開Catalogへ同期する。Private Catalogを直接Portalへコピーしない。MyResourceCenterへ `websites.html` を生成しない。
 13. `python tools/validate_safe_pipeline.py` を実行し、public projection / private field / sensitive data境界を確認する。
 14. Unity固有の実装案が必要な場合は別タスクとしてUnity-Knowledge-ProductsへContext化する。
 

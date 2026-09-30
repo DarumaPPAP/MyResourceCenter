@@ -38,6 +38,24 @@ Document Originalの唯一の正本は **Google Drive KnowledgeLibrary/Sources**
 - Full Drive topology: catalog/knowledge-library.json
 - Document storage contract: catalog/original-storage.json
 
+## Knowledge Brain / Human Portal
+
+Website / Documentは共通`RES-*`で探索し、Documentは`DOC-*`とCanonical Drive IDへ直接到達できます。CollectionはReading Guide、Relation/New Collectionはreview-only candidateとして扱います。
+
+- Architecture / CLI / status: [docs/knowledge-brain.md](docs/knowledge-brain.md)
+- AI Compact Index: `generated/ai/resource-index.json`
+- DOC↔RES↔Drive: `catalog/document-identities.json`
+- Collection evaluation / review queues: `catalog/resource-assignments.json`、`catalog/*candidates.json`
+- Human Document Projection: `catalog/document-presentation.json` → allowlist-only public projection
+- Actual backfill status: `reports/document-presentation-backfill.json`
+
+```sh
+python tools/build_knowledge_brain.py
+python tools/validate_knowledge_brain.py
+python tools/register_knowledge_resource.py document --help
+python tools/register_knowledge_resource.py website --help
+```
+
 ## Sources
 
 KnowledgeLibrary/Sources は「読む・根拠にする」Document Originalです。

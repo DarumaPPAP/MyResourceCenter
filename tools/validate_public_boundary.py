@@ -5,7 +5,8 @@ import json
 import tempfile
 from pathlib import Path
 
-from build_public_projection import ROOT, SCHEMA_PATH, build
+from build_public_projection import ROOT, SCHEMA_PATH, build, validate_png_asset
+from resource_identity import unsafe_url_values
 
 
 def load_json(path: Path):
@@ -56,6 +57,7 @@ def validate(path: Path) -> list[str]:
             continue
 
         data = load_json(target)
+        if unsafe_url_values(data): errors.append(f'{name}: unsafe or credential-bearing public URL')
         allowed = set(config["publicFields"])
 
         if "objectSource" in config:
@@ -82,6 +84,10 @@ def validate(path: Path) -> list[str]:
             if unknown:
                 errors.append(f"{name}[{index}] unknown public fields: {sorted(unknown)}")
             errors.extend(validate_nested_allowlists(name, index, row, config))
+            if name == 'document-presentation' and row.get('thumbnail'):
+                asset=path/row['thumbnail']
+                if asset.is_symlink() or not asset.is_file() or not asset.resolve().is_relative_to(path.resolve()) or not validate_png_asset(asset):
+                    errors.append(f'{name}[{index}]: invalid PNG artifact')
             for key in walk_keys(row):
                 if key.lower() in forbidden:
                     errors.append(f"{name}[{index}] forbidden private field: {key}")

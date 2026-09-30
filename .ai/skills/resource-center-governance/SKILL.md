@@ -9,6 +9,12 @@ description: MyResourceCenterの最上位運用契約。KnowledgeLibraryのSourc
 
 KnowledgeLibraryとRepositoryのSource of Truth / Artifact / Operational Evidence / Publication境界を固定する。変更にはユーザー自身の明示的なArchitecture変更指示が必要。
 
+## Knowledge Brain contract
+
+Identity / registration / Collection / Relation candidate / AI compact / Human projectionの共通契約は `.ai/skills/resource-center-governance/references/knowledge-brain-contract.md`。Consumer SkillはこのReferenceを読み、同じLogicを重複実装しない。
+
+Google Driveは **STRICT READ ONLY**。Read / List / Metadata inspection / Original retrieval / Content inspection / First-page extractionのみ許可。Rename / Move / Delete / Upload / Overwrite / Permission change / Sharing change / Folder restructuringは禁止する。既存Intake移動手順よりこのRead-only契約を優先する。
+
 ## KnowledgeLibrary topology
 
 機械可読な正本は `catalog/knowledge-library.json`。
@@ -56,7 +62,8 @@ KnowledgeLibrary/Sources = factual Document Original Source of Truth
 KnowledgeLibrary/Assets  = canonical reusable/inspectable artifacts
 KnowledgeLibrary/Logs    = operational improvement evidence
 KnowledgeLibrary_Restricted = sensitive/non-public evidence
-catalog/                 = identity / routing / taxonomy / Drive topology
+catalog/                 = private identity / routing / taxonomy / candidates / Drive topology
+generated/ai/            = derived compact AI retrieval projection (not public Portal metadata)
 sources/evidence/        = structured QA / traceability
 sources/Japanese/        = Japanese routing registry
 sources/English/         = English deployment registry
@@ -77,6 +84,9 @@ MyResourceCenter-Portalへ出せるのはallowlistされた **Sources-derived pu
 - KnowledgeLibrary_Restricted
 - Drive folder IDs / internal topology metadata
 - Private Asset analysis / operational traces
+- Raw driveId / Original filename / title provenance / internal source or thumbnail state
+
+`catalog/document-identities.json` とfull `catalog/document-presentation.json` はprivate。Public presentationは共有契約のallowlistを通し、承認済みCanonical URLとsafe thumbnailだけを公開する。
 
 ## Grounding
 
@@ -107,7 +117,7 @@ Required stepをDerived Artifactで代替してCompleteにしない。
 
 ## Required consumers
 
-`register-document`, `document-language-routing`, `registered-source-grounding`, `portal-presentation-publish`, `library-maintenance`, `representation-decision`, `strengthen-markdown`, `compile-knowledge-skill`, `asset-library-intake`, `improvement-log` はこのSkillを前提とする。
+`register-document`, `register-website`, `document-language-routing`, `registered-source-grounding`, `portal-presentation-publish`, `library-maintenance`, `representation-decision`, `strengthen-markdown`, `compile-knowledge-skill`, `asset-library-intake`, `improvement-log` はこのSkillを前提とする。
 
 ## Acceptance
 

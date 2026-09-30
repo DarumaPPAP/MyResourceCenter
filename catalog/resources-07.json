@@ -5,16 +5,27 @@
     "url": "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f",
     "canonicalUrl": "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f",
     "publisher": "GameDev Tool Lab",
-    "authors": ["GameDev Tool Lab"],
+    "authors": [
+      "GameDev Tool Lab"
+    ],
     "publishedAt": "2026-08-14",
     "registeredAt": "2026-08-18",
     "lastVerifiedAt": "2026-08-18",
     "kind": "website",
     "contentType": "technical-article",
-    "domains": ["Audio", "GameDevelopment"],
-    "topics": ["Unity AudioClip Import / PCM / ADPCM / Vorbis / Load Type / Audio Optimization"],
-    "engines": ["Unity"],
-    "languages": ["ja"],
+    "domains": [
+      "Audio",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Unity AudioClip Import / PCM / ADPCM / Vorbis / Load Type / Audio Optimization"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "ja"
+    ],
     "summary": "Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。",
     "keyFacts": [
       "長いBGMはVorbis + Streaming、UI短音はPCM + Decompress On Load、足音・衝突・武器音はADPCMまたはPCM + Decompress On Load、中尺SEと通常会話VoiceはVorbis + Compressed In Memoryが初期候補。",
@@ -32,6 +43,14 @@
     "confidence": "Medium",
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260818-001.md",
-    "tags": []
+    "tags": [],
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f"
+      ]
+    }
   }
 ]

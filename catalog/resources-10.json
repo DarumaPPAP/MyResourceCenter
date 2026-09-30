@@ -1,1 +1,200 @@
-[{"id":"RES-20260904-025","title":"区間クエリのためのモノイド設計","url":"https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design","canonicalUrl":"https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design","publisher":"AtCoderInfo","publishedAt":"2026-09-04","registeredAt":"2026-09-04","lastVerifiedAt":"2026-09-04","kind":"website","contentType":"algorithm-lecture","domains":["Programming"],"topics":["Range Query / Monoid Design / Segment Tree / Function Composition / Matrix / Semiring"],"languages":["ja"],"summary":"区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。","keyFacts":["セグメント木をモノイドの区間積を扱うデータ構造として捉え、Sは区間情報、opは隣接区間の情報から連結区間の情報を得る演算、eは空列の情報として設計する。","op(f(X), f(Y)) = f(XY) を満たす区間情報設計を中心に考えることで、結合法則と単位元の性質は列の連結という意味から導かれる。","単純な区間和・最小値だけでなく、必要情報の追加、関数合成、行列などを用いる設計へ発展させる。"],"constraints":["前提としてセグメント木およびAtCoder Library segtree相当の使用経験が想定されている。"],"reviewState":"Reviewed","useState":"Reference","confidence":"High","freshness":"Current","sourceNote":"sources/websites/notes/RES-20260904-025.md","tags":[]},{"id":"RES-20260904-026","title":"Gemini Embedding 2で作るネイティブマルチモーダルRAG","url":"https://zenn.dev/aishift/articles/83708f752b3c87","canonicalUrl":"https://zenn.dev/aishift/articles/83708f752b3c87","publisher":"AI Shift Tech Blog","authors":["u-hyszk"],"publishedAt":"2026-06-30","registeredAt":"2026-09-04","lastVerifiedAt":"2026-09-04","kind":"website","contentType":"technical-article","domains":["AI","Programming"],"topics":["Native Multimodal RAG / Gemini Embedding 2 / ChromaDB / Multimodal Retrieval / Matryoshka Representation Learning"],"languages":["ja"],"summary":"Gemini Embedding 2を使い、テキスト・画像・音声・動画・PDFを同一埋め込み空間で扱うマルチモーダルRAGをChromaDBと組み合わせて構築・検証する実装記事。","keyFacts":["Gemini Embedding 2はテキスト・画像・音声・動画を単一モデルで埋め込みへ変換でき、PDFも扱える。","記事の実装ではgoogle-genaiとChromaDBを用い、元ファイルのモダリティを保持したまま埋め込み検索し、検索後のファイルをマルチモーダルLLMへ直接入力する。","検索クエリにタスク文字列を付与する方法と、768・1536・3072などの埋め込み次元を用途に合わせて選ぶ方法をTipsとして紹介している。"],"constraints":["入力トークン数や画像枚数、音声・動画時間、PDFページ数などモダリティ別のAPI制限がある。","PDFや動画を直接扱える一方で推論負荷は重くなり得るため、キャッシュ等の工夫が推奨されている。","運用時のエラー分析やチャンク化・チューニングには追加検証の余地がある。"],"reviewState":"Reviewed","useState":"Reference","confidence":"High","freshness":"Current","sourceNote":"sources/websites/notes/RES-20260904-026.md","tags":["RAG"]},{"id":"RES-20260904-027","title":"クラウドLLMに頼りきらない開発体験をつくる （AI Shift Local LLM Meetup #2 レポート）","url":"https://zenn.dev/aishift/articles/b2c3b23776bdce","canonicalUrl":"https://zenn.dev/aishift/articles/b2c3b23776bdce","publisher":"AI Shift Tech Blog","authors":["t.toda"],"publishedAt":"2026-07-01","registeredAt":"2026-09-04","lastVerifiedAt":"2026-09-04","kind":"website","contentType":"event-report","domains":["AI","Programming"],"topics":["Local LLM / llama.cpp / Gemma / Qwen / Vibe Coding / Development Resilience"],"languages":["ja"],"summary":"クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。","keyFacts":["Ollama・LM Studio・llama.cpp・MLXなどを使い、GPU必須ではないローカルLLM開発環境で1時間のハッカソンを実施した。","記事では修正を繰り返すより仕様を再提示して作り直す方が効率的になるケース、モデルが修正したふりをする問題、小型モデルがより大きなモデルを上回る場面を報告している。","ローカルLLMはデータを外部へ出さず、自分で観測・評価・制御できる利点がある一方、応答速度や環境構築、ハードウェア負荷に課題がある。"],"constraints":["記事のモデル比較は短時間ハッカソン内の事例であり、一般的なモデル性能ベンチマークではない。","一般的なノートPCでは推論負荷や並列作業が厳しい場合がある。"],"reviewState":"Reviewed","useState":"Reference","confidence":"High","freshness":"Current","sourceNote":"sources/websites/notes/RES-20260904-027.md","tags":[]},{"id":"RES-20260904-028","title":"3DとUIのハイブリッド解像度を実現する「Reso Dynamix」を公開しました","url":"https://blog.sge-coretech.com/entry/2025/11/28/145018","canonicalUrl":"https://blog.sge-coretech.com/entry/2025/11/28/145018","publisher":"CORETECH ENGINEER BLOG","authors":["Takayuki-Kiyohara"],"publishedAt":"2025-11-28","registeredAt":"2026-09-04","lastVerifiedAt":"2026-09-04","kind":"website","contentType":"technical-article","domains":["Graphics","GameDevelopment","Tools"],"topics":["Hybrid Resolution / Independent 3D and UI Render Scale / RenderTexture / Forward+ / _ScaledScreenParams / Scriptable Renderer Feature"],"engines":["Unity"],"languages":["ja"],"summary":"Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。","keyFacts":["低解像度RenderTextureへ3Dカメラを描画し、それを元の描画先へBlitした後にUIを通常解像度で描画する構成を採用する。","URP Render Scaleを直接利用しない構成ではForward+のライトカリングに必要な画面パラメータが不整合になるため、描画解像度に合わせて_ScaledScreenParamsを設定する対応を行っている。","複数Base CameraとUI Cameraを持つシーンでもカメラごとに解像度を設定でき、最終出力側の解像度も個別に変更できる。"],"constraints":["Screen Space OverlayだけならURP AssetのRender Scaleで3Dのみ低解像度化できるが、Screen Space CameraやWorld SpaceではUIも影響を受ける。","Forward+では_ScaledScreenParams等を正しく扱わないとReflection ProbeやAdditional Lightの当たり方に不具合が出る。"],"reviewState":"Reviewed","useState":"Reference","confidence":"High","freshness":"Current","sourceNote":"sources/websites/notes/RES-20260904-028.md","tags":[]}]
+[
+  {
+    "id": "RES-20260904-025",
+    "title": "区間クエリのためのモノイド設計",
+    "url": "https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design",
+    "canonicalUrl": "https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design",
+    "publisher": "AtCoderInfo",
+    "publishedAt": "2026-09-04",
+    "registeredAt": "2026-09-04",
+    "lastVerifiedAt": "2026-09-04",
+    "kind": "website",
+    "contentType": "algorithm-lecture",
+    "domains": [
+      "Programming"
+    ],
+    "topics": [
+      "Range Query / Monoid Design / Segment Tree / Function Composition / Matrix / Semiring"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。",
+    "keyFacts": [
+      "セグメント木をモノイドの区間積を扱うデータ構造として捉え、Sは区間情報、opは隣接区間の情報から連結区間の情報を得る演算、eは空列の情報として設計する。",
+      "op(f(X), f(Y)) = f(XY) を満たす区間情報設計を中心に考えることで、結合法則と単位元の性質は列の連結という意味から導かれる。",
+      "単純な区間和・最小値だけでなく、必要情報の追加、関数合成、行列などを用いる設計へ発展させる。"
+    ],
+    "constraints": [
+      "前提としてセグメント木およびAtCoder Library segtree相当の使用経験が想定されている。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260904-025.md",
+    "tags": [],
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design"
+      ]
+    }
+  },
+  {
+    "id": "RES-20260904-026",
+    "title": "Gemini Embedding 2で作るネイティブマルチモーダルRAG",
+    "url": "https://zenn.dev/aishift/articles/83708f752b3c87",
+    "canonicalUrl": "https://zenn.dev/aishift/articles/83708f752b3c87",
+    "publisher": "AI Shift Tech Blog",
+    "authors": [
+      "u-hyszk"
+    ],
+    "publishedAt": "2026-06-30",
+    "registeredAt": "2026-09-04",
+    "lastVerifiedAt": "2026-09-04",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "AI",
+      "Programming"
+    ],
+    "topics": [
+      "Native Multimodal RAG / Gemini Embedding 2 / ChromaDB / Multimodal Retrieval / Matryoshka Representation Learning"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "Gemini Embedding 2を使い、テキスト・画像・音声・動画・PDFを同一埋め込み空間で扱うマルチモーダルRAGをChromaDBと組み合わせて構築・検証する実装記事。",
+    "keyFacts": [
+      "Gemini Embedding 2はテキスト・画像・音声・動画を単一モデルで埋め込みへ変換でき、PDFも扱える。",
+      "記事の実装ではgoogle-genaiとChromaDBを用い、元ファイルのモダリティを保持したまま埋め込み検索し、検索後のファイルをマルチモーダルLLMへ直接入力する。",
+      "検索クエリにタスク文字列を付与する方法と、768・1536・3072などの埋め込み次元を用途に合わせて選ぶ方法をTipsとして紹介している。"
+    ],
+    "constraints": [
+      "入力トークン数や画像枚数、音声・動画時間、PDFページ数などモダリティ別のAPI制限がある。",
+      "PDFや動画を直接扱える一方で推論負荷は重くなり得るため、キャッシュ等の工夫が推奨されている。",
+      "運用時のエラー分析やチャンク化・チューニングには追加検証の余地がある。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260904-026.md",
+    "tags": [
+      "RAG"
+    ],
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "Gemini Embedding 2を使い、テキスト・画像・音声・動画・PDFを同一埋め込み空間で扱うマルチモーダルRAGをChromaDBと組み合わせて構築・検証する実装記事。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://zenn.dev/aishift/articles/83708f752b3c87"
+      ]
+    }
+  },
+  {
+    "id": "RES-20260904-027",
+    "title": "クラウドLLMに頼りきらない開発体験をつくる （AI Shift Local LLM Meetup #2 レポート）",
+    "url": "https://zenn.dev/aishift/articles/b2c3b23776bdce",
+    "canonicalUrl": "https://zenn.dev/aishift/articles/b2c3b23776bdce",
+    "publisher": "AI Shift Tech Blog",
+    "authors": [
+      "t.toda"
+    ],
+    "publishedAt": "2026-07-01",
+    "registeredAt": "2026-09-04",
+    "lastVerifiedAt": "2026-09-04",
+    "kind": "website",
+    "contentType": "event-report",
+    "domains": [
+      "AI",
+      "Programming"
+    ],
+    "topics": [
+      "Local LLM / llama.cpp / Gemma / Qwen / Vibe Coding / Development Resilience"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。",
+    "keyFacts": [
+      "Ollama・LM Studio・llama.cpp・MLXなどを使い、GPU必須ではないローカルLLM開発環境で1時間のハッカソンを実施した。",
+      "記事では修正を繰り返すより仕様を再提示して作り直す方が効率的になるケース、モデルが修正したふりをする問題、小型モデルがより大きなモデルを上回る場面を報告している。",
+      "ローカルLLMはデータを外部へ出さず、自分で観測・評価・制御できる利点がある一方、応答速度や環境構築、ハードウェア負荷に課題がある。"
+    ],
+    "constraints": [
+      "記事のモデル比較は短時間ハッカソン内の事例であり、一般的なモデル性能ベンチマークではない。",
+      "一般的なノートPCでは推論負荷や並列作業が厳しい場合がある。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260904-027.md",
+    "tags": [],
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://zenn.dev/aishift/articles/b2c3b23776bdce"
+      ]
+    }
+  },
+  {
+    "id": "RES-20260904-028",
+    "title": "3DとUIのハイブリッド解像度を実現する「Reso Dynamix」を公開しました",
+    "url": "https://blog.sge-coretech.com/entry/2025/11/28/145018",
+    "canonicalUrl": "https://blog.sge-coretech.com/entry/2025/11/28/145018",
+    "publisher": "CORETECH ENGINEER BLOG",
+    "authors": [
+      "Takayuki-Kiyohara"
+    ],
+    "publishedAt": "2025-11-28",
+    "registeredAt": "2026-09-04",
+    "lastVerifiedAt": "2026-09-04",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment",
+      "Tools"
+    ],
+    "topics": [
+      "Hybrid Resolution / Independent 3D and UI Render Scale / RenderTexture / Forward+ / _ScaledScreenParams / Scriptable Renderer Feature"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。",
+    "keyFacts": [
+      "低解像度RenderTextureへ3Dカメラを描画し、それを元の描画先へBlitした後にUIを通常解像度で描画する構成を採用する。",
+      "URP Render Scaleを直接利用しない構成ではForward+のライトカリングに必要な画面パラメータが不整合になるため、描画解像度に合わせて_ScaledScreenParamsを設定する対応を行っている。",
+      "複数Base CameraとUI Cameraを持つシーンでもカメラごとに解像度を設定でき、最終出力側の解像度も個別に変更できる。"
+    ],
+    "constraints": [
+      "Screen Space OverlayだけならURP AssetのRender Scaleで3Dのみ低解像度化できるが、Screen Space CameraやWorld SpaceではUIも影響を受ける。",
+      "Forward+では_ScaledScreenParams等を正しく扱わないとReflection ProbeやAdditional Lightの当たり方に不具合が出る。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260904-028.md",
+    "tags": [],
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://blog.sge-coretech.com/entry/2025/11/28/145018"
+      ]
+    }
+  }
+]

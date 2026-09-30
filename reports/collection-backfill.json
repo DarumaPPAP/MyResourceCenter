@@ -1,0 +1,42 @@
+{
+  "baselineMemberships": 47,
+  "automaticMembershipAdditions": 7,
+  "addedMemberships": [
+    {
+      "collectionId": "COL-OIT",
+      "id": "RES-DOC-9EDDB022345B",
+      "role": "overview"
+    },
+    {
+      "collectionId": "COL-MOBILE-RENDERING",
+      "id": "RES-20260726-001",
+      "role": "overview"
+    },
+    {
+      "collectionId": "COL-VOXEL-GEOMETRY",
+      "id": "RES-20260730-003",
+      "role": "implementation"
+    },
+    {
+      "collectionId": "COL-VOXEL-GEOMETRY",
+      "id": "RES-20260730-007",
+      "role": "overview"
+    },
+    {
+      "collectionId": "COL-VOXEL-GEOMETRY",
+      "id": "RES-DOC-8E5DC32C8B1F",
+      "role": "overview"
+    },
+    {
+      "collectionId": "COL-AI-AGENT-ENGINEERING",
+      "id": "RES-20260904-026",
+      "role": "overview"
+    },
+    {
+      "collectionId": "COL-DEVELOPMENT-TOOLS",
+      "id": "RES-20260808-007",
+      "role": "overview"
+    }
+  ],
+  "policy": "specific metadata anchor plus independent corroboration; rejected decisions block automatic promotion; no inferred canonical relations"
+}

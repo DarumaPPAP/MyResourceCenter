@@ -16,6 +16,19 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
           python-version: '3.12'
+      - name: Test Knowledge Brain identity, registration, presentation and projection
+        run: |
+          python tools/test_resource_identity.py
+          python tools/test_knowledge_brain.py
+          python tools/test_knowledge_brain_validation.py
+          python tools/test_document_presentation.py
+          python tools/test_website_title.py
+          python tools/test_register_knowledge_resource.py
+          python tools/test_knowledge_projection.py
+      - name: Validate Knowledge Brain deterministic artifacts
+        run: python tools/validate_knowledge_brain.py
+      - name: Validate Reference Snapshot after Resource migration
+        run: python tools/validate_reference_snapshot.py
       - name: Validate KnowledgeLibrary and Resource Center contracts
         run: python tools/validate_skill_contracts.py
       - name: Test Knowledge Foundation behavior

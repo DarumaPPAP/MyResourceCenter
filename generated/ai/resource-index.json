@@ -1,0 +1,5007 @@
+{
+  "schemaVersion": "1.0.0",
+  "classification": "retrieval-projection-not-factual-source",
+  "retrievalContract": {
+    "topResources": "3-5",
+    "graphHops": 1,
+    "finalGrounding": "Evidence or Canonical Original",
+    "rankingFields": [
+      "title",
+      "topics",
+      "tags",
+      "collections",
+      "derivedSummary",
+      "relations"
+    ]
+  },
+  "count": 220,
+  "resources": [
+    {
+      "resourceId": "RES-20260714-001",
+      "kind": "website",
+      "title": "Unity6の新機能 STPについての話 / CA.unity #9",
+      "topics": [
+        "STP / RenderGraph / URP / UI描画"
+      ],
+      "tags": [
+        "STP",
+        "RenderGraph",
+        "URP",
+        "UI",
+        "Depth",
+        "MotionVector",
+        "CameraStack"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://developers.cyberagent.co.jp/blog/archives/54536/"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-002",
+      "kind": "website",
+      "title": "『学園アイドルマスター』モバイルでも“ライティングと反射”を描き切る！ライブの臨場感と迫力を追求したレンダリングパイプライン",
+      "topics": [
+        "モバイルレンダリング / ライティング / 反射"
+      ],
+      "tags": [
+        "学マス",
+        "ライティング",
+        "反射",
+        "モバイル",
+        "ライブ",
+        "URP"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-MOBILE-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260714-002",
+          "to": "RES-20260714-005",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260714-004",
+          "to": "RES-20260714-002",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2025_01_29_90729/"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-003",
+      "kind": "website",
+      "title": "「学園アイドルマスター」の3Dグラフィックについて語る",
+      "topics": [
+        "3Dグラフィック / キャラクター表現"
+      ],
+      "tags": [
+        "学マス",
+        "3D",
+        "キャラクター",
+        "考察"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-CHARACTER-RENDERING"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://blog.tachibanai.one/article/2025-02-11_01"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-004",
+      "kind": "website",
+      "title": "学園アイドルマスターのアイドルをより輝かせるライティング手法",
+      "topics": [
+        "キャラクターライティング"
+      ],
+      "tags": [
+        "学マス",
+        "ライティング",
+        "キャラクター",
+        "リムライト"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-CHARACTER-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260714-004",
+          "to": "RES-20260714-002",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260724-019",
+          "to": "RES-20260714-004",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://learning.unity3d.jp/10126/"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-005",
+      "kind": "website",
+      "title": "『学園アイドルマスター』はアイドルの新たな魅力をいかに引き出したか？ キャラクターモデリングや背景づくりなどその手法をあますことなく解説！",
+      "topics": [
+        "モデリング / シェーダ / ライティング / アニメーション"
+      ],
+      "tags": [
+        "学マス",
+        "モデリング",
+        "Def",
+        "ランプ",
+        "GraphicsBuffer",
+        "頂点カラー",
+        "デカール"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-CHARACTER-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260714-002",
+          "to": "RES-20260714-005",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://cgworld.jp/article/202410-cedec-imas.html"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-006",
+      "kind": "website",
+      "title": "Unity ECSでスキンメッシュをアニメーションさせる",
+      "topics": [
+        "ECS / スキニング / アニメーション"
+      ],
+      "tags": [
+        "ECS",
+        "スキニング",
+        "Animation",
+        "群衆",
+        "CPU最適化"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-UNITY-ECS"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/108"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-007",
+      "kind": "website",
+      "title": "IDOLY PRIDEが魅せる初音ミクコラボへのこだわり 2025年夏編",
+      "topics": [
+        "キャラクター表現 / コラボ演出"
+      ],
+      "tags": [
+        "IDOLY PRIDE",
+        "初音ミク",
+        "コラボ",
+        "キャラクター表現"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/97"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-008",
+      "kind": "website",
+      "title": "IDOLY PRIDE新機能360°ライブのこだわり",
+      "topics": [
+        "360度ライブ / カメラ / レンダリング"
+      ],
+      "tags": [
+        "360ライブ",
+        "カメラ",
+        "ライブ",
+        "LOD",
+        "背景"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/93"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-009",
+      "kind": "website",
+      "title": "Unity Timelineでポストエフェクト制作を効率化するテクニック",
+      "topics": [
+        "Timeline / Volume / EditorTool"
+      ],
+      "tags": [
+        "Timeline",
+        "VolumeProfile",
+        "SubAsset",
+        "EditorTool",
+        "PostEffect"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/89"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-010",
+      "kind": "website",
+      "title": "QualiArts Article 84（詳細取得待ち）",
+      "topics": [
+        "未分類"
+      ],
+      "tags": [
+        "QualiArts",
+        "未調査"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/84"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-011",
+      "kind": "website",
+      "title": "QualiArts Article 82（詳細取得待ち）",
+      "topics": [
+        "未分類"
+      ],
+      "tags": [
+        "QualiArts",
+        "未調査"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/82"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-012",
+      "kind": "website",
+      "title": "QualiArts Article 77（詳細取得待ち）",
+      "topics": [
+        "未分類"
+      ],
+      "tags": [
+        "QualiArts",
+        "未調査"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/77"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-013",
+      "kind": "website",
+      "title": "「IDOLY PRIDE」の着替えのカメラ実装の紹介",
+      "topics": [
+        "Cinemachine / Orbital Camera / Physical Camera"
+      ],
+      "tags": [
+        "Cinemachine",
+        "OrbitalCamera",
+        "PhysicalCamera",
+        "焦点距離",
+        "着替え"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/71"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-014",
+      "kind": "website",
+      "title": "QualiArts Article 65（詳細取得待ち）",
+      "topics": [
+        "未分類"
+      ],
+      "tags": [
+        "QualiArts",
+        "未調査"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/65"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-015",
+      "kind": "website",
+      "title": "ライブ制作の課題を解決！Unityで高速化した画像比較ツール",
+      "topics": [
+        "画像比較 / PSNR / Burst / Jobs / 品質検証"
+      ],
+      "tags": [
+        "画像比較",
+        "PSNR",
+        "Burst",
+        "Jobs",
+        "回帰テスト",
+        "ライブ"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-DEVELOPMENT-TOOLS"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/63"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-016",
+      "kind": "website",
+      "title": "ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！",
+      "topics": [
+        "カリング / 描画最適化"
+      ],
+      "tags": [
+        "最適化",
+        "カリング",
+        "FrustumCulling",
+        "描画"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [
+        {
+          "from": "RES-20260714-016",
+          "to": "RES-20260714-017",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2024_10_04_77250/"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-017",
+      "kind": "website",
+      "title": "ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか",
+      "topics": [
+        "最適化基礎 / カリング / LOD / ライトベイク"
+      ],
+      "tags": [
+        "最適化",
+        "LOD",
+        "カリング",
+        "ライトベイク",
+        "フレーム予算"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [
+        {
+          "from": "RES-20260714-016",
+          "to": "RES-20260714-017",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2024_08_09_75452/"
+      }
+    },
+    {
+      "resourceId": "RES-20260714-018",
+      "kind": "website",
+      "title": "『IDOLY PRIDE』の安定運用を支える多機能管理ツール",
+      "topics": [
+        "運用管理ツール / ゲーム運営"
+      ],
+      "tags": [
+        "管理ツール",
+        "運用",
+        "IDOLY PRIDE",
+        "Dashboard",
+        "品質管理"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-DEVELOPMENT-TOOLS"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://technote.qualiarts.jp/article/74"
+      }
+    },
+    {
+      "resourceId": "RES-20260715-001",
+      "kind": "website",
+      "title": "シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」",
+      "topics": [
+        "RenderGraph / 縮小バッファ / 半透明 / Overdraw"
+      ],
+      "tags": [
+        "RenderGraph",
+        "URP",
+        "透明",
+        "Overdraw",
+        "Downscale",
+        "Switch",
+        "Blend"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-MOBILE-RENDERING",
+        "COL-SHADER-OPTIMIZATION"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://blog.sge-coretech.com/entry/2025/04/24/163531"
+      }
+    },
+    {
+      "resourceId": "RES-20260715-002",
+      "kind": "website",
+      "title": "DirectXの話 第122回 縮小深度バッファを利用したオクルージョンカリング",
+      "topics": [
+        "Occlusion Culling / Hierarchical Z / AABB"
+      ],
+      "tags": [
+        "Occlusion",
+        "Hi-Z",
+        "Depth Pyramid",
+        "AABB",
+        "GPU Culling"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC122%E5%9B%9E"
+      }
+    },
+    {
+      "resourceId": "RES-20260715-003",
+      "kind": "website",
+      "title": "DirectXの話 第168回 Variable Rate Shading",
+      "topics": [
+        "Variable Rate Shading / Mixed Resolution Rendering"
+      ],
+      "tags": [
+        "VRS",
+        "Shading Rate",
+        "D3D12",
+        "Particle",
+        "VR",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-MOBILE-RENDERING"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC168%E5%9B%9E"
+      }
+    },
+    {
+      "resourceId": "RES-20260715-004",
+      "kind": "website",
+      "title": "描画高速化のテクニック（2015年度 情報可視化論）",
+      "topics": [
+        "描画高速化 / 頂点データ / Triangle Strip / Interleave"
+      ],
+      "tags": [
+        "Mesh",
+        "Vertex Buffer",
+        "Interleave",
+        "Triangle Strip",
+        "Draw Call"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.research.kobe-u.ac.jp/csi-viz/members/kageyama/lectures/H27_FY2015_former/visualization/150609_note07.pdf"
+      }
+    },
+    {
+      "resourceId": "RES-20260715-005",
+      "kind": "website",
+      "title": "なぜなにリアルタイムレンダリング",
+      "topics": [
+        "Forward / Deferred / Rendering Pipeline基礎"
+      ],
+      "tags": [
+        "Forward",
+        "Deferred",
+        "DrawCall",
+        "RenderPass",
+        "Rendering Pipeline"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/2191436787/ZENEP7-2023-05-25-230031"
+      }
+    },
+    {
+      "resourceId": "RES-20260715-006",
+      "kind": "website",
+      "title": "メッシュシェーダカリング",
+      "topics": [
+        "Mesh Shader / Meshlet / GPU Culling"
+      ],
+      "tags": [
+        "Mesh Shader",
+        "Meshlet",
+        "GPU Culling",
+        "Primitive Culling",
+        "D3D12"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260715-006",
+          "to": "RES-20260715-007",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260715-008",
+          "to": "RES-20260715-006",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.project-asura.com/articles/d3d12/d3d12_022.html"
+      }
+    },
+    {
+      "resourceId": "RES-20260715-007",
+      "kind": "website",
+      "title": "メッシュレット圧縮",
+      "topics": [
+        "Meshlet / Vertex Compression / Normal Encoding"
+      ],
+      "tags": [
+        "Meshlet",
+        "Octahedral",
+        "Diamond Encoding",
+        "Quantization",
+        "GraphicsBuffer",
+        "Switch"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260715-006",
+          "to": "RES-20260715-007",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.project-asura.com/articles/d3d12/d3d12_028.html"
+      }
+    },
+    {
+      "resourceId": "RES-20260715-008",
+      "kind": "website",
+      "title": "メッシュレットの詳細度制御 (1)",
+      "topics": [
+        "Meshlet / LOD / Graph Partitioning / METIS"
+      ],
+      "tags": [
+        "Meshlet",
+        "LOD",
+        "METIS",
+        "Graph Partitioning",
+        "Simplification",
+        "Mesh Tool"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260715-008",
+          "to": "RES-20260715-006",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.project-asura.com/articles/d3d12/d3d12_029.html"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-001",
+      "kind": "website",
+      "title": "Temporal Antialiasing Starter Pack",
+      "topics": [
+        "TAA / Motion Vector / Reprojection / Variance Clipping / Jitter"
+      ],
+      "tags": [
+        "TAA",
+        "MotionVector",
+        "VarianceClipping",
+        "CatmullRom",
+        "Halton",
+        "Jitter",
+        "Ghosting"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-TEMPORAL-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260716-005",
+          "to": "RES-20260716-001",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260716-006",
+          "to": "RES-20260716-001",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260716-008",
+          "to": "RES-20260716-001",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://alextardif.com/TAA.html"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-002",
+      "kind": "website",
+      "title": "Rock-Solid Shading: Image Stability Without Sacrificing Detail",
+      "topics": [
+        "Specular Aliasing / Shading Stability / Normal Filtering"
+      ],
+      "tags": [
+        "RockSolidShading",
+        "SpecularAA",
+        "NormalFiltering",
+        "Shimmering",
+        "Ubisoft"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-SHADER-OPTIMIZATION",
+        "COL-TEMPORAL-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260716-002",
+          "to": "RES-20260716-003",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://advances.realtimerendering.com/s2012/Ubisoft/Rock-Solid%20Shading.pdf"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-003",
+      "kind": "website",
+      "title": "Improved Geometric Specular Antialiasing",
+      "topics": [
+        "Geometric Specular AA / GGX / Roughness Filtering"
+      ],
+      "tags": [
+        "SpecularAA",
+        "GGX",
+        "Roughness",
+        "NormalVariance",
+        "SquareEnix",
+        "Shimmering"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-SHADER-OPTIMIZATION",
+        "COL-TEMPORAL-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260716-002",
+          "to": "RES-20260716-003",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.jp.square-enix.com/tech/library/pdf/ImprovedGeometricSpecularAA.pdf"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-004",
+      "kind": "website",
+      "title": "The Order: 1886 – Pushing the Boundaries of Real-Time Graphics",
+      "topics": [
+        "High Quality Filtering / Reconstruction / Temporal Stability"
+      ],
+      "tags": [
+        "TheOrder1886",
+        "Filtering",
+        "Reconstruction",
+        "TAA",
+        "CatmullRom",
+        "Mitchell"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-005",
+      "kind": "website",
+      "title": "Temporal AA and the Quest for the Holy Trail",
+      "topics": [
+        "TAA / Reprojection / Ghosting / Disocclusion / Visualization"
+      ],
+      "tags": [
+        "TAA",
+        "Ghosting",
+        "Disocclusion",
+        "Reprojection",
+        "HistoryReject",
+        "Debug"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-TEMPORAL-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260716-005",
+          "to": "RES-20260716-001",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-006",
+      "kind": "website",
+      "title": "AMD FidelityFX Contrast Adaptive Sharpening (CAS)",
+      "topics": [
+        "CAS / Sharpening / Upsampling / Post Process"
+      ],
+      "tags": [
+        "CAS",
+        "FidelityFX",
+        "Sharpening",
+        "TAA",
+        "STP",
+        "Compute",
+        "AMD"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-SHADER-OPTIMIZATION",
+        "COL-TEMPORAL-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260716-006",
+          "to": "RES-20260716-001",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260716-007",
+          "to": "RES-20260716-006",
+          "relation": "implements"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://gpuopen.com/fidelityfx-cas/"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-007",
+      "kind": "website",
+      "title": "FidelityFX-CAS GitHub Repository",
+      "topics": [
+        "CAS / HLSL / Compute Shader / Integration"
+      ],
+      "tags": [
+        "CAS",
+        "GitHub",
+        "HLSL",
+        "Compute",
+        "FidelityFX",
+        "Sharpen"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [
+        {
+          "from": "RES-20260716-007",
+          "to": "RES-20260716-006",
+          "relation": "implements"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/GPUOpen-Effects/FidelityFX-CAS"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-008",
+      "kind": "website",
+      "title": "FidelityFX Super Resolution 2 (FSR2) GitHub Repository",
+      "topics": [
+        "FSR2 / Temporal Upscaling / Reactive Mask / Motion Vector / RCAS"
+      ],
+      "tags": [
+        "FSR2",
+        "TemporalUpscaling",
+        "ReactiveMask",
+        "MotionVector",
+        "RCAS",
+        "Disocclusion",
+        "AMD"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-TEMPORAL-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260716-008",
+          "to": "RES-20260716-001",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/GPUOpen-Effects/FidelityFX-FSR2"
+      }
+    },
+    {
+      "resourceId": "RES-20260716-009",
+      "kind": "document",
+      "title": "Frostbite PB and unified volumetrics",
+      "topics": [
+        "Volumetric Rendering",
+        "Froxel",
+        "Temporal Integration",
+        "Volumetric Shadow"
+      ],
+      "tags": [
+        "Frostbite",
+        "Froxel",
+        "Volumetric Fog",
+        "Temporal",
+        "Scattering",
+        "Transmittance",
+        "Volumetric Shadow",
+        "Particle Voxelization",
+        "Volumetric",
+        "ParticipatingMedia",
+        "TemporalIntegration",
+        "VolumetricShadow",
+        "ParticleVoxelization",
+        "SIGGRAPH"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "DOC-FD9778E67484",
+          "https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk"
+        ],
+        "text": "Frostbite 2015 volumetric frameworkを、PBR participating-media parameters、Froxel/V-Buffer、tiled light-list reuse、temporal integration、analytic final integration、volumetric shadow maps、particle voxelizationのSource順で再構築。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-FD9778E67484",
+        "driveId": "1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB",
+        "canonicalUrl": "https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260717-001",
+      "kind": "website",
+      "title": "FFT（高速フーリエ変換）を完全に理解する話",
+      "topics": [
+        "FFT / DFT / 複素数 / 分割統治 / 多項式乗算"
+      ],
+      "tags": [
+        "FFT",
+        "DFT",
+        "IFFT",
+        "Complex",
+        "CooleyTukey",
+        "Polynomial",
+        "Ocean",
+        "Convolution"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79"
+      }
+    },
+    {
+      "resourceId": "RES-20260717-002",
+      "kind": "website",
+      "title": "【Unity】高速フーリエ変換でやるガウシアンブラーとConvolution Bloom（レンズフレア）［URP］",
+      "topics": [
+        "Unity / URP / FFT / ComputeShader / Gaussian Blur / Convolution Bloom"
+      ],
+      "tags": [
+        "Unity",
+        "URP",
+        "FFT",
+        "ComputeShader",
+        "GaussianBlur",
+        "ConvolutionBloom",
+        "LensFlare",
+        "HDR",
+        "RenderGraph"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/Red_Black_GPGPU/items/5cb479f8a30f2065d543"
+      }
+    },
+    {
+      "resourceId": "RES-20260717-003",
+      "kind": "website",
+      "title": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
+      "topics": [
+        "FFT Ocean / Tessendorf / ComputeShader / Wave Spectrum / Displacement / Normal"
+      ],
+      "tags": [
+        "FFT Ocean",
+        "Tessendorf",
+        "Ocean",
+        "ComputeShader",
+        "WaveSpectrum",
+        "Displacement",
+        "Normal",
+        "Foam",
+        "GeometryClipmaps"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/Red_Black_GPGPU/items/2652f5bfd6d311d2034b"
+      }
+    },
+    {
+      "resourceId": "RES-20260717-004",
+      "kind": "website",
+      "title": "Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】",
+      "topics": [
+        "Unity 6 / URP 17 / RenderGraph / Multipass / Stencil"
+      ],
+      "tags": [
+        "Unity6",
+        "URP17",
+        "RenderGraph",
+        "RenderFeature",
+        "Multipass",
+        "Stencil",
+        "ShaderTagId",
+        "RendererList"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260717-005",
+          "to": "RES-20260717-004",
+          "relation": "extends"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol1/"
+      }
+    },
+    {
+      "resourceId": "RES-20260717-005",
+      "kind": "website",
+      "title": "Unity、URP、RenderFeature を用いたマルチパスレンダリング【解説編】",
+      "topics": [
+        "RenderGraph / RendererList / ShaderTagId / RenderStateBlock"
+      ],
+      "tags": [
+        "RenderGraph",
+        "RendererList",
+        "ShaderTagId",
+        "RenderStateBlock",
+        "PassData",
+        "URP17"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260717-005",
+          "to": "RES-20260717-004",
+          "relation": "extends"
+        },
+        {
+          "from": "RES-20260717-006",
+          "to": "RES-20260717-005",
+          "relation": "extends"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol2/"
+      }
+    },
+    {
+      "resourceId": "RES-20260717-006",
+      "kind": "website",
+      "title": "Unity、URP、RenderFeature を用いたマルチパスレンダリング【実践編】",
+      "topics": [
+        "Transparent / Depth Prepass / Frontmost Surface / Multipass / RenderGraph"
+      ],
+      "tags": [
+        "Transparent",
+        "DepthPrepass",
+        "Frontmost",
+        "Multipass",
+        "RenderGraph",
+        "Overdraw",
+        "InternalMesh"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260717-006",
+          "to": "RES-20260717-005",
+          "relation": "extends"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://engineering.cocone.io/2025/11/27/unity-urp-multipass-simple-implementation-vol3/"
+      }
+    },
+    {
+      "resourceId": "RES-20260722-001",
+      "kind": "document",
+      "title": "Unity Surface Cache GI - Getting Started",
+      "topics": [
+        "Dynamic GI",
+        "Surface Cache",
+        "Ray Tracing",
+        "URP"
+      ],
+      "tags": [
+        "SurfaceCacheGI",
+        "DynamicGI",
+        "URP",
+        "RayTracing",
+        "ComputeShader",
+        "BVH",
+        "TemporalFiltering",
+        "VRAM"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-4C4C83CCBC9A",
+        "driveId": "1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw",
+        "canonicalUrl": "https://docs.google.com/document/d/1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw/edit?pli=1&tab=t.0",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260723-001",
+      "kind": "website",
+      "title": "【Unity】正式リリースされたばかりのECS Graphicsを触ってみた – DOTS Instancingとは？",
+      "topics": [
+        "ECS Graphics / DOTS Instancing"
+      ],
+      "tags": [
+        "ECSGraphics",
+        "DOTSInstancing",
+        "RenderMeshArray",
+        "MaterialMeshInfo",
+        "SRPBatcher"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-UNITY-ECS"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260723-001",
+          "to": "RES-20260723-002",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://logicalbeat.co.jp/blog/15417/"
+      }
+    },
+    {
+      "resourceId": "RES-20260723-002",
+      "kind": "website",
+      "title": "Unity: ECSの性能を引き出すデータ設計の勘所",
+      "topics": [
+        "ECS Data-Oriented Design"
+      ],
+      "tags": [
+        "ECS",
+        "Archetype",
+        "Chunk",
+        "Cache",
+        "IJobEntity",
+        "IEnableableComponent"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-UNITY-ECS"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260723-001",
+          "to": "RES-20260723-002",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260723-003",
+          "to": "RES-20260723-002",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/ruccho/articles/unity-ecs-data-optimization"
+      }
+    },
+    {
+      "resourceId": "RES-20260723-003",
+      "kind": "website",
+      "title": "【Unity】10万オブジェクトを回転させたらどこがボトルネックになるのか（後編：ISystemで一桁msへ）",
+      "topics": [
+        "Pure DOTS / Entities Graphics"
+      ],
+      "tags": [
+        "PureDOTS",
+        "EntitiesGraphics",
+        "ISystem",
+        "IJobEntity",
+        "BatchRendererGroup",
+        "Culling"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-GPU-DRIVEN",
+        "COL-UNITY-ECS"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260723-003",
+          "to": "RES-20260723-002",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/wuyukwi/articles/8577fbf1074840"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-001",
+      "kind": "website",
+      "title": "『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて",
+      "topics": [
+        "Custom Unity Engine / ECS / Rendering Optimization"
+      ],
+      "tags": [
+        "Endfield",
+        "Unity改造",
+        "ECS",
+        "Rendering",
+        "DynamicShadow",
+        "Factory",
+        "HighPolygon"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-MOBILE-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260724-002",
+          "to": "RES-20260724-001",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://automaton-media.com/articles/newsjp/endfield-20251112-365651/"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-002",
+      "kind": "website",
+      "title": "『アークナイツ：エンドフィールド』開発者、“きびきび美麗グラフィック”の秘訣を明かす。がっつり魔改造Unityによる、汎用基盤と独自技術の「いいとこどり」",
+      "topics": [
+        "Custom ECS / C++ Rendering Pipeline / RenderGraph-like Resource Scheduling"
+      ],
+      "tags": [
+        "Endfield",
+        "CustomECS",
+        "SoA",
+        "C++Renderer",
+        "RenderGraph",
+        "ResourceAliasing",
+        "Culling",
+        "Batching"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-GPU-DRIVEN",
+        "COL-MOBILE-RENDERING",
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260724-002",
+          "to": "RES-20260724-001",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://automaton-media.com/articles/newsjp/20260723-456355/"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-003",
+      "kind": "document",
+      "title": "Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～",
+      "topics": [
+        "Autodesk Flow Studio",
+        "DCC"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-E271E7E24CD8",
+        "driveId": "1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY",
+        "canonicalUrl": "https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-004",
+      "kind": "document",
+      "title": "自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行",
+      "topics": [
+        "Unity CoreCLR"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-CC8BEEEB0CF4",
+        "driveId": "13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG",
+        "canonicalUrl": "https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-005",
+      "kind": "document",
+      "title": "使いやすいエフェクト素材の効率的な制作とライブラリ化",
+      "topics": [
+        "Procedural Asset"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-5D22B2F7933A",
+        "driveId": "1GuaNUJBB893aE_fiUBrm7c2RKJMtdyhJ",
+        "canonicalUrl": "https://drive.google.com/file/d/1GuaNUJBB893aE_fiUBrm7c2RKJMtdyhJ/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-006",
+      "kind": "document",
+      "title": "Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計",
+      "topics": [
+        "Card Logic",
+        "Code Generation"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-C34DCF2D6BA7",
+        "driveId": "1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ",
+        "canonicalUrl": "https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-007",
+      "kind": "document",
+      "title": "Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―",
+      "topics": [
+        "Perforce",
+        "AI"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-4AB9F2DB5265",
+        "driveId": "1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx",
+        "canonicalUrl": "https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-008",
+      "kind": "document",
+      "title": "グラフィックス基盤によるVAT活用 ─『使える技術』として組織に届ける",
+      "topics": [
+        "Vertex Animation Texture"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-B3DAD52B1A88",
+        "driveId": "16av5icVtUG7XF3-SfM39aFeryfwEh3G9",
+        "canonicalUrl": "https://drive.google.com/file/d/16av5icVtUG7XF3-SfM39aFeryfwEh3G9/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-009",
+      "kind": "document",
+      "title": "Cinemachineを活用した魅力的なカメラワークを実現するための技術",
+      "topics": [
+        "Cinemachine",
+        "360° Live"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-8B90A3BDD17D",
+        "driveId": "18Fj-tyOjoie39IXprJsSVwW6Ip2aHjPX",
+        "canonicalUrl": "https://drive.google.com/file/d/18Fj-tyOjoie39IXprJsSVwW6Ip2aHjPX/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-010",
+      "kind": "document",
+      "title": "モバイルゲーム開発におけるエージェント技術活用への試行錯誤",
+      "topics": [
+        "Development Agent"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-BBED475AFAE2",
+        "driveId": "1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo",
+        "canonicalUrl": "https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-011",
+      "kind": "document",
+      "title": "ダンジョン飯の音響",
+      "topics": [
+        "Sound Direction"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-69C0C10F5565",
+        "driveId": "1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj",
+        "canonicalUrl": "https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-012",
+      "kind": "document",
+      "title": "『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密",
+      "topics": [
+        "Engineering Organization"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-2D9D63E2D3B3",
+        "driveId": "10IuJqaUNjtcVHONb66e2leHyb3a2UkZv",
+        "canonicalUrl": "https://drive.google.com/file/d/10IuJqaUNjtcVHONb66e2leHyb3a2UkZv/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-013",
+      "kind": "document",
+      "title": "なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―",
+      "topics": [
+        "AI Adoption"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-C33889A9793E",
+        "driveId": "16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp",
+        "canonicalUrl": "https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-014",
+      "kind": "document",
+      "title": "学生・若手必見！テクニカルアーティスト大全",
+      "topics": [
+        "TA Career",
+        "Pipeline"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-69E349CD6012",
+        "driveId": "131nCmLyqyOLKTcntqW-hy1ftysMv3MHh",
+        "canonicalUrl": "https://drive.google.com/file/d/131nCmLyqyOLKTcntqW-hy1ftysMv3MHh/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-015",
+      "kind": "document",
+      "title": "『派手さと遊びやすさ！』～俯瞰型バトルで挑んだVFXアーティストの工夫～",
+      "topics": [
+        "Top-down Battle VFX"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-42BBDCFDF6B5",
+        "driveId": "1iFchQtPcphKhr0cjYAWOUCulV_he8ctj",
+        "canonicalUrl": "https://drive.google.com/file/d/1iFchQtPcphKhr0cjYAWOUCulV_he8ctj/view",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-016",
+      "kind": "document",
+      "title": "縦でも横でもない第3のインタラクティブ音楽―同一MIDIによる調性感情リアルタイム制御―",
+      "topics": [
+        "Interactive Music"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-DF596829D485",
+        "driveId": "1OEjiWOW4HaDS2W3V3RpBSV6WVQbrVXeZ",
+        "canonicalUrl": "https://docs.google.com/presentation/d/1OEjiWOW4HaDS2W3V3RpBSV6WVQbrVXeZ/edit",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-017",
+      "kind": "website",
+      "title": "千葉大学 CG関連研究ニュース（詳細取得待ち）",
+      "topics": [
+        "Computer Graphics / Research"
+      ],
+      "tags": [
+        "千葉大学",
+        "CG",
+        "研究"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.chiba-u.ac.jp/news/research-collab/cg.html"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-018",
+      "kind": "website",
+      "title": "A Field Guide to Rendering",
+      "topics": [
+        "Rendering Fundamentals / Graphics Pipeline"
+      ],
+      "tags": [
+        "Rendering",
+        "GraphicsPipeline",
+        "WebGL",
+        "Shader"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.4rknova.com/blog/2026/07/19/a-field-guide-to-rendering"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-019",
+      "kind": "website",
+      "title": "【Unity】より良い表現のためのライティング戦略",
+      "topics": [
+        "Unity Lighting / GI / Probe / Color Space"
+      ],
+      "tags": [
+        "Unity",
+        "Lighting",
+        "GI",
+        "Lightmap",
+        "LightProbe",
+        "ReflectionProbe",
+        "ColorSpace",
+        "LWRP",
+        "HDRP"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-CHARACTER-RENDERING"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260724-019",
+          "to": "RES-20260714-004",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.slideshare.net/slideshow/unity-196887851/196887851"
+      }
+    },
+    {
+      "resourceId": "RES-20260726-001",
+      "kind": "document",
+      "title": "学園アイドルマスターにおけるモバイルの性能を限 界まで引き出すレンダリングパイプライン",
+      "topics": [
+        "Mobile Tile-Based Deferred",
+        "Hybrid Rendering",
+        "Reflection",
+        "TAA",
+        "FSR"
+      ],
+      "tags": [
+        "学マス",
+        "QualiArts",
+        "CEDEC2024",
+        "MobileRendering",
+        "TileBasedDeferred",
+        "Memoryless",
+        "RenderGraph",
+        "HybridRendering",
+        "DepthID",
+        "HiZSSR",
+        "PlanarReflection",
+        "PBRDecal",
+        "DownscaleTransparent",
+        "TAA",
+        "FSR",
+        "DecalLight",
+        "Unity",
+        "SSR",
+        "CEDEC"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "DOC-927F89DA3F32",
+          "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view"
+        ],
+        "text": "Unity/URP mobile pipelineをTile-based Deferred、Memoryless GBuffer、Actor Forward split、quarter-resolution transparency、TAA、hybrid reflection、Monitor-driven decal lights、device-specific production issuesのSource順で再構築。"
+      },
+      "collections": [
+        "COL-MOBILE-RENDERING"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-927F89DA3F32",
+        "driveId": "1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft",
+        "canonicalUrl": "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260729-001",
+      "kind": "document",
+      "title": "Unity AI Knowledge Product・Execution Profile・Safe Tool分離 Decision",
+      "topics": [
+        "Knowledge Product",
+        "Task Contract",
+        "Execution Profile",
+        "Safe Import"
+      ],
+      "tags": [
+        "KnowledgeProduct",
+        "TaskContract",
+        "ExecutionProfile",
+        "GenericPlanning",
+        "PersonalFullControl",
+        "TeamSafeImport",
+        "TAA",
+        "ProjectContext"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-D0D33C4C4D6D",
+        "driveId": "1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4",
+        "canonicalUrl": "https://docs.google.com/document/d/1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4/edit",
+        "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+      }
+    },
+    {
+      "resourceId": "RES-20260729-002",
+      "kind": "website",
+      "title": "Unity Knowledge Products 全Portal Coverage HTML群",
+      "topics": [
+        "Unity Knowledge Product / Rendering / Visual"
+      ],
+      "tags": [
+        "KnowledgeProduct",
+        "HTML",
+        "Coverage",
+        "67Resources",
+        "37Products",
+        "Rendering",
+        "Animation",
+        "VFX",
+        "Camera",
+        "Tools",
+        "Architecture",
+        "AI",
+        "DCC",
+        "Audio",
+        "Organization",
+        "Backlog"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-DEVELOPMENT-TOOLS"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/DarumaPPAP/Unity-Knowledge-Products"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-001",
+      "kind": "website",
+      "title": "Voxel Smoothing using SurfaceNets in Unity",
+      "topics": [
+        "Voxel Meshing / Surface Nets / Unity"
+      ],
+      "tags": [
+        "SurfaceNets",
+        "Voxel",
+        "Unity",
+        "CSharp",
+        "MeshSmoothing",
+        "Reddit"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-002",
+          "to": "RES-20260730-001",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.reddit.com/r/VoxelGameDev/comments/831wuj/voxel_smoothing_using_surfacenets_in_unity/?tl=ja"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-002",
+      "kind": "website",
+      "title": "Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)",
+      "topics": [
+        "Voxel Meshing / Naive Surface Nets / Unity"
+      ],
+      "tags": [
+        "NaiveSurfaceNets",
+        "Unity",
+        "CSharp",
+        "NativeArray",
+        "MarchingCubes",
+        "VoxelMesh"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-002",
+          "to": "RES-20260730-001",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260730-003",
+          "to": "RES-20260730-002",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260730-005",
+          "to": "RES-20260730-002",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260730-008",
+          "to": "RES-20260730-002",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-003",
+      "kind": "website",
+      "title": "Implementing Surface Nets in Godot",
+      "topics": [
+        "Voxel Meshing / Surface Nets / Godot"
+      ],
+      "tags": [
+        "SurfaceNets",
+        "Godot",
+        "GDScript",
+        "SignedField",
+        "QuadMesh",
+        "DestructibleTerrain"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-003",
+          "to": "RES-20260730-002",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-004",
+      "kind": "website",
+      "title": "Voxels and Seamless LOD Transitions",
+      "topics": [
+        "Voxel LOD / Seamless Chunk Transitions"
+      ],
+      "tags": [
+        "VoxelLOD",
+        "SeamlessLOD",
+        "Octree",
+        "Geomorphing",
+        "Chunk",
+        "ComputeShader"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-005",
+      "kind": "website",
+      "title": "Smooth Voxel Terrain (Part 2)",
+      "topics": [
+        "Isosurface Extraction / Surface Nets / Dual Methods"
+      ],
+      "tags": [
+        "SurfaceNets",
+        "NaiveSurfaceNets",
+        "MarchingCubes",
+        "DualContouring",
+        "Isosurface",
+        "NonManifold"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-005",
+          "to": "RES-20260730-002",
+          "relation": "related"
+        },
+        {
+          "from": "RES-20260730-006",
+          "to": "RES-20260730-005",
+          "relation": "alternative"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-006",
+      "kind": "website",
+      "title": "Dual Contouring Tutorial",
+      "topics": [
+        "Isosurface Extraction / Dual Contouring"
+      ],
+      "tags": [
+        "DualContouring",
+        "HermiteData",
+        "QEF",
+        "SharpFeatures",
+        "Octree",
+        "NonManifold"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-006",
+          "to": "RES-20260730-005",
+          "relation": "alternative"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-007",
+      "kind": "website",
+      "title": "I Wish I Found Surface Nets Sooner!",
+      "topics": [
+        "Voxel Meshing / Surface Nets / Community"
+      ],
+      "tags": [
+        "SurfaceNets",
+        "VoxelGameDev",
+        "ProceduralTerrain",
+        "MeshGeneration",
+        "Reddit"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.reddit.com/r/VoxelGameDev/comments/pklhuo/i_wish_i_found_surface_nets_sooner/?tl=ja"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-008",
+      "kind": "website",
+      "title": "Understanding Surface Nets",
+      "topics": [
+        "Voxel Meshing / Surface Nets / Unity"
+      ],
+      "tags": [
+        "SurfaceNets",
+        "Unity",
+        "CSharp",
+        "VoxelTerrain",
+        "MeshSmoothing",
+        "Shrinkage"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-008",
+          "to": "RES-20260730-002",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://cerbion.net/blog/understanding-surface-nets/"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-009",
+      "kind": "website",
+      "title": "チャンク化による高速ダウンロードを可能にするツールと最適化の考察",
+      "topics": [
+        "Asset Chunking / On-Demand Download / Dependency Audit"
+      ],
+      "tags": [
+        "ChunkedDownload",
+        "AssetManager",
+        "PrimaryAssetLabel",
+        "AssetAudit",
+        "OnDemandDownload",
+        "BattleBreakers"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-010",
+      "kind": "website",
+      "title": "Git 研修【MIXI 26新卒技術研修】",
+      "topics": [
+        "Git / Version Control / Internal Model / Team Workflow"
+      ],
+      "tags": [
+        "Git",
+        "VersionControl",
+        "GitInternals",
+        "Branching",
+        "Reset",
+        "TeamWorkflow",
+        "CI/CD"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-DEVELOPMENT-TOOLS"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-011",
+      "kind": "website",
+      "title": "セキュリティ研修【MIXI 26新卒技術研修】",
+      "topics": [
+        "Information Security / OWASP / Access Control / AI Security"
+      ],
+      "tags": [
+        "InformationSecurity",
+        "CIA",
+        "OWASP",
+        "AccessControl",
+        "ZeroTrust",
+        "SecureDevelopment",
+        "AIDataLeak",
+        "Secrets"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-AI-AGENT-ENGINEERING",
+        "COL-GAME-DEVELOPMENT-AI"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-011",
+          "to": "RES-20260730-013",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-012",
+      "kind": "website",
+      "title": "AI研修 Day 1【MIXI 26新卒技術研修】",
+      "topics": [
+        "ML Fundamentals / Model Lifecycle / MLOps"
+      ],
+      "tags": [
+        "MachineLearning",
+        "Inference",
+        "Training",
+        "Evaluation",
+        "MLOps",
+        "ModelOptimization",
+        "Deployment",
+        "Monitoring"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-GAME-DEVELOPMENT-AI"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-013",
+          "to": "RES-20260730-012",
+          "relation": "extends"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-013",
+      "kind": "website",
+      "title": "AI研修 Day 2【MIXI 26新卒技術研修】",
+      "topics": [
+        "LLM / RAG / Tool Use / AI Agent / Evaluation"
+      ],
+      "tags": [
+        "LLM",
+        "Transformer",
+        "Attention",
+        "Tokenization",
+        "RAG",
+        "FunctionCalling",
+        "StructuredOutput",
+        "AIAgent",
+        "ReAct",
+        "HumanInTheLoop",
+        "LLMEvaluation"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-AI-AGENT-ENGINEERING",
+        "COL-GAME-DEVELOPMENT-AI"
+      ],
+      "relations": [
+        {
+          "from": "RES-20260730-013",
+          "to": "RES-20260730-012",
+          "relation": "extends"
+        },
+        {
+          "from": "RES-20260730-011",
+          "to": "RES-20260730-013",
+          "relation": "related"
+        }
+      ],
+      "sourcePointer": {
+        "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2"
+      }
+    },
+    {
+      "resourceId": "RES-20260730-014",
+      "kind": "website",
+      "title": "データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】",
+      "topics": [
+        "Problem Framing / Hypothesis Building / Decision Making"
+      ],
+      "tags": [
+        "ProblemFraming",
+        "HypothesisBuilding",
+        "MECE",
+        "KPITree",
+        "DataAnalysis",
+        "DecisionMaking",
+        "GenerativeAI",
+        "Validation"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-001",
+      "kind": "document",
+      "title": "コードレビュー支援ツール開発から学ぶ",
+      "topics": [
+        "LLM Code Review",
+        "Structured Output",
+        "Multi-Agent"
+      ],
+      "tags": [
+        "LLM",
+        "CodeReview",
+        "MultiAgent",
+        "StructuredOutput",
+        "Operations",
+        "GitHub",
+        "CloudWatch",
+        "AIQuality"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-33076D59B43A",
+        "driveId": "1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf",
+        "canonicalUrl": "https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-002",
+      "kind": "document",
+      "title": "ゲームシナリオライターを支援するAIツール開発の実践",
+      "topics": [
+        "Scenario Writing",
+        "Dify",
+        "Prompt Engineering"
+      ],
+      "tags": [
+        "Dify",
+        "ScenarioWriting",
+        "PromptEngineering",
+        "HumanInTheLoop",
+        "LLM",
+        "StructuredOutput"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-E51533733F48",
+        "driveId": "1g-VSA86GwGztXt8If9EQqstzJuNpEoia",
+        "canonicalUrl": "https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-003",
+      "kind": "document",
+      "title": "Cygames 流 最新スマートフォンゲームの技術設計",
+      "topics": [
+        "Unity",
+        "MagicOnion",
+        "Server Architecture"
+      ],
+      "tags": [
+        "Unity",
+        "MagicOnion",
+        "Architecture",
+        "Automation",
+        "ServerAuthoritative",
+        "Mobile",
+        "ShadowverseWorldsBeyond"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-326D8F6D7A18",
+        "driveId": "1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI",
+        "canonicalUrl": "https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-004",
+      "kind": "document",
+      "title": "ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化へ",
+      "topics": [
+        "Video Production",
+        "Compositing Tooling"
+      ],
+      "tags": [
+        "Unity",
+        "VideoProduction",
+        "Compositing",
+        "EditorTool",
+        "UnityRecorder",
+        "AfterEffects"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-AD094CAB6658",
+        "driveId": "17eZIHclD776Re25YT9o7CnpRtSngdgn6",
+        "canonicalUrl": "https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-005",
+      "kind": "document",
+      "title": "グラフィックスエンジニアのための ニューラルシェーディング入門",
+      "topics": [
+        "Neural Shading",
+        "Slang",
+        "Cooperative Vector"
+      ],
+      "tags": [
+        "NeuralShading",
+        "Slang",
+        "CooperativeVector",
+        "GPU",
+        "SlangPy",
+        "MLP",
+        "NeuralTexture",
+        "NeuralGI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-0B6DF850F0FB",
+        "driveId": "1mqFbheaRYRkKpu6hkipHc7hffWyH--La",
+        "canonicalUrl": "https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-006",
+      "kind": "document",
+      "title": "派手さと見やすさは両立できるエフェクト_3D背景の超進化したビジュアル設計",
+      "topics": [
+        "VFX",
+        "3D Background",
+        "Readability"
+      ],
+      "tags": [
+        "VFX",
+        "3DBackground",
+        "Readability",
+        "VisualDesign",
+        "ShadowverseWorldsBeyond",
+        "Shader",
+        "PostEffect"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-993E844262D1",
+        "driveId": "1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI",
+        "canonicalUrl": "https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-007",
+      "kind": "document",
+      "title": "Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用",
+      "topics": [
+        "CI",
+        "Datadog",
+        "Static Analysis",
+        "SnapshotQA"
+      ],
+      "tags": [
+        "CI",
+        "Datadog",
+        "StaticAnalysis",
+        "SnapshotQA",
+        "CD",
+        "Jenkins",
+        "VisualRegression"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-DEVELOPMENT-TOOLS"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-197D9EECCD46",
+        "driveId": "1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr",
+        "canonicalUrl": "https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-008",
+      "kind": "document",
+      "title": "GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例",
+      "topics": [
+        "Combat Design",
+        "Companion AI",
+        "Assist Mode"
+      ],
+      "tags": [
+        "CombatDesign",
+        "CompanionAI",
+        "AssistMode",
+        "Iteration",
+        "BehaviorTree",
+        "FSM",
+        "Relink"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-C94962EB3D53",
+        "driveId": "1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0",
+        "canonicalUrl": "https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260808-009",
+      "kind": "document",
+      "title": "アートとゲームデザインを繋ぐVFX設計",
+      "topics": [
+        "VFX",
+        "Readability",
+        "Information Density"
+      ],
+      "tags": [
+        "VFX",
+        "Readability",
+        "InformationDensity",
+        "CombatDesign",
+        "InformationDesign",
+        "Anchor",
+        "VisualHierarchy",
+        "Multiplayer",
+        "Relink"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-EC2B2C7B6514",
+        "driveId": "11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz",
+        "canonicalUrl": "https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-001",
+      "kind": "document",
+      "title": "続！ニューラルネットワークを用いた 音声信号によるリップシンク （口パク生成）技術",
+      "topics": [
+        "続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-896B81BD99B0",
+        "driveId": "1ssd2tIg1parmC8DhOnTqiIuSEKcOE9iX",
+        "canonicalUrl": "https://drive.google.com/file/d/1ssd2tIg1parmC8DhOnTqiIuSEKcOE9iX/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-002",
+      "kind": "document",
+      "title": "WwiseとUnrealによる Wwise Acoustics活用法",
+      "topics": [
+        "Wwise Acoustics (JPN)"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-7B8E0467124E",
+        "driveId": "1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg",
+        "canonicalUrl": "https://drive.google.com/file/d/1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-003",
+      "kind": "document",
+      "title": "CEDEC2026_REALITY-asset-flow",
+      "topics": [
+        "REALITY-asset-flow"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-51F7D61800FB",
+        "driveId": "1szfKfyl5pDaViOhGHo3HMXSzHMMZCkAc",
+        "canonicalUrl": "https://drive.google.com/file/d/1szfKfyl5pDaViOhGHo3HMXSzHMMZCkAc/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-004",
+      "kind": "document",
+      "title": "大阪・関西万博における 大規模イマーシブシステム構築",
+      "topics": [
+        "02 CEDEC 音のXR体験 大規模イマーシブシステム構築紹介"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-20DDB5EF12B2",
+        "driveId": "1ky7YRXXV0xMdgeAxXSIb1v1k9zJN2JZy",
+        "canonicalUrl": "https://drive.google.com/file/d/1ky7YRXXV0xMdgeAxXSIb1v1k9zJN2JZy/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-005",
+      "kind": "document",
+      "title": "CEDEC_Forza_Horizon_6_copy",
+      "topics": [
+        "CEDEC Forza Horizon 6 copy"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-D0409B1035CF",
+        "driveId": "1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat",
+        "canonicalUrl": "https://drive.google.com/file/d/1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-006",
+      "kind": "document",
+      "title": "大規模イマーシブオーディオの設計と実装",
+      "topics": [
+        "01 CEDEC 音のXR体験 概要紹介"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-5587CACA14FE",
+        "driveId": "1ms7jwDrHNh4pFYrXvE6foZvz665AI8Ci",
+        "canonicalUrl": "https://drive.google.com/file/d/1ms7jwDrHNh4pFYrXvE6foZvz665AI8Ci/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-007",
+      "kind": "document",
+      "title": "GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践",
+      "topics": [
+        "GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-9188F51A6099",
+        "driveId": "14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw",
+        "canonicalUrl": "https://drive.google.com/file/d/14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-008",
+      "kind": "document",
+      "title": "When AAA Fits in Your Hand - Efficient High Quality GI, AO and DOF on Mobile - Jose Schneider",
+      "topics": [
+        "Mobile RTXGI",
+        "GTAO",
+        "Diaphragm DOF optimization"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-9BAD3B0ADEBE",
+        "driveId": "1xCFGRnfIEqsL_QJeAol9NKVo1e0gczU3",
+        "canonicalUrl": "https://drive.google.com/file/d/1xCFGRnfIEqsL_QJeAol9NKVo1e0gczU3/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-009",
+      "kind": "document",
+      "title": "Creativity in the age of AI - CEDEC - Fawzi Mesmar",
+      "topics": [
+        "Creativity in the age of AI - CEDEC - Fawzi Mesmar"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-560082773489",
+        "driveId": "1o4ac9OZbTpmKnJG7WHGceGfTX6m3cBst",
+        "canonicalUrl": "https://drive.google.com/file/d/1o4ac9OZbTpmKnJG7WHGceGfTX6m3cBst/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-010",
+      "kind": "document",
+      "title": "CEDEC2026_フルスクラッチ3D生成AI_荒木",
+      "topics": [
+        "フルスクラッチ3D生成AI 荒木"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-12776F73CFB8",
+        "driveId": "1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR",
+        "canonicalUrl": "https://drive.google.com/file/d/1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-011",
+      "kind": "document",
+      "title": "120fps達成の道",
+      "topics": [
+        "120 FPS production optimization"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-DB6CD7F0387F",
+        "driveId": "1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz",
+        "canonicalUrl": "https://drive.google.com/file/d/1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-012",
+      "kind": "document",
+      "title": "長期運営で肥大化したExcel マスターデータの解消に向けた移行事例",
+      "topics": [
+        "【提出用】長期運営で肥大化したExcelマスターデータの解消に向けた移行事例"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-29C041110624",
+        "driveId": "1kceQPOtu9T1waylbAmVrKTNwOqwCSfrz",
+        "canonicalUrl": "https://drive.google.com/file/d/1kceQPOtu9T1waylbAmVrKTNwOqwCSfrz/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-013",
+      "kind": "document",
+      "title": "「壊れないテスト」から 「10分で作り直せるテスト」へ",
+      "topics": [
+        "LLM-assisted no-code E2E testing"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-A9DA92FBFC45",
+        "driveId": "12bsaVMrX9VUd9WtEKYp93162wCvGP4RT",
+        "canonicalUrl": "https://drive.google.com/file/d/12bsaVMrX9VUd9WtEKYp93162wCvGP4RT/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-014",
+      "kind": "document",
+      "title": "【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~",
+      "topics": [
+        "【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-8803597D996E",
+        "driveId": "1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU",
+        "canonicalUrl": "https://drive.google.com/file/d/1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-015",
+      "kind": "document",
+      "title": "CEDEC2026_REALITY_課題発見から始めるプロダクト密着型TA組織立ち上げ",
+      "topics": [
+        "REALITY 課題発見から始めるプロダクト密着型TA組織立ち上げ"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-DCF9F0ADFB97",
+        "driveId": "1b9ZSX_zE9aUgLvmZwEZll3i5TA-OND46",
+        "canonicalUrl": "https://drive.google.com/file/d/1b9ZSX_zE9aUgLvmZwEZll3i5TA-OND46/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-016",
+      "kind": "document",
+      "title": "AI画像認識を活用した ゲーム内決済処理検証の自動化",
+      "topics": [
+        "AI画像認識を活用した ゲーム内決済処理検証の自動化"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-CF4D6C3FE273",
+        "driveId": "10zFNOHQodVxP2TelEIiGj-JzTC9ugEy1",
+        "canonicalUrl": "https://drive.google.com/file/d/10zFNOHQodVxP2TelEIiGj-JzTC9ugEy1/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-017",
+      "kind": "document",
+      "title": "スクリプト不要、仕込みも最小限。 動画と生成AIで挑む ゲームQAの現在地",
+      "topics": [
+        "スクリプト不要、仕込みも最小限。動画と生成AIで挑むゲームQAの現在地"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-9DFAB64ACDEF",
+        "driveId": "1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd",
+        "canonicalUrl": "https://drive.google.com/file/d/1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-018",
+      "kind": "document",
+      "title": "ラクしたいので作ってみた",
+      "topics": [
+        "Wwise",
+        "WAAPI",
+        "Python audio tooling"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-FFA0A07A16DE",
+        "driveId": "19JfTQGZd3vbohqRKnwKv5LNn9BtyAKfJ",
+        "canonicalUrl": "https://drive.google.com/file/d/19JfTQGZd3vbohqRKnwKv5LNn9BtyAKfJ/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-019",
+      "kind": "document",
+      "title": "球面調和関数の新展開 -回転・積分・勾配計算の最新技術-",
+      "topics": [
+        "Spherical Harmonics",
+        "Zonal Harmonics"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-AD86B360B030",
+        "driveId": "1l8I9r1qvAKohf0R18p6EVnlPKho0QRuy",
+        "canonicalUrl": "https://drive.google.com/file/d/1l8I9r1qvAKohf0R18p6EVnlPKho0QRuy/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-020",
+      "kind": "document",
+      "title": "「作ること」と 「価値を生むこと」は なぜズレるのか",
+      "topics": [
+        "Product value",
+        "outcome vs output"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-E5AB97930AA4",
+        "driveId": "187oCS2D4G1QCmurWFwAgJCSb010ZzKRw",
+        "canonicalUrl": "https://drive.google.com/file/d/187oCS2D4G1QCmurWFwAgJCSb010ZzKRw/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-021",
+      "kind": "document",
+      "title": "slides-export",
+      "topics": [
+        "Unity AI practical use cases"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-8A9B92E8C52D",
+        "driveId": "1bIeCjU0r52I7iOKz4Gml2vLNQD-5OEqz",
+        "canonicalUrl": "https://drive.google.com/file/d/1bIeCjU0r52I7iOKz4Gml2vLNQD-5OEqz/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-022",
+      "kind": "document",
+      "title": "Unity 3D&2D グラフィックス 最新情報",
+      "topics": [
+        "Unity 3D&2Dグラフィックス最新情報"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-F043AC1AEC3B",
+        "driveId": "1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d",
+        "canonicalUrl": "https://drive.google.com/file/d/1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-023",
+      "kind": "document",
+      "title": "ゲームオーディオ実装の現在と未来は？ サウンドミドルウェアは何を支え、 どこへ向かうのか",
+      "topics": [
+        "Game audio",
+        "engine vs middleware"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-135CA74564B6",
+        "driveId": "1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO",
+        "canonicalUrl": "https://drive.google.com/file/d/1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-024",
+      "kind": "document",
+      "title": "「SOL-AVES」とゲームで実践した 描画最適化事例",
+      "topics": [
+        "「SOL-AVES」とゲームで実践した描画最適化事例 20260723"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-0F6D8FCB3F66",
+        "driveId": "12DkBA-ojCvgQN-abfTVYtqDz-cMw3fWm",
+        "canonicalUrl": "https://drive.google.com/file/d/12DkBA-ojCvgQN-abfTVYtqDz-cMw3fWm/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-025",
+      "kind": "document",
+      "title": "CEDEC2026_Mori_Bike_提出用_前半",
+      "topics": [
+        "UE5 Chaos Vehicle",
+        "motorcycle physics"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-484BFE4C155C",
+        "driveId": "1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK",
+        "canonicalUrl": "https://drive.google.com/file/d/1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-026",
+      "kind": "document",
+      "title": "CEDEC2026_Mori_Bullet_提出用_後半",
+      "topics": [
+        "Data-driven bullet system"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-06FDEB38F46F",
+        "driveId": "1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D",
+        "canonicalUrl": "https://drive.google.com/file/d/1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-027",
+      "kind": "document",
+      "title": "『LIVING with LIVLIES』運用を支える技術",
+      "topics": [
+        "LIVING with LIVLIES を支える技術 アップロード用"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-1BA723D58541",
+        "driveId": "1Y-R-DwBYPMKwS9C820yJ70hj8_VaX6N0",
+        "canonicalUrl": "https://drive.google.com/file/d/1Y-R-DwBYPMKwS9C820yJ70hj8_VaX6N0/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-028",
+      "kind": "document",
+      "title": "Pokémon TCG Pocketのバトルを⽀える 強化学習AI技術",
+      "topics": [
+        "【坂見耕輔】Pokémon TCG Pocketのバトルを支える強化学習AI技術 - Google スライド"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-27BF0A330306",
+        "driveId": "1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV",
+        "canonicalUrl": "https://drive.google.com/file/d/1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-029",
+      "kind": "document",
+      "title": "UIの実装に強くなる！",
+      "topics": [
+        "Game UI implementation literacy"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-5C70FB2A7049",
+        "driveId": "1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5",
+        "canonicalUrl": "https://drive.google.com/file/d/1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-030",
+      "kind": "document",
+      "title": "AIネイティブゲームの面白さは どこで決まるのか",
+      "topics": [
+        "AIネイティブゲームの面白さはどこで決まるのか"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-0996FC52496F",
+        "driveId": "1gTU7-a3An9wlC3AVzKAhA3RrM9PVfsgn",
+        "canonicalUrl": "https://drive.google.com/file/d/1gTU7-a3An9wlC3AVzKAhA3RrM9PVfsgn/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-031",
+      "kind": "document",
+      "title": "CEDEC2026_HEXADRIVE_Ritaro_WarterColorToon",
+      "topics": [
+        "HEXADRIVE Ritaro WarterColorToon"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-4957D092E818",
+        "driveId": "1gFN8l2A4BNnbgUU3oKv_oZxaQUMDFXLo",
+        "canonicalUrl": "https://drive.google.com/file/d/1gFN8l2A4BNnbgUU3oKv_oZxaQUMDFXLo/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-032",
+      "kind": "document",
+      "title": "CEDEC2026_ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版",
+      "topics": [
+        "ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-4671F3D83DFA",
+        "driveId": "14H8ECh-O866I5cARXLfWZfikDimyAS1F",
+        "canonicalUrl": "https://drive.google.com/file/d/14H8ECh-O866I5cARXLfWZfikDimyAS1F/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-033",
+      "kind": "document",
+      "title": "大量のデータから「いい感じに」抽選する時 系列バケット式抽選法",
+      "topics": [
+        "大量のデータから「いい感じに」抽選する時系列バケット式抽選法"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-8E223BFD4F8E",
+        "driveId": "16YCdrP1NAUyg_EWqol3deC41VaHkhsop",
+        "canonicalUrl": "https://drive.google.com/file/d/16YCdrP1NAUyg_EWqol3deC41VaHkhsop/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-034",
+      "kind": "document",
+      "title": "CEDEC2026_game_engine",
+      "topics": [
+        "C++ engine porting",
+        "iOS",
+        "Metal"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-0203D066FBA3",
+        "driveId": "1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV",
+        "canonicalUrl": "https://drive.google.com/file/d/1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-035",
+      "kind": "document",
+      "title": "『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合",
+      "topics": [
+        "『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-CBBFD96145CE",
+        "driveId": "1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ",
+        "canonicalUrl": "https://drive.google.com/file/d/1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-036",
+      "kind": "document",
+      "title": "TB級アセット時代の開発基盤再構成: COWファイルシステム・コンテンツアドレス型差分配布・コンテナ技術 で実現するAIワークフロー",
+      "topics": [
+        "VHDX",
+        "COW",
+        "CAS workspace distribution"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-37BD9A0D9109",
+        "driveId": "1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ",
+        "canonicalUrl": "https://drive.google.com/file/d/1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-037",
+      "kind": "document",
+      "title": "『モンスターストライク』 の運営に伴走する！",
+      "topics": [
+        "Data democratization",
+        "BI",
+        "AI bot"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-AF0E226E0351",
+        "driveId": "144DJBRmrXRklb0etsYoKPKljSyN6BPPo",
+        "canonicalUrl": "https://drive.google.com/file/d/144DJBRmrXRklb0etsYoKPKljSyN6BPPo/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-038",
+      "kind": "document",
+      "title": "モニター色管理による制作環境の効率化/ ColorEdge初のOLEDモデル登場！",
+      "topics": [
+        "【EIZO】モニター色管理による制作環境の効率化 ColorEdge初のOLEDモデル登場！ CEDEC2026"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-12D46B399AE4",
+        "driveId": "1ivLkFzmx9FJ4RJdUDnuVOwy5F6f-HLKD",
+        "canonicalUrl": "https://drive.google.com/file/d/1ivLkFzmx9FJ4RJdUDnuVOwy5F6f-HLKD/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-039",
+      "kind": "document",
+      "title": "PRAGMATA Making Diana",
+      "topics": [
+        "『プラグマタ』における髪・表情表現の開発事例"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-325BB7666462",
+        "driveId": "1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo",
+        "canonicalUrl": "https://drive.google.com/file/d/1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-040",
+      "kind": "document",
+      "title": "脱Jenkins、 インターン生が挑んだCIツール GitHub Actions移行",
+      "topics": [
+        "脱Jenkins、 インターン生が挑んだCIツールGitHub Actions移行"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-A534CB071E49",
+        "driveId": "1awwUC_Nd2jP9ZgDmoFcJ1_7uWIHmxz7k",
+        "canonicalUrl": "https://drive.google.com/file/d/1awwUC_Nd2jP9ZgDmoFcJ1_7uWIHmxz7k/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-041",
+      "kind": "document",
+      "title": "Build System in the Autonomous Agents Era",
+      "topics": [
+        "BuildSystemInTheAutonomousAgentEra"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-C7108261D3AE",
+        "driveId": "1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc",
+        "canonicalUrl": "https://drive.google.com/file/d/1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-042",
+      "kind": "document",
+      "title": "多様な戦場へ拡張する ⼤量モンスター戦を⽀える Marvel Rivals のアーキテクチャ",
+      "topics": [
+        "Expanding to Diverse Battlefields-Marvel Rivals Architecture Built to Support Mass Monster Assault"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-FC81DF2829BB",
+        "driveId": "1i1FK7Ig1EzsaNEIl1vlLyiTF-k33dC_t",
+        "canonicalUrl": "https://drive.google.com/file/d/1i1FK7Ig1EzsaNEIl1vlLyiTF-k33dC_t/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-043",
+      "kind": "document",
+      "title": "CEDEC2026_『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！",
+      "topics": [
+        "『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-CD657D6B7C2A",
+        "driveId": "1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8",
+        "canonicalUrl": "https://drive.google.com/file/d/1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-044",
+      "kind": "document",
+      "title": "AI Agent導⼊のラストマイル",
+      "topics": [
+        "Enterprise AI agents",
+        "Knowledge",
+        "Skill",
+        "Data"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-2B317B78B36A",
+        "driveId": "1uIWchYADc5p09gCRYiGKgcMyV64T3_it",
+        "canonicalUrl": "https://drive.google.com/file/d/1uIWchYADc5p09gCRYiGKgcMyV64T3_it/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-045",
+      "kind": "document",
+      "title": "レベル職人に依存しない！ ギミックを活かした パズルゲームのレベル自動生成",
+      "topics": [
+        "【当日用】260723 CEDEC2026 レベル職人に依存しない！ ギミックを活かしたパズルゲームのレベル自動生成"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-6C59AC1C182B",
+        "driveId": "1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK",
+        "canonicalUrl": "https://drive.google.com/file/d/1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-046",
+      "kind": "document",
+      "title": "20年続く社内勉強会 ALM (All Layer Meeting) の運用哲学",
+      "topics": [
+        "20年続く社内勉強会 ALMの運用哲学"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-CF0062C8C7DF",
+        "driveId": "17-yrGrVPJOjvxko_4l1rP3qxOM5KLPRg",
+        "canonicalUrl": "https://drive.google.com/file/d/17-yrGrVPJOjvxko_4l1rP3qxOM5KLPRg/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-047",
+      "kind": "document",
+      "title": "ミアレシティがメガシンカ!? 『Pokémon LEGENDS Z-A』の描画技術",
+      "topics": [
+        "ミアレシティがメガシンカ⁉ 『Pokémon LEGENDS Z-A』の描画技術"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-C7F01108E47C",
+        "driveId": "1orsyVBEVxIxgSGwnscSMjXTFNjakatNO",
+        "canonicalUrl": "https://drive.google.com/file/d/1orsyVBEVxIxgSGwnscSMjXTFNjakatNO/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-048",
+      "kind": "document",
+      "title": "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ_CEDiL用",
+      "topics": [
+        "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ CEDiL用"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-4E1DF6E0C0B7",
+        "driveId": "1CwsHvlKO86aDHQh2QqZEGIf1jdH3uyt6",
+        "canonicalUrl": "https://drive.google.com/file/d/1CwsHvlKO86aDHQh2QqZEGIf1jdH3uyt6/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-049",
+      "kind": "document",
+      "title": "高品質な表現を、もっと現実的に。 ライティングと揺れもの表現を進化させる Enlighten & Bone Dynamics の最新技術と導入事例",
+      "topics": [
+        "Enlighten GI",
+        "Bone Dynamics"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-3B179F2265CE",
+        "driveId": "1ydyK0Uy7ZLLm8be6638JbIflCoeUZt-6",
+        "canonicalUrl": "https://drive.google.com/file/d/1ydyK0Uy7ZLLm8be6638JbIflCoeUZt-6/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-050",
+      "kind": "document",
+      "title": "GS2-Studio の紹介",
+      "topics": [
+        "Backend orchestration",
+        "Unity code generation"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-8B551939E308",
+        "driveId": "1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr",
+        "canonicalUrl": "https://drive.google.com/file/d/1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-051",
+      "kind": "document",
+      "title": "世界創造謎解きアドベンチャーゲーム 「カミとミコ」開発における CMSとFigma活用",
+      "topics": [
+        "Headless CMS",
+        "Figma",
+        "React workflow"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-C79302ACFB9B",
+        "driveId": "1dsJvLZ2s9nNg5tkC6XUqxcG_6_Nerxju",
+        "canonicalUrl": "https://drive.google.com/file/d/1dsJvLZ2s9nNg5tkC6XUqxcG_6_Nerxju/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-052",
+      "kind": "document",
+      "title": "『モンスターハンターストーリーズ3』LLM×VLMで拡張する自動プレイエージェントの構築と運用",
+      "topics": [
+        "『モンスターハンターストーリーズ3』LLM×VLMで拡張する自動プレイエージェントの構築と運用"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-76DE38CD969C",
+        "driveId": "16wnioqm_60l4h2QwXe0luS11tapMct_p",
+        "canonicalUrl": "https://drive.google.com/file/d/16wnioqm_60l4h2QwXe0luS11tapMct_p/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-053",
+      "kind": "document",
+      "title": "CEDEC2026_100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて",
+      "topics": [
+        "100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-BC200F87E5D7",
+        "driveId": "12XC7oTvPkVmWpykGZI_Hn-EZZFvcOIBf",
+        "canonicalUrl": "https://drive.google.com/file/d/12XC7oTvPkVmWpykGZI_Hn-EZZFvcOIBf/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260812-054",
+      "kind": "document",
+      "title": "『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～",
+      "topics": [
+        "『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～"
+      ],
+      "tags": [
+        "CEDEC2026"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-CD051D1D541F",
+        "driveId": "1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w",
+        "canonicalUrl": "https://drive.google.com/file/d/1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260815-003",
+      "kind": "document",
+      "title": "Ray tracing the world of Assassin's Creed Shadows",
+      "topics": [],
+      "tags": [
+        "RayTracing",
+        "RTGI",
+        "GPUDriven",
+        "SceneDescription",
+        "PlatformScalability",
+        "Ubisoft"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-C29B55EBE666",
+        "driveId": "1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL",
+        "canonicalUrl": "https://drive.google.com/file/d/1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-004",
+      "kind": "document",
+      "title": "Advances_2024_Caldera_Atvi_new_template",
+      "topics": [],
+      "tags": [
+        "OpenUSD",
+        "Dataset",
+        "Warzone",
+        "SceneGraph",
+        "AssetPipeline",
+        "PlayerData",
+        "Validation"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "DOC-FC9E8FACCF59",
+          "https://drive.google.com/file/d/1jiChGgro-bgeh398mF5V-vRUIheKanZP/view"
+        ],
+        "text": "SIGGRAPH 2024のCaldera公開資料を、OpenUSD化の目的、production-scale datasetの統計、game runtime dataとUSD dataの差、in-game conversion pipeline、player-data dataset、AppendixのUSD composition例までsource順に再構築した。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-FC9E8FACCF59",
+        "driveId": "1jiChGgro-bgeh398mF5V-vRUIheKanZP",
+        "canonicalUrl": "https://drive.google.com/file/d/1jiChGgro-bgeh398mF5V-vRUIheKanZP/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-005",
+      "kind": "document",
+      "title": "Advances_SIGGRAPH_2024_Neural_LightGrid - 29.07",
+      "topics": [],
+      "tags": [
+        "MachineLearning",
+        "NeuralLighting",
+        "LightGrid",
+        "PrecomputedLighting",
+        "ProbeWeighting"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "DOC-39C21B4FE243",
+          "https://drive.google.com/file/d/1nMUHUxJDiHzFET5cQwUanW4652DuL9zU/view"
+        ],
+        "text": "SIGGRAPH 2024 Neural Light Gridを、precomputed-lightingへのML適用動機、Idea 1 / Idea 2 / Ideas 3-Nの失敗、Light Gridへのpivot、irradiance-volume reconstructionの定式化、local weighting-function generation、小型MLPとhypernetwork、production結果、Product Field代替案、最終conclusionまでsource順に再構築した。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-39C21B4FE243",
+        "driveId": "1nMUHUxJDiHzFET5cQwUanW4652DuL9zU",
+        "canonicalUrl": "https://drive.google.com/file/d/1nMUHUxJDiHzFET5cQwUanW4652DuL9zU/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-006",
+      "kind": "document",
+      "title": "Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024",
+      "topics": [],
+      "tags": [
+        "VisibilityBuffer",
+        "VRS",
+        "WaveIntrinsics",
+        "QuadUtilization",
+        "GPUOptimization",
+        "AlanWake2"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "DOC-5298706AD10C",
+          "https://drive.google.com/file/d/1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37/view"
+        ],
+        "text": "Visibility Bufferでgeometry visibilityとmaterial/lighting rateを分離し、quad/helper-lane cost、portable Primitive ID、analytic derivatives、edge-aware sparse reconstruction、performance crossover、sparse OIT prototypeまでsource順に再構築。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-5298706AD10C",
+        "driveId": "1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37",
+        "canonicalUrl": "https://drive.google.com/file/d/1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-007",
+      "kind": "document",
+      "title": "AlexanderMueller_Smolder_Siggraph26",
+      "topics": [],
+      "tags": [
+        "Volumetric",
+        "Smolder",
+        "Raymarching",
+        "MBOIT",
+        "OpenVDB",
+        "GPUCompute",
+        "WaveIntrinsics",
+        "AdaptiveSampling",
+        "007FirstLight"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "DOC-B169DDB37E0D",
+          "https://drive.google.com/file/d/14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe/view"
+        ],
+        "text": "GlacierのSmolderをartist-workflow要件からfailed Volumetric Particles、raymarching、custom sparse format、overlap/OIT/fog/GI、async shadows、adaptive sampling、shipping性能までsource順に再構築。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-B169DDB37E0D",
+        "driveId": "14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe",
+        "canonicalUrl": "https://drive.google.com/file/d/14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-008",
+      "kind": "document",
+      "title": "Apers_Advances-s2024_Shipping-Dynamic-GI",
+      "topics": [],
+      "tags": [
+        "GI",
+        "Surfels",
+        "GIBS",
+        "Frostbite",
+        "DynamicGI",
+        "Production"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "DOC-8F36629A52C4",
+          "https://drive.google.com/file/d/1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk/view"
+        ],
+        "text": "Frostbite GIBSの2021以降のproduction化を、Probe/Surfel改善、RT traversal最適化、production別budget、失敗案までsource順に再構築。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-8F36629A52C4",
+        "driveId": "1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk",
+        "canonicalUrl": "https://drive.google.com/file/d/1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-010",
+      "kind": "document",
+      "title": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024",
+      "topics": [],
+      "tags": [
+        "ShaderAuthoring",
+        "Serac",
+        "HLSL",
+        "Frostbite",
+        "ComponentReplacement",
+        "CodeGeneration",
+        "NodeGraph",
+        "DXC"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "DOC-50BDA8FCAB35",
+          "https://drive.google.com/file/d/1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm/view"
+        ],
+        "text": "Frostbiteのshader authoring課題を、HLSL at scaleと旧C++ code generationから始め、Spire/TFX、Serac component/technique、DAG/domain、DXC AST、component replacement、extern、automatic interpolation、node graph連携、production評価、Bonus cullingまでSource順に再構築。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-50BDA8FCAB35",
+        "driveId": "1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm",
+        "canonicalUrl": "https://drive.google.com/file/d/1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-012",
+      "kind": "document",
+      "title": "Frostbite PB and unified volumetrics",
+      "topics": [],
+      "tags": [
+        "Volumetric",
+        "Froxel",
+        "VBuffer",
+        "ParticipatingMedia",
+        "TemporalIntegration",
+        "VolumetricShadow",
+        "Performance",
+        "Frostbite"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-A8BE92FD5EEA",
+        "driveId": "1OkbS7E0wkly1drrra9afwBK1Zco8bT_k",
+        "canonicalUrl": "https://drive.google.com/file/d/1OkbS7E0wkly1drrra9afwBK1Zco8bT_k/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-013",
+      "kind": "document",
+      "title": "ORCA Siggraph r3.4_ Advances",
+      "topics": [],
+      "tags": [
+        "PathTracing",
+        "ORCA",
+        "RadianceCache",
+        "GPUHashMap",
+        "VoxelHierarchy",
+        "EASeed"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-42A5A174297D",
+        "driveId": "1olyBBMv7ioCNT0VayTXI48rbunSXM1jx",
+        "canonicalUrl": "https://drive.google.com/file/d/1olyBBMv7ioCNT0VayTXI48rbunSXM1jx/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260816-014",
+      "kind": "document",
+      "title": "SIGGRAPH Advances 2024 - Hemispheres Presentation Notes",
+      "topics": [],
+      "tags": [
+        "Lighting",
+        "DirectionalLightmap",
+        "IrradZ",
+        "HHD",
+        "HLSH",
+        "SphericalHarmonics",
+        "AmbientOcclusion",
+        "CallOfDuty"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-4C1CB072B916",
+        "driveId": "1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw",
+        "canonicalUrl": "https://drive.google.com/file/d/1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-20260818-001",
+      "kind": "website",
+      "title": "WAVを入れれば高音質、ではない：UnityのPCM・ADPCM・VorbisとLoad TypeをBGM・SE・Voice別に選ぶ",
+      "topics": [
+        "Unity AudioClip Import / PCM / ADPCM / Vorbis / Load Type / Audio Optimization"
+      ],
+      "tags": [],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f"
+        ],
+        "text": "Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f"
+      }
+    },
+    {
+      "resourceId": "RES-20260901-001",
+      "kind": "website",
+      "title": "流体シミュレーションを実装してみたい その１（レンダリング編）",
+      "topics": [
+        "Volumetric Fluid Rendering / Ray Marching / Jittering / TAA / Self Shadow / Scattering / Cubic Filtering"
+      ],
+      "tags": [
+        "Shader",
+        "TAA"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://tech.spark-creative.co.jp/entry/2026/01/05/091531"
+        ],
+        "text": "ボリューメトリック流体の描画について、レイマーチング、ジッタリング、TAA、遮蔽ボリュームによるセルフシャドウ、散乱、Cubicフィルタリングを組み合わせて品質と負荷を両立する実装を解説する。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.spark-creative.co.jp/entry/2026/01/05/091531"
+      }
+    },
+    {
+      "resourceId": "RES-20260901-002",
+      "kind": "website",
+      "title": "流体シミュレーションを実装してみたい その２（シミュレーション編）",
+      "topics": [
+        "Grid Fluid Simulation / Stable Fluids / MacCormack Advection / Vorticity Confinement / Compute Shader"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://tech.spark-creative.co.jp/entry/2026/01/05/133320"
+        ],
+        "text": "Stable Fluidsを基礎にしたグリッド流体へ、MacCormack法と渦度閉じ込めを導入し、数値散逸によるボケや渦の減衰を抑えてゲーム向けの動的な煙へ近づける実装を解説する。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.spark-creative.co.jp/entry/2026/01/05/133320"
+      }
+    },
+    {
+      "resourceId": "RES-20260901-003",
+      "kind": "website",
+      "title": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
+      "topics": [
+        "Combustion Simulation / Fuel Oxygen Temperature Density / Compute Shader / Black Body Radiation"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://tech.spark-creative.co.jp/entry/2026/01/05/145355"
+        ],
+        "text": "密度・燃料・温度・酸素を連成させるリアルタイム向け燃焼モデルを、Reaction StepとCompute Shaderで実装し、温度ベースの黒体放射で爆発の発光色まで表現する。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.spark-creative.co.jp/entry/2026/01/05/145355"
+      }
+    },
+    {
+      "resourceId": "RES-20260901-004",
+      "kind": "website",
+      "title": "流体シミュレーションを実装してみたい その４（最適化編）",
+      "topics": [
+        "GPU Fluid Optimization / FP16 / Kernel Fusion / RBGS / SOR / Multigrid / Memory Bandwidth"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://tech.spark-creative.co.jp/entry/2026/01/05/145649"
+        ],
+        "text": "高解像度の流体シミュレーションをリアルタイム化するため、FP16化、遮蔽マップ低解像度化、Kernel Fusion、RBGS・SOR・Multigridによる圧力ソルバ最適化を段階的に解説する。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.spark-creative.co.jp/entry/2026/01/05/145649"
+      }
+    },
+    {
+      "resourceId": "RES-20260901-005",
+      "kind": "website",
+      "title": "流体シミュレーションを実装してみたい その５（続・最適化編）",
+      "topics": [
+        "Hybrid Resolution / Occupancy Map / Dynamic Bounds / DispatchIndirect / GPU Bandwidth Optimization"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://tech.spark-creative.co.jp/entry/2026/01/07/192834"
+        ],
+        "text": "物理解像度と見た目の解像度を分離するHybrid Resolution、Occupancy Mapによる空領域スキップ、Dynamic BoundsとDispatchIndirectによる計算領域圧縮で、GPU帯域と描画負荷を削減する。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.spark-creative.co.jp/entry/2026/01/07/192834"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-001",
+      "kind": "website",
+      "title": "Unityパフォーマンス最適化シリーズ――レンダリングモジュール",
+      "topics": [
+        "Rendering / DrawCall / Culling / Camera / Particle / Shader runtime cost"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/426715034ab48589a2ce"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-002",
+      "kind": "website",
+      "title": "あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（レンダリング編）",
+      "topics": [
+        "Mobile Rendering Optimization"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/cf942b051a11179300e2"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-003",
+      "kind": "website",
+      "title": "あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（UI+ロード編）",
+      "topics": [
+        "UI Optimization / Loading"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/4b2b11511cc447201bfe"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-004",
+      "kind": "website",
+      "title": "あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（メモリ編）",
+      "topics": [
+        "Memory Optimization / Memory Leak"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/11c3f031f4a13082acd8"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-005",
+      "kind": "website",
+      "title": "Luaメモリ詳細診断",
+      "topics": [
+        "Lua Memory Profiling"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/5c1d36c46d7eb06b3608"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-006",
+      "kind": "website",
+      "title": "カートゥーンレンダリングの制作の流れ",
+      "topics": [
+        "Cartoon Rendering / Physics / SpriteAtlas / UI"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/62b8391bb081df241527"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-007",
+      "kind": "website",
+      "title": "Unityエンジンモジュール分析",
+      "topics": [
+        "Unity Engine Module Profiling"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/cf71f2a1b4b67fbb593d"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-008",
+      "kind": "website",
+      "title": "パフォーマンス最適化、歩きは止まらないーーメモリ編",
+      "topics": [
+        "Unity Memory Optimization"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/30e6dbfc07ccb7ad9403"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-009",
+      "kind": "website",
+      "title": "パフォーマンス最適化、歩きは止まらないーーメモリ編2",
+      "topics": [
+        "Memory Leak / Mono Heap / Asset Redundancy"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/1b6a5a2f58cf5d556321"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-010",
+      "kind": "website",
+      "title": "レンダリングレベルの設計方法",
+      "topics": [
+        "Rendering Quality Levels / PBR / GPU Instancing / DrawCall"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/9e356d87e490cd84aa36"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-011",
+      "kind": "website",
+      "title": "Unity画像最適化ツール- Ditherのディザリングに対する改善方法",
+      "topics": [
+        "Texture Optimization / Dithering"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/bfaec1395a33592f68a3"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-012",
+      "kind": "website",
+      "title": "Unity動画ファイル最適化について",
+      "topics": [
+        "Animation / File Size Optimization"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/d47a490acff36bb90260"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-013",
+      "kind": "website",
+      "title": "ShaderLabのメモリ最適化",
+      "topics": [
+        "ShaderLab Memory / Static Batching / Mono Allocation / Lightmap Bake"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/a3073461df6e580044a8"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-014",
+      "kind": "website",
+      "title": "半透明レンダリングがパフォーマンスへの影響",
+      "topics": [
+        "Transparent Rendering / UI DrawCall / PSS / ShaderVariantCollection"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/433a92cb15d946e0f693"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-015",
+      "kind": "website",
+      "title": "AnimationClipのABファイルサイズ",
+      "topics": [
+        "AnimationClip / AssetBundle / LZ4 / LZMA / CRC"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/39ead391dc09c43cf75f"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-016",
+      "kind": "website",
+      "title": "UWAのLua CPUコスト分析サポート",
+      "topics": [
+        "Lua CPU Profiling"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/d9cb1f49c7a659c4b5ec"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-017",
+      "kind": "website",
+      "title": "Texture2DArray",
+      "topics": [
+        "Texture2DArray / Particle CPU-GPU Cost / AssetBundle"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/33e913e144e61bdcc402"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-018",
+      "kind": "website",
+      "title": "Unityベイク問題",
+      "topics": [
+        "Bake / UI Atlas / Rendering / Animation"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/822afc9bac88ea1b0307"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-019",
+      "kind": "website",
+      "title": "アセット管理について",
+      "topics": [
+        "Asset Management / Resources / AssetBundle / Mipmap"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/2700fda0f90acf069c0a"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-020",
+      "kind": "website",
+      "title": "アセットバンドル（Asset Bundle）粒度の計画",
+      "topics": [
+        "AssetBundle Granularity / Multithreaded Rendering / Instantiate"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/76053b2e34462b209151"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-021",
+      "kind": "website",
+      "title": "アセット管理方式",
+      "topics": [
+        "Asset Management / Loading / Camera HDR / Standard Shader"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/00c291b5f9b0938d1d7b"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-022",
+      "kind": "website",
+      "title": "ナビメッシュ情報導出",
+      "topics": [
+        "NavMesh / Async Loading / IL2CPP"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/fbcc49d041709b85718b"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-023",
+      "kind": "website",
+      "title": "UnityアセットAPIアンインストールのテクニック",
+      "topics": [
+        "Asset Unloading / Memory / Rendering"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/570a17fbaf2aa0da729c"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-024",
+      "kind": "website",
+      "title": "Unityのクリッピング規則",
+      "topics": [
+        "Managed Stripping / link.xml / AssetBundle / Graphics.Blit / UI"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UWATechnology/items/df23d35be3b1dbef442a"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-025",
+      "kind": "website",
+      "title": "区間クエリのためのモノイド設計",
+      "topics": [
+        "Range Query / Monoid Design / Segment Tree / Function Composition / Matrix / Semiring"
+      ],
+      "tags": [],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design"
+        ],
+        "text": "区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-026",
+      "kind": "website",
+      "title": "Gemini Embedding 2で作るネイティブマルチモーダルRAG",
+      "topics": [
+        "Native Multimodal RAG / Gemini Embedding 2 / ChromaDB / Multimodal Retrieval / Matryoshka Representation Learning"
+      ],
+      "tags": [
+        "RAG"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://zenn.dev/aishift/articles/83708f752b3c87"
+        ],
+        "text": "Gemini Embedding 2を使い、テキスト・画像・音声・動画・PDFを同一埋め込み空間で扱うマルチモーダルRAGをChromaDBと組み合わせて構築・検証する実装記事。"
+      },
+      "collections": [
+        "COL-AI-AGENT-ENGINEERING"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/aishift/articles/83708f752b3c87"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-027",
+      "kind": "website",
+      "title": "クラウドLLMに頼りきらない開発体験をつくる （AI Shift Local LLM Meetup #2 レポート）",
+      "topics": [
+        "Local LLM / llama.cpp / Gemma / Qwen / Vibe Coding / Development Resilience"
+      ],
+      "tags": [],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://zenn.dev/aishift/articles/b2c3b23776bdce"
+        ],
+        "text": "クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/aishift/articles/b2c3b23776bdce"
+      }
+    },
+    {
+      "resourceId": "RES-20260904-028",
+      "kind": "website",
+      "title": "3DとUIのハイブリッド解像度を実現する「Reso Dynamix」を公開しました",
+      "topics": [
+        "Hybrid Resolution / Independent 3D and UI Render Scale / RenderTexture / Forward+ / _ScaledScreenParams / Scriptable Renderer Feature"
+      ],
+      "tags": [],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://blog.sge-coretech.com/entry/2025/11/28/145018"
+        ],
+        "text": "Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://blog.sge-coretech.com/entry/2025/11/28/145018"
+      }
+    },
+    {
+      "resourceId": "RES-20260907-001",
+      "kind": "website",
+      "title": "Chapter 23. High-Speed, Off-Screen Particles",
+      "topics": [
+        "Off-Screen Particles / Low-Resolution Rendering / Overdraw / Depth Downsampling / Alpha Blending / Mixed-Resolution Rendering"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles"
+        ],
+        "text": "大量の半透明パーティクルを低解像度のオフスクリーンバッファへ描画し、縮小深度・特殊なアルファ蓄積・必要箇所だけのフル解像度再描画を組み合わせて、オーバードローと画質のトレードオフを制御するGPU Gems 3の実践的な章。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles"
+      }
+    },
+    {
+      "resourceId": "RES-20260908-001",
+      "kind": "website",
+      "title": "【Unity/Compute Shader】内蔵GPUで動く！領域追従APIC-SWE-FFTハイブリッド流体 前編",
+      "topics": [
+        "Realtime Fluid Simulation / APIC / SWE / FFT Ocean / Compute Shader / Dynamic Simulation Domain / LOD"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://zenn.dev/quickbrush/articles/0b5c77222bf078"
+        ],
+        "text": "プレイヤー追従領域とFFT・SWE・APICの3層ハイブリッドを組み合わせ、遠景の軽量な海から近傍のインタラクティブな波・飛沫までをUnity URP上で統合するリアルタイム流体システムREIMUの設計と描画を解説する。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/quickbrush/articles/0b5c77222bf078"
+      }
+    },
+    {
+      "resourceId": "RES-20260908-002",
+      "kind": "website",
+      "title": "【水面下のコースティクス表現】 – Caustics under surface of the water –",
+      "topics": [
+        "Realtime Photon Mapping / Water Caustics / Realtime Ray Tracing / Refraction / Chromatic Aberration / HDR"
+      ],
+      "tags": [
+        "Shader",
+        "RayTracing"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://hexadrive.jp/lab/demo/752/"
+        ],
+        "text": "水面下のコースティクスを中心に、リアルタイムフォトンマッピング、レイキャスト、リアルタイムレイトレース、屈折色収差、HDRを組み合わせて水の質感を再現するDirectX 9世代向け技術デモ。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://hexadrive.jp/lab/demo/752/"
+      }
+    },
+    {
+      "resourceId": "RES-20260924-001",
+      "kind": "website",
+      "title": "Motion Reference（詳細確認待ち）",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://motion-reference.takayustudio.jp/index.html"
+      }
+    },
+    {
+      "resourceId": "RES-20260924-002",
+      "kind": "website",
+      "title": "Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する",
+      "topics": [
+        "Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler"
+      ],
+      "tags": [],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://zenn.dev/gamedev_toollab/articles/2432eab062040a"
+        ],
+        "text": "Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/gamedev_toollab/articles/2432eab062040a"
+      }
+    },
+    {
+      "resourceId": "RES-20260928-001",
+      "kind": "website",
+      "title": "縮小バッファによる半透明パーティクル描画についてのメモ",
+      "topics": [
+        "Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render"
+      ],
+      "tags": [
+        "Shader"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://nagakagachi.hatenablog.com/entry/2021/12/12/193138"
+        ],
+        "text": "半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://nagakagachi.hatenablog.com/entry/2021/12/12/193138"
+      }
+    },
+    {
+      "resourceId": "RES-20260928-002",
+      "kind": "website",
+      "title": "How to Implement Undo/Redo for a Half-Edge Data Structure?",
+      "topics": [
+        "Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"
+      ],
+      "tags": [
+        "CPlusPlus"
+      ],
+      "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/"
+        ],
+        "text": "OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-123930B56625",
+      "kind": "document",
+      "title": "Unity 上級開発者向け UI Toolkit",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-4F27073C8F02",
+        "driveId": "1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b",
+        "canonicalUrl": "https://drive.google.com/file/d/1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-23F8ED177BB3",
+      "kind": "document",
+      "title": "SOUSA_SIGGRAPH_2025_Final",
+      "topics": [],
+      "tags": [
+        "GI",
+        "idTech8",
+        "RadianceCache",
+        "IrradianceVolume",
+        "RayTracing",
+        "AsyncCompute",
+        "DOOM"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-7AC1381980A0",
+        "driveId": "1caexXCgoO1zDddHUl8bPsrsr5LNdIYa5",
+        "canonicalUrl": "https://drive.google.com/file/d/1caexXCgoO1zDddHUl8bPsrsr5LNdIYa5/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-332BF1D3788A",
+      "kind": "document",
+      "title": "アーティストのための2Dゲームアート、アニメーション、ライティング（Unity 6.3 LTS版）",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-117EE7FFCE78",
+        "driveId": "14pIpD5Q738S6IrPOT9f6FJgd2J512HU1",
+        "canonicalUrl": "https://drive.google.com/file/d/14pIpD5Q738S6IrPOT9f6FJgd2J512HU1/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-4B7300DA10FA",
+      "kind": "document",
+      "title": "Unity によるコンソール と PC 向けゲームの パフォーマンス最適化",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-5169D10CAD0D",
+        "driveId": "1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml",
+        "canonicalUrl": "https://drive.google.com/file/d/1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-4BA156E9649A",
+      "kind": "document",
+      "title": "機軸となるツールセットとワークフロー",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-38D86D5AFBB6",
+        "driveId": "1lcp3SKZN2BYUdS5mWmKeBkVK9JDj2OXf",
+        "canonicalUrl": "https://drive.google.com/file/d/1lcp3SKZN2BYUdS5mWmKeBkVK9JDj2OXf/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-50EF16C14390",
+      "kind": "document",
+      "title": "ScriptableObject を使って Unity でモジュラーゲーム アーキテクチャを作成する",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-99BE3E6DB6E7",
+        "driveId": "1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN",
+        "canonicalUrl": "https://drive.google.com/file/d/1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-5E758CD2CEDD",
+      "kind": "document",
+      "title": "s2025_stb_lighting_v1.1",
+      "topics": [],
+      "tags": [
+        "Lighting",
+        "MobileGPU",
+        "TileBasedRendering",
+        "StochasticSampling",
+        "SRS",
+        "Shadow",
+        "TAA",
+        "HypeHype"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-4E3F45D3C46F",
+        "driveId": "1rpyyQc8HvaX5lStFa-YefposJjGO4xU0",
+        "canonicalUrl": "https://drive.google.com/file/d/1rpyyQc8HvaX5lStFa-YefposJjGO4xU0/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-69452853F0A4",
+      "kind": "document",
+      "title": "デザインパターンとSOLIDでコードをレベルアップ",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-508B35DBE596",
+        "driveId": "1jEI4NGOjoWdQkVLSE5qm0LPzzGlUazXK",
+        "canonicalUrl": "https://drive.google.com/file/d/1jEI4NGOjoWdQkVLSE5qm0LPzzGlUazXK/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-748284CE92A0",
+      "kind": "document",
+      "title": "Unity ゲームの プロファイリングに 関する決定版ガイド",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-326300CB503C",
+        "driveId": "1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S",
+        "canonicalUrl": "https://drive.google.com/file/d/1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-7668EF4637C8",
+      "kind": "document",
+      "title": "上級 Unity クリエイター 向けのユニバーサルレンダー パイプライン（URP）",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-F66F28B3B1C5",
+        "driveId": "1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL",
+        "canonicalUrl": "https://drive.google.com/file/d/1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-7E71346B1CFB",
+      "kind": "document",
+      "title": "Unity における モバイル、XR、ウェブの パフォーマンス最適化",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-1DD0E8CAF7D6",
+        "driveId": "1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a",
+        "canonicalUrl": "https://drive.google.com/file/d/1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-8E5DC32C8B1F",
+      "kind": "document",
+      "title": "AdavanceRealtimeRendering_NanoMesh0810",
+      "topics": [],
+      "tags": [
+        "NanoMesh",
+        "Mobile",
+        "ClusterRendering",
+        "LOD",
+        "GPUDriven",
+        "Geometry"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-3E892BA01B45",
+        "driveId": "1obT-tA734X8LlgmAzc6bok_QvMUsKv-c",
+        "canonicalUrl": "https://drive.google.com/file/d/1obT-tA734X8LlgmAzc6bok_QvMUsKv-c/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-9CA90BB066DA",
+      "kind": "document",
+      "title": "Strand Hair in IJGC - Final Slides (Post-Conference)",
+      "topics": [],
+      "tags": [
+        "Hair",
+        "Fur",
+        "SoftwareRasterization",
+        "VisibilityBuffer",
+        "Marschner",
+        "LOD",
+        "AsyncCompute",
+        "IndianaJones"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-E10B437D456F",
+        "driveId": "1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz",
+        "canonicalUrl": "https://drive.google.com/file/d/1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-9EDDB022345B",
+      "kind": "document",
+      "title": "AVBOIT_SIG2025_MDROBOT-final",
+      "topics": [],
+      "tags": [
+        "Transparency",
+        "OIT",
+        "AVBOIT",
+        "Voxel",
+        "Blending"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-OIT"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-6CE36A9C2BA7",
+        "driveId": "10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk",
+        "canonicalUrl": "https://drive.google.com/file/d/10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-A2C2E1C83AB0",
+      "kind": "document",
+      "title": "シェーダーと視覚エフェクトのレシピ",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-F0E997948D7D",
+        "driveId": "1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l",
+        "canonicalUrl": "https://drive.google.com/file/d/1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-A767C1CB32DC",
+      "kind": "document",
+      "title": "Unity の 上級開発者向け Data-Oriented",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-CF0263275870",
+        "driveId": "1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq",
+        "canonicalUrl": "https://drive.google.com/file/d/1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-ADA0E774AA34",
+      "kind": "document",
+      "title": "Unity で仮想現実体験と複合現実体験を作成",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-F9711E6E808E",
+        "driveId": "1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6",
+        "canonicalUrl": "https://drive.google.com/file/d/1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-B6C93E39E138",
+      "kind": "document",
+      "title": "Unity 6 で生産性を高めるためのヒント",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-DABD288BBD8F",
+        "driveId": "14ALhRhcdxI062VEnnjz7okljePHN3xt_",
+        "canonicalUrl": "https://drive.google.com/file/d/14ALhRhcdxI062VEnnjz7okljePHN3xt_/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-BAE0A54B76FF",
+      "kind": "document",
+      "title": "プロジェクト整理と バージョン管理の ベストプラクティス",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-68059CA5B5BC",
+        "driveId": "18L53H2nsO4aBDqqO7VWJWFBDaZPaHYRx",
+        "canonicalUrl": "https://drive.google.com/file/d/18L53H2nsO4aBDqqO7VWJWFBDaZPaHYRx/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-E32D3A630AB0",
+      "kind": "document",
+      "title": "large_scale_cbt_slides_siggraph_advances_2024",
+      "topics": [],
+      "tags": [
+        "CBT",
+        "AdaptiveMesh",
+        "GPUDriven",
+        "LOD",
+        "Terrain",
+        "Tessellation",
+        "MemoryPool"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-D992E586A541",
+        "driveId": "1ra0PbNCNcUl7xj2NKkwrQwbzN4BnzRrV",
+        "canonicalUrl": "https://drive.google.com/file/d/1ra0PbNCNcUl7xj2NKkwrQwbzN4BnzRrV/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-E6B44FC249EA",
+      "kind": "document",
+      "title": "上級 Unity クリエイター 向けのユニバーサル",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-DC765C894C31",
+        "driveId": "1bEGgkdhZe1vvV4fZUUoPY2UdWSREriZf",
+        "canonicalUrl": "https://drive.google.com/file/d/1bEGgkdhZe1vvV4fZUUoPY2UdWSREriZf/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-F3655BB00705",
+      "kind": "document",
+      "title": "Unity で高度なビジュアル エフェクトを作成するための決定版ガイド (Unity 6 対応)",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-95FD194CA7E9",
+        "driveId": "1y3TPOa1FapcjN8pUZ84k1-6evX5kQtjJ",
+        "canonicalUrl": "https://drive.google.com/file/d/1y3TPOa1FapcjN8pUZ84k1-6evX5kQtjJ/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-F560B515B11B",
+      "kind": "document",
+      "title": "ゲームレベルデザイン入門",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-97BB7B7A38AA",
+        "driveId": "1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3",
+        "canonicalUrl": "https://drive.google.com/file/d/1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3/view",
+        "sourceStatus": "SOURCE_READABLE"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-F7C247F992F1",
+      "kind": "document",
+      "title": "ユニバーサルレンダーパイプライン(URP)で人気のシェーダーやビジュアルエフェクトを作成 ー Unity 6 版",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-2420A407FB14",
+        "driveId": "1cA1T5_wAejmWzrMmX83YsFxoCZGJKxKD",
+        "canonicalUrl": "https://drive.google.com/file/d/1cA1T5_wAejmWzrMmX83YsFxoCZGJKxKD/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-DOC-FED96F58F884",
+      "kind": "document",
+      "title": "sss-siggraph-2025-advances-published",
+      "topics": [],
+      "tags": [
+        "SSS",
+        "SubsurfaceScattering",
+        "ReSTIR",
+        "PathTracing",
+        "Diffusion",
+        "BSSRDF",
+        "RayTracing",
+        "CharacterRendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-E5027A739171",
+        "driveId": "1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs",
+        "canonicalUrl": "https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view",
+        "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    }
+  ]
+}

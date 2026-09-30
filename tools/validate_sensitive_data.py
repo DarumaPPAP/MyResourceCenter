@@ -7,6 +7,7 @@ import tempfile
 from pathlib import Path
 
 from build_public_projection import ROOT, build
+from resource_identity import unsafe_url_values
 
 PATTERN_PATH = ROOT / "security" / "private-field-patterns.json"
 
@@ -42,7 +43,9 @@ def validate(target: Path) -> list[str]:
     errors = []
 
     for file in sorted(target.glob("*.json")):
-        scan_value(load_json(file), file.name, key_patterns, value_patterns, errors)
+        data = load_json(file)
+        if unsafe_url_values(data): errors.append(f'unsafe or credential-bearing URL in {file.name}')
+        scan_value(data, file.name, key_patterns, value_patterns, errors)
 
     return errors
 

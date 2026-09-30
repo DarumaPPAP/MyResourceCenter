@@ -1,0 +1,8 @@
+
+# Python tooling and transaction scratch
+__pycache__/
+*.pyc
+catalog/.registration.lock
+
+# Local public projection artifacts
+build/

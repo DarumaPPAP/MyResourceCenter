@@ -6,102 +6,278 @@
     "canonicalUrl": "https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building",
     "publisher": "MIXI Engineers",
     "kind": "website",
-    "topics": ["Problem Framing / Hypothesis Building / Decision Making"],
+    "topics": [
+      "Problem Framing / Hypothesis Building / Decision Making"
+    ],
     "reviewState": "Reviewed",
     "useState": "Reference",
     "confidence": "Unverified",
     "freshness": "Unknown",
     "sourceNote": null,
-    "tags": ["ProblemFraming", "HypothesisBuilding", "MECE", "KPITree", "DataAnalysis", "DecisionMaking", "GenerativeAI", "Validation"]
+    "tags": [
+      "ProblemFraming",
+      "HypothesisBuilding",
+      "MECE",
+      "KPITree",
+      "DataAnalysis",
+      "DecisionMaking",
+      "GenerativeAI",
+      "Validation"
+    ],
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-001",
-    "title": "コードレビュー支援ツール「Lyra」— LLM業務システムの運用設計",
+    "title": "コードレビュー支援ツール開発から学ぶ",
     "url": "https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "LLM Code Review / Structured Output / Multi-Agent",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["LLM", "CodeReview", "MultiAgent", "StructuredOutput", "Operations"]
+    "tags": [
+      "LLM",
+      "CodeReview",
+      "MultiAgent",
+      "StructuredOutput",
+      "Operations",
+      "GitHub",
+      "CloudWatch",
+      "AIQuality"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view",
+    "engine": "GitHub / LLM / CloudWatch",
+    "level": "production / AI system operations",
+    "topics": [
+      "LLM Code Review",
+      "Structured Output",
+      "Multi-Agent"
+    ],
+    "documentId": "DOC-33076D59B43A",
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-002",
     "title": "ゲームシナリオライターを支援するAIツール開発の実践",
     "url": "https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "Scenario Writing / Dify / Prompt Engineering",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["Dify", "ScenarioWriting", "PromptEngineering", "HumanInTheLoop"]
+    "tags": [
+      "Dify",
+      "ScenarioWriting",
+      "PromptEngineering",
+      "HumanInTheLoop",
+      "LLM",
+      "StructuredOutput"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view",
+    "engine": "Dify / Cygames internal tools",
+    "level": "production / AI tooling",
+    "topics": [
+      "Scenario Writing",
+      "Dify",
+      "Prompt Engineering"
+    ],
+    "documentId": "DOC-E51533733F48",
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-003",
-    "title": "Shadowverse: Worlds Beyond アーキテクチャ再設計",
+    "title": "Cygames 流 最新スマートフォンゲームの技術設計",
     "url": "https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "Unity / MagicOnion / Server Architecture",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["Unity", "MagicOnion", "Architecture", "Automation"]
+    "tags": [
+      "Unity",
+      "MagicOnion",
+      "Architecture",
+      "Automation",
+      "ServerAuthoritative",
+      "Mobile",
+      "ShadowverseWorldsBeyond"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view",
+    "engine": "Unity / MagicOnion / Shadowverse: Worlds Beyond",
+    "level": "architecture / production",
+    "topics": [
+      "Unity",
+      "MagicOnion",
+      "Server Architecture"
+    ],
+    "documentId": "DOC-326D8F6D7A18",
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-004",
-    "title": "ウマ娘 映像制作のさらなる高品質化",
+    "title": "ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化へ",
     "url": "https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "Video Production / Compositing Tooling",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["Unity", "VideoProduction", "Compositing", "EditorTool"]
+    "tags": [
+      "Unity",
+      "VideoProduction",
+      "Compositing",
+      "EditorTool",
+      "UnityRecorder",
+      "AfterEffects"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view",
+    "engine": "Unity / Unity Recorder / After Effects",
+    "level": "production / tooling",
+    "topics": [
+      "Video Production",
+      "Compositing Tooling"
+    ],
+    "documentId": "DOC-AD094CAB6658",
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-005",
-    "title": "グラフィックスエンジニアのためのニューラルシェーディング入門",
+    "title": "グラフィックスエンジニアのための ニューラルシェーディング入門",
     "url": "https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "Neural Shading / Slang / Cooperative Vector",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["NeuralShading", "Slang", "CooperativeVector", "GPU"]
+    "tags": [
+      "NeuralShading",
+      "Slang",
+      "CooperativeVector",
+      "GPU",
+      "SlangPy",
+      "MLP",
+      "NeuralTexture",
+      "NeuralGI"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view",
+    "engine": "GPU Shader / Slang / SlangPy / Cooperative Vector",
+    "level": "foundation / implementation",
+    "topics": [
+      "Neural Shading",
+      "Slang",
+      "Cooperative Vector"
+    ],
+    "documentId": "DOC-0B6DF850F0FB",
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-006",
-    "title": "Shadowverse: Worlds Beyond エフェクト・3D背景のVisual設計",
+    "title": "派手さと見やすさは両立できるエフェクト_3D背景の超進化したビジュアル設計",
     "url": "https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "VFX / 3D Background / Readability",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["VFX", "3DBackground", "Readability", "VisualDesign"]
+    "tags": [
+      "VFX",
+      "3DBackground",
+      "Readability",
+      "VisualDesign",
+      "ShadowverseWorldsBeyond",
+      "Shader",
+      "PostEffect"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view",
+    "engine": "Shadowverse: Worlds Beyond",
+    "level": "visual design / production",
+    "topics": [
+      "VFX",
+      "3D Background",
+      "Readability"
+    ],
+    "documentId": "DOC-993E844262D1",
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-007",
-    "title": "Endless Ragnarokの開発速度と品質を守るCI運用",
+    "title": "Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用",
     "url": "https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "CI / Datadog / Static Analysis / SnapshotQA",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["CI", "Datadog", "StaticAnalysis", "SnapshotQA"]
+    "tags": [
+      "CI",
+      "Datadog",
+      "StaticAnalysis",
+      "SnapshotQA",
+      "CD",
+      "Jenkins",
+      "VisualRegression"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view",
+    "engine": "Jenkins / Datadog / Cygames console pipeline",
+    "level": "production / CI quality",
+    "topics": [
+      "CI",
+      "Datadog",
+      "Static Analysis",
+      "SnapshotQA"
+    ],
+    "documentId": "DOC-197D9EECCD46",
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-008",
-    "title": "Endless RagnarokのBattle制作事例",
+    "title": "GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例",
     "url": "https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "Combat Design / Companion AI / Assist Mode",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["CombatDesign", "CompanionAI", "AssistMode", "Iteration"]
+    "tags": [
+      "CombatDesign",
+      "CompanionAI",
+      "AssistMode",
+      "Iteration",
+      "BehaviorTree",
+      "FSM",
+      "Relink"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view",
+    "engine": "GRANBLUE FANTASY: Relink - Endless Ragnarok",
+    "level": "game design / production",
+    "topics": [
+      "Combat Design",
+      "Companion AI",
+      "Assist Mode"
+    ],
+    "documentId": "DOC-C94962EB3D53",
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-20260808-009",
-    "title": "Endless Ragnarok — ArtとGame DesignをつなぐVFX設計",
+    "title": "アートとゲームデザインを繋ぐVFX設計",
     "url": "https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view",
-    "kind": "drive",
+    "kind": "document",
     "topic": "VFX / Readability / Information Density",
     "reviewState": "Reviewed",
     "useState": "Reference",
-    "tags": ["VFX", "Readability", "InformationDensity", "CombatDesign"]
+    "tags": [
+      "VFX",
+      "Readability",
+      "InformationDensity",
+      "CombatDesign",
+      "InformationDesign",
+      "Anchor",
+      "VisualHierarchy",
+      "Multiplayer",
+      "Relink"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view",
+    "engine": "GRANBLUE FANTASY: Relink - Endless Ragnarok",
+    "level": "visual design / game design",
+    "topics": [
+      "VFX",
+      "Readability",
+      "Information Density"
+    ],
+    "documentId": "DOC-EC2B2C7B6514",
+    "visibility": "public-metadata"
   }
 ]

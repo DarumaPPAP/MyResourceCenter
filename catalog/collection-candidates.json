@@ -1,0 +1,73 @@
+[
+  {
+    "id": "CAN-COL-19BAAFF21E02B1CF",
+    "suggestedTitle": "TAA",
+    "reason": "three or more unassigned resources share an explicit canonical topic",
+    "members": [
+      "RES-20260716-004",
+      "RES-20260729-001",
+      "RES-20260901-001",
+      "RES-DOC-5E758CD2CEDD"
+    ],
+    "sharedTopics": [
+      "TAA"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260716-004",
+        "role": "overview"
+      },
+      {
+        "id": "RES-20260729-001",
+        "role": "overview"
+      },
+      {
+        "id": "RES-20260901-001",
+        "role": "overview"
+      },
+      {
+        "id": "RES-DOC-5E758CD2CEDD",
+        "role": "overview"
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-48E7ED156D51A61D",
+    "suggestedTitle": "RayTracing",
+    "reason": "three or more unassigned resources share an explicit canonical topic",
+    "members": [
+      "RES-20260722-001",
+      "RES-20260815-003",
+      "RES-20260908-002",
+      "RES-DOC-23F8ED177BB3",
+      "RES-DOC-FED96F58F884"
+    ],
+    "sharedTopics": [
+      "RayTracing"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "overview"
+      },
+      {
+        "id": "RES-20260815-003",
+        "role": "overview"
+      },
+      {
+        "id": "RES-20260908-002",
+        "role": "overview"
+      },
+      {
+        "id": "RES-DOC-23F8ED177BB3",
+        "role": "overview"
+      },
+      {
+        "id": "RES-DOC-FED96F58F884",
+        "role": "overview"
+      }
+    ],
+    "status": "pending-review"
+  }
+]

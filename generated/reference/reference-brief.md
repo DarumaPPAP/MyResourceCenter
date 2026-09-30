@@ -2,9 +2,9 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-CAD21B690AF5446E`
-- Source revision: `sha256:3f76e20ea1ce75b43fef8988b7109a62f69d1c4613395a0038bdc26537f0656f`
-- Resources: 181 (69 default / 95 investigation)
+- Snapshot: `ref-CFCAAEB645796805`
+- Source revision: `sha256:dd0707f940aacd34a8fb1abe8ff01244cfde77641c36063cb5ac1b7c2004dd0a`
+- Resources: 220 (72 default / 133 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -115,11 +115,11 @@ Catalog entry: FidelityFX Super Resolution 2 (FSR2) GitHub Repository。Topics: 
 - Tags: FSR2, TemporalUpscaling, ReactiveMask, MotionVector, RCAS, Disocclusion, AMD
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260716-009: Physically Based and Unified Volumetric Rendering in Frostbite
+### RES-20260716-009: Frostbite PB and unified volumetrics
 
-Catalog entry: Physically Based and Unified Volumetric Rendering in Frostbite。Tags: Frostbite, Froxel, Volumetric Fog, Temporal, Scattering, Transmittance — [https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk](https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk)
-- Topics: —
-- Tags: Frostbite, Froxel, Volumetric Fog, Temporal, Scattering, Transmittance, Volumetric Shadow, Particle Voxelization
+Catalog entry: Frostbite PB and unified volumetrics。Topics: Volumetric Rendering, Froxel, Temporal Integration, Volumetric Shadow。Tags: Frostbite, Froxel, Volumetric Fog, Temporal, Scattering, Transmittance — [https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk](https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk)
+- Topics: Volumetric Rendering, Froxel, Temporal Integration, Volumetric Shadow
+- Tags: Frostbite, Froxel, Volumetric Fog, Temporal, Scattering, Transmittance, Volumetric Shadow, Particle Voxelization, Volumetric, ParticipatingMedia, TemporalIntegration, VolumetricShadow, ParticleVoxelization, SIGGRAPH
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260717-001: FFT（高速フーリエ変換）を完全に理解する話
@@ -145,8 +145,8 @@ Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダ�
 
 ### RES-20260722-001: Unity Surface Cache GI - Getting Started
 
-Catalog entry: Unity Surface Cache GI - Getting Started。Tags: SurfaceCacheGI, DynamicGI, URP, RayTracing, ComputeShader, BVH — [https://docs.google.com/document/d/1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw/edit?pli=1&tab=t.0](https://docs.google.com/document/d/1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw/edit?pli=1&tab=t.0)
-- Topics: —
+Catalog entry: Unity Surface Cache GI - Getting Started。Topics: Dynamic GI, Surface Cache, Ray Tracing, URP。Tags: SurfaceCacheGI, DynamicGI, URP, RayTracing, ComputeShader, BVH — [https://docs.google.com/document/d/1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw/edit?pli=1&tab=t.0](https://docs.google.com/document/d/1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw/edit?pli=1&tab=t.0)
+- Topics: Dynamic GI, Surface Cache, Ray Tracing, URP
 - Tags: SurfaceCacheGI, DynamicGI, URP, RayTracing, ComputeShader, BVH, TemporalFiltering, VRAM
 - Confidence / freshness: Unverified / Unknown
 
@@ -180,64 +180,64 @@ Catalog entry: 『アークナイツ：エンドフィールド』はUnityを魔
 
 ### RES-20260724-003: Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～
 
-Catalog entry: Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～ — [https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view](https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view)
-- Topics: —
+Catalog entry: Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～。Topics: Autodesk Flow Studio, DCC — [https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view](https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view)
+- Topics: Autodesk Flow Studio, DCC
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-004: 自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行
 
-Catalog entry: 自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行 — [https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view](https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view)
-- Topics: —
+Catalog entry: 自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行。Topics: Unity CoreCLR — [https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view](https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view)
+- Topics: Unity CoreCLR
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-006: Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計
 
-Catalog entry: Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計 — [https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view](https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view)
-- Topics: —
+Catalog entry: Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計。Topics: Card Logic, Code Generation — [https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view](https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view)
+- Topics: Card Logic, Code Generation
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-007: Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―
 
-Catalog entry: Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから― — [https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view](https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view)
-- Topics: —
+Catalog entry: Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―。Topics: Perforce, AI — [https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view](https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view)
+- Topics: Perforce, AI
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-010: モバイルゲーム開発におけるエージェント技術活用への試行錯誤
 
-Catalog entry: モバイルゲーム開発におけるエージェント技術活用への試行錯誤 — [https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view](https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view)
-- Topics: —
+Catalog entry: モバイルゲーム開発におけるエージェント技術活用への試行錯誤。Topics: Development Agent — [https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view](https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view)
+- Topics: Development Agent
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-011: ダンジョン飯の音響
 
-Catalog entry: ダンジョン飯の音響 — [https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view](https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view)
-- Topics: —
+Catalog entry: ダンジョン飯の音響。Topics: Sound Direction — [https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view](https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view)
+- Topics: Sound Direction
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-012: 『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密
 
-Catalog entry: 『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密 — [https://drive.google.com/file/d/10IuJqaUNjtcVHONb66e2leHyb3a2UkZv/view](https://drive.google.com/file/d/10IuJqaUNjtcVHONb66e2leHyb3a2UkZv/view)
-- Topics: —
+Catalog entry: 『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密。Topics: Engineering Organization — [https://drive.google.com/file/d/10IuJqaUNjtcVHONb66e2leHyb3a2UkZv/view](https://drive.google.com/file/d/10IuJqaUNjtcVHONb66e2leHyb3a2UkZv/view)
+- Topics: Engineering Organization
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-013: なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―
 
-Catalog entry: なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果― — [https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit](https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit)
-- Topics: —
+Catalog entry: なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―。Topics: AI Adoption — [https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit](https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit)
+- Topics: AI Adoption
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-014: 学生・若手必見！テクニカルアーティスト大全
 
-Catalog entry: 学生・若手必見！テクニカルアーティスト大全 — [https://drive.google.com/file/d/131nCmLyqyOLKTcntqW-hy1ftysMv3MHh/view](https://drive.google.com/file/d/131nCmLyqyOLKTcntqW-hy1ftysMv3MHh/view)
-- Topics: —
+Catalog entry: 学生・若手必見！テクニカルアーティスト大全。Topics: TA Career, Pipeline — [https://drive.google.com/file/d/131nCmLyqyOLKTcntqW-hy1ftysMv3MHh/view](https://drive.google.com/file/d/131nCmLyqyOLKTcntqW-hy1ftysMv3MHh/view)
+- Topics: TA Career, Pipeline
 - Tags: —
 - Confidence / freshness: Unverified / Unknown
 
@@ -339,73 +339,73 @@ Catalog entry: データ活用研修 ～問いの設定と仮説の立て方～�
 - Tags: ProblemFraming, HypothesisBuilding, MECE, KPITree, DataAnalysis, DecisionMaking, GenerativeAI, Validation
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260808-001: コードレビュー支援ツール「Lyra」— LLM業務システムの運用設計
+### RES-20260808-001: コードレビュー支援ツール開発から学ぶ
 
-Catalog entry: コードレビュー支援ツール「Lyra」— LLM業務システムの運用設計。Tags: LLM, CodeReview, MultiAgent, StructuredOutput, Operations — [https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view](https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view)
-- Topics: —
-- Tags: LLM, CodeReview, MultiAgent, StructuredOutput, Operations
+Catalog entry: コードレビュー支援ツール開発から学ぶ。Topics: LLM Code Review, Structured Output, Multi-Agent。Tags: LLM, CodeReview, MultiAgent, StructuredOutput, Operations, GitHub — [https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view](https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view)
+- Topics: LLM Code Review, Structured Output, Multi-Agent
+- Tags: LLM, CodeReview, MultiAgent, StructuredOutput, Operations, GitHub, CloudWatch, AIQuality
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260808-002: ゲームシナリオライターを支援するAIツール開発の実践
 
-Catalog entry: ゲームシナリオライターを支援するAIツール開発の実践。Tags: Dify, ScenarioWriting, PromptEngineering, HumanInTheLoop — [https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view](https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view)
-- Topics: —
-- Tags: Dify, ScenarioWriting, PromptEngineering, HumanInTheLoop
+Catalog entry: ゲームシナリオライターを支援するAIツール開発の実践。Topics: Scenario Writing, Dify, Prompt Engineering。Tags: Dify, ScenarioWriting, PromptEngineering, HumanInTheLoop, LLM, StructuredOutput — [https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view](https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view)
+- Topics: Scenario Writing, Dify, Prompt Engineering
+- Tags: Dify, ScenarioWriting, PromptEngineering, HumanInTheLoop, LLM, StructuredOutput
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260808-003: Shadowverse: Worlds Beyond アーキテクチャ再設計
+### RES-20260808-003: Cygames 流 最新スマートフォンゲームの技術設計
 
-Catalog entry: Shadowverse: Worlds Beyond アーキテクチャ再設計。Tags: Unity, MagicOnion, Architecture, Automation — [https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view](https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view)
-- Topics: —
-- Tags: Unity, MagicOnion, Architecture, Automation
+Catalog entry: Cygames 流 最新スマートフォンゲームの技術設計。Topics: Unity, MagicOnion, Server Architecture。Tags: Unity, MagicOnion, Architecture, Automation, ServerAuthoritative, Mobile — [https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view](https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view)
+- Topics: Unity, MagicOnion, Server Architecture
+- Tags: Unity, MagicOnion, Architecture, Automation, ServerAuthoritative, Mobile, ShadowverseWorldsBeyond
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260808-004: ウマ娘 映像制作のさらなる高品質化
+### RES-20260808-004: ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化へ
 
-Catalog entry: ウマ娘 映像制作のさらなる高品質化。Tags: Unity, VideoProduction, Compositing, EditorTool — [https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view](https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view)
-- Topics: —
-- Tags: Unity, VideoProduction, Compositing, EditorTool
+Catalog entry: ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化へ。Topics: Video Production, Compositing Tooling。Tags: Unity, VideoProduction, Compositing, EditorTool, UnityRecorder, AfterEffects — [https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view](https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view)
+- Topics: Video Production, Compositing Tooling
+- Tags: Unity, VideoProduction, Compositing, EditorTool, UnityRecorder, AfterEffects
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260808-005: グラフィックスエンジニアのためのニューラルシェーディング入門
+### RES-20260808-005: グラフィックスエンジニアのための ニューラルシェーディング入門
 
-Catalog entry: グラフィックスエンジニアのためのニューラルシェーディング入門。Tags: NeuralShading, Slang, CooperativeVector, GPU — [https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view](https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view)
-- Topics: —
-- Tags: NeuralShading, Slang, CooperativeVector, GPU
+Catalog entry: グラフィックスエンジニアのための ニューラルシェーディング入門。Topics: Neural Shading, Slang, Cooperative Vector。Tags: NeuralShading, Slang, CooperativeVector, GPU, SlangPy, MLP — [https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view](https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view)
+- Topics: Neural Shading, Slang, Cooperative Vector
+- Tags: NeuralShading, Slang, CooperativeVector, GPU, SlangPy, MLP, NeuralTexture, NeuralGI
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260808-006: Shadowverse: Worlds Beyond エフェクト・3D背景のVisual設計
+### RES-20260808-006: 派手さと見やすさは両立できるエフェクト_3D背景の超進化したビジュアル設計
 
-Catalog entry: Shadowverse: Worlds Beyond エフェクト・3D背景のVisual設計。Tags: VFX, 3DBackground, Readability, VisualDesign — [https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view](https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view)
-- Topics: —
-- Tags: VFX, 3DBackground, Readability, VisualDesign
+Catalog entry: 派手さと見やすさは両立できるエフェクト_3D背景の超進化したビジュアル設計。Topics: VFX, 3D Background, Readability。Tags: VFX, 3DBackground, Readability, VisualDesign, ShadowverseWorldsBeyond, Shader — [https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view](https://drive.google.com/file/d/1vQI3dSSIZQXPSFXbxOqqFVDdgHqxfBNI/view)
+- Topics: VFX, 3D Background, Readability
+- Tags: VFX, 3DBackground, Readability, VisualDesign, ShadowverseWorldsBeyond, Shader, PostEffect
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260808-007: Endless Ragnarokの開発速度と品質を守るCI運用
+### RES-20260808-007: Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用
 
-Catalog entry: Endless Ragnarokの開発速度と品質を守るCI運用。Tags: CI, Datadog, StaticAnalysis, SnapshotQA — [https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view](https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view)
-- Topics: —
-- Tags: CI, Datadog, StaticAnalysis, SnapshotQA
+Catalog entry: Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用。Topics: CI, Datadog, Static Analysis, SnapshotQA。Tags: CI, Datadog, StaticAnalysis, SnapshotQA, CD, Jenkins — [https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view](https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view)
+- Topics: CI, Datadog, Static Analysis, SnapshotQA
+- Tags: CI, Datadog, StaticAnalysis, SnapshotQA, CD, Jenkins, VisualRegression
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260808-008: Endless RagnarokのBattle制作事例
+### RES-20260808-008: GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例
 
-Catalog entry: Endless RagnarokのBattle制作事例。Tags: CombatDesign, CompanionAI, AssistMode, Iteration — [https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view](https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view)
-- Topics: —
-- Tags: CombatDesign, CompanionAI, AssistMode, Iteration
+Catalog entry: GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例。Topics: Combat Design, Companion AI, Assist Mode。Tags: CombatDesign, CompanionAI, AssistMode, Iteration, BehaviorTree, FSM — [https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view](https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view)
+- Topics: Combat Design, Companion AI, Assist Mode
+- Tags: CombatDesign, CompanionAI, AssistMode, Iteration, BehaviorTree, FSM, Relink
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260808-009: Endless Ragnarok — ArtとGame DesignをつなぐVFX設計
+### RES-20260808-009: アートとゲームデザインを繋ぐVFX設計
 
-Catalog entry: Endless Ragnarok — ArtとGame DesignをつなぐVFX設計。Tags: VFX, Readability, InformationDensity, CombatDesign — [https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view](https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view)
-- Topics: —
-- Tags: VFX, Readability, InformationDensity, CombatDesign
+Catalog entry: アートとゲームデザインを繋ぐVFX設計。Topics: VFX, Readability, Information Density。Tags: VFX, Readability, InformationDensity, CombatDesign, InformationDesign, Anchor — [https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view](https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view)
+- Topics: VFX, Readability, Information Density
+- Tags: VFX, Readability, InformationDensity, CombatDesign, InformationDesign, Anchor, VisualHierarchy, Multiplayer, Relink
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260812-011: NINJA GAIDEN 4 — 120fps達成の道
+### RES-20260812-011: 120fps達成の道
 
-Catalog entry: NINJA GAIDEN 4 — 120fps達成の道。Tags: CEDEC2026 — [https://drive.google.com/file/d/1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz/view](https://drive.google.com/file/d/1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz/view)
-- Topics: —
+Catalog entry: 120fps達成の道。Topics: 120 FPS production optimization。Tags: CEDEC2026 — [https://drive.google.com/file/d/1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz/view](https://drive.google.com/file/d/1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz/view)
+- Topics: 120 FPS production optimization
 - Tags: CEDEC2026
 - Confidence / freshness: Unverified / Unknown
 
@@ -500,6 +500,27 @@ Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld 
 - Tags: Shader, RayTracing
 - Confidence / freshness: High / Stale
 
+### RES-20260924-002: Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する
+
+Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。 — [https://zenn.dev/gamedev_toollab/articles/2432eab062040a](https://zenn.dev/gamedev_toollab/articles/2432eab062040a)
+- Topics: Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler
+- Tags: —
+- Confidence / freshness: Medium / Current
+
+### RES-20260928-001: 縮小バッファによる半透明パーティクル描画についてのメモ
+
+半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。 — [https://nagakagachi.hatenablog.com/entry/2021/12/12/193138](https://nagakagachi.hatenablog.com/entry/2021/12/12/193138)
+- Topics: Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render
+- Tags: Shader
+- Confidence / freshness: Medium / Stale
+
+### RES-20260928-002: How to Implement Undo/Redo for a Half-Edge Data Structure?
+
+OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。 — [https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/](https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/)
+- Topics: Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern
+- Tags: CPlusPlus
+- Confidence / freshness: High / Current
+
 ## Evidence-backed documents
 
 ### DOC-FC9E8FACCF59: Caldera — Call of Duty: Warzone OpenUSD データセット
@@ -574,7 +595,7 @@ Unity/URP mobile pipelineをTile-based Deferred、Memoryless GBuffer、Actor For
 - **COL-GAME-DEVELOPMENT-AI — Game Development AI**: ML/LLMの基礎からゲーム開発での利用・評価・安全性までを追うCollection。
 - **COL-GPU-DRIVEN — GPU Driven Rendering**: Mesh Shader、Meshlet、GPU Culling、Production Renderingを基礎から追うCollection。
 - **COL-MOBILE-RENDERING — Mobile Rendering**: モバイル向けレンダリングパイプライン、VRS、半透明最適化、Production Caseを追うCollection。
-- **COL-OIT — Order Independent Transparency**: OIT / Transparency資料を段階的に束ねるCollection。現Catalogで直接紐づけ可能なResource IDが不足するため、推測リンクは作らない。
+- **COL-OIT — Order Independent Transparency**: OIT / Transparencyの基礎、アルゴリズム実装、Production Caseを段階的に追うReading Guide。
 - **COL-RENDERING-ARCHITECTURE — Rendering Architecture**: Forward / Deferred、RenderGraph、Multipass、Custom Pipelineの設計を追うCollection。
 - **COL-SHADER-OPTIMIZATION — Shader Optimization**: シェーダ負荷、縮小バッファ、Specular AA、Sharpeningなど画質と性能のTrade-offを追うCollection。
 - **COL-TEMPORAL-RENDERING — Temporal Rendering**: Temporal AAからTemporal Upscaling、安定化・Sharpeningまでを追うReading Guide。
