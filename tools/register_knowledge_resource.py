@@ -139,6 +139,7 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
             'authors':list(metadata['authors']),'publishedAt':metadata['publishedAt'],
             'titleProvenance':title['titleProvenance'],'titleStatus':title['titleStatus'],
             'visibility':'public-metadata' if public else 'private'}
+        content_type=metadata.get('contentType')
         if content_type is not None:
             resource['contentType']=content_type.strip()
         # A caller-provided abstract has not been verified merely by resolving a heading.
