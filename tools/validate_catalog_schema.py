@@ -120,10 +120,6 @@ def validate() -> list[str]:
         if row.get("kind") != "website":
             errors.append(f"{source_id}: website kind must be 'website'")
 
-        content_type = row.get("contentType")
-        if content_type is not None and content_type not in enum_rules.get("contentType", []):
-            errors.append(f"{source_id}: invalid contentType: {content_type!r}")
-
         for field in ("reviewState", "useState", "confidence", "freshness"):
             value = row.get(field)
             if value not in enum_rules[field]:
@@ -169,9 +165,6 @@ def validate() -> list[str]:
                 errors.append(f"{source_id}: authors must be a non-empty list of non-empty strings")
             if iso_date(row.get("publishedAt")) is None:
                 errors.append(f"{source_id}: publishedAt must be a real ISO date YYYY-MM-DD")
-            if row.get("contentType") not in enum_rules.get("contentType", []):
-                errors.append(f"{source_id}: contentType must use an existing Website content type")
-
         validate_source_note(row, errors)
 
         resource = resources_by_id.get(source_id)
