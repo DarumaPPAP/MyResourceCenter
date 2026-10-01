@@ -58,6 +58,9 @@ def list_state(root: Path) -> dict:
 
 def approve(root: Path, kind: str, key: str) -> dict:
     normalized = _normalize_key(kind, key)
+    # Candidate files may be stale after catalog edits. Recompute eligibility
+    # from current public Website registrations before accepting approval.
+    rebuild_candidates(root)
     approvals_path, candidates_path, approvals, candidates = _state(root)
     candidate = next((item for item in candidates if item.get("kind") == kind and item.get("key") == normalized), None)
     if not candidate or candidate.get("status") != "pending" or candidate.get("count", 0) <= 3:

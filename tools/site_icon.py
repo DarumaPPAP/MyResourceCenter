@@ -36,7 +36,7 @@ def site_icon_path(host: str) -> str:
         raise ValueError("Site icon host must be a hostname")
     normalized = website_host(f"https://{_url_host_part(host)}")
     if ":" in normalized:
-        safe = "ip6-" + normalized.replace(":", "")
+        safe = "ip6-" + normalized.replace(":", "-")
     else:
         safe = normalized
     if not safe or any(char not in "abcdefghijklmnopqrstuvwxyz0123456789.-" for char in safe):

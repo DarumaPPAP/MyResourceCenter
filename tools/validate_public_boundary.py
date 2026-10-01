@@ -54,20 +54,36 @@ def validate_website_facets(data: dict, websites: list[dict]) -> list[str]:
         return ["websites public projection must be an array"]
     if data.get("schemaVersion") != "1.0.0":
         errors.append("website-facets schemaVersion must be 1.0.0")
-    active_sites = set()
-    active_authors = set()
+    site_ids: dict[str, set[str]] = {}
+    author_ids: dict[str, set[str]] = {}
     for index, row in enumerate(websites):
         if not isinstance(row, dict):
             errors.append(f"websites[{index}] must be an object")
             continue
         try:
-            active_sites.add(website_host(row.get("canonicalUrl") or row.get("url") or ""))
+            host = website_host(row.get("canonicalUrl") or row.get("url") or "")
         except ValueError:
             continue
-        for key in row.get("authorKeys", []):
-            if isinstance(key, str) and key:
-                active_authors.add(key)
-    for kind, active in (("sites", active_sites), ("authors", active_authors)):
+        identity = str(row.get("id") or f"website-{index}")
+        site_ids.setdefault(host, set()).add(identity)
+        authors = row.get("authors") or []
+        seen_authors = set()
+        if isinstance(authors, list):
+            for author in authors:
+                if not isinstance(author, str) or not author.strip():
+                    continue
+                try:
+                    key = normalize_author(author)
+                except ValueError:
+                    continue
+                if key not in seen_authors:
+                    author_ids.setdefault(key, set()).add(identity)
+                    seen_authors.add(key)
+    active = {
+        "sites": {key: identities for key, identities in site_ids.items()},
+        "authors": {key: identities for key, identities in author_ids.items()},
+    }
+    for kind, counts in active.items():
         values = data.get(kind)
         if not isinstance(values, list):
             errors.append(f"website-facets {kind} must be an array")
@@ -85,8 +101,10 @@ def validate_website_facets(data: dict, websites: list[dict]) -> list[str]:
             if key in seen:
                 errors.append(f"website-facets {kind} contains duplicate key: {key}")
             seen.add(key)
-            if key not in active:
+            if key not in counts:
                 errors.append(f"website-facets {kind} key is not used by a public Website")
+            elif len(counts[key]) <= 3:
+                errors.append(f"website-facets {kind} key requires more than three Websites")
             try:
                 normalized = normalize_site_key(key) if kind == "sites" else normalize_author(display_name)
             except ValueError:
@@ -184,17 +202,6 @@ def validate(path: Path) -> list[str]:
     websites_path = path / "websites.json"
     if websites_path.is_file():
         websites = load_json(websites_path)
-        for index, row in enumerate(websites if isinstance(websites, list) else []):
-            authors = row.get("authors") or []
-            expected_keys = []
-            if isinstance(authors, list):
-                for author in authors:
-                    if isinstance(author, str) and author.strip():
-                        key = normalize_author(author)
-                        if key not in expected_keys:
-                            expected_keys.append(key)
-            if row.get("authorKeys", []) != expected_keys:
-                errors.append(f"websites[{index}] authorKeys do not match public authors")
         errors.extend(validate_site_icons(path, websites))
 
     manifest = path / "manifest.json"

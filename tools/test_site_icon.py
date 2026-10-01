@@ -21,6 +21,7 @@ def png_bytes(size=(32, 32)):
 class SiteIconTests(unittest.TestCase):
     def test_icon_path_is_deterministic_and_rejects_traversal_hosts(self):
         self.assertEqual(site_icon.site_icon_path('Example.COM'),'assets/generated/site-icons/example.com.png')
+        self.assertNotEqual(site_icon.site_icon_path('2001:db8::1'),site_icon.site_icon_path('200:1db8::1'))
         for host in ('../secret', 'example.com/../../secret', ''):
             with self.subTest(host=host), self.assertRaises(ValueError):
                 site_icon.site_icon_path(host)

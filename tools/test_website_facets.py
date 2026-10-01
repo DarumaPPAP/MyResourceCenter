@@ -81,13 +81,22 @@ class WebsiteFacetTests(unittest.TestCase):
         self.assertNotIn(('site','example.com'),{(x['kind'],x['key']) for x in candidates})
         self.assertEqual(next(x for x in candidates if x['key']=='other.example')['status'],'rejected')
 
-    def test_public_facets_include_only_explicitly_approved_active_values(self):
+    def test_approved_facets_below_threshold_are_not_projected(self):
         rows=[website('RES-1',authors=('Alice',)),website('RES-2',host='other.example',authors=('Bob',))]
         approvals={'schemaVersion':'1.0.0','sites':[{'key':'example.com','displayName':'Example'}],
                    'authors':[{'key':'alice','displayName':'Alice'}]}
         self.assertEqual(project_approved_facets(rows,approvals),{
-            'schemaVersion':'1.0.0','sites':[{'key':'example.com','displayName':'Example'}],
-            'authors':[{'key':'alice','displayName':'Alice'}]})
+            'schemaVersion':'1.0.0','sites':[], 'authors':[]})
+
+    def test_approved_facets_are_rechecked_against_four_live_websites(self):
+        rows=[website(f'RES-{i}') for i in range(1,5)]
+        approvals={'schemaVersion':'1.0.0','sites':[{'key':'example.com','displayName':'Example'}],
+                   'authors':[{'key':'alice','displayName':'Alice'}]}
+        facets=project_approved_facets(rows,approvals)
+        self.assertEqual(len(facets['sites']),1)
+        self.assertEqual(len(facets['authors']),1)
+        self.assertEqual(project_approved_facets(rows[:3],approvals),{
+            'schemaVersion':'1.0.0','sites':[], 'authors':[]})
 
     def test_explicit_cli_approval_promotes_a_pending_candidate(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -101,6 +110,16 @@ class WebsiteFacetTests(unittest.TestCase):
             approvals=json.loads((catalog/'website-facet-approvals.json').read_text())
             self.assertEqual(approvals['sites'][0]['key'],'example.com')
             self.assertFalse(any(x['kind']=='site' for x in json.loads((catalog/'website-facet-candidates.json').read_text())))
+
+    def test_approval_rebuilds_stale_candidate_count_before_promoting(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);catalog=self.write_catalog(root)
+            self.assertEqual(self.run_manager(root,'rebuild').returncode,0)
+            (catalog/'websites-01.json').write_text(json.dumps([website(f'RES-{i}') for i in range(3)]))
+            result=self.run_manager(root,'approve','--kind','site','--key','example.com')
+            self.assertEqual(result.returncode,2)
+            approvals=json.loads((catalog/'website-facet-approvals.json').read_text())
+            self.assertEqual(approvals['sites'],[])
 
     def test_rejected_candidate_stays_rejected_until_explicit_reopen(self):
         with tempfile.TemporaryDirectory() as temp:

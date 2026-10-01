@@ -106,18 +106,26 @@ class ProjectionTests(unittest.TestCase):
         (self.root/'catalog/document-presentation.json').write_text(json.dumps(self.docs))
         with self.assertRaises(ValueError):self.build()
 
-    def test_website_projection_exposes_approved_facets_and_referenced_icons_only(self):
+    def test_website_projection_omits_normalized_author_keys_and_below_threshold_facets(self):
         output=self.build()
         facets_path=output/'website-facets.json'
         self.assertTrue(facets_path.is_file(),'approved Website facets must be projected')
         facets=json.loads(facets_path.read_text())
-        self.assertEqual(facets,{'schemaVersion':'1.0.0','sites':[{'key':'example.com','displayName':'Example'}],'authors':[{'key':'alice smith','displayName':'Alice Smith'}]})
+        self.assertEqual(facets,{'schemaVersion':'1.0.0','sites':[],'authors':[]})
         website=json.loads((output/'websites.json').read_text())[0]
-        self.assertEqual(website['authorKeys'],['alice smith'])
+        self.assertNotIn('authorKeys',website)
         self.assertTrue((output/'assets/generated/site-icons/example.com.png').is_file())
         self.assertFalse((output/'assets/generated/site-icons/orphan.example.png').exists())
         self.assertFalse(any('reviewNote' in json.dumps(value) for value in facets.values()))
         self.assertEqual(validate(output),[])
+
+    def test_public_boundary_rejects_approved_facets_with_three_or_fewer_websites(self):
+        from validate_public_boundary import validate_website_facets
+        websites=[{'id':f'RES-{index}','url':'https://example.com/article','authors':['Alice']} for index in range(3)]
+        facets={'schemaVersion':'1.0.0','sites':[{'key':'example.com','displayName':'Example'}],
+                'authors':[{'key':'alice','displayName':'Alice'}]}
+        errors=validate_website_facets(facets,websites)
+        self.assertEqual(sum('more than three' in error for error in errors),2,errors)
 
     def test_site_icon_projection_refuses_symlink_destination(self):
         output=self.root/'public';target=output/'assets/generated/site-icons/example.com.png'

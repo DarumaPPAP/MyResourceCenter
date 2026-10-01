@@ -158,16 +158,24 @@ def build_candidate_state(
 
 
 def project_approved_facets(rows: list[dict], approvals: dict) -> dict:
-    """Project only explicitly approved facets that currently match public rows."""
+    """Project approved facets only while they still meet the four-Website threshold."""
     public_rows = _public_rows(rows)
     site_names, author_names = _display_names(public_rows)
-    active_sites = {website_host(row.get("canonicalUrl") or row.get("url") or "") for row in public_rows}
-    active_authors = {
-        normalize_author(author)
-        for row in public_rows
-        for author in row.get("authors") or []
-        if isinstance(author, str) and author.strip()
-    }
+    site_ids: dict[str, set[str]] = defaultdict(set)
+    author_ids: dict[str, set[str]] = defaultdict(set)
+    for index, row in enumerate(public_rows):
+        identity = str(row.get("id") or f"row-{index}")
+        site_ids[website_host(row.get("canonicalUrl") or row.get("url") or "")].add(identity)
+        seen_authors: set[str] = set()
+        for author in row.get("authors") or []:
+            if not isinstance(author, str) or not author.strip():
+                continue
+            key = normalize_author(author)
+            if key not in seen_authors:
+                author_ids[key].add(identity)
+                seen_authors.add(key)
+    active_sites = {key for key, identities in site_ids.items() if len(identities) > 3}
+    active_authors = {key for key, identities in author_ids.items() if len(identities) > 3}
 
     def projected(kind: str) -> list[dict]:
         field = "sites" if kind == "site" else "authors"

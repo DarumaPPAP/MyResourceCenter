@@ -13,7 +13,7 @@ from pathlib import Path
 from knowledge_index import stable_document_id
 from resource_identity import unsafe_url_values
 from thumbnail_artifact import validate_thumbnail_asset,stable_thumbnail_path,no_symlink_path
-from website_facets import normalize_author, project_approved_facets, website_host
+from website_facets import project_approved_facets, website_host
 from site_icon import site_icon_path, validate_site_icon
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -146,17 +146,6 @@ def build(output: Path, *, root=None) -> dict:
                 config,
             )
             if name == "websites":
-                authors = row.get("authors") or []
-                if not isinstance(authors, list):
-                    raise ValueError("Website authors must be an array before public projection")
-                author_keys = []
-                for author in authors:
-                    if not isinstance(author, str) or not author.strip():
-                        continue
-                    key = normalize_author(author)
-                    if key not in author_keys:
-                        author_keys.append(key)
-                item["authorKeys"] = author_keys
                 host = website_host(row.get("canonicalUrl") or row.get("url") or "")
                 icon_relative = site_icon_path(host)
                 icon_source = source_root / icon_relative
