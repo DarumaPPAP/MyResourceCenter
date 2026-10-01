@@ -1,8 +1,17 @@
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from register_knowledge_resource import register_website,register_document
+
+VALID_WEBSITE_METADATA = {
+    'registeredAt':'2026-09-30',
+    'publisher':'Example Site',
+    'authors':['Example Author'],
+    'publishedAt':'2026-09-29',
+    'contentType':'technical-article',
+}
 
 class RegistrationTests(unittest.TestCase):
     def setUp(self):
@@ -10,14 +19,23 @@ class RegistrationTests(unittest.TestCase):
         self.root=Path(self.temp.name); c=self.root/'catalog';c.mkdir()
         for name,value in {'resources.json':{'schemaVersion':'1.1.0','count':0,'shards':['resources-01.json']},'resources-01.json':[],
             'websites.json':{'schemaVersion':'1.1.0','count':0,'shards':['websites-01.json']},'websites-01.json':[],
+            'website-facet-approvals.json':{'schemaVersion':'1.0.0','sites':[],'authors':[]},'website-facet-candidates.json':[],
             'legacy-document-metadata.json':[],
             'meta.json':{'resourceCount':0,'websiteCount':0},'document-identities.json':[],
             'collections.json':[],'relations.json':[],'collection-rules.json':{},'taxonomy.json':{'tags':{}},
             'original-storage.json':{'driveSubfolders':[{'id':'source-pdf'}]}}.items():
             (c/name).write_text(json.dumps(value))
+        schema_path=Path(__file__).parents[1]/'catalog/schema-v1.1.json'
+        (c/'schema-v1.1.json').write_text(schema_path.read_text())
+        icon_patch=patch('register_knowledge_resource.acquire_site_icon',return_value='PENDING_SITE_ICON')
+        icon_patch.start();self.addCleanup(icon_patch.stop)
+
+    def register_site(self,url,*,html=None,metadata=None,public=False):
+        values=dict(VALID_WEBSITE_METADATA);values.update(metadata or {})
+        return register_website(self.root,url,html=html,metadata=values,public=public)
 
     def test_website_actual_title_evaluation_and_compact_are_one_registration(self):
-        result=register_website(self.root,'https://example.com/article',html='<article><h1>Actual headline</h1></article>',metadata={'registeredAt':'2026-09-30','title':'Input'},public=False)
+        result=self.register_site('https://example.com/article',html='<article><h1>Actual headline</h1></article>',metadata={'title':'Input'},public=False)
         rows=json.loads((self.root/'catalog/resources-01.json').read_text())
         self.assertEqual(rows[0]['title'],'Actual headline')
         self.assertEqual(result['collectionAssignment'],'unassigned')
@@ -28,12 +46,13 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(json.loads((self.root/'catalog/relations.json').read_text()),[])
 
     def test_public_website_registration_builds_safe_portal_artifact(self):
-        result=register_website(self.root,'https://example.com/public',html='<h1>Public headline</h1>',public=True)
+        result=self.register_site('https://example.com/public',html='<h1>Public headline</h1>',public=True)
         projection=json.loads((self.root/'build/public-catalog/resources.json').read_text())
         self.assertEqual(projection[0]['id'],result['resourceId'])
         self.assertEqual(projection[0]['title'],'Public headline')
         self.assertNotIn('visibility',projection[0])
         self.assertTrue((self.root/'build/public-catalog/manifest.json').is_file())
+        self.assertEqual(result['siteIconStatus'],'PENDING_SITE_ICON')
 
     def test_existing_symlink_asset_blocks_registration_before_copy(self):
         assets=self.root/'assets/generated/documents';assets.mkdir(parents=True)
@@ -41,18 +60,18 @@ class RegistrationTests(unittest.TestCase):
         (assets/'DOC-A.png').symlink_to(secret)
         before=(self.root/'catalog/resources-01.json').read_bytes()
         with self.assertRaises(ValueError):
-            register_website(self.root,'https://example.com/new',html='<h1>Actual</h1>')
+            self.register_site('https://example.com/new',html='<h1>Actual</h1>')
         self.assertEqual((self.root/'catalog/resources-01.json').read_bytes(),before)
         self.assertTrue((assets/'DOC-A.png').is_symlink())
 
     def test_duplicate_url_does_not_write(self):
-        register_website(self.root,'https://example.com/article',html='<h1>Actual</h1>',metadata={'registeredAt':'2026-09-30'})
+        self.register_site('https://example.com/article',html='<h1>Actual</h1>')
         before=(self.root/'catalog/resources-01.json').read_bytes()
-        with self.assertRaises(ValueError):register_website(self.root,'https://example.com/article',html='<h1>Other</h1>',metadata={'registeredAt':'2026-09-30'})
+        with self.assertRaises(ValueError):self.register_site('https://example.com/article',html='<h1>Other</h1>')
         self.assertEqual((self.root/'catalog/resources-01.json').read_bytes(),before)
 
     def test_inaccessible_page_has_explicit_pending_title_not_reviewed(self):
-        result=register_website(self.root,'https://example.com/article',html='',metadata={'title':'Input','registeredAt':'2026-09-30'})
+        result=self.register_site('https://example.com/article',html='',metadata={'title':'Input'})
         self.assertIn('PENDING',result['registrationStatus'])
         rows=json.loads((self.root/'catalog/resources-01.json').read_text())
         self.assertEqual(rows[0]['reviewState'],'Inbox')
@@ -75,14 +94,14 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(json.loads((self.root/'catalog/meta.json').read_text())['originalCount'],1)
 
     def test_unregistered_taxonomy_tag_does_not_mutate_catalog(self):
-        with self.assertRaises(ValueError):register_website(self.root,'https://example.com/new',html='<h1>Title</h1>',metadata={'tags':['InventedTag']})
+        with self.assertRaises(ValueError):self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'tags':['InventedTag']})
         self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
 
     def test_duplicate_canonical_tags_rejected_before_catalog_changes(self):
         (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'CSharp':{}}}))
         before={p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()}
         with self.assertRaisesRegex(ValueError,'duplicate'):
-            register_website(self.root,'https://example.com/new',html='<h1>Title</h1>',metadata={'tags':['CSharp','CSharp']})
+            self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'tags':['CSharp','CSharp']})
         self.assertEqual({p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()},before)
 
     def test_document_duplicate_canonical_tags_rejected_before_inventory_changes(self):
@@ -98,18 +117,18 @@ class RegistrationTests(unittest.TestCase):
             with self.subTest(registeredAt=value):
                 before={p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()}
                 with self.assertRaisesRegex(ValueError,'registeredAt'):
-                    register_website(self.root,f'https://example.com/new-{index}',html='<h1>Title</h1>',metadata={'registeredAt':value})
+                    self.register_site(f'https://example.com/new-{index}',html='<h1>Title</h1>',metadata={'registeredAt':value})
                 self.assertEqual({p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()},before)
 
     def test_valid_leap_date_and_unique_canonical_tags_are_preserved(self):
         (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'CSharp':{}}}))
-        register_website(self.root,'https://example.com/new',html='<h1>Title</h1>',metadata={'registeredAt':'2024-02-29','tags':['CSharp']})
+        self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'registeredAt':'2024-02-29','tags':['CSharp']})
         row=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
         self.assertEqual(row['registeredAt'],'2024-02-29')
         self.assertEqual(row['tags'],['CSharp'])
 
     def test_credential_bearing_canonical_urls_are_rejected(self):
-        with self.assertRaises(ValueError):register_website(self.root,'https://example.com/article',html='<h1>Actual</h1>',metadata={'canonicalUrl':'https://user:plainpassword@example.com/article'},public=True)
+        with self.assertRaises(ValueError):self.register_site('https://example.com/article',html='<h1>Actual</h1>',metadata={'canonicalUrl':'https://user:plainpassword@example.com/article'},public=True)
         metadata={'driveId':'drive_A','filename':'Document.pdf','canonicalUrl':'https://user:plainpassword@drive.google.com/file/d/drive_A/view','parentIds':['source-pdf']}
         with self.assertRaises(ValueError):register_document(self.root,metadata,self.root/'missing.pdf',public=True)
         self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
@@ -117,6 +136,38 @@ class RegistrationTests(unittest.TestCase):
     def test_outside_sources_and_unsupported_input_are_rejected_without_writes(self):
         with self.assertRaises(ValueError):register_document(self.root,{'driveId':'drive_A','filename':'Document.pdf','canonicalUrl':'https://drive.google.com/file/d/drive_A/view','parentIds':['private']},self.root/'missing.pdf')
         self.assertEqual(json.loads((self.root/'catalog/document-identities.json').read_text()),[])
-        with self.assertRaises(ValueError):register_website(self.root,'javascript:alert(1)',html='<h1>x</h1>',metadata={'registeredAt':'2026-09-30'})
+        with self.assertRaises(ValueError):self.register_site('javascript:alert(1)',html='<h1>x</h1>')
+
+    def test_new_website_requires_each_source_metadata_field(self):
+        for field in ('publisher','authors','publishedAt','contentType'):
+            with self.subTest(field=field):
+                metadata=dict(VALID_WEBSITE_METADATA);metadata.pop(field)
+                with self.assertRaisesRegex(ValueError,field):
+                    register_website(self.root,f'https://example.com/new-{field}',html='<h1>Title</h1>',metadata=metadata)
+                self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
+
+    def test_new_website_persists_all_required_editorial_metadata(self):
+        self.register_site('https://example.com/editorial',html='<h1>Title</h1>',metadata={
+            'publisher':'Example Publisher','authors':['佐藤 花子','Jane Doe'],
+            'publishedAt':'2026-09-29','contentType':'qa-article'})
+        resource=json.loads((self.root/'catalog/resources-01.json').read_text())[0]
+        website=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
+        for row in (resource,website):
+            self.assertEqual(row['publisher'],'Example Publisher')
+            self.assertEqual(row['authors'],['佐藤 花子','Jane Doe'])
+            self.assertEqual(row['publishedAt'],'2026-09-29')
+            self.assertEqual(row['contentType'],'qa-article')
+
+    def test_new_website_rejects_unknown_category_and_invalid_published_date(self):
+        for index,(metadata,field) in enumerate((({'contentType':'learning'},'contentType'),({'publishedAt':'2026-02-30'},'publishedAt'))):
+            with self.subTest(metadata=metadata):
+                with self.assertRaisesRegex(ValueError,field):
+                    self.register_site(f'https://example.com/new-{index}',html='<h1>Title</h1>',metadata=metadata)
+
+    def test_schema_declares_only_existing_content_type_values_for_registration(self):
+        schema=json.loads((Path(__file__).parents[1]/'catalog/schema-v1.1.json').read_text())
+        self.assertEqual(schema['website']['registrationRequired'],['publisher','authors','publishedAt','contentType'])
+        self.assertEqual(schema['enums']['contentType'],[
+            'technical-article','qa-article','algorithm-lecture','event-report','book-chapter','technical-demo'])
 
 if __name__=='__main__':unittest.main()
