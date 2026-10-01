@@ -31,7 +31,7 @@ ROLE_PURPOSE={
 }
 
 def normalize(value):
-    return re.sub(r'[^\w]+','',unicodedata.normalize('NFKC',str(value)).casefold())
+    return re.sub(r'[^\w+#]+','',unicodedata.normalize('NFKC',str(value)).casefold())
 
 def tokens(resource):
     values=list(resource.get('tags') or [])+list(resource.get('topics') or [])
