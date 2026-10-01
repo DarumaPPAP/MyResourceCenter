@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 220,
-    "default_eligible_resources": 72,
-    "investigation_eligible_resources": 133,
+    "resources": 219,
+    "default_eligible_resources": 71,
+    "investigation_eligible_resources": 132,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -2336,50 +2336,6 @@
       "eligibility": {
         "default": false,
         "investigation": false
-      }
-    },
-    {
-      "resource_id": "RES-20260729-002",
-      "title": "Unity Knowledge Products 全Portal Coverage HTML群",
-      "source_uri": "https://github.com/DarumaPPAP/Unity-Knowledge-Products",
-      "drive_file_id": null,
-      "publisher": "DarumaPPAP",
-      "kind": "website",
-      "topics": [
-        "Unity Knowledge Product / Rendering / Visual"
-      ],
-      "tags": [
-        "KnowledgeProduct",
-        "HTML",
-        "Coverage",
-        "67Resources",
-        "37Products",
-        "Rendering",
-        "Animation",
-        "VFX",
-        "Camera",
-        "Tools",
-        "Architecture",
-        "AI",
-        "DCC",
-        "Audio",
-        "Organization",
-        "Backlog"
-      ],
-      "summary": "Catalog entry: Unity Knowledge Products 全Portal Coverage HTML群。Topics: Unity Knowledge Product / Rendering / Visual。Tags: KnowledgeProduct, HTML, Coverage, 67Resources, 37Products, Rendering",
-      "key_facts": [],
-      "review_state": "Reviewed",
-      "use_state": "Reference",
-      "confidence": "Unverified",
-      "freshness": "Unknown",
-      "source_note": null,
-      "collection_ids": [
-        "COL-DEVELOPMENT-TOOLS"
-      ],
-      "relation_refs": [],
-      "eligibility": {
-        "default": true,
-        "investigation": true
       }
     },
     {
@@ -6878,10 +6834,6 @@
         {
           "resource_id": "RES-20260714-018",
           "role": "production-case"
-        },
-        {
-          "resource_id": "RES-20260729-002",
-          "role": "advanced"
         },
         {
           "resource_id": "RES-20260730-010",
