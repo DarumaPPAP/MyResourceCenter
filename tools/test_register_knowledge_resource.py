@@ -125,6 +125,8 @@ class RegistrationTests(unittest.TestCase):
         row=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
         self.assertEqual(row['registeredAt'],'2024-02-29')
         self.assertEqual(row['tags'],['CSharp','Shader'])
+        compact=json.loads((self.root/'generated/ai/resource-index.json').read_text())['resources'][0]
+        self.assertEqual(compact['tags'],['CSharp','Shader'])
 
     def test_credential_bearing_canonical_urls_are_rejected(self):
         with self.assertRaises(ValueError):self.register_site('https://example.com/article',html='<h1>Actual</h1>',metadata={'canonicalUrl':'https://user:plainpassword@example.com/article'},public=True)
