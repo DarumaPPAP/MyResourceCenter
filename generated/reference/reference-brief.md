@@ -250,9 +250,9 @@ Catalog entry: 【Unity】より良い表現のためのライティング戦略
 
 ### RES-20260730-002: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)
 
-Catalog entry: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)。Topics: Voxel Meshing / Naive Surface Nets / Unity。Tags: NaiveSurfaceNets, Unity, CSharp, NativeArray, MarchingCubes, VoxelMesh — [https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa](https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa)
+Catalog entry: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)。Topics: Voxel Meshing / Naive Surface Nets / Unity。Tags: NaiveSurfaceNets, Unity, C#, NativeArray, MarchingCubes, VoxelMesh — [https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa](https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa)
 - Topics: Voxel Meshing / Naive Surface Nets / Unity
-- Tags: NaiveSurfaceNets, Unity, CSharp, NativeArray, MarchingCubes, VoxelMesh
+- Tags: NaiveSurfaceNets, Unity, C#, NativeArray, MarchingCubes, VoxelMesh
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-003: Implementing Surface Nets in Godot
@@ -285,9 +285,9 @@ Catalog entry: Dual Contouring Tutorial。Topics: Isosurface Extraction / Dual C
 
 ### RES-20260730-008: Understanding Surface Nets
 
-Catalog entry: Understanding Surface Nets。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Unity, CSharp, VoxelTerrain, MeshSmoothing, Shrinkage — [https://cerbion.net/blog/understanding-surface-nets/](https://cerbion.net/blog/understanding-surface-nets/)
+Catalog entry: Understanding Surface Nets。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Unity, C#, VoxelTerrain, MeshSmoothing, Shrinkage — [https://cerbion.net/blog/understanding-surface-nets/](https://cerbion.net/blog/understanding-surface-nets/)
 - Topics: Voxel Meshing / Surface Nets / Unity
-- Tags: SurfaceNets, Unity, CSharp, VoxelTerrain, MeshSmoothing, Shrinkage
+- Tags: SurfaceNets, Unity, C#, VoxelTerrain, MeshSmoothing, Shrinkage
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-009: チャンク化による高速ダウンロードを可能にするツールと最適化の考察
@@ -511,7 +511,7 @@ Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング�
 
 OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。 — [https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/](https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/)
 - Topics: Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern
-- Tags: CPlusPlus
+- Tags: C++
 - Confidence / freshness: High / Current
 
 ## Evidence-backed documents
