@@ -96,8 +96,13 @@ def validate(snapshot: dict, *, check_rebuild: bool = True) -> list[str]:
         if counts.get(key) != expected:
             errors.append(f"counts.{key} mismatch: {counts.get(key)!r} != {expected}")
 
-    if check_rebuild and snapshot != build_snapshot():
-        errors.append("reference snapshot differs from deterministic rebuild")
+    if check_rebuild:
+        expected = build_snapshot()
+        if snapshot != expected:
+            print("DEBUG expected snapshot_revision:", expected.get("snapshot_revision"))
+            print("DEBUG expected source_revision:", expected.get("source_revision"))
+            print("DEBUG differing top-level keys:", [key for key in expected if snapshot.get(key) != expected.get(key)])
+            errors.append("reference snapshot differs from deterministic rebuild")
     return errors
 
 
