@@ -248,9 +248,9 @@ Catalog entry: 【Unity】より良い表現のためのライティング戦略
 - Tags: Unity, Lighting, GI, Lightmap, LightProbe, ReflectionProbe, ColorSpace, LWRP, HDRP
 - Confidence / freshness: Unverified / Unknown
 
-### RES-20260729-002: Unity Implementation Context
+### RES-20260729-002: Unity Knowledge Products 全Portal Coverage HTML群
 
-Catalog entry: Unity Implementation Context。Topics: Unity Knowledge Product / Rendering / Visual。Tags: KnowledgeProduct, HTML, Coverage, 67Resources, 37Products, Rendering — [https://github.com/DarumaPPAP/MyResourceCenter/tree/main/docs/unity-implementation-context](https://github.com/DarumaPPAP/MyResourceCenter/tree/main/docs/unity-implementation-context)
+Catalog entry: Unity Knowledge Products 全Portal Coverage HTML群。Topics: Unity Knowledge Product / Rendering / Visual。Tags: KnowledgeProduct, HTML, Coverage, 67Resources, 37Products, Rendering — [https://github.com/DarumaPPAP/MyResourceCenter/tree/main/docs/unity-implementation-context](https://github.com/DarumaPPAP/MyResourceCenter/tree/main/docs/unity-implementation-context)
 - Topics: Unity Knowledge Product / Rendering / Visual
 - Tags: KnowledgeProduct, HTML, Coverage, 67Resources, 37Products, Rendering, Animation, VFX, Camera, Tools, Architecture, AI, DCC, Audio, Organization, Backlog
 - Confidence / freshness: Unverified / Unknown
