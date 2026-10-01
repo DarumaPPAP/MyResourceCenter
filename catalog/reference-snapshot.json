@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-CFCAAEB645796805",
-  "source_revision": "sha256:dd0707f940aacd34a8fb1abe8ff01244cfde77641c36063cb5ac1b7c2004dd0a",
+  "snapshot_revision": "ref-05C32ACD9D481867",
+  "source_revision": "sha256:d8e72aac8c00e8f4e4c80689bb67f324769c13452e609ba4a692435c5ee2ae1d",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
