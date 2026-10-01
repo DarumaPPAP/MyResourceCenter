@@ -8,6 +8,8 @@ from pathlib import Path
 from build_public_projection import ROOT, SCHEMA_PATH, build, validate_png_asset
 from resource_identity import unsafe_url_values
 from thumbnail_artifact import validate_thumbnail_asset,no_symlink_path,stable_thumbnail_path
+from website_facets import normalize_author, normalize_site_key, website_host
+from site_icon import site_icon_path, validate_site_icon
 
 
 def load_json(path: Path):
@@ -46,6 +48,87 @@ def validate_nested_allowlists(name: str, index: int, row: dict, config: dict) -
     return errors
 
 
+def validate_website_facets(data: dict, websites: list[dict]) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(websites, list):
+        return ["websites public projection must be an array"]
+    if data.get("schemaVersion") != "1.0.0":
+        errors.append("website-facets schemaVersion must be 1.0.0")
+    active_sites = set()
+    active_authors = set()
+    for index, row in enumerate(websites):
+        if not isinstance(row, dict):
+            errors.append(f"websites[{index}] must be an object")
+            continue
+        try:
+            active_sites.add(website_host(row.get("canonicalUrl") or row.get("url") or ""))
+        except ValueError:
+            continue
+        for key in row.get("authorKeys", []):
+            if isinstance(key, str) and key:
+                active_authors.add(key)
+    for kind, active in (("sites", active_sites), ("authors", active_authors)):
+        values = data.get(kind)
+        if not isinstance(values, list):
+            errors.append(f"website-facets {kind} must be an array")
+            continue
+        seen = set()
+        for index, facet in enumerate(values):
+            if not isinstance(facet, dict):
+                errors.append(f"website-facets {kind}[{index}] must be an object")
+                continue
+            key = facet.get("key")
+            display_name = facet.get("displayName")
+            if not isinstance(key, str) or not key or not isinstance(display_name, str) or not display_name.strip():
+                errors.append(f"website-facets {kind}[{index}] requires key and displayName")
+                continue
+            if key in seen:
+                errors.append(f"website-facets {kind} contains duplicate key: {key}")
+            seen.add(key)
+            if key not in active:
+                errors.append(f"website-facets {kind} key is not used by a public Website")
+            try:
+                normalized = normalize_site_key(key) if kind == "sites" else normalize_author(display_name)
+            except ValueError:
+                normalized = None
+            if normalized != key:
+                errors.append(f"website-facets {kind}[{index}] key is not normalized")
+    return errors
+
+
+def validate_site_icons(path: Path, websites: list[dict]) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(websites, list):
+        return ["websites public projection must be an array for Site Icons"]
+    expected = set()
+    for index, row in enumerate(websites):
+        if not isinstance(row, dict):
+            errors.append(f"websites[{index}] must be an object for Site Icons")
+            continue
+        try:
+            expected.add(site_icon_path(website_host(row.get("canonicalUrl") or row.get("url") or "")))
+        except ValueError:
+            continue
+    icon_root = path / "assets/generated/site-icons"
+    if icon_root.is_symlink():
+        return ["Site Icon directory cannot be a symlink"]
+    if not icon_root.exists():
+        return errors
+    for asset in icon_root.rglob("*"):
+        if asset.is_dir() and not asset.is_symlink():
+            continue
+        try:
+            relative = asset.relative_to(path).as_posix()
+        except ValueError:
+            errors.append("Site Icon path escapes the public output")
+            continue
+        if relative not in expected:
+            errors.append(f"unreferenced public Site Icon asset: {relative}")
+        if not no_symlink_path(asset, path) or not validate_site_icon(asset):
+            errors.append(f"invalid bounded public Site Icon: {relative}")
+    return errors
+
+
 def validate(path: Path) -> list[str]:
     schema = load_json(SCHEMA_PATH)
     forbidden = {x.lower() for x in schema.get("forbiddenPrivateFields", [])}
@@ -71,6 +154,11 @@ def validate(path: Path) -> list[str]:
             for key in walk_keys(data):
                 if key.lower() in forbidden:
                     errors.append(f"{name} forbidden private field: {key}")
+            errors.extend(validate_nested_allowlists(name, 0, data, config))
+            if name == "website-facets":
+                websites_path = path / "websites.json"
+                websites = load_json(websites_path) if websites_path.is_file() else []
+                errors.extend(validate_website_facets(data, websites))
             continue
 
         if not isinstance(data, list):
@@ -92,6 +180,22 @@ def validate(path: Path) -> list[str]:
             for key in walk_keys(row):
                 if key.lower() in forbidden:
                     errors.append(f"{name}[{index}] forbidden private field: {key}")
+
+    websites_path = path / "websites.json"
+    if websites_path.is_file():
+        websites = load_json(websites_path)
+        for index, row in enumerate(websites if isinstance(websites, list) else []):
+            authors = row.get("authors") or []
+            expected_keys = []
+            if isinstance(authors, list):
+                for author in authors:
+                    if isinstance(author, str) and author.strip():
+                        key = normalize_author(author)
+                        if key not in expected_keys:
+                            expected_keys.append(key)
+            if row.get("authorKeys", []) != expected_keys:
+                errors.append(f"websites[{index}] authorKeys do not match public authors")
+        errors.extend(validate_site_icons(path, websites))
 
     manifest = path / "manifest.json"
     if not manifest.exists():

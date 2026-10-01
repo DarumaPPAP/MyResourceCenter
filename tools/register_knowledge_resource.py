@@ -20,6 +20,8 @@ from knowledge_brain import validate_compact
 from build_public_projection import build as build_public, ROOT as TOOL_ROOT
 from validate_public_boundary import validate as validate_public
 from validate_sensitive_data import validate as validate_sensitive
+from website_facets import normalize_author, rebuild_candidates, website_host
+from site_icon import acquire_site_icon, validate_site_icon
 
 
 def rows(root,name):
@@ -41,7 +43,7 @@ def _verify(root):
     if errors: raise ValueError('; '.join(errors))
 
 def _apply(staged,root):
-    files=[p for area in ('catalog','generated/ai','assets/generated/documents','build/public-catalog') for p in (staged/area).rglob('*') if p.is_file()]
+    files=[p for area in ('catalog','generated/ai','assets/generated/documents','assets/generated/site-icons','build/public-catalog') for p in (staged/area).rglob('*') if p.is_file()]
     backups={}
     try:
         for source in files:
@@ -73,6 +75,13 @@ def transaction(root):
                 if any(p.is_symlink() for p in assets.rglob('*')):
                     raise ValueError('generated assets cannot be symlinks')
                 shutil.copytree(assets,staged/'assets/generated/documents',symlinks=True)
+            icon_assets=root/'assets/generated/site-icons'
+            icon_path_safe=not any(p.is_symlink() for p in [icon_assets,*icon_assets.parents] if p.is_relative_to(root))
+            if icon_path_safe and icon_assets.is_dir():
+                target_icons=staged/'assets/generated/site-icons';target_icons.mkdir(parents=True,exist_ok=True)
+                for icon in icon_assets.iterdir():
+                    if icon.suffix.lower()=='.png' and icon.is_file() and not icon.is_symlink() and validate_site_icon(icon):
+                        shutil.copyfile(icon,target_icons/icon.name)
             yield staged
             _verify(staged);_apply(staged,root)
     finally:lock.unlink(missing_ok=True)
@@ -91,8 +100,28 @@ def _validate_metadata(root,metadata):
     topics=metadata.get('topics') or []
     if not isinstance(topics,list) or any(not isinstance(t,str) or not t.strip() for t in topics):raise ValueError('topics must be non-empty metadata strings')
 
+def _validate_website_metadata(root,metadata):
+    for field in ('publisher','authors','publishedAt','contentType'):
+        if field not in metadata or metadata[field] is None:
+            raise ValueError(f'new Website registration requires {field}')
+    publisher=metadata.get('publisher')
+    if not isinstance(publisher,str) or not publisher.strip():raise ValueError('publisher must be a non-empty string')
+    authors=metadata.get('authors')
+    if not isinstance(authors,list) or not authors or any(not isinstance(author,str) or not author.strip() for author in authors):
+        raise ValueError('authors must be a non-empty list of non-empty strings')
+    published_at=metadata.get('publishedAt')
+    if not isinstance(published_at,str) or not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}',published_at):
+        raise ValueError('publishedAt must be a real date in YYYY-MM-DD format')
+    try:date.fromisoformat(published_at)
+    except ValueError:raise ValueError('publishedAt must be a real date in YYYY-MM-DD format') from None
+    schema=load_json(Path(root)/'catalog/schema-v1.1.json')
+    allowed=schema.get('enums',{}).get('contentType',[])
+    content_type=metadata.get('contentType')
+    if not isinstance(content_type,str) or content_type not in allowed:
+        raise ValueError('contentType must be an existing canonical Website content type')
+
 def register_website(root,url,*,html=None,metadata=None,public=False):
-    metadata=dict(metadata or {});_validate_metadata(root,metadata);parsed=urlparse(url)
+    metadata=dict(metadata or {});_validate_metadata(root,metadata);_validate_website_metadata(root,metadata);parsed=urlparse(url)
     if not safe_http_url(url):
         raise ValueError('website URL must be credential-free http(s)')
     canonical=metadata.get('canonicalUrl') or url
@@ -108,16 +137,28 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
             'registeredAt':metadata.get('registeredAt') or date.today().isoformat(),
             'reviewState':'Triaged' if source_readable else 'Inbox','useState':'Reference',
             'confidence':'Unverified','freshness':'Unknown','tags':list(metadata.get('tags') or []),
-            'topics':list(metadata.get('topics') or []),'publisher':metadata.get('publisher'),
+            'topics':list(metadata.get('topics') or []),'publisher':metadata['publisher'],
+            'authors':list(metadata['authors']),'publishedAt':metadata['publishedAt'],'contentType':metadata['contentType'],
             'titleProvenance':title['titleProvenance'],'titleStatus':title['titleStatus'],
             'visibility':'public-metadata' if public else 'private'}
         # A caller-provided abstract has not been verified merely by resolving a heading.
         append_row(staged,'resources.json',resource);append_row(staged,'websites.json',resource)
         meta=load_json(staged/'catalog/meta.json');meta['resourceCount']=len(resources)+1;meta['websiteCount']=len(rows(staged,'websites.json'));write_json(staged/'catalog/meta.json',meta)
+        candidates=rebuild_candidates(staged)
+        site_icon_status='NOT_REQUESTED'
+        if public:
+            try:site_icon_status=acquire_site_icon(staged,canonical,html=html)
+            except (OSError,ValueError):site_icon_status='PENDING_SITE_ICON'
         build(staged)
         assignment=next(a for a in load_json(staged/'catalog/resource-assignments.json') if a['resourceId']==rid)
+        host_key=website_host(canonical)
+        author_keys={normalize_author(author) for author in metadata['authors']}
+        facet_candidates=[{'kind':item['kind'],'key':item['key'],'count':item['count']} for item in candidates
+            if item.get('status')=='pending' and ((item.get('kind')=='site' and item.get('key')==host_key) or
+                (item.get('kind')=='author' and item.get('key') in author_keys))]
         result={'resourceId':rid,'title':title['title'],'collectionAssignment':assignment['collectionAssignment'],
-                'registrationStatus':'METADATA_REGISTERED' if source_readable else 'PENDING_TITLE_SOURCE'}
+                'registrationStatus':'METADATA_REGISTERED' if source_readable else 'PENDING_TITLE_SOURCE',
+                'siteIconStatus':site_icon_status,'facetCandidates':facet_candidates}
     return result
 
 def register_document(root,metadata,original_path,*,title_override=None,public=False):

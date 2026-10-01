@@ -3,6 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
+from PIL import Image
 import build_public_projection as projection
 from validate_public_boundary import validate
 from validate_sensitive_data import validate as sensitive
@@ -15,13 +16,19 @@ class ProjectionTests(unittest.TestCase):
         (self.root/'security/public-schema.json').write_text(json.dumps(schema))
         self.schema=self.root/'security/public-schema.json'
         self.docs=[{'resourceId':'RES-A','documentId':'DOC-A','driveId':'drive_A','title':'Actual title','sourceFormat':'PDF','thumbnail':None,'engine':'General','level':'implementation','tags':['OIT'],'canonicalUrl':'https://drive.google.com/file/d/drive_A/view','publicationState':'public-metadata-approved','titleProvenance':'native-heading','thumbnailStatus':'PENDING_RENDERER','privateSource':{'secret':'private'}}]
-        for name,value in {'resources.json':{'shards':['resources-01.json']},'resources-01.json':[{'id':'RES-A','kind':'document','title':'Actual title','url':'https://drive.google.com/file/d/drive_A/view','visibility':'public-metadata','token':'private'},{'id':'RES-private','kind':'document','title':'Private','visibility':'private','url':'https://example.com/private'}],
-            'websites.json':{'shards':['websites-01.json']},'websites-01.json':[],
+        site={'id':'RES-site','kind':'website','title':'Site article','url':'https://example.com/article','canonicalUrl':'https://example.com/article','publisher':'Example','authors':['Ａlice  Smith'],'publishedAt':'2026-09-30','contentType':'technical-article','topics':[],'tags':[],'visibility':'public-metadata'}
+        for name,value in {'resources.json':{'shards':['resources-01.json']},'resources-01.json':[{'id':'RES-A','kind':'document','title':'Actual title','url':'https://drive.google.com/file/d/drive_A/view','visibility':'public-metadata','token':'private'},site,{'id':'RES-private','kind':'document','title':'Private','visibility':'private','url':'https://example.com/private'}],
+            'websites.json':{'shards':['websites-01.json']},'websites-01.json':[site],
+            'website-facet-approvals.json':{'schemaVersion':'1.0.0','sites':[{'key':'example.com','displayName':'Example'}],'authors':[{'key':'alice smith','displayName':'Alice Smith'}]},
+            'website-facet-candidates.json':[{'kind':'site','key':'private.example','status':'pending','reviewNote':'must stay private'}],
             'legacy-document-metadata.json':[],'document-presentation.json':self.docs,
             'taxonomy.json':{'schemaVersion':'1.0.0','tags':{},'domains':{},'engines':{}},'collection-rules.json':{'COL-A':{'category':'Rendering'}},
             'collections.json':[{'id':'COL-A','title':'Guide','description':'A','topics':['OIT'],'resources':[{'id':'RES-A','role':'foundation','evidence':'private'},{'id':'RES-private','role':'advanced'}]}],
             'relations.json':[{'from':'RES-A','to':'RES-private','relation':'related'}]}.items():
             (self.root/'catalog'/name).write_text(json.dumps(value))
+        icons=self.root/'assets/generated/site-icons';icons.mkdir(parents=True)
+        Image.new('RGBA',(64,64),(20,30,40,128)).save(icons/'example.com.png','PNG')
+        Image.new('RGB',(64,64),'red').save(icons/'orphan.example.png','PNG')
 
     def build(self):
         output=self.root/'public'
@@ -41,7 +48,7 @@ class ProjectionTests(unittest.TestCase):
 
     def test_private_resources_never_enter_public_graph(self):
         output=self.build();resources=json.loads((output/'resources.json').read_text())
-        self.assertEqual([x['id'] for x in resources],['RES-A'])
+        self.assertEqual([x['id'] for x in resources],['RES-A','RES-site'])
         self.assertEqual(json.loads((output/'relations.json').read_text()),[])
         self.assertEqual(json.loads((output/'collections.json').read_text())[0]['resources'],[{'id':'RES-A','role':'foundation'}])
 
@@ -98,5 +105,32 @@ class ProjectionTests(unittest.TestCase):
         self.docs[0]['thumbnail']='assets/generated/documents/DOC-A.png'
         (self.root/'catalog/document-presentation.json').write_text(json.dumps(self.docs))
         with self.assertRaises(ValueError):self.build()
+
+    def test_website_projection_exposes_approved_facets_and_referenced_icons_only(self):
+        output=self.build()
+        facets_path=output/'website-facets.json'
+        self.assertTrue(facets_path.is_file(),'approved Website facets must be projected')
+        facets=json.loads(facets_path.read_text())
+        self.assertEqual(facets,{'schemaVersion':'1.0.0','sites':[{'key':'example.com','displayName':'Example'}],'authors':[{'key':'alice smith','displayName':'Alice Smith'}]})
+        website=json.loads((output/'websites.json').read_text())[0]
+        self.assertEqual(website['authorKeys'],['alice smith'])
+        self.assertTrue((output/'assets/generated/site-icons/example.com.png').is_file())
+        self.assertFalse((output/'assets/generated/site-icons/orphan.example.png').exists())
+        self.assertFalse(any('reviewNote' in json.dumps(value) for value in facets.values()))
+        self.assertEqual(validate(output),[])
+
+    def test_site_icon_projection_refuses_symlink_destination(self):
+        output=self.root/'public';target=output/'assets/generated/site-icons/example.com.png'
+        target.parent.mkdir(parents=True)
+        secret=self.root/'outside.txt';secret.write_text('keep private bytes')
+        target.symlink_to(secret)
+        with self.assertRaises(ValueError):self.build()
+        self.assertEqual(secret.read_text(),'keep private bytes')
+
+    def test_boundary_reports_non_array_website_projection_without_crashing(self):
+        output=self.build()
+        (output/'websites.json').write_text(json.dumps({'unexpected':'object'}))
+        errors=validate(output)
+        self.assertTrue(any('must be an array' in error for error in errors),errors)
 
 if __name__=='__main__':unittest.main()

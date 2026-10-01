@@ -26,6 +26,7 @@
         "canonicalUrl",
         "publisher",
         "authors",
+        "authorKeys",
         "publishedAt",
         "kind",
         "contentType",
@@ -40,6 +41,18 @@
         "freshness",
         "tags"
       ]
+    },
+    "website-facets": {
+      "objectSource": "catalog/website-facet-approvals.json",
+      "publicFields": [
+        "schemaVersion",
+        "sites",
+        "authors"
+      ],
+      "nestedPublicFields": {
+        "sites": ["key", "displayName"],
+        "authors": ["key", "displayName"]
+      }
     },
     "documents": {
       "source": "catalog/legacy-document-metadata.json",

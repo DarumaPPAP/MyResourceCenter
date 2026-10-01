@@ -29,19 +29,34 @@
       "keyFacts",
       "constraints",
       "sourceNote"
+    ],
+    "registrationRequired": [
+      "publisher",
+      "authors",
+      "publishedAt",
+      "contentType"
     ]
   },
   "enums": {
     "reviewState": ["Inbox", "Triaged", "Reviewed", "NeedsReview", "Archived"],
     "useState": ["Reference", "ToTry", "Experimental", "Adopted", "Rejected", "Historical"],
     "confidence": ["High", "Medium", "Low", "Unverified"],
-    "freshness": ["Current", "Aging", "Stale", "Unknown"]
+    "freshness": ["Current", "Aging", "Stale", "Unknown"],
+    "contentType": [
+      "technical-article",
+      "qa-article",
+      "algorithm-lecture",
+      "event-report",
+      "book-chapter",
+      "technical-demo"
+    ]
   },
   "migrationPolicy": {
     "inferMissingFacts": false,
     "unknownScalar": null,
     "unknownConfidence": "Unverified",
     "unknownFreshness": "Unknown",
-    "preserveResourceId": true
+    "preserveResourceId": true,
+    "websiteRegistrationMetadataRequiredFrom": "2026-10-01"
   }
 }
