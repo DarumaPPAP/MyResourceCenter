@@ -1723,7 +1723,7 @@
         "SurfaceNets",
         "Voxel",
         "Unity",
-        "CSharp",
+        "C#",
         "MeshSmoothing",
         "Reddit"
       ],
@@ -1752,7 +1752,7 @@
       "tags": [
         "NaiveSurfaceNets",
         "Unity",
-        "CSharp",
+        "C#",
         "NativeArray",
         "MarchingCubes",
         "VoxelMesh"
@@ -1937,7 +1937,7 @@
       "tags": [
         "SurfaceNets",
         "Unity",
-        "CSharp",
+        "C#",
         "VoxelTerrain",
         "MeshSmoothing",
         "Shrinkage"
@@ -4494,7 +4494,7 @@
         "Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"
       ],
       "tags": [
-        "CPlusPlus"
+        "C++"
       ],
       "derivedSummary": {
         "classification": "source-grounded-derived",

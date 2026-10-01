@@ -3,7 +3,7 @@ import json
 import tempfile
 from pathlib import Path
 import unittest
-from collection_assignment import evaluate, backfill, new_collection_candidates, relation_candidates, merge_candidate_queue
+from collection_assignment import evaluate, backfill, new_collection_candidates, relation_candidates, merge_candidate_queue, normalize
 from knowledge_brain import build_compact, validate_compact
 from build_knowledge_brain import build
 from validate_knowledge_brain import validate_data
@@ -15,6 +15,11 @@ def res(key='RES-A',**kw):
     return {'id':key,'kind':'website','title':'Resource','url':'https://example.com/'+key,'tags':[],'topics':[],**kw}
 
 class AssignmentTests(unittest.TestCase):
+    def test_language_tag_normalization_keeps_csharp_and_cpp_distinct(self):
+        self.assertEqual(normalize('C#'),'c#')
+        self.assertEqual(normalize('C++'),'c++')
+        self.assertNotEqual(normalize('C#'),normalize('C++'))
+
     def test_oit_metadata_and_title_assign_high(self):
         r=res(tags=['OIT','AVBOIT','Voxel'],title='Adaptive Voxel Based Order Independent Transparency')
         assignment=evaluate(r,COLS,RULES)

@@ -97,15 +97,15 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
 
     def test_duplicate_canonical_tags_rejected_before_catalog_changes(self):
-        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'CSharp':{}}}))
+        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'C#':{}}}))
         before={p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()}
         with self.assertRaisesRegex(ValueError,'duplicate'):
-            self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'tags':['CSharp','CSharp']})
+            self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'tags':['C#','C#']})
         self.assertEqual({p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()},before)
 
     def test_document_duplicate_canonical_tags_rejected_before_inventory_changes(self):
-        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'CSharp':{}}}))
-        metadata={'driveId':'drive_A','filename':'Document.pdf','canonicalUrl':'https://drive.google.com/file/d/drive_A/view','parentIds':['source-pdf'],'tags':['CSharp','CSharp']}
+        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'C#':{}}}))
+        metadata={'driveId':'drive_A','filename':'Document.pdf','canonicalUrl':'https://drive.google.com/file/d/drive_A/view','parentIds':['source-pdf'],'tags':['C#','C#']}
         before={p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()}
         with self.assertRaisesRegex(ValueError,'duplicate'):
             register_document(self.root,metadata,self.root/'missing.pdf')
@@ -120,13 +120,13 @@ class RegistrationTests(unittest.TestCase):
                 self.assertEqual({p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()},before)
 
     def test_valid_leap_date_and_unique_canonical_tags_are_preserved(self):
-        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'CSharp':{},'Shader':{}}}))
-        self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'registeredAt':'2024-02-29','tags':['CSharp','Shader']})
+        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'C#':{},'Shader':{}}}))
+        self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'registeredAt':'2024-02-29','tags':['C#','Shader']})
         row=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
         self.assertEqual(row['registeredAt'],'2024-02-29')
-        self.assertEqual(row['tags'],['CSharp','Shader'])
+        self.assertEqual(row['tags'],['C#','Shader'])
         compact=json.loads((self.root/'generated/ai/resource-index.json').read_text())['resources'][0]
-        self.assertEqual(compact['tags'],['CSharp','Shader'])
+        self.assertEqual(compact['tags'],['C#','Shader'])
 
     def test_credential_bearing_canonical_urls_are_rejected(self):
         with self.assertRaises(ValueError):self.register_site('https://example.com/article',html='<h1>Actual</h1>',metadata={'canonicalUrl':'https://user:plainpassword@example.com/article'},public=True)
