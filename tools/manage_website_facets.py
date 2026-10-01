@@ -56,7 +56,7 @@ def list_state(root: Path) -> dict:
     return {"approvals": approvals, "candidates": candidates}
 
 
-def approve(root: Path, kind: str, key: str) -> dict:
+def approve(root: Path, kind: str, key: str, display_name: str | None = None) -> dict:
     normalized = _normalize_key(kind, key)
     # Candidate files may be stale after catalog edits. Recompute eligibility
     # from current public Website registrations before accepting approval.
@@ -69,7 +69,8 @@ def approve(root: Path, kind: str, key: str) -> dict:
     existing = approvals.setdefault(field, [])
     if any(item.get("key") == normalized for item in existing):
         raise ValueError(f"{kind} facet is already approved: {normalized}")
-    existing.append({"key": normalized, "displayName": candidate.get("displayName") or normalized})
+    resolved_display_name = display_name.strip() if isinstance(display_name, str) and display_name.strip() else candidate.get("displayName") or normalized
+    existing.append({"key": normalized, "displayName": resolved_display_name})
     existing.sort(key=lambda item: (str(item.get("displayName", "")).casefold(), item["key"]))
     candidates = [item for item in candidates if not (item.get("kind") == kind and item.get("key") == normalized)]
     _write_pair(approvals_path, candidates_path, approvals, candidates)
@@ -109,6 +110,8 @@ def main() -> None:
         item = subparsers.add_parser(command)
         item.add_argument("--kind", choices=("site", "author"), required=True)
         item.add_argument("--key", required=True)
+        if command == "approve":
+            item.add_argument("--display-name")
     args = parser.parse_args()
     try:
         if args.command == "list":
@@ -117,7 +120,7 @@ def main() -> None:
             candidates = rebuild_candidates(args.root)
             result = {"candidateCount":len(candidates), "candidates":candidates}
         elif args.command == "approve":
-            result = approve(args.root, args.kind, args.key)
+            result = approve(args.root, args.kind, args.key, args.display_name)
         elif args.command == "reject":
             result = reject(args.root, args.kind, args.key)
         else:
