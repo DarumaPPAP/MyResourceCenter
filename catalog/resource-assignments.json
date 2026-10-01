@@ -1242,34 +1242,6 @@
     "evaluationVersion": "1.0.0"
   },
   {
-    "resourceId": "RES-20260729-002",
-    "collectionAssignment": "assigned",
-    "reason": "canonical membership retained or high-confidence assignment",
-    "assignments": [
-      {
-        "collectionId": "COL-DEVELOPMENT-TOOLS",
-        "role": "advanced",
-        "confidence": "High",
-        "reason": "canonical reviewed membership"
-      }
-    ],
-    "candidates": [
-      {
-        "collectionId": "COL-RENDERING-ARCHITECTURE",
-        "confidence": "Medium",
-        "reason": "insufficient independent canonical topic corroboration",
-        "evidence": {
-          "metadataAnchors": [],
-          "metadataSupport": [
-            "Architecture"
-          ],
-          "titleAnchors": []
-        }
-      }
-    ],
-    "evaluationVersion": "1.0.0"
-  },
-  {
     "resourceId": "RES-20260730-001",
     "collectionAssignment": "assigned",
     "reason": "canonical membership retained or high-confidence assignment",

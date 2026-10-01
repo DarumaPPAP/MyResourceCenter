@@ -51,11 +51,8 @@ def test_lineage_impact_candidates() -> None:
     expect(warnings, [], "checked-in explicit lineage references currently resolve")
 
     candidates = impact_candidates("RES-20260716-001", lineage)
-    downstream_ids = {candidate["id"] for candidate in candidates}
-    if "rendering.motion_vectors" not in downstream_ids:
-        raise AssertionError("MotionVectors lineage missing")
-    if "rendering.specular_stability" not in downstream_ids:
-        raise AssertionError("SpecularStability lineage missing")
+    expect(candidates, [], "retired downstream lineage is not active")
+    expect(lineage.get("artifacts"), [], "no canonical downstream artifacts remain")
     expect(lineage.get("autoUpdateDownstream"), False, "downstream auto update remains disabled")
 
     unresolved = deepcopy(lineage)
