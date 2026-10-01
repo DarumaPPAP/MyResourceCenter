@@ -388,7 +388,7 @@
       {
         "type": "metadata-match",
         "topics": [
-          "csharp",
+          "c#",
           "meshsmoothing",
           "surfacenets",
           "voxelmeshing"
