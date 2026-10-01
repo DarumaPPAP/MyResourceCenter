@@ -75,6 +75,7 @@ def validate_website_facets(data: dict, websites: list[dict]) -> list[str]:
             continue
         for author in authors:
             if not isinstance(author, str) or not author.strip():
+                errors.append(f"websites[{index}].authors entries must be non-empty text")
                 continue
             try:
                 key = normalize_author(author)

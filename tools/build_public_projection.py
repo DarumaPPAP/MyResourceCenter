@@ -106,6 +106,8 @@ def build(output: Path, *, root=None) -> dict:
         authors = row.get("authors")
         if authors is not None and not isinstance(authors, list):
             raise ValueError("Website authors must be an array before public projection")
+        if isinstance(authors, list) and any(not isinstance(author, str) or not author.strip() for author in authors):
+            raise ValueError("Website authors must contain only non-empty text before public projection")
     collection_rules = load_json(source_root / 'catalog/collection-rules.json')
 
 
