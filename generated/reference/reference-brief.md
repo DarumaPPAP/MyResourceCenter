@@ -4,7 +4,7 @@
 
 - Snapshot: `ref-CFCAAEB645796805`
 - Source revision: `sha256:dd0707f940aacd34a8fb1abe8ff01244cfde77641c36063cb5ac1b7c2004dd0a`
-- Resources: 220 (72 default / 133 investigation)
+- Resources: 219 (71 default / 132 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -246,13 +246,6 @@ Catalog entry: 学生・若手必見！テクニカルアーティスト大全�
 Catalog entry: 【Unity】より良い表現のためのライティング戦略。Topics: Unity Lighting / GI / Probe / Color Space。Tags: Unity, Lighting, GI, Lightmap, LightProbe, ReflectionProbe — [https://www.slideshare.net/slideshow/unity-196887851/196887851](https://www.slideshare.net/slideshow/unity-196887851/196887851)
 - Topics: Unity Lighting / GI / Probe / Color Space
 - Tags: Unity, Lighting, GI, Lightmap, LightProbe, ReflectionProbe, ColorSpace, LWRP, HDRP
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260729-002: Unity Knowledge Products 全Portal Coverage HTML群
-
-Catalog entry: Unity Knowledge Products 全Portal Coverage HTML群。Topics: Unity Knowledge Product / Rendering / Visual。Tags: KnowledgeProduct, HTML, Coverage, 67Resources, 37Products, Rendering — [https://github.com/DarumaPPAP/Unity-Knowledge-Products](https://github.com/DarumaPPAP/Unity-Knowledge-Products)
-- Topics: Unity Knowledge Product / Rendering / Visual
-- Tags: KnowledgeProduct, HTML, Coverage, 67Resources, 37Products, Rendering, Animation, VFX, Camera, Tools, Architecture, AI, DCC, Audio, Organization, Backlog
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-002: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)
