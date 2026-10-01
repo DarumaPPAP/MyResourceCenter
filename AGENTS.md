@@ -13,6 +13,7 @@ Document / Asset / Log / Presentation / Catalog運用では最初に .ai/skills/
 - Sensitive evidence = KnowledgeLibrary_Restricted
 - GitHubへDocument Original binaryを保存しない
 - Document本文のMarkdownをRepositoryへ永続保存しない
+- Source本文を複製しないUnity向け派生実装Knowledgeは `docs/unity-implementation-context/` で管理する
 - Drive AssetをGitへ自動Mirrorしない
 - LogからPolicy / Skill / Workflowを直接自己変更しない
 - sources/evidence/ = structured QA / traceability

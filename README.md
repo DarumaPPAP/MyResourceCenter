@@ -26,6 +26,7 @@ MyResourceCenter
 ├─ sources/English/                    ← English→Japanese deployment registry
 ├─ generated/figures/                  ← reusable derived figures
 ├─ generated/skills/                   ← regenerable Agent aids
+├─ docs/unity-implementation-context/  ← Unity向け派生実装Knowledge
 ├─ sources/websites/                   ← Website Source Notes
 ├─ Asset/                              ← optional license-approved analyzable snapshots
 └─ tools/                              ← validation / indexing / projection
@@ -146,3 +147,10 @@ Validationは旧 sources/Original/ / sources/markdown/ の再生成、KnowledgeL
 - .ai/skills/improvement-log/SKILL.md
 
 変更は最新 main → 専用Branch → Validation → Pull Request → Merge の順で行います。
+
+
+## Unity implementation context
+
+Unity向けの採用判断・実装形・制約・検証方法を付加した派生Knowledgeは [docs/unity-implementation-context](docs/unity-implementation-context/README.md) を正本とします。
+
+これはDocument OriginalやSource本文のMarkdown複製ではありません。Source FactはCatalog / Evidence / Google Drive Originalを正本とし、AI実行用の短いContractはUnityAgent側で管理します。

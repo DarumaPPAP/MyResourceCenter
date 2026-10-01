@@ -168,13 +168,13 @@
   },
   {
     "id": "RES-20260729-002",
-    "title": "Unity Knowledge Products 全Portal Coverage HTML群",
-    "url": "https://github.com/DarumaPPAP/Unity-Knowledge-Products",
-    "canonicalUrl": "https://github.com/DarumaPPAP/Unity-Knowledge-Products",
+    "title": "Unity Implementation Context",
+    "url": "https://github.com/DarumaPPAP/MyResourceCenter/tree/main/docs/unity-implementation-context",
+    "canonicalUrl": "https://github.com/DarumaPPAP/MyResourceCenter/tree/main/docs/unity-implementation-context",
     "publisher": "DarumaPPAP",
     "kind": "website",
     "topics": [
-      "Unity Knowledge Product / Rendering / Visual"
+      "Unity Implementation Context / Derived Knowledge"
     ],
     "reviewState": "Reviewed",
     "useState": "Reference",

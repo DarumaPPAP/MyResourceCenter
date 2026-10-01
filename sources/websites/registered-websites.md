@@ -54,7 +54,7 @@
 | RES-20260724-017 | 千葉大学 CG関連研究ニュース（詳細取得待ち） | 千葉大学 | 未分類 | Inbox | [Open](https://www.chiba-u.ac.jp/news/research-collab/cg.html) |
 | RES-20260724-018 | A Field Guide to Rendering | 4rknova | 有用資料 | Inbox | [Open](https://www.4rknova.com/blog/2026/07/19/a-field-guide-to-rendering) |
 | RES-20260724-019 | 【Unity】より良い表現のためのライティング戦略 | SlideShare | 有用資料 | Reviewed | [Open](https://www.slideshare.net/slideshow/unity-196887851/196887851) |
-| RES-20260729-002 | Unity Knowledge Products 全Portal Coverage HTML群 | DarumaPPAP | AI知識基盤 | Reviewed | [Open](https://github.com/DarumaPPAP/Unity-Knowledge-Products) |
+| RES-20260729-002 | Unity Implementation Context | DarumaPPAP | AI知識基盤 | Reviewed | [Open](https://github.com/DarumaPPAP/MyResourceCenter/tree/main/docs/unity-implementation-context) |
 | RES-20260730-001 | Voxel Smoothing using SurfaceNets in Unity | Reddit r/VoxelGameDev | アイデア | Inbox | [Open](https://www.reddit.com/r/VoxelGameDev/comments/831wuj/voxel_smoothing_using_surfacenets_in_unity/?tl=ja) |
 | RES-20260730-002 | Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets) | Qiita | 有用資料 | Reviewed | [Open](https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa) |
 | RES-20260730-003 | Implementing Surface Nets in Godot | Medium | 有用資料 | Reviewed | [Open](https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff) |

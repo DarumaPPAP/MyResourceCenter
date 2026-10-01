@@ -118,7 +118,7 @@ Source Noteでは全Sectionを無理に埋めない。SourceにないFactを一�
 11. `python tools/validate_knowledge_brain.py`、`python tools/validate_taxonomy.py` と `python tools/validate_library.py` を実行する。Collection evaluation未実施をRegistration Completeにしない。
 12. `python tools/build_public_projection.py --output /tmp/public-catalog` でPublic版を生成する。Human Portal更新が必要な場合は、公開可能なWebsite metadataとpublic-safe taxonomyだけをPublication Firewall経由で `MyResourceCenter-Portal` の公開Catalogへ同期する。Private Catalogを直接Portalへコピーしない。MyResourceCenterへ `websites.html` を生成しない。
 13. `python tools/validate_safe_pipeline.py` を実行し、public projection / private field / sensitive data境界を確認する。
-14. Unity固有の実装案が必要な場合は別タスクとしてUnity-Knowledge-ProductsへContext化する。
+14. Unity固有の実装案が必要な場合は別タスクとして `docs/unity-implementation-context/` へContext化する。Source本文の複製ではなく、Unity Mapping / Applicability / Implementation Shape / Constraints / Validation / Failure Signatures / Source Provenanceを追加した派生Knowledgeに限定する。
 
 ## Source change rule
 

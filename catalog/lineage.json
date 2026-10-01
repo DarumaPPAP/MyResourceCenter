@@ -1,13 +1,13 @@
 {
   "schemaVersion": "1.0.0",
-  "observedRepository": "DarumaPPAP/Unity-Knowledge-Products",
-  "observedRevision": "41bd793f38ff6b7afddbeceb7c3c4f5e2fd3e329",
+  "observedRepository": "DarumaPPAP/MyResourceCenter",
   "observationMode": "explicit-primary-resources-only",
   "autoUpdateDownstream": false,
+  "migrationSource": {"repository":"DarumaPPAP/Unity-Knowledge-Products","revision":"41bd793f38ff6b7afddbeceb7c3c4f5e2fd3e329"},
   "artifacts": [
     {
-      "repository": "Unity-Knowledge-Products",
-      "path": "Rendering/MotionVectors.md",
+      "repository": "MyResourceCenter",
+      "path": "docs/unity-implementation-context/Rendering/MotionVectors.md",
       "id": "rendering.motion_vectors",
       "relation": "contextualizedAs",
       "sourceRefs": [
@@ -18,8 +18,8 @@
       ]
     },
     {
-      "repository": "Unity-Knowledge-Products",
-      "path": "Rendering/SpecularStability.md",
+      "repository": "MyResourceCenter",
+      "path": "docs/unity-implementation-context/Rendering/SpecularStability.md",
       "id": "rendering.specular_stability",
       "relation": "contextualizedAs",
       "sourceRefs": [
@@ -30,8 +30,8 @@
       ]
     },
     {
-      "repository": "Unity-Knowledge-Products",
-      "path": "Rendering/CharacterRendering.md",
+      "repository": "MyResourceCenter",
+      "path": "docs/unity-implementation-context/Rendering/CharacterRendering.md",
       "id": "rendering.character_rendering",
       "relation": "contextualizedAs",
       "sourceRefs": [
@@ -44,8 +44,8 @@
       ]
     },
     {
-      "repository": "Unity-Knowledge-Products",
-      "path": "Rendering/FFTOcean.md",
+      "repository": "MyResourceCenter",
+      "path": "docs/unity-implementation-context/Rendering/FFTOcean.md",
       "id": "rendering.fft_ocean",
       "relation": "contextualizedAs",
       "sourceRefs": [
@@ -54,8 +54,8 @@
       ]
     },
     {
-      "repository": "Unity-Knowledge-Products",
-      "path": "Rendering/DynamicGI.md",
+      "repository": "MyResourceCenter",
+      "path": "docs/unity-implementation-context/Rendering/DynamicGI.md",
       "id": "rendering.dynamic_gi",
       "relation": "contextualizedAs",
       "sourceRefs": [
@@ -63,8 +63,8 @@
       ]
     },
     {
-      "repository": "Unity-Knowledge-Products",
-      "path": "Rendering/ShaderVariants.md",
+      "repository": "MyResourceCenter",
+      "path": "docs/unity-implementation-context/Rendering/ShaderVariants.md",
       "id": "rendering.shader_variants",
       "relation": "contextualizedAs",
       "sourceRefs": [
@@ -74,8 +74,8 @@
       ]
     },
     {
-      "repository": "Unity-Knowledge-Products",
-      "path": "Rendering/VisualRegression.md",
+      "repository": "MyResourceCenter",
+      "path": "docs/unity-implementation-context/Rendering/VisualRegression.md",
       "id": "rendering.visual_regression",
       "relation": "contextualizedAs",
       "sourceRefs": [

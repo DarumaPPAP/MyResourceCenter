@@ -34,11 +34,11 @@ Document Originalは KnowledgeLibrary/Sources に残し、GitHubへOriginal bina
 
 - MyResourceCenter: private Catalog / Knowledge / Evidence / Skills / Validation / optional analyzable snapshots
 - MyResourceCenter-Portal: Human向けPublic Portal。HTML / CSS / JS / public-safe metadataのみ
-- Unity-Knowledge-Products: Unity implementation context
+- MyResourceCenter `docs/unity-implementation-context/`: Unity implementation context
 
 同じ成果物を複数repoへ無条件に二重管理しない。
 
 - Portal UIは MyResourceCenter-Portal のみで管理する。
 - Sources由来の公開情報はallowlist projectionだけPortalへ渡す。
 - KnowledgeLibrary/Assets、KnowledgeLibrary/Logs、KnowledgeLibrary_Restricted はPortalへ同期しない。
-- Unity-Knowledge-ProductsはResource ID / URL / MyResourceCenter pathを参照して派生Knowledgeを作る。
+- Unity向け派生Knowledgeは `docs/unity-implementation-context/` で管理し、Resource ID / URL / Catalog pathをSource provenanceとして参照する。Source本文そのものを複製しない。

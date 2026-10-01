@@ -1715,7 +1715,7 @@
     {
       "resourceId": "RES-20260729-002",
       "kind": "website",
-      "title": "Unity Knowledge Products 全Portal Coverage HTML群",
+      "title": "Unity Implementation Context",
       "topics": [
         "Unity Knowledge Product / Rendering / Visual"
       ],
@@ -1743,7 +1743,7 @@
       ],
       "relations": [],
       "sourcePointer": {
-        "canonicalUrl": "https://github.com/DarumaPPAP/Unity-Knowledge-Products"
+        "canonicalUrl": "https://github.com/DarumaPPAP/MyResourceCenter/tree/main/docs/unity-implementation-context"
       }
     },
     {
