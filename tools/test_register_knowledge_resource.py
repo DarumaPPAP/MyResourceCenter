@@ -10,7 +10,6 @@ VALID_WEBSITE_METADATA = {
     'publisher':'Example Site',
     'authors':['Example Author'],
     'publishedAt':'2026-09-29',
-    'contentType':'technical-article',
 }
 
 class RegistrationTests(unittest.TestCase):
@@ -121,11 +120,11 @@ class RegistrationTests(unittest.TestCase):
                 self.assertEqual({p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()},before)
 
     def test_valid_leap_date_and_unique_canonical_tags_are_preserved(self):
-        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'CSharp':{}}}))
-        self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'registeredAt':'2024-02-29','tags':['CSharp']})
+        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'CSharp':{},'Shader':{}}}))
+        self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'registeredAt':'2024-02-29','tags':['CSharp','Shader']})
         row=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
         self.assertEqual(row['registeredAt'],'2024-02-29')
-        self.assertEqual(row['tags'],['CSharp'])
+        self.assertEqual(row['tags'],['CSharp','Shader'])
 
     def test_credential_bearing_canonical_urls_are_rejected(self):
         with self.assertRaises(ValueError):self.register_site('https://example.com/article',html='<h1>Actual</h1>',metadata={'canonicalUrl':'https://user:plainpassword@example.com/article'},public=True)
@@ -139,14 +138,14 @@ class RegistrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.register_site('javascript:alert(1)',html='<h1>x</h1>')
 
     def test_new_website_requires_each_source_metadata_field(self):
-        for field in ('publisher','authors','publishedAt','contentType'):
+        for field in ('publisher','authors','publishedAt'):
             with self.subTest(field=field):
                 metadata=dict(VALID_WEBSITE_METADATA);metadata.pop(field)
                 with self.assertRaisesRegex(ValueError,field):
                     register_website(self.root,f'https://example.com/new-{field}',html='<h1>Title</h1>',metadata=metadata)
                 self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
 
-    def test_new_website_persists_all_required_editorial_metadata(self):
+    def test_new_website_persists_required_editorial_metadata_and_optional_content_type(self):
         self.register_site('https://example.com/editorial',html='<h1>Title</h1>',metadata={
             'publisher':'Example Publisher','authors':['佐藤 花子','Jane Doe'],
             'publishedAt':'2026-09-29','contentType':'qa-article'})
@@ -158,16 +157,17 @@ class RegistrationTests(unittest.TestCase):
             self.assertEqual(row['publishedAt'],'2026-09-29')
             self.assertEqual(row['contentType'],'qa-article')
 
-    def test_new_website_rejects_unknown_category_and_invalid_published_date(self):
-        for index,(metadata,field) in enumerate((({'contentType':'learning'},'contentType'),({'publishedAt':'2026-02-30'},'publishedAt'))):
-            with self.subTest(metadata=metadata):
-                with self.assertRaisesRegex(ValueError,field):
-                    self.register_site(f'https://example.com/new-{index}',html='<h1>Title</h1>',metadata=metadata)
+        self.register_site('https://example.com/no-content-type',html='<h1>Other</h1>')
+        website=json.loads((self.root/'catalog/websites-01.json').read_text())[1]
+        self.assertNotIn('contentType',website)
 
-    def test_schema_declares_only_existing_content_type_values_for_registration(self):
+    def test_new_website_rejects_invalid_published_date(self):
+        with self.assertRaisesRegex(ValueError,'publishedAt'):
+            self.register_site('https://example.com/new-date',html='<h1>Title</h1>',metadata={'publishedAt':'2026-02-30'})
+
+    def test_schema_does_not_treat_content_type_as_registration_category(self):
         schema=json.loads((Path(__file__).parents[1]/'catalog/schema-v1.1.json').read_text())
-        self.assertEqual(schema['website']['registrationRequired'],['publisher','authors','publishedAt','contentType'])
-        self.assertEqual(schema['enums']['contentType'],[
-            'technical-article','qa-article','algorithm-lecture','event-report','book-chapter','technical-demo'])
+        self.assertEqual(schema['website']['registrationRequired'],['publisher','authors','publishedAt'])
+        self.assertNotIn('contentType',schema['enums'])
 
 if __name__=='__main__':unittest.main()
