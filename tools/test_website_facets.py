@@ -106,10 +106,11 @@ class WebsiteFacetTests(unittest.TestCase):
             self.assertEqual(rebuilt.returncode,0,rebuilt.stderr)
             candidates=json.loads((catalog/'website-facet-candidates.json').read_text())
             self.assertIn(('site','example.com'),{(x['kind'],x['key']) for x in candidates})
-            approved=self.run_manager(root,'approve','--kind','site','--key','example.com')
+            approved=self.run_manager(root,'approve','--kind','site','--key','example.com','--display-name','Example Platform')
             self.assertEqual(approved.returncode,0,approved.stderr)
             approvals=json.loads((catalog/'website-facet-approvals.json').read_text())
             self.assertEqual(approvals['sites'][0]['key'],'example.com')
+            self.assertEqual(approvals['sites'][0]['displayName'],'Example Platform')
             self.assertFalse(any(x['kind']=='site' for x in json.loads((catalog/'website-facet-candidates.json').read_text())))
 
     def test_approval_rebuilds_stale_candidate_count_before_promoting(self):
