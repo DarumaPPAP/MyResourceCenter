@@ -101,7 +101,7 @@ def _validate_metadata(root,metadata):
     if not isinstance(topics,list) or any(not isinstance(t,str) or not t.strip() for t in topics):raise ValueError('topics must be non-empty metadata strings')
 
 def _validate_website_metadata(root,metadata):
-    for field in ('publisher','authors','publishedAt','contentType'):
+    for field in ('publisher','authors','publishedAt'):
         if field not in metadata or metadata[field] is None:
             raise ValueError(f'new Website registration requires {field}')
     publisher=metadata.get('publisher')
@@ -114,11 +114,9 @@ def _validate_website_metadata(root,metadata):
         raise ValueError('publishedAt must be a real date in YYYY-MM-DD format')
     try:date.fromisoformat(published_at)
     except ValueError:raise ValueError('publishedAt must be a real date in YYYY-MM-DD format') from None
-    schema=load_json(Path(root)/'catalog/schema-v1.1.json')
-    allowed=schema.get('enums',{}).get('contentType',[])
     content_type=metadata.get('contentType')
-    if not isinstance(content_type,str) or content_type not in allowed:
-        raise ValueError('contentType must be an existing canonical Website content type')
+    if content_type is not None and (not isinstance(content_type,str) or not content_type.strip()):
+        raise ValueError('contentType must be a non-empty string when provided')
 
 def register_website(root,url,*,html=None,metadata=None,public=False):
     metadata=dict(metadata or {});_validate_metadata(root,metadata);_validate_website_metadata(root,metadata);parsed=urlparse(url)
@@ -138,9 +136,11 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
             'reviewState':'Triaged' if source_readable else 'Inbox','useState':'Reference',
             'confidence':'Unverified','freshness':'Unknown','tags':list(metadata.get('tags') or []),
             'topics':list(metadata.get('topics') or []),'publisher':metadata['publisher'],
-            'authors':list(metadata['authors']),'publishedAt':metadata['publishedAt'],'contentType':metadata['contentType'],
+            'authors':list(metadata['authors']),'publishedAt':metadata['publishedAt'],
             'titleProvenance':title['titleProvenance'],'titleStatus':title['titleStatus'],
             'visibility':'public-metadata' if public else 'private'}
+        if content_type is not None:
+            resource['contentType']=content_type.strip()
         # A caller-provided abstract has not been verified merely by resolving a heading.
         append_row(staged,'resources.json',resource);append_row(staged,'websites.json',resource)
         meta=load_json(staged/'catalog/meta.json');meta['resourceCount']=len(resources)+1;meta['websiteCount']=len(rows(staged,'websites.json'));write_json(staged/'catalog/meta.json',meta)
