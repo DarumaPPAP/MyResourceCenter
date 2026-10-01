@@ -311,23 +311,6 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-REL-9053AF28F578B066",
-    "from": "RES-20260729-002",
-    "to": "RES-20260904-018",
-    "relation": "related",
-    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
-    "evidence": [
-      {
-        "type": "metadata-match",
-        "topics": [
-          "animation",
-          "rendering"
-        ]
-      }
-    ],
-    "status": "pending-review"
-  },
-  {
     "id": "CAN-REL-946384A38A64E122",
     "from": "RES-20260714-003",
     "to": "RES-20260714-004",
@@ -443,23 +426,6 @@
         "topics": [
           "multipass",
           "rendergraph"
-        ]
-      }
-    ],
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-REL-D289523153315450",
-    "from": "RES-20260729-002",
-    "to": "RES-20260904-001",
-    "relation": "related",
-    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
-    "evidence": [
-      {
-        "type": "metadata-match",
-        "topics": [
-          "camera",
-          "rendering"
         ]
       }
     ],
