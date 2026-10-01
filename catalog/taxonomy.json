@@ -19,12 +19,12 @@
     "Security": {"displayName": "Security"}
   },
   "tags": {
-    "CSharp": {
+    "C#": {
       "displayName": "C#",
       "domain": "Programming",
-      "aliases": ["C#", "C Sharp"]
+      "aliases": ["C Sharp"]
     },
-    "CPlusPlus": {
+    "C++": {
       "displayName": "C++",
       "domain": "Programming",
       "aliases": ["Cpp", "C Plus Plus"]
