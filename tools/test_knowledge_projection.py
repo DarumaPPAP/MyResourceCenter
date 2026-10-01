@@ -127,6 +127,23 @@ class ProjectionTests(unittest.TestCase):
         errors=validate_website_facets(facets,websites)
         self.assertEqual(sum('more than three' in error for error in errors),2,errors)
 
+    def test_public_projection_rejects_malformed_website_authors(self):
+        websites=self.root/'catalog/websites-01.json'
+        rows=json.loads(websites.read_text())
+        rows[0]['authors']='Alice'
+        websites.write_text(json.dumps(rows))
+        with self.assertRaisesRegex(ValueError,'authors must be an array'):
+            self.build()
+
+    def test_public_boundary_rejects_malformed_website_authors(self):
+        from validate_public_boundary import validate_website_facets
+        for malformed in ('Alice',''):
+            with self.subTest(authors=malformed):
+                errors=validate_website_facets({'schemaVersion':'1.0.0','sites':[],'authors':[]},[
+                    {'id':'RES-1','url':'https://example.com/article','authors':malformed}
+                ])
+                self.assertTrue(any('authors must be an array' in error for error in errors),errors)
+
     def test_site_icon_projection_refuses_symlink_destination(self):
         output=self.root/'public';target=output/'assets/generated/site-icons/example.com.png'
         target.parent.mkdir(parents=True)

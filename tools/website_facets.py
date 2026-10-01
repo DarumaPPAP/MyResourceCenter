@@ -5,6 +5,7 @@ from collections import Counter, defaultdict
 from datetime import date
 import hashlib
 import ipaddress
+import idna
 import json
 from pathlib import Path
 import re
@@ -30,8 +31,8 @@ def website_host(url: str) -> str:
         return address.compressed.lower()
     except ValueError:
         try:
-            normalized = host.encode("idna").decode("ascii").lower()
-        except UnicodeError:
+            normalized = idna.encode(host, uts46=True, transitional=False, std3_rules=True).decode("ascii").lower()
+        except (idna.IDNAError, UnicodeError):
             raise ValueError("Website URL has an invalid hostname") from None
         if len(normalized) > 253:
             raise ValueError("Website URL has an invalid hostname")

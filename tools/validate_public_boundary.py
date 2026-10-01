@@ -66,19 +66,23 @@ def validate_website_facets(data: dict, websites: list[dict]) -> list[str]:
             continue
         identity = str(row.get("id") or f"website-{index}")
         site_ids.setdefault(host, set()).add(identity)
-        authors = row.get("authors") or []
+        authors = row.get("authors")
+        if authors is None:
+            authors = []
         seen_authors = set()
-        if isinstance(authors, list):
-            for author in authors:
-                if not isinstance(author, str) or not author.strip():
-                    continue
-                try:
-                    key = normalize_author(author)
-                except ValueError:
-                    continue
-                if key not in seen_authors:
-                    author_ids.setdefault(key, set()).add(identity)
-                    seen_authors.add(key)
+        if not isinstance(authors, list):
+            errors.append(f"websites[{index}].authors must be an array")
+            continue
+        for author in authors:
+            if not isinstance(author, str) or not author.strip():
+                continue
+            try:
+                key = normalize_author(author)
+            except ValueError:
+                continue
+            if key not in seen_authors:
+                author_ids.setdefault(key, set()).add(identity)
+                seen_authors.add(key)
     active = {
         "sites": {key: identities for key, identities in site_ids.items()},
         "authors": {key: identities for key, identities in author_ids.items()},

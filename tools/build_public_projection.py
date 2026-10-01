@@ -102,6 +102,10 @@ def build(output: Path, *, root=None) -> dict:
     counts = {}
     visible_ids = {row['id'] for row in load_manifest_rows(source_root / 'catalog/resources.json')
                    if row.get('visibility', 'public-metadata') == 'public-metadata'}
+    for row in load_manifest_rows(source_root / "catalog/websites.json"):
+        authors = row.get("authors")
+        if authors is not None and not isinstance(authors, list):
+            raise ValueError("Website authors must be an array before public projection")
     collection_rules = load_json(source_root / 'catalog/collection-rules.json')
 
 

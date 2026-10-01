@@ -40,6 +40,7 @@ class WebsiteFacetTests(unittest.TestCase):
 
     def test_hostname_is_canonical_and_credential_urls_are_rejected(self):
         self.assertEqual(website_host('https://WWW.Example.com/path'), 'www.example.com')
+        self.assertEqual(website_host('https://faß.de/article'), 'xn--fa-hia.de')
         for value in ('javascript:alert(1)', 'https://user:pass@example.com/a', 'https:///missing-host'):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 website_host(value)
