@@ -14,7 +14,7 @@
       "relations"
     ]
   },
-  "count": 220,
+  "count": 219,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -1710,40 +1710,6 @@
         "driveId": "1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4",
         "canonicalUrl": "https://docs.google.com/document/d/1wKuhXLAFhJcynM1lgyPkuaG2HNwJT91Btolu-4Te3B4/edit",
         "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-      }
-    },
-    {
-      "resourceId": "RES-20260729-002",
-      "kind": "website",
-      "title": "Unity Knowledge Products 全Portal Coverage HTML群",
-      "topics": [
-        "Unity Knowledge Product / Rendering / Visual"
-      ],
-      "tags": [
-        "KnowledgeProduct",
-        "HTML",
-        "Coverage",
-        "67Resources",
-        "37Products",
-        "Rendering",
-        "Animation",
-        "VFX",
-        "Camera",
-        "Tools",
-        "Architecture",
-        "AI",
-        "DCC",
-        "Audio",
-        "Organization",
-        "Backlog"
-      ],
-      "derivedSummary": null,
-      "collections": [
-        "COL-DEVELOPMENT-TOOLS"
-      ],
-      "relations": [],
-      "sourcePointer": {
-        "canonicalUrl": "https://github.com/DarumaPPAP/Unity-Knowledge-Products"
       }
     },
     {
