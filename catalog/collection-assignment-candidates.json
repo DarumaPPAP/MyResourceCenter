@@ -185,21 +185,6 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-3FAD8CFC0A60CCC3",
-    "resourceId": "RES-20260729-002",
-    "collectionId": "COL-RENDERING-ARCHITECTURE",
-    "confidence": "Medium",
-    "reason": "insufficient independent canonical topic corroboration",
-    "evidence": {
-      "metadataAnchors": [],
-      "metadataSupport": [
-        "Architecture"
-      ],
-      "titleAnchors": []
-    },
-    "status": "pending-review"
-  },
-  {
     "id": "CAN-ASSIGN-4000D3953EF11D99",
     "resourceId": "RES-20260901-001",
     "collectionId": "COL-TEMPORAL-RENDERING",
