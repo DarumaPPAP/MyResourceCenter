@@ -1,10 +1,6 @@
 {
   "schemaVersion": "1.1.0",
-  "resourceKinds": [
-    "website",
-    "drive",
-    "document"
-  ],
+  "resourceKinds": ["website", "drive", "document"],
   "website": {
     "required": [
       "id",
@@ -41,33 +37,10 @@
     ]
   },
   "enums": {
-    "reviewState": [
-      "Inbox",
-      "Triaged",
-      "Reviewed",
-      "NeedsReview",
-      "Archived"
-    ],
-    "useState": [
-      "Reference",
-      "ToTry",
-      "Experimental",
-      "Adopted",
-      "Rejected",
-      "Historical"
-    ],
-    "confidence": [
-      "High",
-      "Medium",
-      "Low",
-      "Unverified"
-    ],
-    "freshness": [
-      "Current",
-      "Aging",
-      "Stale",
-      "Unknown"
-    ]
+    "reviewState": ["Inbox", "Triaged", "Reviewed", "NeedsReview", "Archived"],
+    "useState": ["Reference", "ToTry", "Experimental", "Adopted", "Rejected", "Historical"],
+    "confidence": ["High", "Medium", "Low", "Unverified"],
+    "freshness": ["Current", "Aging", "Stale", "Unknown"]
   },
   "migrationPolicy": {
     "inferMissingFacts": false,
