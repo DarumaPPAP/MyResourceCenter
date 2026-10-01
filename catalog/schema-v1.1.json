@@ -1,6 +1,10 @@
 {
   "schemaVersion": "1.1.0",
-  "resourceKinds": ["website", "drive", "document"],
+  "resourceKinds": [
+    "website",
+    "drive",
+    "document"
+  ],
   "website": {
     "required": [
       "id",
@@ -33,22 +37,36 @@
     "registrationRequired": [
       "publisher",
       "authors",
-      "publishedAt",
-      "contentType"
+      "publishedAt"
     ]
   },
   "enums": {
-    "reviewState": ["Inbox", "Triaged", "Reviewed", "NeedsReview", "Archived"],
-    "useState": ["Reference", "ToTry", "Experimental", "Adopted", "Rejected", "Historical"],
-    "confidence": ["High", "Medium", "Low", "Unverified"],
-    "freshness": ["Current", "Aging", "Stale", "Unknown"],
-    "contentType": [
-      "technical-article",
-      "qa-article",
-      "algorithm-lecture",
-      "event-report",
-      "book-chapter",
-      "technical-demo"
+    "reviewState": [
+      "Inbox",
+      "Triaged",
+      "Reviewed",
+      "NeedsReview",
+      "Archived"
+    ],
+    "useState": [
+      "Reference",
+      "ToTry",
+      "Experimental",
+      "Adopted",
+      "Rejected",
+      "Historical"
+    ],
+    "confidence": [
+      "High",
+      "Medium",
+      "Low",
+      "Unverified"
+    ],
+    "freshness": [
+      "Current",
+      "Aging",
+      "Stale",
+      "Unknown"
     ]
   },
   "migrationPolicy": {
