@@ -2352,11 +2352,11 @@
         "SurfaceNets",
         "Voxel",
         "Unity",
-        "CSharp",
+        "C#",
         "MeshSmoothing",
         "Reddit"
       ],
-      "summary": "Catalog entry: Voxel Smoothing using SurfaceNets in Unity。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Voxel, Unity, CSharp, MeshSmoothing, Reddit",
+      "summary": "Catalog entry: Voxel Smoothing using SurfaceNets in Unity。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Voxel, Unity, C#, MeshSmoothing, Reddit",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -2391,12 +2391,12 @@
       "tags": [
         "NaiveSurfaceNets",
         "Unity",
-        "CSharp",
+        "C#",
         "NativeArray",
         "MarchingCubes",
         "VoxelMesh"
       ],
-      "summary": "Catalog entry: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)。Topics: Voxel Meshing / Naive Surface Nets / Unity。Tags: NaiveSurfaceNets, Unity, CSharp, NativeArray, MarchingCubes, VoxelMesh",
+      "summary": "Catalog entry: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)。Topics: Voxel Meshing / Naive Surface Nets / Unity。Tags: NaiveSurfaceNets, Unity, C#, NativeArray, MarchingCubes, VoxelMesh",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2636,12 +2636,12 @@
       "tags": [
         "SurfaceNets",
         "Unity",
-        "CSharp",
+        "C#",
         "VoxelTerrain",
         "MeshSmoothing",
         "Shrinkage"
       ],
-      "summary": "Catalog entry: Understanding Surface Nets。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Unity, CSharp, VoxelTerrain, MeshSmoothing, Shrinkage",
+      "summary": "Catalog entry: Understanding Surface Nets。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Unity, C#, VoxelTerrain, MeshSmoothing, Shrinkage",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -6106,7 +6106,7 @@
         "Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"
       ],
       "tags": [
-        "CPlusPlus"
+        "C++"
       ],
       "summary": "OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。",
       "key_facts": [
