@@ -4,11 +4,7 @@ import json
 from pathlib import Path
 
 from check_source_integrity import compare_state
-from validate_taxonomy import (
-    build_alias_map,
-    is_legacy_unknown_tag_source,
-    validate_catalog_value,
-)
+from taxonomy_contract import CANONICAL_TAGS, CATEGORIES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -60,75 +56,21 @@ def test_source_change_states() -> None:
     expect(state, "Unknown", "unbaselined source")
 
 
-def test_taxonomy_case_enforcement() -> None:
-    registry = {
-        "tags": {
-            "RenderGraph": {
-                "displayName": "RenderGraph",
-                "domain": "Graphics",
-                "aliases": ["Render Graph"],
-            }
-        }
-    }
-    errors: list[str] = []
-    canonical, aliases, folded = build_alias_map(registry, "tags", errors)
-    expect(errors, [], "taxonomy registry setup")
-
-    value_errors: list[str] = []
-    valid = validate_catalog_value(
-        "RES-NEW",
-        "tags",
-        "rendergraph",
-        canonical,
-        aliases,
-        folded,
-        value_errors,
-    )
-    expect(valid, False, "case variant rejected")
-    if not any("case/alias variant" in item for item in value_errors):
-        raise AssertionError("case variant must produce a normalization error")
-
-
-def test_legacy_taxonomy_boundary() -> None:
-    taxonomy = {
-        "policies": {
-            "legacyUnknownTagMaxWebsiteId": "RES-20260730-014",
-        }
-    }
-    expect(
-        is_legacy_unknown_tag_source(
-            "RES-20260730-014",
-            {"registeredAt": None},
-            taxonomy,
-        ),
-        True,
-        "legacy cutoff source",
-    )
-    expect(
-        is_legacy_unknown_tag_source(
-            "RES-20260810-001",
-            {"registeredAt": None},
-            taxonomy,
-        ),
-        False,
-        "new source cannot bypass with null registeredAt",
-    )
-    expect(
-        is_legacy_unknown_tag_source(
-            "RES-20260730-014",
-            {"registeredAt": "2026-07-30"},
-            taxonomy,
-        ),
-        False,
-        "reviewed legacy source leaves migration exception",
-    )
+def test_taxonomy_v2_contract() -> None:
+    taxonomy = json.loads((ROOT / "catalog" / "taxonomy.json").read_text(encoding="utf-8"))
+    expect(taxonomy["schemaVersion"], "2.0.0", "taxonomy version")
+    expect(set(taxonomy["categories"]), CATEGORIES, "canonical categories")
+    expect(tuple(taxonomy["tags"]), CANONICAL_TAGS, "canonical flat tag order")
+    if any("domain" in entry for entry in taxonomy["tags"].values()):
+        raise AssertionError("flat tags must not retain domain parent links")
+    schema = json.loads((ROOT / "catalog" / "schema-v1.2.json").read_text(encoding="utf-8"))
+    expect(schema["migrationPolicy"]["legacyWebsiteMetadataMaxId"], "RES-20260730-014", "metadata migration boundary")
 
 
 def main() -> None:
     test_storage_contract()
     test_source_change_states()
-    test_taxonomy_case_enforcement()
-    test_legacy_taxonomy_boundary()
+    test_taxonomy_v2_contract()
     print("OK: Knowledge Foundation behavior tests")
 
 

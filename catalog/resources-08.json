@@ -42,8 +42,11 @@
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260901-001.md",
     "tags": [
+      "Rendering",
       "Shader",
-      "TAA"
+      "TAA",
+      "Lighting",
+      "Texture"
     ],
     "visibility": "public-metadata",
     "derivedSummary": {
@@ -52,7 +55,8 @@
       "basis": [
         "https://tech.spark-creative.co.jp/entry/2026/01/05/091531"
       ]
-    }
+    },
+    "category": "Tech"
   },
   {
     "id": "RES-20260901-002",
@@ -98,7 +102,9 @@
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260901-002.md",
     "tags": [
-      "Shader"
+      "Physics",
+      "ComputeShader",
+      "Voxel"
     ],
     "visibility": "public-metadata",
     "derivedSummary": {
@@ -107,7 +113,8 @@
       "basis": [
         "https://tech.spark-creative.co.jp/entry/2026/01/05/133320"
       ]
-    }
+    },
+    "category": "Tech"
   },
   {
     "id": "RES-20260901-003",
@@ -152,7 +159,10 @@
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260901-003.md",
     "tags": [
-      "Shader"
+      "Physics",
+      "ComputeShader",
+      "Voxel",
+      "Rendering"
     ],
     "visibility": "public-metadata",
     "derivedSummary": {
@@ -161,7 +171,8 @@
       "basis": [
         "https://tech.spark-creative.co.jp/entry/2026/01/05/145355"
       ]
-    }
+    },
+    "category": "Tech"
   },
   {
     "id": "RES-20260901-004",
@@ -207,7 +218,10 @@
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260901-004.md",
     "tags": [
-      "Shader"
+      "ComputeShader",
+      "Optimization",
+      "Performance",
+      "Memory"
     ],
     "visibility": "public-metadata",
     "derivedSummary": {
@@ -216,7 +230,8 @@
       "basis": [
         "https://tech.spark-creative.co.jp/entry/2026/01/05/145649"
       ]
-    }
+    },
+    "category": "Tech"
   },
   {
     "id": "RES-20260901-005",
@@ -262,7 +277,11 @@
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260901-005.md",
     "tags": [
-      "Shader"
+      "ComputeShader",
+      "Rendering",
+      "Optimization",
+      "Performance",
+      "Memory"
     ],
     "visibility": "public-metadata",
     "derivedSummary": {
@@ -271,6 +290,7 @@
       "basis": [
         "https://tech.spark-creative.co.jp/entry/2026/01/07/192834"
       ]
-    }
+    },
+    "category": "Tech"
   }
 ]

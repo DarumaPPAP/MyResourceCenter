@@ -42,7 +42,11 @@
     "freshness": "Stale",
     "sourceNote": "sources/websites/notes/RES-20260907-001.md",
     "tags": [
-      "Shader"
+      "Rendering",
+      "Particle",
+      "Transparency",
+      "Shader",
+      "Optimization"
     ],
     "visibility": "public-metadata",
     "derivedSummary": {
@@ -51,6 +55,7 @@
       "basis": [
         "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles"
       ]
-    }
+    },
+    "category": "Tech"
   }
 ]

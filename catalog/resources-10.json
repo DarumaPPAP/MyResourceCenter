@@ -33,7 +33,9 @@
     "confidence": "High",
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260904-025.md",
-    "tags": [],
+    "tags": [
+      "C++"
+    ],
     "visibility": "public-metadata",
     "derivedSummary": {
       "text": "区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。",
@@ -41,7 +43,8 @@
       "basis": [
         "https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design"
       ]
-    }
+    },
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-026",
@@ -84,6 +87,9 @@
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260904-026.md",
     "tags": [
+      "AI",
+      "MachineLearning",
+      "LLM",
       "RAG"
     ],
     "visibility": "public-metadata",
@@ -93,7 +99,8 @@
       "basis": [
         "https://zenn.dev/aishift/articles/83708f752b3c87"
       ]
-    }
+    },
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-027",
@@ -134,7 +141,10 @@
     "confidence": "High",
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260904-027.md",
-    "tags": [],
+    "tags": [
+      "AI",
+      "LLM"
+    ],
     "visibility": "public-metadata",
     "derivedSummary": {
       "text": "クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。",
@@ -142,7 +152,8 @@
       "basis": [
         "https://zenn.dev/aishift/articles/b2c3b23776bdce"
       ]
-    }
+    },
+    "category": "Idea"
   },
   {
     "id": "RES-20260904-028",
@@ -187,7 +198,13 @@
     "confidence": "High",
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260904-028.md",
-    "tags": [],
+    "tags": [
+      "Unity",
+      "URP",
+      "Rendering",
+      "UI",
+      "Optimization"
+    ],
     "visibility": "public-metadata",
     "derivedSummary": {
       "text": "Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。",
@@ -195,6 +212,7 @@
       "basis": [
         "https://blog.sge-coretech.com/entry/2025/11/28/145018"
       ]
-    }
+    },
+    "category": "Tech"
   }
 ]

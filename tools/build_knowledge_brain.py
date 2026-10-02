@@ -34,6 +34,7 @@ def build(root=ROOT):
         presentation.append({'resourceId':doc['resourceId'],'documentId':doc['documentId'],'driveId':doc['driveId'],
             'title':doc['displayTitle'],'sourceFormat':doc['sourceFormat'],'thumbnail':doc.get('thumbnail'),
             'engine':doc.get('engine','General'),'level':doc.get('level','unknown'),'tags':doc.get('tags',[]),
+            'domains':doc.get('domains',[]),
             'canonicalUrl':doc['canonicalUrl'],'publicationState':doc.get('publicationState','private'),
             'titleProvenance':doc['titleProvenance'],'thumbnailStatus':doc['thumbnailStatus']})
     write_json(catalog/'document-presentation.json',presentation)

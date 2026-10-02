@@ -45,7 +45,11 @@
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260908-001.md",
     "tags": [
-      "Shader"
+      "Unity",
+      "URP",
+      "ComputeShader",
+      "Physics",
+      "LOD"
     ],
     "visibility": "public-metadata",
     "derivedSummary": {
@@ -54,7 +58,8 @@
       "basis": [
         "https://zenn.dev/quickbrush/articles/0b5c77222bf078"
       ]
-    }
+    },
+    "category": "Tech"
   },
   {
     "id": "RES-20260908-002",
@@ -95,8 +100,11 @@
     "freshness": "Stale",
     "sourceNote": "sources/websites/notes/RES-20260908-002.md",
     "tags": [
-      "Shader",
-      "RayTracing"
+      "DirectX",
+      "Rendering",
+      "Lighting",
+      "RayTracing",
+      "Shader"
     ],
     "visibility": "public-metadata",
     "derivedSummary": {
@@ -105,6 +113,7 @@
       "basis": [
         "https://hexadrive.jp/lab/demo/752/"
       ]
-    }
+    },
+    "category": "Tech"
   }
 ]

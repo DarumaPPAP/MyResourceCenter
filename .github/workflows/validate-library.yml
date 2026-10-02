@@ -44,7 +44,7 @@ jobs:
         run: python tools/validate_representation_decisions.py
       - name: Validate generated Knowledge Skills
         run: python tools/validate_generated_skills.py
-      - name: Validate Catalog Schema v1.1
+      - name: Validate Catalog Schema v1.2
         run: python tools/validate_catalog_schema.py
       - name: Test Asset Reference behavior
         run: python tools/test_asset_reference.py

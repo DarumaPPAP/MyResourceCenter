@@ -1,16 +1,44 @@
 [
   {
-    "id": "CAN-ASSIGN-03CE21B2B7776523",
-    "resourceId": "RES-20260730-014",
-    "collectionId": "COL-GAME-DEVELOPMENT-AI",
+    "id": "CAN-ASSIGN-00463D8C749FD3E6",
+    "resourceId": "RES-20260714-010",
+    "collectionId": "COL-UNITY-ECS",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
-      "metadataAnchors": [
-        "GenerativeAI"
-      ],
+      "metadataAnchors": [],
       "metadataSupport": [
-        "GenerativeAI"
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-00E52A5D021DCEBD",
+    "resourceId": "RES-20260901-001",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-01CDE4CB72CA4E4F",
+    "resourceId": "RES-20260904-021",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
       ],
       "titleAnchors": []
     },
@@ -25,7 +53,159 @@
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Shader",
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-05C099B269B6F153",
+    "resourceId": "RES-20260723-002",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-05F51D463E4FF88E",
+    "resourceId": "RES-20260904-028",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-061386189F1A903A",
+    "resourceId": "RES-20260715-007",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader",
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-0892D5713DB734DB",
+    "resourceId": "RES-20260714-003",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-08EADE1DC7F5B1E7",
+    "resourceId": "RES-20260714-012",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-09576276E7FE36F2",
+    "resourceId": "RES-20260730-006",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-09D387A8553D9D6E",
+    "resourceId": "RES-20260904-019",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-0A9A2D4FD0C48D3C",
+    "resourceId": "RES-20260730-007",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-0B575B7AEAAAD70C",
+    "resourceId": "RES-20260724-018",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-0DE14F65EB14FD5C",
+    "resourceId": "RES-20260717-001",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -47,6 +227,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-0ECA4C78501E6BFF",
+    "resourceId": "RES-20260714-016",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-102B3CA43C2DFF17",
     "resourceId": "RES-20260816-014",
     "collectionId": "COL-CHARACTER-RENDERING",
@@ -56,6 +251,128 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-1113BF48570F71A5",
+    "resourceId": "RES-20260901-005",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-1256CBAC65011611",
+    "resourceId": "RES-20260714-018",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-17C97FC031D0626C",
+    "resourceId": "RES-20260904-007",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-18ECDD06E1BE8B14",
+    "resourceId": "RES-20260904-023",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-19E7906F40801BFD",
+    "resourceId": "RES-20260904-018",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-1B7A12DE72DC86C1",
+    "resourceId": "RES-20260901-002",
+    "collectionId": "COL-VOXEL-GEOMETRY",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [
+        "Voxel"
+      ],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-1BC2B9CDF6865E76",
+    "resourceId": "RES-20260723-001",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-1CD0F3671920BCA7",
+    "resourceId": "RES-20260904-013",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -77,6 +394,66 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-1E49F4F2EF072411",
+    "resourceId": "RES-20260724-002",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-1EB63DCD44C7C1AD",
+    "resourceId": "RES-20260730-012",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-20C2CDD2EFD18563",
+    "resourceId": "RES-20260723-003",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-2179A814E1C78ED2",
+    "resourceId": "RES-20260907-001",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-2232FC58D5D47DA0",
     "resourceId": "RES-20260717-002",
     "collectionId": "COL-MOBILE-RENDERING",
@@ -85,7 +462,7 @@
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "RenderGraph"
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -107,15 +484,30 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-253C8255C1D307D9",
-    "resourceId": "RES-20260908-001",
+    "id": "CAN-ASSIGN-252DA579EA507211",
+    "resourceId": "RES-20260714-011",
     "collectionId": "COL-SHADER-OPTIMIZATION",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-2953C48CEC353295",
+    "resourceId": "RES-20260717-001",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -131,6 +523,37 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-2C3014E124CF110B",
+    "resourceId": "RES-20260904-013",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-2E65D0F29794E14C",
+    "resourceId": "RES-20260715-006",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader",
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -155,6 +578,36 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-2F85A3943A013F7F",
+    "resourceId": "RES-20260717-005",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-30FBEA102E1714C8",
+    "resourceId": "RES-20260714-004",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-31FF42CB6B51FCC6",
     "resourceId": "RES-20260908-002",
     "collectionId": "COL-SHADER-OPTIMIZATION",
@@ -170,17 +623,93 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-32CF16AD171207A6",
-    "resourceId": "RES-20260904-027",
-    "collectionId": "COL-GAME-DEVELOPMENT-AI",
+    "id": "CAN-ASSIGN-32BB819D02E1C618",
+    "resourceId": "RES-20260904-002",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
       "metadataAnchors": [],
-      "metadataSupport": [],
-      "titleAnchors": [
-        "LLM"
-      ]
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-339C2797EC1C1F1F",
+    "resourceId": "RES-20260724-001",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-3CC8B100655241DF",
+    "resourceId": "RES-20260715-005",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Transparency",
+        "Transparency"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-3E00D1BCF0FEFC4B",
+    "resourceId": "RES-20260904-011",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-3EA0175D97B339FD",
+    "resourceId": "RES-20260730-009",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-3F01B7314F054511",
+    "resourceId": "RES-20260928-001",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
     },
     "status": "pending-review"
   },
@@ -202,6 +731,67 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-402377C35AB68442",
+    "resourceId": "RES-20260928-001",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Transparency",
+        "Transparency"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-41773B7B8044DA71",
+    "resourceId": "RES-20260904-022",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-42581964F55B3B4B",
+    "resourceId": "RES-20260904-016",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-4316DFB23E31CFBC",
+    "resourceId": "RES-20260724-001",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-435AD3B4BDDA1A9B",
     "resourceId": "RES-20260901-004",
     "collectionId": "COL-SHADER-OPTIMIZATION",
@@ -210,7 +800,22 @@
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-448B74C5EF72461B",
+    "resourceId": "RES-20260904-028",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
       ],
       "titleAnchors": []
     },
@@ -247,6 +852,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-496F75E8A4825A6C",
+    "resourceId": "RES-20260924-002",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-4FE70EE901F62C50",
     "resourceId": "RES-DOC-5E758CD2CEDD",
     "collectionId": "COL-TEMPORAL-RENDERING",
@@ -279,8 +899,38 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-52D3C71897A608C4",
+    "resourceId": "RES-20260714-013",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-554B611B3D650819",
     "resourceId": "RES-20260730-002",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-556729A250AD8E72",
+    "resourceId": "RES-20260717-003",
     "collectionId": "COL-UNITY-ECS",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
@@ -302,7 +952,7 @@
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -311,6 +961,51 @@
   {
     "id": "CAN-ASSIGN-5AEACCE53A7ACC2A",
     "resourceId": "RES-20260724-019",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-5C846399521D5A03",
+    "resourceId": "RES-20260714-008",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-5DB0A5E78CC0AF0C",
+    "resourceId": "RES-20260714-002",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-5DDE0A0B2A76583C",
+    "resourceId": "RES-20260714-005",
     "collectionId": "COL-UNITY-ECS",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
@@ -341,15 +1036,46 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-5E66AF1940B39B42",
-    "resourceId": "RES-20260901-003",
+    "id": "CAN-ASSIGN-5EE60C8D76DC1D7E",
+    "resourceId": "RES-20260904-002",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization",
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-60AF326E3A46B1A3",
+    "resourceId": "RES-20260904-011",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-61BB27E6C1A5AA2B",
+    "resourceId": "RES-20260904-012",
     "collectionId": "COL-SHADER-OPTIMIZATION",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -364,7 +1090,7 @@
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -379,7 +1105,38 @@
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
+        "Shader",
         "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-63E83E3DFF7CBE12",
+    "resourceId": "RES-20260904-024",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-64B35C50778987B0",
+    "resourceId": "RES-20260904-013",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
       ],
       "titleAnchors": []
     },
@@ -401,17 +1158,120 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-6DC0282C8A296DAA",
-    "resourceId": "RES-20260724-001",
+    "id": "CAN-ASSIGN-688943DE373337CF",
+    "resourceId": "RES-20260730-002",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-68E50B5ABF9D2CBA",
+    "resourceId": "RES-20260904-020",
     "collectionId": "COL-UNITY-ECS",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
-      "metadataAnchors": [
-        "ECS"
-      ],
+      "metadataAnchors": [],
       "metadataSupport": [
-        "ECS"
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-69974DFAFD539E40",
+    "resourceId": "RES-20260904-003",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-6B3D007F256B5958",
+    "resourceId": "RES-20260714-001",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-6BC15D216DCB90F6",
+    "resourceId": "RES-20260714-011",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-6BFFC027A6228486",
+    "resourceId": "RES-20260901-002",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-6CA902FEEB3A117B",
+    "resourceId": "RES-20260714-002",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-6DD744CC0BE239B2",
+    "resourceId": "RES-20260730-005",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
       ],
       "titleAnchors": []
     },
@@ -429,6 +1289,67 @@
       "titleAnchors": [
         "コードレビュー"
       ]
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-6E793C65F30A875B",
+    "resourceId": "RES-20260904-003",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization",
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-6EE41F46C6388CC3",
+    "resourceId": "RES-20260904-012",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-72CE78AD0C12B276",
+    "resourceId": "RES-20260904-019",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-72F386E8F95E40A1",
+    "resourceId": "RES-20260904-011",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
     },
     "status": "pending-review"
   },
@@ -464,6 +1385,51 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-74E5E2970120050D",
+    "resourceId": "RES-20260901-003",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-75000E297B03DBEC",
+    "resourceId": "RES-20260904-001",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-75D37ED28A25587F",
+    "resourceId": "RES-20260715-002",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-7612ED80F956D815",
     "resourceId": "RES-20260714-009",
     "collectionId": "COL-DEVELOPMENT-TOOLS",
@@ -475,6 +1441,36 @@
       ],
       "metadataSupport": [
         "EditorTool"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-76EDFB15D03CF1C7",
+    "resourceId": "RES-20260904-010",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-7738559D60CF38F0",
+    "resourceId": "RES-20260904-008",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
       ],
       "titleAnchors": []
     },
@@ -545,17 +1541,125 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-832BBB762CDC231D",
-    "resourceId": "RES-20260730-004",
-    "collectionId": "COL-VOXEL-GEOMETRY",
+    "id": "CAN-ASSIGN-8158BA3FD5DDCBCB",
+    "resourceId": "RES-20260904-023",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
       "metadataAnchors": [],
-      "metadataSupport": [],
-      "titleAnchors": [
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-8264C27FFE969E19",
+    "resourceId": "RES-20260904-003",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-84811A6EBC813396",
+    "resourceId": "RES-20260715-001",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Transparency",
+        "Transparency"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-84DB216CAF8E85B6",
+    "resourceId": "RES-20260904-004",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-8592C4B65098CBB7",
+    "resourceId": "RES-20260904-006",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-8614203EAFC910B7",
+    "resourceId": "RES-20260724-018",
+    "collectionId": "COL-VOXEL-GEOMETRY",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [
         "Voxel"
-      ]
+      ],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-8648A8DE461E031C",
+    "resourceId": "RES-20260715-008",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-86F652C8648A6359",
+    "resourceId": "RES-20260717-006",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
     },
     "status": "pending-review"
   },
@@ -575,15 +1679,30 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-89C434AB1C931037",
-    "resourceId": "RES-20260724-018",
+    "id": "CAN-ASSIGN-896D092B6827499C",
+    "resourceId": "RES-20260908-001",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-8B75E0ADEA1345E7",
+    "resourceId": "RES-20260818-001",
     "collectionId": "COL-SHADER-OPTIMIZATION",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -608,17 +1727,45 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-8F2619B892BD2BF3",
-    "resourceId": "RES-20260716-004",
-    "collectionId": "COL-TEMPORAL-RENDERING",
+    "id": "CAN-ASSIGN-8D178DA083AF978B",
+    "resourceId": "RES-20260730-008",
+    "collectionId": "COL-OIT",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
-      "metadataAnchors": [
-        "TAA"
-      ],
+      "metadataAnchors": [],
       "metadataSupport": [
-        "TAA"
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-8E5419C398756BFF",
+    "resourceId": "RES-20260716-002",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-8F72866543856FD5",
+    "resourceId": "RES-20260715-005",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
       ],
       "titleAnchors": []
     },
@@ -627,6 +1774,36 @@
   {
     "id": "CAN-ASSIGN-90816BBEE4639508",
     "resourceId": "RES-20260726-001",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-910ABCFDE8F2E4A6",
+    "resourceId": "RES-20260714-009",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-91C9C0C09CD6A70A",
+    "resourceId": "RES-20260715-001",
     "collectionId": "COL-UNITY-ECS",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
@@ -655,6 +1832,66 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-92758E1320C2D207",
+    "resourceId": "RES-20260723-001",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-940F3CC23B390BE8",
+    "resourceId": "RES-20260714-017",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-96B57270EF67B5AE",
+    "resourceId": "RES-20260715-006",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-975B1D899DDB20CF",
+    "resourceId": "RES-20260818-001",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-97A9FEDBE76F0D67",
     "resourceId": "RES-20260808-003",
     "collectionId": "COL-MOBILE-RENDERING",
@@ -664,6 +1901,36 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-98A742E118C54AD3",
+    "resourceId": "RES-20260714-014",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-9A6FCDD044F481E0",
+    "resourceId": "RES-20260908-002",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
       ],
       "titleAnchors": []
     },
@@ -688,6 +1955,51 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-9B554FD0880D812B",
+    "resourceId": "RES-20260904-028",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-9B7B724A3E3000C6",
+    "resourceId": "RES-20260904-006",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-9DC991A03C213921",
+    "resourceId": "RES-20260730-012",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-9ED64612257DD315",
     "resourceId": "RES-20260812-017",
     "collectionId": "COL-GAME-DEVELOPMENT-AI",
@@ -703,6 +2015,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-A1C2FDBF696B4015",
+    "resourceId": "RES-20260714-015",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-A239C3BED29BE7F8",
     "resourceId": "RES-20260717-002",
     "collectionId": "COL-UNITY-ECS",
@@ -712,6 +2039,52 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-A25969BE544AE9C9",
+    "resourceId": "RES-20260714-011",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-A53B9FC82FB07939",
+    "resourceId": "RES-20260716-001",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-A5951B5555A163F7",
+    "resourceId": "RES-20260717-006",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Transparency",
+        "Transparency"
       ],
       "titleAnchors": []
     },
@@ -733,17 +2106,153 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-A9D307219DA39E44",
-    "resourceId": "RES-20260715-002",
-    "collectionId": "COL-GPU-DRIVEN",
+    "id": "CAN-ASSIGN-A75E5B855E397995",
+    "resourceId": "RES-20260717-004",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-A783BF908F723572",
+    "resourceId": "RES-20260904-002",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-A7ACD489AA192223",
+    "resourceId": "RES-20260818-001",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-A9D0A0E07DF0B325",
+    "resourceId": "RES-20260904-017",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-AB3010386FB599B0",
+    "resourceId": "RES-20260901-003",
+    "collectionId": "COL-VOXEL-GEOMETRY",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
       "metadataAnchors": [
-        "GPUCulling"
+        "Voxel"
       ],
       "metadataSupport": [
-        "GPUCulling"
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-AC0C9057C825C5D4",
+    "resourceId": "RES-20260717-002",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-AE4E2B89DA95C441",
+    "resourceId": "RES-20260904-012",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-AE5E4793A4266E06",
+    "resourceId": "RES-20260904-014",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Transparency",
+        "Transparency"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-AF7BECCEB777736B",
+    "resourceId": "RES-20260904-005",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-B1093BC87AA59469",
+    "resourceId": "RES-20260904-019",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -768,6 +2277,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-B3019725E56C9A18",
+    "resourceId": "RES-20260904-015",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-B37040D154C02FCD",
     "resourceId": "RES-20260901-001",
     "collectionId": "COL-SHADER-OPTIMIZATION",
@@ -777,6 +2301,142 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-B375813F5DE2AB5C",
+    "resourceId": "RES-20260907-001",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Transparency",
+        "Transparency"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-B450BFEABDBF4F4D",
+    "resourceId": "RES-20260730-004",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-B59B18D59F9838A0",
+    "resourceId": "RES-20260714-005",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-B74C1A5A6984BB93",
+    "resourceId": "RES-20260904-009",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-B7624E9E352211BC",
+    "resourceId": "RES-20260904-015",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-B9A4E3A272B0D882",
+    "resourceId": "RES-20260730-003",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-BA7602DA9E59AC3B",
+    "resourceId": "RES-20260714-016",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-BC23B8AC6FB9D0C0",
+    "resourceId": "RES-20260714-007",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-BC6D27E9823F6C4E",
+    "resourceId": "RES-20260714-015",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -815,6 +2475,129 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-BE2A4E50DBCA00C9",
+    "resourceId": "RES-20260904-004",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-BF39AB17942299A4",
+    "resourceId": "RES-20260715-004",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-C24F669BF874A7FB",
+    "resourceId": "RES-20260724-018",
+    "collectionId": "COL-GAME-DEVELOPMENT-AI",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [
+        "MachineLearning",
+        "Machine Learning"
+      ],
+      "metadataSupport": [
+        "MachineLearning"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-C3D26FE89237E9A7",
+    "resourceId": "RES-20260904-009",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-C51CAF3902C06CCD",
+    "resourceId": "RES-20260716-004",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-C70A431FF93082AD",
+    "resourceId": "RES-20260904-001",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-C75CBA7B8473F0B7",
+    "resourceId": "RES-20260717-004",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-C8BD45DA7E84ED68",
+    "resourceId": "RES-20260904-014",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-C9963C4A002A5283",
     "resourceId": "RES-20260812-052",
     "collectionId": "COL-GAME-DEVELOPMENT-AI",
@@ -830,6 +2613,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-C9BF9E27CCEABAE4",
+    "resourceId": "RES-20260716-005",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-CABD142AA47F9194",
     "resourceId": "RES-20260730-001",
     "collectionId": "COL-OIT",
@@ -839,6 +2637,21 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-CB1CC01C0571C8DC",
+    "resourceId": "RES-20260717-005",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
       ],
       "titleAnchors": []
     },
@@ -879,15 +2692,15 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-CEFD80BB9E7D1E8F",
-    "resourceId": "RES-20260901-002",
+    "id": "CAN-ASSIGN-CD79A198B909EEBC",
+    "resourceId": "RES-20260715-004",
     "collectionId": "COL-SHADER-OPTIMIZATION",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -941,6 +2754,66 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-D587CB60EA246F6C",
+    "resourceId": "RES-20260717-003",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-D7EAD392AE69C4C9",
+    "resourceId": "RES-20260715-002",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-D876B7658FC9BCFE",
+    "resourceId": "RES-20260724-017",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-D8A114C653402D3D",
+    "resourceId": "RES-20260724-017",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-DA73F52B97B946A8",
     "resourceId": "RES-DOC-FED96F58F884",
     "collectionId": "COL-CHARACTER-RENDERING",
@@ -968,6 +2841,21 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "RenderGraph"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-DD17FF53239AEF65",
+    "resourceId": "RES-20260714-002",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -1008,6 +2896,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-E14AB19CE31632AF",
+    "resourceId": "RES-20260724-017",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-E15A5394C8FBA693",
     "resourceId": "RES-DOC-5E758CD2CEDD",
     "collectionId": "COL-MOBILE-RENDERING",
@@ -1040,17 +2943,105 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-E5B5668A1A119DDB",
-    "resourceId": "RES-20260717-002",
-    "collectionId": "COL-RENDERING-ARCHITECTURE",
+    "id": "CAN-ASSIGN-E4B3AA4085EB779D",
+    "resourceId": "RES-20260714-017",
+    "collectionId": "COL-CHARACTER-RENDERING",
     "confidence": "Medium",
     "reason": "insufficient independent canonical topic corroboration",
     "evidence": {
-      "metadataAnchors": [
-        "RenderGraph"
-      ],
+      "metadataAnchors": [],
       "metadataSupport": [
-        "RenderGraph"
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-E54BBE84C293F5D7",
+    "resourceId": "RES-20260714-003",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-E755CF31C22376AB",
+    "resourceId": "RES-20260714-014",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-E89CD3B824A13704",
+    "resourceId": "RES-20260904-010",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-E99E9C1A6AEA5A84",
+    "resourceId": "RES-20260904-009",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-EA0BCDDA8230220A",
+    "resourceId": "RES-20260901-004",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-EC9520EF4C136679",
+    "resourceId": "RES-20260904-008",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
       ],
       "titleAnchors": []
     },
@@ -1072,6 +3063,158 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-F08EF055107ECCEB",
+    "resourceId": "RES-20260904-004",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization",
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-F2BCFC4F91FBE0C7",
+    "resourceId": "RES-20260904-021",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-F357E47F9AFE45C0",
+    "resourceId": "RES-20260714-015",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-F447F09DDBF999DC",
+    "resourceId": "RES-20260714-017",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-F63F5B8B437912D6",
+    "resourceId": "RES-20260904-018",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-F7A9B408580BBC04",
+    "resourceId": "RES-20260904-001",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-F85264E9BDA96627",
+    "resourceId": "RES-20260904-008",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization",
+        "Mobile"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-F8723C8985CB1204",
+    "resourceId": "RES-20260723-003",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-FB769619A0B50B97",
+    "resourceId": "RES-20260715-008",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-FCB3B0DDA54FD553",
+    "resourceId": "RES-20260730-009",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-FD8891CE3C5A324C",
     "resourceId": "RES-20260904-013",
     "collectionId": "COL-SHADER-OPTIMIZATION",
@@ -1080,7 +3223,68 @@
     "evidence": {
       "metadataAnchors": [],
       "metadataSupport": [
-        "Shader"
+        "Shader",
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-FE6E26F84888DA61",
+    "resourceId": "RES-20260715-007",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-FED45512A7CFD039",
+    "resourceId": "RES-20260904-022",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-FEDA7C24B021C55F",
+    "resourceId": "RES-20260904-015",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-FF10712F52461F92",
+    "resourceId": "RES-20260723-002",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
       ],
       "titleAnchors": []
     },

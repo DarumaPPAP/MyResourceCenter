@@ -3,7 +3,7 @@ from __future__ import annotations
 from urllib.parse import urlparse
 from resource_identity import drive_id
 
-ROW_FIELDS={'resourceId','kind','title','topics','tags','derivedSummary','collections','relations','sourcePointer'}
+ROW_FIELDS={'resourceId','kind','title','category','topics','tags','derivedSummary','collections','relations','sourcePointer'}
 POINTER_FIELDS={'website':{'canonicalUrl'},'document':{'documentId','driveId','canonicalUrl','sourceStatus'}}
 SUMMARY_FIELDS={'text','classification','basis'}
 
@@ -31,12 +31,13 @@ def build_compact(resources, identities, collections, relations):
         topics=list(resource.get('topics') or [])
         if not topics: topics=[x.strip() for x in str(resource.get('topic') or '').split('/') if x.strip()]
         output.append({'resourceId':rid,'kind':kind,'title':doc['displayTitle'] if doc else resource['title'],
+                       'category':resource.get('category') if kind=='website' else None,
                        'topics':topics,'tags':list(resource.get('tags') or []),'derivedSummary':safe_summary(resource),
                        'collections':sorted(c['id'] for c in collections if any(m['id']==rid for m in c['resources'])),
                        'relations':[dict(e) for e in relations if rid in (e['from'],e['to'])], 'sourcePointer':pointer})
     return {'schemaVersion':'1.0.0','classification':'retrieval-projection-not-factual-source',
             'retrievalContract':{'topResources':'3-5','graphHops':1,'finalGrounding':'Evidence or Canonical Original',
-                                 'rankingFields':['title','topics','tags','collections','derivedSummary','relations']},
+                                 'rankingFields':['title','category','topics','tags','collections','derivedSummary','relations']},
             'count':len(output),'resources':output}
 
 def validate_compact(index,resources,identities,collections,relations):
@@ -49,6 +50,8 @@ def validate_compact(index,resources,identities,collections,relations):
         rid=row.get('resourceId');kind=row.get('kind')
         if set(row)!=ROW_FIELDS: errors.append(f'{rid}: unexpected/missing compact fields')
         if kind not in POINTER_FIELDS: errors.append(f'{rid}: invalid kind');continue
+        if kind=='website' and (not isinstance(row.get('category'),str) or row.get('category') not in {'Tech','Idea'}): errors.append(f'{rid}: Website compact category must be Tech or Idea')
+        if kind=='document' and row.get('category') is not None: errors.append(f'{rid}: Document compact category must be null')
         pointer=row.get('sourcePointer',{})
         if set(pointer)!=POINTER_FIELDS[kind]: errors.append(f'{rid}: unexpected/missing source pointer fields')
         parsed=urlparse(str(pointer.get('canonicalUrl','')))

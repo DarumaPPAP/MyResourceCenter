@@ -2,8 +2,8 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-42A591C5D19C83CB`
-- Source revision: `sha256:c28c6b9c6d8494c3cf281838420ed2085516a81301efdbae57de544ffeaf645b`
+- Snapshot: `ref-34B9E0A9B81966D5`
+- Source revision: `sha256:488cee064dbc533a39429fe4f037dd27397641229929bcf54731cf1749586925`
 - Resources: 219 (71 default / 132 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
@@ -19,100 +19,100 @@
 
 ### RES-20260714-001: Unity6の新機能 STPについての話 / CA.unity #9
 
-Catalog entry: Unity6の新機能 STPについての話 / CA.unity #9。Topics: STP / RenderGraph / URP / UI描画。Tags: STP, RenderGraph, URP, UI, Depth, MotionVector — [https://developers.cyberagent.co.jp/blog/archives/54536/](https://developers.cyberagent.co.jp/blog/archives/54536/)
+Catalog entry: Unity6の新機能 STPについての話 / CA.unity #9。Topics: STP / RenderGraph / URP / UI描画。Tags: Unity, URP, STP, Upscaling, RenderGraph — [https://developers.cyberagent.co.jp/blog/archives/54536/](https://developers.cyberagent.co.jp/blog/archives/54536/)
 - Topics: STP / RenderGraph / URP / UI描画
-- Tags: STP, RenderGraph, URP, UI, Depth, MotionVector, CameraStack
+- Tags: Unity, URP, STP, Upscaling, RenderGraph
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260714-016: ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！
 
-Catalog entry: ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！。Topics: カリング / 描画最適化。Tags: 最適化, カリング, FrustumCulling, 描画 — [https://gamemakers.jp/article/2024_10_04_77250/](https://gamemakers.jp/article/2024_10_04_77250/)
+Catalog entry: ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！。Topics: カリング / 描画最適化。Tags: Rendering, Culling, Optimization — [https://gamemakers.jp/article/2024_10_04_77250/](https://gamemakers.jp/article/2024_10_04_77250/)
 - Topics: カリング / 描画最適化
-- Tags: 最適化, カリング, FrustumCulling, 描画
+- Tags: Rendering, Culling, Optimization
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260714-017: ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか
 
-Catalog entry: ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか。Topics: 最適化基礎 / カリング / LOD / ライトベイク。Tags: 最適化, LOD, カリング, ライトベイク, フレーム予算 — [https://gamemakers.jp/article/2024_08_09_75452/](https://gamemakers.jp/article/2024_08_09_75452/)
+Catalog entry: ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか。Topics: 最適化基礎 / カリング / LOD / ライトベイク。Tags: Rendering, Optimization, Culling, LOD, Lighting — [https://gamemakers.jp/article/2024_08_09_75452/](https://gamemakers.jp/article/2024_08_09_75452/)
 - Topics: 最適化基礎 / カリング / LOD / ライトベイク
-- Tags: 最適化, LOD, カリング, ライトベイク, フレーム予算
+- Tags: Rendering, Optimization, Culling, LOD, Lighting
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260715-001: シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」
 
-Catalog entry: シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」。Topics: RenderGraph / 縮小バッファ / 半透明 / Overdraw。Tags: RenderGraph, URP, 透明, Overdraw, Downscale, Switch — [https://blog.sge-coretech.com/entry/2025/04/24/163531](https://blog.sge-coretech.com/entry/2025/04/24/163531)
+Catalog entry: シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」。Topics: RenderGraph / 縮小バッファ / 半透明 / Overdraw。Tags: Unity, URP, RenderGraph, Transparency, Optimization — [https://blog.sge-coretech.com/entry/2025/04/24/163531](https://blog.sge-coretech.com/entry/2025/04/24/163531)
 - Topics: RenderGraph / 縮小バッファ / 半透明 / Overdraw
-- Tags: RenderGraph, URP, 透明, Overdraw, Downscale, Switch, Blend
+- Tags: Unity, URP, RenderGraph, Transparency, Optimization
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260715-004: 描画高速化のテクニック（2015年度 情報可視化論）
 
-Catalog entry: 描画高速化のテクニック（2015年度 情報可視化論）。Topics: 描画高速化 / 頂点データ / Triangle Strip / Interleave。Tags: Mesh, Vertex Buffer, Interleave, Triangle Strip, Draw Call — [https://www.research.kobe-u.ac.jp/csi-viz/members/kageyama/lectures/H27_FY2015_former/visualization/150609_note07.pdf](https://www.research.kobe-u.ac.jp/csi-viz/members/kageyama/lectures/H27_FY2015_former/visualization/150609_note07.pdf)
+Catalog entry: 描画高速化のテクニック（2015年度 情報可視化論）。Topics: 描画高速化 / 頂点データ / Triangle Strip / Interleave。Tags: Rendering, Mesh, Optimization — [https://www.research.kobe-u.ac.jp/csi-viz/members/kageyama/lectures/H27_FY2015_former/visualization/150609_note07.pdf](https://www.research.kobe-u.ac.jp/csi-viz/members/kageyama/lectures/H27_FY2015_former/visualization/150609_note07.pdf)
 - Topics: 描画高速化 / 頂点データ / Triangle Strip / Interleave
-- Tags: Mesh, Vertex Buffer, Interleave, Triangle Strip, Draw Call
+- Tags: Rendering, Mesh, Optimization
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260715-005: なぜなにリアルタイムレンダリング
 
-Catalog entry: なぜなにリアルタイムレンダリング。Topics: Forward / Deferred / Rendering Pipeline基礎。Tags: Forward, Deferred, DrawCall, RenderPass, Rendering Pipeline — [https://www.docswell.com/s/2191436787/ZENEP7-2023-05-25-230031](https://www.docswell.com/s/2191436787/ZENEP7-2023-05-25-230031)
+Catalog entry: なぜなにリアルタイムレンダリング。Topics: Forward / Deferred / Rendering Pipeline基礎。Tags: Rendering, Lighting, Transparency — [https://www.docswell.com/s/2191436787/ZENEP7-2023-05-25-230031](https://www.docswell.com/s/2191436787/ZENEP7-2023-05-25-230031)
 - Topics: Forward / Deferred / Rendering Pipeline基礎
-- Tags: Forward, Deferred, DrawCall, RenderPass, Rendering Pipeline
+- Tags: Rendering, Lighting, Transparency
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-001: Temporal Antialiasing Starter Pack
 
-Catalog entry: Temporal Antialiasing Starter Pack。Topics: TAA / Motion Vector / Reprojection / Variance Clipping / Jitter。Tags: TAA, MotionVector, VarianceClipping, CatmullRom, Halton, Jitter — [https://alextardif.com/TAA.html](https://alextardif.com/TAA.html)
+Catalog entry: Temporal Antialiasing Starter Pack。Topics: TAA / Motion Vector / Reprojection / Variance Clipping / Jitter。Tags: Rendering, Shader, Anti-Aliasing, TAA — [https://alextardif.com/TAA.html](https://alextardif.com/TAA.html)
 - Topics: TAA / Motion Vector / Reprojection / Variance Clipping / Jitter
-- Tags: TAA, MotionVector, VarianceClipping, CatmullRom, Halton, Jitter, Ghosting
+- Tags: Rendering, Shader, Anti-Aliasing, TAA
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-002: Rock-Solid Shading: Image Stability Without Sacrificing Detail
 
-Catalog entry: Rock-Solid Shading: Image Stability Without Sacrificing Detail。Topics: Specular Aliasing / Shading Stability / Normal Filtering。Tags: RockSolidShading, SpecularAA, NormalFiltering, Shimmering, Ubisoft — [https://advances.realtimerendering.com/s2012/Ubisoft/Rock-Solid%20Shading.pdf](https://advances.realtimerendering.com/s2012/Ubisoft/Rock-Solid%20Shading.pdf)
+Catalog entry: Rock-Solid Shading: Image Stability Without Sacrificing Detail。Topics: Specular Aliasing / Shading Stability / Normal Filtering。Tags: Rendering, Shader, Anti-Aliasing, Texture, Lighting — [https://advances.realtimerendering.com/s2012/Ubisoft/Rock-Solid%20Shading.pdf](https://advances.realtimerendering.com/s2012/Ubisoft/Rock-Solid%20Shading.pdf)
 - Topics: Specular Aliasing / Shading Stability / Normal Filtering
-- Tags: RockSolidShading, SpecularAA, NormalFiltering, Shimmering, Ubisoft
+- Tags: Rendering, Shader, Anti-Aliasing, Texture, Lighting
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-003: Improved Geometric Specular Antialiasing
 
-Catalog entry: Improved Geometric Specular Antialiasing。Topics: Geometric Specular AA / GGX / Roughness Filtering。Tags: SpecularAA, GGX, Roughness, NormalVariance, SquareEnix, Shimmering — [https://www.jp.square-enix.com/tech/library/pdf/ImprovedGeometricSpecularAA.pdf](https://www.jp.square-enix.com/tech/library/pdf/ImprovedGeometricSpecularAA.pdf)
+Catalog entry: Improved Geometric Specular Antialiasing。Topics: Geometric Specular AA / GGX / Roughness Filtering。Tags: Rendering, Shader, Anti-Aliasing — [https://www.jp.square-enix.com/tech/library/pdf/ImprovedGeometricSpecularAA.pdf](https://www.jp.square-enix.com/tech/library/pdf/ImprovedGeometricSpecularAA.pdf)
 - Topics: Geometric Specular AA / GGX / Roughness Filtering
-- Tags: SpecularAA, GGX, Roughness, NormalVariance, SquareEnix, Shimmering
+- Tags: Rendering, Shader, Anti-Aliasing
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-004: The Order: 1886 – Pushing the Boundaries of Real-Time Graphics
 
-Catalog entry: The Order: 1886 – Pushing the Boundaries of Real-Time Graphics。Topics: High Quality Filtering / Reconstruction / Temporal Stability。Tags: TheOrder1886, Filtering, Reconstruction, TAA, CatmullRom, Mitchell — [https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf](https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf)
+Catalog entry: The Order: 1886 – Pushing the Boundaries of Real-Time Graphics。Topics: High Quality Filtering / Reconstruction / Temporal Stability。Tags: Rendering, Anti-Aliasing, PostProcessing, Lighting — [https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf](https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf)
 - Topics: High Quality Filtering / Reconstruction / Temporal Stability
-- Tags: TheOrder1886, Filtering, Reconstruction, TAA, CatmullRom, Mitchell
+- Tags: Rendering, Anti-Aliasing, PostProcessing, Lighting
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-005: Temporal AA and the Quest for the Holy Trail
 
-Catalog entry: Temporal AA and the Quest for the Holy Trail。Topics: TAA / Reprojection / Ghosting / Disocclusion / Visualization。Tags: TAA, Ghosting, Disocclusion, Reprojection, HistoryReject, Debug — [https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/)
+Catalog entry: Temporal AA and the Quest for the Holy Trail。Topics: TAA / Reprojection / Ghosting / Disocclusion / Visualization。Tags: Rendering, Shader, Anti-Aliasing, TAA — [https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/)
 - Topics: TAA / Reprojection / Ghosting / Disocclusion / Visualization
-- Tags: TAA, Ghosting, Disocclusion, Reprojection, HistoryReject, Debug
+- Tags: Rendering, Shader, Anti-Aliasing, TAA
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-006: AMD FidelityFX Contrast Adaptive Sharpening (CAS)
 
-Catalog entry: AMD FidelityFX Contrast Adaptive Sharpening (CAS)。Topics: CAS / Sharpening / Upsampling / Post Process。Tags: CAS, FidelityFX, Sharpening, TAA, STP, Compute — [https://gpuopen.com/fidelityfx-cas/](https://gpuopen.com/fidelityfx-cas/)
+Catalog entry: AMD FidelityFX Contrast Adaptive Sharpening (CAS)。Topics: CAS / Sharpening / Upsampling / Post Process。Tags: AMD, PostProcessing, Upscaling, TAA — [https://gpuopen.com/fidelityfx-cas/](https://gpuopen.com/fidelityfx-cas/)
 - Topics: CAS / Sharpening / Upsampling / Post Process
-- Tags: CAS, FidelityFX, Sharpening, TAA, STP, Compute, AMD
+- Tags: AMD, PostProcessing, Upscaling, TAA
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-007: FidelityFX-CAS GitHub Repository
 
-Catalog entry: FidelityFX-CAS GitHub Repository。Topics: CAS / HLSL / Compute Shader / Integration。Tags: CAS, GitHub, HLSL, Compute, FidelityFX, Sharpen — [https://github.com/GPUOpen-Effects/FidelityFX-CAS](https://github.com/GPUOpen-Effects/FidelityFX-CAS)
+Catalog entry: FidelityFX-CAS GitHub Repository。Topics: CAS / HLSL / Compute Shader / Integration。Tags: AMD, GitHub, ComputeShader, PostProcessing, Upscaling — [https://github.com/GPUOpen-Effects/FidelityFX-CAS](https://github.com/GPUOpen-Effects/FidelityFX-CAS)
 - Topics: CAS / HLSL / Compute Shader / Integration
-- Tags: CAS, GitHub, HLSL, Compute, FidelityFX, Sharpen
+- Tags: AMD, GitHub, ComputeShader, PostProcessing, Upscaling
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-008: FidelityFX Super Resolution 2 (FSR2) GitHub Repository
 
-Catalog entry: FidelityFX Super Resolution 2 (FSR2) GitHub Repository。Topics: FSR2 / Temporal Upscaling / Reactive Mask / Motion Vector / RCAS。Tags: FSR2, TemporalUpscaling, ReactiveMask, MotionVector, RCAS, Disocclusion — [https://github.com/GPUOpen-Effects/FidelityFX-FSR2](https://github.com/GPUOpen-Effects/FidelityFX-FSR2)
+Catalog entry: FidelityFX Super Resolution 2 (FSR2) GitHub Repository。Topics: FSR2 / Temporal Upscaling / Reactive Mask / Motion Vector / RCAS。Tags: AMD, GitHub, Upscaling, Anti-Aliasing, ComputeShader — [https://github.com/GPUOpen-Effects/FidelityFX-FSR2](https://github.com/GPUOpen-Effects/FidelityFX-FSR2)
 - Topics: FSR2 / Temporal Upscaling / Reactive Mask / Motion Vector / RCAS
-- Tags: FSR2, TemporalUpscaling, ReactiveMask, MotionVector, RCAS, Disocclusion, AMD
+- Tags: AMD, GitHub, Upscaling, Anti-Aliasing, ComputeShader
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260716-009: Frostbite PB and unified volumetrics
@@ -124,23 +124,23 @@ Catalog entry: Frostbite PB and unified volumetrics。Topics: Volumetric Renderi
 
 ### RES-20260717-001: FFT（高速フーリエ変換）を完全に理解する話
 
-Catalog entry: FFT（高速フーリエ変換）を完全に理解する話。Topics: FFT / DFT / 複素数 / 分割統治 / 多項式乗算。Tags: FFT, DFT, IFFT, Complex, CooleyTukey, Polynomial — [https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79](https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79)
+Catalog entry: FFT（高速フーリエ変換）を完全に理解する話。Topics: FFT / DFT / 複素数 / 分割統治 / 多項式乗算。Tags: Optimization, Performance — [https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79](https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79)
 - Topics: FFT / DFT / 複素数 / 分割統治 / 多項式乗算
-- Tags: FFT, DFT, IFFT, Complex, CooleyTukey, Polynomial, Ocean, Convolution
+- Tags: Optimization, Performance
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260717-004: Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】
 
-Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】。Topics: Unity 6 / URP 17 / RenderGraph / Multipass / Stencil。Tags: Unity6, URP17, RenderGraph, RenderFeature, Multipass, Stencil — [https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol1/](https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol1/)
+Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】。Topics: Unity 6 / URP 17 / RenderGraph / Multipass / Stencil。Tags: Unity, URP, RenderGraph, Rendering, Shader — [https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol1/](https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol1/)
 - Topics: Unity 6 / URP 17 / RenderGraph / Multipass / Stencil
-- Tags: Unity6, URP17, RenderGraph, RenderFeature, Multipass, Stencil, ShaderTagId, RendererList
+- Tags: Unity, URP, RenderGraph, Rendering, Shader
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260717-005: Unity、URP、RenderFeature を用いたマルチパスレンダリング【解説編】
 
-Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【解説編】。Topics: RenderGraph / RendererList / ShaderTagId / RenderStateBlock。Tags: RenderGraph, RendererList, ShaderTagId, RenderStateBlock, PassData, URP17 — [https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol2/](https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol2/)
+Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【解説編】。Topics: RenderGraph / RendererList / ShaderTagId / RenderStateBlock。Tags: Unity, URP, RenderGraph, Rendering, Shader — [https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol2/](https://engineering.cocone.io/2025/10/16/unity-urp-multipass-simple-implementation-vol2/)
 - Topics: RenderGraph / RendererList / ShaderTagId / RenderStateBlock
-- Tags: RenderGraph, RendererList, ShaderTagId, RenderStateBlock, PassData, URP17
+- Tags: Unity, URP, RenderGraph, Rendering, Shader
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260722-001: Unity Surface Cache GI - Getting Started
@@ -152,30 +152,30 @@ Catalog entry: Unity Surface Cache GI - Getting Started。Topics: Dynamic GI, Su
 
 ### RES-20260723-001: 【Unity】正式リリースされたばかりのECS Graphicsを触ってみた – DOTS Instancingとは？
 
-Catalog entry: 【Unity】正式リリースされたばかりのECS Graphicsを触ってみた – DOTS Instancingとは？。Topics: ECS Graphics / DOTS Instancing。Tags: ECSGraphics, DOTSInstancing, RenderMeshArray, MaterialMeshInfo, SRPBatcher — [https://logicalbeat.co.jp/blog/15417/](https://logicalbeat.co.jp/blog/15417/)
+Catalog entry: 【Unity】正式リリースされたばかりのECS Graphicsを触ってみた – DOTS Instancingとは？。Topics: ECS Graphics / DOTS Instancing。Tags: Unity, ECS, URP, Rendering, Optimization — [https://logicalbeat.co.jp/blog/15417/](https://logicalbeat.co.jp/blog/15417/)
 - Topics: ECS Graphics / DOTS Instancing
-- Tags: ECSGraphics, DOTSInstancing, RenderMeshArray, MaterialMeshInfo, SRPBatcher
+- Tags: Unity, ECS, URP, Rendering, Optimization
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260723-002: Unity: ECSの性能を引き出すデータ設計の勘所
 
-Catalog entry: Unity: ECSの性能を引き出すデータ設計の勘所。Topics: ECS Data-Oriented Design。Tags: ECS, Archetype, Chunk, Cache, IJobEntity, IEnableableComponent — [https://zenn.dev/ruccho/articles/unity-ecs-data-optimization](https://zenn.dev/ruccho/articles/unity-ecs-data-optimization)
+Catalog entry: Unity: ECSの性能を引き出すデータ設計の勘所。Topics: ECS Data-Oriented Design。Tags: Unity, ECS, Memory, Optimization, Performance — [https://zenn.dev/ruccho/articles/unity-ecs-data-optimization](https://zenn.dev/ruccho/articles/unity-ecs-data-optimization)
 - Topics: ECS Data-Oriented Design
-- Tags: ECS, Archetype, Chunk, Cache, IJobEntity, IEnableableComponent
+- Tags: Unity, ECS, Memory, Optimization, Performance
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260723-003: 【Unity】10万オブジェクトを回転させたらどこがボトルネックになるのか（後編：ISystemで一桁msへ）
 
-Catalog entry: 【Unity】10万オブジェクトを回転させたらどこがボトルネックになるのか（後編：ISystemで一桁msへ）。Topics: Pure DOTS / Entities Graphics。Tags: PureDOTS, EntitiesGraphics, ISystem, IJobEntity, BatchRendererGroup, Culling — [https://zenn.dev/wuyukwi/articles/8577fbf1074840](https://zenn.dev/wuyukwi/articles/8577fbf1074840)
+Catalog entry: 【Unity】10万オブジェクトを回転させたらどこがボトルネックになるのか（後編：ISystemで一桁msへ）。Topics: Pure DOTS / Entities Graphics。Tags: Unity, ECS, Rendering, Optimization, Culling — [https://zenn.dev/wuyukwi/articles/8577fbf1074840](https://zenn.dev/wuyukwi/articles/8577fbf1074840)
 - Topics: Pure DOTS / Entities Graphics
-- Tags: PureDOTS, EntitiesGraphics, ISystem, IJobEntity, BatchRendererGroup, Culling
+- Tags: Unity, ECS, Rendering, Optimization, Culling
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-001: 『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて
 
-Catalog entry: 『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて。Topics: Custom Unity Engine / ECS / Rendering Optimization。Tags: Endfield, Unity改造, ECS, Rendering, DynamicShadow, Factory — [https://automaton-media.com/articles/newsjp/endfield-20251112-365651/](https://automaton-media.com/articles/newsjp/endfield-20251112-365651/)
+Catalog entry: 『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて。Topics: Custom Unity Engine / ECS / Rendering Optimization。Tags: Unity, ECS, Rendering, Optimization, Lighting — [https://automaton-media.com/articles/newsjp/endfield-20251112-365651/](https://automaton-media.com/articles/newsjp/endfield-20251112-365651/)
 - Topics: Custom Unity Engine / ECS / Rendering Optimization
-- Tags: Endfield, Unity改造, ECS, Rendering, DynamicShadow, Factory, HighPolygon
+- Tags: Unity, ECS, Rendering, Optimization, Lighting
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-003: Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～
@@ -243,93 +243,93 @@ Catalog entry: 学生・若手必見！テクニカルアーティスト大全�
 
 ### RES-20260724-019: 【Unity】より良い表現のためのライティング戦略
 
-Catalog entry: 【Unity】より良い表現のためのライティング戦略。Topics: Unity Lighting / GI / Probe / Color Space。Tags: Unity, Lighting, GI, Lightmap, LightProbe, ReflectionProbe — [https://www.slideshare.net/slideshow/unity-196887851/196887851](https://www.slideshare.net/slideshow/unity-196887851/196887851)
+Catalog entry: 【Unity】より良い表現のためのライティング戦略。Topics: Unity Lighting / GI / Probe / Color Space。Tags: Unity, Lighting, HDRP — [https://www.slideshare.net/slideshow/unity-196887851/196887851](https://www.slideshare.net/slideshow/unity-196887851/196887851)
 - Topics: Unity Lighting / GI / Probe / Color Space
-- Tags: Unity, Lighting, GI, Lightmap, LightProbe, ReflectionProbe, ColorSpace, LWRP, HDRP
+- Tags: Unity, Lighting, HDRP
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-002: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)
 
-Catalog entry: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)。Topics: Voxel Meshing / Naive Surface Nets / Unity。Tags: NaiveSurfaceNets, Unity, C#, NativeArray, MarchingCubes, VoxelMesh — [https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa](https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa)
+Catalog entry: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)。Topics: Voxel Meshing / Naive Surface Nets / Unity。Tags: Unity, C#, Voxel, Mesh — [https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa](https://qiita.com/GossiperLoturot/items/671ae90dfa0dc8ebacfa)
 - Topics: Voxel Meshing / Naive Surface Nets / Unity
-- Tags: NaiveSurfaceNets, Unity, C#, NativeArray, MarchingCubes, VoxelMesh
+- Tags: Unity, C#, Voxel, Mesh
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-003: Implementing Surface Nets in Godot
 
-Catalog entry: Implementing Surface Nets in Godot。Topics: Voxel Meshing / Surface Nets / Godot。Tags: SurfaceNets, Godot, GDScript, SignedField, QuadMesh, DestructibleTerrain — [https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff](https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff)
+Catalog entry: Implementing Surface Nets in Godot。Topics: Voxel Meshing / Surface Nets / Godot。Tags: Godot, Voxel, Mesh — [https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff](https://medium.com/@ryandremer/implementing-surface-nets-in-godot-f48ecd5f29ff)
 - Topics: Voxel Meshing / Surface Nets / Godot
-- Tags: SurfaceNets, Godot, GDScript, SignedField, QuadMesh, DestructibleTerrain
+- Tags: Godot, Voxel, Mesh
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-004: Voxels and Seamless LOD Transitions
 
-Catalog entry: Voxels and Seamless LOD Transitions。Topics: Voxel LOD / Seamless Chunk Transitions。Tags: VoxelLOD, SeamlessLOD, Octree, Geomorphing, Chunk, ComputeShader — [https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/](https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/)
+Catalog entry: Voxels and Seamless LOD Transitions。Topics: Voxel LOD / Seamless Chunk Transitions。Tags: Voxel, Mesh, LOD, ComputeShader, Culling — [https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/](https://dexyfex.com/2016/07/14/voxels-and-seamless-lod-transitions/)
 - Topics: Voxel LOD / Seamless Chunk Transitions
-- Tags: VoxelLOD, SeamlessLOD, Octree, Geomorphing, Chunk, ComputeShader
+- Tags: Voxel, Mesh, LOD, ComputeShader, Culling
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-005: Smooth Voxel Terrain (Part 2)
 
-Catalog entry: Smooth Voxel Terrain (Part 2)。Topics: Isosurface Extraction / Surface Nets / Dual Methods。Tags: SurfaceNets, NaiveSurfaceNets, MarchingCubes, DualContouring, Isosurface, NonManifold — [https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/](https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/)
+Catalog entry: Smooth Voxel Terrain (Part 2)。Topics: Isosurface Extraction / Surface Nets / Dual Methods。Tags: Voxel, Mesh — [https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/](https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/)
 - Topics: Isosurface Extraction / Surface Nets / Dual Methods
-- Tags: SurfaceNets, NaiveSurfaceNets, MarchingCubes, DualContouring, Isosurface, NonManifold
+- Tags: Voxel, Mesh
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-006: Dual Contouring Tutorial
 
-Catalog entry: Dual Contouring Tutorial。Topics: Isosurface Extraction / Dual Contouring。Tags: DualContouring, HermiteData, QEF, SharpFeatures, Octree, NonManifold — [https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/](https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/)
+Catalog entry: Dual Contouring Tutorial。Topics: Isosurface Extraction / Dual Contouring。Tags: Voxel, Mesh — [https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/](https://www.boristhebrave.com/2018/04/15/dual-contouring-tutorial/)
 - Topics: Isosurface Extraction / Dual Contouring
-- Tags: DualContouring, HermiteData, QEF, SharpFeatures, Octree, NonManifold
+- Tags: Voxel, Mesh
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-008: Understanding Surface Nets
 
-Catalog entry: Understanding Surface Nets。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Unity, C#, VoxelTerrain, MeshSmoothing, Shrinkage — [https://cerbion.net/blog/understanding-surface-nets/](https://cerbion.net/blog/understanding-surface-nets/)
+Catalog entry: Understanding Surface Nets。Topics: Voxel Meshing / Surface Nets / Unity。Tags: Unity, C#, Voxel, Mesh — [https://cerbion.net/blog/understanding-surface-nets/](https://cerbion.net/blog/understanding-surface-nets/)
 - Topics: Voxel Meshing / Surface Nets / Unity
-- Tags: SurfaceNets, Unity, C#, VoxelTerrain, MeshSmoothing, Shrinkage
+- Tags: Unity, C#, Voxel, Mesh
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-009: チャンク化による高速ダウンロードを可能にするツールと最適化の考察
 
-Catalog entry: チャンク化による高速ダウンロードを可能にするツールと最適化の考察。Topics: Asset Chunking / On-Demand Download / Dependency Audit。Tags: ChunkedDownload, AssetManager, PrimaryAssetLabel, AssetAudit, OnDemandDownload, BattleBreakers — [https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja](https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja)
+Catalog entry: チャンク化による高速ダウンロードを可能にするツールと最適化の考察。Topics: Asset Chunking / On-Demand Download / Dependency Audit。Tags: UnrealEngine, AssetManagement, Load, Build, Optimization — [https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja](https://www.unrealengine.com/tech-blog/optimizing-battle-breakers-for-chunked-downloading?lang=ja)
 - Topics: Asset Chunking / On-Demand Download / Dependency Audit
-- Tags: ChunkedDownload, AssetManager, PrimaryAssetLabel, AssetAudit, OnDemandDownload, BattleBreakers
+- Tags: UnrealEngine, AssetManagement, Load, Build, Optimization
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-010: Git 研修【MIXI 26新卒技術研修】
 
-Catalog entry: Git 研修【MIXI 26新卒技術研修】。Topics: Git / Version Control / Internal Model / Team Workflow。Tags: Git, VersionControl, GitInternals, Branching, Reset, TeamWorkflow — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git)
+Catalog entry: Git 研修【MIXI 26新卒技術研修】。Topics: Git / Version Control / Internal Model / Team Workflow。Tags: Git — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_git)
 - Topics: Git / Version Control / Internal Model / Team Workflow
-- Tags: Git, VersionControl, GitInternals, Branching, Reset, TeamWorkflow, CI/CD
+- Tags: Git
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-011: セキュリティ研修【MIXI 26新卒技術研修】
 
-Catalog entry: セキュリティ研修【MIXI 26新卒技術研修】。Topics: Information Security / OWASP / Access Control / AI Security。Tags: InformationSecurity, CIA, OWASP, AccessControl, ZeroTrust, SecureDevelopment — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security)
+Catalog entry: セキュリティ研修【MIXI 26新卒技術研修】。Topics: Information Security / OWASP / Access Control / AI Security — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_security)
 - Topics: Information Security / OWASP / Access Control / AI Security
-- Tags: InformationSecurity, CIA, OWASP, AccessControl, ZeroTrust, SecureDevelopment, AIDataLeak, Secrets
+- Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-012: AI研修 Day 1【MIXI 26新卒技術研修】
 
-Catalog entry: AI研修 Day 1【MIXI 26新卒技術研修】。Topics: ML Fundamentals / Model Lifecycle / MLOps。Tags: MachineLearning, Inference, Training, Evaluation, MLOps, ModelOptimization — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1)
+Catalog entry: AI研修 Day 1【MIXI 26新卒技術研修】。Topics: ML Fundamentals / Model Lifecycle / MLOps。Tags: AI, MachineLearning, Optimization — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day1)
 - Topics: ML Fundamentals / Model Lifecycle / MLOps
-- Tags: MachineLearning, Inference, Training, Evaluation, MLOps, ModelOptimization, Deployment, Monitoring
+- Tags: AI, MachineLearning, Optimization
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-013: AI研修 Day 2【MIXI 26新卒技術研修】
 
-Catalog entry: AI研修 Day 2【MIXI 26新卒技術研修】。Topics: LLM / RAG / Tool Use / AI Agent / Evaluation。Tags: LLM, Transformer, Attention, Tokenization, RAG, FunctionCalling — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2)
+Catalog entry: AI研修 Day 2【MIXI 26新卒技術研修】。Topics: LLM / RAG / Tool Use / AI Agent / Evaluation。Tags: AI, LLM, RAG, AIAgent — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_ai_day2)
 - Topics: LLM / RAG / Tool Use / AI Agent / Evaluation
-- Tags: LLM, Transformer, Attention, Tokenization, RAG, FunctionCalling, StructuredOutput, AIAgent, ReAct, HumanInTheLoop, LLMEvaluation
+- Tags: AI, LLM, RAG, AIAgent
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260730-014: データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】
 
-Catalog entry: データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】。Topics: Problem Framing / Hypothesis Building / Decision Making。Tags: ProblemFraming, HypothesisBuilding, MECE, KPITree, DataAnalysis, DecisionMaking — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building)
+Catalog entry: データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】。Topics: Problem Framing / Hypothesis Building / Decision Making — [https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building](https://speakerdeck.com/mixi_engineers/2026_new_grad_training_problem-framing-hypothesis-building)
 - Topics: Problem Framing / Hypothesis Building / Decision Making
-- Tags: ProblemFraming, HypothesisBuilding, MECE, KPITree, DataAnalysis, DecisionMaking, GenerativeAI, Validation
+- Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260808-001: コードレビュー支援ツール開発から学ぶ
@@ -406,112 +406,112 @@ Catalog entry: 120fps達成の道。Topics: 120 FPS production optimization。Ta
 
 Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。 — [https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f](https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f)
 - Topics: Unity AudioClip Import / PCM / ADPCM / Vorbis / Load Type / Audio Optimization
-- Tags: —
+- Tags: Unity, Audio, Load, Memory, Optimization
 - Confidence / freshness: Medium / Current
 
 ### RES-20260901-001: 流体シミュレーションを実装してみたい その１（レンダリング編）
 
 ボリューメトリック流体の描画について、レイマーチング、ジッタリング、TAA、遮蔽ボリュームによるセルフシャドウ、散乱、Cubicフィルタリングを組み合わせて品質と負荷を両立する実装を解説する。 — [https://tech.spark-creative.co.jp/entry/2026/01/05/091531](https://tech.spark-creative.co.jp/entry/2026/01/05/091531)
 - Topics: Volumetric Fluid Rendering / Ray Marching / Jittering / TAA / Self Shadow / Scattering / Cubic Filtering
-- Tags: Shader, TAA
+- Tags: Rendering, Shader, TAA, Lighting, Texture
 - Confidence / freshness: High / Current
 
 ### RES-20260901-002: 流体シミュレーションを実装してみたい その２（シミュレーション編）
 
 Stable Fluidsを基礎にしたグリッド流体へ、MacCormack法と渦度閉じ込めを導入し、数値散逸によるボケや渦の減衰を抑えてゲーム向けの動的な煙へ近づける実装を解説する。 — [https://tech.spark-creative.co.jp/entry/2026/01/05/133320](https://tech.spark-creative.co.jp/entry/2026/01/05/133320)
 - Topics: Grid Fluid Simulation / Stable Fluids / MacCormack Advection / Vorticity Confinement / Compute Shader
-- Tags: Shader
+- Tags: Physics, ComputeShader, Voxel
 - Confidence / freshness: High / Current
 
 ### RES-20260901-003: 流体シミュレーションを実装してみたい その３（燃焼モデル編）
 
 密度・燃料・温度・酸素を連成させるリアルタイム向け燃焼モデルを、Reaction StepとCompute Shaderで実装し、温度ベースの黒体放射で爆発の発光色まで表現する。 — [https://tech.spark-creative.co.jp/entry/2026/01/05/145355](https://tech.spark-creative.co.jp/entry/2026/01/05/145355)
 - Topics: Combustion Simulation / Fuel Oxygen Temperature Density / Compute Shader / Black Body Radiation
-- Tags: Shader
+- Tags: Physics, ComputeShader, Voxel, Rendering
 - Confidence / freshness: High / Current
 
 ### RES-20260901-004: 流体シミュレーションを実装してみたい その４（最適化編）
 
 高解像度の流体シミュレーションをリアルタイム化するため、FP16化、遮蔽マップ低解像度化、Kernel Fusion、RBGS・SOR・Multigridによる圧力ソルバ最適化を段階的に解説する。 — [https://tech.spark-creative.co.jp/entry/2026/01/05/145649](https://tech.spark-creative.co.jp/entry/2026/01/05/145649)
 - Topics: GPU Fluid Optimization / FP16 / Kernel Fusion / RBGS / SOR / Multigrid / Memory Bandwidth
-- Tags: Shader
+- Tags: ComputeShader, Optimization, Performance, Memory
 - Confidence / freshness: High / Current
 
 ### RES-20260901-005: 流体シミュレーションを実装してみたい その５（続・最適化編）
 
 物理解像度と見た目の解像度を分離するHybrid Resolution、Occupancy Mapによる空領域スキップ、Dynamic BoundsとDispatchIndirectによる計算領域圧縮で、GPU帯域と描画負荷を削減する。 — [https://tech.spark-creative.co.jp/entry/2026/01/07/192834](https://tech.spark-creative.co.jp/entry/2026/01/07/192834)
 - Topics: Hybrid Resolution / Occupancy Map / Dynamic Bounds / DispatchIndirect / GPU Bandwidth Optimization
-- Tags: Shader
+- Tags: ComputeShader, Rendering, Optimization, Performance, Memory
 - Confidence / freshness: High / Current
 
 ### RES-20260904-025: 区間クエリのためのモノイド設計
 
 区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。 — [https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design](https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design)
 - Topics: Range Query / Monoid Design / Segment Tree / Function Composition / Matrix / Semiring
-- Tags: —
+- Tags: C++
 - Confidence / freshness: High / Current
 
 ### RES-20260904-026: Gemini Embedding 2で作るネイティブマルチモーダルRAG
 
 Gemini Embedding 2を使い、テキスト・画像・音声・動画・PDFを同一埋め込み空間で扱うマルチモーダルRAGをChromaDBと組み合わせて構築・検証する実装記事。 — [https://zenn.dev/aishift/articles/83708f752b3c87](https://zenn.dev/aishift/articles/83708f752b3c87)
 - Topics: Native Multimodal RAG / Gemini Embedding 2 / ChromaDB / Multimodal Retrieval / Matryoshka Representation Learning
-- Tags: RAG
+- Tags: AI, MachineLearning, LLM, RAG
 - Confidence / freshness: High / Current
 
 ### RES-20260904-027: クラウドLLMに頼りきらない開発体験をつくる （AI Shift Local LLM Meetup #2 レポート）
 
 クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。 — [https://zenn.dev/aishift/articles/b2c3b23776bdce](https://zenn.dev/aishift/articles/b2c3b23776bdce)
 - Topics: Local LLM / llama.cpp / Gemma / Qwen / Vibe Coding / Development Resilience
-- Tags: —
+- Tags: AI, LLM
 - Confidence / freshness: High / Current
 
 ### RES-20260904-028: 3DとUIのハイブリッド解像度を実現する「Reso Dynamix」を公開しました
 
 Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。 — [https://blog.sge-coretech.com/entry/2025/11/28/145018](https://blog.sge-coretech.com/entry/2025/11/28/145018)
 - Topics: Hybrid Resolution / Independent 3D and UI Render Scale / RenderTexture / Forward+ / _ScaledScreenParams / Scriptable Renderer Feature
-- Tags: —
+- Tags: Unity, URP, Rendering, UI, Optimization
 - Confidence / freshness: High / Current
 
 ### RES-20260907-001: Chapter 23. High-Speed, Off-Screen Particles
 
 大量の半透明パーティクルを低解像度のオフスクリーンバッファへ描画し、縮小深度・特殊なアルファ蓄積・必要箇所だけのフル解像度再描画を組み合わせて、オーバードローと画質のトレードオフを制御するGPU Gems 3の実践的な章。 — [https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles](https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles)
 - Topics: Off-Screen Particles / Low-Resolution Rendering / Overdraw / Depth Downsampling / Alpha Blending / Mixed-Resolution Rendering
-- Tags: Shader
+- Tags: Rendering, Particle, Transparency, Shader, Optimization
 - Confidence / freshness: High / Stale
 
 ### RES-20260908-001: 【Unity/Compute Shader】内蔵GPUで動く！領域追従APIC-SWE-FFTハイブリッド流体 前編
 
 プレイヤー追従領域とFFT・SWE・APICの3層ハイブリッドを組み合わせ、遠景の軽量な海から近傍のインタラクティブな波・飛沫までをUnity URP上で統合するリアルタイム流体システムREIMUの設計と描画を解説する。 — [https://zenn.dev/quickbrush/articles/0b5c77222bf078](https://zenn.dev/quickbrush/articles/0b5c77222bf078)
 - Topics: Realtime Fluid Simulation / APIC / SWE / FFT Ocean / Compute Shader / Dynamic Simulation Domain / LOD
-- Tags: Shader
+- Tags: Unity, URP, ComputeShader, Physics, LOD
 - Confidence / freshness: High / Current
 
 ### RES-20260908-002: 【水面下のコースティクス表現】 – Caustics under surface of the water –
 
 水面下のコースティクスを中心に、リアルタイムフォトンマッピング、レイキャスト、リアルタイムレイトレース、屈折色収差、HDRを組み合わせて水の質感を再現するDirectX 9世代向け技術デモ。 — [https://hexadrive.jp/lab/demo/752/](https://hexadrive.jp/lab/demo/752/)
 - Topics: Realtime Photon Mapping / Water Caustics / Realtime Ray Tracing / Refraction / Chromatic Aberration / HDR
-- Tags: Shader, RayTracing
+- Tags: DirectX, Rendering, Lighting, RayTracing, Shader
 - Confidence / freshness: High / Stale
 
 ### RES-20260924-002: Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する
 
 Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。 — [https://zenn.dev/gamedev_toollab/articles/2432eab062040a](https://zenn.dev/gamedev_toollab/articles/2432eab062040a)
 - Topics: Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler
-- Tags: —
+- Tags: Unity, Audio, AssetManagement, Memory
 - Confidence / freshness: Medium / Current
 
 ### RES-20260928-001: 縮小バッファによる半透明パーティクル描画についてのメモ
 
 半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。 — [https://nagakagachi.hatenablog.com/entry/2021/12/12/193138](https://nagakagachi.hatenablog.com/entry/2021/12/12/193138)
 - Topics: Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render
-- Tags: Shader
+- Tags: Rendering, Particle, Transparency, Optimization
 - Confidence / freshness: Medium / Stale
 
 ### RES-20260928-002: How to Implement Undo/Redo for a Half-Edge Data Structure?
 
 OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。 — [https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/](https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/)
 - Topics: Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern
-- Tags: C++
+- Tags: C++, Mesh, Memory
 - Confidence / freshness: High / Current
 
 ## Evidence-backed documents

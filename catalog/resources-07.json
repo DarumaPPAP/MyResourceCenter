@@ -43,7 +43,13 @@
     "confidence": "Medium",
     "freshness": "Current",
     "sourceNote": "sources/websites/notes/RES-20260818-001.md",
-    "tags": [],
+    "tags": [
+      "Unity",
+      "Audio",
+      "Load",
+      "Memory",
+      "Optimization"
+    ],
     "visibility": "public-metadata",
     "derivedSummary": {
       "text": "Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。",
@@ -51,6 +57,7 @@
       "basis": [
         "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f"
       ]
-    }
+    },
+    "category": "Tech"
   }
 ]

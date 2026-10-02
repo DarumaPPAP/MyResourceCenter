@@ -10,28 +10,44 @@ VALID_WEBSITE_METADATA = {
     'publisher':'Example Site',
     'authors':['Example Author'],
     'publishedAt':'2026-09-29',
+    'category':'Tech',
 }
+
+CANONICAL_TAGS = [
+    'Unity','UnrealEngine','Godot','Mobile','URP','HDRP','DirectX','Vulkan','C#','C++',
+    'Rendering','Shader','ComputeShader','RenderGraph','Lighting','Anti-Aliasing','TAA','STP',
+    'Upscaling','PostProcessing','Transparency','Texture','Mesh','Voxel','Optimization',
+    'Performance','Memory','Culling','LOD','ECS','AssetManagement','Load','Build','Editor',
+    'Animation','UI','Camera','Audio','AI','MachineLearning','LLM','RAG','RayTracing',
+    'Particle','AIAgent','Git','GitHub','Physics','AMD','NVIDIA',
+]
 
 class RegistrationTests(unittest.TestCase):
     def setUp(self):
         self.temp=tempfile.TemporaryDirectory();self.addCleanup(self.temp.cleanup)
         self.root=Path(self.temp.name); c=self.root/'catalog';c.mkdir()
-        for name,value in {'resources.json':{'schemaVersion':'1.1.0','count':0,'shards':['resources-01.json']},'resources-01.json':[],
-            'websites.json':{'schemaVersion':'1.1.0','count':0,'shards':['websites-01.json']},'websites-01.json':[],
+        for name,value in {'resources.json':{'schemaVersion':'1.2.0','count':0,'shards':['resources-01.json']},'resources-01.json':[],
+            'websites.json':{'schemaVersion':'1.2.0','count':0,'shards':['websites-01.json']},'websites-01.json':[],
             'website-facet-approvals.json':{'schemaVersion':'1.0.0','sites':[],'authors':[]},'website-facet-candidates.json':[],
             'legacy-document-metadata.json':[],
             'meta.json':{'resourceCount':0,'websiteCount':0},'document-identities.json':[],
-            'collections.json':[],'relations.json':[],'collection-rules.json':{},'taxonomy.json':{'tags':{}},
+            'collections.json':[],'relations.json':[],'collection-rules.json':{},
+            'taxonomy.json':json.loads((Path(__file__).parents[1]/'catalog/taxonomy.json').read_text()),
             'original-storage.json':{'driveSubfolders':[{'id':'source-pdf'}]}}.items():
             (c/name).write_text(json.dumps(value))
-        schema_path=Path(__file__).parents[1]/'catalog/schema-v1.1.json'
-        (c/'schema-v1.1.json').write_text(schema_path.read_text())
+        schema_path=Path(__file__).parents[1]/'catalog/schema-v1.2.json'
+        (c/'schema-v1.2.json').write_text(schema_path.read_text())
         icon_patch=patch('register_knowledge_resource.acquire_site_icon',return_value='PENDING_SITE_ICON')
         icon_patch.start();self.addCleanup(icon_patch.stop)
 
     def register_site(self,url,*,html=None,metadata=None,public=False):
         values=dict(VALID_WEBSITE_METADATA);values.update(metadata or {})
         return register_website(self.root,url,html=html,metadata=values,public=public)
+
+    def write_v2_taxonomy(self):
+        taxonomy={'schemaVersion':'2.0.0','categories':{'Tech':{'displayName':'Tech'},'Idea':{'displayName':'Idea'}},
+                  'tags':{tag:{'displayName':tag,'aliases':[]} for tag in CANONICAL_TAGS}}
+        (self.root/'catalog/taxonomy.json').write_text(json.dumps(taxonomy))
 
     def test_website_actual_title_evaluation_and_compact_are_one_registration(self):
         result=self.register_site('https://example.com/article',html='<article><h1>Actual headline</h1></article>',metadata={'title':'Input'},public=False)
@@ -49,7 +65,13 @@ class RegistrationTests(unittest.TestCase):
         projection=json.loads((self.root/'build/public-catalog/resources.json').read_text())
         self.assertEqual(projection[0]['id'],result['resourceId'])
         self.assertEqual(projection[0]['title'],'Public headline')
+        self.assertEqual(projection[0]['category'],'Tech')
         self.assertNotIn('visibility',projection[0])
+        public_website=json.loads((self.root/'build/public-catalog/websites.json').read_text())[0]
+        self.assertEqual(public_website['category'],'Tech')
+        taxonomy=json.loads((self.root/'build/public-catalog/taxonomy.json').read_text())
+        self.assertEqual(set(taxonomy['categories']),{'Tech','Idea'})
+        self.assertEqual(len(taxonomy['tags']),50)
         self.assertTrue((self.root/'build/public-catalog/manifest.json').is_file())
         self.assertEqual(result['siteIconStatus'],'PENDING_SITE_ICON')
 
@@ -120,13 +142,49 @@ class RegistrationTests(unittest.TestCase):
                 self.assertEqual({p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()},before)
 
     def test_valid_leap_date_and_unique_canonical_tags_are_preserved(self):
-        (self.root/'catalog/taxonomy.json').write_text(json.dumps({'tags':{'C#':{},'Shader':{}}}))
-        self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'registeredAt':'2024-02-29','tags':['C#','Shader']})
+        self.write_v2_taxonomy()
+        self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={
+            'registeredAt':'2024-02-29','category':'Idea','tags':['C#','Shader']})
         row=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
         self.assertEqual(row['registeredAt'],'2024-02-29')
+        self.assertEqual(row['category'],'Idea')
         self.assertEqual(row['tags'],['C#','Shader'])
+        resource=json.loads((self.root/'catalog/resources-01.json').read_text())[0]
+        self.assertEqual(resource['category'],'Idea')
+        self.assertEqual(resource['tags'],['C#','Shader'])
         compact=json.loads((self.root/'generated/ai/resource-index.json').read_text())['resources'][0]
+        self.assertEqual(compact['category'],'Idea')
         self.assertEqual(compact['tags'],['C#','Shader'])
+
+    def test_all_50_canonical_tags_are_accepted_without_a_five_tag_limit(self):
+        self.write_v2_taxonomy()
+        tags=list(CANONICAL_TAGS)
+        self.register_site('https://example.com/all-tags',html='<h1>Title</h1>',metadata={'tags':tags})
+        for name in ('websites-01.json','resources-01.json'):
+            row=json.loads((self.root/'catalog'/name).read_text())[0]
+            self.assertEqual(row['tags'],tags)
+
+    def test_old_or_versioned_tags_are_rejected(self):
+        for index,tag in enumerate(('GPUDriven','Unity6','URP17','D3D12')):
+            with self.subTest(tag=tag):
+                with self.assertRaisesRegex(ValueError,'canonical tags'):
+                    self.register_site(f'https://example.com/old-tag-{index}',html='<h1>Title</h1>',metadata={'tags':[tag]})
+
+    def test_category_is_required_and_limited_to_tech_or_idea(self):
+        missing=dict(VALID_WEBSITE_METADATA);missing.pop('category')
+        with self.assertRaisesRegex(ValueError,'category'):
+            register_website(self.root,'https://example.com/no-category',html='<h1>Title</h1>',metadata=missing)
+        for index,value in enumerate(('Article','technical-article','')):
+            with self.subTest(category=value):
+                with self.assertRaisesRegex(ValueError,'category'):
+                    self.register_site(f'https://example.com/bad-category-{index}',html='<h1>Title</h1>',metadata={'category':value})
+
+    def test_category_is_preserved_for_tech_and_idea(self):
+        self.register_site('https://example.com/tech',html='<h1>Tech</h1>',metadata={'category':'Tech'})
+        self.register_site('https://example.com/idea',html='<h1>Idea</h1>',metadata={'category':'Idea'})
+        for name in ('websites-01.json','resources-01.json'):
+            rows=json.loads((self.root/'catalog'/name).read_text())
+            self.assertEqual([row['category'] for row in rows],['Tech','Idea'])
 
     def test_credential_bearing_canonical_urls_are_rejected(self):
         with self.assertRaises(ValueError):self.register_site('https://example.com/article',html='<h1>Actual</h1>',metadata={'canonicalUrl':'https://user:plainpassword@example.com/article'},public=True)
@@ -148,15 +206,18 @@ class RegistrationTests(unittest.TestCase):
                 self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
 
     def test_new_website_persists_required_editorial_metadata_and_optional_content_type(self):
+        self.write_v2_taxonomy()
         self.register_site('https://example.com/editorial',html='<h1>Title</h1>',metadata={
             'publisher':'Example Publisher','authors':['佐藤 花子','Jane Doe'],
-            'publishedAt':'2026-09-29','contentType':'qa-article'})
+            'publishedAt':'2026-09-29','category':'Idea','tags':['Unity','Shader'],'contentType':'qa-article'})
         resource=json.loads((self.root/'catalog/resources-01.json').read_text())[0]
         website=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
         for row in (resource,website):
             self.assertEqual(row['publisher'],'Example Publisher')
             self.assertEqual(row['authors'],['佐藤 花子','Jane Doe'])
             self.assertEqual(row['publishedAt'],'2026-09-29')
+            self.assertEqual(row['category'],'Idea')
+            self.assertEqual(row['tags'],['Unity','Shader'])
             self.assertEqual(row['contentType'],'qa-article')
 
         self.register_site('https://example.com/no-content-type',html='<h1>Other</h1>')
@@ -168,8 +229,9 @@ class RegistrationTests(unittest.TestCase):
             self.register_site('https://example.com/new-date',html='<h1>Title</h1>',metadata={'publishedAt':'2026-02-30'})
 
     def test_schema_does_not_treat_content_type_as_registration_category(self):
-        schema=json.loads((Path(__file__).parents[1]/'catalog/schema-v1.1.json').read_text())
-        self.assertEqual(schema['website']['registrationRequired'],['publisher','authors','publishedAt'])
+        schema=json.loads((Path(__file__).parents[1]/'catalog/schema-v1.2.json').read_text())
+        self.assertEqual(schema['website']['registrationRequired'],['publisher','authors','publishedAt','category'])
+        self.assertIn('category',schema['website']['required'])
         self.assertNotIn('contentType',schema['enums'])
 
 if __name__=='__main__':unittest.main()

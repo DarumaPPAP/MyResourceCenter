@@ -93,7 +93,8 @@ Review後だけ `catalog/relations.json` に昇格する。CandidateをCanonical
 ## AI compact projection
 
 `generated/ai/resource-index.json` は軽量なRetrieval aid。
-resourceId / kind / display title / topics / canonical tags / derived summary / collections / canonical relations / source pointerを保持する。
+resourceId / kind / display title / Website category (Documentはnull) / topics / canonical tags / derived summary / collections / canonical relations / source pointerを保持する。
+Website CategoryはTech/Ideaの粗いrouting signal、flat canonical tagsは主要routing metadataとして使う。どちらも単独ではFactの根拠にしない。
 Document pointerからDOC / Drive ID / approved Canonical URLへ辿れること。Private AI projectionをPortalへコピーしない。
 Thumbnail / CSS / UI state / layout / private operational traceを入れない。
 
@@ -108,7 +109,7 @@ Factの最終確認はEvidenceと必要なCanonical Originalへ戻る。大規�
 
 `catalog/document-presentation.json` はprivateなfull presentation index。`driveId`, filename, provenance, internal source/thumbnail stateを含む内部正本とPublic版を区別する。
 Portalの `catalog/document-presentation.json` はallowlist projectionでありprivate indexのcopyではない。
-公開対象は `resourceId`, `documentId`, `title`, `sourceFormat`, `thumbnail`, `engine`, `level`, `tags`, `canonicalUrl` のpublic-safe fieldsだけ。
+公開対象は `resourceId`, `documentId`, `title`, `sourceFormat`, `thumbnail`, `engine`, `level`, `tags`, compatibility `domains`, `canonicalUrl` のpublic-safe fieldsだけ。
 Raw driveId / filename / provenance / internal stateは除外し、承認済みSources Canonical URLと安全なthumbnailだけを公開する。
 IDは参照整合性のため使い、Document一覧へ内部IDを表示しない。
 

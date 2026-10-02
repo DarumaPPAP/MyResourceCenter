@@ -128,7 +128,7 @@ def build(output: Path, *, root=None) -> dict:
             else:
                 counts[name] = sum(
                     len(projected.get(section, {}))
-                    for section in ("domains", "tags", "engines")
+                    for section in ("categories", "domains", "tags", "engines")
                 )
             continue
 

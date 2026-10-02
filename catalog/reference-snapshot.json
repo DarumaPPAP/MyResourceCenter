@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-42A591C5D19C83CB",
-  "source_revision": "sha256:c28c6b9c6d8494c3cf281838420ed2085516a81301efdbae57de544ffeaf645b",
+  "snapshot_revision": "ref-34B9E0A9B81966D5",
+  "source_revision": "sha256:488cee064dbc533a39429fe4f037dd27397641229929bcf54731cf1749586925",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -61,15 +61,13 @@
         "STP / RenderGraph / URP / UI描画"
       ],
       "tags": [
-        "STP",
-        "RenderGraph",
+        "Unity",
         "URP",
-        "UI",
-        "Depth",
-        "MotionVector",
-        "CameraStack"
+        "STP",
+        "Upscaling",
+        "RenderGraph"
       ],
-      "summary": "Catalog entry: Unity6の新機能 STPについての話 / CA.unity #9。Topics: STP / RenderGraph / URP / UI描画。Tags: STP, RenderGraph, URP, UI, Depth, MotionVector",
+      "summary": "Catalog entry: Unity6の新機能 STPについての話 / CA.unity #9。Topics: STP / RenderGraph / URP / UI描画。Tags: Unity, URP, STP, Upscaling, RenderGraph",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -94,14 +92,13 @@
         "モバイルレンダリング / ライティング / 反射"
       ],
       "tags": [
-        "学マス",
-        "ライティング",
-        "反射",
-        "モバイル",
-        "ライブ",
-        "URP"
+        "Unity",
+        "Mobile",
+        "URP",
+        "Lighting",
+        "Optimization"
       ],
-      "summary": "Catalog entry: 『学園アイドルマスター』モバイルでも“ライティングと反射”を描き切る！ライブの臨場感と迫力を追求したレンダリングパイプライン。Topics: モバイルレンダリング / ライティング / 反射。Tags: 学マス, ライティング, 反射, モバイル, ライブ, URP",
+      "summary": "Catalog entry: 『学園アイドルマスター』モバイルでも“ライティングと反射”を描き切る！ライブの臨場感と迫力を追求したレンダリングパイプライン。Topics: モバイルレンダリング / ライティング / 反射。Tags: Unity, Mobile, URP, Lighting, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -139,12 +136,13 @@
         "3Dグラフィック / キャラクター表現"
       ],
       "tags": [
-        "学マス",
-        "3D",
-        "キャラクター",
-        "考察"
+        "Unity",
+        "Mobile",
+        "Rendering",
+        "PostProcessing",
+        "Anti-Aliasing"
       ],
-      "summary": "Catalog entry: 「学園アイドルマスター」の3Dグラフィックについて語る。Topics: 3Dグラフィック / キャラクター表現。Tags: 学マス, 3D, キャラクター, 考察",
+      "summary": "Catalog entry: 「学園アイドルマスター」の3Dグラフィックについて語る。Topics: 3Dグラフィック / キャラクター表現。Tags: Unity, Mobile, Rendering, PostProcessing, Anti-Aliasing",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -171,12 +169,10 @@
         "キャラクターライティング"
       ],
       "tags": [
-        "学マス",
-        "ライティング",
-        "キャラクター",
-        "リムライト"
+        "Unity",
+        "Lighting"
       ],
-      "summary": "Catalog entry: 学園アイドルマスターのアイドルをより輝かせるライティング手法。Topics: キャラクターライティング。Tags: 学マス, ライティング, キャラクター, リムライト",
+      "summary": "Catalog entry: 学園アイドルマスターのアイドルをより輝かせるライティング手法。Topics: キャラクターライティング。Tags: Unity, Lighting",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -214,15 +210,13 @@
         "モデリング / シェーダ / ライティング / アニメーション"
       ],
       "tags": [
-        "学マス",
-        "モデリング",
-        "Def",
-        "ランプ",
-        "GraphicsBuffer",
-        "頂点カラー",
-        "デカール"
+        "Unity",
+        "Shader",
+        "Texture",
+        "Lighting",
+        "Animation"
       ],
-      "summary": "Catalog entry: 『学園アイドルマスター』はアイドルの新たな魅力をいかに引き出したか？ キャラクターモデリングや背景づくりなどその手法をあますことなく解説！。Topics: モデリング / シェーダ / ライティング / アニメーション。Tags: 学マス, モデリング, Def, ランプ, GraphicsBuffer, 頂点カラー",
+      "summary": "Catalog entry: 『学園アイドルマスター』はアイドルの新たな魅力をいかに引き出したか？ キャラクターモデリングや背景づくりなどその手法をあますことなく解説！。Topics: モデリング / シェーダ / ライティング / アニメーション。Tags: Unity, Shader, Texture, Lighting, Animation",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -255,13 +249,13 @@
         "ECS / スキニング / アニメーション"
       ],
       "tags": [
+        "Unity",
         "ECS",
-        "スキニング",
+        "Mesh",
         "Animation",
-        "群衆",
-        "CPU最適化"
+        "C#"
       ],
-      "summary": "Catalog entry: Unity ECSでスキンメッシュをアニメーションさせる。Topics: ECS / スキニング / アニメーション。Tags: ECS, スキニング, Animation, 群衆, CPU最適化",
+      "summary": "Catalog entry: Unity ECSでスキンメッシュをアニメーションさせる。Topics: ECS / スキニング / アニメーション。Tags: Unity, ECS, Mesh, Animation, C#",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -288,12 +282,11 @@
         "キャラクター表現 / コラボ演出"
       ],
       "tags": [
-        "IDOLY PRIDE",
-        "初音ミク",
-        "コラボ",
-        "キャラクター表現"
+        "Mobile",
+        "Animation",
+        "Camera"
       ],
-      "summary": "Catalog entry: IDOLY PRIDEが魅せる初音ミクコラボへのこだわり 2025年夏編。Topics: キャラクター表現 / コラボ演出。Tags: IDOLY PRIDE, 初音ミク, コラボ, キャラクター表現",
+      "summary": "Catalog entry: IDOLY PRIDEが魅せる初音ミクコラボへのこだわり 2025年夏編。Topics: キャラクター表現 / コラボ演出。Tags: Mobile, Animation, Camera",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -318,13 +311,12 @@
         "360度ライブ / カメラ / レンダリング"
       ],
       "tags": [
-        "360ライブ",
-        "カメラ",
-        "ライブ",
-        "LOD",
-        "背景"
+        "Mobile",
+        "Camera",
+        "Animation",
+        "Physics"
       ],
-      "summary": "Catalog entry: IDOLY PRIDE新機能360°ライブのこだわり。Topics: 360度ライブ / カメラ / レンダリング。Tags: 360ライブ, カメラ, ライブ, LOD, 背景",
+      "summary": "Catalog entry: IDOLY PRIDE新機能360°ライブのこだわり。Topics: 360度ライブ / カメラ / レンダリング。Tags: Mobile, Camera, Animation, Physics",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -349,13 +341,12 @@
         "Timeline / Volume / EditorTool"
       ],
       "tags": [
-        "Timeline",
-        "VolumeProfile",
-        "SubAsset",
-        "EditorTool",
-        "PostEffect"
+        "Unity",
+        "Editor",
+        "PostProcessing",
+        "C#"
       ],
-      "summary": "Catalog entry: Unity Timelineでポストエフェクト制作を効率化するテクニック。Topics: Timeline / Volume / EditorTool。Tags: Timeline, VolumeProfile, SubAsset, EditorTool, PostEffect",
+      "summary": "Catalog entry: Unity Timelineでポストエフェクト制作を効率化するテクニック。Topics: Timeline / Volume / EditorTool。Tags: Unity, Editor, PostProcessing, C#",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -380,10 +371,12 @@
         "未分類"
       ],
       "tags": [
-        "QualiArts",
-        "未調査"
+        "Unity",
+        "Mesh",
+        "Animation",
+        "Camera"
       ],
-      "summary": "Catalog entry: QualiArts Article 84（詳細取得待ち）。Topics: 未分類。Tags: QualiArts, 未調査",
+      "summary": "Catalog entry: QualiArts Article 84（詳細取得待ち）。Topics: 未分類。Tags: Unity, Mesh, Animation, Camera",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -408,10 +401,13 @@
         "未分類"
       ],
       "tags": [
-        "QualiArts",
-        "未調査"
+        "Unity",
+        "Animation",
+        "Physics",
+        "C#",
+        "Optimization"
       ],
-      "summary": "Catalog entry: QualiArts Article 82（詳細取得待ち）。Topics: 未分類。Tags: QualiArts, 未調査",
+      "summary": "Catalog entry: QualiArts Article 82（詳細取得待ち）。Topics: 未分類。Tags: Unity, Animation, Physics, C#, Optimization",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -436,10 +432,13 @@
         "未分類"
       ],
       "tags": [
-        "QualiArts",
-        "未調査"
+        "Unity",
+        "URP",
+        "Rendering",
+        "Mesh",
+        "C#"
       ],
-      "summary": "Catalog entry: QualiArts Article 77（詳細取得待ち）。Topics: 未分類。Tags: QualiArts, 未調査",
+      "summary": "Catalog entry: QualiArts Article 77（詳細取得待ち）。Topics: 未分類。Tags: Unity, URP, Rendering, Mesh, C#",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -464,13 +463,11 @@
         "Cinemachine / Orbital Camera / Physical Camera"
       ],
       "tags": [
-        "Cinemachine",
-        "OrbitalCamera",
-        "PhysicalCamera",
-        "焦点距離",
-        "着替え"
+        "Unity",
+        "Camera",
+        "C#"
       ],
-      "summary": "Catalog entry: 「IDOLY PRIDE」の着替えのカメラ実装の紹介。Topics: Cinemachine / Orbital Camera / Physical Camera。Tags: Cinemachine, OrbitalCamera, PhysicalCamera, 焦点距離, 着替え",
+      "summary": "Catalog entry: 「IDOLY PRIDE」の着替えのカメラ実装の紹介。Topics: Cinemachine / Orbital Camera / Physical Camera。Tags: Unity, Camera, C#",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -495,10 +492,12 @@
         "未分類"
       ],
       "tags": [
-        "QualiArts",
-        "未調査"
+        "Unity",
+        "Mobile",
+        "Editor",
+        "AssetManagement"
       ],
-      "summary": "Catalog entry: QualiArts Article 65（詳細取得待ち）。Topics: 未分類。Tags: QualiArts, 未調査",
+      "summary": "Catalog entry: QualiArts Article 65（詳細取得待ち）。Topics: 未分類。Tags: Unity, Mobile, Editor, AssetManagement",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -523,14 +522,12 @@
         "画像比較 / PSNR / Burst / Jobs / 品質検証"
       ],
       "tags": [
-        "画像比較",
-        "PSNR",
-        "Burst",
-        "Jobs",
-        "回帰テスト",
-        "ライブ"
+        "Unity",
+        "Texture",
+        "Optimization",
+        "C#"
       ],
-      "summary": "Catalog entry: ライブ制作の課題を解決！Unityで高速化した画像比較ツール。Topics: 画像比較 / PSNR / Burst / Jobs / 品質検証。Tags: 画像比較, PSNR, Burst, Jobs, 回帰テスト, ライブ",
+      "summary": "Catalog entry: ライブ制作の課題を解決！Unityで高速化した画像比較ツール。Topics: 画像比較 / PSNR / Burst / Jobs / 品質検証。Tags: Unity, Texture, Optimization, C#",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -557,12 +554,11 @@
         "カリング / 描画最適化"
       ],
       "tags": [
-        "最適化",
-        "カリング",
-        "FrustumCulling",
-        "描画"
+        "Rendering",
+        "Culling",
+        "Optimization"
       ],
-      "summary": "Catalog entry: ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！。Topics: カリング / 描画最適化。Tags: 最適化, カリング, FrustumCulling, 描画",
+      "summary": "Catalog entry: ゲームの「最適化」って何？ Vol.2 カメラ外のオブジェクトを描画しない「カリング」の仕組みや軽くなる理由を解説！。Topics: カリング / 描画最適化。Tags: Rendering, Culling, Optimization",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -593,13 +589,13 @@
         "最適化基礎 / カリング / LOD / ライトベイク"
       ],
       "tags": [
-        "最適化",
+        "Rendering",
+        "Optimization",
+        "Culling",
         "LOD",
-        "カリング",
-        "ライトベイク",
-        "フレーム予算"
+        "Lighting"
       ],
-      "summary": "Catalog entry: ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか。Topics: 最適化基礎 / カリング / LOD / ライトベイク。Tags: 最適化, LOD, カリング, ライトベイク, フレーム予算",
+      "summary": "Catalog entry: ゲームの「最適化」って何？ Vol.1 オープンワールドゲームはなぜ処理落ちせずに動くのか。Topics: 最適化基礎 / カリング / LOD / ライトベイク。Tags: Rendering, Optimization, Culling, LOD, Lighting",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -630,13 +626,11 @@
         "運用管理ツール / ゲーム運営"
       ],
       "tags": [
-        "管理ツール",
-        "運用",
-        "IDOLY PRIDE",
-        "Dashboard",
-        "品質管理"
+        "Mobile",
+        "UI",
+        "AssetManagement"
       ],
-      "summary": "Catalog entry: 『IDOLY PRIDE』の安定運用を支える多機能管理ツール。Topics: 運用管理ツール / ゲーム運営。Tags: 管理ツール, 運用, IDOLY PRIDE, Dashboard, 品質管理",
+      "summary": "Catalog entry: 『IDOLY PRIDE』の安定運用を支える多機能管理ツール。Topics: 運用管理ツール / ゲーム運営。Tags: Mobile, UI, AssetManagement",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -663,15 +657,13 @@
         "RenderGraph / 縮小バッファ / 半透明 / Overdraw"
       ],
       "tags": [
-        "RenderGraph",
+        "Unity",
         "URP",
-        "透明",
-        "Overdraw",
-        "Downscale",
-        "Switch",
-        "Blend"
+        "RenderGraph",
+        "Transparency",
+        "Optimization"
       ],
-      "summary": "Catalog entry: シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」。Topics: RenderGraph / 縮小バッファ / 半透明 / Overdraw。Tags: RenderGraph, URP, 透明, Overdraw, Downscale, Switch",
+      "summary": "Catalog entry: シェーダー最適化入門 第3回「レンダリングターゲットの解像度～縮小バッファエフェクト～」。Topics: RenderGraph / 縮小バッファ / 半透明 / Overdraw。Tags: Unity, URP, RenderGraph, Transparency, Optimization",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -699,13 +691,12 @@
         "Occlusion Culling / Hierarchical Z / AABB"
       ],
       "tags": [
-        "Occlusion",
-        "Hi-Z",
-        "Depth Pyramid",
-        "AABB",
-        "GPU Culling"
+        "DirectX",
+        "Culling",
+        "ComputeShader",
+        "Optimization"
       ],
-      "summary": "Catalog entry: DirectXの話 第122回 縮小深度バッファを利用したオクルージョンカリング。Topics: Occlusion Culling / Hierarchical Z / AABB。Tags: Occlusion, Hi-Z, Depth Pyramid, AABB, GPU Culling",
+      "summary": "Catalog entry: DirectXの話 第122回 縮小深度バッファを利用したオクルージョンカリング。Topics: Occlusion Culling / Hierarchical Z / AABB。Tags: DirectX, Culling, ComputeShader, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -730,14 +721,12 @@
         "Variable Rate Shading / Mixed Resolution Rendering"
       ],
       "tags": [
-        "VRS",
-        "Shading Rate",
-        "D3D12",
-        "Particle",
-        "VR",
+        "DirectX",
+        "Shader",
+        "ComputeShader",
         "Optimization"
       ],
-      "summary": "Catalog entry: DirectXの話 第168回 Variable Rate Shading。Topics: Variable Rate Shading / Mixed Resolution Rendering。Tags: VRS, Shading Rate, D3D12, Particle, VR, Optimization",
+      "summary": "Catalog entry: DirectXの話 第168回 Variable Rate Shading。Topics: Variable Rate Shading / Mixed Resolution Rendering。Tags: DirectX, Shader, ComputeShader, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -764,13 +753,11 @@
         "描画高速化 / 頂点データ / Triangle Strip / Interleave"
       ],
       "tags": [
+        "Rendering",
         "Mesh",
-        "Vertex Buffer",
-        "Interleave",
-        "Triangle Strip",
-        "Draw Call"
+        "Optimization"
       ],
-      "summary": "Catalog entry: 描画高速化のテクニック（2015年度 情報可視化論）。Topics: 描画高速化 / 頂点データ / Triangle Strip / Interleave。Tags: Mesh, Vertex Buffer, Interleave, Triangle Strip, Draw Call",
+      "summary": "Catalog entry: 描画高速化のテクニック（2015年度 情報可視化論）。Topics: 描画高速化 / 頂点データ / Triangle Strip / Interleave。Tags: Rendering, Mesh, Optimization",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -795,13 +782,11 @@
         "Forward / Deferred / Rendering Pipeline基礎"
       ],
       "tags": [
-        "Forward",
-        "Deferred",
-        "DrawCall",
-        "RenderPass",
-        "Rendering Pipeline"
+        "Rendering",
+        "Lighting",
+        "Transparency"
       ],
-      "summary": "Catalog entry: なぜなにリアルタイムレンダリング。Topics: Forward / Deferred / Rendering Pipeline基礎。Tags: Forward, Deferred, DrawCall, RenderPass, Rendering Pipeline",
+      "summary": "Catalog entry: なぜなにリアルタイムレンダリング。Topics: Forward / Deferred / Rendering Pipeline基礎。Tags: Rendering, Lighting, Transparency",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -828,13 +813,13 @@
         "Mesh Shader / Meshlet / GPU Culling"
       ],
       "tags": [
-        "Mesh Shader",
-        "Meshlet",
-        "GPU Culling",
-        "Primitive Culling",
-        "D3D12"
+        "DirectX",
+        "Shader",
+        "Mesh",
+        "Culling",
+        "Optimization"
       ],
-      "summary": "Catalog entry: メッシュシェーダカリング。Topics: Mesh Shader / Meshlet / GPU Culling。Tags: Mesh Shader, Meshlet, GPU Culling, Primitive Culling, D3D12",
+      "summary": "Catalog entry: メッシュシェーダカリング。Topics: Mesh Shader / Meshlet / GPU Culling。Tags: DirectX, Shader, Mesh, Culling, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -872,14 +857,12 @@
         "Meshlet / Vertex Compression / Normal Encoding"
       ],
       "tags": [
-        "Meshlet",
-        "Octahedral",
-        "Diamond Encoding",
-        "Quantization",
-        "GraphicsBuffer",
-        "Switch"
+        "Mesh",
+        "Shader",
+        "Memory",
+        "Optimization"
       ],
-      "summary": "Catalog entry: メッシュレット圧縮。Topics: Meshlet / Vertex Compression / Normal Encoding。Tags: Meshlet, Octahedral, Diamond Encoding, Quantization, GraphicsBuffer, Switch",
+      "summary": "Catalog entry: メッシュレット圧縮。Topics: Meshlet / Vertex Compression / Normal Encoding。Tags: Mesh, Shader, Memory, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -912,14 +895,11 @@
         "Meshlet / LOD / Graph Partitioning / METIS"
       ],
       "tags": [
-        "Meshlet",
+        "Mesh",
         "LOD",
-        "METIS",
-        "Graph Partitioning",
-        "Simplification",
-        "Mesh Tool"
+        "Optimization"
       ],
-      "summary": "Catalog entry: メッシュレットの詳細度制御 (1)。Topics: Meshlet / LOD / Graph Partitioning / METIS。Tags: Meshlet, LOD, METIS, Graph Partitioning, Simplification, Mesh Tool",
+      "summary": "Catalog entry: メッシュレットの詳細度制御 (1)。Topics: Meshlet / LOD / Graph Partitioning / METIS。Tags: Mesh, LOD, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -952,15 +932,12 @@
         "TAA / Motion Vector / Reprojection / Variance Clipping / Jitter"
       ],
       "tags": [
-        "TAA",
-        "MotionVector",
-        "VarianceClipping",
-        "CatmullRom",
-        "Halton",
-        "Jitter",
-        "Ghosting"
+        "Rendering",
+        "Shader",
+        "Anti-Aliasing",
+        "TAA"
       ],
-      "summary": "Catalog entry: Temporal Antialiasing Starter Pack。Topics: TAA / Motion Vector / Reprojection / Variance Clipping / Jitter。Tags: TAA, MotionVector, VarianceClipping, CatmullRom, Halton, Jitter",
+      "summary": "Catalog entry: Temporal Antialiasing Starter Pack。Topics: TAA / Motion Vector / Reprojection / Variance Clipping / Jitter。Tags: Rendering, Shader, Anti-Aliasing, TAA",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1003,13 +980,13 @@
         "Specular Aliasing / Shading Stability / Normal Filtering"
       ],
       "tags": [
-        "RockSolidShading",
-        "SpecularAA",
-        "NormalFiltering",
-        "Shimmering",
-        "Ubisoft"
+        "Rendering",
+        "Shader",
+        "Anti-Aliasing",
+        "Texture",
+        "Lighting"
       ],
-      "summary": "Catalog entry: Rock-Solid Shading: Image Stability Without Sacrificing Detail。Topics: Specular Aliasing / Shading Stability / Normal Filtering。Tags: RockSolidShading, SpecularAA, NormalFiltering, Shimmering, Ubisoft",
+      "summary": "Catalog entry: Rock-Solid Shading: Image Stability Without Sacrificing Detail。Topics: Specular Aliasing / Shading Stability / Normal Filtering。Tags: Rendering, Shader, Anti-Aliasing, Texture, Lighting",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1043,14 +1020,11 @@
         "Geometric Specular AA / GGX / Roughness Filtering"
       ],
       "tags": [
-        "SpecularAA",
-        "GGX",
-        "Roughness",
-        "NormalVariance",
-        "SquareEnix",
-        "Shimmering"
+        "Rendering",
+        "Shader",
+        "Anti-Aliasing"
       ],
-      "summary": "Catalog entry: Improved Geometric Specular Antialiasing。Topics: Geometric Specular AA / GGX / Roughness Filtering。Tags: SpecularAA, GGX, Roughness, NormalVariance, SquareEnix, Shimmering",
+      "summary": "Catalog entry: Improved Geometric Specular Antialiasing。Topics: Geometric Specular AA / GGX / Roughness Filtering。Tags: Rendering, Shader, Anti-Aliasing",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1084,14 +1058,12 @@
         "High Quality Filtering / Reconstruction / Temporal Stability"
       ],
       "tags": [
-        "TheOrder1886",
-        "Filtering",
-        "Reconstruction",
-        "TAA",
-        "CatmullRom",
-        "Mitchell"
+        "Rendering",
+        "Anti-Aliasing",
+        "PostProcessing",
+        "Lighting"
       ],
-      "summary": "Catalog entry: The Order: 1886 – Pushing the Boundaries of Real-Time Graphics。Topics: High Quality Filtering / Reconstruction / Temporal Stability。Tags: TheOrder1886, Filtering, Reconstruction, TAA, CatmullRom, Mitchell",
+      "summary": "Catalog entry: The Order: 1886 – Pushing the Boundaries of Real-Time Graphics。Topics: High Quality Filtering / Reconstruction / Temporal Stability。Tags: Rendering, Anti-Aliasing, PostProcessing, Lighting",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1116,14 +1088,12 @@
         "TAA / Reprojection / Ghosting / Disocclusion / Visualization"
       ],
       "tags": [
-        "TAA",
-        "Ghosting",
-        "Disocclusion",
-        "Reprojection",
-        "HistoryReject",
-        "Debug"
+        "Rendering",
+        "Shader",
+        "Anti-Aliasing",
+        "TAA"
       ],
-      "summary": "Catalog entry: Temporal AA and the Quest for the Holy Trail。Topics: TAA / Reprojection / Ghosting / Disocclusion / Visualization。Tags: TAA, Ghosting, Disocclusion, Reprojection, HistoryReject, Debug",
+      "summary": "Catalog entry: Temporal AA and the Quest for the Holy Trail。Topics: TAA / Reprojection / Ghosting / Disocclusion / Visualization。Tags: Rendering, Shader, Anti-Aliasing, TAA",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1156,15 +1126,12 @@
         "CAS / Sharpening / Upsampling / Post Process"
       ],
       "tags": [
-        "CAS",
-        "FidelityFX",
-        "Sharpening",
-        "TAA",
-        "STP",
-        "Compute",
-        "AMD"
+        "AMD",
+        "PostProcessing",
+        "Upscaling",
+        "TAA"
       ],
-      "summary": "Catalog entry: AMD FidelityFX Contrast Adaptive Sharpening (CAS)。Topics: CAS / Sharpening / Upsampling / Post Process。Tags: CAS, FidelityFX, Sharpening, TAA, STP, Compute",
+      "summary": "Catalog entry: AMD FidelityFX Contrast Adaptive Sharpening (CAS)。Topics: CAS / Sharpening / Upsampling / Post Process。Tags: AMD, PostProcessing, Upscaling, TAA",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1203,14 +1170,13 @@
         "CAS / HLSL / Compute Shader / Integration"
       ],
       "tags": [
-        "CAS",
+        "AMD",
         "GitHub",
-        "HLSL",
-        "Compute",
-        "FidelityFX",
-        "Sharpen"
+        "ComputeShader",
+        "PostProcessing",
+        "Upscaling"
       ],
-      "summary": "Catalog entry: FidelityFX-CAS GitHub Repository。Topics: CAS / HLSL / Compute Shader / Integration。Tags: CAS, GitHub, HLSL, Compute, FidelityFX, Sharpen",
+      "summary": "Catalog entry: FidelityFX-CAS GitHub Repository。Topics: CAS / HLSL / Compute Shader / Integration。Tags: AMD, GitHub, ComputeShader, PostProcessing, Upscaling",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1241,15 +1207,13 @@
         "FSR2 / Temporal Upscaling / Reactive Mask / Motion Vector / RCAS"
       ],
       "tags": [
-        "FSR2",
-        "TemporalUpscaling",
-        "ReactiveMask",
-        "MotionVector",
-        "RCAS",
-        "Disocclusion",
-        "AMD"
+        "AMD",
+        "GitHub",
+        "Upscaling",
+        "Anti-Aliasing",
+        "ComputeShader"
       ],
-      "summary": "Catalog entry: FidelityFX Super Resolution 2 (FSR2) GitHub Repository。Topics: FSR2 / Temporal Upscaling / Reactive Mask / Motion Vector / RCAS。Tags: FSR2, TemporalUpscaling, ReactiveMask, MotionVector, RCAS, Disocclusion",
+      "summary": "Catalog entry: FidelityFX Super Resolution 2 (FSR2) GitHub Repository。Topics: FSR2 / Temporal Upscaling / Reactive Mask / Motion Vector / RCAS。Tags: AMD, GitHub, Upscaling, Anti-Aliasing, ComputeShader",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1325,16 +1289,10 @@
         "FFT / DFT / 複素数 / 分割統治 / 多項式乗算"
       ],
       "tags": [
-        "FFT",
-        "DFT",
-        "IFFT",
-        "Complex",
-        "CooleyTukey",
-        "Polynomial",
-        "Ocean",
-        "Convolution"
+        "Optimization",
+        "Performance"
       ],
-      "summary": "Catalog entry: FFT（高速フーリエ変換）を完全に理解する話。Topics: FFT / DFT / 複素数 / 分割統治 / 多項式乗算。Tags: FFT, DFT, IFFT, Complex, CooleyTukey, Polynomial",
+      "summary": "Catalog entry: FFT（高速フーリエ変換）を完全に理解する話。Topics: FFT / DFT / 複素数 / 分割統治 / 多項式乗算。Tags: Optimization, Performance",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1361,15 +1319,11 @@
       "tags": [
         "Unity",
         "URP",
-        "FFT",
         "ComputeShader",
-        "GaussianBlur",
-        "ConvolutionBloom",
-        "LensFlare",
-        "HDR",
-        "RenderGraph"
+        "PostProcessing",
+        "Optimization"
       ],
-      "summary": "Catalog entry: 【Unity】高速フーリエ変換でやるガウシアンブラーとConvolution Bloom（レンズフレア）［URP］。Topics: Unity / URP / FFT / ComputeShader / Gaussian Blur / Convolution Bloom。Tags: Unity, URP, FFT, ComputeShader, GaussianBlur, ConvolutionBloom",
+      "summary": "Catalog entry: 【Unity】高速フーリエ変換でやるガウシアンブラーとConvolution Bloom（レンズフレア）［URP］。Topics: Unity / URP / FFT / ComputeShader / Gaussian Blur / Convolution Bloom。Tags: Unity, URP, ComputeShader, PostProcessing, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -1394,17 +1348,12 @@
         "FFT Ocean / Tessendorf / ComputeShader / Wave Spectrum / Displacement / Normal"
       ],
       "tags": [
-        "FFT Ocean",
-        "Tessendorf",
-        "Ocean",
+        "Unity",
         "ComputeShader",
-        "WaveSpectrum",
-        "Displacement",
-        "Normal",
-        "Foam",
-        "GeometryClipmaps"
+        "Shader",
+        "Rendering"
       ],
-      "summary": "Catalog entry: ［Unity］海洋シミュレーションFFT Oceanを実装したい。Topics: FFT Ocean / Tessendorf / ComputeShader / Wave Spectrum / Displacement / Normal。Tags: FFT Ocean, Tessendorf, Ocean, ComputeShader, WaveSpectrum, Displacement",
+      "summary": "Catalog entry: ［Unity］海洋シミュレーションFFT Oceanを実装したい。Topics: FFT Ocean / Tessendorf / ComputeShader / Wave Spectrum / Displacement / Normal。Tags: Unity, ComputeShader, Shader, Rendering",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -1429,16 +1378,13 @@
         "Unity 6 / URP 17 / RenderGraph / Multipass / Stencil"
       ],
       "tags": [
-        "Unity6",
-        "URP17",
+        "Unity",
+        "URP",
         "RenderGraph",
-        "RenderFeature",
-        "Multipass",
-        "Stencil",
-        "ShaderTagId",
-        "RendererList"
+        "Rendering",
+        "Shader"
       ],
-      "summary": "Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】。Topics: Unity 6 / URP 17 / RenderGraph / Multipass / Stencil。Tags: Unity6, URP17, RenderGraph, RenderFeature, Multipass, Stencil",
+      "summary": "Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】。Topics: Unity 6 / URP 17 / RenderGraph / Multipass / Stencil。Tags: Unity, URP, RenderGraph, Rendering, Shader",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1471,14 +1417,13 @@
         "RenderGraph / RendererList / ShaderTagId / RenderStateBlock"
       ],
       "tags": [
+        "Unity",
+        "URP",
         "RenderGraph",
-        "RendererList",
-        "ShaderTagId",
-        "RenderStateBlock",
-        "PassData",
-        "URP17"
+        "Rendering",
+        "Shader"
       ],
-      "summary": "Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【解説編】。Topics: RenderGraph / RendererList / ShaderTagId / RenderStateBlock。Tags: RenderGraph, RendererList, ShaderTagId, RenderStateBlock, PassData, URP17",
+      "summary": "Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【解説編】。Topics: RenderGraph / RendererList / ShaderTagId / RenderStateBlock。Tags: Unity, URP, RenderGraph, Rendering, Shader",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1516,15 +1461,13 @@
         "Transparent / Depth Prepass / Frontmost Surface / Multipass / RenderGraph"
       ],
       "tags": [
-        "Transparent",
-        "DepthPrepass",
-        "Frontmost",
-        "Multipass",
+        "Unity",
+        "URP",
         "RenderGraph",
-        "Overdraw",
-        "InternalMesh"
+        "Rendering",
+        "Transparency"
       ],
-      "summary": "Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【実践編】。Topics: Transparent / Depth Prepass / Frontmost Surface / Multipass / RenderGraph。Tags: Transparent, DepthPrepass, Frontmost, Multipass, RenderGraph, Overdraw",
+      "summary": "Catalog entry: Unity、URP、RenderFeature を用いたマルチパスレンダリング【実践編】。Topics: Transparent / Depth Prepass / Frontmost Surface / Multipass / RenderGraph。Tags: Unity, URP, RenderGraph, Rendering, Transparency",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -1594,13 +1537,13 @@
         "ECS Graphics / DOTS Instancing"
       ],
       "tags": [
-        "ECSGraphics",
-        "DOTSInstancing",
-        "RenderMeshArray",
-        "MaterialMeshInfo",
-        "SRPBatcher"
+        "Unity",
+        "ECS",
+        "URP",
+        "Rendering",
+        "Optimization"
       ],
-      "summary": "Catalog entry: 【Unity】正式リリースされたばかりのECS Graphicsを触ってみた – DOTS Instancingとは？。Topics: ECS Graphics / DOTS Instancing。Tags: ECSGraphics, DOTSInstancing, RenderMeshArray, MaterialMeshInfo, SRPBatcher",
+      "summary": "Catalog entry: 【Unity】正式リリースされたばかりのECS Graphicsを触ってみた – DOTS Instancingとは？。Topics: ECS Graphics / DOTS Instancing。Tags: Unity, ECS, URP, Rendering, Optimization",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1633,14 +1576,13 @@
         "ECS Data-Oriented Design"
       ],
       "tags": [
+        "Unity",
         "ECS",
-        "Archetype",
-        "Chunk",
-        "Cache",
-        "IJobEntity",
-        "IEnableableComponent"
+        "Memory",
+        "Optimization",
+        "Performance"
       ],
-      "summary": "Catalog entry: Unity: ECSの性能を引き出すデータ設計の勘所。Topics: ECS Data-Oriented Design。Tags: ECS, Archetype, Chunk, Cache, IJobEntity, IEnableableComponent",
+      "summary": "Catalog entry: Unity: ECSの性能を引き出すデータ設計の勘所。Topics: ECS Data-Oriented Design。Tags: Unity, ECS, Memory, Optimization, Performance",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1678,14 +1620,13 @@
         "Pure DOTS / Entities Graphics"
       ],
       "tags": [
-        "PureDOTS",
-        "EntitiesGraphics",
-        "ISystem",
-        "IJobEntity",
-        "BatchRendererGroup",
+        "Unity",
+        "ECS",
+        "Rendering",
+        "Optimization",
         "Culling"
       ],
-      "summary": "Catalog entry: 【Unity】10万オブジェクトを回転させたらどこがボトルネックになるのか（後編：ISystemで一桁msへ）。Topics: Pure DOTS / Entities Graphics。Tags: PureDOTS, EntitiesGraphics, ISystem, IJobEntity, BatchRendererGroup, Culling",
+      "summary": "Catalog entry: 【Unity】10万オブジェクトを回転させたらどこがボトルネックになるのか（後編：ISystemで一桁msへ）。Topics: Pure DOTS / Entities Graphics。Tags: Unity, ECS, Rendering, Optimization, Culling",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1719,15 +1660,13 @@
         "Custom Unity Engine / ECS / Rendering Optimization"
       ],
       "tags": [
-        "Endfield",
-        "Unity改造",
+        "Unity",
         "ECS",
         "Rendering",
-        "DynamicShadow",
-        "Factory",
-        "HighPolygon"
+        "Optimization",
+        "Lighting"
       ],
-      "summary": "Catalog entry: 『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて。Topics: Custom Unity Engine / ECS / Rendering Optimization。Tags: Endfield, Unity改造, ECS, Rendering, DynamicShadow, Factory",
+      "summary": "Catalog entry: 『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて。Topics: Custom Unity Engine / ECS / Rendering Optimization。Tags: Unity, ECS, Rendering, Optimization, Lighting",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -1735,7 +1674,8 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [
-        "COL-MOBILE-RENDERING"
+        "COL-MOBILE-RENDERING",
+        "COL-UNITY-ECS"
       ],
       "relation_refs": [
         {
@@ -1760,16 +1700,13 @@
         "Custom ECS / C++ Rendering Pipeline / RenderGraph-like Resource Scheduling"
       ],
       "tags": [
-        "Endfield",
-        "CustomECS",
-        "SoA",
-        "C++Renderer",
-        "RenderGraph",
-        "ResourceAliasing",
-        "Culling",
-        "Batching"
+        "Unity",
+        "ECS",
+        "C++",
+        "Rendering",
+        "Optimization"
       ],
-      "summary": "Catalog entry: 『アークナイツ：エンドフィールド』開発者、“きびきび美麗グラフィック”の秘訣を明かす。がっつり魔改造Unityによる、汎用基盤と独自技術の「いいとこどり」。Topics: Custom ECS / C++ Rendering Pipeline / RenderGraph-like Resource Scheduling。Tags: Endfield, CustomECS, SoA, C++Renderer, RenderGraph, ResourceAliasing",
+      "summary": "Catalog entry: 『アークナイツ：エンドフィールド』開発者、“きびきび美麗グラフィック”の秘訣を明かす。がっつり魔改造Unityによる、汎用基盤と独自技術の「いいとこどり」。Topics: Custom ECS / C++ Rendering Pipeline / RenderGraph-like Resource Scheduling。Tags: Unity, ECS, C++, Rendering, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "ToTry",
@@ -1779,7 +1716,8 @@
       "collection_ids": [
         "COL-GPU-DRIVEN",
         "COL-MOBILE-RENDERING",
-        "COL-RENDERING-ARCHITECTURE"
+        "COL-RENDERING-ARCHITECTURE",
+        "COL-UNITY-ECS"
       ],
       "relation_refs": [
         {
@@ -2159,11 +2097,11 @@
         "Computer Graphics / Research"
       ],
       "tags": [
-        "千葉大学",
-        "CG",
-        "研究"
+        "Rendering",
+        "Lighting",
+        "Optimization"
       ],
-      "summary": "Catalog entry: 千葉大学 CG関連研究ニュース（詳細取得待ち）。Topics: Computer Graphics / Research。Tags: 千葉大学, CG, 研究",
+      "summary": "Catalog entry: 千葉大学 CG関連研究ニュース（詳細取得待ち）。Topics: Computer Graphics / Research。Tags: Rendering, Lighting, Optimization",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -2189,11 +2127,12 @@
       ],
       "tags": [
         "Rendering",
-        "GraphicsPipeline",
-        "WebGL",
-        "Shader"
+        "Voxel",
+        "Mesh",
+        "RayTracing",
+        "MachineLearning"
       ],
-      "summary": "Catalog entry: A Field Guide to Rendering。Topics: Rendering Fundamentals / Graphics Pipeline。Tags: Rendering, GraphicsPipeline, WebGL, Shader",
+      "summary": "Catalog entry: A Field Guide to Rendering。Topics: Rendering Fundamentals / Graphics Pipeline。Tags: Rendering, Voxel, Mesh, RayTracing, MachineLearning",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -2220,15 +2159,9 @@
       "tags": [
         "Unity",
         "Lighting",
-        "GI",
-        "Lightmap",
-        "LightProbe",
-        "ReflectionProbe",
-        "ColorSpace",
-        "LWRP",
         "HDRP"
       ],
-      "summary": "Catalog entry: 【Unity】より良い表現のためのライティング戦略。Topics: Unity Lighting / GI / Probe / Color Space。Tags: Unity, Lighting, GI, Lightmap, LightProbe, ReflectionProbe",
+      "summary": "Catalog entry: 【Unity】より良い表現のためのライティング戦略。Topics: Unity Lighting / GI / Probe / Color Space。Tags: Unity, Lighting, HDRP",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2349,14 +2282,11 @@
         "Voxel Meshing / Surface Nets / Unity"
       ],
       "tags": [
-        "SurfaceNets",
-        "Voxel",
         "Unity",
-        "C#",
-        "MeshSmoothing",
-        "Reddit"
+        "Voxel",
+        "Mesh"
       ],
-      "summary": "Catalog entry: Voxel Smoothing using SurfaceNets in Unity。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Voxel, Unity, C#, MeshSmoothing, Reddit",
+      "summary": "Catalog entry: Voxel Smoothing using SurfaceNets in Unity。Topics: Voxel Meshing / Surface Nets / Unity。Tags: Unity, Voxel, Mesh",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -2389,14 +2319,12 @@
         "Voxel Meshing / Naive Surface Nets / Unity"
       ],
       "tags": [
-        "NaiveSurfaceNets",
         "Unity",
         "C#",
-        "NativeArray",
-        "MarchingCubes",
-        "VoxelMesh"
+        "Voxel",
+        "Mesh"
       ],
-      "summary": "Catalog entry: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)。Topics: Voxel Meshing / Naive Surface Nets / Unity。Tags: NaiveSurfaceNets, Unity, C#, NativeArray, MarchingCubes, VoxelMesh",
+      "summary": "Catalog entry: Unityでボクセルデータをもとにメッシュを生成する方法(Naive Surface Nets)。Topics: Voxel Meshing / Naive Surface Nets / Unity。Tags: Unity, C#, Voxel, Mesh",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2444,14 +2372,11 @@
         "Voxel Meshing / Surface Nets / Godot"
       ],
       "tags": [
-        "SurfaceNets",
         "Godot",
-        "GDScript",
-        "SignedField",
-        "QuadMesh",
-        "DestructibleTerrain"
+        "Voxel",
+        "Mesh"
       ],
-      "summary": "Catalog entry: Implementing Surface Nets in Godot。Topics: Voxel Meshing / Surface Nets / Godot。Tags: SurfaceNets, Godot, GDScript, SignedField, QuadMesh, DestructibleTerrain",
+      "summary": "Catalog entry: Implementing Surface Nets in Godot。Topics: Voxel Meshing / Surface Nets / Godot。Tags: Godot, Voxel, Mesh",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2484,21 +2409,22 @@
         "Voxel LOD / Seamless Chunk Transitions"
       ],
       "tags": [
-        "VoxelLOD",
-        "SeamlessLOD",
-        "Octree",
-        "Geomorphing",
-        "Chunk",
-        "ComputeShader"
+        "Voxel",
+        "Mesh",
+        "LOD",
+        "ComputeShader",
+        "Culling"
       ],
-      "summary": "Catalog entry: Voxels and Seamless LOD Transitions。Topics: Voxel LOD / Seamless Chunk Transitions。Tags: VoxelLOD, SeamlessLOD, Octree, Geomorphing, Chunk, ComputeShader",
+      "summary": "Catalog entry: Voxels and Seamless LOD Transitions。Topics: Voxel LOD / Seamless Chunk Transitions。Tags: Voxel, Mesh, LOD, ComputeShader, Culling",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
       "confidence": "Unverified",
       "freshness": "Unknown",
       "source_note": null,
-      "collection_ids": [],
+      "collection_ids": [
+        "COL-VOXEL-GEOMETRY"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": true,
@@ -2516,14 +2442,10 @@
         "Isosurface Extraction / Surface Nets / Dual Methods"
       ],
       "tags": [
-        "SurfaceNets",
-        "NaiveSurfaceNets",
-        "MarchingCubes",
-        "DualContouring",
-        "Isosurface",
-        "NonManifold"
+        "Voxel",
+        "Mesh"
       ],
-      "summary": "Catalog entry: Smooth Voxel Terrain (Part 2)。Topics: Isosurface Extraction / Surface Nets / Dual Methods。Tags: SurfaceNets, NaiveSurfaceNets, MarchingCubes, DualContouring, Isosurface, NonManifold",
+      "summary": "Catalog entry: Smooth Voxel Terrain (Part 2)。Topics: Isosurface Extraction / Surface Nets / Dual Methods。Tags: Voxel, Mesh",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2561,14 +2483,10 @@
         "Isosurface Extraction / Dual Contouring"
       ],
       "tags": [
-        "DualContouring",
-        "HermiteData",
-        "QEF",
-        "SharpFeatures",
-        "Octree",
-        "NonManifold"
+        "Voxel",
+        "Mesh"
       ],
-      "summary": "Catalog entry: Dual Contouring Tutorial。Topics: Isosurface Extraction / Dual Contouring。Tags: DualContouring, HermiteData, QEF, SharpFeatures, Octree, NonManifold",
+      "summary": "Catalog entry: Dual Contouring Tutorial。Topics: Isosurface Extraction / Dual Contouring。Tags: Voxel, Mesh",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2601,13 +2519,11 @@
         "Voxel Meshing / Surface Nets / Community"
       ],
       "tags": [
-        "SurfaceNets",
-        "VoxelGameDev",
-        "ProceduralTerrain",
-        "MeshGeneration",
-        "Reddit"
+        "Voxel",
+        "Mesh",
+        "Performance"
       ],
-      "summary": "Catalog entry: I Wish I Found Surface Nets Sooner!。Topics: Voxel Meshing / Surface Nets / Community。Tags: SurfaceNets, VoxelGameDev, ProceduralTerrain, MeshGeneration, Reddit",
+      "summary": "Catalog entry: I Wish I Found Surface Nets Sooner!。Topics: Voxel Meshing / Surface Nets / Community。Tags: Voxel, Mesh, Performance",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -2634,14 +2550,12 @@
         "Voxel Meshing / Surface Nets / Unity"
       ],
       "tags": [
-        "SurfaceNets",
         "Unity",
         "C#",
-        "VoxelTerrain",
-        "MeshSmoothing",
-        "Shrinkage"
+        "Voxel",
+        "Mesh"
       ],
-      "summary": "Catalog entry: Understanding Surface Nets。Topics: Voxel Meshing / Surface Nets / Unity。Tags: SurfaceNets, Unity, C#, VoxelTerrain, MeshSmoothing, Shrinkage",
+      "summary": "Catalog entry: Understanding Surface Nets。Topics: Voxel Meshing / Surface Nets / Unity。Tags: Unity, C#, Voxel, Mesh",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2674,14 +2588,13 @@
         "Asset Chunking / On-Demand Download / Dependency Audit"
       ],
       "tags": [
-        "ChunkedDownload",
-        "AssetManager",
-        "PrimaryAssetLabel",
-        "AssetAudit",
-        "OnDemandDownload",
-        "BattleBreakers"
+        "UnrealEngine",
+        "AssetManagement",
+        "Load",
+        "Build",
+        "Optimization"
       ],
-      "summary": "Catalog entry: チャンク化による高速ダウンロードを可能にするツールと最適化の考察。Topics: Asset Chunking / On-Demand Download / Dependency Audit。Tags: ChunkedDownload, AssetManager, PrimaryAssetLabel, AssetAudit, OnDemandDownload, BattleBreakers",
+      "summary": "Catalog entry: チャンク化による高速ダウンロードを可能にするツールと最適化の考察。Topics: Asset Chunking / On-Demand Download / Dependency Audit。Tags: UnrealEngine, AssetManagement, Load, Build, Optimization",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2706,15 +2619,9 @@
         "Git / Version Control / Internal Model / Team Workflow"
       ],
       "tags": [
-        "Git",
-        "VersionControl",
-        "GitInternals",
-        "Branching",
-        "Reset",
-        "TeamWorkflow",
-        "CI/CD"
+        "Git"
       ],
-      "summary": "Catalog entry: Git 研修【MIXI 26新卒技術研修】。Topics: Git / Version Control / Internal Model / Team Workflow。Tags: Git, VersionControl, GitInternals, Branching, Reset, TeamWorkflow",
+      "summary": "Catalog entry: Git 研修【MIXI 26新卒技術研修】。Topics: Git / Version Control / Internal Model / Team Workflow。Tags: Git",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2740,17 +2647,8 @@
       "topics": [
         "Information Security / OWASP / Access Control / AI Security"
       ],
-      "tags": [
-        "InformationSecurity",
-        "CIA",
-        "OWASP",
-        "AccessControl",
-        "ZeroTrust",
-        "SecureDevelopment",
-        "AIDataLeak",
-        "Secrets"
-      ],
-      "summary": "Catalog entry: セキュリティ研修【MIXI 26新卒技術研修】。Topics: Information Security / OWASP / Access Control / AI Security。Tags: InformationSecurity, CIA, OWASP, AccessControl, ZeroTrust, SecureDevelopment",
+      "tags": [],
+      "summary": "Catalog entry: セキュリティ研修【MIXI 26新卒技術研修】。Topics: Information Security / OWASP / Access Control / AI Security",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2784,16 +2682,11 @@
         "ML Fundamentals / Model Lifecycle / MLOps"
       ],
       "tags": [
+        "AI",
         "MachineLearning",
-        "Inference",
-        "Training",
-        "Evaluation",
-        "MLOps",
-        "ModelOptimization",
-        "Deployment",
-        "Monitoring"
+        "Optimization"
       ],
-      "summary": "Catalog entry: AI研修 Day 1【MIXI 26新卒技術研修】。Topics: ML Fundamentals / Model Lifecycle / MLOps。Tags: MachineLearning, Inference, Training, Evaluation, MLOps, ModelOptimization",
+      "summary": "Catalog entry: AI研修 Day 1【MIXI 26新卒技術研修】。Topics: ML Fundamentals / Model Lifecycle / MLOps。Tags: AI, MachineLearning, Optimization",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2826,19 +2719,12 @@
         "LLM / RAG / Tool Use / AI Agent / Evaluation"
       ],
       "tags": [
+        "AI",
         "LLM",
-        "Transformer",
-        "Attention",
-        "Tokenization",
         "RAG",
-        "FunctionCalling",
-        "StructuredOutput",
-        "AIAgent",
-        "ReAct",
-        "HumanInTheLoop",
-        "LLMEvaluation"
+        "AIAgent"
       ],
-      "summary": "Catalog entry: AI研修 Day 2【MIXI 26新卒技術研修】。Topics: LLM / RAG / Tool Use / AI Agent / Evaluation。Tags: LLM, Transformer, Attention, Tokenization, RAG, FunctionCalling",
+      "summary": "Catalog entry: AI研修 Day 2【MIXI 26新卒技術研修】。Topics: LLM / RAG / Tool Use / AI Agent / Evaluation。Tags: AI, LLM, RAG, AIAgent",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -2876,17 +2762,8 @@
       "topics": [
         "Problem Framing / Hypothesis Building / Decision Making"
       ],
-      "tags": [
-        "ProblemFraming",
-        "HypothesisBuilding",
-        "MECE",
-        "KPITree",
-        "DataAnalysis",
-        "DecisionMaking",
-        "GenerativeAI",
-        "Validation"
-      ],
-      "summary": "Catalog entry: データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】。Topics: Problem Framing / Hypothesis Building / Decision Making。Tags: ProblemFraming, HypothesisBuilding, MECE, KPITree, DataAnalysis, DecisionMaking",
+      "tags": [],
+      "summary": "Catalog entry: データ活用研修 ～問いの設定と仮説の立て方～【MIXI 26新卒技術研修】。Topics: Problem Framing / Hypothesis Building / Decision Making",
       "key_facts": [],
       "review_state": "Reviewed",
       "use_state": "Reference",
@@ -5017,7 +4894,13 @@
       "topics": [
         "Unity AudioClip Import / PCM / ADPCM / Vorbis / Load Type / Audio Optimization"
       ],
-      "tags": [],
+      "tags": [
+        "Unity",
+        "Audio",
+        "Load",
+        "Memory",
+        "Optimization"
+      ],
       "summary": "Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。",
       "key_facts": [
         "長いBGMはVorbis + Streaming、UI短音はPCM + Decompress On Load、足音・衝突・武器音はADPCMまたはPCM + Decompress On Load、中尺SEと通常会話VoiceはVorbis + Compressed In Memoryが初期候補。",
@@ -5048,8 +4931,11 @@
         "Volumetric Fluid Rendering / Ray Marching / Jittering / TAA / Self Shadow / Scattering / Cubic Filtering"
       ],
       "tags": [
+        "Rendering",
         "Shader",
-        "TAA"
+        "TAA",
+        "Lighting",
+        "Texture"
       ],
       "summary": "ボリューメトリック流体の描画について、レイマーチング、ジッタリング、TAA、遮蔽ボリュームによるセルフシャドウ、散乱、Cubicフィルタリングを組み合わせて品質と負荷を両立する実装を解説する。",
       "key_facts": [
@@ -5080,7 +4966,9 @@
         "Grid Fluid Simulation / Stable Fluids / MacCormack Advection / Vorticity Confinement / Compute Shader"
       ],
       "tags": [
-        "Shader"
+        "Physics",
+        "ComputeShader",
+        "Voxel"
       ],
       "summary": "Stable Fluidsを基礎にしたグリッド流体へ、MacCormack法と渦度閉じ込めを導入し、数値散逸によるボケや渦の減衰を抑えてゲーム向けの動的な煙へ近づける実装を解説する。",
       "key_facts": [
@@ -5111,7 +4999,10 @@
         "Combustion Simulation / Fuel Oxygen Temperature Density / Compute Shader / Black Body Radiation"
       ],
       "tags": [
-        "Shader"
+        "Physics",
+        "ComputeShader",
+        "Voxel",
+        "Rendering"
       ],
       "summary": "密度・燃料・温度・酸素を連成させるリアルタイム向け燃焼モデルを、Reaction StepとCompute Shaderで実装し、温度ベースの黒体放射で爆発の発光色まで表現する。",
       "key_facts": [
@@ -5142,7 +5033,10 @@
         "GPU Fluid Optimization / FP16 / Kernel Fusion / RBGS / SOR / Multigrid / Memory Bandwidth"
       ],
       "tags": [
-        "Shader"
+        "ComputeShader",
+        "Optimization",
+        "Performance",
+        "Memory"
       ],
       "summary": "高解像度の流体シミュレーションをリアルタイム化するため、FP16化、遮蔽マップ低解像度化、Kernel Fusion、RBGS・SOR・Multigridによる圧力ソルバ最適化を段階的に解説する。",
       "key_facts": [
@@ -5173,7 +5067,11 @@
         "Hybrid Resolution / Occupancy Map / Dynamic Bounds / DispatchIndirect / GPU Bandwidth Optimization"
       ],
       "tags": [
-        "Shader"
+        "ComputeShader",
+        "Rendering",
+        "Optimization",
+        "Performance",
+        "Memory"
       ],
       "summary": "物理解像度と見た目の解像度を分離するHybrid Resolution、Occupancy Mapによる空領域スキップ、Dynamic BoundsとDispatchIndirectによる計算領域圧縮で、GPU帯域と描画負荷を削減する。",
       "key_facts": [
@@ -5203,8 +5101,14 @@
       "topics": [
         "Rendering / DrawCall / Culling / Camera / Particle / Shader runtime cost"
       ],
-      "tags": [],
-      "summary": "Catalog entry: Unityパフォーマンス最適化シリーズ――レンダリングモジュール。Topics: Rendering / DrawCall / Culling / Camera / Particle / Shader runtime cost",
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Optimization",
+        "Performance",
+        "Culling"
+      ],
+      "summary": "Catalog entry: Unityパフォーマンス最適化シリーズ――レンダリングモジュール。Topics: Rendering / DrawCall / Culling / Camera / Particle / Shader runtime cost。Tags: Unity, Rendering, Optimization, Performance, Culling",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5228,8 +5132,14 @@
       "topics": [
         "Mobile Rendering Optimization"
       ],
-      "tags": [],
-      "summary": "Catalog entry: あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（レンダリング編）。Topics: Mobile Rendering Optimization",
+      "tags": [
+        "Unity",
+        "Mobile",
+        "Rendering",
+        "Optimization",
+        "Performance"
+      ],
+      "summary": "Catalog entry: あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（レンダリング編）。Topics: Mobile Rendering Optimization。Tags: Unity, Mobile, Rendering, Optimization, Performance",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5253,8 +5163,14 @@
       "topics": [
         "UI Optimization / Loading"
       ],
-      "tags": [],
-      "summary": "Catalog entry: あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（UI+ロード編）。Topics: UI Optimization / Loading",
+      "tags": [
+        "Unity",
+        "Mobile",
+        "UI",
+        "Load",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（UI+ロード編）。Topics: UI Optimization / Loading。Tags: Unity, Mobile, UI, Load, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5278,8 +5194,14 @@
       "topics": [
         "Memory Optimization / Memory Leak"
       ],
-      "tags": [],
-      "summary": "Catalog entry: あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（メモリ編）。Topics: Memory Optimization / Memory Leak",
+      "tags": [
+        "Unity",
+        "Mobile",
+        "Memory",
+        "AssetManagement",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: あなたのモバイルゲーム開発の最適化時間を数ヶ月節約する方法（メモリ編）。Topics: Memory Optimization / Memory Leak。Tags: Unity, Mobile, Memory, AssetManagement, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5303,8 +5225,13 @@
       "topics": [
         "Lua Memory Profiling"
       ],
-      "tags": [],
-      "summary": "Catalog entry: Luaメモリ詳細診断。Topics: Lua Memory Profiling",
+      "tags": [
+        "Unity",
+        "Memory",
+        "Performance",
+        "C#"
+      ],
+      "summary": "Catalog entry: Luaメモリ詳細診断。Topics: Lua Memory Profiling。Tags: Unity, Memory, Performance, C#",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5328,8 +5255,14 @@
       "topics": [
         "Cartoon Rendering / Physics / SpriteAtlas / UI"
       ],
-      "tags": [],
-      "summary": "Catalog entry: カートゥーンレンダリングの制作の流れ。Topics: Cartoon Rendering / Physics / SpriteAtlas / UI",
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Shader",
+        "UI",
+        "Physics"
+      ],
+      "summary": "Catalog entry: カートゥーンレンダリングの制作の流れ。Topics: Cartoon Rendering / Physics / SpriteAtlas / UI。Tags: Unity, Rendering, Shader, UI, Physics",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5353,8 +5286,11 @@
       "topics": [
         "Unity Engine Module Profiling"
       ],
-      "tags": [],
-      "summary": "Catalog entry: Unityエンジンモジュール分析。Topics: Unity Engine Module Profiling",
+      "tags": [
+        "Unity",
+        "Performance"
+      ],
+      "summary": "Catalog entry: Unityエンジンモジュール分析。Topics: Unity Engine Module Profiling。Tags: Unity, Performance",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5378,8 +5314,14 @@
       "topics": [
         "Unity Memory Optimization"
       ],
-      "tags": [],
-      "summary": "Catalog entry: パフォーマンス最適化、歩きは止まらないーーメモリ編。Topics: Unity Memory Optimization",
+      "tags": [
+        "Unity",
+        "Mobile",
+        "Memory",
+        "AssetManagement",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: パフォーマンス最適化、歩きは止まらないーーメモリ編。Topics: Unity Memory Optimization。Tags: Unity, Mobile, Memory, AssetManagement, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5403,8 +5345,13 @@
       "topics": [
         "Memory Leak / Mono Heap / Asset Redundancy"
       ],
-      "tags": [],
-      "summary": "Catalog entry: パフォーマンス最適化、歩きは止まらないーーメモリ編2。Topics: Memory Leak / Mono Heap / Asset Redundancy",
+      "tags": [
+        "Unity",
+        "Memory",
+        "AssetManagement",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: パフォーマンス最適化、歩きは止まらないーーメモリ編2。Topics: Memory Leak / Mono Heap / Asset Redundancy。Tags: Unity, Memory, AssetManagement, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5428,8 +5375,14 @@
       "topics": [
         "Rendering Quality Levels / PBR / GPU Instancing / DrawCall"
       ],
-      "tags": [],
-      "summary": "Catalog entry: レンダリングレベルの設計方法。Topics: Rendering Quality Levels / PBR / GPU Instancing / DrawCall",
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Performance",
+        "Lighting",
+        "LOD"
+      ],
+      "summary": "Catalog entry: レンダリングレベルの設計方法。Topics: Rendering Quality Levels / PBR / GPU Instancing / DrawCall。Tags: Unity, Rendering, Performance, Lighting, LOD",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5453,8 +5406,14 @@
       "topics": [
         "Texture Optimization / Dithering"
       ],
-      "tags": [],
-      "summary": "Catalog entry: Unity画像最適化ツール- Ditherのディザリングに対する改善方法。Topics: Texture Optimization / Dithering",
+      "tags": [
+        "Unity",
+        "Texture",
+        "Optimization",
+        "Editor",
+        "C#"
+      ],
+      "summary": "Catalog entry: Unity画像最適化ツール- Ditherのディザリングに対する改善方法。Topics: Texture Optimization / Dithering。Tags: Unity, Texture, Optimization, Editor, C#",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5478,8 +5437,14 @@
       "topics": [
         "Animation / File Size Optimization"
       ],
-      "tags": [],
-      "summary": "Catalog entry: Unity動画ファイル最適化について。Topics: Animation / File Size Optimization",
+      "tags": [
+        "Unity",
+        "Animation",
+        "Memory",
+        "Optimization",
+        "Editor"
+      ],
+      "summary": "Catalog entry: Unity動画ファイル最適化について。Topics: Animation / File Size Optimization。Tags: Unity, Animation, Memory, Optimization, Editor",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5504,9 +5469,13 @@
         "ShaderLab Memory / Static Batching / Mono Allocation / Lightmap Bake"
       ],
       "tags": [
-        "Shader"
+        "Unity",
+        "Shader",
+        "Memory",
+        "Optimization",
+        "Lighting"
       ],
-      "summary": "Catalog entry: ShaderLabのメモリ最適化。Topics: ShaderLab Memory / Static Batching / Mono Allocation / Lightmap Bake。Tags: Shader",
+      "summary": "Catalog entry: ShaderLabのメモリ最適化。Topics: ShaderLab Memory / Static Batching / Mono Allocation / Lightmap Bake。Tags: Unity, Shader, Memory, Optimization, Lighting",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5530,8 +5499,14 @@
       "topics": [
         "Transparent Rendering / UI DrawCall / PSS / ShaderVariantCollection"
       ],
-      "tags": [],
-      "summary": "Catalog entry: 半透明レンダリングがパフォーマンスへの影響。Topics: Transparent Rendering / UI DrawCall / PSS / ShaderVariantCollection",
+      "tags": [
+        "Unity",
+        "Transparency",
+        "UI",
+        "Performance",
+        "Memory"
+      ],
+      "summary": "Catalog entry: 半透明レンダリングがパフォーマンスへの影響。Topics: Transparent Rendering / UI DrawCall / PSS / ShaderVariantCollection。Tags: Unity, Transparency, UI, Performance, Memory",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5555,8 +5530,14 @@
       "topics": [
         "AnimationClip / AssetBundle / LZ4 / LZMA / CRC"
       ],
-      "tags": [],
-      "summary": "Catalog entry: AnimationClipのABファイルサイズ。Topics: AnimationClip / AssetBundle / LZ4 / LZMA / CRC",
+      "tags": [
+        "Unity",
+        "Animation",
+        "AssetManagement",
+        "Build",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: AnimationClipのABファイルサイズ。Topics: AnimationClip / AssetBundle / LZ4 / LZMA / CRC。Tags: Unity, Animation, AssetManagement, Build, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5580,8 +5561,11 @@
       "topics": [
         "Lua CPU Profiling"
       ],
-      "tags": [],
-      "summary": "Catalog entry: UWAのLua CPUコスト分析サポート。Topics: Lua CPU Profiling",
+      "tags": [
+        "Unity",
+        "Performance"
+      ],
+      "summary": "Catalog entry: UWAのLua CPUコスト分析サポート。Topics: Lua CPU Profiling。Tags: Unity, Performance",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5605,8 +5589,14 @@
       "topics": [
         "Texture2DArray / Particle CPU-GPU Cost / AssetBundle"
       ],
-      "tags": [],
-      "summary": "Catalog entry: Texture2DArray。Topics: Texture2DArray / Particle CPU-GPU Cost / AssetBundle",
+      "tags": [
+        "Unity",
+        "Texture",
+        "Particle",
+        "Performance",
+        "AssetManagement"
+      ],
+      "summary": "Catalog entry: Texture2DArray。Topics: Texture2DArray / Particle CPU-GPU Cost / AssetBundle。Tags: Unity, Texture, Particle, Performance, AssetManagement",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5630,8 +5620,14 @@
       "topics": [
         "Bake / UI Atlas / Rendering / Animation"
       ],
-      "tags": [],
-      "summary": "Catalog entry: Unityベイク問題。Topics: Bake / UI Atlas / Rendering / Animation",
+      "tags": [
+        "Unity",
+        "Lighting",
+        "UI",
+        "Animation",
+        "Culling"
+      ],
+      "summary": "Catalog entry: Unityベイク問題。Topics: Bake / UI Atlas / Rendering / Animation。Tags: Unity, Lighting, UI, Animation, Culling",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5655,8 +5651,14 @@
       "topics": [
         "Asset Management / Resources / AssetBundle / Mipmap"
       ],
-      "tags": [],
-      "summary": "Catalog entry: アセット管理について。Topics: Asset Management / Resources / AssetBundle / Mipmap",
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load",
+        "Texture",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: アセット管理について。Topics: Asset Management / Resources / AssetBundle / Mipmap。Tags: Unity, AssetManagement, Load, Texture, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5680,8 +5682,14 @@
       "topics": [
         "AssetBundle Granularity / Multithreaded Rendering / Instantiate"
       ],
-      "tags": [],
-      "summary": "Catalog entry: アセットバンドル（Asset Bundle）粒度の計画。Topics: AssetBundle Granularity / Multithreaded Rendering / Instantiate",
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load",
+        "Memory",
+        "Performance"
+      ],
+      "summary": "Catalog entry: アセットバンドル（Asset Bundle）粒度の計画。Topics: AssetBundle Granularity / Multithreaded Rendering / Instantiate。Tags: Unity, AssetManagement, Load, Memory, Performance",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5705,8 +5713,14 @@
       "topics": [
         "Asset Management / Loading / Camera HDR / Standard Shader"
       ],
-      "tags": [],
-      "summary": "Catalog entry: アセット管理方式。Topics: Asset Management / Loading / Camera HDR / Standard Shader",
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Memory",
+        "Shader",
+        "Performance"
+      ],
+      "summary": "Catalog entry: アセット管理方式。Topics: Asset Management / Loading / Camera HDR / Standard Shader。Tags: Unity, AssetManagement, Memory, Shader, Performance",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5730,8 +5744,14 @@
       "topics": [
         "NavMesh / Async Loading / IL2CPP"
       ],
-      "tags": [],
-      "summary": "Catalog entry: ナビメッシュ情報導出。Topics: NavMesh / Async Loading / IL2CPP",
+      "tags": [
+        "Unity",
+        "AI",
+        "Load",
+        "Memory",
+        "Lighting"
+      ],
+      "summary": "Catalog entry: ナビメッシュ情報導出。Topics: NavMesh / Async Loading / IL2CPP。Tags: Unity, AI, Load, Memory, Lighting",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5755,8 +5775,14 @@
       "topics": [
         "Asset Unloading / Memory / Rendering"
       ],
-      "tags": [],
-      "summary": "Catalog entry: UnityアセットAPIアンインストールのテクニック。Topics: Asset Unloading / Memory / Rendering",
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Memory",
+        "Shader",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: UnityアセットAPIアンインストールのテクニック。Topics: Asset Unloading / Memory / Rendering。Tags: Unity, AssetManagement, Memory, Shader, Rendering",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5780,8 +5806,14 @@
       "topics": [
         "Managed Stripping / link.xml / AssetBundle / Graphics.Blit / UI"
       ],
-      "tags": [],
-      "summary": "Catalog entry: Unityのクリッピング規則。Topics: Managed Stripping / link.xml / AssetBundle / Graphics.Blit / UI",
+      "tags": [
+        "Unity",
+        "Build",
+        "AssetManagement",
+        "UI",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: Unityのクリッピング規則。Topics: Managed Stripping / link.xml / AssetBundle / Graphics.Blit / UI。Tags: Unity, Build, AssetManagement, UI, Rendering",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Historical",
@@ -5805,7 +5837,9 @@
       "topics": [
         "Range Query / Monoid Design / Segment Tree / Function Composition / Matrix / Semiring"
       ],
-      "tags": [],
+      "tags": [
+        "C++"
+      ],
       "summary": "区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。",
       "key_facts": [
         "セグメント木をモノイドの区間積を扱うデータ構造として捉え、Sは区間情報、opは隣接区間の情報から連結区間の情報を得る演算、eは空列の情報として設計する。",
@@ -5835,6 +5869,9 @@
         "Native Multimodal RAG / Gemini Embedding 2 / ChromaDB / Multimodal Retrieval / Matryoshka Representation Learning"
       ],
       "tags": [
+        "AI",
+        "MachineLearning",
+        "LLM",
         "RAG"
       ],
       "summary": "Gemini Embedding 2を使い、テキスト・画像・音声・動画・PDFを同一埋め込み空間で扱うマルチモーダルRAGをChromaDBと組み合わせて構築・検証する実装記事。",
@@ -5849,7 +5886,8 @@
       "freshness": "Current",
       "source_note": "sources/websites/notes/RES-20260904-026.md",
       "collection_ids": [
-        "COL-AI-AGENT-ENGINEERING"
+        "COL-AI-AGENT-ENGINEERING",
+        "COL-GAME-DEVELOPMENT-AI"
       ],
       "relation_refs": [],
       "eligibility": {
@@ -5867,7 +5905,10 @@
       "topics": [
         "Local LLM / llama.cpp / Gemma / Qwen / Vibe Coding / Development Resilience"
       ],
-      "tags": [],
+      "tags": [
+        "AI",
+        "LLM"
+      ],
       "summary": "クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。",
       "key_facts": [
         "Ollama・LM Studio・llama.cpp・MLXなどを使い、GPU必須ではないローカルLLM開発環境で1時間のハッカソンを実施した。",
@@ -5879,7 +5920,9 @@
       "confidence": "High",
       "freshness": "Current",
       "source_note": "sources/websites/notes/RES-20260904-027.md",
-      "collection_ids": [],
+      "collection_ids": [
+        "COL-GAME-DEVELOPMENT-AI"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": true,
@@ -5896,7 +5939,13 @@
       "topics": [
         "Hybrid Resolution / Independent 3D and UI Render Scale / RenderTexture / Forward+ / _ScaledScreenParams / Scriptable Renderer Feature"
       ],
-      "tags": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Rendering",
+        "UI",
+        "Optimization"
+      ],
       "summary": "Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。",
       "key_facts": [
         "低解像度RenderTextureへ3Dカメラを描画し、それを元の描画先へBlitした後にUIを通常解像度で描画する構成を採用する。",
@@ -5926,7 +5975,11 @@
         "Off-Screen Particles / Low-Resolution Rendering / Overdraw / Depth Downsampling / Alpha Blending / Mixed-Resolution Rendering"
       ],
       "tags": [
-        "Shader"
+        "Rendering",
+        "Particle",
+        "Transparency",
+        "Shader",
+        "Optimization"
       ],
       "summary": "大量の半透明パーティクルを低解像度のオフスクリーンバッファへ描画し、縮小深度・特殊なアルファ蓄積・必要箇所だけのフル解像度再描画を組み合わせて、オーバードローと画質のトレードオフを制御するGPU Gems 3の実践的な章。",
       "key_facts": [
@@ -5959,7 +6012,11 @@
         "Realtime Fluid Simulation / APIC / SWE / FFT Ocean / Compute Shader / Dynamic Simulation Domain / LOD"
       ],
       "tags": [
-        "Shader"
+        "Unity",
+        "URP",
+        "ComputeShader",
+        "Physics",
+        "LOD"
       ],
       "summary": "プレイヤー追従領域とFFT・SWE・APICの3層ハイブリッドを組み合わせ、遠景の軽量な海から近傍のインタラクティブな波・飛沫までをUnity URP上で統合するリアルタイム流体システムREIMUの設計と描画を解説する。",
       "key_facts": [
@@ -5991,8 +6048,11 @@
         "Realtime Photon Mapping / Water Caustics / Realtime Ray Tracing / Refraction / Chromatic Aberration / HDR"
       ],
       "tags": [
-        "Shader",
-        "RayTracing"
+        "DirectX",
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "Shader"
       ],
       "summary": "水面下のコースティクスを中心に、リアルタイムフォトンマッピング、レイキャスト、リアルタイムレイトレース、屈折色収差、HDRを組み合わせて水の質感を再現するDirectX 9世代向け技術デモ。",
       "key_facts": [
@@ -6020,8 +6080,11 @@
       "publisher": null,
       "kind": "website",
       "topics": [],
-      "tags": [],
-      "summary": "Catalog entry: Motion Reference（詳細確認待ち）",
+      "tags": [
+        "Animation",
+        "UI"
+      ],
+      "summary": "Catalog entry: Motion Reference（詳細確認待ち）。Tags: Animation, UI",
       "key_facts": [],
       "review_state": "Inbox",
       "use_state": "Reference",
@@ -6045,7 +6108,12 @@
       "topics": [
         "Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler"
       ],
-      "tags": [],
+      "tags": [
+        "Unity",
+        "Audio",
+        "AssetManagement",
+        "Memory"
+      ],
       "summary": "Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。",
       "key_facts": [
         "記事はUnity 6.5、CRI ADX、Wwise 2025.1.9、FMOD Studio 2.03系を比較対象として挙げ、調査基準日を2026-07-29としている。",
@@ -6075,7 +6143,10 @@
         "Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render"
       ],
       "tags": [
-        "Shader"
+        "Rendering",
+        "Particle",
+        "Transparency",
+        "Optimization"
       ],
       "summary": "半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。",
       "key_facts": [
@@ -6106,7 +6177,9 @@
         "Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"
       ],
       "tags": [
-        "C++"
+        "C++",
+        "Mesh",
+        "Memory"
       ],
       "summary": "OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。",
       "key_facts": [
@@ -6867,6 +6940,14 @@
         {
           "resource_id": "RES-20260730-011",
           "role": "overview"
+        },
+        {
+          "resource_id": "RES-20260904-026",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-20260904-027",
+          "role": "overview"
         }
       ]
     },
@@ -7080,6 +7161,14 @@
         {
           "resource_id": "RES-20260723-003",
           "role": "optimization"
+        },
+        {
+          "resource_id": "RES-20260724-001",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-20260724-002",
+          "role": "overview"
         }
       ]
     },
@@ -7124,6 +7213,10 @@
         },
         {
           "resource_id": "RES-DOC-8E5DC32C8B1F",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-20260730-004",
           "role": "overview"
         }
       ]
