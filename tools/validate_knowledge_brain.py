@@ -86,8 +86,9 @@ def validate():
     byid={d['resourceId']:d for d in identities}
     for d in presentation:
         identity=byid.get(d.get('resourceId'),{})
-        for field,source_field in [('documentId','documentId'),('driveId','driveId'),('title','displayTitle'),('canonicalUrl','canonicalUrl'),('thumbnail','thumbnail')]:
-            if d.get(field)!=identity.get(source_field):errors.append('Document presentation identity/title/Original mismatch')
+        for field,source_field in [('documentId','documentId'),('driveId','driveId'),('title','displayTitle'),('canonicalUrl','canonicalUrl'),('thumbnail','thumbnail'),('domains','domains')]:
+            expected=identity.get(source_field,[]) if field=='domains' else identity.get(source_field)
+            if d.get(field)!=expected:errors.append('Document presentation identity/title/Original mismatch')
     return errors
 
 if __name__=='__main__':

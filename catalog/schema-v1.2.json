@@ -1,6 +1,10 @@
 {
-  "schemaVersion": "1.1.0",
-  "resourceKinds": ["website", "drive", "document"],
+  "schemaVersion": "1.2.0",
+  "resourceKinds": [
+    "website",
+    "drive",
+    "document"
+  ],
   "website": {
     "required": [
       "id",
@@ -12,6 +16,7 @@
       "useState",
       "confidence",
       "freshness",
+      "category",
       "tags"
     ],
     "optional": [
@@ -33,14 +38,42 @@
     "registrationRequired": [
       "publisher",
       "authors",
-      "publishedAt"
+      "publishedAt",
+      "category"
     ]
   },
   "enums": {
-    "reviewState": ["Inbox", "Triaged", "Reviewed", "NeedsReview", "Archived"],
-    "useState": ["Reference", "ToTry", "Experimental", "Adopted", "Rejected", "Historical"],
-    "confidence": ["High", "Medium", "Low", "Unverified"],
-    "freshness": ["Current", "Aging", "Stale", "Unknown"]
+    "reviewState": [
+      "Inbox",
+      "Triaged",
+      "Reviewed",
+      "NeedsReview",
+      "Archived"
+    ],
+    "useState": [
+      "Reference",
+      "ToTry",
+      "Experimental",
+      "Adopted",
+      "Rejected",
+      "Historical"
+    ],
+    "confidence": [
+      "High",
+      "Medium",
+      "Low",
+      "Unverified"
+    ],
+    "freshness": [
+      "Current",
+      "Aging",
+      "Stale",
+      "Unknown"
+    ],
+    "category": [
+      "Tech",
+      "Idea"
+    ]
   },
   "migrationPolicy": {
     "inferMissingFacts": false,
@@ -48,6 +81,7 @@
     "unknownConfidence": "Unverified",
     "unknownFreshness": "Unknown",
     "preserveResourceId": true,
-    "websiteRegistrationMetadataRequiredFrom": "2026-10-01"
+    "websiteRegistrationMetadataRequiredFrom": "2026-10-01",
+    "legacyWebsiteMetadataMaxId": "RES-20260730-014"
   }
 }

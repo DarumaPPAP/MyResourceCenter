@@ -783,7 +783,10 @@
       "AlanWake2"
     ],
     "publicationState": "public-metadata-approved",
-    "reason": "Original exceeds workspace download_file 32 MiB limit"
+    "reason": "Original exceeds workspace download_file 32 MiB limit",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-DOC-9CA90BB066DA",
@@ -906,7 +909,10 @@
     "sourceSha256": "a8f6699d4bd52f3b9bb91219f17ad664118c216e853808ffae5ee6ad03f03d94",
     "firstUnit": 1,
     "reason": null,
-    "acquisition": "google-drive-connector-original"
+    "acquisition": "google-drive-connector-original",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-20260812-045",
@@ -1216,7 +1222,10 @@
       "TemporalFiltering",
       "VRAM"
     ],
-    "publicationState": "public-metadata-approved"
+    "publicationState": "public-metadata-approved",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-20260812-026",
@@ -1443,7 +1452,10 @@
     "sourceSha256": "abca40d37b9e224a261eba9b927372c2e48593254f4fbf56bdef6ae49f8c1c93",
     "firstUnit": 1,
     "reason": null,
-    "acquisition": "google-drive-connector-original"
+    "acquisition": "google-drive-connector-original",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-20260812-028",
@@ -1855,7 +1867,10 @@
       "DOOM"
     ],
     "publicationState": "public-metadata-approved",
-    "reason": "Original exceeds workspace download_file 32 MiB limit"
+    "reason": "Original exceeds workspace download_file 32 MiB limit",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-20260808-001",
@@ -2402,7 +2417,10 @@
       "ProbeWeighting"
     ],
     "publicationState": "public-metadata-approved",
-    "reason": "Original exceeds workspace download_file 32 MiB limit"
+    "reason": "Original exceeds workspace download_file 32 MiB limit",
+    "domains": [
+      "AI"
+    ]
   },
   {
     "resourceId": "RES-DOC-F560B515B11B",
@@ -2527,7 +2545,10 @@
     "sourceSha256": "1d7ba3352380edbbd09d712c7dcfb1d758a8978af4c0cacc702bd1f464d998ca",
     "firstUnit": 1,
     "reason": "No native main heading found; using filename without OCR.",
-    "acquisition": "google-drive-connector-original"
+    "acquisition": "google-drive-connector-original",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-20260816-013",
@@ -2611,7 +2632,10 @@
       "CharacterRendering"
     ],
     "publicationState": "public-metadata-approved",
-    "reason": "Original exceeds workspace download_file 32 MiB limit"
+    "reason": "Original exceeds workspace download_file 32 MiB limit",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-DOC-E32D3A630AB0",
@@ -2643,7 +2667,10 @@
     "sourceSha256": "08bd00996113f52d8258fec5f8774dd9d098597dc09f90c8342e5d023ab3f89c",
     "firstUnit": 1,
     "reason": "No native main heading found; using filename without OCR.",
-    "acquisition": "google-drive-connector-original"
+    "acquisition": "google-drive-connector-original",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-DOC-5E758CD2CEDD",
@@ -2673,7 +2700,10 @@
       "HypeHype"
     ],
     "publicationState": "public-metadata-approved",
-    "reason": "Original exceeds workspace download_file 32 MiB limit"
+    "reason": "Original exceeds workspace download_file 32 MiB limit",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-20260812-001",
@@ -2810,7 +2840,10 @@
       "PostEffect"
     ],
     "publicationState": "public-metadata-approved",
-    "reason": "Original exceeds workspace download_file 32 MiB limit"
+    "reason": "Original exceeds workspace download_file 32 MiB limit",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-20260812-029",
@@ -2865,7 +2898,10 @@
       "TAA",
       "ProjectContext"
     ],
-    "publicationState": "public-metadata-approved"
+    "publicationState": "public-metadata-approved",
+    "domains": [
+      "Graphics"
+    ]
   },
   {
     "resourceId": "RES-20260812-008",

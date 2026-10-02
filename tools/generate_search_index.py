@@ -30,7 +30,7 @@ def build_search_index(evidence_index: dict | None = None) -> dict:
         source_file = str(source.get("fileName") or "")
         doc_meta = metadata.get(source_file, {})
         tags = list(doc_meta.get("tags") or [])
-        domains = canonical_domains(tags, taxonomy)
+        domains = list(doc_meta.get("domains") or canonical_domains(tags, taxonomy))
 
         for item in document.get("evidence", []):
             evidence_id = str(item.get("id") or "")

@@ -12,7 +12,7 @@ RULES={'COL-OIT':{'anchors':['OIT','AVBOIT','Order Independent Transparency'],'s
 COLS=[{'id':'COL-OIT','title':'OIT','description':'Reading guide','topics':['OIT','Transparency'],'resources':[]},{'id':'COL-VOL','title':'Volumetrics','description':'Reading guide','topics':['VolumetricRendering'],'resources':[]}]
 
 def res(key='RES-A',**kw):
-    return {'id':key,'kind':'website','title':'Resource','url':'https://example.com/'+key,'tags':[],'topics':[],**kw}
+    return {'id':key,'kind':'website','title':'Resource','url':'https://example.com/'+key,'category':'Tech','tags':[],'topics':[],**kw}
 
 class AssignmentTests(unittest.TestCase):
     def test_language_tag_normalization_keeps_csharp_and_cpp_distinct(self):
@@ -339,6 +339,15 @@ class CollectionCandidateQualityTests(unittest.TestCase):
                 self.assertEqual(merge_candidate_queue(removed,existing),existing)
 
 class CompactTests(unittest.TestCase):
+    def test_category_is_a_website_routing_field_and_null_for_documents(self):
+        for category in ('Tech','Idea'):
+            website=res(category=category);idx=build_compact([website],[],[],[])
+            self.assertEqual(idx['resources'][0]['category'],category)
+            self.assertEqual(validate_compact(idx,[website],[],[],[]),[])
+        document=res(kind='document',documentId='DOC-A')
+        identity={'resourceId':document['id'],'documentId':'DOC-A','driveId':'drive_A','canonicalUrl':'https://drive.google.com/file/d/drive_A/view','displayTitle':'Document','sourceStatus':'PENDING_ORIGINAL_RETRIEVAL'}
+        self.assertIsNone(build_compact([document],[identity],[],[])['resources'][0]['category'])
+
     def test_document_direct_pointer_and_final_title(self):
         r=res(kind='document',title='Old',documentId='DOC-A')
         d={'resourceId':'RES-A','documentId':'DOC-A','driveId':'drive_A','canonicalUrl':'https://drive.google.com/file/d/drive_A/view','displayTitle':'Actual','sourceStatus':'PENDING_ORIGINAL_RETRIEVAL'}

@@ -10,6 +10,7 @@ from resource_identity import unsafe_url_values
 from thumbnail_artifact import validate_thumbnail_asset,no_symlink_path,stable_thumbnail_path
 from website_facets import normalize_author, normalize_site_key, website_host
 from site_icon import site_icon_path, validate_site_icon
+from taxonomy_contract import CANONICAL_TAGS, CATEGORIES
 
 
 def load_json(path: Path):
@@ -192,6 +193,9 @@ def validate(path: Path) -> list[str]:
             allowed.add("id")
 
         for index, row in enumerate(data):
+            if not isinstance(row, dict):
+                errors.append(f"{name}[{index}] must be an object")
+                continue
             unknown = set(row) - allowed
             if unknown:
                 errors.append(f"{name}[{index}] unknown public fields: {sorted(unknown)}")
@@ -208,6 +212,36 @@ def validate(path: Path) -> list[str]:
     if websites_path.is_file():
         websites = load_json(websites_path)
         errors.extend(validate_site_icons(path, websites))
+        taxonomy_path = path / "taxonomy.json"
+        if taxonomy_path.is_file() and isinstance(websites, list):
+            taxonomy = load_json(taxonomy_path)
+            categories = taxonomy.get("categories", {})
+            tags = taxonomy.get("tags", {})
+            if not isinstance(categories, dict): categories = {}
+            if not isinstance(tags, dict): tags = {}
+            if set(categories) != CATEGORIES:
+                errors.append("public taxonomy categories must be exactly Tech and Idea")
+            if set(tags) != set(CANONICAL_TAGS):
+                errors.append("public taxonomy must contain the exact 50 flat canonical tags")
+            for key, entry in tags.items():
+                if not isinstance(entry, dict) or set(entry) != {"displayName", "aliases"} or entry.get("displayName") != key or entry.get("aliases") != []:
+                    errors.append(f"public taxonomy tag {key} is not a flat v2 entry")
+            for index, row in enumerate(websites):
+                if not isinstance(row, dict):
+                    continue
+                if not isinstance(row.get("category"), str) or row.get("category") not in CATEGORIES:
+                    errors.append(f"websites[{index}] has invalid Category")
+                if not isinstance(row.get("tags"), list) or any(not isinstance(tag,str) or tag not in tags for tag in row.get("tags", [])):
+                    errors.append(f"websites[{index}] has a non-canonical Tag")
+            resources_path = path / "resources.json"
+            if resources_path.is_file():
+                resources = {row.get("id"): row for row in load_json(resources_path) if isinstance(row, dict)}
+                for row in websites:
+                    if not isinstance(row, dict):
+                        continue
+                    resource = resources.get(row.get("id"))
+                    if not resource or resource.get("category") != row.get("category") or resource.get("tags") != row.get("tags"):
+                        errors.append(f"{row.get('id')}: public Website/Resource Category or Tag mismatch")
 
     manifest = path / "manifest.json"
     if not manifest.exists():

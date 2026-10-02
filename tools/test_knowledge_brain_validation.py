@@ -32,7 +32,7 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(self.validate(relation_candidates=queue))
         self.assertTrue(self.validate(relation_candidates=queue*2))
     def candidate_inputs(self):
-        resources=[{'id':f'RES-{i}','kind':'website','title':title,'url':f'https://example.com/{i}','topics':['RayTracing'],'tags':[]} for i,title in enumerate(['Ray tracing basics','Ray tracing implementation','Ray tracing production case'])]
+        resources=[{'id':f'RES-{i}','kind':'website','title':title,'url':f'https://example.com/{i}','category':'Tech','topics':['RayTracing'],'tags':[]} for i,title in enumerate(['Ray tracing basics','Ray tracing implementation','Ray tracing production case'])]
         _,assignments,_,_=backfill(resources,[],{})
         candidates=new_collection_candidates(resources,assignments,{'RayTracing'})
         return {'resources':resources,'identities':[],'assignments':assignments,'collection_candidates':candidates,'compact':build_compact(resources,[],[],[])}

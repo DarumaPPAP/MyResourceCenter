@@ -101,6 +101,9 @@ def _validate_metadata(root,metadata):
     if not isinstance(topics,list) or any(not isinstance(t,str) or not t.strip() for t in topics):raise ValueError('topics must be non-empty metadata strings')
 
 def _validate_website_metadata(root,metadata):
+    category=metadata.get('category')
+    taxonomy=load_json(Path(root)/'catalog/taxonomy.json')
+    if not isinstance(category,str) or category not in taxonomy.get('categories',{}):raise ValueError('new Website registration requires category Tech or Idea')
     for field in ('publisher','authors','publishedAt'):
         if field not in metadata or metadata[field] is None:
             raise ValueError(f'new Website registration requires {field}')
@@ -134,7 +137,7 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
         resource={'id':rid,'kind':'website','title':title['title'],'url':url,'canonicalUrl':canonical,
             'registeredAt':metadata.get('registeredAt') or date.today().isoformat(),
             'reviewState':'Triaged' if source_readable else 'Inbox','useState':'Reference',
-            'confidence':'Unverified','freshness':'Unknown','tags':list(metadata.get('tags') or []),
+            'confidence':'Unverified','freshness':'Unknown','category':metadata['category'],'tags':list(metadata.get('tags') or []),
             'topics':list(metadata.get('topics') or []),'publisher':metadata['publisher'],
             'authors':list(metadata['authors']),'publishedAt':metadata['publishedAt'],
             'titleProvenance':title['titleProvenance'],'titleStatus':title['titleStatus'],

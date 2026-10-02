@@ -31,8 +31,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Optimization",
+      "Performance",
+      "Culling"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-002",
@@ -66,8 +73,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Mobile",
+      "Rendering",
+      "Optimization",
+      "Performance"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-003",
@@ -101,8 +115,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Mobile",
+      "UI",
+      "Load",
+      "Optimization"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-004",
@@ -136,8 +157,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Mobile",
+      "Memory",
+      "AssetManagement",
+      "Optimization"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-005",
@@ -171,8 +199,14 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Memory",
+      "Performance",
+      "C#"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-006",
@@ -206,8 +240,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Shader",
+      "UI",
+      "Physics"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-007",
@@ -241,8 +282,12 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Performance"
+    ],
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260904-008",
@@ -276,8 +321,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Mobile",
+      "Memory",
+      "AssetManagement",
+      "Optimization"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-009",
@@ -311,8 +363,14 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Memory",
+      "AssetManagement",
+      "Optimization"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-010",
@@ -346,8 +404,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Performance",
+      "Lighting",
+      "LOD"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-011",
@@ -381,8 +446,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Texture",
+      "Optimization",
+      "Editor",
+      "C#"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-012",
@@ -416,8 +488,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Animation",
+      "Memory",
+      "Optimization",
+      "Editor"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-013",
@@ -452,9 +531,14 @@
     "freshness": "Stale",
     "sourceNote": null,
     "tags": [
-      "Shader"
+      "Unity",
+      "Shader",
+      "Memory",
+      "Optimization",
+      "Lighting"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-014",
@@ -488,8 +572,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Transparency",
+      "UI",
+      "Performance",
+      "Memory"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-015",
@@ -523,8 +614,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Animation",
+      "AssetManagement",
+      "Build",
+      "Optimization"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-016",
@@ -558,8 +656,12 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Performance"
+    ],
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260904-017",
@@ -593,8 +695,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Texture",
+      "Particle",
+      "Performance",
+      "AssetManagement"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-018",
@@ -628,8 +737,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Lighting",
+      "UI",
+      "Animation",
+      "Culling"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-019",
@@ -663,8 +779,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "AssetManagement",
+      "Load",
+      "Texture",
+      "Optimization"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-020",
@@ -698,8 +821,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "AssetManagement",
+      "Load",
+      "Memory",
+      "Performance"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-021",
@@ -733,8 +863,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "AssetManagement",
+      "Memory",
+      "Shader",
+      "Performance"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-022",
@@ -768,8 +905,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "AI",
+      "Load",
+      "Memory",
+      "Lighting"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-023",
@@ -803,8 +947,15 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "AssetManagement",
+      "Memory",
+      "Shader",
+      "Rendering"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260904-024",
@@ -838,7 +989,14 @@
     "confidence": "Medium",
     "freshness": "Stale",
     "sourceNote": null,
-    "tags": [],
-    "visibility": "public-metadata"
+    "tags": [
+      "Unity",
+      "Build",
+      "AssetManagement",
+      "UI",
+      "Rendering"
+    ],
+    "visibility": "public-metadata",
+    "category": "Tech"
   }
 ]

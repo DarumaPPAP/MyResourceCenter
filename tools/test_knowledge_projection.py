@@ -16,13 +16,13 @@ class ProjectionTests(unittest.TestCase):
         (self.root/'security/public-schema.json').write_text(json.dumps(schema))
         self.schema=self.root/'security/public-schema.json'
         self.docs=[{'resourceId':'RES-A','documentId':'DOC-A','driveId':'drive_A','title':'Actual title','sourceFormat':'PDF','thumbnail':None,'engine':'General','level':'implementation','tags':['OIT'],'canonicalUrl':'https://drive.google.com/file/d/drive_A/view','publicationState':'public-metadata-approved','titleProvenance':'native-heading','thumbnailStatus':'PENDING_RENDERER','privateSource':{'secret':'private'}}]
-        site={'id':'RES-site','kind':'website','title':'Site article','url':'https://example.com/article','canonicalUrl':'https://example.com/article','publisher':'Example','authors':['Ａlice  Smith'],'publishedAt':'2026-09-30','contentType':'technical-article','topics':[],'tags':[],'visibility':'public-metadata'}
+        site={'id':'RES-site','kind':'website','title':'Site article','url':'https://example.com/article','canonicalUrl':'https://example.com/article','publisher':'Example','authors':['Ａlice  Smith'],'publishedAt':'2026-09-30','contentType':'technical-article','category':'Tech','topics':[],'tags':[],'visibility':'public-metadata'}
         for name,value in {'resources.json':{'shards':['resources-01.json']},'resources-01.json':[{'id':'RES-A','kind':'document','title':'Actual title','url':'https://drive.google.com/file/d/drive_A/view','visibility':'public-metadata','token':'private'},site,{'id':'RES-private','kind':'document','title':'Private','visibility':'private','url':'https://example.com/private'}],
             'websites.json':{'shards':['websites-01.json']},'websites-01.json':[site],
             'website-facet-approvals.json':{'schemaVersion':'1.0.0','sites':[{'key':'example.com','displayName':'Example'}],'authors':[{'key':'alice smith','displayName':'Alice Smith'}]},
             'website-facet-candidates.json':[{'kind':'site','key':'private.example','status':'pending','reviewNote':'must stay private'}],
             'legacy-document-metadata.json':[],'document-presentation.json':self.docs,
-            'taxonomy.json':{'schemaVersion':'1.0.0','tags':{},'domains':{},'engines':{}},'collection-rules.json':{'COL-A':{'category':'Rendering'}},
+            'taxonomy.json':json.loads((Path(__file__).parents[1]/'catalog/taxonomy.json').read_text()),'collection-rules.json':{'COL-A':{'category':'Rendering'}},
             'collections.json':[{'id':'COL-A','title':'Guide','description':'A','topics':['OIT'],'resources':[{'id':'RES-A','role':'foundation','evidence':'private'},{'id':'RES-private','role':'advanced'}]}],
             'relations.json':[{'from':'RES-A','to':'RES-private','relation':'related'}]}.items():
             (self.root/'catalog'/name).write_text(json.dumps(value))
@@ -113,6 +113,13 @@ class ProjectionTests(unittest.TestCase):
         facets=json.loads(facets_path.read_text())
         self.assertEqual(facets,{'schemaVersion':'1.0.0','sites':[],'authors':[]})
         website=json.loads((output/'websites.json').read_text())[0]
+        self.assertEqual(website['category'],'Tech')
+        resource_by_id={row['id']:row for row in json.loads((output/'resources.json').read_text())}
+        self.assertEqual(resource_by_id['RES-site']['category'],'Tech')
+        self.assertEqual(resource_by_id['RES-site']['tags'],website['tags'])
+        taxonomy=json.loads((output/'taxonomy.json').read_text())
+        self.assertEqual(set(taxonomy['categories']),{'Tech','Idea'})
+        self.assertEqual(len(taxonomy['tags']),50)
         self.assertNotIn('authorKeys',website)
         self.assertTrue((output/'assets/generated/site-icons/example.com.png').is_file())
         self.assertFalse((output/'assets/generated/site-icons/orphan.example.png').exists())

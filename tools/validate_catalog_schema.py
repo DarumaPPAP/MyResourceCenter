@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
-SCHEMA_PATH = CATALOG / "schema-v1.1.json"
+SCHEMA_PATH = CATALOG / "schema-v1.2.json"
 TAXONOMY_PATH = CATALOG / "taxonomy.json"
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -101,17 +101,20 @@ def validate() -> list[str]:
         errors.append("website IDs must be unique")
 
     enum_rules = schema["enums"]
+    category_values = set(taxonomy.get("categories", {}))
+    if category_values != set(enum_rules.get("category", [])):
+        errors.append("schema Category values must match the canonical taxonomy categories")
     required = schema["website"]["required"]
     registration_required = schema["website"].get("registrationRequired", [])
     registration_cutover = iso_date(schema.get("migrationPolicy", {}).get("websiteRegistrationMetadataRequiredFrom"))
     canonical_urls: dict[str, str] = {}
     resources_by_id = {row.get("id"): row for row in resources}
-    legacy_cutoff = taxonomy.get("policies", {}).get("legacyUnknownTagMaxWebsiteId")
+    legacy_cutoff = schema.get("migrationPolicy", {}).get("legacyWebsiteMetadataMaxId")
 
     for row in websites:
         source_id = row.get("id", "<unknown>")
         if "status" in row or "topic" in row:
-            errors.append(f"{source_id}: legacy status/topic field remains after v1.1 migration")
+            errors.append(f"{source_id}: legacy status/topic field remains after v1.2 migration")
 
         for field in required:
             if field not in row:
@@ -119,6 +122,8 @@ def validate() -> list[str]:
 
         if row.get("kind") != "website":
             errors.append(f"{source_id}: website kind must be 'website'")
+        if not isinstance(row.get("category"), str) or row.get("category") not in category_values:
+            errors.append(f"{source_id}: category must be Tech or Idea")
 
         for field in ("reviewState", "useState", "confidence", "freshness"):
             value = row.get(field)
@@ -148,7 +153,7 @@ def validate() -> list[str]:
         registered_date = iso_date(registered_at)
         if not is_legacy:
             if registered_date is None:
-                errors.append(f"{source_id}: new v1.1 website requires registeredAt YYYY-MM-DD")
+                errors.append(f"{source_id}: new v1.2 website requires registeredAt YYYY-MM-DD")
         elif registered_at is not None and registered_date is None:
             errors.append(f"{source_id}: invalid registeredAt: {registered_at!r}")
 
@@ -184,6 +189,9 @@ def validate() -> list[str]:
             ):
                 if resource.get(field) != row.get(field):
                     errors.append(f"{source_id}: website/resources field mismatch: {field}")
+            for field in ("category", "tags"):
+                if resource.get(field) != row.get(field):
+                    errors.append(f"{source_id}: website/resources field mismatch: {field}")
 
     return errors
 
@@ -191,11 +199,11 @@ def validate() -> list[str]:
 def main() -> None:
     errors = validate()
     if errors:
-        print("FAILED: Catalog Schema v1.1")
+        print("FAILED: Catalog Schema v1.2")
         for error in errors:
             print("-", error)
         raise SystemExit(1)
-    print("OK: Catalog Schema v1.1")
+    print("OK: Catalog Schema v1.2")
 
 
 if __name__ == "__main__":

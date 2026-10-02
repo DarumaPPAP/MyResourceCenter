@@ -14,17 +14,9 @@
     "confidence": "Unverified",
     "freshness": "Unknown",
     "sourceNote": null,
-    "tags": [
-      "ProblemFraming",
-      "HypothesisBuilding",
-      "MECE",
-      "KPITree",
-      "DataAnalysis",
-      "DecisionMaking",
-      "GenerativeAI",
-      "Validation"
-    ],
-    "visibility": "public-metadata"
+    "tags": [],
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260808-001",

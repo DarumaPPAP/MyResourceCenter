@@ -15,15 +15,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "STP",
-      "RenderGraph",
+      "Unity",
       "URP",
-      "UI",
-      "Depth",
-      "MotionVector",
-      "CameraStack"
+      "STP",
+      "Upscaling",
+      "RenderGraph"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-002",
@@ -41,14 +40,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "学マス",
-      "ライティング",
-      "反射",
-      "モバイル",
-      "ライブ",
-      "URP"
+      "Unity",
+      "Mobile",
+      "URP",
+      "Lighting",
+      "Optimization"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-003",
@@ -66,12 +65,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "学マス",
-      "3D",
-      "キャラクター",
-      "考察"
+      "Unity",
+      "Mobile",
+      "Rendering",
+      "PostProcessing",
+      "Anti-Aliasing"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260714-004",
@@ -89,12 +90,11 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "学マス",
-      "ライティング",
-      "キャラクター",
-      "リムライト"
+      "Unity",
+      "Lighting"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-005",
@@ -112,15 +112,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "学マス",
-      "モデリング",
-      "Def",
-      "ランプ",
-      "GraphicsBuffer",
-      "頂点カラー",
-      "デカール"
+      "Unity",
+      "Shader",
+      "Texture",
+      "Lighting",
+      "Animation"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-006",
@@ -138,13 +137,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
+      "Unity",
       "ECS",
-      "スキニング",
+      "Mesh",
       "Animation",
-      "群衆",
-      "CPU最適化"
+      "C#"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-007",
@@ -162,12 +162,12 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "IDOLY PRIDE",
-      "初音ミク",
-      "コラボ",
-      "キャラクター表現"
+      "Mobile",
+      "Animation",
+      "Camera"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260714-008",
@@ -185,13 +185,13 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "360ライブ",
-      "カメラ",
-      "ライブ",
-      "LOD",
-      "背景"
+      "Mobile",
+      "Camera",
+      "Animation",
+      "Physics"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-009",
@@ -209,13 +209,13 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "Timeline",
-      "VolumeProfile",
-      "SubAsset",
-      "EditorTool",
-      "PostEffect"
+      "Unity",
+      "Editor",
+      "PostProcessing",
+      "C#"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-010",
@@ -233,10 +233,13 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "QualiArts",
-      "未調査"
+      "Unity",
+      "Mesh",
+      "Animation",
+      "Camera"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260714-011",
@@ -254,10 +257,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "QualiArts",
-      "未調査"
+      "Unity",
+      "Animation",
+      "Physics",
+      "C#",
+      "Optimization"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-012",
@@ -275,10 +282,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "QualiArts",
-      "未調査"
+      "Unity",
+      "URP",
+      "Rendering",
+      "Mesh",
+      "C#"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-013",
@@ -296,13 +307,12 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "Cinemachine",
-      "OrbitalCamera",
-      "PhysicalCamera",
-      "焦点距離",
-      "着替え"
+      "Unity",
+      "Camera",
+      "C#"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-014",
@@ -320,10 +330,13 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "QualiArts",
-      "未調査"
+      "Unity",
+      "Mobile",
+      "Editor",
+      "AssetManagement"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260714-015",
@@ -341,14 +354,13 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "画像比較",
-      "PSNR",
-      "Burst",
-      "Jobs",
-      "回帰テスト",
-      "ライブ"
+      "Unity",
+      "Texture",
+      "Optimization",
+      "C#"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-016",
@@ -366,12 +378,12 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "最適化",
-      "カリング",
-      "FrustumCulling",
-      "描画"
+      "Rendering",
+      "Culling",
+      "Optimization"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260714-017",
@@ -389,13 +401,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "最適化",
+      "Rendering",
+      "Optimization",
+      "Culling",
       "LOD",
-      "カリング",
-      "ライトベイク",
-      "フレーム予算"
+      "Lighting"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260714-018",
@@ -413,13 +426,12 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "管理ツール",
-      "運用",
-      "IDOLY PRIDE",
-      "Dashboard",
-      "品質管理"
+      "Mobile",
+      "UI",
+      "AssetManagement"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260715-001",
@@ -437,15 +449,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "RenderGraph",
+      "Unity",
       "URP",
-      "透明",
-      "Overdraw",
-      "Downscale",
-      "Switch",
-      "Blend"
+      "RenderGraph",
+      "Transparency",
+      "Optimization"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260715-002",
@@ -463,12 +474,12 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "Occlusion",
-      "Hi-Z",
-      "Depth Pyramid",
-      "AABB",
-      "GPU Culling"
+      "DirectX",
+      "Culling",
+      "ComputeShader",
+      "Optimization"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   }
 ]

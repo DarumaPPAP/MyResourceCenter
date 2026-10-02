@@ -1,4 +1,4 @@
-# MyResourceCenter Knowledge Foundation v1.1
+# MyResourceCenter Knowledge Foundation v1.2
 
 ## Scope
 
@@ -6,7 +6,7 @@
 
 この変更では以下だけを扱います。
 
-- Catalog Schema v1.1
+- Catalog Schema v1.2
 - `reviewState` / `useState` 分離
 - Taxonomy Registry
 - Website Source Note V1
@@ -17,9 +17,9 @@
 
 Relations / Collections / Evidence / Search Index / Lineage / Portal Detail UXは後続PRの責務です。
 
-## Catalog Schema v1.1
+## Catalog Schema v1.2
 
-Schema contractは `catalog/schema-v1.1.json` に保持します。
+Schema contractは `catalog/schema-v1.2.json` に保持します。Websiteは `Tech` / `Idea` のCategoryを必須とし、flatな50 canonical Tagだけを `tags[]` に保存します。
 
 Website Resourceは最低限、以下を構造化します。
 
@@ -32,6 +32,7 @@ Website Resourceは最低限、以下を構造化します。
 - `useState`
 - `confidence`
 - `freshness`
+- `category`
 - `tags`
 
 Author / Published Date / Summary等、旧Catalogから確定できないFactはMigration時に生成しません。

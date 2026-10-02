@@ -15,15 +15,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "Transparent",
-      "DepthPrepass",
-      "Frontmost",
-      "Multipass",
+      "Unity",
+      "URP",
       "RenderGraph",
-      "Overdraw",
-      "InternalMesh"
+      "Rendering",
+      "Transparency"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260722-001",
@@ -69,13 +68,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "ECSGraphics",
-      "DOTSInstancing",
-      "RenderMeshArray",
-      "MaterialMeshInfo",
-      "SRPBatcher"
+      "Unity",
+      "ECS",
+      "URP",
+      "Rendering",
+      "Optimization"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260723-002",
@@ -93,14 +93,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
+      "Unity",
       "ECS",
-      "Archetype",
-      "Chunk",
-      "Cache",
-      "IJobEntity",
-      "IEnableableComponent"
+      "Memory",
+      "Optimization",
+      "Performance"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260723-003",
@@ -118,14 +118,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "PureDOTS",
-      "EntitiesGraphics",
-      "ISystem",
-      "IJobEntity",
-      "BatchRendererGroup",
+      "Unity",
+      "ECS",
+      "Rendering",
+      "Optimization",
       "Culling"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260724-001",
@@ -143,15 +143,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "Endfield",
-      "Unity改造",
+      "Unity",
       "ECS",
       "Rendering",
-      "DynamicShadow",
-      "Factory",
-      "HighPolygon"
+      "Optimization",
+      "Lighting"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Idea"
   },
   {
     "id": "RES-20260724-002",
@@ -169,16 +168,14 @@
     "freshness": "Unknown",
     "sourceNote": null,
     "tags": [
-      "Endfield",
-      "CustomECS",
-      "SoA",
-      "C++Renderer",
-      "RenderGraph",
-      "ResourceAliasing",
-      "Culling",
-      "Batching"
+      "Unity",
+      "ECS",
+      "C++",
+      "Rendering",
+      "Optimization"
     ],
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "category": "Tech"
   },
   {
     "id": "RES-20260724-003",
