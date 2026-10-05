@@ -31,7 +31,9 @@
       "Voxel",
       "Blending"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -49,7 +51,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/10zFNOHQodVxP2TelEIiGj-JzTC9ugEy1/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -75,7 +79,10 @@
       "Multiplayer",
       "Relink"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/11Ujh25yFFp_yk6-Z6qwYhiGonlq696fz/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -93,7 +100,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/12DkBA-ojCvgQN-abfTVYtqDz-cMw3fWm/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -111,7 +120,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/12XC7oTvPkVmWpykGZI_Hn-EZZFvcOIBf/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -129,7 +140,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "Tools"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/12bsaVMrX9VUd9WtEKYp93162wCvGP4RT/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -161,7 +175,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -179,7 +195,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/144DJBRmrXRklb0etsYoKPKljSyN6BPPo/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -257,7 +275,9 @@
       "AdaptiveSampling",
       "007FirstLight"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -289,7 +309,10 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "AI",
+      "Tools"
+    ],
     "canonicalUrl": "https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -323,7 +346,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/16av5icVtUG7XF3-SfM39aFeryfwEh3G9/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -341,7 +366,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/16wnioqm_60l4h2QwXe0luS11tapMct_p/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -382,7 +410,9 @@
       "UnityRecorder",
       "AfterEffects"
     ],
-    "domains": [],
+    "domains": [
+      "DCC"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/17eZIHclD776Re25YT9o7CnpRtSngdgn6/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -450,7 +480,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Audio",
+      "Tools"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/19JfTQGZd3vbohqRKnwKv5LNn9BtyAKfJ/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -468,7 +501,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -492,7 +528,10 @@
       "Jenkins",
       "VisualRegression"
     ],
-    "domains": [],
+    "domains": [
+      "Programming",
+      "Tools"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -541,7 +580,9 @@
       "ParticleVoxelization",
       "SIGGRAPH"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -559,7 +600,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -609,7 +652,9 @@
       "AsyncCompute",
       "IndianaJones"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -627,7 +672,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-slide-native-heading",
@@ -645,7 +693,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -701,7 +752,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "GameDevelopment",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -719,7 +773,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Audio"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -735,7 +791,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "DCC"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1GuaNUJBB893aE_fiUBrm7c2RKJMtdyhJ/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -753,7 +811,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "GameDevelopment",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -803,7 +864,10 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -819,7 +883,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Audio"
+    ],
     "canonicalUrl": "https://docs.google.com/presentation/d/1OEjiWOW4HaDS2W3V3RpBSV6WVQbrVXeZ/edit",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -844,7 +910,9 @@
       "Performance",
       "Frostbite"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1OkbS7E0wkly1drrra9afwBK1Zco8bT_k/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -860,7 +928,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -876,7 +946,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -892,7 +964,10 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Programming",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -937,7 +1012,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "GameDevelopment",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -955,7 +1033,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-slide-native-heading",
@@ -971,7 +1051,10 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Tools",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -987,7 +1070,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Audio"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -1003,7 +1088,10 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "AI",
+      "Tools"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -1021,7 +1109,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Audio"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1044,7 +1134,9 @@
       "DynamicGI",
       "Production"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1062,7 +1154,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1105,7 +1199,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1123,7 +1220,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1141,7 +1241,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Audio",
+      "Tools"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1183,7 +1286,9 @@
       "FSM",
       "Relink"
     ],
-    "domains": [],
+    "domains": [
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1199,7 +1304,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1215,7 +1322,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1233,7 +1342,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1269,7 +1380,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Programming",
+      "Tools"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1awwUC_Nd2jP9ZgDmoFcJ1_7uWIHmxz7k/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1321,7 +1435,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1bIeCjU0r52I7iOKz4Gml2vLNQD-5OEqz/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1346,7 +1462,9 @@
       "NodeGraph",
       "DXC"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1413,7 +1531,10 @@
       "CloudWatch",
       "AIQuality"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1431,7 +1552,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "DCC",
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1455,7 +1579,10 @@
       "Mobile",
       "ShadowverseWorldsBeyond"
     ],
-    "domains": [],
+    "domains": [
+      "Programming",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1dol8fBmky7IAbUy1YwsM-xfbMwExPUMI/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1473,7 +1600,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Tools",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1dsJvLZ2s9nNg5tkC6XUqxcG_6_Nerxju/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1496,7 +1626,10 @@
       "LLM",
       "StructuredOutput"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1g-VSA86GwGztXt8If9EQqstzJuNpEoia/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1532,7 +1665,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1gTU7-a3An9wlC3AVzKAhA3RrM9PVfsgn/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1550,7 +1686,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "GameDevelopment",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1i1FK7Ig1EzsaNEIl1vlLyiTF-k33dC_t/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1566,7 +1705,10 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1iFchQtPcphKhr0cjYAWOUCulV_he8ctj/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -1582,7 +1724,10 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Programming",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -1600,7 +1745,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1ivLkFzmx9FJ4RJdUDnuVOwy5F6f-HLKD/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1640,7 +1787,10 @@
       "PlayerData",
       "Validation"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics",
+      "DCC"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1jiChGgro-bgeh398mF5V-vRUIheKanZP/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1658,7 +1808,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Tools",
+      "Programming"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1kceQPOtu9T1waylbAmVrKTNwOqwCSfrz/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1676,7 +1829,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Audio"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1ky7YRXXV0xMdgeAxXSIb1v1k9zJN2JZy/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1694,7 +1849,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Research"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1l8I9r1qvAKohf0R18p6EVnlPKho0QRuy/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1726,7 +1883,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "DCC"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "legacy-input",
@@ -1751,7 +1910,10 @@
       "NeuralTexture",
       "NeuralGI"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics",
+      "AI"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1mqFbheaRYRkKpu6hkipHc7hffWyH--La/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1769,7 +1931,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Audio"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1ms7jwDrHNh4pFYrXvE6foZvz665AI8Ci/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1809,7 +1973,9 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1827,7 +1993,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1o4ac9OZbTpmKnJG7WHGceGfTX6m3cBst/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1845,7 +2013,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Programming",
+      "Tools"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -1909,7 +2080,9 @@
       "VoxelHierarchy",
       "EASeed"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1olyBBMv7ioCNT0VayTXI48rbunSXM1jx/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -1927,7 +2100,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1orsyVBEVxIxgSGwnscSMjXTFNjakatNO/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -2025,7 +2201,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "Audio"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1ssd2tIg1parmC8DhOnTqiIuSEKcOE9iX/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -2050,7 +2229,9 @@
       "AmbientOcclusion",
       "CallOfDuty"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1sy6vys_8cikTUBdBwZe-q5hQtHdL_suw/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -2086,7 +2267,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1uIWchYADc5p09gCRYiGKgcMyV64T3_it/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -2130,7 +2313,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Programming",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -2175,7 +2361,9 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1xCFGRnfIEqsL_QJeAol9NKVo1e0gczU3/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
@@ -2209,7 +2397,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
@@ -2227,7 +2418,10 @@
     "tags": [
       "CEDEC2026"
     ],
-    "domains": [],
+    "domains": [
+      "Graphics",
+      "DCC"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1ydyK0Uy7ZLLm8be6638JbIflCoeUZt-6/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-slide-native-heading",
@@ -2243,7 +2437,10 @@
     "engine": "General",
     "level": "unknown",
     "tags": [],
-    "domains": [],
+    "domains": [
+      "Programming",
+      "GameDevelopment"
+    ],
     "canonicalUrl": "https://drive.google.com/file/d/1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",

@@ -17,9 +17,9 @@ description: Read-only Google Drive Originalを共通RES/DOCへ登録し、Nativ
 3. 共有CLIの入力契約を `python tools/register_knowledge_resource.py document --help` で確認する。Canonical Originalの実取得が必要ならRepository外の一時workspaceで扱う。
 4. Native first-page / first-slide main headingからTitleを抽出し、manual override / native heading / filename fallbackの順で解決する。Provenanceを保持し創作Titleを付けない。
 5. 実OriginalのPDF Page 1 / PPTX Slide 1からstatic thumbnailを生成する。Renderer不在・取得失敗はpending / fallbackを記録する。
-6. DOC ↔ RES ↔ Driveを `catalog/document-identities.json` へ保存し、normalized metadataを同期する。Summaryは実Source確認範囲だけの `source-grounded-derived` とする。
+6. DOC ↔ RES ↔ Driveを `catalog/document-identities.json` へ保存し、normalized metadataを同期する。Document `domains` はIdentityへ保存せず、approved Presentationの明示分類として `catalog/document-presentation.json` で管理する。Summaryは実Source確認範囲だけの `source-grounded-derived` とする。
 7. 全ResourceにCollection evaluationを行う。Highはprecision優先でassignment、Mediumはcandidate、Lowはreason付き正常unassigned。Relation / 新Collectionはcandidate queueまで。
-8. `python tools/build_knowledge_brain.py` でAI compact / private presentationを再生成し、`python tools/validate_knowledge_brain.py` を実行する。
+8. `python tools/build_knowledge_brain.py` でAI compact / private presentationを再生成し、Presentationの既存canonical domainsを維持したことを確認して `python tools/validate_knowledge_brain.py` を実行する。`domains` は0件以上の配列を許容し、値がある場合だけTaxonomy registry内のunique domainであることを検証する。根拠が不足する場合は `[]` を維持する。
 9. Canonical Drive Original本文から主要説明言語を確認し、document-language-routing を適用する。本文未取得なら `BLOCKED_ORIGINAL_UNREADABLE`、言語確認不能なら `LANGUAGE_UNVERIFIED`。Metadata登録だけでLanguage / Original inspection完了にしない。
 10. Source Fact / coverageが必要な処理は `sources/evidence/<DOC-ID>/` へ構造化して残す。
 11. Portal同期が必要な場合は `python tools/build_public_projection.py --output /tmp/public-catalog` と `python tools/validate_safe_pipeline.py` を通し、Public版だけを同期する。

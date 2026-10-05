@@ -22,6 +22,7 @@ from validate_public_boundary import validate as validate_public
 from validate_sensitive_data import validate as validate_sensitive
 from website_facets import normalize_author, rebuild_candidates, website_host
 from site_icon import acquire_site_icon, validate_site_icon
+from document_domains import validate_document_domains
 
 
 def rows(root,name):
@@ -100,6 +101,16 @@ def _validate_metadata(root,metadata):
     topics=metadata.get('topics') or []
     if not isinstance(topics,list) or any(not isinstance(t,str) or not t.strip() for t in topics):raise ValueError('topics must be non-empty metadata strings')
 
+def _validate_document_domain_metadata(root,metadata):
+    taxonomy=load_json(Path(root)/'catalog/taxonomy.json')
+    registry=taxonomy.get('domains',{}) if isinstance(taxonomy,dict) else {}
+    canonical=set(registry) if isinstance(registry,dict) else set()
+    row={'documentId':metadata.get('documentId','new-document'),
+         'publicationState':'public-metadata-approved','domains':metadata.get('domains')}
+    errors=validate_document_domains([row],canonical)
+    if errors:
+        raise ValueError('; '.join(errors))
+
 def _validate_website_metadata(root,metadata):
     category=metadata.get('category')
     taxonomy=load_json(Path(root)/'catalog/taxonomy.json')
@@ -167,6 +178,8 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
 
 def register_document(root,metadata,original_path,*,title_override=None,public=False):
     metadata=dict(metadata);_validate_metadata(root,metadata);key=metadata.get('driveId');filename=metadata.get('filename')
+    if 'domains' in metadata:
+        _validate_document_domain_metadata(root,metadata)
     canonical=metadata.get('canonicalUrl')
     if not key or drive_id(canonical)!=key or not filename or Path(filename).suffix.lower() not in {'.pdf','.pptx'}:raise ValueError('valid DOC Original metadata required')
     storage=load_json(Path(root)/'catalog/original-storage.json')
@@ -196,6 +209,13 @@ def register_document(root,metadata,original_path,*,title_override=None,public=F
         inventory['baseCount']=len(originals)+1;inventory['totalOriginalDocuments']=inventory.get('totalOriginalDocuments',len(originals))+1
         write_json(staged/'catalog/original-storage.json',storage)
         meta=load_json(staged/'catalog/meta.json');meta['resourceCount']=len(migrated);meta['originalCount']=meta.get('originalCount',len(originals))+1;write_json(staged/'catalog/meta.json',meta)
+        presentation=load_json(staged/'catalog/document-presentation.json',[])
+        if not isinstance(presentation,list):raise ValueError('document-presentation must be an array')
+        if any(isinstance(row,dict) and row.get('documentId')==identity['documentId'] for row in presentation):
+            raise ValueError('duplicate document-presentation documentId')
+        presentation.append({'resourceId':resource['id'],'documentId':identity['documentId'],
+                             'domains':list(metadata.get('domains') or [])})
+        write_json(staged/'catalog/document-presentation.json',presentation)
         # Registration contains only title/image processing; language-routing/English
         # deployment and whole-source summary remain separately required gates.
         build(staged);assignment=next(a for a in load_json(staged/'catalog/resource-assignments.json') if a['resourceId']==resource['id'])

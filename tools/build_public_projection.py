@@ -15,6 +15,7 @@ from resource_identity import unsafe_url_values
 from thumbnail_artifact import validate_thumbnail_asset,stable_thumbnail_path,no_symlink_path
 from website_facets import project_approved_facets, website_host
 from site_icon import site_icon_path, validate_site_icon
+from document_domains import validate_document_domains
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
@@ -97,6 +98,14 @@ def build(output: Path, *, root=None) -> dict:
     schema = load_json(source_root / "security/public-schema.json" if root is not None else SCHEMA_PATH)
     if schema.get("policy") != "allowlist-only":
         raise RuntimeError("public schema must use allowlist-only policy")
+
+    presentation = load_json(source_root / 'catalog/document-presentation.json')
+    taxonomy = load_json(source_root / 'catalog/taxonomy.json')
+    domain_registry = taxonomy.get('domains', {})
+    domain_registry = set(domain_registry) if isinstance(domain_registry, dict) else set()
+    domain_errors = validate_document_domains(presentation, domain_registry)
+    if domain_errors:
+        raise ValueError('; '.join(domain_errors))
 
     output.mkdir(parents=True, exist_ok=True)
     counts = {}

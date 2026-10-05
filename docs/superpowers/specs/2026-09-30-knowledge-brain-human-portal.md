@@ -260,10 +260,19 @@ thumbnail
 engine
 level
 tags
+domains
 canonicalUrl
 ```
 
-Private/internal informationをPublic Portalへ公開しない。
+`domains` はMRC `catalog/taxonomy.json` に登録された値から選ぶcanonical Presentation metadataであり、`catalog/document-identities.json` では管理しない。配列を必須とし、空配列を許容する。値がある場合はTaxonomy内の重複しない値だけを使う。根拠が不足するDocumentは `domains: []` のままにする。イベント名、filenameだけ、`CEDEC2026` tag、`General` engine、弱いtitle連想だけではDomainを設定しない。PortalはDomainを推論せず、空配列を「未分類」として一覧・検索に残す。必要ならTaxonomy外のUI Filter値 `__unclassified__` で空配列を抽出する。Private/internal informationをPublic Portalへ公開しない。
+
+Domain acceptance criteria:
+
+- Domainを持つDocumentは `taxonomy.domains` の値だけを使い、重複を持たない。
+- 根拠不足のDocumentは `domains: []` を維持できる。
+- PortalはDomainを補完・推論しない。
+- 未分類Documentも一覧・検索から除外されない。
+- 必要に応じ、Portal専用の「未分類」Filterで `domains.length === 0` を選べる。これはTaxonomyへ追加しない。
 
 ---
 

@@ -11,6 +11,7 @@ from thumbnail_artifact import validate_thumbnail_asset,no_symlink_path,stable_t
 from website_facets import normalize_author, normalize_site_key, website_host
 from site_icon import site_icon_path, validate_site_icon
 from taxonomy_contract import CANONICAL_TAGS, CATEGORIES
+from document_domains import validate_document_domains
 
 
 def load_json(path: Path):
@@ -157,6 +158,13 @@ def validate(path: Path) -> list[str]:
     schema = load_json(SCHEMA_PATH)
     forbidden = {x.lower() for x in schema.get("forbiddenPrivateFields", [])}
     errors = []
+    taxonomy_path = path / "taxonomy.json"
+    if taxonomy_path.is_file():
+        public_taxonomy = load_json(taxonomy_path)
+        public_domains = public_taxonomy.get("domains", {}) if isinstance(public_taxonomy, dict) else {}
+        domain_registry = set(public_domains) if isinstance(public_domains, dict) else set()
+    else:
+        domain_registry = set()
 
     for name, config in schema["collections"].items():
         target = path / f"{name}.json"
@@ -188,6 +196,9 @@ def validate(path: Path) -> list[str]:
         if not isinstance(data, list):
             errors.append(f"{name} public projection must be an array")
             continue
+
+        if name == "document-presentation":
+            errors.extend(validate_document_domains(data, domain_registry, all_approved=True))
 
         if name == "documents":
             allowed.add("id")

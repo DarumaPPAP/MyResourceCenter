@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from taxonomy_contract import CANONICAL_TAGS, CATEGORIES
+from document_domains import validate_document_domains
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "catalog"
@@ -102,6 +103,9 @@ def validate() -> tuple[list[str], list[str]]:
 
     domain_values, domain_aliases, domain_folded = build_alias_map(taxonomy, "domains", errors)
     engine_values, engine_aliases, engine_folded = build_alias_map(taxonomy, "engines", errors)
+
+    presentation = load_json(CATALOG / "document-presentation.json")
+    errors.extend(validate_document_domains(presentation, domain_values))
 
     for row in websites:
         source_id = row.get("id", "<unknown>")

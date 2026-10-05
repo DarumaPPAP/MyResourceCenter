@@ -15,6 +15,26 @@ def res(key='RES-A',**kw):
     return {'id':key,'kind':'website','title':'Resource','url':'https://example.com/'+key,'category':'Tech','tags':[],'topics':[],**kw}
 
 class AssignmentTests(unittest.TestCase):
+    def test_builder_preserves_domains_from_private_presentation_index(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);catalog=root/'catalog';catalog.mkdir()
+            def write(name,value):
+                (catalog/name).write_text(json.dumps(value))
+            resource={'id':'RES-DOC','kind':'document','documentId':'DOC-A','title':'Title','tags':[],'url':'https://drive.google.com/file/d/drive_A/view'}
+            identity={'resourceId':'RES-DOC','documentId':'DOC-A','driveId':'drive_A','canonicalUrl':resource['url'],
+                      'displayTitle':'Title','sourceFormat':'PDF','thumbnail':None,'engine':'General','level':'unknown',
+                      'tags':[],'domains':['AI'],'sourceStatus':'PENDING_SOURCE_VERIFICATION','publicationState':'public-metadata-approved',
+                      'titleProvenance':'legacy-input','thumbnailStatus':'PENDING_ORIGINAL_RETRIEVAL'}
+            write('resources.json',{'shards':['resources-00.json']});write('resources-00.json',[resource])
+            write('document-identities.json',[identity])
+            write('document-presentation.json',[{'resourceId':'RES-DOC','documentId':'DOC-A','domains':['Graphics']}])
+            write('collections.json',[]);write('collection-rules.json',{});write('collection-assignment-candidates.json',[])
+            write('collection-candidates.json',[]);write('relation-candidates.json',[]);write('relations.json',[])
+            write('taxonomy.json',{'tags':[],'domains':{'Graphics':{'displayName':'Graphics'},'AI':{'displayName':'AI'}}})
+            build(root)
+            result=json.loads((catalog/'document-presentation.json').read_text())
+            self.assertEqual(result[0]['domains'],['Graphics'])
+
     def test_language_tag_normalization_keeps_csharp_and_cpp_distinct(self):
         self.assertEqual(normalize('C#'),'c#')
         self.assertEqual(normalize('C++'),'c++')

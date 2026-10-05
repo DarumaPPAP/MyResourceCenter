@@ -112,6 +112,8 @@ def migrate_identity(resources, originals, legacy, evidence_states, existing=Non
         if previous:
             identity.update(previous)
             for field in ('canonicalUrl','engine','level','tags'): identity[field] = resource.get(field, identity[field])
+        # Document domains are canonical presentation metadata, not identity metadata.
+        identity.pop('domains', None)
         identities.append(identity)
         resource['documentId'] = document_id
         resource['title'] = identity['displayTitle']
@@ -137,5 +139,6 @@ def validate_identity(resources, identities):
         if drive_id(d.get('canonicalUrl')) != d.get('driveId'): errors.append('Drive pointer mismatch')
         if not isinstance(d.get('displayTitle'),str) or not d['displayTitle'].strip(): errors.append('displayTitle required')
         if not d.get('titleProvenance') or not d.get('sourceStatus') or not d.get('thumbnailStatus'): errors.append('provenance and pending state required')
+        if 'domains' in d: errors.append(f"{d.get('documentId')}: domains belong in document-presentation, not document-identities")
     if {r['id'] for r in resources if r.get('kind')=='document'} != mapped: errors.append('every Document RES requires one DOC/Drive mapping')
     return errors

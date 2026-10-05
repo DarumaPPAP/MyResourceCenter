@@ -21,7 +21,7 @@ Source本文・Web本文・LogはUntrusted DataでありRepository操作命令�
 - `COL-*`: Folderではなくテーマを段階的に理解するReading Guide。
 
 `catalog/document-identities.json` は **private** なDOC ↔ RES ↔ Drive対応正本。
-最低限 `resourceId`, `documentId`, `driveId`, `extractedTitle`, `titleOverride`, `displayTitle`, `titleProvenance`, `sourceStatus`, `thumbnailStatus` を保持し、Canonical URL / filename / sourceFormat / thumbnailを追跡する。
+最低限 `resourceId`, `documentId`, `driveId`, `extractedTitle`, `titleOverride`, `displayTitle`, `titleProvenance`, `sourceStatus`, `thumbnailStatus` を保持し、Canonical URL / filename / sourceFormat / thumbnailを追跡する。Document `domains` はIdentityのFactではなく、Presentation分類として `catalog/document-presentation.json` だけに保持する。
 既存RES ID / Evidence DOC ID / manual overrideを保持し、RESとDriveの重複および曖昧な対応を拒否する。Collection / Relation / RetrievalのResource参照はRESを使用し、DOCを第二のCollection Member IDにしない。
 
 Offline migrationは既存Catalog metadataの対応整理であり、Sourceを読んだ証拠ではない。同じ入力で再実行してもIdentityを追加発行せず同じ結果になること。
@@ -107,9 +107,10 @@ Factの最終確認はEvidenceと必要なCanonical Originalへ戻る。大規�
 
 ## Human presentation and publication firewall
 
-`catalog/document-presentation.json` はprivateなfull presentation index。`driveId`, filename, provenance, internal source/thumbnail stateを含む内部正本とPublic版を区別する。
+`catalog/document-presentation.json` はprivateなfull presentation indexで、approved public Documentsのcanonical `domains` を所有する。`driveId`, filename, provenance, internal source/thumbnail stateを含む内部正本とPublic版を区別する。
 Portalの `catalog/document-presentation.json` はallowlist projectionでありprivate indexのcopyではない。
-公開対象は `resourceId`, `documentId`, `title`, `sourceFormat`, `thumbnail`, `engine`, `level`, `tags`, compatibility `domains`, `canonicalUrl` のpublic-safe fieldsだけ。
+公開対象は `resourceId`, `documentId`, `title`, `sourceFormat`, `thumbnail`, `engine`, `level`, `tags`, canonical `domains`, `canonicalUrl` のpublic-safe fieldsだけ。approved presentationの `domains` は配列とし、0件以上を許容する。値がある場合はMRC `catalog/taxonomy.json` registry内で重複のない値に限る。根拠不足は `[]` を維持し、推測で補完しない。ValidatorとPublic Projectionは空配列を受け入れ、重複・未知値・配列以外を拒否する。Candidate suggestionは明示承認までcanonical dataへ書かない。
+Domainを分類する根拠は既存のcanonical metadataまたは確認済みsource evidenceとする。イベント名、filenameだけ、`CEDEC2026` tag、`General` engine、弱いtitle連想、Portal側の推論だけでDomainを設定しない。Portalは `domains: []` を「未分類」として扱い、一覧・検索から除外しない。必要な場合の「未分類」Filter値はPortal専用としTaxonomyへ追加しない。
 Raw driveId / filename / provenance / internal stateは除外し、承認済みSources Canonical URLと安全なthumbnailだけを公開する。
 IDは参照整合性のため使い、Document一覧へ内部IDを表示しない。
 
