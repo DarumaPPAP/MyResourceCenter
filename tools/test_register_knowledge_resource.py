@@ -10,6 +10,7 @@ VALID_WEBSITE_METADATA = {
     'publisher':'Example Site',
     'authors':['Example Author'],
     'publishedAt':'2026-09-29',
+    'contentType':'technical-article',
     'category':'Tech',
 }
 
@@ -229,14 +230,21 @@ class RegistrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):self.register_site('javascript:alert(1)',html='<h1>x</h1>')
 
     def test_new_website_requires_each_source_metadata_field(self):
-        for field in ('publisher','authors','publishedAt'):
+        for field in ('publisher','authors','publishedAt','contentType'):
             with self.subTest(field=field):
                 metadata=dict(VALID_WEBSITE_METADATA);metadata.pop(field)
                 with self.assertRaisesRegex(ValueError,field):
                     register_website(self.root,f'https://example.com/new-{field}',html='<h1>Title</h1>',metadata=metadata)
                 self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
 
-    def test_new_website_persists_required_editorial_metadata_and_optional_content_type(self):
+    def test_new_website_rejects_empty_content_type(self):
+        for index,value in enumerate((None,'','  ',[])):
+            with self.subTest(value=value):
+                with self.assertRaisesRegex(ValueError,'contentType'):
+                    self.register_site(f'https://example.com/empty-content-type-{index}',metadata={'contentType':value})
+                self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
+
+    def test_new_website_persists_required_editorial_metadata_and_content_type(self):
         self.write_v2_taxonomy()
         self.register_site('https://example.com/editorial',html='<h1>Title</h1>',metadata={
             'publisher':'Example Publisher','authors':['佐藤 花子','Jane Doe'],
@@ -251,9 +259,7 @@ class RegistrationTests(unittest.TestCase):
             self.assertEqual(row['tags'],['Unity','Shader'])
             self.assertEqual(row['contentType'],'qa-article')
 
-        self.register_site('https://example.com/no-content-type',html='<h1>Other</h1>')
-        website=json.loads((self.root/'catalog/websites-01.json').read_text())[1]
-        self.assertNotIn('contentType',website)
+        self.assertEqual(website['contentType'],'qa-article')
 
     def test_new_website_rejects_invalid_published_date(self):
         with self.assertRaisesRegex(ValueError,'publishedAt'):
@@ -261,7 +267,7 @@ class RegistrationTests(unittest.TestCase):
 
     def test_schema_does_not_treat_content_type_as_registration_category(self):
         schema=json.loads((Path(__file__).parents[1]/'catalog/schema-v1.2.json').read_text())
-        self.assertEqual(schema['website']['registrationRequired'],['publisher','authors','publishedAt','category'])
+        self.assertEqual(schema['website']['registrationRequired'],['publisher','authors','publishedAt','contentType','category'])
         self.assertIn('category',schema['website']['required'])
         self.assertNotIn('contentType',schema['enums'])
 

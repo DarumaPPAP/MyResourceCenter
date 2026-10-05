@@ -129,8 +129,8 @@ def _validate_website_metadata(root,metadata):
     try:date.fromisoformat(published_at)
     except ValueError:raise ValueError('publishedAt must be a real date in YYYY-MM-DD format') from None
     content_type=metadata.get('contentType')
-    if content_type is not None and (not isinstance(content_type,str) or not content_type.strip()):
-        raise ValueError('contentType must be a non-empty string when provided')
+    if not isinstance(content_type,str) or not content_type.strip():
+        raise ValueError('new Website registration requires a non-empty contentType')
 
 def register_website(root,url,*,html=None,metadata=None,public=False):
     metadata=dict(metadata or {});_validate_metadata(root,metadata);_validate_website_metadata(root,metadata);parsed=urlparse(url)
@@ -153,9 +153,7 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
             'authors':list(metadata['authors']),'publishedAt':metadata['publishedAt'],
             'titleProvenance':title['titleProvenance'],'titleStatus':title['titleStatus'],
             'visibility':'public-metadata' if public else 'private'}
-        content_type=metadata.get('contentType')
-        if content_type is not None:
-            resource['contentType']=content_type.strip()
+        resource['contentType']=metadata['contentType'].strip()
         # A caller-provided abstract has not been verified merely by resolving a heading.
         append_row(staged,'resources.json',resource);append_row(staged,'websites.json',resource)
         meta=load_json(staged/'catalog/meta.json');meta['resourceCount']=len(resources)+1;meta['websiteCount']=len(rows(staged,'websites.json'));write_json(staged/'catalog/meta.json',meta)
