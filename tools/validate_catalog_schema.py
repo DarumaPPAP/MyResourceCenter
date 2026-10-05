@@ -170,6 +170,9 @@ def validate() -> list[str]:
                 errors.append(f"{source_id}: authors must be a non-empty list of non-empty strings")
             if iso_date(row.get("publishedAt")) is None:
                 errors.append(f"{source_id}: publishedAt must be a real ISO date YYYY-MM-DD")
+            content_type = row.get("contentType")
+            if not isinstance(content_type, str) or not content_type.strip():
+                errors.append(f"{source_id}: contentType must be a non-empty string")
         validate_source_note(row, errors)
 
         resource = resources_by_id.get(source_id)

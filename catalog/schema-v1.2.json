@@ -39,6 +39,7 @@
       "publisher",
       "authors",
       "publishedAt",
+      "contentType",
       "category"
     ]
   },
