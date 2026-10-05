@@ -1,0 +1,2046 @@
+{
+  "schemaVersion": "1.0.0",
+  "reviewBasis": "Existing canonical topics/tags, directly explicit non-filename-fallback titles, and available local source-grounded summaries. No Drive Originals were read; weak title associations and file-name-only clues were not used.",
+  "originalsRead": false,
+  "canonicalOwner": "catalog/document-presentation.json",
+  "candidateCount": 104,
+  "records": [
+    {
+      "documentId": "DOC-2D9D63E2D3B3",
+      "title": "『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Engineering Organization"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-6CE36A9C2BA7",
+      "title": "AVBOIT_SIG2025_MDROBOT-final",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [
+        "Transparency",
+        "OIT",
+        "AVBOIT",
+        "Voxel",
+        "Blending"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-CF4D6C3FE273",
+      "title": "AI画像認識を活用した ゲーム内決済処理検証の自動化",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "AI画像認識を活用した ゲーム内決済処理検証の自動化"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-EC2B2C7B6514",
+      "title": "アートとゲームデザインを繋ぐVFX設計",
+      "sourceFormat": "PDF",
+      "engine": "GRANBLUE FANTASY: Relink - Endless Ragnarok",
+      "topics": [
+        "VFX",
+        "Readability",
+        "Information Density"
+      ],
+      "tags": [
+        "VFX",
+        "Readability",
+        "InformationDensity",
+        "CombatDesign",
+        "InformationDesign",
+        "Anchor",
+        "VisualHierarchy",
+        "Multiplayer",
+        "Relink"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics",
+        "GameDevelopment"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-0F6D8FCB3F66",
+      "title": "「SOL-AVES」とゲームで実践した 描画最適化事例",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "「SOL-AVES」とゲームで実践した描画最適化事例 20260723"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-BC200F87E5D7",
+      "title": "CEDEC2026_100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "100名規模のVTuberコラボ配信を実現するために刷新した配信システムについて"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-A9DA92FBFC45",
+      "title": "「壊れないテスト」から 「10分で作り直せるテスト」へ",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "LLM-assisted no-code E2E testing"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "Tools"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-69E349CD6012",
+      "title": "学生・若手必見！テクニカルアーティスト大全",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "TA Career",
+        "Pipeline"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-CC8BEEEB0CF4",
+      "title": "自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Unity CoreCLR"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-AF0E226E0351",
+      "title": "『モンスターストライク』 の運営に伴走する！",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Data democratization",
+        "BI",
+        "AI bot"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-DABD288BBD8F",
+      "title": "Unity 6 で生産性を高めるためのヒント",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-4671F3D83DFA",
+      "title": "CEDEC2026_ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-9188F51A6099",
+      "title": "GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-B169DDB37E0D",
+      "title": "AlexanderMueller_Smolder_Siggraph26",
+      "sourceFormat": "PPTX",
+      "engine": "Glacier",
+      "topics": [],
+      "tags": [
+        "Volumetric",
+        "Smolder",
+        "Raymarching",
+        "MBOIT",
+        "OpenVDB",
+        "GPUCompute",
+        "WaveIntrinsics",
+        "AdaptiveSampling",
+        "007FirstLight"
+      ],
+      "sourceGroundedSummaryAvailable": true,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-117EE7FFCE78",
+      "title": "アーティストのための2Dゲームアート、アニメーション、ライティング（Unity 6.3 LTS版）",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-C33889A9793E",
+      "title": "なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―",
+      "sourceFormat": "GOOGLE_SLIDES",
+      "engine": "General",
+      "topics": [
+        "AI Adoption"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "Tools"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-8E223BFD4F8E",
+      "title": "大量のデータから「いい感じに」抽選する時 系列バケット式抽選法",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "大量のデータから「いい感じに」抽選する時系列バケット式抽選法"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-B3DAD52B1A88",
+      "title": "グラフィックス基盤によるVAT活用 ─『使える技術』として組織に届ける",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Vertex Animation Texture"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-76DE38CD969C",
+      "title": "『モンスターハンターストーリーズ3』LLM×VLMで拡張する自動プレイエージェントの構築と運用",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "『モンスターハンターストーリーズ3』LLM×VLMで拡張する自動プレイエージェントの構築と運用"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-CF0062C8C7DF",
+      "title": "20年続く社内勉強会 ALM (All Layer Meeting) の運用哲学",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "20年続く社内勉強会 ALMの運用哲学"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-AD094CAB6658",
+      "title": "ウマ娘 プリティーダービーにおける映像制作のさらなる高品質化へ",
+      "sourceFormat": "PDF",
+      "engine": "Unity / Unity Recorder / After Effects",
+      "topics": [
+        "Video Production",
+        "Compositing Tooling"
+      ],
+      "tags": [
+        "Unity",
+        "VideoProduction",
+        "Compositing",
+        "EditorTool",
+        "UnityRecorder",
+        "AfterEffects"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "DCC"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-E5AB97930AA4",
+      "title": "「作ること」と 「価値を生むこと」は なぜズレるのか",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Product value",
+        "outcome vs output"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-8B90A3BDD17D",
+      "title": "Cinemachineを活用した魅力的なカメラワークを実現するための技術",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Cinemachine",
+        "360° Live"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Available Cinemachine/360° Live topics do not establish game-production use; kept domains: [].",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-68059CA5B5BC",
+      "title": "プロジェクト整理と バージョン管理の ベストプラクティス",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-FFA0A07A16DE",
+      "title": "ラクしたいので作ってみた",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Wwise",
+        "WAAPI",
+        "Python audio tooling"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Audio",
+        "Tools"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-CD051D1D541F",
+      "title": "『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-197D9EECCD46",
+      "title": "Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用",
+      "sourceFormat": "PDF",
+      "engine": "Jenkins / Datadog / Cygames console pipeline",
+      "topics": [
+        "CI",
+        "Datadog",
+        "Static Analysis",
+        "SnapshotQA"
+      ],
+      "tags": [
+        "CI",
+        "Datadog",
+        "StaticAnalysis",
+        "SnapshotQA",
+        "CD",
+        "Jenkins",
+        "VisualRegression"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming",
+        "Tools"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-4E1DF6E0C0B7",
+      "title": "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ_CEDiL用",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ CEDiL用"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-FD9778E67484",
+      "title": "Frostbite PB and unified volumetrics",
+      "sourceFormat": "PDF",
+      "engine": "Frostbite",
+      "topics": [
+        "Volumetric Rendering",
+        "Froxel",
+        "Temporal Integration",
+        "Volumetric Shadow"
+      ],
+      "tags": [
+        "Frostbite",
+        "Froxel",
+        "Volumetric Fog",
+        "Temporal",
+        "Scattering",
+        "Transmittance",
+        "Volumetric Shadow",
+        "Particle Voxelization",
+        "Volumetric",
+        "ParticipatingMedia",
+        "TemporalIntegration",
+        "VolumetricShadow",
+        "ParticleVoxelization",
+        "SIGGRAPH"
+      ],
+      "sourceGroundedSummaryAvailable": true,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-0203D066FBA3",
+      "title": "CEDEC2026_game_engine",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "C++ engine porting",
+        "iOS",
+        "Metal"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-E10B437D456F",
+      "title": "Strand Hair in IJGC - Final Slides (Post-Conference)",
+      "sourceFormat": "PPTX",
+      "engine": "MOTOR / idTech-derived",
+      "topics": [],
+      "tags": [
+        "Hair",
+        "Fur",
+        "SoftwareRasterization",
+        "VisibilityBuffer",
+        "Marschner",
+        "LOD",
+        "AsyncCompute",
+        "IndianaJones"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-C7108261D3AE",
+      "title": "Build System in the Autonomous Agents Era",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "BuildSystemInTheAutonomousAgentEra"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-slide-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-CD657D6B7C2A",
+      "title": "CEDEC2026_『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-6C59AC1C182B",
+      "title": "レベル職人に依存しない！ ギミックを活かした パズルゲームのレベル自動生成",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "【当日用】260723 CEDEC2026 レベル職人に依存しない！ ギミックを活かしたパズルゲームのレベル自動生成"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "GameDevelopment",
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-7B8E0467124E",
+      "title": "WwiseとUnrealによる Wwise Acoustics活用法",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Wwise Acoustics (JPN)"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Audio"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-5D22B2F7933A",
+      "title": "使いやすいエフェクト素材の効率的な制作とライブラリ化",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Procedural Asset"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "DCC"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-484BFE4C155C",
+      "title": "CEDEC2026_Mori_Bike_提出用_前半",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "UE5 Chaos Vehicle",
+        "motorcycle physics"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "GameDevelopment",
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-D0409B1035CF",
+      "title": "CEDEC_Forza_Horizon_6_copy",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "CEDEC Forza Horizon 6 copy"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-F9711E6E808E",
+      "title": "Unity で仮想現実体験と複合現実体験を作成",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-BBED475AFAE2",
+      "title": "モバイルゲーム開発におけるエージェント技術活用への試行錯誤",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Development Agent"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-DF596829D485",
+      "title": "縦でも横でもない第3のインタラクティブ音楽―同一MIDIによる調性感情リアルタイム制御―",
+      "sourceFormat": "GOOGLE_SLIDES",
+      "engine": "General",
+      "topics": [
+        "Interactive Music"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Audio"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-A8BE92FD5EEA",
+      "title": "Frostbite PB and unified volumetrics",
+      "sourceFormat": "PPTX",
+      "engine": "Frostbite",
+      "topics": [],
+      "tags": [
+        "Volumetric",
+        "Froxel",
+        "VBuffer",
+        "ParticipatingMedia",
+        "TemporalIntegration",
+        "VolumetricShadow",
+        "Performance",
+        "Frostbite"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-F66F28B3B1C5",
+      "title": "上級 Unity クリエイター 向けのユニバーサルレンダー パイプライン（URP）",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-CF0263275870",
+      "title": "Unity の 上級開発者向け Data-Oriented",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-5169D10CAD0D",
+      "title": "Unity によるコンソール と PC 向けゲームの パフォーマンス最適化",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-06FDEB38F46F",
+      "title": "CEDEC2026_Mori_Bullet_提出用_後半",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "Data-driven bullet system"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "GameDevelopment",
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-8B551939E308",
+      "title": "GS2-Studio の紹介",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "Backend orchestration",
+        "Unity code generation"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-slide-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-4F27073C8F02",
+      "title": "Unity 上級開発者向け UI Toolkit",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Tools",
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-69C0C10F5565",
+      "title": "ダンジョン飯の音響",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Sound Direction"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Audio"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-4AB9F2DB5265",
+      "title": "Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Perforce",
+        "AI"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "Tools"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-135CA74564B6",
+      "title": "ゲームオーディオ実装の現在と未来は？ サウンドミドルウェアは何を支え、 どこへ向かうのか",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Game audio",
+        "engine vs middleware"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Audio"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-8F36629A52C4",
+      "title": "Apers_Advances-s2024_Shipping-Dynamic-GI",
+      "sourceFormat": "PDF",
+      "engine": "Frostbite",
+      "topics": [],
+      "tags": [
+        "GI",
+        "Surfels",
+        "GIBS",
+        "Frostbite",
+        "DynamicGI",
+        "Production"
+      ],
+      "sourceGroundedSummaryAvailable": true,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-12776F73CFB8",
+      "title": "CEDEC2026_フルスクラッチ3D生成AI_荒木",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "フルスクラッチ3D生成AI 荒木"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-27BF0A330306",
+      "title": "Pokémon TCG Pocketのバトルを⽀える 強化学習AI技術",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "【坂見耕輔】Pokémon TCG Pocketのバトルを支える強化学習AI技術 - Google スライド"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-CBBFD96145CE",
+      "title": "『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-8803597D996E",
+      "title": "【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Audio",
+        "Tools"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-1BA723D58541",
+      "title": "『LIVING with LIVLIES』運用を支える技術",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "LIVING with LIVLIES を支える技術 アップロード用"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-C94962EB3D53",
+      "title": "GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例",
+      "sourceFormat": "PDF",
+      "engine": "GRANBLUE FANTASY: Relink - Endless Ragnarok",
+      "topics": [
+        "Combat Design",
+        "Companion AI",
+        "Assist Mode"
+      ],
+      "tags": [
+        "CombatDesign",
+        "CompanionAI",
+        "AssistMode",
+        "Iteration",
+        "BehaviorTree",
+        "FSM",
+        "Relink"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "GameDevelopment"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-326300CB503C",
+      "title": "Unity ゲームの プロファイリングに 関する決定版ガイド",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-1DD0E8CAF7D6",
+      "title": "Unity における モバイル、XR、ウェブの パフォーマンス最適化",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-F043AC1AEC3B",
+      "title": "Unity 3D&2D グラフィックス 最新情報",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Unity 3D&2Dグラフィックス最新情報"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-DB6CD7F0387F",
+      "title": "120fps達成の道",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "120 FPS production optimization"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-A534CB071E49",
+      "title": "脱Jenkins、 インターン生が挑んだCIツール GitHub Actions移行",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "脱Jenkins、 インターン生が挑んだCIツールGitHub Actions移行"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming",
+        "Tools"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-DCF9F0ADFB97",
+      "title": "CEDEC2026_REALITY_課題発見から始めるプロダクト密着型TA組織立ち上げ",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "REALITY 課題発見から始めるプロダクト密着型TA組織立ち上げ"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-DC765C894C31",
+      "title": "上級 Unity クリエイター 向けのユニバーサル",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-8A9B92E8C52D",
+      "title": "slides-export",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Unity AI practical use cases"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-50BDA8FCAB35",
+      "title": "Flexible and Extensible Shader Authoring in Frostbite with Serac-SIGGRAPH2024Advances_8.2.2024",
+      "sourceFormat": "PPTX",
+      "engine": "Frostbite",
+      "topics": [],
+      "tags": [
+        "ShaderAuthoring",
+        "Serac",
+        "HLSL",
+        "Frostbite",
+        "ComponentReplacement",
+        "CodeGeneration",
+        "NodeGraph",
+        "DXC"
+      ],
+      "sourceGroundedSummaryAvailable": true,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-2420A407FB14",
+      "title": "ユニバーサルレンダーパイプライン(URP)で人気のシェーダーやビジュアルエフェクトを作成 ー Unity 6 版",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-33076D59B43A",
+      "title": "コードレビュー支援ツール開発から学ぶ",
+      "sourceFormat": "PDF",
+      "engine": "GitHub / LLM / CloudWatch",
+      "topics": [
+        "LLM Code Review",
+        "Structured Output",
+        "Multi-Agent"
+      ],
+      "tags": [
+        "LLM",
+        "CodeReview",
+        "MultiAgent",
+        "StructuredOutput",
+        "Operations",
+        "GitHub",
+        "CloudWatch",
+        "AIQuality"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "Programming"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-325BB7666462",
+      "title": "PRAGMATA Making Diana",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "『プラグマタ』における髪・表情表現の開発事例"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "DCC",
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-326D8F6D7A18",
+      "title": "Cygames 流 最新スマートフォンゲームの技術設計",
+      "sourceFormat": "PDF",
+      "engine": "Unity / MagicOnion / Shadowverse: Worlds Beyond",
+      "topics": [
+        "Unity",
+        "MagicOnion",
+        "Server Architecture"
+      ],
+      "tags": [
+        "Unity",
+        "MagicOnion",
+        "Architecture",
+        "Automation",
+        "ServerAuthoritative",
+        "Mobile",
+        "ShadowverseWorldsBeyond"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming",
+        "GameDevelopment"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-C79302ACFB9B",
+      "title": "世界創造謎解きアドベンチャーゲーム 「カミとミコ」開発における CMSとFigma活用",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Headless CMS",
+        "Figma",
+        "React workflow"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Tools",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-E51533733F48",
+      "title": "ゲームシナリオライターを支援するAIツール開発の実践",
+      "sourceFormat": "PDF",
+      "engine": "Dify / Cygames internal tools",
+      "topics": [
+        "Scenario Writing",
+        "Dify",
+        "Prompt Engineering"
+      ],
+      "tags": [
+        "Dify",
+        "ScenarioWriting",
+        "PromptEngineering",
+        "HumanInTheLoop",
+        "LLM",
+        "StructuredOutput"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "GameDevelopment"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-4957D092E818",
+      "title": "CEDEC2026_HEXADRIVE_Ritaro_WarterColorToon",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "HEXADRIVE Ritaro WarterColorToon"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-0996FC52496F",
+      "title": "AIネイティブゲームの面白さは どこで決まるのか",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "AIネイティブゲームの面白さはどこで決まるのか"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-FC81DF2829BB",
+      "title": "多様な戦場へ拡張する ⼤量モンスター戦を⽀える Marvel Rivals のアーキテクチャ",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Expanding to Diverse Battlefields-Marvel Rivals Architecture Built to Support Mass Monster Assault"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "GameDevelopment",
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-42BBDCFDF6B5",
+      "title": "『派手さと遊びやすさ！』～俯瞰型バトルで挑んだVFXアーティストの工夫～",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Top-down Battle VFX"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-C34DCF2D6BA7",
+      "title": "Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Card Logic",
+        "Code Generation"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-12D46B399AE4",
+      "title": "モニター色管理による制作環境の効率化/ ColorEdge初のOLEDモデル登場！",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "【EIZO】モニター色管理による制作環境の効率化 ColorEdge初のOLEDモデル登場！ CEDEC2026"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-508B35DBE596",
+      "title": "デザインパターンとSOLIDでコードをレベルアップ",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-FC9E8FACCF59",
+      "title": "Advances_2024_Caldera_Atvi_new_template",
+      "sourceFormat": "PPTX",
+      "engine": "Call of Duty / OpenUSD",
+      "topics": [],
+      "tags": [
+        "OpenUSD",
+        "Dataset",
+        "Warzone",
+        "SceneGraph",
+        "AssetPipeline",
+        "PlayerData",
+        "Validation"
+      ],
+      "sourceGroundedSummaryAvailable": true,
+      "reviewedDomains": [
+        "Graphics",
+        "DCC"
+      ],
+      "confidence": "high",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-29C041110624",
+      "title": "長期運営で肥大化したExcel マスターデータの解消に向けた移行事例",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "【提出用】長期運営で肥大化したExcelマスターデータの解消に向けた移行事例"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Tools",
+        "Programming"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-20DDB5EF12B2",
+      "title": "大阪・関西万博における 大規模イマーシブシステム構築",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "02 CEDEC 音のXR体験 大規模イマーシブシステム構築紹介"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Audio"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-AD86B360B030",
+      "title": "球面調和関数の新展開 -回転・積分・勾配計算の最新技術-",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Spherical Harmonics",
+        "Zonal Harmonics"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Research"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-38D86D5AFBB6",
+      "title": "機軸となるツールセットとワークフロー",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-E271E7E24CD8",
+      "title": "Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～",
+      "sourceFormat": "UNKNOWN",
+      "engine": "General",
+      "topics": [
+        "Autodesk Flow Studio",
+        "DCC"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "DCC"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "legacy-input",
+      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
+    },
+    {
+      "documentId": "DOC-0B6DF850F0FB",
+      "title": "グラフィックスエンジニアのための ニューラルシェーディング入門",
+      "sourceFormat": "PDF",
+      "engine": "GPU Shader / Slang / SlangPy / Cooperative Vector",
+      "topics": [
+        "Neural Shading",
+        "Slang",
+        "Cooperative Vector"
+      ],
+      "tags": [
+        "NeuralShading",
+        "Slang",
+        "CooperativeVector",
+        "GPU",
+        "SlangPy",
+        "MLP",
+        "NeuralTexture",
+        "NeuralGI"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics",
+        "AI"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-5587CACA14FE",
+      "title": "大規模イマーシブオーディオの設計と実装",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "01 CEDEC 音のXR体験 概要紹介"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Audio"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-97BB7B7A38AA",
+      "title": "ゲームレベルデザイン入門",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-560082773489",
+      "title": "Creativity in the age of AI - CEDEC - Fawzi Mesmar",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "Creativity in the age of AI - CEDEC - Fawzi Mesmar"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-37BD9A0D9109",
+      "title": "TB級アセット時代の開発基盤再構成: COWファイルシステム・コンテンツアドレス型差分配布・コンテナ技術 で実現するAIワークフロー",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "VHDX",
+        "COW",
+        "CAS workspace distribution"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming",
+        "Tools"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-F0E997948D7D",
+      "title": "シェーダーと視覚エフェクトのレシピ",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-42A5A174297D",
+      "title": "ORCA Siggraph r3.4_ Advances",
+      "sourceFormat": "PPTX",
+      "engine": "Halcyon / F1 / EA internal",
+      "topics": [],
+      "tags": [
+        "PathTracing",
+        "ORCA",
+        "RadianceCache",
+        "GPUHashMap",
+        "VoxelHierarchy",
+        "EASeed"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-C7F01108E47C",
+      "title": "ミアレシティがメガシンカ!? 『Pokémon LEGENDS Z-A』の描画技術",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "ミアレシティがメガシンカ⁉ 『Pokémon LEGENDS Z-A』の描画技術"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-896B81BD99B0",
+      "title": "続！ニューラルネットワークを用いた 音声信号によるリップシンク （口パク生成）技術",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "続！ニューラルネットワークを用いた音声信号によるリップシンク（口パク生成）技術"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "Audio"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-4C1CB072B916",
+      "title": "SIGGRAPH Advances 2024 - Hemispheres Presentation Notes",
+      "sourceFormat": "PDF",
+      "engine": "Call of Duty engine",
+      "topics": [],
+      "tags": [
+        "Lighting",
+        "DirectionalLightmap",
+        "IrradZ",
+        "HHD",
+        "HLSH",
+        "SphericalHarmonics",
+        "AmbientOcclusion",
+        "CallOfDuty"
+      ],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-51F7D61800FB",
+      "title": "CEDEC2026_REALITY-asset-flow",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "REALITY-asset-flow"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-2B317B78B36A",
+      "title": "AI Agent導⼊のラストマイル",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Enterprise AI agents",
+        "Knowledge",
+        "Skill",
+        "Data"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-5C70FB2A7049",
+      "title": "UIの実装に強くなる！",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "Game UI implementation literacy"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-9BAD3B0ADEBE",
+      "title": "When AAA Fits in Your Hand - Efficient High Quality GI, AO and DOF on Mobile - Jose Schneider",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "Mobile RTXGI",
+        "GTAO",
+        "Diaphragm DOF optimization"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-95FD194CA7E9",
+      "title": "Unity で高度なビジュアル エフェクトを作成するための決定版ガイド (Unity 6 対応)",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [],
+      "confidence": "none",
+      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
+      "titleProvenance": "filename-fallback",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+    },
+    {
+      "documentId": "DOC-9DFAB64ACDEF",
+      "title": "スクリプト不要、仕込みも最小限。 動画と生成AIで挑む ゲームQAの現在地",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [
+        "スクリプト不要、仕込みも最小限。動画と生成AIで挑むゲームQAの現在地"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "AI",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-3B179F2265CE",
+      "title": "高品質な表現を、もっと現実的に。 ライティングと揺れもの表現を進化させる Enlighten & Bone Dynamics の最新技術と導入事例",
+      "sourceFormat": "PPTX",
+      "engine": "General",
+      "topics": [
+        "Enlighten GI",
+        "Bone Dynamics"
+      ],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Graphics",
+        "DCC"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-slide-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    },
+    {
+      "documentId": "DOC-99BE3E6DB6E7",
+      "title": "ScriptableObject を使って Unity でモジュラーゲーム アーキテクチャを作成する",
+      "sourceFormat": "PDF",
+      "engine": "General",
+      "topics": [],
+      "tags": [],
+      "sourceGroundedSummaryAvailable": false,
+      "reviewedDomains": [
+        "Programming",
+        "GameDevelopment"
+      ],
+      "confidence": "medium",
+      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
+      "titleProvenance": "first-page-native-heading",
+      "sourceStatus": "SOURCE_READABLE"
+    }
+  ],
+  "reviewStatus": "REVIEWED_WITH_UNCLASSIFIED_DOCUMENTS_ALLOWED",
+  "classifiedCount": 79,
+  "unclassifiedCount": 25,
+  "unclassifiedDocumentIds": [
+    "DOC-2D9D63E2D3B3",
+    "DOC-69E349CD6012",
+    "DOC-DABD288BBD8F",
+    "DOC-4671F3D83DFA",
+    "DOC-9188F51A6099",
+    "DOC-117EE7FFCE78",
+    "DOC-8E223BFD4F8E",
+    "DOC-CF0062C8C7DF",
+    "DOC-E5AB97930AA4",
+    "DOC-8B90A3BDD17D",
+    "DOC-68059CA5B5BC",
+    "DOC-4E1DF6E0C0B7",
+    "DOC-D0409B1035CF",
+    "DOC-F9711E6E808E",
+    "DOC-1BA723D58541",
+    "DOC-DB6CD7F0387F",
+    "DOC-DCF9F0ADFB97",
+    "DOC-DC765C894C31",
+    "DOC-2420A407FB14",
+    "DOC-4957D092E818",
+    "DOC-508B35DBE596",
+    "DOC-38D86D5AFBB6",
+    "DOC-F0E997948D7D",
+    "DOC-51F7D61800FB",
+    "DOC-95FD194CA7E9"
+  ]
+}

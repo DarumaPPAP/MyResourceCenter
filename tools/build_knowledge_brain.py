@@ -17,6 +17,17 @@ def build(root=ROOT):
     collections,assignments,assignment_candidates,report=backfill(resources,load_json(catalog/'collections.json'),rules,assignment_decisions)
     relations=load_json(catalog/'relations.json')
     taxonomy=load_json(catalog/'taxonomy.json')
+    existing_presentation=load_json(catalog/'document-presentation.json',[])
+    if not isinstance(existing_presentation,list):
+        raise ValueError('document-presentation must be an array')
+    domains_by_document={}
+    for index,row in enumerate(existing_presentation):
+        if not isinstance(row,dict) or not isinstance(row.get('documentId'),str):
+            raise ValueError(f'document-presentation[{index}] requires a documentId')
+        document_id=row['documentId']
+        if document_id in domains_by_document:
+            raise ValueError(f'duplicate document-presentation documentId: {document_id}')
+        domains_by_document[document_id]=row.get('domains',[])
     terms=set(taxonomy['tags'])|{topic for c in collections for topic in c['topics']}
     new_candidates=new_collection_candidates(resources,assignments,terms,collections=collections,rules=rules)
     relation_queue=relation_candidates(resources,relations)
@@ -34,7 +45,7 @@ def build(root=ROOT):
         presentation.append({'resourceId':doc['resourceId'],'documentId':doc['documentId'],'driveId':doc['driveId'],
             'title':doc['displayTitle'],'sourceFormat':doc['sourceFormat'],'thumbnail':doc.get('thumbnail'),
             'engine':doc.get('engine','General'),'level':doc.get('level','unknown'),'tags':doc.get('tags',[]),
-            'domains':doc.get('domains',[]),
+            'domains':domains_by_document.get(doc['documentId'],[]),
             'canonicalUrl':doc['canonicalUrl'],'publicationState':doc.get('publicationState','private'),
             'titleProvenance':doc['titleProvenance'],'thumbnailStatus':doc['thumbnailStatus']})
     write_json(catalog/'document-presentation.json',presentation)

@@ -43,6 +43,13 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(ids2,ids)
         self.assertEqual(report['newResources'],0)
 
+    def test_domains_are_removed_from_identity_during_migration(self):
+        resources, ids, _=migrate_identity([],self.originals,self.legacy,[])
+        ids[0]['domains']=['Graphics']
+        _, migrated, _=migrate_identity(resources,self.originals,self.legacy,[],existing=ids)
+        self.assertNotIn('domains',migrated[0])
+        self.assertTrue(validate_identity(resources,ids))
+
     def test_same_filename_different_original_has_distinct_identity(self):
         originals=self.originals+[dict(self.originals[0],driveId='drive_B',url='https://drive.google.com/file/d/drive_B/view')]
         _, identities, _=migrate_identity([],originals,self.legacy,[])

@@ -1,6 +1,7 @@
 import copy
 import unittest
 from validate_knowledge_brain import validate_data
+from document_domains import validate_document_domains
 from collection_assignment import backfill,new_collection_candidates,merge_candidate_queue
 from knowledge_brain import build_compact
 
@@ -12,7 +13,7 @@ class ValidationTests(unittest.TestCase):
         _,self.assignments,_,_=backfill(self.resources,[],{})
         self.compact=build_compact(self.resources,self.identities,[],[])
     def validate(self,**changes):
-        inputs={'resources':self.resources,'identities':self.identities,'collections':[],'relations':[], 'rules':{},'assignments':self.assignments,'assignment_candidates':[],'collection_candidates':[],'relation_candidates':[],'compact':self.compact}
+        inputs={'resources':self.resources,'identities':self.identities,'collections':[],'relations':[], 'rules':{},'assignments':self.assignments,'assignment_candidates':[],'collection_candidates':[],'relation_candidates':[],'compact':self.compact,'presentations':None,'domain_registry':None}
         inputs.update(changes);return validate_data(**inputs)
     def test_pending_is_valid_and_missing_evaluation_is_not(self):
         self.assertEqual(self.validate(),[])
@@ -26,6 +27,32 @@ class ValidationTests(unittest.TestCase):
         ids=copy.deepcopy(self.identities);ids[0].update(extractedTitle='Native',displayTitle='Native',titleProvenance='first-page-native-heading',titleStatus='EXTRACTED',firstUnit=1)
         compact=build_compact(self.resources,ids,[],[])
         self.assertEqual(self.validate(identities=ids,compact=compact),[])
+
+    def test_identity_cannot_duplicate_presentation_domain_metadata(self):
+        ids=copy.deepcopy(self.identities);ids[0]['domains']=['Graphics']
+        self.assertTrue(any('domains belong in document-presentation' in error for error in self.validate(identities=ids)))
+
+    def test_public_document_domains_allow_empty_and_validate_nonempty_values(self):
+        presentation=[{'documentId':'DOC-A','publicationState':'public-metadata-approved','domains':['Graphics','AI']}]
+        self.assertEqual(self.validate(presentations=presentation,domain_registry={'Graphics','AI'}),[])
+        unclassified=[{**presentation[0],'domains':[]}]
+        self.assertEqual(self.validate(presentations=unclassified,domain_registry={'Graphics','AI'}),[])
+        for malformed in ('Graphics', ['Graphics','Graphics'], ['Invented']):
+            with self.subTest(domains=malformed):
+                rows=[{**presentation[0],'domains':malformed}]
+                errors=self.validate(presentations=rows,domain_registry={'Graphics','AI'})
+                self.assertTrue(errors,malformed)
+        pending=[{'documentId':'DOC-A','publicationState':'private','domains':[]}]
+        self.assertEqual(self.validate(presentations=pending,domain_registry={'Graphics'}),[])
+
+    def test_document_domain_helper_ignores_only_unapproved_presentations(self):
+        rows=[
+            {'documentId':'DOC-A','publicationState':'public-metadata-approved','domains':['Graphics']},
+            {'documentId':'DOC-B','publicationState':'private','domains':[]},
+        ]
+        self.assertEqual(validate_document_domains(rows,{'Graphics'}),[])
+        self.assertEqual(validate_document_domains([{'documentId':'DOC-C','publicationState':'public-metadata-approved','domains':[]}],{'Graphics'}),[])
+        self.assertTrue(validate_document_domains([rows[0]],set()))
 
     def test_duplicate_and_dangling_candidate_references_rejected(self):
         queue=[{'id':'CAN-REL-X','from':'RES-A','to':'RES-missing','relation':'related','reason':'why','evidence':[],'status':'pending-review'}]

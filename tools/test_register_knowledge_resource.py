@@ -114,6 +114,37 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(originals[0]['driveId'],'drive_A')
         self.assertEqual(json.loads((self.root/'catalog/meta.json').read_text())['originalCount'],1)
 
+    def test_public_document_registration_persists_canonical_domains_in_presentation(self):
+        metadata={'driveId':'drive_public','filename':'Public.pdf','canonicalUrl':'https://drive.google.com/file/d/drive_public/view',
+                  'parentIds':['source-pdf'],'domains':['Graphics']}
+        result=register_document(self.root,metadata,self.root/'missing-public.pdf',public=True)
+        presentation=json.loads((self.root/'catalog/document-presentation.json').read_text())
+        row=next(item for item in presentation if item['documentId']==result['documentId'])
+        self.assertEqual(row['domains'],['Graphics'])
+        identity=next(item for item in json.loads((self.root/'catalog/document-identities.json').read_text())
+                      if item['documentId']==result['documentId'])
+        self.assertNotIn('domains',identity)
+        projection=json.loads((self.root/'build/public-catalog/document-presentation.json').read_text())
+        self.assertEqual([item['domains'] for item in projection],[['Graphics']])
+
+    def test_public_document_registration_rejects_unknown_domains_without_changes(self):
+        metadata={'driveId':'drive_public','filename':'Public.pdf','canonicalUrl':'https://drive.google.com/file/d/drive_public/view',
+                  'parentIds':['source-pdf'],'domains':['InventedDomain']}
+        before={path.name:path.read_bytes() for path in (self.root/'catalog').iterdir()}
+        with self.assertRaisesRegex(ValueError,'unknown canonical domain'):
+            register_document(self.root,metadata,self.root/'missing-public.pdf',public=True)
+        self.assertEqual({path.name:path.read_bytes() for path in (self.root/'catalog').iterdir()},before)
+
+    def test_public_document_registration_allows_unclassified_domains(self):
+        metadata={'driveId':'drive_public','filename':'Public.pdf','canonicalUrl':'https://drive.google.com/file/d/drive_public/view',
+                  'parentIds':['source-pdf']}
+        result=register_document(self.root,metadata,self.root/'missing-public.pdf',public=True)
+        presentation=json.loads((self.root/'catalog/document-presentation.json').read_text())
+        row=next(item for item in presentation if item['documentId']==result['documentId'])
+        self.assertEqual(row['domains'],[])
+        projection=json.loads((self.root/'build/public-catalog/document-presentation.json').read_text())
+        self.assertEqual(projection[0]['domains'],[])
+
     def test_unregistered_taxonomy_tag_does_not_mutate_catalog(self):
         with self.assertRaises(ValueError):self.register_site('https://example.com/new',html='<h1>Title</h1>',metadata={'tags':['InventedTag']})
         self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])

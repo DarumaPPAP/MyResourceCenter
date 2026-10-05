@@ -8,13 +8,14 @@ from document_presentation import resolve_title
 from collection_assignment import backfill,new_collection_candidates,relation_candidates as generate_relation_candidates,merge_candidate_queue,ROLES
 from knowledge_brain import validate_compact
 from thumbnail_artifact import stable_thumbnail_path,validate_thumbnail_asset,no_symlink_path
+from document_domains import validate_document_domains
 
 SOURCE_STATES={'PENDING_ORIGINAL_RETRIEVAL','PENDING_SOURCE_VERIFICATION','SOURCE_READABLE','SOURCE_UNVERIFIED','BLOCKED_ORIGINAL_UNREADABLE','BLOCKED_TRANSPORT_SIZE_LIMIT'}
 THUMB_STATES=SOURCE_STATES|{'RENDERED','PENDING_RENDERER','FAILED'}
 TITLE_STATES={'PENDING_TITLE_EXTRACTION','EXTRACTED','OVERRIDE','FILENAME_FALLBACK'}
 
 
-def validate_data(*,resources,identities,collections,relations,rules,assignments,assignment_candidates,collection_candidates,relation_candidates,compact,asset_root=None):
+def validate_data(*,resources,identities,collections,relations,rules,assignments,assignment_candidates,collection_candidates,relation_candidates,compact,asset_root=None,presentations=None,domain_registry=None):
     errors=validate_identity(resources,identities)
     resource_ids={r['id'] for r in resources};collection_ids={c['id'] for c in collections}
     for d in identities:
@@ -69,25 +70,29 @@ def validate_data(*,resources,identities,collections,relations,rules,assignments
         if c.get('from') not in resource_ids or c.get('to') not in resource_ids or c.get('from')==c.get('to') or c.get('relation')!='related' or not c.get('evidence'):errors.append('invalid Relation candidate')
     if relation_candidates!=merge_candidate_queue(generate_relation_candidates(resources,relations),relation_candidates):errors.append('Relation candidates deterministic rebuild mismatch')
     errors+=validate_compact(compact,resources,identities,collections,relations)
+    if presentations is not None:
+        errors.extend(validate_document_domains(presentations,domain_registry))
     return errors
 
 
 def validate():
     resources=load_resources();identities=load_json(CATALOG/'document-identities.json')
-    errors=validate_data(resources=resources,identities=identities,collections=load_json(CATALOG/'collections.json'),relations=load_json(CATALOG/'relations.json'),rules=load_json(CATALOG/'collection-rules.json'),assignments=load_json(CATALOG/'resource-assignments.json'),assignment_candidates=load_json(CATALOG/'collection-assignment-candidates.json'),collection_candidates=load_json(CATALOG/'collection-candidates.json'),relation_candidates=load_json(CATALOG/'relation-candidates.json'),compact=load_json(ROOT/'generated/ai/resource-index.json'),asset_root=ROOT)
+    presentation=load_json(CATALOG/'document-presentation.json')
+    taxonomy=load_json(CATALOG/'taxonomy.json')
+    domain_registry=set(taxonomy.get('domains',{})) if isinstance(taxonomy.get('domains',{}),dict) else set()
+    errors=validate_data(resources=resources,identities=identities,collections=load_json(CATALOG/'collections.json'),relations=load_json(CATALOG/'relations.json'),rules=load_json(CATALOG/'collection-rules.json'),assignments=load_json(CATALOG/'resource-assignments.json'),assignment_candidates=load_json(CATALOG/'collection-assignment-candidates.json'),collection_candidates=load_json(CATALOG/'collection-candidates.json'),relation_candidates=load_json(CATALOG/'relation-candidates.json'),compact=load_json(ROOT/'generated/ai/resource-index.json'),asset_root=ROOT,presentations=presentation,domain_registry=domain_registry)
     original_ids={o['driveId'] for o in load_originals()}
     if not original_ids<={d['driveId'] for d in identities}:errors.append('registered Original missing from RES/DOC mapping')
     taxonomy=load_json(CATALOG/'taxonomy.json');collections=load_json(CATALOG/'collections.json')
     terms=set(taxonomy['tags'])|{t for c in collections for t in c['topics']}
     expected=new_collection_candidates(resources,load_json(CATALOG/'resource-assignments.json'),terms,collections=collections,rules=load_json(CATALOG/'collection-rules.json'))
     if load_json(CATALOG/'collection-candidates.json')!=merge_candidate_queue(expected,load_json(CATALOG/'collection-candidates.json')):errors.append('new Collection candidates deterministic rebuild mismatch')
-    presentation=load_json(CATALOG/'document-presentation.json')
     if {d.get('resourceId') for d in presentation}!={d['resourceId'] for d in identities} or len(presentation)!=len(identities):errors.append('Document presentation coverage mismatch')
     byid={d['resourceId']:d for d in identities}
     for d in presentation:
         identity=byid.get(d.get('resourceId'),{})
-        for field,source_field in [('documentId','documentId'),('driveId','driveId'),('title','displayTitle'),('canonicalUrl','canonicalUrl'),('thumbnail','thumbnail'),('domains','domains')]:
-            expected=identity.get(source_field,[]) if field=='domains' else identity.get(source_field)
+        for field,source_field in [('documentId','documentId'),('driveId','driveId'),('title','displayTitle'),('canonicalUrl','canonicalUrl'),('thumbnail','thumbnail')]:
+            expected=identity.get(source_field)
             if d.get(field)!=expected:errors.append('Document presentation identity/title/Original mismatch')
     return errors
 

@@ -15,7 +15,7 @@ class ProjectionTests(unittest.TestCase):
         schema=json.loads(Path(projection.SCHEMA_PATH).read_text())
         (self.root/'security/public-schema.json').write_text(json.dumps(schema))
         self.schema=self.root/'security/public-schema.json'
-        self.docs=[{'resourceId':'RES-A','documentId':'DOC-A','driveId':'drive_A','title':'Actual title','sourceFormat':'PDF','thumbnail':None,'engine':'General','level':'implementation','tags':['OIT'],'canonicalUrl':'https://drive.google.com/file/d/drive_A/view','publicationState':'public-metadata-approved','titleProvenance':'native-heading','thumbnailStatus':'PENDING_RENDERER','privateSource':{'secret':'private'}}]
+        self.docs=[{'resourceId':'RES-A','documentId':'DOC-A','driveId':'drive_A','title':'Actual title','sourceFormat':'PDF','thumbnail':None,'engine':'General','level':'implementation','tags':['OIT'],'domains':['Graphics'],'canonicalUrl':'https://drive.google.com/file/d/drive_A/view','publicationState':'public-metadata-approved','titleProvenance':'native-heading','thumbnailStatus':'PENDING_RENDERER','privateSource':{'secret':'private'}}]
         site={'id':'RES-site','kind':'website','title':'Site article','url':'https://example.com/article','canonicalUrl':'https://example.com/article','publisher':'Example','authors':['Ａlice  Smith'],'publishedAt':'2026-09-30','contentType':'technical-article','category':'Tech','topics':[],'tags':[],'visibility':'public-metadata'}
         for name,value in {'resources.json':{'shards':['resources-01.json']},'resources-01.json':[{'id':'RES-A','kind':'document','title':'Actual title','url':'https://drive.google.com/file/d/drive_A/view','visibility':'public-metadata','token':'private'},site,{'id':'RES-private','kind':'document','title':'Private','visibility':'private','url':'https://example.com/private'}],
             'websites.json':{'shards':['websites-01.json']},'websites-01.json':[site],
@@ -56,6 +56,35 @@ class ProjectionTests(unittest.TestCase):
         self.docs[0]['publicationState']='private'
         (self.root/'catalog/document-presentation.json').write_text(json.dumps(self.docs))
         self.assertEqual(json.loads((self.build()/'document-presentation.json').read_text()),[])
+
+    def test_projection_rejects_missing_malformed_duplicate_or_unknown_domains(self):
+        invalid_values=(None, 'Graphics', ['Graphics','Graphics'], ['Invented'])
+        for domains in invalid_values:
+            with self.subTest(domains=domains):
+                if domains is None: self.docs[0].pop('domains')
+                else: self.docs[0]['domains']=domains
+                (self.root/'catalog/document-presentation.json').write_text(json.dumps(self.docs))
+                with self.assertRaisesRegex(ValueError,'domains'):
+                    self.build()
+
+    def test_empty_domains_are_a_valid_unclassified_public_state(self):
+        self.docs[0]['domains']=[]
+        (self.root/'catalog/document-presentation.json').write_text(json.dumps(self.docs))
+        output=self.build()
+        projected=json.loads((output/'document-presentation.json').read_text())
+        self.assertEqual(projected[0]['domains'],[])
+        self.assertEqual(validate(output),[])
+
+    def test_public_boundary_rejects_noncanonical_document_domains(self):
+        output=self.build();path=output/'document-presentation.json'
+        for domains in (None, 'Graphics', ['Graphics','Graphics'], ['Invented']):
+            with self.subTest(domains=domains):
+                rows=json.loads(path.read_text())
+                if domains is None: rows[0].pop('domains')
+                else: rows[0]['domains']=domains
+                path.write_text(json.dumps(rows))
+                errors=validate(output)
+                self.assertTrue(any('domains' in error for error in errors),errors)
 
     def test_external_and_traversal_thumbnail_rejected(self):
         for thumbnail in ['https://example.com/image.png','assets/generated/documents/../../private.png','assets/generated/documents/other.png']:

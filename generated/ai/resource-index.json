@@ -924,12 +924,12 @@
         "SIGGRAPH"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Frostbite 2015 volumetric frameworkを、PBR participating-media parameters、Froxel/V-Buffer、tiled light-list reuse、temporal integration、analytic final integration、volumetric shadow maps、particle voxelizationのSource順で再構築。",
         "basis": [
           "DOC-FD9778E67484",
           "https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk"
-        ],
-        "text": "Frostbite 2015 volumetric frameworkを、PBR participating-media parameters、Froxel/V-Buffer、tiled light-list reuse、temporal integration、analytic final integration、volumetric shadow maps、particle voxelizationのSource順で再構築。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -1663,12 +1663,12 @@
         "CEDEC"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Unity/URP mobile pipelineをTile-based Deferred、Memoryless GBuffer、Actor Forward split、quarter-resolution transparency、TAA、hybrid reflection、Monitor-driven decal lights、device-specific production issuesのSource順で再構築。",
         "basis": [
           "DOC-927F89DA3F32",
           "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view"
-        ],
-        "text": "Unity/URP mobile pipelineをTile-based Deferred、Memoryless GBuffer、Actor Forward split、quarter-resolution transparency、TAA、hybrid reflection、Monitor-driven decal lights、device-specific production issuesのSource順で再構築。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [
         "COL-MOBILE-RENDERING"
@@ -3552,12 +3552,12 @@
         "Validation"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "SIGGRAPH 2024のCaldera公開資料を、OpenUSD化の目的、production-scale datasetの統計、game runtime dataとUSD dataの差、in-game conversion pipeline、player-data dataset、AppendixのUSD composition例までsource順に再構築した。",
         "basis": [
           "DOC-FC9E8FACCF59",
           "https://drive.google.com/file/d/1jiChGgro-bgeh398mF5V-vRUIheKanZP/view"
-        ],
-        "text": "SIGGRAPH 2024のCaldera公開資料を、OpenUSD化の目的、production-scale datasetの統計、game runtime dataとUSD dataの差、in-game conversion pipeline、player-data dataset、AppendixのUSD composition例までsource順に再構築した。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3582,12 +3582,12 @@
         "ProbeWeighting"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "SIGGRAPH 2024 Neural Light Gridを、precomputed-lightingへのML適用動機、Idea 1 / Idea 2 / Ideas 3-Nの失敗、Light Gridへのpivot、irradiance-volume reconstructionの定式化、local weighting-function generation、小型MLPとhypernetwork、production結果、Product Field代替案、最終conclusionまでsource順に再構築した。",
         "basis": [
           "DOC-39C21B4FE243",
           "https://drive.google.com/file/d/1nMUHUxJDiHzFET5cQwUanW4652DuL9zU/view"
-        ],
-        "text": "SIGGRAPH 2024 Neural Light Gridを、precomputed-lightingへのML適用動機、Idea 1 / Idea 2 / Ideas 3-Nの失敗、Light Gridへのpivot、irradiance-volume reconstructionの定式化、local weighting-function generation、小型MLPとhypernetwork、production結果、Product Field代替案、最終conclusionまでsource順に再構築した。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3613,12 +3613,12 @@
         "AlanWake2"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Visibility Bufferでgeometry visibilityとmaterial/lighting rateを分離し、quad/helper-lane cost、portable Primitive ID、analytic derivatives、edge-aware sparse reconstruction、performance crossover、sparse OIT prototypeまでsource順に再構築。",
         "basis": [
           "DOC-5298706AD10C",
           "https://drive.google.com/file/d/1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37/view"
-        ],
-        "text": "Visibility Bufferでgeometry visibilityとmaterial/lighting rateを分離し、quad/helper-lane cost、portable Primitive ID、analytic derivatives、edge-aware sparse reconstruction、performance crossover、sparse OIT prototypeまでsource順に再構築。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3647,12 +3647,12 @@
         "007FirstLight"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "GlacierのSmolderをartist-workflow要件からfailed Volumetric Particles、raymarching、custom sparse format、overlap/OIT/fog/GI、async shadows、adaptive sampling、shipping性能までsource順に再構築。",
         "basis": [
           "DOC-B169DDB37E0D",
           "https://drive.google.com/file/d/14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe/view"
-        ],
-        "text": "GlacierのSmolderをartist-workflow要件からfailed Volumetric Particles、raymarching、custom sparse format、overlap/OIT/fog/GI、async shadows、adaptive sampling、shipping性能までsource順に再構築。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3678,12 +3678,12 @@
         "Production"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Frostbite GIBSの2021以降のproduction化を、Probe/Surfel改善、RT traversal最適化、production別budget、失敗案までsource順に再構築。",
         "basis": [
           "DOC-8F36629A52C4",
           "https://drive.google.com/file/d/1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk/view"
-        ],
-        "text": "Frostbite GIBSの2021以降のproduction化を、Probe/Surfel改善、RT traversal最適化、production別budget、失敗案までsource順に再構築。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3711,12 +3711,12 @@
         "DXC"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Frostbiteのshader authoring課題を、HLSL at scaleと旧C++ code generationから始め、Spire/TFX、Serac component/technique、DAG/domain、DXC AST、component replacement、extern、automatic interpolation、node graph連携、production評価、Bonus cullingまでSource順に再構築。",
         "basis": [
           "DOC-50BDA8FCAB35",
           "https://drive.google.com/file/d/1bVURJft8uAdp6aCq9ueeHYAsyVfwkKwm/view"
-        ],
-        "text": "Frostbiteのshader authoring課題を、HLSL at scaleと旧C++ code generationから始め、Spire/TFX、Serac component/technique、DAG/domain、DXC AST、component replacement、extern、automatic interpolation、node graph連携、production評価、Bonus cullingまでSource順に再構築。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3819,11 +3819,11 @@
         "Optimization"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。",
         "basis": [
           "https://zenn.dev/gamedev_toollab/articles/7d7a6ced3a0d0f"
-        ],
-        "text": "Unity 6系のAudioClip Import Settingsを、Compression FormatとLoad Typeを分離して整理し、BGM・SE・Voiceごとの初期設定とMemory・CPU・開始遅延のTrade-offを解説する記事。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3847,11 +3847,11 @@
         "Texture"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "ボリューメトリック流体の描画について、レイマーチング、ジッタリング、TAA、遮蔽ボリュームによるセルフシャドウ、散乱、Cubicフィルタリングを組み合わせて品質と負荷を両立する実装を解説する。",
         "basis": [
           "https://tech.spark-creative.co.jp/entry/2026/01/05/091531"
-        ],
-        "text": "ボリューメトリック流体の描画について、レイマーチング、ジッタリング、TAA、遮蔽ボリュームによるセルフシャドウ、散乱、Cubicフィルタリングを組み合わせて品質と負荷を両立する実装を解説する。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3873,11 +3873,11 @@
         "Voxel"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Stable Fluidsを基礎にしたグリッド流体へ、MacCormack法と渦度閉じ込めを導入し、数値散逸によるボケや渦の減衰を抑えてゲーム向けの動的な煙へ近づける実装を解説する。",
         "basis": [
           "https://tech.spark-creative.co.jp/entry/2026/01/05/133320"
-        ],
-        "text": "Stable Fluidsを基礎にしたグリッド流体へ、MacCormack法と渦度閉じ込めを導入し、数値散逸によるボケや渦の減衰を抑えてゲーム向けの動的な煙へ近づける実装を解説する。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3900,11 +3900,11 @@
         "Rendering"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "密度・燃料・温度・酸素を連成させるリアルタイム向け燃焼モデルを、Reaction StepとCompute Shaderで実装し、温度ベースの黒体放射で爆発の発光色まで表現する。",
         "basis": [
           "https://tech.spark-creative.co.jp/entry/2026/01/05/145355"
-        ],
-        "text": "密度・燃料・温度・酸素を連成させるリアルタイム向け燃焼モデルを、Reaction StepとCompute Shaderで実装し、温度ベースの黒体放射で爆発の発光色まで表現する。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3927,11 +3927,11 @@
         "Memory"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "高解像度の流体シミュレーションをリアルタイム化するため、FP16化、遮蔽マップ低解像度化、Kernel Fusion、RBGS・SOR・Multigridによる圧力ソルバ最適化を段階的に解説する。",
         "basis": [
           "https://tech.spark-creative.co.jp/entry/2026/01/05/145649"
-        ],
-        "text": "高解像度の流体シミュレーションをリアルタイム化するため、FP16化、遮蔽マップ低解像度化、Kernel Fusion、RBGS・SOR・Multigridによる圧力ソルバ最適化を段階的に解説する。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -3955,11 +3955,11 @@
         "Memory"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "物理解像度と見た目の解像度を分離するHybrid Resolution、Occupancy Mapによる空領域スキップ、Dynamic BoundsとDispatchIndirectによる計算領域圧縮で、GPU帯域と描画負荷を削減する。",
         "basis": [
           "https://tech.spark-creative.co.jp/entry/2026/01/07/192834"
-        ],
-        "text": "物理解像度と見た目の解像度を分離するHybrid Resolution、Occupancy Mapによる空領域スキップ、Dynamic BoundsとDispatchIndirectによる計算領域圧縮で、GPU帯域と描画負荷を削減する。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -4499,11 +4499,11 @@
         "C++"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。",
         "basis": [
           "https://info.atcoder.jp/entry/algorithm_lectures/range_query_monoid_design"
-        ],
-        "text": "区間クエリをセグメント木で処理する際に、区間情報の型S・結合演算op・単位元eをどのように設計するかを、区間和から関数合成・行列まで段階的に解説するAtCoder Algorithm Lecturesの講座。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -4526,11 +4526,11 @@
         "RAG"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Gemini Embedding 2を使い、テキスト・画像・音声・動画・PDFを同一埋め込み空間で扱うマルチモーダルRAGをChromaDBと組み合わせて構築・検証する実装記事。",
         "basis": [
           "https://zenn.dev/aishift/articles/83708f752b3c87"
-        ],
-        "text": "Gemini Embedding 2を使い、テキスト・画像・音声・動画・PDFを同一埋め込み空間で扱うマルチモーダルRAGをChromaDBと組み合わせて構築・検証する実装記事。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [
         "COL-AI-AGENT-ENGINEERING",
@@ -4554,11 +4554,11 @@
         "LLM"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。",
         "basis": [
           "https://zenn.dev/aishift/articles/b2c3b23776bdce"
-        ],
-        "text": "クラウドLLMへの完全依存を避ける目的で実施したLocal LLMハッカソンの結果から、軽量モデルによる開発、自動修復の限界、コンテキスト制約、環境構築、ハードウェア負荷などの実践知をまとめたレポート。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [
         "COL-GAME-DEVELOPMENT-AI"
@@ -4584,11 +4584,11 @@
         "Optimization"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。",
         "basis": [
           "https://blog.sge-coretech.com/entry/2025/11/28/145018"
-        ],
-        "text": "Unity URPで3DとUIの描画解像度を分離し、Screen Space CameraやWorld Space UIの鮮明さを保ちながら3D側のGPU負荷を下げるOSS Reso Dynamixの設計と実装上の注意点を解説する。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -4612,11 +4612,11 @@
         "Optimization"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "大量の半透明パーティクルを低解像度のオフスクリーンバッファへ描画し、縮小深度・特殊なアルファ蓄積・必要箇所だけのフル解像度再描画を組み合わせて、オーバードローと画質のトレードオフを制御するGPU Gems 3の実践的な章。",
         "basis": [
           "https://developer.nvidia.com/gpugems/gpugems3/part-iv-image-effects/chapter-23-high-speed-screen-particles"
-        ],
-        "text": "大量の半透明パーティクルを低解像度のオフスクリーンバッファへ描画し、縮小深度・特殊なアルファ蓄積・必要箇所だけのフル解像度再描画を組み合わせて、オーバードローと画質のトレードオフを制御するGPU Gems 3の実践的な章。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -4640,11 +4640,11 @@
         "LOD"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "プレイヤー追従領域とFFT・SWE・APICの3層ハイブリッドを組み合わせ、遠景の軽量な海から近傍のインタラクティブな波・飛沫までをUnity URP上で統合するリアルタイム流体システムREIMUの設計と描画を解説する。",
         "basis": [
           "https://zenn.dev/quickbrush/articles/0b5c77222bf078"
-        ],
-        "text": "プレイヤー追従領域とFFT・SWE・APICの3層ハイブリッドを組み合わせ、遠景の軽量な海から近傍のインタラクティブな波・飛沫までをUnity URP上で統合するリアルタイム流体システムREIMUの設計と描画を解説する。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -4668,11 +4668,11 @@
         "Shader"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "水面下のコースティクスを中心に、リアルタイムフォトンマッピング、レイキャスト、リアルタイムレイトレース、屈折色収差、HDRを組み合わせて水の質感を再現するDirectX 9世代向け技術デモ。",
         "basis": [
           "https://hexadrive.jp/lab/demo/752/"
-        ],
-        "text": "水面下のコースティクスを中心に、リアルタイムフォトンマッピング、レイキャスト、リアルタイムレイトレース、屈折色収差、HDRを組み合わせて水の質感を再現するDirectX 9世代向け技術デモ。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -4712,11 +4712,11 @@
         "Memory"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。",
         "basis": [
           "https://zenn.dev/gamedev_toollab/articles/2432eab062040a"
-        ],
-        "text": "Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -4739,11 +4739,11 @@
         "Optimization"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。",
         "basis": [
           "https://nagakagachi.hatenablog.com/entry/2021/12/12/193138"
-        ],
-        "text": "半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],
@@ -4765,11 +4765,11 @@
         "Memory"
       ],
       "derivedSummary": {
+        "classification": "source-grounded-derived",
+        "text": "OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。",
         "basis": [
           "https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/"
-        ],
-        "text": "OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。",
-        "classification": "source-grounded-derived"
+        ]
       },
       "collections": [],
       "relations": [],

@@ -28,6 +28,8 @@ A new Collection candidate requires at least three independently role-supported 
 - `catalog/document-presentation.json`: private document display model with full mapping.
 - `tools/build_public_projection.py`: projects approved public-safe metadata through `security/public-schema.json`. Its public Document projection strips raw Drive IDs, filenames, title provenance, Evidence, internal state and topology. The Viewer derives the Original ID from an already approved canonical URL. The existing ban on private Drive metadata remains in place.
 
+Document `domains` are presentation metadata. Approved documents may have `domains: []` when existing canonical metadata/source evidence cannot justify a registered domain. Non-empty values must be unique members of `taxonomy.domains`. Portal does not infer missing domains; unclassified documents stay in the list and may be selected with a Portal-only “未分類” filter.
+
 AI flow is Compact Index → top3–5 resources → one graph hop → Evidence → Canonical Original when factual confirmation requires it. Hybrid ranking metadata is ready; no vector backend is added. Summaries are `source-grounded-derived`, useful for ranking and narrowing, never final factual grounding.
 
 ## Migration and verification
