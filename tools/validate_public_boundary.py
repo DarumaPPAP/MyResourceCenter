@@ -10,6 +10,7 @@ from resource_identity import unsafe_url_values
 from thumbnail_artifact import validate_thumbnail_asset,no_symlink_path,stable_thumbnail_path
 from website_facets import normalize_author, normalize_site_key, website_host
 from site_icon import site_icon_path, validate_site_icon
+from link_preview import link_preview_path, validate_link_preview
 from taxonomy_contract import CANONICAL_TAGS, CATEGORIES
 from document_domains import validate_document_domains
 
@@ -154,6 +155,52 @@ def validate_site_icons(path: Path, websites: list[dict]) -> list[str]:
     return errors
 
 
+def validate_link_previews(path: Path, websites: list[dict]) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(websites, list):
+        return ["websites public projection must be an array for Link Previews"]
+    expected = set()
+    for index, row in enumerate(websites):
+        if not isinstance(row, dict):
+            errors.append(f"websites[{index}] must be an object for Link Previews")
+            continue
+        preview = row.get("previewImage")
+        if preview is None:
+            continue
+        try:
+            stable = link_preview_path(row.get("id"))
+        except ValueError:
+            errors.append(f"websites[{index}].previewImage requires a stable Website resource ID")
+            continue
+        if preview != stable:
+            errors.append(f"websites[{index}].previewImage must use the stable Link Preview path")
+            continue
+        asset = path / preview
+        if not no_symlink_path(asset, path) or not validate_link_preview(asset):
+            errors.append(f"websites[{index}].previewImage is not a valid bounded local WebP")
+            continue
+        expected.add(preview)
+
+    preview_root = path / "assets/generated/link-previews"
+    if preview_root.is_symlink():
+        return errors + ["Link Preview directory cannot be a symlink"]
+    if not preview_root.exists():
+        return errors
+    for asset in preview_root.rglob("*"):
+        if asset.is_dir() and not asset.is_symlink():
+            continue
+        try:
+            relative = asset.relative_to(path).as_posix()
+        except ValueError:
+            errors.append("Link Preview path escapes the public output")
+            continue
+        if relative not in expected:
+            errors.append(f"unreferenced public Link Preview asset: {relative}")
+        if not no_symlink_path(asset, path) or not validate_link_preview(asset):
+            errors.append(f"invalid bounded public Link Preview: {relative}")
+    return errors
+
+
 def validate(path: Path) -> list[str]:
     schema = load_json(SCHEMA_PATH)
     forbidden = {x.lower() for x in schema.get("forbiddenPrivateFields", [])}
@@ -223,6 +270,7 @@ def validate(path: Path) -> list[str]:
     if websites_path.is_file():
         websites = load_json(websites_path)
         errors.extend(validate_site_icons(path, websites))
+        errors.extend(validate_link_previews(path, websites))
         taxonomy_path = path / "taxonomy.json"
         if taxonomy_path.is_file() and isinstance(websites, list):
             taxonomy = load_json(taxonomy_path)
