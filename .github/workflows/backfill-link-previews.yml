@@ -1,0 +1,53 @@
+name: Backfill Website Link Previews
+
+on:
+  push:
+    branches:
+      - automation/backfill-link-previews
+
+permissions:
+  contents: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install pinned image codec
+        run: python -m pip install --requirement tools/thumbnail-requirements.txt
+      - name: Backfill public Website OGP previews
+        run: python tools/link_preview.py backfill | tee /tmp/link-preview-backfill.json
+      - name: Build and validate public projection
+        env:
+          MRC_SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          python tools/build_public_projection.py --output /tmp/public-catalog
+          python tools/validate_public_boundary.py --path /tmp/public-catalog
+      - name: Upload public projection and backfill report
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: link-preview-public-catalog
+          path: |
+            /tmp/public-catalog
+            /tmp/link-preview-backfill.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Commit generated previews
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm .github/workflows/backfill-link-previews.yml
+          git add assets/generated/link-previews
+          if git diff --cached --quiet; then
+            echo "No generated previews to commit."
+            exit 0
+          fi
+          git commit -m "Backfill Website OGP link previews"
+          git push origin HEAD:automation/backfill-link-previews
