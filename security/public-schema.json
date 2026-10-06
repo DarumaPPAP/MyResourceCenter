@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.4.0",
+  "schemaVersion": "1.5.0",
   "policy": "allowlist-only",
   "collections": {
     "resources": {
@@ -36,6 +36,7 @@
         "engines",
         "languages",
         "summary",
+        "previewImage",
         "reviewState",
         "useState",
         "confidence",
@@ -51,8 +52,14 @@
         "authors"
       ],
       "nestedPublicFields": {
-        "sites": ["key", "displayName"],
-        "authors": ["key", "displayName"]
+        "sites": [
+          "key",
+          "displayName"
+        ],
+        "authors": [
+          "key",
+          "displayName"
+        ]
       }
     },
     "documents": {

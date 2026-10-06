@@ -25,6 +25,8 @@ jobs:
           python tools/test_knowledge_brain_validation.py
           python tools/test_document_presentation.py
           python tools/test_website_title.py
+          python tools/test_site_icon.py
+          python tools/test_link_preview.py
           python tools/test_register_knowledge_resource.py
           python tools/test_knowledge_projection.py
           python tools/test_thumbnail_artifact.py

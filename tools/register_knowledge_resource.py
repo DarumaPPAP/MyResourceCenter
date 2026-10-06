@@ -22,6 +22,7 @@ from validate_public_boundary import validate as validate_public
 from validate_sensitive_data import validate as validate_sensitive
 from website_facets import normalize_author, rebuild_candidates, website_host
 from site_icon import acquire_site_icon, validate_site_icon
+from link_preview import acquire_link_preview, validate_link_preview
 from document_domains import validate_document_domains
 
 
@@ -44,7 +45,7 @@ def _verify(root):
     if errors: raise ValueError('; '.join(errors))
 
 def _apply(staged,root):
-    files=[p for area in ('catalog','generated/ai','assets/generated/documents','assets/generated/site-icons','build/public-catalog') for p in (staged/area).rglob('*') if p.is_file()]
+    files=[p for area in ('catalog','generated/ai','assets/generated/documents','assets/generated/site-icons','assets/generated/link-previews','build/public-catalog') for p in (staged/area).rglob('*') if p.is_file()]
     backups={}
     try:
         for source in files:
@@ -83,6 +84,13 @@ def transaction(root):
                 for icon in icon_assets.iterdir():
                     if icon.suffix.lower()=='.png' and icon.is_file() and not icon.is_symlink() and validate_site_icon(icon):
                         shutil.copyfile(icon,target_icons/icon.name)
+            preview_assets=root/'assets/generated/link-previews'
+            preview_path_safe=not any(p.is_symlink() for p in [preview_assets,*preview_assets.parents] if p.is_relative_to(root))
+            if preview_path_safe and preview_assets.is_dir():
+                target_previews=staged/'assets/generated/link-previews';target_previews.mkdir(parents=True,exist_ok=True)
+                for preview in preview_assets.iterdir():
+                    if preview.suffix.lower()=='.webp' and preview.is_file() and not preview.is_symlink() and validate_link_preview(preview):
+                        shutil.copyfile(preview,target_previews/preview.name)
             yield staged
             _verify(staged);_apply(staged,root)
     finally:lock.unlink(missing_ok=True)
@@ -159,9 +167,12 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
         meta=load_json(staged/'catalog/meta.json');meta['resourceCount']=len(resources)+1;meta['websiteCount']=len(rows(staged,'websites.json'));write_json(staged/'catalog/meta.json',meta)
         candidates=rebuild_candidates(staged)
         site_icon_status='NOT_REQUESTED'
+        link_preview_status='NOT_REQUESTED'
         if public:
             try:site_icon_status=acquire_site_icon(staged,canonical,html=html)
             except (OSError,ValueError):site_icon_status='PENDING_SITE_ICON'
+            try:link_preview_status=acquire_link_preview(staged,rid,canonical,html=html)
+            except (OSError,ValueError):link_preview_status='PENDING_LINK_PREVIEW'
         build(staged)
         assignment=next(a for a in load_json(staged/'catalog/resource-assignments.json') if a['resourceId']==rid)
         host_key=website_host(canonical)
@@ -171,7 +182,7 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
                 (item.get('kind')=='author' and item.get('key') in author_keys))]
         result={'resourceId':rid,'title':title['title'],'collectionAssignment':assignment['collectionAssignment'],
                 'registrationStatus':'METADATA_REGISTERED' if source_readable else 'PENDING_TITLE_SOURCE',
-                'siteIconStatus':site_icon_status,'facetCandidates':facet_candidates}
+                'siteIconStatus':site_icon_status,'linkPreviewStatus':link_preview_status,'facetCandidates':facet_candidates}
     return result
 
 def register_document(root,metadata,original_path,*,title_override=None,public=False):

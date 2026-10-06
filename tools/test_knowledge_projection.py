@@ -29,6 +29,9 @@ class ProjectionTests(unittest.TestCase):
         icons=self.root/'assets/generated/site-icons';icons.mkdir(parents=True)
         Image.new('RGBA',(64,64),(20,30,40,128)).save(icons/'example.com.png','PNG')
         Image.new('RGB',(64,64),'red').save(icons/'orphan.example.png','PNG')
+        previews=self.root/'assets/generated/link-previews';previews.mkdir(parents=True)
+        Image.new('RGB',(1200,630),'white').save(previews/'RES-site.webp','WEBP',quality=82)
+        Image.new('RGB',(1200,630),'white').save(previews/'RES-orphan.webp','WEBP',quality=82)
 
     def build(self):
         output=self.root/'public'
@@ -150,8 +153,11 @@ class ProjectionTests(unittest.TestCase):
         self.assertEqual(set(taxonomy['categories']),{'Tech','Idea'})
         self.assertEqual(len(taxonomy['tags']),50)
         self.assertNotIn('authorKeys',website)
+        self.assertEqual(website['previewImage'],'assets/generated/link-previews/RES-site.webp')
         self.assertTrue((output/'assets/generated/site-icons/example.com.png').is_file())
         self.assertFalse((output/'assets/generated/site-icons/orphan.example.png').exists())
+        self.assertTrue((output/'assets/generated/link-previews/RES-site.webp').is_file())
+        self.assertFalse((output/'assets/generated/link-previews/RES-orphan.webp').exists())
         self.assertFalse(any('reviewNote' in json.dumps(value) for value in facets.values()))
         self.assertEqual(validate(output),[])
 
