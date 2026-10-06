@@ -15,6 +15,7 @@ from resource_identity import unsafe_url_values
 from thumbnail_artifact import validate_thumbnail_asset,stable_thumbnail_path,no_symlink_path
 from website_facets import project_approved_facets, website_host
 from site_icon import site_icon_path, validate_site_icon
+from link_preview import link_preview_path, validate_link_preview
 from document_domains import validate_document_domains
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -179,6 +180,27 @@ def build(output: Path, *, root=None) -> dict:
                             temporary = Path(handle.name)
                             shutil.copyfileobj(source_file, handle)
                         os.replace(temporary, icon_destination)
+                    finally:
+                        if temporary is not None:
+                            temporary.unlink(missing_ok=True)
+                preview_relative = link_preview_path(row["id"])
+                preview_source = source_root / preview_relative
+                if preview_source.exists() or preview_source.is_symlink():
+                    if not no_symlink_path(preview_source, source_root) or not validate_link_preview(preview_source):
+                        raise ValueError("Website Link Preview must be a valid bounded local WebP")
+                    preview_destination = output / preview_relative
+                    if not safe_output_destination(preview_destination, output):
+                        raise ValueError("public Link Preview destination cannot use a symlink or escape output")
+                    preview_destination.parent.mkdir(parents=True, exist_ok=True)
+                    if not safe_output_destination(preview_destination, output):
+                        raise ValueError("public Link Preview destination cannot use a symlink or escape output")
+                    temporary = None
+                    try:
+                        with preview_source.open("rb") as source_file, tempfile.NamedTemporaryFile(dir=preview_destination.parent, delete=False) as handle:
+                            temporary = Path(handle.name)
+                            shutil.copyfileobj(source_file, handle)
+                        os.replace(temporary, preview_destination)
+                        item["previewImage"] = preview_relative
                     finally:
                         if temporary is not None:
                             temporary.unlink(missing_ok=True)
