@@ -16,6 +16,19 @@ Catalog Schema v1.2ではWebsiteを単なるBookmarkではなく、Source Fact�
 取得不能ならfallback / provenance / pendingを保持する。AI創作Titleや未確認Source-grounded summaryを作らない。
 全Websiteの定期巡回・Title定期自動更新を行わない。個別Refreshは選択されたResourceだけを扱う。
 
+## Website presentation cache
+
+公開Website登録では、Canonical metadataとは分離したPresentation AssetとしてローカルSite IconとOGP Link Previewの取得を試みる。
+
+- Site Icon: host単位の `assets/generated/site-icons/<host>.png`
+- Link Preview: Resource単位の `assets/generated/link-previews/<RES-ID>.webp`
+- OGPは `og:image:secure_url → og:image:url → og:image → twitter:image → twitter:image:src` の順で候補化する
+- 外部Rasterはpublic destination / redirect / byte size / pixel dimensionsを検証し、static WebPへ再encodeする
+- `previewImage` はCanonical Catalogへ保存せず、valid cacheが存在する場合だけPublic Projectionが付与する
+- 取得不能は `PENDING_LINK_PREVIEW` とし、Website登録自体を失敗させない
+
+既存公開Websiteの一括補完は `python tools/link_preview.py backfill` を使う。既存のvalid cacheを置換する必要が明示された場合だけ `--refresh` を付ける。Portalから外部OGP URLを直接取得・Hotlinkしない。
+
 ## Input
 - URL
 - 任意: 登録理由、カテゴリ候補
