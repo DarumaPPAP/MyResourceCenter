@@ -40,6 +40,8 @@ class RegistrationTests(unittest.TestCase):
         (c/'schema-v1.2.json').write_text(schema_path.read_text())
         icon_patch=patch('register_knowledge_resource.acquire_site_icon',return_value='PENDING_SITE_ICON')
         icon_patch.start();self.addCleanup(icon_patch.stop)
+        preview_patch=patch('register_knowledge_resource.acquire_link_preview',return_value='PENDING_LINK_PREVIEW')
+        preview_patch.start();self.addCleanup(preview_patch.stop)
 
     def register_site(self,url,*,html=None,metadata=None,public=False):
         values=dict(VALID_WEBSITE_METADATA);values.update(metadata or {})
@@ -75,6 +77,7 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(len(taxonomy['tags']),50)
         self.assertTrue((self.root/'build/public-catalog/manifest.json').is_file())
         self.assertEqual(result['siteIconStatus'],'PENDING_SITE_ICON')
+        self.assertEqual(result['linkPreviewStatus'],'PENDING_LINK_PREVIEW')
 
     def test_existing_symlink_asset_blocks_registration_before_copy(self):
         assets=self.root/'assets/generated/documents';assets.mkdir(parents=True)
