@@ -96,6 +96,13 @@ def validate() -> list[str]:
     if len(ids) != len(set(ids)):
         errors.append("resource IDs must be unique")
 
+    allowed_resource_kinds = set(schema["resourceKinds"])
+    for row in resources:
+        source_id = row.get("id", "<unknown>")
+        kind = row.get("kind")
+        if kind not in allowed_resource_kinds:
+            errors.append(f"{source_id}: invalid resource kind: {kind!r}")
+
     website_ids = [row.get("id") for row in websites]
     if len(website_ids) != len(set(website_ids)):
         errors.append("website IDs must be unique")

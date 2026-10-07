@@ -43,7 +43,7 @@ def migrate_identity(resources, originals, legacy, evidence_states, existing=Non
         raise ValueError('duplicate RES identity')
     by_drive = {}
     for r in resources:
-        if r.get('kind') in {'drive', 'document'}:
+        if r.get('kind') == 'document':
             key = drive_id(r.get('canonicalUrl') or r.get('url'))
             if not key: raise ValueError(f"invalid Document URL: {r['id']}")
             if key in by_drive: raise ValueError(f'duplicate Resource Drive identity: {key}')
@@ -126,6 +126,8 @@ def validate_identity(resources, identities):
     errors = []
     by_id = {r.get('id'):r for r in resources}
     if len(by_id) != len(resources) or any(not isinstance(x,str) or not x.startswith('RES-') for x in by_id): errors.append('RES identity must be unique RES-*')
+    invalid_kinds = sorted({str(r.get('kind')) for r in resources if r.get('kind') not in {'website', 'document'}})
+    if invalid_kinds: errors.append(f"unsupported Resource kind(s): {', '.join(invalid_kinds)}")
     for field in ('resourceId','documentId','driveId'):
         values = [d.get(field) for d in identities]
         if None in values or len(set(values)) != len(values): errors.append(f'{field} must be unique and present')
