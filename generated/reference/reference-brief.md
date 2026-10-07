@@ -2,9 +2,9 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-34B9E0A9B81966D5`
-- Source revision: `sha256:488cee064dbc533a39429fe4f037dd27397641229929bcf54731cf1749586925`
-- Resources: 219 (71 default / 132 investigation)
+- Snapshot: `ref-19FF4031CBCFA06D`
+- Source revision: `sha256:4786f20707df7585b5f42db269f95503a003d665a3a3017127ae55cbf0c9506b`
+- Resources: 204 (62 default / 118 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -176,69 +176,6 @@ Catalog entry: 【Unity】10万オブジェクトを回転させたらどこが�
 Catalog entry: 『アークナイツ：エンドフィールド』はUnityを魔改造してレンダリングを最適化。高ポリゴンキャラ・4人パーティー・工場多数など“重いもの”がとにかく多くて。Topics: Custom Unity Engine / ECS / Rendering Optimization。Tags: Unity, ECS, Rendering, Optimization, Lighting — [https://automaton-media.com/articles/newsjp/endfield-20251112-365651/](https://automaton-media.com/articles/newsjp/endfield-20251112-365651/)
 - Topics: Custom Unity Engine / ECS / Rendering Optimization
 - Tags: Unity, ECS, Rendering, Optimization, Lighting
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-003: Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～
-
-Catalog entry: Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～。Topics: Autodesk Flow Studio, DCC — [https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view](https://drive.google.com/file/d/1mpBBMCRT7qn8g739xQZHgb3Qjo8tqEGY/view)
-- Topics: Autodesk Flow Studio, DCC
-- Tags: —
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-004: 自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行
-
-Catalog entry: 自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行。Topics: Unity CoreCLR — [https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view](https://drive.google.com/file/d/13EBcExB-Vi3K8Nmcu4Mj6m0TvtR2i2MG/view)
-- Topics: Unity CoreCLR
-- Tags: —
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-006: Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計
-
-Catalog entry: Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計。Topics: Card Logic, Code Generation — [https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view](https://drive.google.com/file/d/1iG8hFJwSVs28JGZ820FhABfwheJwE_AJ/view)
-- Topics: Card Logic, Code Generation
-- Tags: —
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-007: Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―
-
-Catalog entry: Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―。Topics: Perforce, AI — [https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view](https://drive.google.com/file/d/1S_PtoYRY4QGukgjAlDow4F0hOQYr2fLx/view)
-- Topics: Perforce, AI
-- Tags: —
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-010: モバイルゲーム開発におけるエージェント技術活用への試行錯誤
-
-Catalog entry: モバイルゲーム開発におけるエージェント技術活用への試行錯誤。Topics: Development Agent — [https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view](https://drive.google.com/file/d/1O8QvY6EN5URKT7gt23lNsHYnwh1KQyjo/view)
-- Topics: Development Agent
-- Tags: —
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-011: ダンジョン飯の音響
-
-Catalog entry: ダンジョン飯の音響。Topics: Sound Direction — [https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view](https://drive.google.com/file/d/1RniwBLUF1F3jogD5qZf0OUC_k7K5yGrj/view)
-- Topics: Sound Direction
-- Tags: —
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-012: 『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密
-
-Catalog entry: 『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密。Topics: Engineering Organization — [https://drive.google.com/file/d/10IuJqaUNjtcVHONb66e2leHyb3a2UkZv/view](https://drive.google.com/file/d/10IuJqaUNjtcVHONb66e2leHyb3a2UkZv/view)
-- Topics: Engineering Organization
-- Tags: —
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-013: なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―
-
-Catalog entry: なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―。Topics: AI Adoption — [https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit](https://docs.google.com/presentation/d/16IYHBd0PoJJnN21JPx8RuwlhG3iomGHp/edit)
-- Topics: AI Adoption
-- Tags: —
-- Confidence / freshness: Unverified / Unknown
-
-### RES-20260724-014: 学生・若手必見！テクニカルアーティスト大全
-
-Catalog entry: 学生・若手必見！テクニカルアーティスト大全。Topics: TA Career, Pipeline — [https://drive.google.com/file/d/131nCmLyqyOLKTcntqW-hy1ftysMv3MHh/view](https://drive.google.com/file/d/131nCmLyqyOLKTcntqW-hy1ftysMv3MHh/view)
-- Topics: TA Career, Pipeline
-- Tags: —
 - Confidence / freshness: Unverified / Unknown
 
 ### RES-20260724-019: 【Unity】より良い表現のためのライティング戦略

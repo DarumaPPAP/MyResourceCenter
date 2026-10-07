@@ -3,24 +3,8 @@
   "reviewBasis": "Existing canonical topics/tags, directly explicit non-filename-fallback titles, and available local source-grounded summaries. No Drive Originals were read; weak title associations and file-name-only clues were not used.",
   "originalsRead": false,
   "canonicalOwner": "catalog/document-presentation.json",
-  "candidateCount": 104,
+  "candidateCount": 90,
   "records": [
-    {
-      "documentId": "DOC-2D9D63E2D3B3",
-      "title": "『龍が如く』シリーズ20周年 超ハイペースでタイトルをリリースし続けるエンジニアチームの秘密",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Engineering Organization"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [],
-      "confidence": "none",
-      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
     {
       "documentId": "DOC-6CE36A9C2BA7",
       "title": "AVBOIT_SIG2025_MDROBOT-final",
@@ -148,41 +132,6 @@
       "sourceStatus": "SOURCE_READABLE"
     },
     {
-      "documentId": "DOC-69E349CD6012",
-      "title": "学生・若手必見！テクニカルアーティスト大全",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "TA Career",
-        "Pipeline"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [],
-      "confidence": "none",
-      "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
-    {
-      "documentId": "DOC-CC8BEEEB0CF4",
-      "title": "自分流 MMORPG ロードナインでの先行適用事例から学ぶ Unity の CoreCLR 移行",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Unity CoreCLR"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "Programming"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
-    {
       "documentId": "DOC-AF0E226E0351",
       "title": "『モンスターストライク』 の運営に伴走する！",
       "sourceFormat": "PDF",
@@ -289,25 +238,6 @@
       "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
     },
     {
-      "documentId": "DOC-C33889A9793E",
-      "title": "なぜ勉強会だけでは浸透しないのか―数百人規模の組織でコーディングエージェントを当たり前にした戦略とその結果―",
-      "sourceFormat": "GOOGLE_SLIDES",
-      "engine": "General",
-      "topics": [
-        "AI Adoption"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "AI",
-        "Tools"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
-    {
       "documentId": "DOC-8E223BFD4F8E",
       "title": "大量のデータから「いい感じに」抽選する時 系列バケット式抽選法",
       "sourceFormat": "PDF",
@@ -322,24 +252,6 @@
       "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
       "titleProvenance": "first-page-native-heading",
       "sourceStatus": "SOURCE_READABLE"
-    },
-    {
-      "documentId": "DOC-B3DAD52B1A88",
-      "title": "グラフィックス基盤によるVAT活用 ─『使える技術』として組織に届ける",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Vertex Animation Texture"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "Graphics"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
     },
     {
       "documentId": "DOC-76DE38CD969C",
@@ -418,23 +330,6 @@
       "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
       "titleProvenance": "first-page-native-heading",
       "sourceStatus": "SOURCE_READABLE"
-    },
-    {
-      "documentId": "DOC-8B90A3BDD17D",
-      "title": "Cinemachineを活用した魅力的なカメラワークを実現するための技術",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Cinemachine",
-        "360° Live"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [],
-      "confidence": "none",
-      "rationale": "Available Cinemachine/360° Live topics do not establish game-production use; kept domains: [].",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
     },
     {
       "documentId": "DOC-68059CA5B5BC",
@@ -693,24 +588,6 @@
       "sourceStatus": "SOURCE_READABLE"
     },
     {
-      "documentId": "DOC-5D22B2F7933A",
-      "title": "使いやすいエフェクト素材の効率的な制作とライブラリ化",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Procedural Asset"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "DCC"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
-    {
       "documentId": "DOC-484BFE4C155C",
       "title": "CEDEC2026_Mori_Bike_提出用_前半",
       "sourceFormat": "PPTX",
@@ -759,43 +636,6 @@
       "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
       "titleProvenance": "filename-fallback",
       "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-    },
-    {
-      "documentId": "DOC-BBED475AFAE2",
-      "title": "モバイルゲーム開発におけるエージェント技術活用への試行錯誤",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Development Agent"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "AI",
-        "GameDevelopment"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
-    {
-      "documentId": "DOC-DF596829D485",
-      "title": "縦でも横でもない第3のインタラクティブ音楽―同一MIDIによる調性感情リアルタイム制御―",
-      "sourceFormat": "GOOGLE_SLIDES",
-      "engine": "General",
-      "topics": [
-        "Interactive Music"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "Audio"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
     },
     {
       "documentId": "DOC-A8BE92FD5EEA",
@@ -925,44 +765,6 @@
       "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
       "titleProvenance": "first-page-native-heading",
       "sourceStatus": "SOURCE_READABLE"
-    },
-    {
-      "documentId": "DOC-69C0C10F5565",
-      "title": "ダンジョン飯の音響",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Sound Direction"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "Audio"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
-    {
-      "documentId": "DOC-4AB9F2DB5265",
-      "title": "Perforce P4とAIをつなぐ―エンジニアもデザイナーも使えるAI連携機能の今とこれから―",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Perforce",
-        "AI"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "AI",
-        "Tools"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
     },
     {
       "documentId": "DOC-135CA74564B6",
@@ -1479,45 +1281,6 @@
       "sourceStatus": "SOURCE_READABLE"
     },
     {
-      "documentId": "DOC-42BBDCFDF6B5",
-      "title": "『派手さと遊びやすさ！』～俯瞰型バトルで挑んだVFXアーティストの工夫～",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Top-down Battle VFX"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "Graphics",
-        "GameDevelopment"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
-    {
-      "documentId": "DOC-C34DCF2D6BA7",
-      "title": "Pokémon TCG Pocket の安定したバトル実装を支えるカードロジック基盤設計",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Card Logic",
-        "Code Generation"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "Programming",
-        "GameDevelopment"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained the registered Domain values directly supported by the available canonical topics/tags or source-grounded evidence.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
-    },
-    {
       "documentId": "DOC-12D46B399AE4",
       "title": "モニター色管理による制作環境の効率化/ ColorEdge初のOLEDモデル登場！",
       "sourceFormat": "PDF",
@@ -1643,25 +1406,6 @@
       "rationale": "Existing canonical metadata and available source evidence do not sufficiently justify a registered Domain; kept domains: [].",
       "titleProvenance": "filename-fallback",
       "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-    },
-    {
-      "documentId": "DOC-E271E7E24CD8",
-      "title": "Autodesk Flow Studio 徹底解説 ～ゲーム制作とAI活用～",
-      "sourceFormat": "UNKNOWN",
-      "engine": "General",
-      "topics": [
-        "Autodesk Flow Studio",
-        "DCC"
-      ],
-      "tags": [],
-      "sourceGroundedSummaryAvailable": false,
-      "reviewedDomains": [
-        "DCC"
-      ],
-      "confidence": "medium",
-      "rationale": "Retained only directly supported registered Domain values from the available canonical metadata; weaker cross-domain associations were removed.",
-      "titleProvenance": "legacy-input",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION"
     },
     {
       "documentId": "DOC-0B6DF850F0FB",
@@ -2014,11 +1758,9 @@
     }
   ],
   "reviewStatus": "REVIEWED_WITH_UNCLASSIFIED_DOCUMENTS_ALLOWED",
-  "classifiedCount": 79,
-  "unclassifiedCount": 25,
+  "classifiedCount": 68,
+  "unclassifiedCount": 22,
   "unclassifiedDocumentIds": [
-    "DOC-2D9D63E2D3B3",
-    "DOC-69E349CD6012",
     "DOC-DABD288BBD8F",
     "DOC-4671F3D83DFA",
     "DOC-9188F51A6099",
@@ -2026,7 +1768,6 @@
     "DOC-8E223BFD4F8E",
     "DOC-CF0062C8C7DF",
     "DOC-E5AB97930AA4",
-    "DOC-8B90A3BDD17D",
     "DOC-68059CA5B5BC",
     "DOC-4E1DF6E0C0B7",
     "DOC-D0409B1035CF",
