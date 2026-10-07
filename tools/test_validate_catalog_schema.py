@@ -37,6 +37,7 @@ class RegistrationMetadataCutoverTests(unittest.TestCase):
     def test_catalog_validator_requires_content_type_after_cutover(self):
         schema={
             "schemaVersion":"1.2.0",
+            "resourceKinds":["website","document"],
             "website":{"required":["id","title","url","canonicalUrl","kind","reviewState","useState","confidence","freshness","category","tags"],
                        "registrationRequired":["publisher","authors","publishedAt","contentType","category"]},
             "enums":{"category":["Tech","Idea"],"reviewState":["Inbox","Triaged","Reviewed","NeedsReview","Archived"],
@@ -57,6 +58,26 @@ class RegistrationMetadataCutoverTests(unittest.TestCase):
             errors=validator.validate()
         self.assertTrue(any("new Website registration requires contentType" in error for error in errors),errors)
         self.assertTrue(any("contentType must be a non-empty string" in error for error in errors),errors)
+
+    def test_catalog_validator_rejects_legacy_drive_resource_kind(self):
+        schema={
+            "schemaVersion":"1.2.0",
+            "resourceKinds":["website","document"],
+            "website":{"required":["id","title","url","canonicalUrl","kind","reviewState","useState","confidence","freshness","category","tags"],
+                       "registrationRequired":[]},
+            "enums":{"category":["Tech","Idea"],"reviewState":["Inbox","Triaged","Reviewed","NeedsReview","Archived"],
+                     "useState":["Reference","ToTry"],"confidence":["Unverified","Low","Medium","High"],
+                     "freshness":["Unknown","Stale","Current"]},
+            "migrationPolicy":{"websiteRegistrationMetadataRequiredFrom":"2026-10-01","legacyWebsiteMetadataMaxId":"RES-20260930-999"}
+        }
+        taxonomy={"categories":{"Tech":{},"Idea":{}}}
+        manifests={"websites.json":{"schemaVersion":"1.2.0"},"resources.json":{"schemaVersion":"1.2.0"}}
+        rows={"websites.json":[],"resources.json":[{"id":"RES-legacy","kind":"drive"}]}
+        with patch.object(validator,"SCHEMA_PATH",Path("schema.json")), patch.object(validator,"TAXONOMY_PATH",Path("taxonomy.json")), \
+             patch.object(validator,"load_json",side_effect=lambda path: schema if path.name=="schema.json" else taxonomy), \
+             patch.object(validator,"load_manifest",side_effect=lambda name:(manifests[name],rows[name])):
+            errors=validator.validate()
+        self.assertIn("RES-legacy: invalid resource kind: 'drive'",errors)
 
 
 if __name__ == "__main__":
