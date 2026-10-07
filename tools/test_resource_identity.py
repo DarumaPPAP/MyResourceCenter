@@ -20,14 +20,11 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(report['newResources'],1)
         self.assertEqual(validate_identity(resources,identities),[])
 
-    def test_existing_res_and_evidence_doc_are_preserved(self):
+    def test_legacy_drive_resource_kind_is_rejected(self):
         resources=[{'id':'RES-old','kind':'drive','title':'Input','url':self.originals[0]['url'],'tags':[]}]
         states=[{'documentId':'DOC-evidence','source':{'driveFileId':'drive_A'}}]
-        migrated, identities, _=migrate_identity(resources,self.originals,self.legacy,states)
-        self.assertEqual(identities[0]['resourceId'],'RES-old')
-        self.assertEqual(identities[0]['documentId'],'DOC-evidence')
-        self.assertEqual(resources[0]['kind'],'drive') # inputs remain immutable
-        self.assertEqual(migrated[0]['tags'],['OIT','AVBOIT'])
+        with self.assertRaisesRegex(ValueError, 'unsupported Resource kind'):
+            migrate_identity(resources,self.originals,self.legacy,states)
 
     def test_missing_res_restores_evidence_historic_identity(self):
         states=[{'documentId':'DOC-evidence','source':{'driveFileId':'drive_A'},'catalog':{'resourceId':'RES-historical'}}]
@@ -70,10 +67,10 @@ class IdentityTests(unittest.TestCase):
     def test_duplicate_and_mismatched_url_rejected(self):
         with self.assertRaises(ValueError): migrate_identity([],self.originals*2,[],[])
         with self.assertRaises(ValueError): migrate_identity([], [dict(self.originals[0],url='https://drive.google.com/file/d/other/view')],[],[])
-        with self.assertRaises(ValueError): migrate_identity([{'id':'RES-x','kind':'drive','url':self.originals[0]['url']}]*2,self.originals,[],[])
+        with self.assertRaises(ValueError): migrate_identity([{'id':'RES-x','kind':'document','url':self.originals[0]['url']}]*2,self.originals,[],[])
 
-    def test_uncatalogued_drive_resource_stays_pending_not_source_read(self):
-        res=[{'id':'RES-old','kind':'drive','title':'Unknown','url':'https://drive.google.com/file/d/other/view','tags':[]}]
+    def test_uncatalogued_document_resource_stays_pending_not_source_read(self):
+        res=[{'id':'RES-old','kind':'document','title':'Unknown','url':'https://drive.google.com/file/d/other/view','tags':[]}]
         resources, identities, _=migrate_identity(res,[],[],[])
         self.assertEqual(resources[0]['kind'],'document')
         self.assertEqual(identities[0]['sourceStatus'],'PENDING_SOURCE_VERIFICATION')
