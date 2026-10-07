@@ -2926,23 +2926,6 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-ASSIGN-E1EFC9E576878330",
-    "resourceId": "RES-20260729-001",
-    "collectionId": "COL-TEMPORAL-RENDERING",
-    "confidence": "Medium",
-    "reason": "insufficient independent canonical topic corroboration",
-    "evidence": {
-      "metadataAnchors": [
-        "TAA"
-      ],
-      "metadataSupport": [
-        "TAA"
-      ],
-      "titleAnchors": []
-    },
-    "status": "pending-review"
-  },
-  {
     "id": "CAN-ASSIGN-E4B3AA4085EB779D",
     "resourceId": "RES-20260714-017",
     "collectionId": "COL-CHARACTER-RENDERING",

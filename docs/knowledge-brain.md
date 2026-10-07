@@ -4,7 +4,7 @@
 
 `RES-*` is the shared website/document identity. `DOC-*` preserves the Document processing/Evidence identity. A unique Drive file ID identifies the canonical Original. `catalog/document-identities.json` maps all three without renaming, moving or copying Drive files. Existing DOC IDs are retained; historical Evidence RES IDs are restored where the registry still records them. Unregistered legacy Originals receive deterministic RES IDs.
 
-Sources folder membership can be verified from the read-only connector; a known Drive URL alone is not proof that the Original was acquired or belongs to Sources. The 16 inherited resources not in the registered Original inventory stay `PENDING_SOURCE_VERIFICATION`.
+Sources folder membership can be verified from the read-only connector; a known Drive URL alone is not proof that the Original was acquired or belongs to Sources. The one inherited resource that is still reachable but not in the registered Original inventory stays `PENDING_SOURCE_VERIFICATION`.
 
 ## Registration and presentation
 

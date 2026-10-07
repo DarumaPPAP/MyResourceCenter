@@ -1,31 +1,23 @@
 {
-  "documentMappings": 116,
+  "documentMappings": 101,
   "acquiredOriginals": 66,
   "sourceStatus": {
-    "PENDING_SOURCE_VERIFICATION": 16,
     "SOURCE_READABLE": 66,
-    "BLOCKED_TRANSPORT_SIZE_LIMIT": 34
+    "BLOCKED_TRANSPORT_SIZE_LIMIT": 34,
+    "PENDING_SOURCE_VERIFICATION": 1
   },
   "titleStatus": {
-    "PENDING_TITLE_EXTRACTION": 50,
     "FILENAME_FALLBACK": 17,
+    "PENDING_TITLE_EXTRACTION": 35,
     "EXTRACTED": 49
   },
   "thumbnailStatus": {
-    "PENDING_ORIGINAL_RETRIEVAL": 16,
     "RENDERED": 66,
-    "BLOCKED_TRANSPORT_SIZE_LIMIT": 34
+    "BLOCKED_TRANSPORT_SIZE_LIMIT": 34,
+    "PENDING_ORIGINAL_RETRIEVAL": 1
   },
   "scope": "native first page/slide only; no new whole-source summaries or language-routing completion",
   "pending": [
-    {
-      "resourceId": "RES-20260724-012",
-      "documentId": "DOC-2D9D63E2D3B3",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
     {
       "resourceId": "RES-DOC-9EDDB022345B",
       "documentId": "DOC-6CE36A9C2BA7",
@@ -57,22 +49,6 @@
       "titleStatus": "FILENAME_FALLBACK",
       "thumbnailStatus": "RENDERED",
       "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260724-014",
-      "documentId": "DOC-69E349CD6012",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
-      "resourceId": "RES-20260724-004",
-      "documentId": "DOC-CC8BEEEB0CF4",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
     },
     {
       "resourceId": "RES-DOC-B6C93E39E138",
@@ -115,22 +91,6 @@
       "reason": "Original exceeds workspace download_file 32 MiB limit"
     },
     {
-      "resourceId": "RES-20260724-013",
-      "documentId": "DOC-C33889A9793E",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
-      "resourceId": "RES-20260724-008",
-      "documentId": "DOC-B3DAD52B1A88",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
       "resourceId": "RES-20260812-052",
       "documentId": "DOC-76DE38CD969C",
       "sourceStatus": "SOURCE_READABLE",
@@ -145,14 +105,6 @@
       "titleStatus": "FILENAME_FALLBACK",
       "thumbnailStatus": "RENDERED",
       "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260724-009",
-      "documentId": "DOC-8B90A3BDD17D",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
     },
     {
       "resourceId": "RES-20260812-054",
@@ -219,14 +171,6 @@
       "reason": "Original exceeds workspace download_file 32 MiB limit"
     },
     {
-      "resourceId": "RES-20260724-005",
-      "documentId": "DOC-5D22B2F7933A",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
       "resourceId": "RES-20260812-025",
       "documentId": "DOC-484BFE4C155C",
       "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
@@ -251,22 +195,6 @@
       "reason": "Original exceeds workspace download_file 32 MiB limit"
     },
     {
-      "resourceId": "RES-20260724-010",
-      "documentId": "DOC-BBED475AFAE2",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
-      "resourceId": "RES-20260724-016",
-      "documentId": "DOC-DF596829D485",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
       "resourceId": "RES-20260816-012",
       "documentId": "DOC-A8BE92FD5EEA",
       "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
@@ -289,22 +217,6 @@
       "titleStatus": "PENDING_TITLE_EXTRACTION",
       "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
       "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260724-011",
-      "documentId": "DOC-69C0C10F5565",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
-      "resourceId": "RES-20260724-007",
-      "documentId": "DOC-4AB9F2DB5265",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
     },
     {
       "resourceId": "RES-20260816-008",
@@ -395,22 +307,6 @@
       "reason": "No native main heading found; using filename without OCR."
     },
     {
-      "resourceId": "RES-20260724-015",
-      "documentId": "DOC-42BBDCFDF6B5",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
-      "resourceId": "RES-20260724-006",
-      "documentId": "DOC-C34DCF2D6BA7",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
-    },
-    {
       "resourceId": "RES-DOC-69452853F0A4",
       "documentId": "DOC-508B35DBE596",
       "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
@@ -433,14 +329,6 @@
       "titleStatus": "PENDING_TITLE_EXTRACTION",
       "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
       "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260724-003",
-      "documentId": "DOC-E271E7E24CD8",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
     },
     {
       "resourceId": "RES-20260816-005",
@@ -529,14 +417,6 @@
       "titleStatus": "PENDING_TITLE_EXTRACTION",
       "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
       "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260729-001",
-      "documentId": "DOC-D0D33C4C4D6D",
-      "sourceStatus": "PENDING_SOURCE_VERIFICATION",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL",
-      "reason": null
     },
     {
       "resourceId": "RES-20260812-008",
