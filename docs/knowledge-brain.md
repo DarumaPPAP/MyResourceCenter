@@ -2,7 +2,7 @@
 
 ## Identity and factual source
 
-`RES-*` is the shared website/document identity. `DOC-*` preserves the Document processing/Evidence identity. A unique Drive file ID identifies the canonical Original. `catalog/document-identities.json` maps all three without renaming, moving or copying Drive files. Existing DOC IDs are retained; historical Evidence RES IDs are restored where the registry still records them. Unregistered legacy Originals receive deterministic RES IDs.
+`RES-*` is the shared website/document/repository identity. `DOC-*` preserves the Document processing/Evidence identity. A unique Drive file ID identifies the canonical Original. `catalog/document-identities.json` maps all three without renaming, moving or copying Drive files. Existing DOC IDs are retained; historical Evidence RES IDs are restored where the registry still records them. Unregistered legacy Originals receive deterministic RES IDs.
 
 Sources folder membership can be verified from the read-only connector; a known Drive URL alone is not proof that the Original was acquired or belongs to Sources. The one inherited resource that is still reachable but not in the registered Original inventory stays `PENDING_SOURCE_VERIFICATION`.
 
@@ -44,3 +44,13 @@ python tools/validate_safe_pipeline.py
 ```
 
 Receipts contain authenticated connector acquisition paths outside Git; they are never copied into either repository. Backfill reports contain statuses and mapping IDs, no bearer download URLs or temporary binary paths. `reports/document-presentation-backfill.json` records actual acquired, extracted, rendered and pending counts. The migration report distinguishes metadata identity completion from Source-dependent backfill and deployment.
+
+## Repository implementation references
+
+`repository` is the third Resource kind for public GitHub source code used as an implementation reference. Canonical rows belong only to `catalog/resources.json` + shards. Register through `python tools/register_knowledge_resource.py repository --help`; agent intake uses `.ai/skills/register-repository/SKILL.md`. Website metadata is not required; canonical tags and optional topics carry retrieval signals. Offline intake remains Inbox / Unverified / Unknown and PENDING_SOURCE_VERIFICATION with no invented summary. Owner/name is derived from the root URL rather than stored as canonical metadata.
+
+GitHub roots normalize trailing slash, `.git`, and HTTP to HTTPS. Nested URLs, credentials, ports, queries, fragments and encoded components are rejected. Duplicate identity is case insensitive. Repository compact category is null; Collections and Relations continue to use RES IDs and canonical graph edges.
+
+`security/public-schema.json` generates `build/public-catalog/repositories.json` from visible Resources as a Repository-only public projection. It does not broaden Document summary publication. The Portal consumes this derived shape, never the private registry. CAS and FSR2 are explicitly selected implementation migrations; IDs, Collections and Relations are retained, Website-only fields are removed. Shared Site Icon caches remain private; public assets require actual references.
+
+MVP excludes source/README mirrors, GitHub live dashboards, new classification axes and volatile canonical facts.

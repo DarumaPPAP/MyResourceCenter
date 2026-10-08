@@ -9,6 +9,7 @@ GOVERNANCE_REF = ".ai/skills/resource-center-governance/SKILL.md"
 
 REQUIRED_GOVERNANCE_CONSUMERS = [
     "register-document/SKILL.md",
+    "register-repository/SKILL.md",
     "document-language-routing/SKILL.md",
     "registered-source-grounding/SKILL.md",
     "portal-presentation-publish/SKILL.md",

@@ -149,7 +149,9 @@ def build(output: Path, *, root=None) -> dict:
 
         public_rows = []
         for row in rows:
-            if name in {'resources', 'websites'} and row.get('id') not in visible_ids:
+            if config.get('kind') and row.get('kind') != config['kind']:
+                continue
+            if name in {'resources', 'websites', 'repositories'} and row.get('id') not in visible_ids:
                 continue
             if name == 'document-presentation' and (
                 row.get('publicationState') != 'public-metadata-approved' or row.get('resourceId') not in visible_ids

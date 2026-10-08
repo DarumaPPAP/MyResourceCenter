@@ -7,6 +7,7 @@ from pathlib import Path
 
 from build_public_projection import ROOT, SCHEMA_PATH, build, validate_png_asset
 from resource_identity import unsafe_url_values
+from repository_resource import validate_repository
 from thumbnail_artifact import validate_thumbnail_asset,no_symlink_path,stable_thumbnail_path
 from website_facets import normalize_author, normalize_site_key, website_host
 from site_icon import site_icon_path, validate_site_icon
@@ -265,6 +266,23 @@ def validate(path: Path) -> list[str]:
             for key in walk_keys(row):
                 if key.lower() in forbidden:
                     errors.append(f"{name}[{index}] forbidden private field: {key}")
+
+    repositories_path=path/'repositories.json'
+    if repositories_path.is_file():
+        repositories=load_json(repositories_path)
+        resources={row.get('id'):row for row in load_json(path/'resources.json') if isinstance(row,dict)}
+        seen=set()
+        for row in repositories:
+            if not isinstance(row,dict): continue
+            errors.extend(validate_repository(row,load_json(ROOT/'catalog/schema-v1.2.json'),load_json(path/'taxonomy.json')))
+            if row.get('id') in seen: errors.append('duplicate public repository ID')
+            seen.add(row.get('id'))
+            resource=resources.get(row.get('id'))
+            if not resource or resource.get('kind')!='repository': errors.append('public repository Resource mismatch')
+            elif any(row.get(key)!=resource.get(key) for key in ('title','url','canonicalUrl','tags','topics','reviewState','useState')):
+                errors.append('public Repository/Resource field mismatch')
+        if seen!={rid for rid,row in resources.items() if row.get('kind')=='repository'}:
+            errors.append('public Repository coverage mismatch')
 
     websites_path = path / "websites.json"
     if websites_path.is_file():

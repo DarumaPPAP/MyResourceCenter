@@ -126,7 +126,7 @@ def validate_identity(resources, identities):
     errors = []
     by_id = {r.get('id'):r for r in resources}
     if len(by_id) != len(resources) or any(not isinstance(x,str) or not x.startswith('RES-') for x in by_id): errors.append('RES identity must be unique RES-*')
-    invalid_kinds = sorted({str(r.get('kind')) for r in resources if r.get('kind') not in {'website', 'document'}})
+    invalid_kinds = sorted({str(r.get('kind')) for r in resources if r.get('kind') not in {'website', 'document', 'repository'}})
     if invalid_kinds: errors.append(f"unsupported Resource kind(s): {', '.join(invalid_kinds)}")
     for field in ('resourceId','documentId','driveId'):
         values = [d.get(field) for d in identities]

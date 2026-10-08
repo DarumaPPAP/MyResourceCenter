@@ -40,7 +40,7 @@ Document Originalの唯一の正本は **Google Drive KnowledgeLibrary/Sources**
 
 ## Knowledge Brain / Human Portal
 
-Website / Documentは共通`RES-*`で探索し、Documentは`DOC-*`とCanonical Drive IDへ直接到達できます。CollectionはReading Guide、Relation/New Collectionはreview-only candidateとして扱います。
+Website / Document / Repositoryは共通`RES-*`で探索し、Documentは`DOC-*`とCanonical Drive IDへ直接到達できます。CollectionはReading Guide、Relation/New Collectionはreview-only candidateとして扱います。
 
 - Architecture / CLI / status: [docs/knowledge-brain.md](docs/knowledge-brain.md)
 - AI Compact Index: `generated/ai/resource-index.json`
@@ -146,3 +146,13 @@ Validationは旧 sources/Original/ / sources/markdown/ の再生成、KnowledgeL
 - .ai/skills/improvement-log/SKILL.md
 
 変更は最新 main → 専用Branch → Validation → Pull Request → Merge の順で行います。
+
+## Repository implementation references
+
+`repository` is the third Resource kind for public GitHub source code used as an implementation reference. Canonical rows belong only to `catalog/resources.json` + shards. Register through `python tools/register_knowledge_resource.py repository --help`; agent intake uses `.ai/skills/register-repository/SKILL.md`. Website metadata is not required; canonical tags and optional topics carry retrieval signals. Offline intake remains Inbox / Unverified / Unknown and PENDING_SOURCE_VERIFICATION with no invented summary. Owner/name is derived from the root URL rather than stored as canonical metadata.
+
+GitHub roots normalize trailing slash, `.git`, and HTTP to HTTPS. Nested URLs, credentials, ports, queries, fragments and encoded components are rejected. Duplicate identity is case insensitive. Repository compact category is null; Collections and Relations continue to use RES IDs and canonical graph edges.
+
+`security/public-schema.json` generates `build/public-catalog/repositories.json` from visible Resources as a Repository-only public projection. It does not broaden Document summary publication. The Portal consumes this derived shape, never the private registry. CAS and FSR2 are explicitly selected implementation migrations; IDs, Collections and Relations are retained, Website-only fields are removed. Shared Site Icon caches remain private; public assets require actual references.
+
+MVP excludes source/README mirrors, GitHub live dashboards, new classification axes and volatile canonical facts.
