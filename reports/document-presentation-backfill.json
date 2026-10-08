@@ -1,18 +1,18 @@
 {
-  "documentMappings": 101,
-  "acquiredOriginals": 66,
+  "documentMappings": 102,
+  "acquiredOriginals": 67,
   "sourceStatus": {
-    "SOURCE_READABLE": 66,
+    "SOURCE_READABLE": 67,
     "BLOCKED_TRANSPORT_SIZE_LIMIT": 34,
     "PENDING_SOURCE_VERIFICATION": 1
   },
   "titleStatus": {
     "FILENAME_FALLBACK": 17,
     "PENDING_TITLE_EXTRACTION": 35,
-    "EXTRACTED": 49
+    "EXTRACTED": 50
   },
   "thumbnailStatus": {
-    "RENDERED": 66,
+    "RENDERED": 67,
     "BLOCKED_TRANSPORT_SIZE_LIMIT": 34,
     "PENDING_ORIGINAL_RETRIEVAL": 1
   },
