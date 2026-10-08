@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 204,
+  "count": 205,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -1286,6 +1286,26 @@
       ],
       "sourcePointer": {
         "canonicalUrl": "https://automaton-media.com/articles/newsjp/20260723-456355/"
+      }
+    },
+    {
+      "resourceId": "RES-20260724-009",
+      "kind": "document",
+      "title": "Cinemachineを活用した 魅力的なカメラワークを実現するための技術 〜 IDOLY PRIDE 360°ライブでの活用例 〜",
+      "category": null,
+      "topics": [
+        "Cinemachine",
+        "360° Live"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "documentId": "DOC-8B90A3BDD17D",
+        "driveId": "17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG",
+        "canonicalUrl": "https://drive.google.com/file/d/17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG/view",
+        "sourceStatus": "SOURCE_READABLE"
       }
     },
     {
