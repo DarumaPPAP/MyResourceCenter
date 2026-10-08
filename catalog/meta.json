@@ -2,7 +2,7 @@
   "schemaVersion": "1.2.0",
   "generatedAt": "2026-09-28",
   "resourceCount": 205,
-  "websiteCount": 103,
+  "websiteCount": 101,
   "documentCount": 28,
   "relationCount": 23,
   "collectionCount": 12,
@@ -10,5 +10,6 @@
   "originalCount": 101,
   "localizedImageCount": 121,
   "sourceImageCount": 13,
-  "imageAssetCount": 146
+  "imageAssetCount": 146,
+  "repositoryCount": 2
 }

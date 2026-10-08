@@ -840,9 +840,9 @@
     },
     {
       "resourceId": "RES-20260716-007",
-      "kind": "website",
+      "kind": "repository",
       "title": "FidelityFX-CAS GitHub Repository",
-      "category": "Tech",
+      "category": null,
       "topics": [
         "CAS / HLSL / Compute Shader / Integration"
       ],
@@ -868,9 +868,9 @@
     },
     {
       "resourceId": "RES-20260716-008",
-      "kind": "website",
+      "kind": "repository",
       "title": "FidelityFX Super Resolution 2 (FSR2) GitHub Repository",
-      "category": "Tech",
+      "category": null,
       "topics": [
         "FSR2 / Temporal Upscaling / Reactive Mask / Motion Vector / RCAS"
       ],

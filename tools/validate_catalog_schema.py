@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from repository_resource import validate_repository, repository_key
 from datetime import date
 import json
 import re
@@ -102,6 +103,16 @@ def validate() -> list[str]:
         kind = row.get("kind")
         if kind not in allowed_resource_kinds:
             errors.append(f"{source_id}: invalid resource kind: {kind!r}")
+
+    repository_urls = {}
+    for row in resources:
+        if row.get('kind') == 'repository':
+            errors.extend(validate_repository(row, schema, taxonomy))
+        try:
+            key = repository_key(row.get('canonicalUrl') or row.get('url'))
+            if key in repository_urls: errors.append('duplicate canonical repository URL across Resources')
+            repository_urls[key] = row.get('id')
+        except ValueError: pass
 
     website_ids = [row.get("id") for row in websites]
     if len(website_ids) != len(set(website_ids)):

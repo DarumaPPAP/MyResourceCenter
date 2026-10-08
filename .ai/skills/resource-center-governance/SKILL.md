@@ -117,7 +117,7 @@ Required stepをDerived Artifactで代替してCompleteにしない。
 
 ## Required consumers
 
-`register-document`, `register-website`, `document-language-routing`, `registered-source-grounding`, `portal-presentation-publish`, `library-maintenance`, `representation-decision`, `strengthen-markdown`, `compile-knowledge-skill`, `asset-library-intake`, `improvement-log` はこのSkillを前提とする。
+`register-document`, `register-website`, `register-repository`, `document-language-routing`, `registered-source-grounding`, `portal-presentation-publish`, `library-maintenance`, `representation-decision`, `strengthen-markdown`, `compile-knowledge-skill`, `asset-library-intake`, `improvement-log` はこのSkillを前提とする。
 
 ## Acceptance
 

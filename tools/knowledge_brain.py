@@ -4,18 +4,25 @@ from urllib.parse import urlparse
 from resource_identity import drive_id
 
 ROW_FIELDS={'resourceId','kind','title','category','topics','tags','derivedSummary','collections','relations','sourcePointer'}
-POINTER_FIELDS={'website':{'canonicalUrl'},'document':{'documentId','driveId','canonicalUrl','sourceStatus'}}
+POINTER_FIELDS={'website':{'canonicalUrl'},'repository':{'canonicalUrl'},'document':{'documentId','driveId','canonicalUrl','sourceStatus'}}
 SUMMARY_FIELDS={'text','classification','basis'}
 
 def safe_summary(resource):
     summary=resource.get('derivedSummary')
+    # Canonical repository summaries are manually source-confirmed metadata;
+    # only an explicitly Reviewed row may expose one as a grounded retrieval aid.
+    if summary is None and resource.get('kind')=='repository' and resource.get('reviewState')=='Reviewed':
+        text=resource.get('summary')
+        if isinstance(text,str) and text.strip():
+            summary={'text':text,'classification':'source-grounded-derived',
+                     'basis':[resource.get('canonicalUrl') or resource.get('url')]}
     if not isinstance(summary,dict) or summary.get('classification')!='source-grounded-derived': return None
     if not isinstance(summary.get('text'),str) or not summary['text'].strip() or not summary.get('basis'): return None
     basis=summary.get('basis')
     canonical=resource.get('canonicalUrl') or resource.get('url')
     allowed={canonical,resource.get('documentId')} - {None}
     if not isinstance(basis,list) or not all(isinstance(value,str) and value in allowed for value in basis): return None
-    return {k:summary[k] for k in SUMMARY_FIELDS if k in summary}
+    return {k:summary[k] for k in sorted(SUMMARY_FIELDS) if k in summary}
 
 def build_compact(resources, identities, collections, relations):
     documents={d['resourceId']:d for d in identities}
@@ -25,9 +32,9 @@ def build_compact(resources, identities, collections, relations):
         if kind=='document':
             if not doc: raise ValueError(f'{rid}: missing DOC/Drive pointer')
             pointer={key:doc[key] for key in ('documentId','driveId','canonicalUrl','sourceStatus')}
-        elif kind=='website':
+        elif kind in {'website','repository'}:
             pointer={'canonicalUrl':resource.get('canonicalUrl') or resource['url']}
-        else: raise ValueError(f'{rid}: kind must be website/document')
+        else: raise ValueError(f'{rid}: kind must be website/document/repository')
         topics=list(resource.get('topics') or [])
         if not topics: topics=[x.strip() for x in str(resource.get('topic') or '').split('/') if x.strip()]
         output.append({'resourceId':rid,'kind':kind,'title':doc['displayTitle'] if doc else resource['title'],
@@ -51,7 +58,7 @@ def validate_compact(index,resources,identities,collections,relations):
         if set(row)!=ROW_FIELDS: errors.append(f'{rid}: unexpected/missing compact fields')
         if kind not in POINTER_FIELDS: errors.append(f'{rid}: invalid kind');continue
         if kind=='website' and (not isinstance(row.get('category'),str) or row.get('category') not in {'Tech','Idea'}): errors.append(f'{rid}: Website compact category must be Tech or Idea')
-        if kind=='document' and row.get('category') is not None: errors.append(f'{rid}: Document compact category must be null')
+        if kind in {'document','repository'} and row.get('category') is not None: errors.append(f'{rid}: Document compact category must be null')
         pointer=row.get('sourcePointer',{})
         if set(pointer)!=POINTER_FIELDS[kind]: errors.append(f'{rid}: unexpected/missing source pointer fields')
         parsed=urlparse(str(pointer.get('canonicalUrl','')))

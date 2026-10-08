@@ -2,7 +2,8 @@
   "schemaVersion": "1.2.0",
   "resourceKinds": [
     "website",
-    "document"
+    "document",
+    "repository"
   ],
   "website": {
     "required": [
@@ -83,5 +84,26 @@
     "preserveResourceId": true,
     "websiteRegistrationMetadataRequiredFrom": "2026-10-01",
     "legacyWebsiteMetadataMaxId": "RES-20260730-014"
+  },
+  "repository": {
+    "required": [
+      "id",
+      "kind",
+      "title",
+      "url",
+      "canonicalUrl",
+      "tags",
+      "reviewState",
+      "useState",
+      "confidence",
+      "freshness"
+    ],
+    "optional": [
+      "topics",
+      "summary",
+      "registeredAt",
+      "lastVerifiedAt",
+      "visibility"
+    ]
   }
 }

@@ -24,6 +24,7 @@ from website_facets import normalize_author, rebuild_candidates, website_host
 from site_icon import acquire_site_icon, validate_site_icon
 from link_preview import acquire_link_preview, validate_link_preview
 from document_domains import validate_document_domains
+from repository_resource import canonical_repository_url, repository_key, validate_repository, reject_repository_duplicate
 
 
 def rows(root,name):
@@ -38,6 +39,9 @@ def append_row(root,name,row):
 def _verify(root):
     catalog=root/'catalog';resources=rows(root,'resources.json');identities=load_json(catalog/'document-identities.json',[])
     errors=validate_identity(resources,identities)
+    schema=load_json(catalog/'schema-v1.2.json');taxonomy=load_json(catalog/'taxonomy.json')
+    for row in resources:
+        if row.get('kind')=='repository': errors+=validate_repository(row,schema,taxonomy)
     errors+=validate_compact(load_json(root/'generated/ai/resource-index.json'),resources,identities,load_json(catalog/'collections.json'),load_json(catalog/'relations.json'))
     public=root/'build/public-catalog'
     build_public(public,root=root)
@@ -151,6 +155,7 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
     if title.get('sourceStatus')=='BLOCKED_UNSAFE_URL':raise ValueError('website destination is unsafe')
     with transaction(root) as staged:
         resources=rows(staged,'resources.json')
+        reject_repository_duplicate(canonical,resources)
         if any(canonical==(r.get('canonicalUrl') or r.get('url')) for r in resources):raise ValueError('duplicate canonical website URL')
         rid=stable_id('RES-WEB',canonical,length=12)
         resource={'id':rid,'kind':'website','title':title['title'],'url':url,'canonicalUrl':canonical,
@@ -183,6 +188,33 @@ def register_website(root,url,*,html=None,metadata=None,public=False):
         result={'resourceId':rid,'title':title['title'],'collectionAssignment':assignment['collectionAssignment'],
                 'registrationStatus':'METADATA_REGISTERED' if source_readable else 'PENDING_TITLE_SOURCE',
                 'siteIconStatus':site_icon_status,'linkPreviewStatus':link_preview_status,'facetCandidates':facet_candidates}
+    return result
+
+def register_repository(root,url,*,metadata=None,public=False):
+    metadata=dict(metadata or {});_validate_metadata(root,metadata)
+    canonical=canonical_repository_url(url)
+    if metadata.get('canonicalUrl') and repository_key(metadata['canonicalUrl'])!=repository_key(canonical):
+        raise ValueError('repository canonical URL must identify the same repository')
+    title=metadata.get('title')
+    if not isinstance(title,str) or not title.strip(): raise ValueError('repository title required')
+    with transaction(root) as staged:
+        resources=rows(staged,'resources.json')
+        reject_repository_duplicate(canonical,resources)
+        rid=stable_id('RES-REPO',repository_key(canonical),length=12)
+        resource={'id':rid,'kind':'repository','title':title.strip(),'url':canonical,'canonicalUrl':canonical,
+                  'tags':list(metadata.get('tags') or []),'topics':list(metadata.get('topics') or []),
+                  'reviewState':'Inbox','useState':'Reference','confidence':'Unverified','freshness':'Unknown',
+                  'registeredAt':metadata.get('registeredAt') or date.today().isoformat(),
+                  'visibility':'public-metadata' if public else 'private'}
+        # Offline intake does not assert public availability or invent source-grounded summaries.
+        append_row(staged,'resources.json',resource)
+        meta=load_json(staged/'catalog/meta.json');meta['resourceCount']=len(resources)+1
+        meta['repositoryCount']=sum(r.get('kind')=='repository' for r in resources)+1
+        write_json(staged/'catalog/meta.json',meta)
+        build(staged)
+        assignment=next(a for a in load_json(staged/'catalog/resource-assignments.json') if a['resourceId']==rid)
+        result={'resourceId':rid,'collectionAssignment':assignment['collectionAssignment'],
+                'registrationStatus':'PENDING_SOURCE_VERIFICATION'}
     return result
 
 def register_document(root,metadata,original_path,*,title_override=None,public=False):
@@ -238,7 +270,10 @@ def main():
     sub=parser.add_subparsers(dest='kind',required=True)
     doc=sub.add_parser('document');doc.add_argument('--metadata',type=Path,required=True);doc.add_argument('--original',type=Path,required=True);doc.add_argument('--title-override');doc.add_argument('--public',action='store_true')
     web=sub.add_parser('website');web.add_argument('url');web.add_argument('--metadata',type=Path);web.add_argument('--html',type=Path,help='acquired static HTML, never persisted');web.add_argument('--public',action='store_true')
+    repo=sub.add_parser('repository');repo.add_argument('url');repo.add_argument('--metadata',type=Path,required=True);repo.add_argument('--public',action='store_true')
     args=parser.parse_args();metadata=load_json(args.metadata) if args.metadata else {}
+    if args.kind=='repository':
+        print(json.dumps(register_repository(args.root,args.url,metadata=metadata,public=args.public),ensure_ascii=False));return
     result=register_document(args.root,metadata,args.original,title_override=args.title_override,public=args.public) if args.kind=='document' else register_website(args.root,args.url,html=args.html.read_text() if args.html else None,metadata=metadata,public=args.public)
     print(json.dumps(result,ensure_ascii=False))
 

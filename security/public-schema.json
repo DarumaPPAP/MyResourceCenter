@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.5.0",
+  "schemaVersion": "1.6.0",
   "policy": "allowlist-only",
   "collections": {
     "resources": {
@@ -120,6 +120,24 @@
         "tags",
         "domains",
         "canonicalUrl"
+      ]
+    },
+    "repositories": {
+      "manifest": "catalog/resources.json",
+      "kind": "repository",
+      "publicFields": [
+        "id",
+        "kind",
+        "title",
+        "url",
+        "canonicalUrl",
+        "tags",
+        "reviewState",
+        "useState",
+        "confidence",
+        "freshness",
+        "topics",
+        "summary"
       ]
     }
   },
