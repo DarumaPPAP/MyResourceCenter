@@ -15,14 +15,23 @@
     "provider": "google-drive"
   },
   "folders": {
-    "pdf": {"id": "1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr", "name": "pdf"},
-    "pptx": {"id": "1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r", "name": "pptx"},
-    "intake": {"id": "1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc", "name": "未登録"}
+    "pdf": {
+      "id": "1nH5UbS63fEAPSzNILzSwRzIL5bnF4fCr",
+      "name": "pdf"
+    },
+    "pptx": {
+      "id": "1BktzpMg6XItmZT3Auss_DJOUlyOgeO5r",
+      "name": "pptx"
+    },
+    "intake": {
+      "id": "1KXoXZLh-Aq-GiujqyEKsDQEjzHxbPktc",
+      "name": "未登録"
+    }
   },
   "inventory": {
-    "totalOriginalDocuments": 100,
+    "totalOriginalDocuments": 101,
     "baseCatalog": "catalog/originals.json",
-    "baseCount": 46,
+    "baseCount": 47,
     "supplementalCatalog": "catalog/resources-06.json",
     "supplementalCount": 54,
     "supplementalTag": "CEDEC2026"
