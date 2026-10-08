@@ -332,7 +332,7 @@
     "driveId": "17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG",
     "title": "Cinemachineを活用した 魅力的なカメラワークを実現するための技術 〜 IDOLY PRIDE 360°ライブでの活用例 〜",
     "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-8B90A3BDD17D.webp",
+    "thumbnail": null,
     "engine": "Unity",
     "level": "unknown",
     "tags": [],
@@ -342,7 +342,7 @@
     "canonicalUrl": "https://drive.google.com/file/d/17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
+    "thumbnailStatus": "FAILED"
   },
   {
     "resourceId": "RES-20260808-004",
