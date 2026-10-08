@@ -96,20 +96,8 @@ def validate(snapshot: dict, *, check_rebuild: bool = True) -> list[str]:
         if counts.get(key) != expected:
             errors.append(f"counts.{key} mismatch: {counts.get(key)!r} != {expected}")
 
-    if check_rebuild:
-        rebuilt = build_snapshot()
-        if snapshot != rebuilt:
-            errors.append("reference snapshot differs from deterministic rebuild")
-            errors.append(f"current source_revision: {snapshot.get('source_revision')}")
-            errors.append(f"expected source_revision: {rebuilt.get('source_revision')}")
-            errors.append(f"current snapshot_revision: {snapshot.get('snapshot_revision')}")
-            errors.append(f"expected snapshot_revision: {rebuilt.get('snapshot_revision')}")
-            current_rows = {row.get('resource_id'): row for row in snapshot.get('resources', []) if isinstance(row, dict)}
-            rebuilt_rows = {row.get('resource_id'): row for row in rebuilt.get('resources', []) if isinstance(row, dict)}
-            for resource_id in sorted(set(current_rows) | set(rebuilt_rows)):
-                if current_rows.get(resource_id) != rebuilt_rows.get(resource_id):
-                    errors.append(f"resource mismatch {resource_id}: current={current_rows.get(resource_id)!r} expected={rebuilt_rows.get(resource_id)!r}")
-                    break
+    if check_rebuild and snapshot != build_snapshot():
+        errors.append("reference snapshot differs from deterministic rebuild")
     return errors
 
 
