@@ -1777,6 +1777,14 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-20260724-009",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-20260724-017",
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
