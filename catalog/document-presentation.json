@@ -1,5 +1,25 @@
 [
   {
+    "resourceId": "RES-20260812-022",
+    "documentId": "DOC-F043AC1AEC3B",
+    "driveId": "1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d",
+    "title": "Unity 3D&2D グラフィックス 最新情報",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-F043AC1AEC3B.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-DOC-9EDDB022345B",
     "documentId": "DOC-6CE36A9C2BA7",
     "driveId": "10sUfQ6bC9Xba1PAnoTZEpdRlait8lFUk",
@@ -73,6 +93,27 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
+    "resourceId": "RES-20260812-013",
+    "documentId": "DOC-A9DA92FBFC45",
+    "driveId": "12bsaVMrX9VUd9WtEKYp93162wCvGP4RT",
+    "title": "「壊れないテスト」から 「10分で作り直せるテスト」へ",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-A9DA92FBFC45.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "AI",
+      "Tools"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/12bsaVMrX9VUd9WtEKYp93162wCvGP4RT/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-20260812-024",
     "documentId": "DOC-0F6D8FCB3F66",
     "driveId": "12DkBA-ojCvgQN-abfTVYtqDz-cMw3fWm",
@@ -113,27 +154,6 @@
     "thumbnailStatus": "RENDERED"
   },
   {
-    "resourceId": "RES-20260812-013",
-    "documentId": "DOC-A9DA92FBFC45",
-    "driveId": "12bsaVMrX9VUd9WtEKYp93162wCvGP4RT",
-    "title": "「壊れないテスト」から 「10分で作り直せるテスト」へ",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-A9DA92FBFC45.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "AI",
-      "Tools"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/12bsaVMrX9VUd9WtEKYp93162wCvGP4RT/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
     "resourceId": "RES-20260812-037",
     "documentId": "DOC-AF0E226E0351",
     "driveId": "144DJBRmrXRklb0etsYoKPKljSyN6BPPo",
@@ -170,42 +190,6 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
-    "resourceId": "RES-20260812-032",
-    "documentId": "DOC-4671F3D83DFA",
-    "driveId": "14H8ECh-O866I5cARXLfWZfikDimyAS1F",
-    "title": "CEDEC2026_ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版",
-    "sourceFormat": "PPTX",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [],
-    "canonicalUrl": "https://drive.google.com/file/d/14H8ECh-O866I5cARXLfWZfikDimyAS1F/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260812-007",
-    "documentId": "DOC-9188F51A6099",
-    "driveId": "14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw",
-    "title": "GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-9188F51A6099.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [],
-    "canonicalUrl": "https://drive.google.com/file/d/14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
     "resourceId": "RES-20260816-007",
     "documentId": "DOC-B169DDB37E0D",
     "driveId": "14cxwI3iYkFCrhb1-gfVAKBThauz-zqRe",
@@ -234,6 +218,24 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
+    "resourceId": "RES-20260812-032",
+    "documentId": "DOC-4671F3D83DFA",
+    "driveId": "14H8ECh-O866I5cARXLfWZfikDimyAS1F",
+    "title": "CEDEC2026_ムービーカットシーンデザイナーの集い～正解のない制作現場での戦い方を共に考える～完成版",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [],
+    "canonicalUrl": "https://drive.google.com/file/d/14H8ECh-O866I5cARXLfWZfikDimyAS1F/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
     "resourceId": "RES-DOC-332BF1D3788A",
     "documentId": "DOC-117EE7FFCE78",
     "driveId": "14pIpD5Q738S6IrPOT9f6FJgd2J512HU1",
@@ -250,21 +252,21 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
-    "resourceId": "RES-20260812-033",
-    "documentId": "DOC-8E223BFD4F8E",
-    "driveId": "16YCdrP1NAUyg_EWqol3deC41VaHkhsop",
-    "title": "大量のデータから「いい感じに」抽選する時 系列バケット式抽選法",
+    "resourceId": "RES-20260812-007",
+    "documentId": "DOC-9188F51A6099",
+    "driveId": "14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw",
+    "title": "GPGPU × クロスシミュレーション：物理初心者でも「リッチな布表現」を自在に操る！独自の構築アプローチとUE5での最適化の実践",
     "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-8E223BFD4F8E.webp",
+    "thumbnail": "assets/generated/documents/DOC-9188F51A6099.webp",
     "engine": "General",
     "level": "unknown",
     "tags": [
       "CEDEC2026"
     ],
     "domains": [],
-    "canonicalUrl": "https://drive.google.com/file/d/16YCdrP1NAUyg_EWqol3deC41VaHkhsop/view",
+    "canonicalUrl": "https://drive.google.com/file/d/14T_tNrdLaMUYXHRW8OepFA-cbAxSqvQw/view",
     "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
+    "titleProvenance": "filename-fallback",
     "thumbnailStatus": "RENDERED"
   },
   {
@@ -289,6 +291,24 @@
     "thumbnailStatus": "RENDERED"
   },
   {
+    "resourceId": "RES-20260812-033",
+    "documentId": "DOC-8E223BFD4F8E",
+    "driveId": "16YCdrP1NAUyg_EWqol3deC41VaHkhsop",
+    "title": "大量のデータから「いい感じに」抽選する時 系列バケット式抽選法",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-8E223BFD4F8E.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [],
+    "canonicalUrl": "https://drive.google.com/file/d/16YCdrP1NAUyg_EWqol3deC41VaHkhsop/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-20260812-046",
     "documentId": "DOC-CF0062C8C7DF",
     "driveId": "17-yrGrVPJOjvxko_4l1rP3qxOM5KLPRg",
@@ -305,6 +325,24 @@
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
     "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260724-009",
+    "documentId": "DOC-8B90A3BDD17D",
+    "driveId": "17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG",
+    "title": "Cinemachineを活用した 魅力的なカメラワークを実現するための技術 〜 IDOLY PRIDE 360°ライブでの活用例 〜",
+    "sourceFormat": "PDF",
+    "thumbnail": null,
+    "engine": "Unity",
+    "level": "unknown",
+    "tags": [],
+    "domains": [
+      "GameDevelopment"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "FAILED"
   },
   {
     "resourceId": "RES-20260808-004",
@@ -387,775 +425,6 @@
     "thumbnailStatus": "RENDERED"
   },
   {
-    "resourceId": "RES-20260812-054",
-    "documentId": "DOC-CD051D1D541F",
-    "driveId": "1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w",
-    "title": "『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～",
-    "sourceFormat": "PDF",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "AI",
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260808-007",
-    "documentId": "DOC-197D9EECCD46",
-    "driveId": "1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr",
-    "title": "Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用",
-    "sourceFormat": "PDF",
-    "thumbnail": null,
-    "engine": "Jenkins / Datadog / Cygames console pipeline",
-    "level": "production / CI quality",
-    "tags": [
-      "CI",
-      "Datadog",
-      "StaticAnalysis",
-      "SnapshotQA",
-      "CD",
-      "Jenkins",
-      "VisualRegression"
-    ],
-    "domains": [
-      "Programming",
-      "Tools"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260812-048",
-    "documentId": "DOC-4E1DF6E0C0B7",
-    "driveId": "1CwsHvlKO86aDHQh2QqZEGIf1jdH3uyt6",
-    "title": "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ_CEDiL用",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-4E1DF6E0C0B7.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [],
-    "canonicalUrl": "https://drive.google.com/file/d/1CwsHvlKO86aDHQh2QqZEGIf1jdH3uyt6/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260716-009",
-    "documentId": "DOC-FD9778E67484",
-    "driveId": "1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB",
-    "title": "Frostbite PB and unified volumetrics",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-FD9778E67484.webp",
-    "engine": "Frostbite",
-    "level": "production / implementation",
-    "tags": [
-      "Frostbite",
-      "Froxel",
-      "Volumetric Fog",
-      "Temporal",
-      "Scattering",
-      "Transmittance",
-      "Volumetric Shadow",
-      "Particle Voxelization",
-      "Volumetric",
-      "ParticipatingMedia",
-      "TemporalIntegration",
-      "VolumetricShadow",
-      "ParticleVoxelization",
-      "SIGGRAPH"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-034",
-    "documentId": "DOC-0203D066FBA3",
-    "driveId": "1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV",
-    "title": "CEDEC2026_game_engine",
-    "sourceFormat": "PPTX",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260816-006",
-    "documentId": "DOC-5298706AD10C",
-    "driveId": "1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37",
-    "title": "Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024",
-    "sourceFormat": "PPTX",
-    "thumbnail": null,
-    "engine": "Northlight / Alan Wake 2",
-    "level": "implementation / optimization",
-    "tags": [
-      "VisibilityBuffer",
-      "VRS",
-      "WaveIntrinsics",
-      "QuadUtilization",
-      "GPUOptimization",
-      "AlanWake2"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-DOC-9CA90BB066DA",
-    "documentId": "DOC-E10B437D456F",
-    "driveId": "1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz",
-    "title": "Strand Hair in IJGC - Final Slides (Post-Conference)",
-    "sourceFormat": "PPTX",
-    "thumbnail": null,
-    "engine": "MOTOR / idTech-derived",
-    "level": "production / implementation",
-    "tags": [
-      "Hair",
-      "Fur",
-      "SoftwareRasterization",
-      "VisibilityBuffer",
-      "Marschner",
-      "LOD",
-      "AsyncCompute",
-      "IndianaJones"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260812-041",
-    "documentId": "DOC-C7108261D3AE",
-    "driveId": "1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc",
-    "title": "Build System in the Autonomous Agents Era",
-    "sourceFormat": "PPTX",
-    "thumbnail": "assets/generated/documents/DOC-C7108261D3AE.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "AI",
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-slide-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-043",
-    "documentId": "DOC-CD657D6B7C2A",
-    "driveId": "1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8",
-    "title": "CEDEC2026_『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！",
-    "sourceFormat": "PPTX",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "Graphics",
-      "GameDevelopment"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260726-001",
-    "documentId": "DOC-927F89DA3F32",
-    "driveId": "1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft",
-    "title": "学園アイドルマスターにおけるモバイルの性能を限 界まで引き出すレンダリングパイプライン",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-927F89DA3F32.webp",
-    "engine": "Unity / custom mobile pipeline",
-    "level": "production / optimization",
-    "tags": [
-      "学マス",
-      "QualiArts",
-      "CEDEC2024",
-      "MobileRendering",
-      "TileBasedDeferred",
-      "Memoryless",
-      "RenderGraph",
-      "HybridRendering",
-      "DepthID",
-      "HiZSSR",
-      "PlanarReflection",
-      "PBRDecal",
-      "DownscaleTransparent",
-      "TAA",
-      "FSR",
-      "DecalLight",
-      "Unity",
-      "SSR",
-      "CEDEC"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-045",
-    "documentId": "DOC-6C59AC1C182B",
-    "driveId": "1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK",
-    "title": "レベル職人に依存しない！ ギミックを活かした パズルゲームのレベル自動生成",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-6C59AC1C182B.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "GameDevelopment",
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-002",
-    "documentId": "DOC-7B8E0467124E",
-    "driveId": "1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg",
-    "title": "WwiseとUnrealによる Wwise Acoustics活用法",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-7B8E0467124E.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "Audio"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-025",
-    "documentId": "DOC-484BFE4C155C",
-    "driveId": "1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK",
-    "title": "CEDEC2026_Mori_Bike_提出用_前半",
-    "sourceFormat": "PPTX",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "GameDevelopment",
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260812-005",
-    "documentId": "DOC-D0409B1035CF",
-    "driveId": "1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat",
-    "title": "CEDEC_Forza_Horizon_6_copy",
-    "sourceFormat": "PDF",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [],
-    "canonicalUrl": "https://drive.google.com/file/d/1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-DOC-ADA0E774AA34",
-    "documentId": "DOC-F9711E6E808E",
-    "driveId": "1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6",
-    "title": "Unity で仮想現実体験と複合現実体験を作成",
-    "sourceFormat": "PDF",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [],
-    "canonicalUrl": "https://drive.google.com/file/d/1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260816-012",
-    "documentId": "DOC-A8BE92FD5EEA",
-    "driveId": "1OkbS7E0wkly1drrra9afwBK1Zco8bT_k",
-    "title": "Frostbite PB and unified volumetrics",
-    "sourceFormat": "PPTX",
-    "thumbnail": null,
-    "engine": "Frostbite",
-    "level": "foundation / implementation",
-    "tags": [
-      "Volumetric",
-      "Froxel",
-      "VBuffer",
-      "ParticipatingMedia",
-      "TemporalIntegration",
-      "VolumetricShadow",
-      "Performance",
-      "Frostbite"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1OkbS7E0wkly1drrra9afwBK1Zco8bT_k/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-DOC-7668EF4637C8",
-    "documentId": "DOC-F66F28B3B1C5",
-    "driveId": "1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL",
-    "title": "上級 Unity クリエイター 向けのユニバーサルレンダー パイプライン（URP）",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-F66F28B3B1C5.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-DOC-A767C1CB32DC",
-    "documentId": "DOC-CF0263275870",
-    "driveId": "1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq",
-    "title": "Unity の 上級開発者向け Data-Oriented",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-CF0263275870.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-DOC-4B7300DA10FA",
-    "documentId": "DOC-5169D10CAD0D",
-    "driveId": "1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml",
-    "title": "Unity によるコンソール と PC 向けゲームの パフォーマンス最適化",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-5169D10CAD0D.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [
-      "Programming",
-      "GameDevelopment"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260722-001",
-    "documentId": "DOC-4C4C83CCBC9A",
-    "driveId": "1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw",
-    "title": "Unity Surface Cache GI - Getting Started",
-    "sourceFormat": "GOOGLE_DOC",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "SurfaceCacheGI",
-      "DynamicGI",
-      "URP",
-      "RayTracing",
-      "ComputeShader",
-      "BVH",
-      "TemporalFiltering",
-      "VRAM"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://docs.google.com/document/d/1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw/edit?pli=1&tab=t.0",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "legacy-input",
-    "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL"
-  },
-  {
-    "resourceId": "RES-20260812-026",
-    "documentId": "DOC-06FDEB38F46F",
-    "driveId": "1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D",
-    "title": "CEDEC2026_Mori_Bullet_提出用_後半",
-    "sourceFormat": "PPTX",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "GameDevelopment",
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260812-050",
-    "documentId": "DOC-8B551939E308",
-    "driveId": "1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr",
-    "title": "GS2-Studio の紹介",
-    "sourceFormat": "PPTX",
-    "thumbnail": "assets/generated/documents/DOC-8B551939E308.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-slide-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-DOC-123930B56625",
-    "documentId": "DOC-4F27073C8F02",
-    "driveId": "1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b",
-    "title": "Unity 上級開発者向け UI Toolkit",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-4F27073C8F02.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [
-      "Tools",
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-023",
-    "documentId": "DOC-135CA74564B6",
-    "driveId": "1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO",
-    "title": "ゲームオーディオ実装の現在と未来は？ サウンドミドルウェアは何を支え、 どこへ向かうのか",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-135CA74564B6.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "Audio"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260816-008",
-    "documentId": "DOC-8F36629A52C4",
-    "driveId": "1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk",
-    "title": "Apers_Advances-s2024_Shipping-Dynamic-GI",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-8F36629A52C4.webp",
-    "engine": "Frostbite",
-    "level": "production / implementation",
-    "tags": [
-      "GI",
-      "Surfels",
-      "GIBS",
-      "Frostbite",
-      "DynamicGI",
-      "Production"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-010",
-    "documentId": "DOC-12776F73CFB8",
-    "driveId": "1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR",
-    "title": "CEDEC2026_フルスクラッチ3D生成AI_荒木",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-12776F73CFB8.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "AI"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260815-003",
-    "documentId": "DOC-C29B55EBE666",
-    "driveId": "1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL",
-    "title": "Ray tracing the world of Assassin's Creed Shadows",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-C29B55EBE666.webp",
-    "engine": "Anvil / Assassin’s Creed Shadows",
-    "level": "production / implementation",
-    "tags": [
-      "RayTracing",
-      "RTGI",
-      "GPUDriven",
-      "SceneDescription",
-      "PlatformScalability",
-      "Ubisoft"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-028",
-    "documentId": "DOC-27BF0A330306",
-    "driveId": "1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV",
-    "title": "Pokémon TCG Pocketのバトルを⽀える 強化学習AI技術",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-27BF0A330306.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "AI",
-      "GameDevelopment"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-035",
-    "documentId": "DOC-CBBFD96145CE",
-    "driveId": "1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ",
-    "title": "『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-CBBFD96145CE.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "AI",
-      "GameDevelopment"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-014",
-    "documentId": "DOC-8803597D996E",
-    "driveId": "1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU",
-    "title": "【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-8803597D996E.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "Audio",
-      "Tools"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-027",
-    "documentId": "DOC-1BA723D58541",
-    "driveId": "1Y-R-DwBYPMKwS9C820yJ70hj8_VaX6N0",
-    "title": "『LIVING with LIVLIES』運用を支える技術",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-1BA723D58541.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [],
-    "canonicalUrl": "https://drive.google.com/file/d/1Y-R-DwBYPMKwS9C820yJ70hj8_VaX6N0/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260808-008",
-    "documentId": "DOC-C94962EB3D53",
-    "driveId": "1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0",
-    "title": "GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例",
-    "sourceFormat": "PDF",
-    "thumbnail": null,
-    "engine": "GRANBLUE FANTASY: Relink - Endless Ragnarok",
-    "level": "game design / production",
-    "tags": [
-      "CombatDesign",
-      "CompanionAI",
-      "AssistMode",
-      "Iteration",
-      "BehaviorTree",
-      "FSM",
-      "Relink"
-    ],
-    "domains": [
-      "GameDevelopment"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-DOC-748284CE92A0",
-    "documentId": "DOC-326300CB503C",
-    "driveId": "1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S",
-    "title": "Unity ゲームの プロファイリングに 関する決定版ガイド",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-326300CB503C.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-DOC-7E71346B1CFB",
-    "documentId": "DOC-1DD0E8CAF7D6",
-    "driveId": "1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a",
-    "title": "Unity における モバイル、XR、ウェブの パフォーマンス最適化",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-1DD0E8CAF7D6.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [
-      "Programming"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-022",
-    "documentId": "DOC-F043AC1AEC3B",
-    "driveId": "1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d",
-    "title": "Unity 3D&2D グラフィックス 最新情報",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-F043AC1AEC3B.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1_3gsAzvuwRCVYoFBeM27Zy9hSW6aP22d/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
     "resourceId": "RES-20260812-011",
     "documentId": "DOC-DB6CD7F0387F",
     "driveId": "1aIh8G1f7sp6jpSv6wvryKO9B9qJI_6dz",
@@ -1193,6 +462,27 @@
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
     "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260812-054",
+    "documentId": "DOC-CD051D1D541F",
+    "driveId": "1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w",
+    "title": "『モンスターハンターストーリーズ３』QAQCを変革する自律型マルチAIエージェント ～課題予測から修正提案までを完結させる「先回り」のデバッグ手法～",
+    "sourceFormat": "PDF",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "AI",
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1B-ZjqYDk7U7m1zkpTTpYTes01SnEiA0w/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
     "resourceId": "RES-20260812-015",
@@ -1318,6 +608,51 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
+    "resourceId": "RES-20260808-007",
+    "documentId": "DOC-197D9EECCD46",
+    "driveId": "1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr",
+    "title": "Relinkを拡張せよ _GRANBLUE FANTASY Relink_Endless Ragnarokの開発速度と品質を守るCI運用",
+    "sourceFormat": "PDF",
+    "thumbnail": null,
+    "engine": "Jenkins / Datadog / Cygames console pipeline",
+    "level": "production / CI quality",
+    "tags": [
+      "CI",
+      "Datadog",
+      "StaticAnalysis",
+      "SnapshotQA",
+      "CD",
+      "Jenkins",
+      "VisualRegression"
+    ],
+    "domains": [
+      "Programming",
+      "Tools"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1CRGQj2V5SKozAcQ0raotcmG5c3FSm8Sr/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-20260812-048",
+    "documentId": "DOC-4E1DF6E0C0B7",
+    "driveId": "1CwsHvlKO86aDHQh2QqZEGIf1jdH3uyt6",
+    "title": "「集める」のではなく、データが「勝手に集まる」世界へ。定点観測から始まる「令和」のパフォーマンス改善ライフ_CEDiL用",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-4E1DF6E0C0B7.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [],
+    "canonicalUrl": "https://drive.google.com/file/d/1CwsHvlKO86aDHQh2QqZEGIf1jdH3uyt6/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-20260808-001",
     "documentId": "DOC-33076D59B43A",
     "driveId": "1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf",
@@ -1341,27 +676,6 @@
       "Programming"
     ],
     "canonicalUrl": "https://drive.google.com/file/d/1dCKTpbDYHrv9LipzJI7trBFUEXdw2Ysf/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-20260812-039",
-    "documentId": "DOC-325BB7666462",
-    "driveId": "1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo",
-    "title": "PRAGMATA Making Diana",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-325BB7666462.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "DCC",
-      "Graphics"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
     "thumbnailStatus": "RENDERED"
@@ -1394,6 +708,27 @@
     "thumbnailStatus": "RENDERED"
   },
   {
+    "resourceId": "RES-20260812-039",
+    "documentId": "DOC-325BB7666462",
+    "driveId": "1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo",
+    "title": "PRAGMATA Making Diana",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-325BB7666462.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "DCC",
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1dPb3E3lj8-IIYNNQlMM_K6RRy_Ryz_xo/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-20260812-051",
     "documentId": "DOC-C79302ACFB9B",
     "driveId": "1dsJvLZ2s9nNg5tkC6XUqxcG_6_Nerxju",
@@ -1410,6 +745,191 @@
       "GameDevelopment"
     ],
     "canonicalUrl": "https://drive.google.com/file/d/1dsJvLZ2s9nNg5tkC6XUqxcG_6_Nerxju/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260716-009",
+    "documentId": "DOC-FD9778E67484",
+    "driveId": "1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB",
+    "title": "Frostbite PB and unified volumetrics",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-FD9778E67484.webp",
+    "engine": "Frostbite",
+    "level": "production / implementation",
+    "tags": [
+      "Frostbite",
+      "Froxel",
+      "Volumetric Fog",
+      "Temporal",
+      "Scattering",
+      "Transmittance",
+      "Volumetric Shadow",
+      "Particle Voxelization",
+      "Volumetric",
+      "ParticipatingMedia",
+      "TemporalIntegration",
+      "VolumetricShadow",
+      "ParticleVoxelization",
+      "SIGGRAPH"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1E2HT57uLj3v6Fghj2_4odWqII3uIOJWB/view?usp=drivesdk",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-DOC-9CA90BB066DA",
+    "documentId": "DOC-E10B437D456F",
+    "driveId": "1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz",
+    "title": "Strand Hair in IJGC - Final Slides (Post-Conference)",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "MOTOR / idTech-derived",
+    "level": "production / implementation",
+    "tags": [
+      "Hair",
+      "Fur",
+      "SoftwareRasterization",
+      "VisibilityBuffer",
+      "Marschner",
+      "LOD",
+      "AsyncCompute",
+      "IndianaJones"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1EcWb7hDcGdfLmeooDze7yFad3KvTzKKz/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-20260812-034",
+    "documentId": "DOC-0203D066FBA3",
+    "driveId": "1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV",
+    "title": "CEDEC2026_game_engine",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1EI-NZzaPy1LNZIMUgZFYCi3MIHWJd7nV/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-20260812-041",
+    "documentId": "DOC-C7108261D3AE",
+    "driveId": "1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc",
+    "title": "Build System in the Autonomous Agents Era",
+    "sourceFormat": "PPTX",
+    "thumbnail": "assets/generated/documents/DOC-C7108261D3AE.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "AI",
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1EjDPNwlzQTuIx6GwEIabRH5q3z77AtGc/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-slide-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260816-006",
+    "documentId": "DOC-5298706AD10C",
+    "driveId": "1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37",
+    "title": "Advances_SIGGRAPH_2024_VisibilityVRS-SIGGRAPH_Advances_2024",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "Northlight / Alan Wake 2",
+    "level": "implementation / optimization",
+    "tags": [
+      "VisibilityBuffer",
+      "VRS",
+      "WaveIntrinsics",
+      "QuadUtilization",
+      "GPUOptimization",
+      "AlanWake2"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1ERe4e4zE-U79lv8QPPV1VxbJXxDJOi37/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-20260812-043",
+    "documentId": "DOC-CD657D6B7C2A",
+    "driveId": "1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8",
+    "title": "CEDEC2026_『モンスターハンターストーリーズ3』 におけるアニメ調レンダリングを徹底解剖！",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Exs8DZWIN3wlGiGtCK3TtU0CDCo2UrW8/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-20260726-001",
+    "documentId": "DOC-927F89DA3F32",
+    "driveId": "1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft",
+    "title": "学園アイドルマスターにおけるモバイルの性能を限 界まで引き出すレンダリングパイプライン",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-927F89DA3F32.webp",
+    "engine": "Unity / custom mobile pipeline",
+    "level": "production / optimization",
+    "tags": [
+      "学マス",
+      "QualiArts",
+      "CEDEC2024",
+      "MobileRendering",
+      "TileBasedDeferred",
+      "Memoryless",
+      "RenderGraph",
+      "HybridRendering",
+      "DepthID",
+      "HiZSSR",
+      "PlanarReflection",
+      "PBRDecal",
+      "DownscaleTransparent",
+      "TAA",
+      "FSR",
+      "DecalLight",
+      "Unity",
+      "SSR",
+      "CEDEC"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Fex6eoFhMVWsnmfaMkqSw3KTysZl1Xft/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
     "thumbnailStatus": "RENDERED"
@@ -1441,6 +961,27 @@
     "thumbnailStatus": "RENDERED"
   },
   {
+    "resourceId": "RES-20260812-045",
+    "documentId": "DOC-6C59AC1C182B",
+    "driveId": "1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK",
+    "title": "レベル職人に依存しない！ ギミックを活かした パズルゲームのレベル自動生成",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-6C59AC1C182B.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "GameDevelopment",
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Gc_Mw-S-UPiEqmOVL5KgU7plnGVfYFpK/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-20260812-031",
     "documentId": "DOC-4957D092E818",
     "driveId": "1gFN8l2A4BNnbgUU3oKv_oZxaQUMDFXLo",
@@ -1456,6 +997,26 @@
     "canonicalUrl": "https://drive.google.com/file/d/1gFN8l2A4BNnbgUU3oKv_oZxaQUMDFXLo/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260812-002",
+    "documentId": "DOC-7B8E0467124E",
+    "driveId": "1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg",
+    "title": "WwiseとUnrealによる Wwise Acoustics活用法",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-7B8E0467124E.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Audio"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1GtPxX1jI6lriw4WUnVnuxkzEgURFD8Wg/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
     "thumbnailStatus": "RENDERED"
   },
   {
@@ -1641,6 +1202,24 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
+    "resourceId": "RES-20260812-005",
+    "documentId": "DOC-D0409B1035CF",
+    "driveId": "1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat",
+    "title": "CEDEC_Forza_Horizon_6_copy",
+    "sourceFormat": "PDF",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [],
+    "canonicalUrl": "https://drive.google.com/file/d/1MaCTeCC7YrN4W9ZbYWi88RoJaBZK3fat/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
     "resourceId": "RES-20260808-005",
     "documentId": "DOC-0B6DF850F0FB",
     "driveId": "1mqFbheaRYRkKpu6hkipHc7hffWyH--La",
@@ -1689,6 +1268,61 @@
     "thumbnailStatus": "RENDERED"
   },
   {
+    "resourceId": "RES-20260812-025",
+    "documentId": "DOC-484BFE4C155C",
+    "driveId": "1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK",
+    "title": "CEDEC2026_Mori_Bike_提出用_前半",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "GameDevelopment",
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1MW1xyfZMHH94TSffUtr7VZU55fmqTfgK/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-DOC-ADA0E774AA34",
+    "documentId": "DOC-F9711E6E808E",
+    "driveId": "1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6",
+    "title": "Unity で仮想現実体験と複合現実体験を作成",
+    "sourceFormat": "PDF",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [],
+    "canonicalUrl": "https://drive.google.com/file/d/1Nayeo5jyIdX6JEYzcRTOS3XYxE7Mrwr6/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-DOC-F560B515B11B",
+    "documentId": "DOC-97BB7B7A38AA",
+    "driveId": "1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3",
+    "title": "ゲームレベルデザイン入門",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-97BB7B7A38AA.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [
+      "GameDevelopment"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-20260816-005",
     "documentId": "DOC-39C21B4FE243",
     "driveId": "1nMUHUxJDiHzFET5cQwUanW4652DuL9zU",
@@ -1713,24 +1347,6 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
-    "resourceId": "RES-DOC-F560B515B11B",
-    "documentId": "DOC-97BB7B7A38AA",
-    "driveId": "1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3",
-    "title": "ゲームレベルデザイン入門",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-97BB7B7A38AA.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [
-      "GameDevelopment"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1nkwA9st3pDcksVAXp8mRyt_KT8tEWuh3/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
     "resourceId": "RES-20260812-009",
     "documentId": "DOC-560082773489",
     "driveId": "1o4ac9OZbTpmKnJG7WHGceGfTX6m3cBst",
@@ -1746,43 +1362,6 @@
       "AI"
     ],
     "canonicalUrl": "https://drive.google.com/file/d/1o4ac9OZbTpmKnJG7WHGceGfTX6m3cBst/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "filename-fallback",
-    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260812-036",
-    "documentId": "DOC-37BD9A0D9109",
-    "driveId": "1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ",
-    "title": "TB級アセット時代の開発基盤再構成: COWファイルシステム・コンテンツアドレス型差分配布・コンテナ技術 で実現するAIワークフロー",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-37BD9A0D9109.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "Programming",
-      "Tools"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
-  },
-  {
-    "resourceId": "RES-DOC-A2C2E1C83AB0",
-    "documentId": "DOC-F0E997948D7D",
-    "driveId": "1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l",
-    "title": "シェーダーと視覚エフェクトのレシピ",
-    "sourceFormat": "PDF",
-    "thumbnail": null,
-    "engine": "General",
-    "level": "unknown",
-    "tags": [],
-    "domains": [],
-    "canonicalUrl": "https://drive.google.com/file/d/1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
@@ -1813,6 +1392,54 @@
     "thumbnailStatus": "RENDERED"
   },
   {
+    "resourceId": "RES-20260812-036",
+    "documentId": "DOC-37BD9A0D9109",
+    "driveId": "1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ",
+    "title": "TB級アセット時代の開発基盤再構成: COWファイルシステム・コンテンツアドレス型差分配布・コンテナ技術 で実現するAIワークフロー",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-37BD9A0D9109.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Programming",
+      "Tools"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1oHnzMyLgRXhQd69bWqOyVbFL-2T9QaSQ/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260816-012",
+    "documentId": "DOC-A8BE92FD5EEA",
+    "driveId": "1OkbS7E0wkly1drrra9afwBK1Zco8bT_k",
+    "title": "Frostbite PB and unified volumetrics",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "Frostbite",
+    "level": "foundation / implementation",
+    "tags": [
+      "Volumetric",
+      "Froxel",
+      "VBuffer",
+      "ParticipatingMedia",
+      "TemporalIntegration",
+      "VolumetricShadow",
+      "Performance",
+      "Frostbite"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1OkbS7E0wkly1drrra9afwBK1Zco8bT_k/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
     "resourceId": "RES-20260816-013",
     "documentId": "DOC-42A5A174297D",
     "driveId": "1olyBBMv7ioCNT0VayTXI48rbunSXM1jx",
@@ -1833,6 +1460,22 @@
       "Graphics"
     ],
     "canonicalUrl": "https://drive.google.com/file/d/1olyBBMv7ioCNT0VayTXI48rbunSXM1jx/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-DOC-A2C2E1C83AB0",
+    "documentId": "DOC-F0E997948D7D",
+    "driveId": "1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l",
+    "title": "シェーダーと視覚エフェクトのレシピ",
+    "sourceFormat": "PDF",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [],
+    "canonicalUrl": "https://drive.google.com/file/d/1oMm180MhasY8ZiVhBDtQgumzjziwIZ7l/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
@@ -1859,28 +1502,104 @@
     "thumbnailStatus": "RENDERED"
   },
   {
-    "resourceId": "RES-DOC-FED96F58F884",
-    "documentId": "DOC-E5027A739171",
-    "driveId": "1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs",
-    "title": "sss-siggraph-2025-advances-published",
-    "sourceFormat": "PPTX",
+    "resourceId": "RES-DOC-7668EF4637C8",
+    "documentId": "DOC-F66F28B3B1C5",
+    "driveId": "1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL",
+    "title": "上級 Unity クリエイター 向けのユニバーサルレンダー パイプライン（URP）",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-F66F28B3B1C5.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Pv-J64AcO4Mqg-5DSe-4AnV_hedXEPcL/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-DOC-A767C1CB32DC",
+    "documentId": "DOC-CF0263275870",
+    "driveId": "1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq",
+    "title": "Unity の 上級開発者向け Data-Oriented",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-CF0263275870.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Q408uAQyHsqslMrb6w9OvYoTzDhlcJbq/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-DOC-4B7300DA10FA",
+    "documentId": "DOC-5169D10CAD0D",
+    "driveId": "1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml",
+    "title": "Unity によるコンソール と PC 向けゲームの パフォーマンス最適化",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-5169D10CAD0D.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [
+      "Programming",
+      "GameDevelopment"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1QJjOJeDpBVqyoNDxT9P3CTICjQl9fiml/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260722-001",
+    "documentId": "DOC-4C4C83CCBC9A",
+    "driveId": "1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw",
+    "title": "Unity Surface Cache GI - Getting Started",
+    "sourceFormat": "GOOGLE_DOC",
     "thumbnail": null,
-    "engine": "Omniverse RTX Renderer / NVIDIA RTX Character Rendering",
-    "level": "algorithm / implementation",
+    "engine": "General",
+    "level": "unknown",
     "tags": [
-      "SSS",
-      "SubsurfaceScattering",
-      "ReSTIR",
-      "PathTracing",
-      "Diffusion",
-      "BSSRDF",
+      "SurfaceCacheGI",
+      "DynamicGI",
+      "URP",
       "RayTracing",
-      "CharacterRendering"
+      "ComputeShader",
+      "BVH",
+      "TemporalFiltering",
+      "VRAM"
     ],
     "domains": [
       "Graphics"
     ],
-    "canonicalUrl": "https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view",
+    "canonicalUrl": "https://docs.google.com/document/d/1QkYO3IF4G9kWV5swcOP4R3C1U3mkujeTONJcP2ECPzw/edit?pli=1&tab=t.0",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "legacy-input",
+    "thumbnailStatus": "PENDING_ORIGINAL_RETRIEVAL"
+  },
+  {
+    "resourceId": "RES-20260812-026",
+    "documentId": "DOC-06FDEB38F46F",
+    "driveId": "1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D",
+    "title": "CEDEC2026_Mori_Bullet_提出用_後半",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "GameDevelopment",
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Qwi3KM9tMrS5l6UTV2hxq-2bdKZ_I65D/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
@@ -1912,6 +1631,45 @@
     "thumbnailStatus": "RENDERED"
   },
   {
+    "resourceId": "RES-20260812-050",
+    "documentId": "DOC-8B551939E308",
+    "driveId": "1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr",
+    "title": "GS2-Studio の紹介",
+    "sourceFormat": "PPTX",
+    "thumbnail": "assets/generated/documents/DOC-8B551939E308.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Rb5W0y2ugXeDr1Kw4MpN3lybaxz0TXYr/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-slide-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-DOC-123930B56625",
+    "documentId": "DOC-4F27073C8F02",
+    "driveId": "1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b",
+    "title": "Unity 上級開発者向け UI Toolkit",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-4F27073C8F02.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [
+      "Tools",
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-DOC-5E758CD2CEDD",
     "documentId": "DOC-4E3F45D3C46F",
     "driveId": "1rpyyQc8HvaX5lStFa-YefposJjGO4xU0",
@@ -1934,6 +1692,33 @@
       "Graphics"
     ],
     "canonicalUrl": "https://drive.google.com/file/d/1rpyyQc8HvaX5lStFa-YefposJjGO4xU0/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-DOC-FED96F58F884",
+    "documentId": "DOC-E5027A739171",
+    "driveId": "1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs",
+    "title": "sss-siggraph-2025-advances-published",
+    "sourceFormat": "PPTX",
+    "thumbnail": null,
+    "engine": "Omniverse RTX Renderer / NVIDIA RTX Character Rendering",
+    "level": "algorithm / implementation",
+    "tags": [
+      "SSS",
+      "SubsurfaceScattering",
+      "ReSTIR",
+      "PathTracing",
+      "Diffusion",
+      "BSSRDF",
+      "RayTracing",
+      "CharacterRendering"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
@@ -2005,6 +1790,51 @@
     "thumbnailStatus": "RENDERED"
   },
   {
+    "resourceId": "RES-20260816-008",
+    "documentId": "DOC-8F36629A52C4",
+    "driveId": "1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk",
+    "title": "Apers_Advances-s2024_Shipping-Dynamic-GI",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-8F36629A52C4.webp",
+    "engine": "Frostbite",
+    "level": "production / implementation",
+    "tags": [
+      "GI",
+      "Surfels",
+      "GIBS",
+      "Frostbite",
+      "DynamicGI",
+      "Production"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Tox5QnuDzWDQ1Q_PVVeZSEbTv-satADk/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260812-023",
+    "documentId": "DOC-135CA74564B6",
+    "driveId": "1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO",
+    "title": "ゲームオーディオ実装の現在と未来は？ サウンドミドルウェアは何を支え、 どこへ向かうのか",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-135CA74564B6.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Audio"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1TXKCSCTh-6rkG8SvKVOvU_ZskMeCAknO/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-20260812-044",
     "documentId": "DOC-2B317B78B36A",
     "driveId": "1uIWchYADc5p09gCRYiGKgcMyV64T3_it",
@@ -2020,6 +1850,93 @@
       "AI"
     ],
     "canonicalUrl": "https://drive.google.com/file/d/1uIWchYADc5p09gCRYiGKgcMyV64T3_it/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260812-010",
+    "documentId": "DOC-12776F73CFB8",
+    "driveId": "1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR",
+    "title": "CEDEC2026_フルスクラッチ3D生成AI_荒木",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-12776F73CFB8.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "AI"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1UqayIPQgbmoPavJoSoLTGo--LjU5gUXR/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260815-003",
+    "documentId": "DOC-C29B55EBE666",
+    "driveId": "1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL",
+    "title": "Ray tracing the world of Assassin's Creed Shadows",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-C29B55EBE666.webp",
+    "engine": "Anvil / Assassin’s Creed Shadows",
+    "level": "production / implementation",
+    "tags": [
+      "RayTracing",
+      "RTGI",
+      "GPUDriven",
+      "SceneDescription",
+      "PlatformScalability",
+      "Ubisoft"
+    ],
+    "domains": [
+      "Graphics"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1UvRLS-vA9eTU_EQ2n7rVMd5JfrrGZ9QL/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260812-028",
+    "documentId": "DOC-27BF0A330306",
+    "driveId": "1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV",
+    "title": "Pokémon TCG Pocketのバトルを⽀える 強化学習AI技術",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-27BF0A330306.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1V8gITXlLssvbEAZHd-uKJbxI6Fj-b8SV/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260812-029",
+    "documentId": "DOC-5C70FB2A7049",
+    "driveId": "1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5",
+    "title": "UIの実装に強くなる！",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-5C70FB2A7049.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Programming",
+      "GameDevelopment"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
     "thumbnailStatus": "RENDERED"
@@ -2051,24 +1968,24 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
-    "resourceId": "RES-20260812-029",
-    "documentId": "DOC-5C70FB2A7049",
-    "driveId": "1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5",
-    "title": "UIの実装に強くなる！",
+    "resourceId": "RES-20260812-035",
+    "documentId": "DOC-CBBFD96145CE",
+    "driveId": "1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ",
+    "title": "『モンスターハンターストーリーズ３』 共に闘うキャラの個性：RPGバトルAIにおける機械学習と従来手法の融合",
     "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-5C70FB2A7049.webp",
+    "thumbnail": "assets/generated/documents/DOC-CBBFD96145CE.webp",
     "engine": "General",
     "level": "unknown",
     "tags": [
       "CEDEC2026"
     ],
     "domains": [
-      "Programming",
+      "AI",
       "GameDevelopment"
     ],
-    "canonicalUrl": "https://drive.google.com/file/d/1vbtIa3I4mv2L98E6PC6EJ-oK6Uq3IHE5/view",
+    "canonicalUrl": "https://drive.google.com/file/d/1WVkQmKsAjFjz7uvpBC3t8DOK4cMSQEIZ/view",
     "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
+    "titleProvenance": "filename-fallback",
     "thumbnailStatus": "RENDERED"
   },
   {
@@ -2092,6 +2009,45 @@
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
   },
   {
+    "resourceId": "RES-20260812-014",
+    "documentId": "DOC-8803597D996E",
+    "driveId": "1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU",
+    "title": "【UE5×RIGDOCKS】自社専用システム『RIGDRED』を構築!~SKYSQUAREから始まる次世代の音響ワークフロー~",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-8803597D996E.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "Audio",
+      "Tools"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1XE6T6wEKI5xGPzBqr1WVQ3Qn8CTezTBU/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260812-027",
+    "documentId": "DOC-1BA723D58541",
+    "driveId": "1Y-R-DwBYPMKwS9C820yJ70hj8_VaX6N0",
+    "title": "『LIVING with LIVLIES』運用を支える技術",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-1BA723D58541.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [],
+    "canonicalUrl": "https://drive.google.com/file/d/1Y-R-DwBYPMKwS9C820yJ70hj8_VaX6N0/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-DOC-F3655BB00705",
     "documentId": "DOC-95FD194CA7E9",
     "driveId": "1y3TPOa1FapcjN8pUZ84k1-6evX5kQtjJ",
@@ -2106,27 +2062,6 @@
     "publicationState": "public-metadata-approved",
     "titleProvenance": "filename-fallback",
     "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
-  },
-  {
-    "resourceId": "RES-20260812-017",
-    "documentId": "DOC-9DFAB64ACDEF",
-    "driveId": "1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd",
-    "title": "スクリプト不要、仕込みも最小限。 動画と生成AIで挑む ゲームQAの現在地",
-    "sourceFormat": "PDF",
-    "thumbnail": "assets/generated/documents/DOC-9DFAB64ACDEF.webp",
-    "engine": "General",
-    "level": "unknown",
-    "tags": [
-      "CEDEC2026"
-    ],
-    "domains": [
-      "AI",
-      "GameDevelopment"
-    ],
-    "canonicalUrl": "https://drive.google.com/file/d/1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd/view",
-    "publicationState": "public-metadata-approved",
-    "titleProvenance": "first-page-native-heading",
-    "thumbnailStatus": "RENDERED"
   },
   {
     "resourceId": "RES-20260812-049",
@@ -2150,6 +2085,71 @@
     "thumbnailStatus": "RENDERED"
   },
   {
+    "resourceId": "RES-20260812-017",
+    "documentId": "DOC-9DFAB64ACDEF",
+    "driveId": "1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd",
+    "title": "スクリプト不要、仕込みも最小限。 動画と生成AIで挑む ゲームQAの現在地",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-9DFAB64ACDEF.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [
+      "CEDEC2026"
+    ],
+    "domains": [
+      "AI",
+      "GameDevelopment"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1yHepuucokPGHFP1IUmRAvQ1SO5cBUDGd/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-20260808-008",
+    "documentId": "DOC-C94962EB3D53",
+    "driveId": "1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0",
+    "title": "GRANBLUE FANTASY Relink_Endless Ragnarokのバトル制作事例",
+    "sourceFormat": "PDF",
+    "thumbnail": null,
+    "engine": "GRANBLUE FANTASY: Relink - Endless Ragnarok",
+    "level": "game design / production",
+    "tags": [
+      "CombatDesign",
+      "CompanionAI",
+      "AssistMode",
+      "Iteration",
+      "BehaviorTree",
+      "FSM",
+      "Relink"
+    ],
+    "domains": [
+      "GameDevelopment"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Yr-Eww1FacrbXGqnKhGpUaXDeHjs9YO0/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "filename-fallback",
+    "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+  },
+  {
+    "resourceId": "RES-DOC-748284CE92A0",
+    "documentId": "DOC-326300CB503C",
+    "driveId": "1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S",
+    "title": "Unity ゲームの プロファイリングに 関する決定版ガイド",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-326300CB503C.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Z02pwqgEjymi8PvctJVQdUBLKC2F7-3S/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
     "resourceId": "RES-DOC-50EF16C14390",
     "documentId": "DOC-99BE3E6DB6E7",
     "driveId": "1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN",
@@ -2164,6 +2164,24 @@
       "GameDevelopment"
     ],
     "canonicalUrl": "https://drive.google.com/file/d/1zWe6stYRQYi6lPQkgisIZBz4oUa2RZUN/view",
+    "publicationState": "public-metadata-approved",
+    "titleProvenance": "first-page-native-heading",
+    "thumbnailStatus": "RENDERED"
+  },
+  {
+    "resourceId": "RES-DOC-7E71346B1CFB",
+    "documentId": "DOC-1DD0E8CAF7D6",
+    "driveId": "1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a",
+    "title": "Unity における モバイル、XR、ウェブの パフォーマンス最適化",
+    "sourceFormat": "PDF",
+    "thumbnail": "assets/generated/documents/DOC-1DD0E8CAF7D6.webp",
+    "engine": "General",
+    "level": "unknown",
+    "tags": [],
+    "domains": [
+      "Programming"
+    ],
+    "canonicalUrl": "https://drive.google.com/file/d/1Zx9_V8at8JvSwuy2buE0X9q0NpYXJV9a/view",
     "publicationState": "public-metadata-approved",
     "titleProvenance": "first-page-native-heading",
     "thumbnailStatus": "RENDERED"

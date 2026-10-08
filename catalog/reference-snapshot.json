@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-19FF4031CBCFA06D",
-  "source_revision": "sha256:4786f20707df7585b5f42db269f95503a003d665a3a3017127ae55cbf0c9506b",
+  "snapshot_revision": "ref-E46AE30772CC1DCB",
+  "source_revision": "sha256:a72ed2cdd8a6d4fc232c9663c51a5425d1dceed0ea3c662f5f6aa3f59b6e9b0a",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 204,
+    "resources": 205,
     "default_eligible_resources": 62,
-    "investigation_eligible_resources": 118,
+    "investigation_eligible_resources": 119,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -1726,6 +1726,32 @@
           "direction": "outgoing"
         }
       ],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20260724-009",
+      "title": "Cinemachineを活用した 魅力的なカメラワークを実現するための技術 〜 IDOLY PRIDE 360°ライブでの活用例 〜",
+      "source_uri": "https://drive.google.com/file/d/17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG/view",
+      "drive_file_id": "17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG",
+      "publisher": null,
+      "kind": "document",
+      "topics": [
+        "Cinemachine",
+        "360° Live"
+      ],
+      "tags": [],
+      "summary": "Catalog entry: Cinemachineを活用した 魅力的なカメラワークを実現するための技術 〜 IDOLY PRIDE 360°ライブでの活用例 〜。Topics: Cinemachine, 360° Live",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "ToTry",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
       "eligibility": {
         "default": false,
         "investigation": true

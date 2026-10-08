@@ -1,135 +1,24 @@
 {
-  "documentMappings": 101,
-  "acquiredOriginals": 66,
+  "documentMappings": 102,
+  "acquiredOriginals": 67,
   "sourceStatus": {
-    "SOURCE_READABLE": 66,
+    "SOURCE_READABLE": 67,
     "BLOCKED_TRANSPORT_SIZE_LIMIT": 34,
     "PENDING_SOURCE_VERIFICATION": 1
   },
   "titleStatus": {
     "FILENAME_FALLBACK": 17,
     "PENDING_TITLE_EXTRACTION": 35,
-    "EXTRACTED": 49
+    "EXTRACTED": 50
   },
   "thumbnailStatus": {
     "RENDERED": 66,
     "BLOCKED_TRANSPORT_SIZE_LIMIT": 34,
-    "PENDING_ORIGINAL_RETRIEVAL": 1
+    "PENDING_ORIGINAL_RETRIEVAL": 1,
+    "FAILED": 1
   },
   "scope": "native first page/slide only; no new whole-source summaries or language-routing completion",
   "pending": [
-    {
-      "resourceId": "RES-DOC-9EDDB022345B",
-      "documentId": "DOC-6CE36A9C2BA7",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260812-016",
-      "documentId": "DOC-CF4D6C3FE273",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260808-009",
-      "documentId": "DOC-EC2B2C7B6514",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-053",
-      "documentId": "DOC-BC200F87E5D7",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-DOC-B6C93E39E138",
-      "documentId": "DOC-DABD288BBD8F",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-032",
-      "documentId": "DOC-4671F3D83DFA",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-007",
-      "documentId": "DOC-9188F51A6099",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260816-007",
-      "documentId": "DOC-B169DDB37E0D",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-332BF1D3788A",
-      "documentId": "DOC-117EE7FFCE78",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-052",
-      "documentId": "DOC-76DE38CD969C",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260808-004",
-      "documentId": "DOC-AD094CAB6658",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260812-054",
-      "documentId": "DOC-CD051D1D541F",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260808-007",
-      "documentId": "DOC-197D9EECCD46",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-048",
-      "documentId": "DOC-4E1DF6E0C0B7",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
     {
       "resourceId": "RES-20260716-009",
       "documentId": "DOC-FD9778E67484",
@@ -137,70 +26,6 @@
       "titleStatus": "FILENAME_FALLBACK",
       "thumbnailStatus": "RENDERED",
       "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260812-034",
-      "documentId": "DOC-0203D066FBA3",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260816-006",
-      "documentId": "DOC-5298706AD10C",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-9CA90BB066DA",
-      "documentId": "DOC-E10B437D456F",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-043",
-      "documentId": "DOC-CD657D6B7C2A",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-025",
-      "documentId": "DOC-484BFE4C155C",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-005",
-      "documentId": "DOC-D0409B1035CF",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-ADA0E774AA34",
-      "documentId": "DOC-F9711E6E808E",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260816-012",
-      "documentId": "DOC-A8BE92FD5EEA",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
     },
     {
       "resourceId": "RES-20260722-001",
@@ -211,200 +36,16 @@
       "reason": null
     },
     {
-      "resourceId": "RES-20260812-026",
-      "documentId": "DOC-06FDEB38F46F",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260816-008",
-      "documentId": "DOC-8F36629A52C4",
+      "resourceId": "RES-20260724-009",
+      "documentId": "DOC-8B90A3BDD17D",
       "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
+      "titleStatus": "EXTRACTED",
+      "thumbnailStatus": "FAILED",
+      "reason": "Actual first-page rendering succeeded locally, but the generated thumbnail artifact could not be persisted through the available repository connector."
     },
     {
-      "resourceId": "RES-20260812-010",
-      "documentId": "DOC-12776F73CFB8",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260812-035",
-      "documentId": "DOC-CBBFD96145CE",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260812-014",
-      "documentId": "DOC-8803597D996E",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260808-008",
-      "documentId": "DOC-C94962EB3D53",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-015",
-      "documentId": "DOC-DCF9F0ADFB97",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260812-021",
-      "documentId": "DOC-8A9B92E8C52D",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260816-010",
-      "documentId": "DOC-50BDA8FCAB35",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-F7C247F992F1",
-      "documentId": "DOC-2420A407FB14",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-23F8ED177BB3",
-      "documentId": "DOC-7AC1381980A0",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-031",
-      "documentId": "DOC-4957D092E818",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-DOC-69452853F0A4",
-      "documentId": "DOC-508B35DBE596",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260816-004",
-      "documentId": "DOC-FC9E8FACCF59",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-4BA156E9649A",
-      "documentId": "DOC-38D86D5AFBB6",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260816-005",
-      "documentId": "DOC-39C21B4FE243",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-009",
-      "documentId": "DOC-560082773489",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-A2C2E1C83AB0",
-      "documentId": "DOC-F0E997948D7D",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-8E5DC32C8B1F",
-      "documentId": "DOC-3E892BA01B45",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-20260816-013",
-      "documentId": "DOC-42A5A174297D",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-FED96F58F884",
-      "documentId": "DOC-E5027A739171",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-DOC-E32D3A630AB0",
-      "documentId": "DOC-D992E586A541",
-      "sourceStatus": "SOURCE_READABLE",
-      "titleStatus": "FILENAME_FALLBACK",
-      "thumbnailStatus": "RENDERED",
-      "reason": "No native main heading found; using filename without OCR."
-    },
-    {
-      "resourceId": "RES-DOC-5E758CD2CEDD",
-      "documentId": "DOC-4E3F45D3C46F",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260816-014",
-      "documentId": "DOC-4C1CB072B916",
-      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "titleStatus": "PENDING_TITLE_EXTRACTION",
-      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
-      "reason": "Original exceeds workspace download_file 32 MiB limit"
-    },
-    {
-      "resourceId": "RES-20260812-003",
-      "documentId": "DOC-51F7D61800FB",
+      "resourceId": "RES-20260808-004",
+      "documentId": "DOC-AD094CAB6658",
       "sourceStatus": "SOURCE_READABLE",
       "titleStatus": "FILENAME_FALLBACK",
       "thumbnailStatus": "RENDERED",
@@ -419,6 +60,54 @@
       "reason": "Original exceeds workspace download_file 32 MiB limit"
     },
     {
+      "resourceId": "RES-20260808-007",
+      "documentId": "DOC-197D9EECCD46",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260808-008",
+      "documentId": "DOC-C94962EB3D53",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260808-009",
+      "documentId": "DOC-EC2B2C7B6514",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-003",
+      "documentId": "DOC-51F7D61800FB",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-005",
+      "documentId": "DOC-D0409B1035CF",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-007",
+      "documentId": "DOC-9188F51A6099",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
       "resourceId": "RES-20260812-008",
       "documentId": "DOC-9BAD3B0ADEBE",
       "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
@@ -427,8 +116,328 @@
       "reason": "Original exceeds workspace download_file 32 MiB limit"
     },
     {
+      "resourceId": "RES-20260812-009",
+      "documentId": "DOC-560082773489",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-010",
+      "documentId": "DOC-12776F73CFB8",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-014",
+      "documentId": "DOC-8803597D996E",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-015",
+      "documentId": "DOC-DCF9F0ADFB97",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-016",
+      "documentId": "DOC-CF4D6C3FE273",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-021",
+      "documentId": "DOC-8A9B92E8C52D",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-025",
+      "documentId": "DOC-484BFE4C155C",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-026",
+      "documentId": "DOC-06FDEB38F46F",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-031",
+      "documentId": "DOC-4957D092E818",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-032",
+      "documentId": "DOC-4671F3D83DFA",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-034",
+      "documentId": "DOC-0203D066FBA3",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-035",
+      "documentId": "DOC-CBBFD96145CE",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-043",
+      "documentId": "DOC-CD657D6B7C2A",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260812-048",
+      "documentId": "DOC-4E1DF6E0C0B7",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-052",
+      "documentId": "DOC-76DE38CD969C",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-053",
+      "documentId": "DOC-BC200F87E5D7",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260812-054",
+      "documentId": "DOC-CD051D1D541F",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260816-004",
+      "documentId": "DOC-FC9E8FACCF59",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260816-005",
+      "documentId": "DOC-39C21B4FE243",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260816-006",
+      "documentId": "DOC-5298706AD10C",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260816-007",
+      "documentId": "DOC-B169DDB37E0D",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260816-008",
+      "documentId": "DOC-8F36629A52C4",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-20260816-010",
+      "documentId": "DOC-50BDA8FCAB35",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260816-012",
+      "documentId": "DOC-A8BE92FD5EEA",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260816-013",
+      "documentId": "DOC-42A5A174297D",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-20260816-014",
+      "documentId": "DOC-4C1CB072B916",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-23F8ED177BB3",
+      "documentId": "DOC-7AC1381980A0",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-332BF1D3788A",
+      "documentId": "DOC-117EE7FFCE78",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-4BA156E9649A",
+      "documentId": "DOC-38D86D5AFBB6",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-5E758CD2CEDD",
+      "documentId": "DOC-4E3F45D3C46F",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-69452853F0A4",
+      "documentId": "DOC-508B35DBE596",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-8E5DC32C8B1F",
+      "documentId": "DOC-3E892BA01B45",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-DOC-9CA90BB066DA",
+      "documentId": "DOC-E10B437D456F",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-9EDDB022345B",
+      "documentId": "DOC-6CE36A9C2BA7",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
+      "resourceId": "RES-DOC-A2C2E1C83AB0",
+      "documentId": "DOC-F0E997948D7D",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-ADA0E774AA34",
+      "documentId": "DOC-F9711E6E808E",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-B6C93E39E138",
+      "documentId": "DOC-DABD288BBD8F",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-E32D3A630AB0",
+      "documentId": "DOC-D992E586A541",
+      "sourceStatus": "SOURCE_READABLE",
+      "titleStatus": "FILENAME_FALLBACK",
+      "thumbnailStatus": "RENDERED",
+      "reason": "No native main heading found; using filename without OCR."
+    },
+    {
       "resourceId": "RES-DOC-F3655BB00705",
       "documentId": "DOC-95FD194CA7E9",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-F7C247F992F1",
+      "documentId": "DOC-2420A407FB14",
+      "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "titleStatus": "PENDING_TITLE_EXTRACTION",
+      "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
+      "reason": "Original exceeds workspace download_file 32 MiB limit"
+    },
+    {
+      "resourceId": "RES-DOC-FED96F58F884",
+      "documentId": "DOC-E5027A739171",
       "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",
       "titleStatus": "PENDING_TITLE_EXTRACTION",
       "thumbnailStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT",

@@ -176,5 +176,23 @@
     ],
     "visibility": "public-metadata",
     "category": "Tech"
+  },
+  {
+    "id": "RES-20260724-009",
+    "title": "Cinemachineを活用した 魅力的なカメラワークを実現するための技術 〜 IDOLY PRIDE 360°ライブでの活用例 〜",
+    "url": "https://drive.google.com/file/d/17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG/view",
+    "kind": "document",
+    "topic": "Cinemachine / 360° Live",
+    "reviewState": "Triaged",
+    "useState": "ToTry",
+    "tags": [],
+    "canonicalUrl": "https://drive.google.com/file/d/17DkvOg7oeO9etzmNqKpleJqwwcDEYEbG/view",
+    "topics": [
+      "Cinemachine",
+      "360° Live"
+    ],
+    "documentId": "DOC-8B90A3BDD17D",
+    "visibility": "public-metadata",
+    "engine": "Unity"
   }
 ]
