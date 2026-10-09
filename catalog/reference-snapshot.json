@@ -5872,7 +5872,6 @@
         "Weighted Blended Order Independent Transparency using MRT and URP14"
       ],
       "tags": [
-        "Rendering",
         "Transparency"
       ],
       "summary": "AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。",
@@ -5902,11 +5901,7 @@
         "GPUDriven",
         "GPU-driven clustered forward shading with compute culling and subgroup compaction"
       ],
-      "tags": [
-        "Rendering",
-        "Culling",
-        "Performance"
-      ],
+      "tags": [],
       "summary": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。",
       "key_facts": [],
       "review_state": "Reviewed",
