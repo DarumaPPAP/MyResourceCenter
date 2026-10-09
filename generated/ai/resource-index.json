@@ -4529,7 +4529,6 @@
         "Weighted Blended Order Independent Transparency using MRT and URP14"
       ],
       "tags": [
-        "Rendering",
         "Transparency"
       ],
       "derivedSummary": {
@@ -4556,11 +4555,7 @@
         "GPUDriven",
         "GPU-driven clustered forward shading with compute culling and subgroup compaction"
       ],
-      "tags": [
-        "Rendering",
-        "Culling",
-        "Performance"
-      ],
+      "tags": [],
       "derivedSummary": {
         "text": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。",
         "classification": "source-grounded-derived",
