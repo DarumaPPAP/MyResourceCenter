@@ -239,6 +239,7 @@
       "GameDevelopment"
     ],
     "topics": [
+      "OIT",
       "Weighted Blended Order Independent Transparency using MRT and URP14"
     ],
     "engines": [
@@ -254,7 +255,8 @@
     "freshness": "Aging",
     "sourceNote": "sources/websites/notes/RES-20261009-002.md",
     "tags": [
-      "OIT"
+      "Rendering",
+      "Transparency"
     ],
     "category": "Tech",
     "titleStatus": "resolved",
@@ -287,6 +289,7 @@
       "GameDevelopment"
     ],
     "topics": [
+      "GPUDriven",
       "GPU-driven clustered forward shading with compute culling and subgroup compaction"
     ],
     "engines": [],
@@ -300,7 +303,9 @@
     "freshness": "Aging",
     "sourceNote": "sources/websites/notes/RES-20261009-003.md",
     "tags": [
-      "GPUDriven"
+      "Rendering",
+      "Culling",
+      "Performance"
     ],
     "category": "Tech",
     "titleStatus": "resolved",
