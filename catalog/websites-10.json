@@ -1,1 +1,317 @@
-[{"id":"RES-20260924-001","title":"Motion Reference（詳細確認待ち）","url":"https://motion-reference.takayustudio.jp/index.html","canonicalUrl":"https://motion-reference.takayustudio.jp/index.html","publisher":null,"authors":[],"publishedAt":null,"registeredAt":"2026-09-24","lastVerifiedAt":null,"kind":"website","contentType":null,"domains":[],"topics":[],"engines":[],"languages":[],"summary":null,"keyFacts":[],"constraints":[],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["Animation","UI"],"category":"Tech"},{"id":"RES-20260924-002","title":"Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する","url":"https://zenn.dev/gamedev_toollab/articles/2432eab062040a","canonicalUrl":"https://zenn.dev/gamedev_toollab/articles/2432eab062040a","publisher":"Zenn","authors":[],"publishedAt":"2026-08-12","registeredAt":"2026-09-24","lastVerifiedAt":"2026-09-24","kind":"website","contentType":"technical-article","domains":["Audio","GameDevelopment"],"topics":["Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler"],"engines":["Unity"],"languages":["ja"],"summary":"Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。","keyFacts":["記事はUnity 6.5、CRI ADX、Wwise 2025.1.9、FMOD Studio 2.03系を比較対象として挙げ、調査基準日を2026-07-29としている。","音響ミドルウェアの導入判断を、音質や一律の同時発音数だけでなく、サウンド担当者による独立したオーサリング、イベント管理、複雑な状態遷移、Bankや配信単位の管理、実機プロファイリングなどの運用要件から整理している。","Unity標準AudioにもAudio Mixer、Snapshot、Audio Random Container、PlayScheduled、Audio Profiler、Load Type等があり、記事は標準機能で対応できる範囲と自社実装の保守負担を分けて説明する。"],"constraints":["製品比較と移行目安は記事筆者の整理・判断を含み、個別プロジェクトでの性能改善や採用適否を保証しない。","記事のUnity標準機能説明はUnity 6.5を前提とするため、対象Unity Version・Console Platform・ライセンス・プラグイン対応は導入前に別途確認する。"],"reviewState":"Reviewed","useState":"Reference","confidence":"Medium","freshness":"Current","sourceNote":"sources/websites/notes/RES-20260924-002.md","tags":["Unity","Audio","AssetManagement","Memory"],"category":"Tech"},{"id":"RES-20260928-001","title":"縮小バッファによる半透明パーティクル描画についてのメモ","url":"https://nagakagachi.hatenablog.com/entry/2021/12/12/193138","canonicalUrl":"https://nagakagachi.hatenablog.com/entry/2021/12/12/193138","publisher":"ながむしメモ","authors":["nagakagachi"],"publishedAt":"2021-12-12","registeredAt":"2026-09-28","lastVerifiedAt":"2026-09-28","kind":"website","contentType":"technical-article","domains":["Graphics","GameDevelopment"],"topics":["Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render"],"engines":[],"languages":["ja"],"summary":"半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。","keyFacts":["別バッファを透明度1でクリアし、RGBとAlphaを別々のBlend式で蓄積して最終合成することで、アルファブレンドと加算合成が混在しても直接描画と整合することを式で確認している。","Lost Planetの事例として、縮小したScene Color／Depthと縮小Alphaを利用してParticleを低解像度描画し、低解像度AlphaをMaskとしてFull Resolutionへ合成する流れを整理している。","Tales of ARISEの事例として、低解像度半透明描画後に高周波成分をMask化し、Stencilを使って該当部分だけFull Resolutionで再描画するMixed-Resolution構成を整理している。"],"constraints":["記事内に定量的な性能Benchmarkはなく、主眼はBlend式と既存事例の処理構成の整理にある。","既存ゲームの内部実装については記事筆者の推測を含む表現があるため、各タイトルの一次資料で直接確認された事実とは分離して扱う。"],"reviewState":"Reviewed","useState":"Reference","confidence":"Medium","freshness":"Stale","sourceNote":"sources/websites/notes/RES-20260928-001.md","tags":["Rendering","Particle","Transparency","Optimization"],"category":"Tech"},{"id":"RES-20260928-002","title":"How to Implement Undo/Redo for a Half-Edge Data Structure?","url":"https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/","canonicalUrl":"https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/","publisher":"Alex on software development","authors":["Alex Syniakov"],"publishedAt":"2024-11-27","registeredAt":"2026-09-28","lastVerifiedAt":"2026-09-28","kind":"website","contentType":"technical-article","domains":["Programming"],"topics":["Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"],"engines":[],"languages":["en"],"summary":"OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。","keyFacts":["Undo/Redoの保存方式として、変更フィールドだけを記録する最小差分、Mesh全体Copy、影響頂点周辺を保存するPatch方式のTrade-offを整理している。","Patchは操作前のVertex／Edge／Face数と、対象Vertex・Incident Edge・Incident Faceおよび関連Topologyを記録し、Undo時にContainer SizeとHandle／Topologyを復元する。","OpenMeshではset_next_halfedge_handleがprev側も暗黙更新するため、next復元後にprevを別Passで復元する必要があり、Undo履歴中のgarbage_collectionはIndex再配置を起こすため避ける必要がある。"],"constraints":["記事の例ではVertex／Edge／Faceの完全なStruct定義は省略されており、実装時は利用するOpenMesh Versionと保持Propertyに合わせた調整が必要。","Delete系操作ではStatus保存も必要だがSampleでは簡略化されている。garbage_collectionを実行するとIndexが変わるため、このPatch方式のUndo履歴と両立しない。","定量的なPerformance Benchmarkは提示されておらず、Memory／Implementation ComplexityのTrade-offを設計面から説明する記事である。"],"reviewState":"Reviewed","useState":"Reference","confidence":"High","freshness":"Current","sourceNote":"sources/websites/notes/RES-20260928-002.md","tags":["C++","Mesh","Memory"],"category":"Tech"}]
+[
+  {
+    "id": "RES-20260924-001",
+    "title": "Motion Reference（詳細確認待ち）",
+    "url": "https://motion-reference.takayustudio.jp/index.html",
+    "canonicalUrl": "https://motion-reference.takayustudio.jp/index.html",
+    "publisher": null,
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-09-24",
+    "lastVerifiedAt": null,
+    "kind": "website",
+    "contentType": null,
+    "domains": [],
+    "topics": [],
+    "engines": [],
+    "languages": [],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Animation",
+      "UI"
+    ],
+    "category": "Tech"
+  },
+  {
+    "id": "RES-20260924-002",
+    "title": "Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する",
+    "url": "https://zenn.dev/gamedev_toollab/articles/2432eab062040a",
+    "canonicalUrl": "https://zenn.dev/gamedev_toollab/articles/2432eab062040a",
+    "publisher": "Zenn",
+    "authors": [],
+    "publishedAt": "2026-08-12",
+    "registeredAt": "2026-09-24",
+    "lastVerifiedAt": "2026-09-24",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Audio",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。",
+    "keyFacts": [
+      "記事はUnity 6.5、CRI ADX、Wwise 2025.1.9、FMOD Studio 2.03系を比較対象として挙げ、調査基準日を2026-07-29としている。",
+      "音響ミドルウェアの導入判断を、音質や一律の同時発音数だけでなく、サウンド担当者による独立したオーサリング、イベント管理、複雑な状態遷移、Bankや配信単位の管理、実機プロファイリングなどの運用要件から整理している。",
+      "Unity標準AudioにもAudio Mixer、Snapshot、Audio Random Container、PlayScheduled、Audio Profiler、Load Type等があり、記事は標準機能で対応できる範囲と自社実装の保守負担を分けて説明する。"
+    ],
+    "constraints": [
+      "製品比較と移行目安は記事筆者の整理・判断を含み、個別プロジェクトでの性能改善や採用適否を保証しない。",
+      "記事のUnity標準機能説明はUnity 6.5を前提とするため、対象Unity Version・Console Platform・ライセンス・プラグイン対応は導入前に別途確認する。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260924-002.md",
+    "tags": [
+      "Unity",
+      "Audio",
+      "AssetManagement",
+      "Memory"
+    ],
+    "category": "Tech"
+  },
+  {
+    "id": "RES-20260928-001",
+    "title": "縮小バッファによる半透明パーティクル描画についてのメモ",
+    "url": "https://nagakagachi.hatenablog.com/entry/2021/12/12/193138",
+    "canonicalUrl": "https://nagakagachi.hatenablog.com/entry/2021/12/12/193138",
+    "publisher": "ながむしメモ",
+    "authors": [
+      "nagakagachi"
+    ],
+    "publishedAt": "2021-12-12",
+    "registeredAt": "2026-09-28",
+    "lastVerifiedAt": "2026-09-28",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。",
+    "keyFacts": [
+      "別バッファを透明度1でクリアし、RGBとAlphaを別々のBlend式で蓄積して最終合成することで、アルファブレンドと加算合成が混在しても直接描画と整合することを式で確認している。",
+      "Lost Planetの事例として、縮小したScene Color／Depthと縮小Alphaを利用してParticleを低解像度描画し、低解像度AlphaをMaskとしてFull Resolutionへ合成する流れを整理している。",
+      "Tales of ARISEの事例として、低解像度半透明描画後に高周波成分をMask化し、Stencilを使って該当部分だけFull Resolutionで再描画するMixed-Resolution構成を整理している。"
+    ],
+    "constraints": [
+      "記事内に定量的な性能Benchmarkはなく、主眼はBlend式と既存事例の処理構成の整理にある。",
+      "既存ゲームの内部実装については記事筆者の推測を含む表現があるため、各タイトルの一次資料で直接確認された事実とは分離して扱う。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Stale",
+    "sourceNote": "sources/websites/notes/RES-20260928-001.md",
+    "tags": [
+      "Rendering",
+      "Particle",
+      "Transparency",
+      "Optimization"
+    ],
+    "category": "Tech"
+  },
+  {
+    "id": "RES-20260928-002",
+    "title": "How to Implement Undo/Redo for a Half-Edge Data Structure?",
+    "url": "https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/",
+    "canonicalUrl": "https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/",
+    "publisher": "Alex on software development",
+    "authors": [
+      "Alex Syniakov"
+    ],
+    "publishedAt": "2024-11-27",
+    "registeredAt": "2026-09-28",
+    "lastVerifiedAt": "2026-09-28",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Programming"
+    ],
+    "topics": [
+      "Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"
+    ],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": "OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。",
+    "keyFacts": [
+      "Undo/Redoの保存方式として、変更フィールドだけを記録する最小差分、Mesh全体Copy、影響頂点周辺を保存するPatch方式のTrade-offを整理している。",
+      "Patchは操作前のVertex／Edge／Face数と、対象Vertex・Incident Edge・Incident Faceおよび関連Topologyを記録し、Undo時にContainer SizeとHandle／Topologyを復元する。",
+      "OpenMeshではset_next_halfedge_handleがprev側も暗黙更新するため、next復元後にprevを別Passで復元する必要があり、Undo履歴中のgarbage_collectionはIndex再配置を起こすため避ける必要がある。"
+    ],
+    "constraints": [
+      "記事の例ではVertex／Edge／Faceの完全なStruct定義は省略されており、実装時は利用するOpenMesh Versionと保持Propertyに合わせた調整が必要。",
+      "Delete系操作ではStatus保存も必要だがSampleでは簡略化されている。garbage_collectionを実行するとIndexが変わるため、このPatch方式のUndo履歴と両立しない。",
+      "定量的なPerformance Benchmarkは提示されておらず、Memory／Implementation ComplexityのTrade-offを設計面から説明する記事である。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260928-002.md",
+    "tags": [
+      "C++",
+      "Mesh",
+      "Memory"
+    ],
+    "category": "Tech"
+  },
+  {
+    "id": "RES-20261009-001",
+    "title": "Custom SRP 7.3 - Raster Shadow Passes",
+    "url": "https://catlikecoding.com/unity/custom-srp/7-3/",
+    "canonicalUrl": "https://catlikecoding.com/unity/custom-srp/7-3/",
+    "publisher": "Catlike Coding",
+    "authors": [
+      "Jasper Flick"
+    ],
+    "publishedAt": "2026-10-08",
+    "registeredAt": "2026-10-09",
+    "lastVerifiedAt": "2026-10-09",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Raster shadow passes and shadow atlas attachment management in Unity 6000.5.8f1"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "en"
+    ],
+    "summary": "Custom SRPの方向光・その他ライトのシャドウ描画をRaster Render Passに変更し、データ設定をUnsafe Passに分離する。",
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20261009-001.md",
+    "tags": [
+      "RenderGraph"
+    ],
+    "category": "Tech",
+    "titleStatus": "resolved",
+    "titleProvenance": "article-heading",
+    "visibility": "private",
+    "derivedSummary": {
+      "text": "Custom SRPの方向光・その他ライトのシャドウ描画をRaster Render Passに変更し、データ設定をUnsafe Passに分離する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://catlikecoding.com/unity/custom-srp/7-3/"
+      ]
+    }
+  },
+  {
+    "id": "RES-20261009-002",
+    "title": "Unity URPで実装するWeighted OIT - 透明オブジェクト描画の順序依存問題を解決する",
+    "url": "https://techblog.kayac.com/2025/12/08/100000",
+    "canonicalUrl": "https://techblog.kayac.com/2025/12/08/100000",
+    "publisher": "KAYAC Engineers' Blog",
+    "authors": [
+      "高石"
+    ],
+    "publishedAt": "2025-12-08",
+    "registeredAt": "2026-10-09",
+    "lastVerifiedAt": "2026-10-09",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Weighted Blended Order Independent Transparency using MRT and URP14"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。",
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Aging",
+    "sourceNote": "sources/websites/notes/RES-20261009-002.md",
+    "tags": [
+      "OIT"
+    ],
+    "category": "Tech",
+    "titleStatus": "resolved",
+    "titleProvenance": "article-heading",
+    "visibility": "private",
+    "derivedSummary": {
+      "text": "AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.kayac.com/2025/12/08/100000"
+      ]
+    }
+  },
+  {
+    "id": "RES-20261009-003",
+    "title": "27'000 dragons and 10'000 lights: GPU-Driven Clustered Forward Renderer",
+    "url": "https://logdahl.net/p/gpu-driven",
+    "canonicalUrl": "https://logdahl.net/p/gpu-driven",
+    "publisher": "logdahl.net",
+    "authors": [
+      "Olle Lögdahl"
+    ],
+    "publishedAt": "2025-04-15",
+    "registeredAt": "2026-10-09",
+    "lastVerifiedAt": "2026-10-09",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "GPU-driven clustered forward shading with compute culling and subgroup compaction"
+    ],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。",
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Aging",
+    "sourceNote": "sources/websites/notes/RES-20261009-003.md",
+    "tags": [
+      "GPUDriven"
+    ],
+    "category": "Tech",
+    "titleStatus": "resolved",
+    "titleProvenance": "article-heading",
+    "visibility": "private",
+    "derivedSummary": {
+      "text": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://logdahl.net/p/gpu-driven"
+      ]
+    }
+  }
+]
