@@ -255,7 +255,6 @@
     "freshness": "Aging",
     "sourceNote": "sources/websites/notes/RES-20261009-002.md",
     "tags": [
-      "Rendering",
       "Transparency"
     ],
     "category": "Tech",
@@ -302,11 +301,7 @@
     "confidence": "Medium",
     "freshness": "Aging",
     "sourceNote": "sources/websites/notes/RES-20261009-003.md",
-    "tags": [
-      "Rendering",
-      "Culling",
-      "Performance"
-    ],
+    "tags": [],
     "category": "Tech",
     "titleStatus": "resolved",
     "titleProvenance": "article-heading",
