@@ -38,8 +38,6 @@
 | RES-20260716-004 | The Order: 1886 – Pushing the Boundaries of Real-Time Graphics | Ready At Dawn / Advances in Real-Time Rendering | 有用資料 | Reviewed | [Open](https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf) |
 | RES-20260716-005 | Temporal AA and the Quest for the Holy Trail | The Code Corsair | 有用資料 | Reviewed | [Open](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/) |
 | RES-20260716-006 | AMD FidelityFX Contrast Adaptive Sharpening (CAS) | AMD GPUOpen | 有用資料 | Reviewed | [Open](https://gpuopen.com/fidelityfx-cas/) |
-| RES-20260716-007 | FidelityFX-CAS GitHub Repository | AMD GPUOpen-Effects | 有用資料 | Reviewed | [Open](https://github.com/GPUOpen-Effects/FidelityFX-CAS) |
-| RES-20260716-008 | FidelityFX Super Resolution 2 (FSR2) GitHub Repository | AMD GPUOpen-Effects | 有用資料 | Reviewed | [Open](https://github.com/GPUOpen-Effects/FidelityFX-FSR2) |
 | RES-20260717-001 | FFT（高速フーリエ変換）を完全に理解する話 | Qiita | 有用資料 | Reviewed | [Open](https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79) |
 | RES-20260717-002 | 【Unity】高速フーリエ変換でやるガウシアンブラーとConvolution Bloom（レンズフレア）［URP］ | Qiita | アイデア | ToTry | [Open](https://qiita.com/Red_Black_GPGPU/items/5cb479f8a30f2065d543) |
 | RES-20260717-003 | ［Unity］海洋シミュレーションFFT Oceanを実装したい | Qiita | アイデア | ToTry | [Open](https://qiita.com/Red_Black_GPGPU/items/2652f5bfd6d311d2034b) |
@@ -109,3 +107,6 @@
 | RES-20260924-002 | Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/gamedev_toollab/articles/2432eab062040a) |
 | RES-20260928-001 | 縮小バッファによる半透明パーティクル描画についてのメモ | ながむしメモ | 有用資料 | Reviewed | [Open](https://nagakagachi.hatenablog.com/entry/2021/12/12/193138) |
 | RES-20260928-002 | How to Implement Undo/Redo for a Half-Edge Data Structure? | Alex on software development | 有用資料 | Reviewed | [Open](https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/) |
+| RES-20261009-001 | Custom SRP 7.3 - Raster Shadow Passes | Catlike Coding | Tech | Reviewed | [Open](https://catlikecoding.com/unity/custom-srp/7-3/) |
+| RES-20261009-002 | Unity URPで実装するWeighted OIT - 透明オブジェクト描画の順序依存問題を解決する | KAYAC Engineers' Blog | Tech | Reviewed | [Open](https://techblog.kayac.com/2025/12/08/100000) |
+| RES-20261009-003 | 27'000 dragons and 10'000 lights: GPU-Driven Clustered Forward Renderer | logdahl.net | Tech | Reviewed | [Open](https://logdahl.net/p/gpu-driven) |
