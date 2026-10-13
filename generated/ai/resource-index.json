@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 205,
+  "count": 209,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -4978,6 +4978,98 @@
         "driveId": "1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs",
         "canonicalUrl": "https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view",
         "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-843F3ED759B5",
+      "kind": "website",
+      "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
+      "category": "Tech",
+      "topics": [
+        "トゥーン陰影とGBufferを用いた輪郭抽出"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "Lighting"
+      ],
+      "derivedSummary": {
+        "text": "NGS既存のDeferred/Forwardレンダリング構成にトゥーン表示を導入した制作事例。DiffuseとSpecularの段階化、GBufferの深度・法線・マテリアルによる輪郭抽出を解説する。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-B56A00AAFF7D",
+      "kind": "website",
+      "title": "『PSO2ニュージェネシス』における雪原の跡付け表現について",
+      "category": "Tech",
+      "topics": [
+        "軌跡テクスチャと深度からの雪面変形"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "Texture"
+      ],
+      "derivedSummary": {
+        "text": "NGSの雪原に残る足跡と設置物の跡を、下方向からの深度撮影、軌跡テクスチャ、テッセレーション、法線・AOで表現する実装事例。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-BB68795658CE",
+      "kind": "website",
+      "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
+      "category": "Tech",
+      "topics": [
+        "音声認識と類似度比較による音声検収"
+      ],
+      "tags": [
+        "Audio",
+        "AI",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/sound-20261013"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-C18CF9AB78FE",
+      "kind": "website",
+      "title": "グラフィックスとAI、その先を探る。",
+      "category": "Tech",
+      "topics": [
+        "Direct3D 12とVulkanのチュートリアル・実装サンプル"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "DirectX"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.shader.jp/#articles"
       }
     }
   ]

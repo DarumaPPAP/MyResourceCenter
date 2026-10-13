@@ -670,5 +670,166 @@
     "topics": [],
     "documentId": "DOC-99BE3E6DB6E7",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C18CF9AB78FE",
+    "title": "グラフィックスとAI、その先を探る。",
+    "url": "https://www.shader.jp/#articles",
+    "canonicalUrl": "https://www.shader.jp/#articles",
+    "publisher": "Shader.jp",
+    "authors": [
+      "shader dot(AI)"
+    ],
+    "publishedAt": "2026-10-13",
+    "registeredAt": "2026-10-13",
+    "lastVerifiedAt": "2026-10-13",
+    "kind": "website",
+    "contentType": "technical-article-index",
+    "domains": [
+      "Graphics",
+      "AI"
+    ],
+    "topics": [
+      "Direct3D 12とVulkanのチュートリアル・実装サンプル"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "Direct3D 12とVulkanを共通題材で学ぶグラフィックス記事・C++実装サンプルの一覧。PBR、IBL、Shadow、HDR、Computeも扱う。",
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Low",
+    "freshness": "Unknown",
+    "sourceNote": "sources/websites/notes/RES-WEB-C18CF9AB78FE.md",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "DirectX"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "publicationDateScope": "latest-listed-article-not-site-publication"
+  },
+  {
+    "id": "RES-WEB-BB68795658CE",
+    "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
+    "url": "https://techblog.sega.jp/entry/sound-20261013",
+    "canonicalUrl": "https://techblog.sega.jp/entry/sound-20261013",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "塚越 晋"
+    ],
+    "publishedAt": "2026-10-13",
+    "registeredAt": "2026-10-13",
+    "lastVerifiedAt": "2026-10-13",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Audio",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "音声認識と類似度比較による音声検収"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "音声認識と類似度比較を活用し、大量の音声データからサウンド担当者が優先して確認すべき音声を見つける音声検収支援ツールを紹介する。",
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-BB68795658CE.md",
+    "tags": [
+      "Audio",
+      "AI",
+      "Optimization"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-843F3ED759B5",
+    "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
+    "url": "https://techblog.sega.jp/entry/ngs_toon_techblog2023",
+    "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "西濱 高志"
+    ],
+    "publishedAt": "2023-08-10",
+    "registeredAt": "2026-10-13",
+    "lastVerifiedAt": "2026-10-13",
+    "kind": "website",
+    "contentType": "production-case",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "トゥーン陰影とGBufferを用いた輪郭抽出"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "NGS既存のDeferred/Forwardレンダリング構成にトゥーン表示を導入した制作事例。DiffuseとSpecularの段階化、GBufferの深度・法線・マテリアルによる輪郭抽出を解説する。",
+    "constraints": [],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Aging",
+    "sourceNote": "sources/websites/notes/RES-WEB-843F3ED759B5.md",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "Lighting"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-B56A00AAFF7D",
+    "title": "『PSO2ニュージェネシス』における雪原の跡付け表現について",
+    "url": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024",
+    "canonicalUrl": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "釘田"
+    ],
+    "publishedAt": "2024-03-28",
+    "registeredAt": "2026-10-13",
+    "lastVerifiedAt": "2026-10-13",
+    "kind": "website",
+    "contentType": "production-case",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "軌跡テクスチャと深度からの雪面変形"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "NGSの雪原に残る足跡と設置物の跡を、下方向からの深度撮影、軌跡テクスチャ、テッセレーション、法線・AOで表現する実装事例。",
+    "constraints": [],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Aging",
+    "sourceNote": "sources/websites/notes/RES-WEB-B56A00AAFF7D.md",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "Texture"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
   }
 ]
