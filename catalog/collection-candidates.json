@@ -421,6 +421,92 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-COL-2D616A3F54257312",
+    "suggestedTitle": "DirectX",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260715-002",
+      "RES-20260715-003",
+      "RES-20260715-006",
+      "RES-WEB-C18CF9AB78FE"
+    ],
+    "sharedTopics": [
+      "DirectX"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-WEB-C18CF9AB78FE",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260715-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-006",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-WEB-C18CF9AB78FE",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Direct3D 12とVulkanのチュートリアル・実装サンプル",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-COL-3CDCA23044C32908",
     "suggestedTitle": "LOD",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
@@ -507,7 +593,7 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-66D1FCEF42990FE1",
+    "id": "CAN-COL-6FDD1AC97FB6DAA9",
     "suggestedTitle": "Rendering",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -531,7 +617,8 @@
       "RES-20260904-010",
       "RES-20260904-028",
       "RES-20260907-001",
-      "RES-20260928-001"
+      "RES-20260928-001",
+      "RES-WEB-C18CF9AB78FE"
     ],
     "sharedTopics": [
       "Rendering"
@@ -559,6 +646,10 @@
       },
       {
         "id": "RES-20260901-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-C18CF9AB78FE",
         "role": "implementation"
       },
       {
@@ -685,6 +776,17 @@
           {
             "field": "title",
             "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-C18CF9AB78FE",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Direct3D 12とVulkanのチュートリアル・実装サンプル",
             "matched": "実装"
           }
         ]
