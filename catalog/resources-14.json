@@ -710,7 +710,11 @@
     ],
     "category": "Tech",
     "visibility": "public-metadata",
-    "publicationDateScope": "latest-listed-article-not-site-publication"
+    "publicationDateScope": "latest-listed-article-not-site-publication",
+    "keyFacts": [
+      "Direct3D 12とVulkanを同じ題材で比較できるサンプル・記事一覧を掲載。",
+      "一覧にはTile-based Deferred Rendering、Clustered Shadingなどのトピックが掲載されている。"
+    ]
   },
   {
     "id": "RES-WEB-BB68795658CE",
@@ -750,7 +754,11 @@
       "Optimization"
     ],
     "category": "Tech",
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "keyFacts": [
+      "音声認識と類似度比較を用いて、大量の音声から検収が必要なものを優先して発見することを狙ったツール。",
+      "音声認識の得意不得意を理解したうえで、人手の確認を補助する方式。"
+    ]
   },
   {
     "id": "RES-WEB-843F3ED759B5",
@@ -790,7 +798,19 @@
       "Lighting"
     ],
     "category": "Tech",
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "keyFacts": [
+      "不透明部分をDeferred、半透明とカットインをForwardで描画している。",
+      "Diffuse/Specularの陰影を段階化し、GBufferの深度・法線・マテリアルから輪郭を抽出する。",
+      "背面法には形状依存性や描画負荷の課題があり採用しなかった。"
+    ],
+    "derivedSummary": {
+      "text": "NGS既存のDeferred/Forwardレンダリング構成にトゥーン表示を導入した制作事例。DiffuseとSpecularの段階化、GBufferの深度・法線・マテリアルによる輪郭抽出を解説する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      ]
+    }
   },
   {
     "id": "RES-WEB-B56A00AAFF7D",
@@ -830,6 +850,18 @@
       "Texture"
     ],
     "category": "Tech",
-    "visibility": "public-metadata"
+    "visibility": "public-metadata",
+    "keyFacts": [
+      "雪面下方から深度を取得し、軌跡テクスチャで雪のへこみ量を管理する。",
+      "キャラクター周辺の80m四方を記録し、フィルタや距離減衰で軌跡を調整する。",
+      "設置物には表裏両方の深度を利用し、設置時にキャッシュを更新する。"
+    ],
+    "derivedSummary": {
+      "text": "NGSの雪原に残る足跡と設置物の跡を、下方向からの深度撮影、軌跡テクスチャ、テッセレーション、法線・AOで表現する実装事例。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+      ]
+    }
   }
 ]

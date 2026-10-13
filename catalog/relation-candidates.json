@@ -1989,6 +1989,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-8C15EABC91D17925",
+    "from": "RES-20260716-002",
+    "to": "RES-WEB-B56A00AAFF7D",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendering",
+          "texture"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-8EA20AFCBF74AE76",
     "from": "RES-20260724-018",
     "to": "RES-20260730-008",
@@ -2136,6 +2153,23 @@
         "topics": [
           "animation",
           "mesh"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-9D1F0FA26CEE7E91",
+    "from": "RES-20260901-001",
+    "to": "RES-WEB-B56A00AAFF7D",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendering",
+          "texture"
         ]
       }
     ],
@@ -3801,6 +3835,23 @@
         "topics": [
           "load",
           "memory"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-FF7466AD1B500120",
+    "from": "RES-20260908-002",
+    "to": "RES-WEB-C18CF9AB78FE",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "directx",
+          "rendering"
         ]
       }
     ],
