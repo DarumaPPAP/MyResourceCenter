@@ -1,1 +1,395 @@
-[{"id":"RES-20260924-001","title":"Motion Reference（詳細確認待ち）","url":"https://motion-reference.takayustudio.jp/index.html","canonicalUrl":"https://motion-reference.takayustudio.jp/index.html","publisher":null,"authors":[],"publishedAt":null,"registeredAt":"2026-09-24","lastVerifiedAt":null,"kind":"website","contentType":null,"domains":[],"topics":[],"engines":[],"languages":[],"summary":null,"keyFacts":[],"constraints":[],"reviewState":"Inbox","useState":"Reference","confidence":"Unverified","freshness":"Unknown","sourceNote":null,"tags":["Animation","UI"],"category":"Tech"},{"id":"RES-20260924-002","title":"Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する","url":"https://zenn.dev/gamedev_toollab/articles/2432eab062040a","canonicalUrl":"https://zenn.dev/gamedev_toollab/articles/2432eab062040a","publisher":"Zenn","authors":[],"publishedAt":"2026-08-12","registeredAt":"2026-09-24","lastVerifiedAt":"2026-09-24","kind":"website","contentType":"technical-article","domains":["Audio","GameDevelopment"],"topics":["Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler"],"engines":["Unity"],"languages":["ja"],"summary":"Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。","keyFacts":["記事はUnity 6.5、CRI ADX、Wwise 2025.1.9、FMOD Studio 2.03系を比較対象として挙げ、調査基準日を2026-07-29としている。","音響ミドルウェアの導入判断を、音質や一律の同時発音数だけでなく、サウンド担当者による独立したオーサリング、イベント管理、複雑な状態遷移、Bankや配信単位の管理、実機プロファイリングなどの運用要件から整理している。","Unity標準AudioにもAudio Mixer、Snapshot、Audio Random Container、PlayScheduled、Audio Profiler、Load Type等があり、記事は標準機能で対応できる範囲と自社実装の保守負担を分けて説明する。"],"constraints":["製品比較と移行目安は記事筆者の整理・判断を含み、個別プロジェクトでの性能改善や採用適否を保証しない。","記事のUnity標準機能説明はUnity 6.5を前提とするため、対象Unity Version・Console Platform・ライセンス・プラグイン対応は導入前に別途確認する。"],"reviewState":"Reviewed","useState":"Reference","confidence":"Medium","freshness":"Current","sourceNote":"sources/websites/notes/RES-20260924-002.md","tags":["Unity","Audio","AssetManagement","Memory"],"category":"Tech"},{"id":"RES-20260928-001","title":"縮小バッファによる半透明パーティクル描画についてのメモ","url":"https://nagakagachi.hatenablog.com/entry/2021/12/12/193138","canonicalUrl":"https://nagakagachi.hatenablog.com/entry/2021/12/12/193138","publisher":"ながむしメモ","authors":["nagakagachi"],"publishedAt":"2021-12-12","registeredAt":"2026-09-28","lastVerifiedAt":"2026-09-28","kind":"website","contentType":"technical-article","domains":["Graphics","GameDevelopment"],"topics":["Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render"],"engines":[],"languages":["ja"],"summary":"半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。","keyFacts":["別バッファを透明度1でクリアし、RGBとAlphaを別々のBlend式で蓄積して最終合成することで、アルファブレンドと加算合成が混在しても直接描画と整合することを式で確認している。","Lost Planetの事例として、縮小したScene Color／Depthと縮小Alphaを利用してParticleを低解像度描画し、低解像度AlphaをMaskとしてFull Resolutionへ合成する流れを整理している。","Tales of ARISEの事例として、低解像度半透明描画後に高周波成分をMask化し、Stencilを使って該当部分だけFull Resolutionで再描画するMixed-Resolution構成を整理している。"],"constraints":["記事内に定量的な性能Benchmarkはなく、主眼はBlend式と既存事例の処理構成の整理にある。","既存ゲームの内部実装については記事筆者の推測を含む表現があるため、各タイトルの一次資料で直接確認された事実とは分離して扱う。"],"reviewState":"Reviewed","useState":"Reference","confidence":"Medium","freshness":"Stale","sourceNote":"sources/websites/notes/RES-20260928-001.md","tags":["Rendering","Particle","Transparency","Optimization"],"category":"Tech"},{"id":"RES-20260928-002","title":"How to Implement Undo/Redo for a Half-Edge Data Structure?","url":"https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/","canonicalUrl":"https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/","publisher":"Alex on software development","authors":["Alex Syniakov"],"publishedAt":"2024-11-27","registeredAt":"2026-09-28","lastVerifiedAt":"2026-09-28","kind":"website","contentType":"technical-article","domains":["Programming"],"topics":["Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"],"engines":[],"languages":["en"],"summary":"OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。","keyFacts":["Undo/Redoの保存方式として、変更フィールドだけを記録する最小差分、Mesh全体Copy、影響頂点周辺を保存するPatch方式のTrade-offを整理している。","Patchは操作前のVertex／Edge／Face数と、対象Vertex・Incident Edge・Incident Faceおよび関連Topologyを記録し、Undo時にContainer SizeとHandle／Topologyを復元する。","OpenMeshではset_next_halfedge_handleがprev側も暗黙更新するため、next復元後にprevを別Passで復元する必要があり、Undo履歴中のgarbage_collectionはIndex再配置を起こすため避ける必要がある。"],"constraints":["記事の例ではVertex／Edge／Faceの完全なStruct定義は省略されており、実装時は利用するOpenMesh Versionと保持Propertyに合わせた調整が必要。","Delete系操作ではStatus保存も必要だがSampleでは簡略化されている。garbage_collectionを実行するとIndexが変わるため、このPatch方式のUndo履歴と両立しない。","定量的なPerformance Benchmarkは提示されておらず、Memory／Implementation ComplexityのTrade-offを設計面から説明する記事である。"],"reviewState":"Reviewed","useState":"Reference","confidence":"High","freshness":"Current","sourceNote":"sources/websites/notes/RES-20260928-002.md","tags":["C++","Mesh","Memory"],"category":"Tech"}]
+[
+  {
+    "id": "RES-20260924-001",
+    "title": "Motion Reference（詳細確認待ち）",
+    "url": "https://motion-reference.takayustudio.jp/index.html",
+    "canonicalUrl": "https://motion-reference.takayustudio.jp/index.html",
+    "publisher": null,
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-09-24",
+    "lastVerifiedAt": null,
+    "kind": "website",
+    "contentType": null,
+    "domains": [],
+    "topics": [],
+    "engines": [],
+    "languages": [],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Animation",
+      "UI"
+    ],
+    "category": "Tech"
+  },
+  {
+    "id": "RES-20260924-002",
+    "title": "Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する",
+    "url": "https://zenn.dev/gamedev_toollab/articles/2432eab062040a",
+    "canonicalUrl": "https://zenn.dev/gamedev_toollab/articles/2432eab062040a",
+    "publisher": "Zenn",
+    "authors": [],
+    "publishedAt": "2026-08-12",
+    "registeredAt": "2026-09-24",
+    "lastVerifiedAt": "2026-09-24",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Audio",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Unity Audio / CRI ADX / Wwise / FMOD Studio / Middleware Selection / Authoring / Sound Bank / Audio Profiler"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング、イベント・パラメータ設計、発音制御、配信単位、実機調整・運用の要件から比較する。製品選定の検討材料であり、特定環境の性能改善を実証した記事ではない。",
+    "keyFacts": [
+      "記事はUnity 6.5、CRI ADX、Wwise 2025.1.9、FMOD Studio 2.03系を比較対象として挙げ、調査基準日を2026-07-29としている。",
+      "音響ミドルウェアの導入判断を、音質や一律の同時発音数だけでなく、サウンド担当者による独立したオーサリング、イベント管理、複雑な状態遷移、Bankや配信単位の管理、実機プロファイリングなどの運用要件から整理している。",
+      "Unity標準AudioにもAudio Mixer、Snapshot、Audio Random Container、PlayScheduled、Audio Profiler、Load Type等があり、記事は標準機能で対応できる範囲と自社実装の保守負担を分けて説明する。"
+    ],
+    "constraints": [
+      "製品比較と移行目安は記事筆者の整理・判断を含み、個別プロジェクトでの性能改善や採用適否を保証しない。",
+      "記事のUnity標準機能説明はUnity 6.5を前提とするため、対象Unity Version・Console Platform・ライセンス・プラグイン対応は導入前に別途確認する。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260924-002.md",
+    "tags": [
+      "Unity",
+      "Audio",
+      "AssetManagement",
+      "Memory"
+    ],
+    "category": "Tech"
+  },
+  {
+    "id": "RES-20260928-001",
+    "title": "縮小バッファによる半透明パーティクル描画についてのメモ",
+    "url": "https://nagakagachi.hatenablog.com/entry/2021/12/12/193138",
+    "canonicalUrl": "https://nagakagachi.hatenablog.com/entry/2021/12/12/193138",
+    "publisher": "ながむしメモ",
+    "authors": [
+      "nagakagachi"
+    ],
+    "publishedAt": "2021-12-12",
+    "registeredAt": "2026-09-28",
+    "lastVerifiedAt": "2026-09-28",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Low-Resolution Translucency / Particle Rendering / Alpha Blending / Additive Blending / Mixed-Resolution Rendering / Stencil Re-render"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "半透明パーティクルを低解像度の別バッファへ描画し、アルファブレンドと加算合成を混在させた場合の合成式を整理するとともに、Lost Planet・METAL GEAR SOLID 4・Tales of ARISEの縮小／混合解像度レンダリング事例を比較する技術メモ。",
+    "keyFacts": [
+      "別バッファを透明度1でクリアし、RGBとAlphaを別々のBlend式で蓄積して最終合成することで、アルファブレンドと加算合成が混在しても直接描画と整合することを式で確認している。",
+      "Lost Planetの事例として、縮小したScene Color／Depthと縮小Alphaを利用してParticleを低解像度描画し、低解像度AlphaをMaskとしてFull Resolutionへ合成する流れを整理している。",
+      "Tales of ARISEの事例として、低解像度半透明描画後に高周波成分をMask化し、Stencilを使って該当部分だけFull Resolutionで再描画するMixed-Resolution構成を整理している。"
+    ],
+    "constraints": [
+      "記事内に定量的な性能Benchmarkはなく、主眼はBlend式と既存事例の処理構成の整理にある。",
+      "既存ゲームの内部実装については記事筆者の推測を含む表現があるため、各タイトルの一次資料で直接確認された事実とは分離して扱う。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Stale",
+    "sourceNote": "sources/websites/notes/RES-20260928-001.md",
+    "tags": [
+      "Rendering",
+      "Particle",
+      "Transparency",
+      "Optimization"
+    ],
+    "category": "Tech"
+  },
+  {
+    "id": "RES-20260928-002",
+    "title": "How to Implement Undo/Redo for a Half-Edge Data Structure?",
+    "url": "https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/",
+    "canonicalUrl": "https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/",
+    "publisher": "Alex on software development",
+    "authors": [
+      "Alex Syniakov"
+    ],
+    "publishedAt": "2024-11-27",
+    "registeredAt": "2026-09-28",
+    "lastVerifiedAt": "2026-09-28",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Programming"
+    ],
+    "topics": [
+      "Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern"
+    ],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": "OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。",
+    "keyFacts": [
+      "Undo/Redoの保存方式として、変更フィールドだけを記録する最小差分、Mesh全体Copy、影響頂点周辺を保存するPatch方式のTrade-offを整理している。",
+      "Patchは操作前のVertex／Edge／Face数と、対象Vertex・Incident Edge・Incident Faceおよび関連Topologyを記録し、Undo時にContainer SizeとHandle／Topologyを復元する。",
+      "OpenMeshではset_next_halfedge_handleがprev側も暗黙更新するため、next復元後にprevを別Passで復元する必要があり、Undo履歴中のgarbage_collectionはIndex再配置を起こすため避ける必要がある。"
+    ],
+    "constraints": [
+      "記事の例ではVertex／Edge／Faceの完全なStruct定義は省略されており、実装時は利用するOpenMesh Versionと保持Propertyに合わせた調整が必要。",
+      "Delete系操作ではStatus保存も必要だがSampleでは簡略化されている。garbage_collectionを実行するとIndexが変わるため、このPatch方式のUndo履歴と両立しない。",
+      "定量的なPerformance Benchmarkは提示されておらず、Memory／Implementation ComplexityのTrade-offを設計面から説明する記事である。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20260928-002.md",
+    "tags": [
+      "C++",
+      "Mesh",
+      "Memory"
+    ],
+    "category": "Tech"
+  },
+  {
+    "id": "RES-WEB-ED2325489B10",
+    "title": "グラフィックスとAI、その先を探る。",
+    "url": "https://www.shader.jp/#articles",
+    "canonicalUrl": "https://www.shader.jp/",
+    "publisher": "Shader.jp",
+    "authors": [],
+    "publishedAt": null,
+    "contentType": "technical-article-index",
+    "domains": [
+      "Graphics",
+      "Programming",
+      "AI"
+    ],
+    "topics": [
+      "Direct3D 12 / Vulkan / Shader / C++ Graphics Samples / Rendering / AI"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "Direct3D 12とVulkanの比較可能なC++サンプル、Shader・PBR・IBL・Shadow・HDR・Compute、およびAI関連の技術記事と制作記録を掲載するサイト。",
+    "keyFacts": [
+      "Direct3D 12とVulkanを同じ題材で学ぶサンプル目次を公開している。",
+      "グラフィックス、GPU、シェーダー、AI・LLM、開発環境のテーマ別記事がある。"
+    ],
+    "constraints": [
+      "サイト内の個々の記事内容や性能主張はこのインデックス登録だけでは検証していない。"
+    ],
+    "tags": [
+      "DirectX",
+      "Vulkan",
+      "Rendering",
+      "Shader",
+      "AI"
+    ],
+    "reviewState": "Triaged",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": null,
+    "registeredAt": "2026-10-14",
+    "lastVerifiedAt": "2026-10-14",
+    "kind": "website",
+    "useState": "Reference",
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "Direct3D 12とVulkanの比較可能なC++サンプル、Shader・PBR・IBL・Shadow・HDR・Compute、およびAI関連の技術記事と制作記録を掲載するサイト。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://www.shader.jp/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-BB68795658CE",
+    "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
+    "url": "https://techblog.sega.jp/entry/sound-20261013",
+    "canonicalUrl": "https://techblog.sega.jp/entry/sound-20261013",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "塚越 晋"
+    ],
+    "publishedAt": "2026-10-13",
+    "contentType": "production-tool-case",
+    "domains": [
+      "Audio",
+      "GameDevelopment",
+      "Tools",
+      "AI"
+    ],
+    "topics": [
+      "Speech Recognition / Voice Asset Quality Assurance / Script Matching / Kana and Pinyin Normalization / Levenshtein Distance / Human Review"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "数千～数万件の収録音声を対象に、Excel台本と音声ファイルを突合し、音声認識と文字列類似度から人が優先して確認すべき音声を抽出する検収支援ツールの開発事例。",
+    "keyFacts": [
+      "Excelの台本と音声フォルダを入力し、文字起こしと台本の類似度を比較して確認候補を画面・CSVで示す。",
+      "日本語は読み仮名、中国語はPinyinへ変換して表記ゆれによる誤検出を減らしている。",
+      "レーベンシュタイン距離に基づく類似度を使用するが、長いセリフ中の重要な単語の欠落を見逃し得る。"
+    ],
+    "constraints": [
+      "音声認識結果と類似度は自動的な正誤確定に利用せず、最終判断は人間が音声を確認する。",
+      "定量的な工数削減率・認識率の優位性は本文の説明だけでは確認できない。"
+    ],
+    "tags": [
+      "Audio",
+      "AI",
+      "Editor",
+      "AssetManagement"
+    ],
+    "reviewState": "Reviewed",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-BB68795658CE.md",
+    "registeredAt": "2026-10-14",
+    "lastVerifiedAt": "2026-10-14",
+    "kind": "website",
+    "useState": "Reference",
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "数千～数万件の収録音声を対象に、Excel台本と音声ファイルを突合し、音声認識と文字列類似度から人が優先して確認すべき音声を抽出する検収支援ツールの開発事例。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.sega.jp/entry/sound-20261013"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-843F3ED759B5",
+    "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
+    "url": "https://techblog.sega.jp/entry/ngs_toon_techblog2023",
+    "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "西濱 高志"
+    ],
+    "publishedAt": "2023-08-10",
+    "contentType": "production-rendering-case",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "PSO2 NGS / Deferred and Forward Rendering / Toon Diffuse / Toon Specular / GBuffer / Outline Extraction / Transparent Alpha Mask / Face Normal Adjustment"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。",
+    "keyFacts": [
+      "NGSは不透明にDeferred、半透明とカットインにForwardを使用する。",
+      "拡散反射・鏡面反射をそれぞれ3段階に分け、GBufferのShaderIDなどを利用して材質別に調整する。",
+      "半透明部の不自然な輪郭を避けるため、半透明部分のAlpha Maskを新設した。"
+    ],
+    "constraints": [
+      "既存データとGBuffer容量の制約から一律パラメータを使うなど、当該エンジン固有の設計。",
+      "Unity URPや他のレンダリングパイプラインでの性能向上を検証した記事ではない。"
+    ],
+    "tags": [
+      "Rendering",
+      "Shader",
+      "Lighting",
+      "Transparency"
+    ],
+    "reviewState": "Reviewed",
+    "confidence": "High",
+    "freshness": "Unknown",
+    "sourceNote": "sources/websites/notes/RES-WEB-843F3ED759B5.md",
+    "registeredAt": "2026-10-14",
+    "lastVerifiedAt": "2026-10-14",
+    "kind": "website",
+    "useState": "Reference",
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-B56A00AAFF7D",
+    "title": "『PSO2ニュージェネシス』における雪原の跡付け表現について",
+    "url": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024",
+    "canonicalUrl": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "釘田"
+    ],
+    "publishedAt": "2024-03-28",
+    "contentType": "production-rendering-case",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Snow Deformation / Bottom-up Depth Capture / Trace Texture / Tessellation / Surface Normal and AO Fallback / Front-Back Object Depth / Cached Decals"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラクター・オブジェクトの深度と軌跡テクスチャ、フィルタ、テッセレーションで実現した事例。",
+    "keyFacts": [
+      "地面下から上向きに深度撮影し、地形高と雪厚から雪のへこみ割合を求め軌跡テクスチャに記録する。",
+      "フィールドの軌跡はプレイヤー中心の80m四方に記録し、距離に応じて徐々に消す。",
+      "ハウジングではオブジェクトの表面・背面深度をキャッシュし、埋設・回転配置でも不自然な跡を避ける。"
+    ],
+    "constraints": [
+      "雪面の頂点変形はテッセレーション対応を前提とし、非対応時は法線とAOによる疑似表現に切り替える。",
+      "記事にSwitch/Unity URPでの定量的性能値は示されていない。"
+    ],
+    "tags": [
+      "Rendering",
+      "Shader",
+      "Texture",
+      "Optimization"
+    ],
+    "reviewState": "Reviewed",
+    "confidence": "High",
+    "freshness": "Unknown",
+    "sourceNote": "sources/websites/notes/RES-WEB-B56A00AAFF7D.md",
+    "registeredAt": "2026-10-14",
+    "lastVerifiedAt": "2026-10-14",
+    "kind": "website",
+    "useState": "Reference",
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラクター・オブジェクトの深度と軌跡テクスチャ、フィルタ、テッセレーションで実現した事例。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+      ]
+    }
+  }
+]
