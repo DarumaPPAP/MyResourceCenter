@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **107**
+登録件数: **105**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -38,8 +38,6 @@
 | RES-20260716-004 | The Order: 1886 – Pushing the Boundaries of Real-Time Graphics | Ready At Dawn / Advances in Real-Time Rendering | 有用資料 | Reviewed | [Open](https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf) |
 | RES-20260716-005 | Temporal AA and the Quest for the Holy Trail | The Code Corsair | 有用資料 | Reviewed | [Open](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/) |
 | RES-20260716-006 | AMD FidelityFX Contrast Adaptive Sharpening (CAS) | AMD GPUOpen | 有用資料 | Reviewed | [Open](https://gpuopen.com/fidelityfx-cas/) |
-| RES-20260716-007 | FidelityFX-CAS GitHub Repository | AMD GPUOpen-Effects | 有用資料 | Reviewed | [Open](https://github.com/GPUOpen-Effects/FidelityFX-CAS) |
-| RES-20260716-008 | FidelityFX Super Resolution 2 (FSR2) GitHub Repository | AMD GPUOpen-Effects | 有用資料 | Reviewed | [Open](https://github.com/GPUOpen-Effects/FidelityFX-FSR2) |
 | RES-20260717-001 | FFT（高速フーリエ変換）を完全に理解する話 | Qiita | 有用資料 | Reviewed | [Open](https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79) |
 | RES-20260717-002 | 【Unity】高速フーリエ変換でやるガウシアンブラーとConvolution Bloom（レンズフレア）［URP］ | Qiita | アイデア | ToTry | [Open](https://qiita.com/Red_Black_GPGPU/items/5cb479f8a30f2065d543) |
 | RES-20260717-003 | ［Unity］海洋シミュレーションFFT Oceanを実装したい | Qiita | アイデア | ToTry | [Open](https://qiita.com/Red_Black_GPGPU/items/2652f5bfd6d311d2034b) |
