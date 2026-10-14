@@ -196,5 +196,224 @@
       ]
     },
     "category": "Tech"
+  },
+  {
+    "registeredAt": "2026-10-14",
+    "lastVerifiedAt": "2026-10-14",
+    "kind": "website",
+    "useState": "Reference",
+    "category": "Tech",
+    "languages": [
+      "ja"
+    ],
+    "engines": [],
+    "sourceNote": null,
+    "visibility": "private",
+    "id": "RES-WEB-ED2325489B10",
+    "title": "Shader.jp — グラフィックスとAI、その先を探る。",
+    "url": "https://www.shader.jp/#articles",
+    "canonicalUrl": "https://www.shader.jp/",
+    "publisher": "Shader.jp",
+    "authors": [
+      "shader dot(AI)"
+    ],
+    "publishedAt": "2026-10-14",
+    "contentType": "technical-website-index",
+    "domains": [
+      "Graphics",
+      "Research"
+    ],
+    "topics": [
+      "Direct3D 12 tutorials",
+      "Vulkan tutorials",
+      "Graphics and AI articles"
+    ],
+    "tags": [
+      "Shader",
+      "DirectX"
+    ],
+    "summary": "Direct3D 12とVulkanの描画サンプル、Shader・GPU Driven Rendering・AIに関する記事を集めた技術サイト。記事一覧は更新される。",
+    "keyFacts": [
+      "サイトにはDirect3D 12とVulkanを同じ題材で比較するサンプル記事群がある。",
+      "2026-10-14時点でMesh ShaderとGPU Driven Renderingに関する記事が記事一覧に掲載されている。"
+    ],
+    "constraints": [
+      "記事一覧ページには独立した公開日が記載されていない。publishedAt=2026-10-14は確認できた最新掲載記事の日付を暫定的に採用したものであり、サイト自体の公開日ではない。別途日付フィールドの改善を要検討。"
+    ],
+    "reviewState": "Triaged",
+    "confidence": "Medium",
+    "freshness": "Current"
+  },
+  {
+    "registeredAt": "2026-10-14",
+    "lastVerifiedAt": "2026-10-14",
+    "kind": "website",
+    "useState": "Reference",
+    "category": "Tech",
+    "languages": [
+      "ja"
+    ],
+    "engines": [],
+    "sourceNote": "sources/websites/notes/RES-WEB-BB68795658CE.md",
+    "visibility": "private",
+    "id": "RES-WEB-BB68795658CE",
+    "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
+    "url": "https://techblog.sega.jp/entry/sound-20261013",
+    "canonicalUrl": "https://techblog.sega.jp/entry/sound-20261013",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "塚越"
+    ],
+    "publishedAt": "2026-10-13",
+    "contentType": "technical-article",
+    "domains": [
+      "Audio",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Speech recognition",
+      "Dialogue voice asset verification",
+      "Levenshtein similarity",
+      "Manual QA assistance"
+    ],
+    "tags": [
+      "Audio",
+      "MachineLearning"
+    ],
+    "summary": "セガの収録音声検収ツール。Excelの台本と収録音声を音声認識・表記正規化・文字列類似度で比較し、人が優先的に聴くべきファイルを抽出する。",
+    "keyFacts": [
+      "Excelの台本・ファイルリストを読み込み、音声認識結果との類似度を算出して確認候補を表示・CSV出力する。",
+      "日本語は読み仮名、中国語はPinyinへ変換して比較し、表記ゆれをある程度吸収する。",
+      "レーベンシュタイン距離を基にした類似度を使うが、最終的な正誤判定は人が聴いて行う。"
+    ],
+    "constraints": [
+      "短い掛け声・叫び・固有名詞は音声認識が失敗しうる。",
+      "長いセリフでは部分的な欠落・置換が高類似度に埋もれる可能性がある。"
+    ],
+    "reviewState": "Reviewed",
+    "confidence": "High",
+    "freshness": "Current",
+    "derivedSummary": {
+      "text": "セガの収録音声検収ツール。Excelの台本と収録音声を音声認識・表記正規化・文字列類似度で比較し、人が優先的に聴くべきファイルを抽出する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.sega.jp/entry/sound-20261013"
+      ]
+    }
+  },
+  {
+    "registeredAt": "2026-10-14",
+    "lastVerifiedAt": "2026-10-14",
+    "kind": "website",
+    "useState": "Reference",
+    "category": "Tech",
+    "languages": [
+      "ja"
+    ],
+    "engines": [],
+    "sourceNote": "sources/websites/notes/RES-WEB-843F3ED759B5.md",
+    "visibility": "private",
+    "id": "RES-WEB-843F3ED759B5",
+    "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
+    "url": "https://techblog.sega.jp/entry/ngs_toon_techblog2023",
+    "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "西濱 高志"
+    ],
+    "publishedAt": "2023-08-10",
+    "contentType": "production-technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Toon shading",
+      "GBuffer",
+      "Outline rendering",
+      "Diffuse and specular multi-tone lighting"
+    ],
+    "tags": [
+      "Rendering",
+      "Shader"
+    ],
+    "summary": "『PSO2 ニュージェネシス』の既存モデルとGBufferを利用したトゥーン表示対応。拡散反射・鏡面反射の段階化、アウトライン、顔データ調整、半透明対応を解説。",
+    "keyFacts": [
+      "不透明はDeferred、半透明・カットインはForwardの構成を前提に既存モデルをトゥーン対応した。",
+      "モデル別ランプテクスチャを追加せず、GBufferの既存情報と共通パラメータを利用して陰影を3段階化した。",
+      "拡散反射と鏡面反射それぞれに多段階のパラメータを持ち、髪や肌などで調整する。"
+    ],
+    "constraints": [
+      "記事画像は開発時の画面であり製品版と異なる場合がある。",
+      "記載された設計はNGS固有のGBufferと既存レンダラ構成に依存し、Unity URPへ直接移植できるとは限らない。"
+    ],
+    "reviewState": "Reviewed",
+    "confidence": "High",
+    "freshness": "Aging",
+    "derivedSummary": {
+      "text": "『PSO2 ニュージェネシス』の既存モデルとGBufferを利用したトゥーン表示対応。拡散反射・鏡面反射の段階化、アウトライン、顔データ調整、半透明対応を解説。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      ]
+    }
+  },
+  {
+    "registeredAt": "2026-10-14",
+    "lastVerifiedAt": "2026-10-14",
+    "kind": "website",
+    "useState": "Reference",
+    "category": "Tech",
+    "languages": [
+      "ja"
+    ],
+    "engines": [],
+    "sourceNote": "sources/websites/notes/RES-WEB-B56A00AAFF7D.md",
+    "visibility": "private",
+    "id": "RES-WEB-B56A00AAFF7D",
+    "title": "『PSO2ニュージェネシス』における雪原の跡付け表現について",
+    "url": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024",
+    "canonicalUrl": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024",
+    "publisher": "SEGA TECH Blog",
+    "authors": [
+      "釘田"
+    ],
+    "publishedAt": "2024-03-28",
+    "contentType": "production-technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Snow deformation",
+      "Depth capture",
+      "Trail texture",
+      "Tessellation"
+    ],
+    "tags": [
+      "Rendering",
+      "Texture"
+    ],
+    "summary": "『PSO2 ニュージェネシス』の雪原の足跡・オブジェクト痕を、地面下からの深度撮影、軌跡テクスチャ、フィルタ処理、テッセレーションによる変形で表現する制作事例。",
+    "keyFacts": [
+      "地面の下から上方へ深度撮影し、地形・キャラクターの高さ関係により軌跡テクスチャを生成する。",
+      "足跡テクスチャを平滑化し、縁の隆起と遠方で消える表現を付与する。",
+      "雪面形状はテッセレーションで変形し、対応しない場合は法線とAOで疑似表現する。",
+      "設置オブジェクトの深度は設置時だけキャッシュして処理負荷を抑える。"
+    ],
+    "constraints": [
+      "記事のスクリーンショットは開発時の画面であり、リリース版とは異なる場合がある。",
+      "テッセレーション非対応環境では形状変化ではなく見た目の疑似表現になる。"
+    ],
+    "reviewState": "Reviewed",
+    "confidence": "High",
+    "freshness": "Aging",
+    "derivedSummary": {
+      "text": "『PSO2 ニュージェネシス』の雪原の足跡・オブジェクト痕を、地面下からの深度撮影、軌跡テクスチャ、フィルタ処理、テッセレーションによる変形で表現する制作事例。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+      ]
+    }
   }
 ]

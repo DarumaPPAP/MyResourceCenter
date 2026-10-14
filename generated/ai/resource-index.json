@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 205,
+  "count": 209,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -4978,6 +4978,111 @@
         "driveId": "1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs",
         "canonicalUrl": "https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view",
         "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-843F3ED759B5",
+      "kind": "website",
+      "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
+      "category": "Tech",
+      "topics": [
+        "Toon shading",
+        "GBuffer",
+        "Outline rendering",
+        "Diffuse and specular multi-tone lighting"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader"
+      ],
+      "derivedSummary": {
+        "text": "『PSO2 ニュージェネシス』の既存モデルとGBufferを利用したトゥーン表示対応。拡散反射・鏡面反射の段階化、アウトライン、顔データ調整、半透明対応を解説。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-B56A00AAFF7D",
+      "kind": "website",
+      "title": "『PSO2ニュージェネシス』における雪原の跡付け表現について",
+      "category": "Tech",
+      "topics": [
+        "Snow deformation",
+        "Depth capture",
+        "Trail texture",
+        "Tessellation"
+      ],
+      "tags": [
+        "Rendering",
+        "Texture"
+      ],
+      "derivedSummary": {
+        "text": "『PSO2 ニュージェネシス』の雪原の足跡・オブジェクト痕を、地面下からの深度撮影、軌跡テクスチャ、フィルタ処理、テッセレーションによる変形で表現する制作事例。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-BB68795658CE",
+      "kind": "website",
+      "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
+      "category": "Tech",
+      "topics": [
+        "Speech recognition",
+        "Dialogue voice asset verification",
+        "Levenshtein similarity",
+        "Manual QA assistance"
+      ],
+      "tags": [
+        "Audio",
+        "MachineLearning"
+      ],
+      "derivedSummary": {
+        "text": "セガの収録音声検収ツール。Excelの台本と収録音声を音声認識・表記正規化・文字列類似度で比較し、人が優先的に聴くべきファイルを抽出する。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://techblog.sega.jp/entry/sound-20261013"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/sound-20261013"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-ED2325489B10",
+      "kind": "website",
+      "title": "Shader.jp — グラフィックスとAI、その先を探る。",
+      "category": "Tech",
+      "topics": [
+        "Direct3D 12 tutorials",
+        "Vulkan tutorials",
+        "Graphics and AI articles"
+      ],
+      "tags": [
+        "Shader",
+        "DirectX"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.shader.jp/"
       }
     }
   ]
