@@ -88,7 +88,7 @@ jobs:
           python tools/build_public_projection.py --output /tmp/public-catalog
           python tools/validate_public_boundary.py --path /tmp/public-catalog
       - name: Upload PR4 public catalog artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: public-catalog-pr4
           path: /tmp/public-catalog
