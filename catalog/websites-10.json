@@ -178,8 +178,10 @@
     "url": "https://www.shader.jp/#articles",
     "canonicalUrl": "https://www.shader.jp/",
     "publisher": "Shader.jp",
-    "authors": [],
-    "publishedAt": null,
+    "authors": [
+      "masafumi"
+    ],
+    "publishedAt": "2026-10-03",
     "contentType": "technical-article-index",
     "domains": [
       "Graphics",
@@ -223,7 +225,8 @@
       "basis": [
         "https://www.shader.jp/"
       ]
-    }
+    },
+    "publicationProvenance": "2026-10-03 は Shader.jp のサイトリニューアル告知の公開日。サイトの初公開日ではない。代表著者は告知の著者 masafumi として記載。"
   },
   {
     "id": "RES-WEB-BB68795658CE",
