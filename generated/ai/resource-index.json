@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 205,
+  "count": 209,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -4978,6 +4978,115 @@
         "driveId": "1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs",
         "canonicalUrl": "https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view",
         "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-843F3ED759B5",
+      "kind": "website",
+      "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
+      "category": "Tech",
+      "topics": [
+        "PSO2 NGS / Deferred and Forward Rendering / Toon Diffuse / Toon Specular / GBuffer / Outline Extraction / Transparent Alpha Mask / Face Normal Adjustment"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "Lighting",
+        "Transparency"
+      ],
+      "derivedSummary": {
+        "text": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-B56A00AAFF7D",
+      "kind": "website",
+      "title": "『PSO2ニュージェネシス』における雪原の跡付け表現について",
+      "category": "Tech",
+      "topics": [
+        "Snow Deformation / Bottom-up Depth Capture / Trace Texture / Tessellation / Surface Normal and AO Fallback / Front-Back Object Depth / Cached Decals"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "Texture",
+        "Optimization"
+      ],
+      "derivedSummary": {
+        "text": "NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラクター・オブジェクトの深度と軌跡テクスチャ、フィルタ、テッセレーションで実現した事例。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-BB68795658CE",
+      "kind": "website",
+      "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
+      "category": "Tech",
+      "topics": [
+        "Speech Recognition / Voice Asset Quality Assurance / Script Matching / Kana and Pinyin Normalization / Levenshtein Distance / Human Review"
+      ],
+      "tags": [
+        "Audio",
+        "AI",
+        "Editor",
+        "AssetManagement"
+      ],
+      "derivedSummary": {
+        "text": "数千～数万件の収録音声を対象に、Excel台本と音声ファイルを突合し、音声認識と文字列類似度から人が優先して確認すべき音声を抽出する検収支援ツールの開発事例。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://techblog.sega.jp/entry/sound-20261013"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/sound-20261013"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-ED2325489B10",
+      "kind": "website",
+      "title": "グラフィックスとAI、その先を探る。",
+      "category": "Tech",
+      "topics": [
+        "Direct3D 12 / Vulkan / Shader / C++ Graphics Samples / Rendering / AI"
+      ],
+      "tags": [
+        "DirectX",
+        "Vulkan",
+        "Rendering",
+        "Shader",
+        "AI"
+      ],
+      "derivedSummary": {
+        "text": "Direct3D 12とVulkanの比較可能なC++サンプル、Shader・PBR・IBL・Shadow・HDR・Compute、およびAI関連の技術記事と制作記録を掲載するサイト。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://www.shader.jp/"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.shader.jp/"
       }
     }
   ]
