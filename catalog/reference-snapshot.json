@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-F4C3C993257D919D",
-  "source_revision": "sha256:ec9a74597ce4858e9b1903f3870cd84f2d143069d9c2ef43e50d004c2fde5612",
+  "snapshot_revision": "ref-19DD4D101C7FC908",
+  "source_revision": "sha256:4b91f003322da70699c90dc329a281e0788a65cd8057d1653e5680f44d27328d",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 205,
-    "default_eligible_resources": 62,
-    "investigation_eligible_resources": 119,
+    "resources": 209,
+    "default_eligible_resources": 65,
+    "investigation_eligible_resources": 123,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -6460,6 +6460,142 @@
       "use_state": "Reference",
       "confidence": "Unverified",
       "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-843F3ED759B5",
+      "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
+      "source_uri": "https://techblog.sega.jp/entry/ngs_toon_techblog2023",
+      "drive_file_id": null,
+      "publisher": "SEGA TECH Blog",
+      "kind": "website",
+      "topics": [
+        "PSO2 NGS / Deferred and Forward Rendering / Toon Diffuse / Toon Specular / GBuffer / Outline Extraction / Transparent Alpha Mask / Face Normal Adjustment"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "Lighting",
+        "Transparency"
+      ],
+      "summary": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。",
+      "key_facts": [
+        "NGSは不透明にDeferred、半透明とカットインにForwardを使用する。",
+        "拡散反射・鏡面反射をそれぞれ3段階に分け、GBufferのShaderIDなどを利用して材質別に調整する。",
+        "半透明部の不自然な輪郭を避けるため、半透明部分のAlpha Maskを新設した。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Unknown",
+      "source_note": "sources/websites/notes/RES-WEB-843F3ED759B5.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-B56A00AAFF7D",
+      "title": "『PSO2ニュージェネシス』における雪原の跡付け表現について",
+      "source_uri": "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024",
+      "drive_file_id": null,
+      "publisher": "SEGA TECH Blog",
+      "kind": "website",
+      "topics": [
+        "Snow Deformation / Bottom-up Depth Capture / Trace Texture / Tessellation / Surface Normal and AO Fallback / Front-Back Object Depth / Cached Decals"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "Texture",
+        "Optimization"
+      ],
+      "summary": "NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラクター・オブジェクトの深度と軌跡テクスチャ、フィルタ、テッセレーションで実現した事例。",
+      "key_facts": [
+        "地面下から上向きに深度撮影し、地形高と雪厚から雪のへこみ割合を求め軌跡テクスチャに記録する。",
+        "フィールドの軌跡はプレイヤー中心の80m四方に記録し、距離に応じて徐々に消す。",
+        "ハウジングではオブジェクトの表面・背面深度をキャッシュし、埋設・回転配置でも不自然な跡を避ける。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Unknown",
+      "source_note": "sources/websites/notes/RES-WEB-B56A00AAFF7D.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-BB68795658CE",
+      "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
+      "source_uri": "https://techblog.sega.jp/entry/sound-20261013",
+      "drive_file_id": null,
+      "publisher": "SEGA TECH Blog",
+      "kind": "website",
+      "topics": [
+        "Speech Recognition / Voice Asset Quality Assurance / Script Matching / Kana and Pinyin Normalization / Levenshtein Distance / Human Review"
+      ],
+      "tags": [
+        "Audio",
+        "AI",
+        "Editor",
+        "AssetManagement"
+      ],
+      "summary": "数千～数万件の収録音声を対象に、Excel台本と音声ファイルを突合し、音声認識と文字列類似度から人が優先して確認すべき音声を抽出する検収支援ツールの開発事例。",
+      "key_facts": [
+        "Excelの台本と音声フォルダを入力し、文字起こしと台本の類似度を比較して確認候補を画面・CSVで示す。",
+        "日本語は読み仮名、中国語はPinyinへ変換して表記ゆれによる誤検出を減らしている。",
+        "レーベンシュタイン距離に基づく類似度を使用するが、長いセリフ中の重要な単語の欠落を見逃し得る。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-BB68795658CE.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-ED2325489B10",
+      "title": "グラフィックスとAI、その先を探る。",
+      "source_uri": "https://www.shader.jp/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Direct3D 12 / Vulkan / Shader / C++ Graphics Samples / Rendering / AI"
+      ],
+      "tags": [
+        "DirectX",
+        "Vulkan",
+        "Rendering",
+        "Shader",
+        "AI"
+      ],
+      "summary": "Direct3D 12とVulkanの比較可能なC++サンプル、Shader・PBR・IBL・Shadow・HDR・Compute、およびAI関連の技術記事と制作記録を掲載するサイト。",
+      "key_facts": [
+        "Direct3D 12とVulkanを同じ題材で学ぶサンプル目次を公開している。",
+        "グラフィックス、GPU、シェーダー、AI・LLM、開発環境のテーマ別記事がある。"
+      ],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
       "source_note": null,
       "collection_ids": [],
       "relation_refs": [],
