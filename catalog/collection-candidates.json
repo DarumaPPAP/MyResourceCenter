@@ -507,7 +507,125 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-66D1FCEF42990FE1",
+    "id": "CAN-COL-47E2CB540268D44F",
+    "suggestedTitle": "Texture",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-015",
+      "RES-20260901-001",
+      "RES-20260904-011",
+      "RES-20260904-017",
+      "RES-20260904-019",
+      "RES-WEB-B56A00AAFF7D"
+    ],
+    "sharedTopics": [
+      "Texture"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260901-001",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-015",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-011",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-019",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260901-001",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その１（レンダリング編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-015",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-019",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-5E0621B230CFAD68",
     "suggestedTitle": "Rendering",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -531,7 +649,8 @@
       "RES-20260904-010",
       "RES-20260904-028",
       "RES-20260907-001",
-      "RES-20260928-001"
+      "RES-20260928-001",
+      "RES-WEB-B56A00AAFF7D"
     ],
     "sharedTopics": [
       "Rendering"
@@ -619,6 +738,10 @@
       },
       {
         "id": "RES-20260928-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-B56A00AAFF7D",
         "role": "optimization"
       }
     ],
@@ -860,6 +983,17 @@
       },
       {
         "resourceId": "RES-20260928-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B56A00AAFF7D",
         "role": "optimization",
         "evidence": [
           {
@@ -1219,108 +1353,6 @@
       },
       {
         "resourceId": "RES-20260904-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-D306532E0F8EE0CC",
-    "suggestedTitle": "Texture",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-015",
-      "RES-20260901-001",
-      "RES-20260904-011",
-      "RES-20260904-017",
-      "RES-20260904-019"
-    ],
-    "sharedTopics": [
-      "Texture"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260901-001",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-015",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-011",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-017",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-019",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260901-001",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その１（レンダリング編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-015",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-017",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-019",
         "role": "optimization",
         "evidence": [
           {
