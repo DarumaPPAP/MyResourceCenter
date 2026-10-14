@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **104**
+登録件数: **105**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -38,8 +38,6 @@
 | RES-20260716-004 | The Order: 1886 – Pushing the Boundaries of Real-Time Graphics | Ready At Dawn / Advances in Real-Time Rendering | 有用資料 | Reviewed | [Open](https://advances.realtimerendering.com/s2015/mmalex_siggraph2015_hires_final.pdf) |
 | RES-20260716-005 | Temporal AA and the Quest for the Holy Trail | The Code Corsair | 有用資料 | Reviewed | [Open](https://www.elopezr.com/temporal-aa-and-the-quest-for-the-holy-trail/) |
 | RES-20260716-006 | AMD FidelityFX Contrast Adaptive Sharpening (CAS) | AMD GPUOpen | 有用資料 | Reviewed | [Open](https://gpuopen.com/fidelityfx-cas/) |
-| RES-20260716-007 | FidelityFX-CAS GitHub Repository | AMD GPUOpen-Effects | 有用資料 | Reviewed | [Open](https://github.com/GPUOpen-Effects/FidelityFX-CAS) |
-| RES-20260716-008 | FidelityFX Super Resolution 2 (FSR2) GitHub Repository | AMD GPUOpen-Effects | 有用資料 | Reviewed | [Open](https://github.com/GPUOpen-Effects/FidelityFX-FSR2) |
 | RES-20260717-001 | FFT（高速フーリエ変換）を完全に理解する話 | Qiita | 有用資料 | Reviewed | [Open](https://qiita.com/ageprocpp/items/0d63d4ed80de4a35fe79) |
 | RES-20260717-002 | 【Unity】高速フーリエ変換でやるガウシアンブラーとConvolution Bloom（レンズフレア）［URP］ | Qiita | アイデア | ToTry | [Open](https://qiita.com/Red_Black_GPGPU/items/5cb479f8a30f2065d543) |
 | RES-20260717-003 | ［Unity］海洋シミュレーションFFT Oceanを実装したい | Qiita | アイデア | ToTry | [Open](https://qiita.com/Red_Black_GPGPU/items/2652f5bfd6d311d2034b) |
@@ -109,3 +107,7 @@
 | RES-20260924-002 | Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/gamedev_toollab/articles/2432eab062040a) |
 | RES-20260928-001 | 縮小バッファによる半透明パーティクル描画についてのメモ | ながむしメモ | 有用資料 | Reviewed | [Open](https://nagakagachi.hatenablog.com/entry/2021/12/12/193138) |
 | RES-20260928-002 | How to Implement Undo/Redo for a Half-Edge Data Structure? | Alex on software development | 有用資料 | Reviewed | [Open](https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/) |
+| RES-WEB-ED2325489B10 | グラフィックスとAI、その先を探る。 | Shader.jp | 有用資料 | Triaged | [Open](https://www.shader.jp/#articles) |
+| RES-WEB-BB68795658CE | 大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発 | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/sound-20261013) |
+| RES-WEB-843F3ED759B5 | 『PSO2 ニュージェネシス』におけるトゥーン表示対応について | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/ngs_toon_techblog2023) |
+| RES-WEB-B56A00AAFF7D | 『PSO2ニュージェネシス』における雪原の跡付け表現について | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/ngs_snowfield_techblog2024) |

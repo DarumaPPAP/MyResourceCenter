@@ -2,9 +2,9 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-F4C3C993257D919D`
-- Source revision: `sha256:ec9a74597ce4858e9b1903f3870cd84f2d143069d9c2ef43e50d004c2fde5612`
-- Resources: 205 (62 default / 119 investigation)
+- Snapshot: `ref-19DD4D101C7FC908`
+- Source revision: `sha256:4b91f003322da70699c90dc329a281e0788a65cd8057d1653e5680f44d27328d`
+- Resources: 209 (65 default / 123 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -449,6 +449,27 @@ Unity標準AudioとCRI ADX・Wwise・FMOD Studioを、音響オーサリング�
 OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存する最小差分方式とMesh全体Snapshotの中間案として、影響頂点周辺のTopologyをPatch保存・復元する設計で解説する。Flip、Split、Add/Delete Face、Collapse等への適用とgarbage_collectionによる再Indexの制約も扱う。 — [https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/](https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/)
 - Topics: Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern
 - Tags: C++, Mesh, Memory
+- Confidence / freshness: High / Current
+
+### RES-WEB-843F3ED759B5: 『PSO2 ニュージェネシス』におけるトゥーン表示対応について
+
+既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。 — [https://techblog.sega.jp/entry/ngs_toon_techblog2023](https://techblog.sega.jp/entry/ngs_toon_techblog2023)
+- Topics: PSO2 NGS / Deferred and Forward Rendering / Toon Diffuse / Toon Specular / GBuffer / Outline Extraction / Transparent Alpha Mask / Face Normal Adjustment
+- Tags: Rendering, Shader, Lighting, Transparency
+- Confidence / freshness: High / Unknown
+
+### RES-WEB-B56A00AAFF7D: 『PSO2ニュージェネシス』における雪原の跡付け表現について
+
+NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラクター・オブジェクトの深度と軌跡テクスチャ、フィルタ、テッセレーションで実現した事例。 — [https://techblog.sega.jp/entry/ngs_snowfield_techblog2024](https://techblog.sega.jp/entry/ngs_snowfield_techblog2024)
+- Topics: Snow Deformation / Bottom-up Depth Capture / Trace Texture / Tessellation / Surface Normal and AO Fallback / Front-Back Object Depth / Cached Decals
+- Tags: Rendering, Shader, Texture, Optimization
+- Confidence / freshness: High / Unknown
+
+### RES-WEB-BB68795658CE: 大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発
+
+数千～数万件の収録音声を対象に、Excel台本と音声ファイルを突合し、音声認識と文字列類似度から人が優先して確認すべき音声を抽出する検収支援ツールの開発事例。 — [https://techblog.sega.jp/entry/sound-20261013](https://techblog.sega.jp/entry/sound-20261013)
+- Topics: Speech Recognition / Voice Asset Quality Assurance / Script Matching / Kana and Pinyin Normalization / Levenshtein Distance / Human Review
+- Tags: Audio, AI, Editor, AssetManagement
 - Confidence / freshness: High / Current
 
 ## Evidence-backed documents

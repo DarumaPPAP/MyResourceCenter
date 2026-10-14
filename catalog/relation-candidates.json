@@ -1169,6 +1169,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-5A5B7E3529201048",
+    "from": "RES-20260924-002",
+    "to": "RES-WEB-BB68795658CE",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "assetmanagement",
+          "audio"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-5BE4CD2B35B7C5ED",
     "from": "RES-20260904-004",
     "to": "RES-20260904-020",
@@ -1989,6 +2006,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-8C15EABC91D17925",
+    "from": "RES-20260716-002",
+    "to": "RES-WEB-B56A00AAFF7D",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendering",
+          "texture"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-8EA20AFCBF74AE76",
     "from": "RES-20260724-018",
     "to": "RES-20260730-008",
@@ -2136,6 +2170,23 @@
         "topics": [
           "animation",
           "mesh"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-9D1F0FA26CEE7E91",
+    "from": "RES-20260901-001",
+    "to": "RES-WEB-B56A00AAFF7D",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendering",
+          "texture"
         ]
       }
     ],
@@ -2652,6 +2703,40 @@
         "topics": [
           "rendering",
           "ui"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-B61365BD55D782E3",
+    "from": "RES-20260908-002",
+    "to": "RES-WEB-ED2325489B10",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "directx",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-B644C19BAFDB6CEF",
+    "from": "RES-20260714-014",
+    "to": "RES-WEB-BB68795658CE",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "assetmanagement",
+          "editor"
         ]
       }
     ],
