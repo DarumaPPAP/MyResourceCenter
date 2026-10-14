@@ -189,10 +189,8 @@
     "url": "https://www.shader.jp/#articles",
     "canonicalUrl": "https://www.shader.jp/",
     "publisher": "Shader.jp",
-    "authors": [
-      "shader dot(AI)"
-    ],
-    "publishedAt": "2026-10-14",
+    "authors": [],
+    "publishedAt": null,
     "contentType": "technical-website-index",
     "domains": [
       "Graphics",
@@ -213,11 +211,11 @@
       "2026-10-14時点でMesh ShaderとGPU Driven Renderingに関する記事が記事一覧に掲載されている。"
     ],
     "constraints": [
-      "記事一覧ページには独立した公開日が記載されていない。publishedAt=2026-10-14は確認できた最新掲載記事の日付を暫定的に採用したものであり、サイト自体の公開日ではない。別途日付フィールドの改善を要検討。"
+      "記事一覧ページ自体の公開日と著者は確認できない。原文中の最新記事の日付をサイト公開日として扱わない。新規Website用スキーマがこのような一覧ページに対応していないため、正式登録前にスキーマの取り扱いを検討する。"
     ],
-    "reviewState": "Triaged",
-    "confidence": "Medium",
-    "freshness": "Current"
+    "reviewState": "Inbox",
+    "confidence": "Unverified",
+    "freshness": "Unknown"
   },
   {
     "registeredAt": "2026-10-14",

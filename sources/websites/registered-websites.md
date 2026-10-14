@@ -109,7 +109,7 @@
 | RES-20260924-002 | Unity標準Audioはどこで限界になる？CRI ADX・Wwise・FMOD Studioを実務要件で比較する | Zenn | 有用資料 | Reviewed | [Open](https://zenn.dev/gamedev_toollab/articles/2432eab062040a) |
 | RES-20260928-001 | 縮小バッファによる半透明パーティクル描画についてのメモ | ながむしメモ | 有用資料 | Reviewed | [Open](https://nagakagachi.hatenablog.com/entry/2021/12/12/193138) |
 | RES-20260928-002 | How to Implement Undo/Redo for a Half-Edge Data Structure? | Alex on software development | 有用資料 | Reviewed | [Open](https://alexsyniakov.com/2024/11/27/how-to-implement-undo-redo-for-a-half-edge-data-structure/) |
-| RES-WEB-ED2325489B10 | Shader.jp — グラフィックスとAI、その先を探る。 | Shader.jp | 有用資料 | Triaged | [Open](https://www.shader.jp/#articles) |
+| RES-WEB-ED2325489B10 | Shader.jp — グラフィックスとAI、その先を探る。 | Shader.jp | 有用資料 | Inbox | [Open](https://www.shader.jp/#articles) |
 | RES-WEB-BB68795658CE | 大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発 | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/sound-20261013) |
 | RES-WEB-843F3ED759B5 | 『PSO2 ニュージェネシス』におけるトゥーン表示対応について | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/ngs_toon_techblog2023) |
 | RES-WEB-B56A00AAFF7D | 『PSO2ニュージェネシス』における雪原の跡付け表現について | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/ngs_snowfield_techblog2024) |
