@@ -625,7 +625,130 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-5E0621B230CFAD68",
+    "id": "CAN-COL-8BFECB2806B87911",
+    "suggestedTitle": "Mobile",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-002",
+      "RES-20260808-003",
+      "RES-20260904-002",
+      "RES-20260904-003",
+      "RES-20260904-004",
+      "RES-20260904-008"
+    ],
+    "sharedTopics": [
+      "Mobile"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260808-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-008",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260808-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Architecture",
+            "matched": "architecture"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-94D6E47634437BE7",
     "suggestedTitle": "Rendering",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -650,6 +773,7 @@
       "RES-20260904-028",
       "RES-20260907-001",
       "RES-20260928-001",
+      "RES-WEB-843F3ED759B5",
       "RES-WEB-B56A00AAFF7D"
     ],
     "sharedTopics": [
@@ -678,6 +802,10 @@
       },
       {
         "id": "RES-20260901-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-843F3ED759B5",
         "role": "implementation"
       },
       {
@@ -809,6 +937,20 @@
             "field": "title",
             "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
             "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-843F3ED759B5",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。",
+            "matched": "実装",
+            "basis": [
+              "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+            ]
           }
         ]
       },
@@ -994,129 +1136,6 @@
       },
       {
         "resourceId": "RES-WEB-B56A00AAFF7D",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-8BFECB2806B87911",
-    "suggestedTitle": "Mobile",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-002",
-      "RES-20260808-003",
-      "RES-20260904-002",
-      "RES-20260904-003",
-      "RES-20260904-004",
-      "RES-20260904-008"
-    ],
-    "sharedTopics": [
-      "Mobile"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260808-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-003",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-008",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260808-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Architecture",
-            "matched": "architecture"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-003",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-004",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-008",
         "role": "optimization",
         "evidence": [
           {
