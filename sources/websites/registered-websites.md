@@ -111,3 +111,6 @@
 | RES-WEB-BB68795658CE | 大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発 | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/sound-20261013) |
 | RES-WEB-843F3ED759B5 | 『PSO2 ニュージェネシス』におけるトゥーン表示対応について | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/ngs_toon_techblog2023) |
 | RES-WEB-B56A00AAFF7D | 『PSO2ニュージェネシス』における雪原の跡付け表現について | SEGA TECH Blog | 有用資料 | Reviewed | [Open](https://techblog.sega.jp/entry/ngs_snowfield_techblog2024) |
+| RES-WEB-4312B3A9AD4B | What in The Graphics are Primitives?! | 3D ENGINERD. | 有用資料 | Triaged | [Open](https://www.3denginerd.com/blog/what-are-graphics-primitives) |
+| RES-WEB-6AACB9BD9AC2 | Practical Tips for Implementing Subsurface Scattering in a Ray Tracer | A Graphics Guy's Note | 有用資料 | Triaged | [Open](https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/) |
+| RES-WEB-9F946479B20F | Direct3D 12 第21回 Visibility Bufferで材質評価を後段へ移す | Shader.jp | 有用資料 | Triaged | [Open](https://www.shader.jp/blog/direct3d12-21-visibility-buffer/) |

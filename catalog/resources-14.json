@@ -890,5 +890,163 @@
         "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
       ]
     }
+  },
+  {
+    "id": "RES-REPO-F78E2D564EFC",
+    "kind": "repository",
+    "title": "REDox",
+    "url": "https://github.com/CAPCOM-TD-OSS/REDox",
+    "canonicalUrl": "https://github.com/CAPCOM-TD-OSS/REDox",
+    "tags": [
+      "C#"
+    ],
+    "topics": [
+      "Token-based structured data engine for .NET / CAPCOM REX"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "registeredAt": "2026-10-15",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-REPO-C31B830990E6",
+    "kind": "repository",
+    "title": "instant-rdv-ue",
+    "url": "https://github.com/nagakagachi/instant-rdv-ue",
+    "canonicalUrl": "https://github.com/nagakagachi/instant-rdv-ue",
+    "tags": [
+      "UnrealEngine"
+    ],
+    "topics": [
+      "Raster-derived voxel plugin for Unreal Engine"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "registeredAt": "2026-10-15",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-REPO-E276B632A9B9",
+    "kind": "repository",
+    "title": "DxTimingCaptureLibrary",
+    "url": "https://github.com/microsoft/dxtimingcapturelibrary",
+    "canonicalUrl": "https://github.com/microsoft/dxtimingcapturelibrary",
+    "tags": [
+      "DirectX"
+    ],
+    "topics": [
+      "DirectX timing capture library"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "registeredAt": "2026-10-15",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-REPO-A209D5DC0C35",
+    "kind": "repository",
+    "title": "math",
+    "url": "https://github.com/openai/math",
+    "canonicalUrl": "https://github.com/openai/math",
+    "tags": [
+      "AI"
+    ],
+    "topics": [
+      "OpenAI math repository"
+    ],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "registeredAt": "2026-10-15",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-4312B3A9AD4B",
+    "kind": "website",
+    "title": "What in The Graphics are Primitives?!",
+    "url": "https://www.3denginerd.com/blog/what-are-graphics-primitives",
+    "canonicalUrl": "https://www.3denginerd.com/blog/what-are-graphics-primitives",
+    "registeredAt": "2026-10-15",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Mesh"
+    ],
+    "topics": [
+      "Graphics Primitives / Vertex Processing / Rasterization"
+    ],
+    "publisher": "3D ENGINERD.",
+    "authors": [
+      "Sajid Hossain"
+    ],
+    "publishedAt": "2025-04-01",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata",
+    "contentType": "technical-article"
+  },
+  {
+    "id": "RES-WEB-6AACB9BD9AC2",
+    "kind": "website",
+    "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
+    "url": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/",
+    "canonicalUrl": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/",
+    "registeredAt": "2026-10-15",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [],
+    "topics": [
+      "BSSRDF / PBRT / Subsurface Scattering Sampling Robustness"
+    ],
+    "publisher": "A Graphics Guy's Note",
+    "authors": [
+      "Jiayin Cao"
+    ],
+    "publishedAt": "2020-11-13",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata",
+    "contentType": "technical-article"
+  },
+  {
+    "id": "RES-WEB-9F946479B20F",
+    "kind": "website",
+    "title": "Direct3D 12 第21回 Visibility Bufferで材質評価を後段へ移す",
+    "url": "https://www.shader.jp/blog/direct3d12-21-visibility-buffer/",
+    "canonicalUrl": "https://www.shader.jp/blog/direct3d12-21-visibility-buffer/",
+    "registeredAt": "2026-10-15",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "DirectX"
+    ],
+    "topics": [
+      "Visibility Buffer / Triangle ID / Barycentric Reconstruction / Material Evaluation"
+    ],
+    "publisher": "Shader.jp",
+    "authors": [
+      "shader dot(AI)"
+    ],
+    "publishedAt": "2026-10-15",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata",
+    "contentType": "technical-article"
   }
 ]
