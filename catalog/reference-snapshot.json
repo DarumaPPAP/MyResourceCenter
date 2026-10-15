@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-19DD4D101C7FC908",
-  "source_revision": "sha256:4b91f003322da70699c90dc329a281e0788a65cd8057d1653e5680f44d27328d",
+  "snapshot_revision": "ref-F6C3B4F244055C86",
+  "source_revision": "sha256:29228a4c31b089fe0ddb81f22d21a2d623237637e5675b1b26f90e8b2f950241",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 209,
+    "resources": 216,
     "default_eligible_resources": 65,
-    "investigation_eligible_resources": 123,
+    "investigation_eligible_resources": 126,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -6469,6 +6469,166 @@
       }
     },
     {
+      "resource_id": "RES-REPO-A209D5DC0C35",
+      "title": "math",
+      "source_uri": "https://github.com/openai/math",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "repository",
+      "topics": [
+        "OpenAI math repository"
+      ],
+      "tags": [
+        "AI"
+      ],
+      "summary": "Catalog entry: math。Topics: OpenAI math repository。Tags: AI",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
+      }
+    },
+    {
+      "resource_id": "RES-REPO-C31B830990E6",
+      "title": "instant-rdv-ue",
+      "source_uri": "https://github.com/nagakagachi/instant-rdv-ue",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "repository",
+      "topics": [
+        "Raster-derived voxel plugin for Unreal Engine"
+      ],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "summary": "Catalog entry: instant-rdv-ue。Topics: Raster-derived voxel plugin for Unreal Engine。Tags: UnrealEngine",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
+      }
+    },
+    {
+      "resource_id": "RES-REPO-E276B632A9B9",
+      "title": "DxTimingCaptureLibrary",
+      "source_uri": "https://github.com/microsoft/dxtimingcapturelibrary",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "repository",
+      "topics": [
+        "DirectX timing capture library"
+      ],
+      "tags": [
+        "DirectX"
+      ],
+      "summary": "Catalog entry: DxTimingCaptureLibrary。Topics: DirectX timing capture library。Tags: DirectX",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
+      }
+    },
+    {
+      "resource_id": "RES-REPO-F78E2D564EFC",
+      "title": "REDox",
+      "source_uri": "https://github.com/CAPCOM-TD-OSS/REDox",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "repository",
+      "topics": [
+        "Token-based structured data engine for .NET / CAPCOM REX"
+      ],
+      "tags": [
+        "C#"
+      ],
+      "summary": "Catalog entry: REDox。Topics: Token-based structured data engine for .NET / CAPCOM REX。Tags: C#",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
+      }
+    },
+    {
+      "resource_id": "RES-WEB-4312B3A9AD4B",
+      "title": "What in The Graphics are Primitives?!",
+      "source_uri": "https://www.3denginerd.com/blog/what-are-graphics-primitives",
+      "drive_file_id": null,
+      "publisher": "3D ENGINERD.",
+      "kind": "website",
+      "topics": [
+        "Graphics Primitives / Vertex Processing / Rasterization"
+      ],
+      "tags": [
+        "Mesh"
+      ],
+      "summary": "Catalog entry: What in The Graphics are Primitives?!。Topics: Graphics Primitives / Vertex Processing / Rasterization。Tags: Mesh",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-6AACB9BD9AC2",
+      "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
+      "source_uri": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/",
+      "drive_file_id": null,
+      "publisher": "A Graphics Guy's Note",
+      "kind": "website",
+      "topics": [
+        "BSSRDF / PBRT / Subsurface Scattering Sampling Robustness"
+      ],
+      "tags": [],
+      "summary": "Catalog entry: Practical Tips for Implementing Subsurface Scattering in a Ray Tracer。Topics: BSSRDF / PBRT / Subsurface Scattering Sampling Robustness",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-843F3ED759B5",
       "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
       "source_uri": "https://techblog.sega.jp/entry/ngs_toon_techblog2023",
@@ -6499,6 +6659,33 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-9F946479B20F",
+      "title": "Direct3D 12 第21回 Visibility Bufferで材質評価を後段へ移す",
+      "source_uri": "https://www.shader.jp/blog/direct3d12-21-visibility-buffer/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Visibility Buffer / Triangle ID / Barycentric Reconstruction / Material Evaluation"
+      ],
+      "tags": [
+        "DirectX"
+      ],
+      "summary": "Catalog entry: Direct3D 12 第21回 Visibility Bufferで材質評価を後段へ移す。Topics: Visibility Buffer / Triangle ID / Barycentric Reconstruction / Material Evaluation。Tags: DirectX",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },

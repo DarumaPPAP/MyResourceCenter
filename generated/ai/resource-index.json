@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 209,
+  "count": 216,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -4981,6 +4981,112 @@
       }
     },
     {
+      "resourceId": "RES-REPO-A209D5DC0C35",
+      "kind": "repository",
+      "title": "math",
+      "category": null,
+      "topics": [
+        "OpenAI math repository"
+      ],
+      "tags": [
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/openai/math"
+      }
+    },
+    {
+      "resourceId": "RES-REPO-C31B830990E6",
+      "kind": "repository",
+      "title": "instant-rdv-ue",
+      "category": null,
+      "topics": [
+        "Raster-derived voxel plugin for Unreal Engine"
+      ],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/nagakagachi/instant-rdv-ue"
+      }
+    },
+    {
+      "resourceId": "RES-REPO-E276B632A9B9",
+      "kind": "repository",
+      "title": "DxTimingCaptureLibrary",
+      "category": null,
+      "topics": [
+        "DirectX timing capture library"
+      ],
+      "tags": [
+        "DirectX"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/microsoft/dxtimingcapturelibrary"
+      }
+    },
+    {
+      "resourceId": "RES-REPO-F78E2D564EFC",
+      "kind": "repository",
+      "title": "REDox",
+      "category": null,
+      "topics": [
+        "Token-based structured data engine for .NET / CAPCOM REX"
+      ],
+      "tags": [
+        "C#"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/CAPCOM-TD-OSS/REDox"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-4312B3A9AD4B",
+      "kind": "website",
+      "title": "What in The Graphics are Primitives?!",
+      "category": "Tech",
+      "topics": [
+        "Graphics Primitives / Vertex Processing / Rasterization"
+      ],
+      "tags": [
+        "Mesh"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.3denginerd.com/blog/what-are-graphics-primitives"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-6AACB9BD9AC2",
+      "kind": "website",
+      "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
+      "category": "Tech",
+      "topics": [
+        "BSSRDF / PBRT / Subsurface Scattering Sampling Robustness"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-843F3ED759B5",
       "kind": "website",
       "title": "『PSO2 ニュージェネシス』におけるトゥーン表示対応について",
@@ -5005,6 +5111,24 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-9F946479B20F",
+      "kind": "website",
+      "title": "Direct3D 12 第21回 Visibility Bufferで材質評価を後段へ移す",
+      "category": "Tech",
+      "topics": [
+        "Visibility Buffer / Triangle ID / Barycentric Reconstruction / Material Evaluation"
+      ],
+      "tags": [
+        "DirectX"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.shader.jp/blog/direct3d12-21-visibility-buffer/"
       }
     },
     {
