@@ -478,7 +478,7 @@
     "contentType": "technical-article"
   },
   {
-    "id": "RES-WEB-GPUSKIN-20261016",
+    "id": "RES-WEB-FEB14BD6991C",
     "title": "GPUスキニングの基礎と比較：LBS・DQSとVertex・Compute・Mesh Shader",
     "url": "https://www.shader.jp/blog/graphics-samples-gpu-skinning/",
     "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-gpu-skinning/",
@@ -517,7 +517,7 @@
     "useState": "Reference",
     "confidence": "High",
     "freshness": "Current",
-    "sourceNote": "sources/websites/notes/RES-WEB-GPUSKIN-20261016.md",
+    "sourceNote": "sources/websites/notes/RES-WEB-FEB14BD6991C.md",
     "tags": [
       "Rendering",
       "Animation",
