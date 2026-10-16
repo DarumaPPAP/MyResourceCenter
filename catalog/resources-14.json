@@ -1048,5 +1048,58 @@
     "titleStatus": "resolved",
     "visibility": "public-metadata",
     "contentType": "technical-article"
+  },
+  {
+    "id": "RES-WEB-GPUSKIN-20261016",
+    "title": "GPUスキニングの基礎と比較：LBS・DQSとVertex・Compute・Mesh Shader",
+    "url": "https://www.shader.jp/blog/graphics-samples-gpu-skinning/",
+    "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-gpu-skinning/",
+    "publisher": "Shader.jp",
+    "authors": [
+      "shader dot(AI)"
+    ],
+    "publishedAt": "2026-10-16",
+    "registeredAt": "2026-10-16",
+    "lastVerifiedAt": "2026-10-16",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "GPU Skinning / Linear Blend Skinning / Dual Quaternion Skinning / Vertex Shader / Compute Cache / Mesh Shader / Direct3D 12 / Vulkan"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "LBS・DQSの変形特性と、Vertex・Compute Cache・Mesh Shaderでスキニングを行う場合のパス間再利用、メモリ、同期、可視性、および性能比較を解説する技術記事。",
+    "keyFacts": [
+      "LBS/DQSという変形アルゴリズムと、Vertex/Compute/Meshという実行ステージを分離して比較している。",
+      "Compute方式は変形済み頂点を保存してShadow/Colorパスで共有するが、メモリ帯域・同期コストが追加される。",
+      "Direct3D 12とVulkanの公開サンプルを示し、複数条件の性能評価と制約を記載している。"
+    ],
+    "constraints": [
+      "Compute方式が常に高速とは限らず、描画パス数・可視性・バッファ容量で損益が変わる。",
+      "DQS実装は剛体変換を前提とし、Scaleやshearは対象外。",
+      "公開サンプルの性能結果をUnityや家庭用ゲーム機の性能保証として扱わない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-GPUSKIN-20261016.md",
+    "tags": [
+      "Rendering",
+      "Animation",
+      "ComputeShader",
+      "Performance",
+      "Shader"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved"
   }
 ]
