@@ -748,7 +748,7 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-94D6E47634437BE7",
+    "id": "CAN-COL-9B58F5C8FF93627C",
     "suggestedTitle": "Rendering",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -773,6 +773,7 @@
       "RES-20260904-028",
       "RES-20260907-001",
       "RES-20260928-001",
+      "RES-WEB-536E7979AA74",
       "RES-WEB-843F3ED759B5",
       "RES-WEB-B56A00AAFF7D"
     ],
@@ -866,6 +867,10 @@
       },
       {
         "id": "RES-20260928-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-536E7979AA74",
         "role": "optimization"
       },
       {
@@ -1125,6 +1130,17 @@
       },
       {
         "resourceId": "RES-20260928-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-536E7979AA74",
         "role": "optimization",
         "evidence": [
           {
