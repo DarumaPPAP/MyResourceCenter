@@ -4674,6 +4674,84 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-20261009-001",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-MOBILE-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "RenderGraph"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-RENDERING-ARCHITECTURE",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [
+            "RenderGraph"
+          ],
+          "metadataSupport": [
+            "RenderGraph"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261009-002",
+    "collectionAssignment": "assigned",
+    "reason": "canonical membership retained or high-confidence assignment",
+    "assignments": [
+      {
+        "collectionId": "COL-OIT",
+        "role": "implementation",
+        "confidence": "High",
+        "reason": "canonical reviewed membership"
+      }
+    ],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261009-003",
+    "collectionAssignment": "assigned",
+    "reason": "canonical membership retained or high-confidence assignment",
+    "assignments": [
+      {
+        "collectionId": "COL-GPU-DRIVEN",
+        "role": "overview",
+        "confidence": "High",
+        "reason": "canonical reviewed membership"
+      }
+    ],
+    "candidates": [
+      {
+        "collectionId": "COL-RENDERING-ARCHITECTURE",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [],
+          "titleAnchors": [
+            "Forward"
+          ]
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-DOC-123930B56625",
     "collectionAssignment": "unassigned",
     "reason": "no specific existing collection match",
@@ -5183,6 +5261,34 @@
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
     "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Shader"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-WEB-FEB14BD6991C",
+    "collectionAssignment": "assigned",
+    "reason": "canonical membership retained or high-confidence assignment",
+    "assignments": [
+      {
+        "collectionId": "COL-GPU-DRIVEN",
+        "role": "overview",
+        "confidence": "High",
+        "reason": "canonical reviewed membership"
+      }
+    ],
     "candidates": [
       {
         "collectionId": "COL-SHADER-OPTIMIZATION",

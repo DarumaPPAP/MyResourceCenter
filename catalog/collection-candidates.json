@@ -1,182 +1,5 @@
 [
   {
-    "id": "CAN-COL-0842D2959EAF98B6",
-    "suggestedTitle": "ComputeShader",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260715-002",
-      "RES-20260715-003",
-      "RES-20260717-002",
-      "RES-20260717-003",
-      "RES-20260722-001",
-      "RES-20260901-002",
-      "RES-20260901-003",
-      "RES-20260901-004",
-      "RES-20260901-005"
-    ],
-    "sharedTopics": [
-      "ComputeShader"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260722-001",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260717-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260901-002",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260901-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260715-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-003",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260717-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260901-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260901-005",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260722-001",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity Surface Cache GI - Getting Started",
-            "matched": "getting started"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-002",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その２（シミュレーション編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-003",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-004",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-005",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "foundation",
-        "implementation",
-        "optimization"
-      ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
     "id": "CAN-COL-20E789408BFEC14E",
     "suggestedTitle": "RayTracing",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
@@ -621,6 +444,199 @@
         "optimization"
       ],
       "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-61F98F9F05E9452C",
+    "suggestedTitle": "ComputeShader",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260715-002",
+      "RES-20260715-003",
+      "RES-20260717-002",
+      "RES-20260717-003",
+      "RES-20260722-001",
+      "RES-20260901-002",
+      "RES-20260901-003",
+      "RES-20260901-004",
+      "RES-20260901-005",
+      "RES-WEB-FEB14BD6991C"
+    ],
+    "sharedTopics": [
+      "ComputeShader"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260717-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260901-002",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260901-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260715-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260717-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260901-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260901-005",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-FEB14BD6991C",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-002",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その２（シミュレーション編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-005",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-FEB14BD6991C",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "optimization"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
     },
     "status": "pending-review"
   },
