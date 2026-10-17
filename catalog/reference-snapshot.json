@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-D56B356E6330CFDA",
-  "source_revision": "sha256:12f63c4b79a12bb3aa2501bb7029e0dd51612736f0640d26c26fd78cd9189cb0",
+  "snapshot_revision": "ref-B1BDB1221F5F8679",
+  "source_revision": "sha256:142ff0df08a179e00bb6958fee32d318733b0866782a0fb93397d23956309f6e",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 217,
-    "default_eligible_resources": 66,
-    "investigation_eligible_resources": 127,
+    "resources": 221,
+    "default_eligible_resources": 70,
+    "investigation_eligible_resources": 131,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -5834,6 +5834,91 @@
       }
     },
     {
+      "resource_id": "RES-20261009-001",
+      "title": "Custom SRP 7.3 - Raster Shadow Passes",
+      "source_uri": "https://catlikecoding.com/unity/custom-srp/7-3/",
+      "drive_file_id": null,
+      "publisher": "Catlike Coding",
+      "kind": "website",
+      "topics": [
+        "Raster shadow passes and shadow atlas attachment management in Unity 6000.5.8f1"
+      ],
+      "tags": [
+        "RenderGraph"
+      ],
+      "summary": "Custom SRPの方向光・その他ライトのシャドウ描画をRaster Render Passに変更し、データ設定をUnsafe Passに分離する。",
+      "key_facts": [],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-20261009-001.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261009-002",
+      "title": "Unity URPで実装するWeighted OIT - 透明オブジェクト描画の順序依存問題を解決する",
+      "source_uri": "https://techblog.kayac.com/2025/12/08/100000",
+      "drive_file_id": null,
+      "publisher": "KAYAC Engineers' Blog",
+      "kind": "website",
+      "topics": [
+        "OIT",
+        "Weighted Blended Order Independent Transparency using MRT and URP14"
+      ],
+      "tags": [
+        "Transparency"
+      ],
+      "summary": "AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。",
+      "key_facts": [],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Aging",
+      "source_note": "sources/websites/notes/RES-20261009-002.md",
+      "collection_ids": [
+        "COL-OIT"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261009-003",
+      "title": "27'000 dragons and 10'000 lights: GPU-Driven Clustered Forward Renderer",
+      "source_uri": "https://logdahl.net/p/gpu-driven",
+      "drive_file_id": null,
+      "publisher": "logdahl.net",
+      "kind": "website",
+      "topics": [
+        "GPUDriven",
+        "GPU-driven clustered forward shading with compute culling and subgroup compaction"
+      ],
+      "tags": [],
+      "summary": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。",
+      "key_facts": [],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Aging",
+      "source_note": "sources/websites/notes/RES-20261009-003.md",
+      "collection_ids": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-DOC-123930B56625",
       "title": "Unity 上級開発者向け UI Toolkit",
       "source_uri": "https://drive.google.com/file/d/1RdlRIiCoKuImu8ierV1CvdIPcdfVQz6b/view",
@@ -6824,6 +6909,43 @@
         "default": false,
         "investigation": true
       }
+    },
+    {
+      "resource_id": "RES-WEB-FEB14BD6991C",
+      "title": "GPUスキニングの基礎と比較：LBS・DQSとVertex・Compute・Mesh Shader",
+      "source_uri": "https://www.shader.jp/blog/graphics-samples-gpu-skinning/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "GPU Skinning / Linear Blend Skinning / Dual Quaternion Skinning / Vertex Shader / Compute Cache / Mesh Shader / Direct3D 12 / Vulkan"
+      ],
+      "tags": [
+        "Rendering",
+        "Animation",
+        "ComputeShader",
+        "Performance",
+        "Shader"
+      ],
+      "summary": "LBS・DQSの変形特性と、Vertex・Compute Cache・Mesh Shaderでスキニングを行う場合のパス間再利用、メモリ、同期、可視性、および性能比較を解説する技術記事。",
+      "key_facts": [
+        "LBS/DQSという変形アルゴリズムと、Vertex/Compute/Meshという実行ステージを分離して比較している。",
+        "Compute方式は変形済み頂点を保存してShadow/Colorパスで共有するが、メモリ帯域・同期コストが追加される。",
+        "Direct3D 12とVulkanの公開サンプルを示し、複数条件の性能評価と制約を記載している。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-FEB14BD6991C.md",
+      "collection_ids": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
     }
   ],
   "collections": [
@@ -6972,6 +7094,14 @@
         {
           "resource_id": "RES-20260723-003",
           "role": "implementation"
+        },
+        {
+          "resource_id": "RES-20261009-003",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-FEB14BD6991C",
+          "role": "overview"
         }
       ]
     },
@@ -7024,6 +7154,10 @@
         {
           "resource_id": "RES-DOC-9EDDB022345B",
           "role": "overview"
+        },
+        {
+          "resource_id": "RES-20261009-002",
+          "role": "implementation"
         }
       ]
     },

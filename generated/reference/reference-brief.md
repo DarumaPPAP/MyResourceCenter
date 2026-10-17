@@ -2,9 +2,9 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-D56B356E6330CFDA`
-- Source revision: `sha256:12f63c4b79a12bb3aa2501bb7029e0dd51612736f0640d26c26fd78cd9189cb0`
-- Resources: 217 (66 default / 127 investigation)
+- Snapshot: `ref-B1BDB1221F5F8679`
+- Source revision: `sha256:142ff0df08a179e00bb6958fee32d318733b0866782a0fb93397d23956309f6e`
+- Resources: 221 (70 default / 131 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -451,6 +451,27 @@ OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存
 - Tags: C++, Mesh, Memory
 - Confidence / freshness: High / Current
 
+### RES-20261009-001: Custom SRP 7.3 - Raster Shadow Passes
+
+Custom SRPの方向光・その他ライトのシャドウ描画をRaster Render Passに変更し、データ設定をUnsafe Passに分離する。 — [https://catlikecoding.com/unity/custom-srp/7-3/](https://catlikecoding.com/unity/custom-srp/7-3/)
+- Topics: Raster shadow passes and shadow atlas attachment management in Unity 6000.5.8f1
+- Tags: RenderGraph
+- Confidence / freshness: High / Current
+
+### RES-20261009-002: Unity URPで実装するWeighted OIT - 透明オブジェクト描画の順序依存問題を解決する
+
+AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。 — [https://techblog.kayac.com/2025/12/08/100000](https://techblog.kayac.com/2025/12/08/100000)
+- Topics: OIT, Weighted Blended Order Independent Transparency using MRT and URP14
+- Tags: Transparency
+- Confidence / freshness: High / Aging
+
+### RES-20261009-003: 27'000 dragons and 10'000 lights: GPU-Driven Clustered Forward Renderer
+
+GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。 — [https://logdahl.net/p/gpu-driven](https://logdahl.net/p/gpu-driven)
+- Topics: GPUDriven, GPU-driven clustered forward shading with compute culling and subgroup compaction
+- Tags: —
+- Confidence / freshness: Medium / Aging
+
 ### RES-WEB-536E7979AA74: MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装
 
 カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。 — [https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910](https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910)
@@ -477,6 +498,13 @@ NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラク�
 数千～数万件の収録音声を対象に、Excel台本と音声ファイルを突合し、音声認識と文字列類似度から人が優先して確認すべき音声を抽出する検収支援ツールの開発事例。 — [https://techblog.sega.jp/entry/sound-20261013](https://techblog.sega.jp/entry/sound-20261013)
 - Topics: Speech Recognition / Voice Asset Quality Assurance / Script Matching / Kana and Pinyin Normalization / Levenshtein Distance / Human Review
 - Tags: Audio, AI, Editor, AssetManagement
+- Confidence / freshness: High / Current
+
+### RES-WEB-FEB14BD6991C: GPUスキニングの基礎と比較：LBS・DQSとVertex・Compute・Mesh Shader
+
+LBS・DQSの変形特性と、Vertex・Compute Cache・Mesh Shaderでスキニングを行う場合のパス間再利用、メモリ、同期、可視性、および性能比較を解説する技術記事。 — [https://www.shader.jp/blog/graphics-samples-gpu-skinning/](https://www.shader.jp/blog/graphics-samples-gpu-skinning/)
+- Topics: GPU Skinning / Linear Blend Skinning / Dual Quaternion Skinning / Vertex Shader / Compute Cache / Mesh Shader / Direct3D 12 / Vulkan
+- Tags: Rendering, Animation, ComputeShader, Performance, Shader
 - Confidence / freshness: High / Current
 
 ## Evidence-backed documents
