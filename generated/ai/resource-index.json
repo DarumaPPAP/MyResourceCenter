@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 216,
+  "count": 217,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5068,6 +5068,32 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.3denginerd.com/blog/what-are-graphics-primitives"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-536E7979AA74",
+      "kind": "website",
+      "title": "MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装",
+      "category": "Tech",
+      "topics": [
+        "MH:W GPU Particle / Compute Shader particle simulation / Emitter batching / Bitonic Sort / GPU indirect draw arguments / Async Compute / Buffer compaction"
+      ],
+      "tags": [
+        "Rendering",
+        "Particle",
+        "Optimization"
+      ],
+      "derivedSummary": {
+        "text": "カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910"
       }
     },
     {
