@@ -115,3 +115,7 @@
 | RES-WEB-6AACB9BD9AC2 | Practical Tips for Implementing Subsurface Scattering in a Ray Tracer | A Graphics Guy's Note | 有用資料 | Triaged | [Open](https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/) |
 | RES-WEB-9F946479B20F | Direct3D 12 第21回 Visibility Bufferで材質評価を後段へ移す | Shader.jp | 有用資料 | Triaged | [Open](https://www.shader.jp/blog/direct3d12-21-visibility-buffer/) |
 | RES-WEB-536E7979AA74 | MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装 | カプコン技研 | 有用資料 | Reviewed | [Open](https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910) |
+| RES-20261009-001 | Custom SRP 7.3 - Raster Shadow Passes | Catlike Coding | 有用資料 | Reviewed | [Open](https://catlikecoding.com/unity/custom-srp/7-3/) |
+| RES-20261009-002 | Unity URPで実装するWeighted OIT - 透明オブジェクト描画の順序依存問題を解決する | KAYAC Engineers' Blog | 有用資料 | Reviewed | [Open](https://techblog.kayac.com/2025/12/08/100000) |
+| RES-20261009-003 | 27'000 dragons and 10'000 lights: GPU-Driven Clustered Forward Renderer | logdahl.net | 有用資料 | Reviewed | [Open](https://logdahl.net/p/gpu-driven) |
+| RES-WEB-FEB14BD6991C | GPUスキニングの基礎と比較：LBS・DQSとVertex・Compute・Mesh Shader | Shader.jp | 有用資料 | Reviewed | [Open](https://www.shader.jp/blog/graphics-samples-gpu-skinning/) |

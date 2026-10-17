@@ -66,6 +66,14 @@
       {
         "id": "RES-20260723-003",
         "role": "implementation"
+      },
+      {
+        "id": "RES-20261009-003",
+        "role": "overview"
+      },
+      {
+        "id": "RES-WEB-FEB14BD6991C",
+        "role": "overview"
       }
     ]
   },
@@ -81,6 +89,10 @@
       {
         "id": "RES-DOC-9EDDB022345B",
         "role": "overview"
+      },
+      {
+        "id": "RES-20261009-002",
+        "role": "implementation"
       }
     ]
   },
