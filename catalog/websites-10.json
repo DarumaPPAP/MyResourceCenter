@@ -535,5 +535,200 @@
     },
     "titleProvenance": "h1",
     "titleStatus": "resolved"
+  },
+  {
+    "id": "RES-20261009-001",
+    "title": "Custom SRP 7.3 - Raster Shadow Passes",
+    "url": "https://catlikecoding.com/unity/custom-srp/7-3/",
+    "canonicalUrl": "https://catlikecoding.com/unity/custom-srp/7-3/",
+    "publisher": "Catlike Coding",
+    "authors": [
+      "Jasper Flick"
+    ],
+    "publishedAt": "2026-10-08",
+    "registeredAt": "2026-10-09",
+    "lastVerifiedAt": "2026-10-09",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Raster shadow passes and shadow atlas attachment management in Unity 6000.5.8f1"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "en"
+    ],
+    "summary": "Custom SRPの方向光・その他ライトのシャドウ描画をRaster Render Passに変更し、データ設定をUnsafe Passに分離する。",
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20261009-001.md",
+    "tags": [
+      "RenderGraph"
+    ],
+    "category": "Tech",
+    "titleStatus": "resolved",
+    "titleProvenance": "article-heading",
+    "visibility": "private",
+    "derivedSummary": {
+      "text": "Custom SRPの方向光・その他ライトのシャドウ描画をRaster Render Passに変更し、データ設定をUnsafe Passに分離する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://catlikecoding.com/unity/custom-srp/7-3/"
+      ]
+    }
+  },
+  {
+    "id": "RES-20261009-002",
+    "title": "Unity URPで実装するWeighted OIT - 透明オブジェクト描画の順序依存問題を解決する",
+    "url": "https://techblog.kayac.com/2025/12/08/100000",
+    "canonicalUrl": "https://techblog.kayac.com/2025/12/08/100000",
+    "publisher": "KAYAC Engineers' Blog",
+    "authors": [
+      "高石"
+    ],
+    "publishedAt": "2025-12-08",
+    "registeredAt": "2026-10-09",
+    "lastVerifiedAt": "2026-10-09",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "OIT",
+      "Weighted Blended Order Independent Transparency using MRT and URP14"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。",
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Aging",
+    "sourceNote": "sources/websites/notes/RES-20261009-002.md",
+    "tags": [
+      "Transparency"
+    ],
+    "category": "Tech",
+    "titleStatus": "resolved",
+    "titleProvenance": "article-heading",
+    "visibility": "private",
+    "derivedSummary": {
+      "text": "AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techblog.kayac.com/2025/12/08/100000"
+      ]
+    }
+  },
+  {
+    "id": "RES-20261009-003",
+    "title": "27'000 dragons and 10'000 lights: GPU-Driven Clustered Forward Renderer",
+    "url": "https://logdahl.net/p/gpu-driven",
+    "canonicalUrl": "https://logdahl.net/p/gpu-driven",
+    "publisher": "logdahl.net",
+    "authors": [
+      "Olle Lögdahl"
+    ],
+    "publishedAt": "2025-04-15",
+    "registeredAt": "2026-10-09",
+    "lastVerifiedAt": "2026-10-09",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "GPUDriven",
+      "GPU-driven clustered forward shading with compute culling and subgroup compaction"
+    ],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。",
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Aging",
+    "sourceNote": "sources/websites/notes/RES-20261009-003.md",
+    "tags": [],
+    "category": "Tech",
+    "titleStatus": "resolved",
+    "titleProvenance": "article-heading",
+    "visibility": "private",
+    "derivedSummary": {
+      "text": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://logdahl.net/p/gpu-driven"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-FEB14BD6991C",
+    "title": "GPUスキニングの基礎と比較：LBS・DQSとVertex・Compute・Mesh Shader",
+    "url": "https://www.shader.jp/blog/graphics-samples-gpu-skinning/",
+    "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-gpu-skinning/",
+    "publisher": "Shader.jp",
+    "authors": [
+      "shader dot(AI)"
+    ],
+    "publishedAt": "2026-10-16",
+    "registeredAt": "2026-10-16",
+    "lastVerifiedAt": "2026-10-16",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "GPU Skinning / Linear Blend Skinning / Dual Quaternion Skinning / Vertex Shader / Compute Cache / Mesh Shader / Direct3D 12 / Vulkan"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "LBS・DQSの変形特性と、Vertex・Compute Cache・Mesh Shaderでスキニングを行う場合のパス間再利用、メモリ、同期、可視性、および性能比較を解説する技術記事。",
+    "keyFacts": [
+      "LBS/DQSという変形アルゴリズムと、Vertex/Compute/Meshという実行ステージを分離して比較している。",
+      "Compute方式は変形済み頂点を保存してShadow/Colorパスで共有するが、メモリ帯域・同期コストが追加される。",
+      "Direct3D 12とVulkanの公開サンプルを示し、複数条件の性能評価と制約を記載している。"
+    ],
+    "constraints": [
+      "Compute方式が常に高速とは限らず、描画パス数・可視性・バッファ容量で損益が変わる。",
+      "DQS実装は剛体変換を前提とし、Scaleやshearは対象外。",
+      "公開サンプルの性能結果をUnityや家庭用ゲーム機の性能保証として扱わない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-FEB14BD6991C.md",
+    "tags": [
+      "Rendering",
+      "Animation",
+      "ComputeShader",
+      "Performance",
+      "Shader"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved"
   }
 ]
