@@ -764,7 +764,243 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-9B58F5C8FF93627C",
+    "id": "CAN-COL-C4612B34098CE125",
+    "suggestedTitle": "Mesh",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260715-004",
+      "RES-20260715-006",
+      "RES-20260715-007",
+      "RES-20260715-008",
+      "RES-20260724-018",
+      "RES-20260730-003",
+      "RES-20260730-007"
+    ],
+    "sharedTopics": [
+      "Mesh"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260724-018",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260730-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260715-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-006",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-007",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-008",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260730-007",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260724-018",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Graphics Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260730-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Implementing Surface Nets in Godot",
+            "matched": "implementing"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-007",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260730-007",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-D061B232709E0054",
+    "suggestedTitle": "C#",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-011",
+      "RES-20260714-013",
+      "RES-20260714-015",
+      "RES-20260904-005",
+      "RES-20260904-011"
+    ],
+    "sharedTopics": [
+      "C#"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260714-013",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-011",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260714-015",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-005",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-011",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260714-013",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "「IDOLY PRIDE」の着替えのカメラ実装の紹介",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-015",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-005",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-D61989E95E0FA754",
     "suggestedTitle": "Rendering",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -791,7 +1027,8 @@
       "RES-20260928-001",
       "RES-WEB-536E7979AA74",
       "RES-WEB-843F3ED759B5",
-      "RES-WEB-B56A00AAFF7D"
+      "RES-WEB-B56A00AAFF7D",
+      "RES-WEB-FEB14BD6991C"
     ],
     "sharedTopics": [
       "Rendering"
@@ -891,6 +1128,10 @@
       },
       {
         "id": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-FEB14BD6991C",
         "role": "optimization"
       }
     ],
@@ -1176,240 +1417,15 @@
             "matched": "optimization"
           }
         ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-C4612B34098CE125",
-    "suggestedTitle": "Mesh",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260715-004",
-      "RES-20260715-006",
-      "RES-20260715-007",
-      "RES-20260715-008",
-      "RES-20260724-018",
-      "RES-20260730-003",
-      "RES-20260730-007"
-    ],
-    "sharedTopics": [
-      "Mesh"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260724-018",
-        "role": "implementation"
       },
       {
-        "id": "RES-20260730-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260715-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-006",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-007",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-008",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260730-007",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260724-018",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Graphics Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260730-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Implementing Surface Nets in Godot",
-            "matched": "implementing"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-004",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-006",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-007",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-008",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260730-007",
+        "resourceId": "RES-WEB-FEB14BD6991C",
         "role": "optimization",
         "evidence": [
           {
             "field": "tags",
             "value": "Performance",
             "matched": "performance"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-D061B232709E0054",
-    "suggestedTitle": "C#",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-011",
-      "RES-20260714-013",
-      "RES-20260714-015",
-      "RES-20260904-005",
-      "RES-20260904-011"
-    ],
-    "sharedTopics": [
-      "C#"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260714-013",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-011",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260714-015",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-005",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-011",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260714-013",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "「IDOLY PRIDE」の着替えのカメラ実装の紹介",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-015",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-005",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
           }
         ]
       }
