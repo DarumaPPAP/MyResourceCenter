@@ -1070,10 +1070,7 @@
     "topics": [
       "MH:W GPU Particle / Compute Shader particle simulation / Emitter batching / Bitonic Sort / GPU indirect draw arguments / Async Compute / Buffer compaction"
     ],
-    "engines": [
-      "RE ENGINE",
-      "MONSTER HUNTER: WORLD"
-    ],
+    "engines": [],
     "languages": [
       "ja"
     ],
