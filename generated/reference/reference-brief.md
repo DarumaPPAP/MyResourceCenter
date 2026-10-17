@@ -2,9 +2,9 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-F6C3B4F244055C86`
-- Source revision: `sha256:29228a4c31b089fe0ddb81f22d21a2d623237637e5675b1b26f90e8b2f950241`
-- Resources: 216 (65 default / 126 investigation)
+- Snapshot: `ref-84EF862889150236`
+- Source revision: `sha256:c432ff56e10cfdf33cb7c1eea94fbe0f03582d31a523d9efd5dda2e5118e4e91`
+- Resources: 217 (66 default / 127 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -450,6 +450,13 @@ OpenMeshのHalf-Edge構造に対するUndo/Redoを、変更箇所だけを保存
 - Topics: Half-Edge Data Structure / Undo-Redo / OpenMesh / Local Topology Patch / Mesh Editing / Transaction Pattern
 - Tags: C++, Mesh, Memory
 - Confidence / freshness: High / Current
+
+### RES-WEB-536E7979AA74: MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装
+
+カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。 — [https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910](https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910)
+- Topics: MH:W GPU Particle / Compute Shader particle simulation / Emitter batching / Bitonic Sort / GPU indirect draw arguments / Async Compute / Buffer compaction
+- Tags: Rendering, Particle, Optimization
+- Confidence / freshness: High / Stale
 
 ### RES-WEB-843F3ED759B5: 『PSO2 ニュージェネシス』におけるトゥーン表示対応について
 
