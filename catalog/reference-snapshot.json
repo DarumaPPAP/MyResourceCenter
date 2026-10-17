@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-F6C3B4F244055C86",
-  "source_revision": "sha256:29228a4c31b089fe0ddb81f22d21a2d623237637e5675b1b26f90e8b2f950241",
+  "snapshot_revision": "ref-D56B356E6330CFDA",
+  "source_revision": "sha256:12f63c4b79a12bb3aa2501bb7029e0dd51612736f0640d26c26fd78cd9189cb0",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 216,
-    "default_eligible_resources": 65,
-    "investigation_eligible_resources": 126,
+    "resources": 217,
+    "default_eligible_resources": 66,
+    "investigation_eligible_resources": 127,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -6600,6 +6600,40 @@
       "relation_refs": [],
       "eligibility": {
         "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-536E7979AA74",
+      "title": "MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "MH:W GPU Particle / Compute Shader particle simulation / Emitter batching / Bitonic Sort / GPU indirect draw arguments / Async Compute / Buffer compaction"
+      ],
+      "tags": [
+        "Rendering",
+        "Particle",
+        "Optimization"
+      ],
+      "summary": "カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。",
+      "key_facts": [
+        "GPU側でエミッターを一括更新し、エミッターごとのDispatch増加とAtomic/Interlock命令を抑える方針を示す（スライド22～25、73～81）。",
+        "初回2パスと毎フレーム10パスのGPU処理を示し、Bitonic Sortを用いて生存パーティクルやエミッターの分布を整理し、Emitter Rangeを求める（スライド50～81）。",
+        "公開スライド上の実装結果は約100エミッター、最大約50,000パーティクルで1.00～1.50ms。計測プラットフォームやGPU条件はこの数値だけでは確定できない（スライド12、89）。",
+        "MH:W実装ではエミッターごとにDraw Callを発行し、Draw Indirectの引数をGPUで生成する（スライド78～79）。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Stale",
+      "source_note": "sources/websites/notes/RES-WEB-536E7979AA74.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
         "investigation": true
       }
     },

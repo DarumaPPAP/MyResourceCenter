@@ -1048,5 +1048,64 @@
     "titleStatus": "resolved",
     "visibility": "public-metadata",
     "contentType": "technical-article"
+  },
+  {
+    "id": "RES-WEB-536E7979AA74",
+    "kind": "website",
+    "title": "MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装",
+    "url": "https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910",
+    "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910",
+    "publisher": "カプコン技研",
+    "authors": [
+      "米山 哲平"
+    ],
+    "publishedAt": "2022-07-15",
+    "registeredAt": "2026-10-17",
+    "lastVerifiedAt": "2026-10-17",
+    "contentType": "presentation-slide",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "MH:W GPU Particle / Compute Shader particle simulation / Emitter batching / Bitonic Sort / GPU indirect draw arguments / Async Compute / Buffer compaction"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。",
+    "keyFacts": [
+      "GPU側でエミッターを一括更新し、エミッターごとのDispatch増加とAtomic/Interlock命令を抑える方針を示す（スライド22～25、73～81）。",
+      "初回2パスと毎フレーム10パスのGPU処理を示し、Bitonic Sortを用いて生存パーティクルやエミッターの分布を整理し、Emitter Rangeを求める（スライド50～81）。",
+      "公開スライド上の実装結果は約100エミッター、最大約50,000パーティクルで1.00～1.50ms。計測プラットフォームやGPU条件はこの数値だけでは確定できない（スライド12、89）。",
+      "MH:W実装ではエミッターごとにDraw Callを発行し、Draw Indirectの引数をGPUで生成する（スライド78～79）。"
+    ],
+    "constraints": [
+      "講演はGame Creators Conference 2018のMH:W固有実装であり、2022年7月15日はDocswell公開日。最新GPUやUnity 6 URPでの高速化を実証するものではない。",
+      "Async Computeの効果や1.00～1.50msという値は対象シーン、GPU、処理範囲で変化する。スライドの計測をSwitch/PC/PSへ直接外挿しない。",
+      "Docswellページはダウンロード不可と表示されているため、PDF/PPTXのCanonical Originalではなくスライド閲覧ページのWebsite参照として登録する。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Stale",
+    "sourceNote": "sources/websites/notes/RES-WEB-536E7979AA74.md",
+    "tags": [
+      "Rendering",
+      "Particle",
+      "Optimization"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910"
+      ]
+    },
+    "titleProvenance": "h1",
+    "titleStatus": "resolved"
   }
 ]
