@@ -4753,16 +4753,55 @@
   },
   {
     "resourceId": "RES-20261019-001",
-    "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
     "assignments": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "collectionId": "COL-GPU-DRIVEN",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [
+            "GPUCulling"
+          ],
+          "metadataSupport": [
+            "GPUCulling"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-MOBILE-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
     "evaluationVersion": "1.0.0"
   },
   {
     "resourceId": "RES-20261019-002",
     "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "reason": "no specific existing collection match",
     "assignments": [],
     "candidates": [],
     "evaluationVersion": "1.0.0"
@@ -4770,63 +4809,205 @@
   {
     "resourceId": "RES-20261019-003",
     "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "reason": "no specific existing collection match",
     "assignments": [],
     "candidates": [],
     "evaluationVersion": "1.0.0"
   },
   {
     "resourceId": "RES-20261019-004",
-    "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
     "assignments": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "collectionId": "COL-MOBILE-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization",
+            "Mobile"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-UNITY-ECS",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Unity"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
     "evaluationVersion": "1.0.0"
   },
   {
     "resourceId": "RES-20261019-005",
-    "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
     "assignments": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "collectionId": "COL-GPU-DRIVEN",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [],
+          "titleAnchors": [
+            "GPUDriven",
+            "GPU Driven"
+          ]
+        }
+      }
+    ],
     "evaluationVersion": "1.0.0"
   },
   {
     "resourceId": "RES-20261019-006",
-    "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
     "assignments": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "collectionId": "COL-MOBILE-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
     "evaluationVersion": "1.0.0"
   },
   {
     "resourceId": "RES-20261019-007",
-    "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
     "assignments": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Shader"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
     "evaluationVersion": "1.0.0"
   },
   {
     "resourceId": "RES-20261019-008",
-    "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
     "assignments": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "collectionId": "COL-MOBILE-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Shader",
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
     "evaluationVersion": "1.0.0"
   },
   {
     "resourceId": "RES-20261019-009",
-    "collectionAssignment": "unassigned",
-    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
     "assignments": [],
-    "candidates": [],
+    "candidates": [
+      {
+        "collectionId": "COL-MOBILE-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Shader",
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
     "evaluationVersion": "1.0.0"
   },
   {
     "resourceId": "RES-20261019-010",
     "collectionAssignment": "unassigned",
-    "reason": "本文未取得のためコレクション判定の根拠不足",
+    "reason": "no specific existing collection match",
     "assignments": [],
     "candidates": [],
     "evaluationVersion": "1.0.0"

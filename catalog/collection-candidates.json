@@ -1,1006 +1,6 @@
 [
   {
-    "id": "CAN-COL-20E789408BFEC14E",
-    "suggestedTitle": "RayTracing",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260722-001",
-      "RES-20260724-018",
-      "RES-20260815-003",
-      "RES-DOC-23F8ED177BB3",
-      "RES-DOC-FED96F58F884"
-    ],
-    "sharedTopics": [
-      "RayTracing"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260722-001",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260724-018",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260815-003",
-        "role": "production-case"
-      },
-      {
-        "id": "RES-DOC-23F8ED177BB3",
-        "role": "research"
-      },
-      {
-        "id": "RES-DOC-FED96F58F884",
-        "role": "research"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260722-001",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity Surface Cache GI - Getting Started",
-            "matched": "getting started"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260724-018",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Graphics Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260815-003",
-        "role": "production-case",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Ray tracing the world of Assassin's Creed Shadows",
-            "matched": "Ray tracing the world of Assassin's Creed Shadows"
-          },
-          {
-            "field": "engine",
-            "value": "Anvil / Assassin’s Creed Shadows",
-            "matched": "Assassin's Creed Shadows"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-23F8ED177BB3",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "SOUSA_SIGGRAPH_2025_Final",
-            "matched": "siggraph"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-FED96F58F884",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "sss-siggraph-2025-advances-published",
-            "matched": "siggraph"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "foundation",
-        "implementation",
-        "production-case",
-        "research"
-      ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → production-case: study its production application → research: examine research directions"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-27717F945FDA21A4",
-    "suggestedTitle": "URP",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-002",
-      "RES-20260715-001",
-      "RES-20260717-002",
-      "RES-20260717-004",
-      "RES-20260722-001",
-      "RES-20260723-001",
-      "RES-20260904-028"
-    ],
-    "sharedTopics": [
-      "URP"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260722-001",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260717-004",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260717-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260723-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-028",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260722-001",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity Surface Cache GI - Getting Started",
-            "matched": "getting started"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-004",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260723-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-028",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "foundation",
-        "implementation",
-        "optimization"
-      ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-3CDCA23044C32908",
-    "suggestedTitle": "LOD",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-017",
-      "RES-20260715-008",
-      "RES-20260904-010",
-      "RES-DOC-E32D3A630AB0"
-    ],
-    "sharedTopics": [
-      "LOD"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260714-017",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-008",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-010",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-DOC-E32D3A630AB0",
-        "role": "research"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260714-017",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-008",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-010",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-E32D3A630AB0",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "large_scale_cbt_slides_siggraph_advances_2024",
-            "matched": "siggraph"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "optimization",
-        "research"
-      ],
-      "reason": "optimization: improve measured performance → research: examine research directions"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-47E2CB540268D44F",
-    "suggestedTitle": "Texture",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-015",
-      "RES-20260901-001",
-      "RES-20260904-011",
-      "RES-20260904-017",
-      "RES-20260904-019",
-      "RES-WEB-B56A00AAFF7D"
-    ],
-    "sharedTopics": [
-      "Texture"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260901-001",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-015",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-011",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-017",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-019",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-B56A00AAFF7D",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260901-001",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その１（レンダリング編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-015",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-017",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-019",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-B56A00AAFF7D",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-61F98F9F05E9452C",
-    "suggestedTitle": "ComputeShader",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260715-002",
-      "RES-20260715-003",
-      "RES-20260717-002",
-      "RES-20260717-003",
-      "RES-20260722-001",
-      "RES-20260901-002",
-      "RES-20260901-003",
-      "RES-20260901-004",
-      "RES-20260901-005",
-      "RES-WEB-FEB14BD6991C"
-    ],
-    "sharedTopics": [
-      "ComputeShader"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260722-001",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260717-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260901-002",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260901-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260715-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-003",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260717-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260901-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260901-005",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-FEB14BD6991C",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260722-001",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity Surface Cache GI - Getting Started",
-            "matched": "getting started"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-002",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その２（シミュレーション編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-003",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-004",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-005",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-FEB14BD6991C",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "foundation",
-        "implementation",
-        "optimization"
-      ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-8BFECB2806B87911",
-    "suggestedTitle": "Mobile",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-002",
-      "RES-20260808-003",
-      "RES-20260904-002",
-      "RES-20260904-003",
-      "RES-20260904-004",
-      "RES-20260904-008"
-    ],
-    "sharedTopics": [
-      "Mobile"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260808-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-003",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-008",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260808-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Architecture",
-            "matched": "architecture"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-003",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-004",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-008",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-C4612B34098CE125",
-    "suggestedTitle": "Mesh",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260715-004",
-      "RES-20260715-006",
-      "RES-20260715-007",
-      "RES-20260715-008",
-      "RES-20260724-018",
-      "RES-20260730-003",
-      "RES-20260730-007"
-    ],
-    "sharedTopics": [
-      "Mesh"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260724-018",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260730-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260715-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-006",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-007",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-008",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260730-007",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260724-018",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Graphics Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260730-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Implementing Surface Nets in Godot",
-            "matched": "implementing"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-004",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-006",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-007",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-008",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260730-007",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-D061B232709E0054",
-    "suggestedTitle": "C#",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-011",
-      "RES-20260714-013",
-      "RES-20260714-015",
-      "RES-20260904-005",
-      "RES-20260904-011"
-    ],
-    "sharedTopics": [
-      "C#"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260714-013",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-011",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260714-015",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-005",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-011",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260714-013",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "「IDOLY PRIDE」の着替えのカメラ実装の紹介",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-015",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-005",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-D61989E95E0FA754",
+    "id": "CAN-COL-05C048EF571E110D",
     "suggestedTitle": "Rendering",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -1025,6 +25,13 @@
       "RES-20260904-028",
       "RES-20260907-001",
       "RES-20260928-001",
+      "RES-20261019-001",
+      "RES-20261019-003",
+      "RES-20261019-005",
+      "RES-20261019-006",
+      "RES-20261019-007",
+      "RES-20261019-008",
+      "RES-20261019-009",
       "RES-WEB-536E7979AA74",
       "RES-WEB-843F3ED759B5",
       "RES-WEB-B56A00AAFF7D",
@@ -1056,6 +63,14 @@
       },
       {
         "id": "RES-20260901-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-005",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-007",
         "role": "implementation"
       },
       {
@@ -1120,6 +135,26 @@
       },
       {
         "id": "RES-20260928-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-006",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-008",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-009",
         "role": "optimization"
       },
       {
@@ -1199,6 +234,34 @@
             "field": "title",
             "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
             "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-005",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-007",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-21-visibility-buffer/"
+            ]
           }
         ]
       },
@@ -1397,6 +460,66 @@
         ]
       },
       {
+        "resourceId": "RES-20261019-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-009",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
         "resourceId": "RES-WEB-536E7979AA74",
         "role": "optimization",
         "evidence": [
@@ -1440,7 +563,276 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-E8DBDD5BDD7989A7",
+    "id": "CAN-COL-06F4B14F5852796D",
+    "suggestedTitle": "Texture",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-015",
+      "RES-20260901-001",
+      "RES-20260904-011",
+      "RES-20260904-017",
+      "RES-20260904-019",
+      "RES-WEB-B56A00AAFF7D"
+    ],
+    "sharedTopics": [
+      "Texture"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260901-001",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-015",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-011",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-019",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260901-001",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その１（レンダリング編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-015",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-019",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-12B6CE0264149620",
+    "suggestedTitle": "URP",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-002",
+      "RES-20260715-001",
+      "RES-20260717-002",
+      "RES-20260717-004",
+      "RES-20260722-001",
+      "RES-20260723-001",
+      "RES-20260904-028",
+      "RES-20261019-004"
+    ],
+    "sharedTopics": [
+      "URP"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260717-004",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260717-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260723-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-028",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-004",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-004",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260723-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-028",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "optimization"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-2214E00F7372A82D",
     "suggestedTitle": "Physics",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -1496,6 +888,1056 @@
             "field": "tags",
             "value": "Optimization",
             "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-2D0F84CB7E6D4CE9",
+    "suggestedTitle": "Mesh",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260715-004",
+      "RES-20260715-006",
+      "RES-20260715-007",
+      "RES-20260715-008",
+      "RES-20260724-018",
+      "RES-20260730-003",
+      "RES-20260730-007"
+    ],
+    "sharedTopics": [
+      "Mesh"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260724-018",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260730-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260715-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-006",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-007",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-008",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260730-007",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260724-018",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Graphics Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260730-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Implementing Surface Nets in Godot",
+            "matched": "implementing"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-007",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260730-007",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-59984DEDAAF6160B",
+    "suggestedTitle": "LOD",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-017",
+      "RES-20260715-008",
+      "RES-20260904-010",
+      "RES-DOC-E32D3A630AB0"
+    ],
+    "sharedTopics": [
+      "LOD"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260714-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-008",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-010",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-DOC-E32D3A630AB0",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260714-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-010",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-E32D3A630AB0",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "large_scale_cbt_slides_siggraph_advances_2024",
+            "matched": "siggraph"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "optimization",
+        "research"
+      ],
+      "reason": "optimization: improve measured performance → research: examine research directions"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-900E1FB9E16BE7D7",
+    "suggestedTitle": "RayTracing",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260722-001",
+      "RES-20260724-018",
+      "RES-DOC-23F8ED177BB3",
+      "RES-DOC-FED96F58F884"
+    ],
+    "sharedTopics": [
+      "RayTracing"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260724-018",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-DOC-23F8ED177BB3",
+        "role": "research"
+      },
+      {
+        "id": "RES-DOC-FED96F58F884",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260724-018",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Graphics Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-23F8ED177BB3",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "SOUSA_SIGGRAPH_2025_Final",
+            "matched": "siggraph"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-FED96F58F884",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "sss-siggraph-2025-advances-published",
+            "matched": "siggraph"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "research"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → research: examine research directions"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-997B1717EAD8DF35",
+    "suggestedTitle": "Mobile",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-002",
+      "RES-20260808-003",
+      "RES-20260904-002",
+      "RES-20260904-003",
+      "RES-20260904-004",
+      "RES-20260904-008",
+      "RES-20261019-004"
+    ],
+    "sharedTopics": [
+      "Mobile"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260808-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-008",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-004",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260808-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Architecture",
+            "matched": "architecture"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-A642B58FF7A07DAD",
+    "suggestedTitle": "ComputeShader",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260715-002",
+      "RES-20260715-003",
+      "RES-20260717-002",
+      "RES-20260717-003",
+      "RES-20260722-001",
+      "RES-20260901-002",
+      "RES-20260901-003",
+      "RES-20260901-004",
+      "RES-20260901-005",
+      "RES-20261019-005",
+      "RES-20261019-007",
+      "RES-WEB-FEB14BD6991C"
+    ],
+    "sharedTopics": [
+      "ComputeShader"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260717-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260901-002",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260901-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-005",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-007",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260715-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260717-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260901-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260901-005",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-FEB14BD6991C",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-002",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その２（シミュレーション編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-005",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-007",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-21-visibility-buffer/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-005",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-FEB14BD6991C",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "optimization"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-B819BAC7097782E5",
+    "suggestedTitle": "C#",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-011",
+      "RES-20260714-013",
+      "RES-20260714-015",
+      "RES-20260904-005",
+      "RES-20260904-011"
+    ],
+    "sharedTopics": [
+      "C#"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260714-013",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-011",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260714-015",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-005",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-011",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260714-013",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "「IDOLY PRIDE」の着替えのカメラ実装の紹介",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-015",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-005",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-E780E6EE38DEAF0C",
+    "suggestedTitle": "Culling",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-016",
+      "RES-20260714-017",
+      "RES-20260715-002",
+      "RES-20260715-006",
+      "RES-20260723-003",
+      "RES-20260904-001",
+      "RES-20261019-001",
+      "RES-20261019-004",
+      "RES-20261019-005",
+      "RES-20261019-006"
+    ],
+    "sharedTopics": [
+      "Culling"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20261019-005",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-016",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260714-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-006",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260723-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-006",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20261019-005",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-016",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260723-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-EACD1B793C2AE397",
+    "suggestedTitle": "Vulkan",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20261019-005",
+      "RES-20261019-007",
+      "RES-WEB-FEB14BD6991C"
+    ],
+    "sharedTopics": [
+      "Vulkan"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20261019-005",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-007",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-FEB14BD6991C",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20261019-005",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-007",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-21-visibility-buffer/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-FEB14BD6991C",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
           }
         ]
       }
