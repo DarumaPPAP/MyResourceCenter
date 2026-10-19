@@ -1,6 +1,6 @@
 # 登録Webサイト一覧
 
-登録件数: **105**
+登録件数: **115**
 
 > 正本データは `catalog/websites.json`。このファイルは人間がGitHub上で一覧確認するための生成物です。
 
@@ -119,3 +119,13 @@
 | RES-20261009-002 | Unity URPで実装するWeighted OIT - 透明オブジェクト描画の順序依存問題を解決する | KAYAC Engineers' Blog | 有用資料 | Reviewed | [Open](https://techblog.kayac.com/2025/12/08/100000) |
 | RES-20261009-003 | 27'000 dragons and 10'000 lights: GPU-Driven Clustered Forward Renderer | logdahl.net | 有用資料 | Reviewed | [Open](https://logdahl.net/p/gpu-driven) |
 | RES-WEB-FEB14BD6991C | GPUスキニングの基礎と比較：LBS・DQSとVertex・Compute・Mesh Shader | Shader.jp | 有用資料 | Reviewed | [Open](https://www.shader.jp/blog/graphics-samples-gpu-skinning/) |
+| RES-20261019-001 | GPU駆動レンダリングへの取り組み | カプコン技研 | 有用資料 | Triaged | [Open](https://www.docswell.com/s/CAPCOM_RandD/Z2GP4Z-2022-07-15-121419) |
+| RES-20261019-002 | DirectXの話 第190回：Work Graph 事始め その1 | もんしょの巣穴 | 有用資料 | Triaged | [Open](https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC190%E5%9B%9E) |
+| RES-20261019-003 | GPUレンダリング： 3Dグラフィックスのス新しい戦略 | GarageFarm.NET | 有用資料 | Triaged | [Open](https://garagefarm.net/jp-blog/gpu-rendering-a-comprehensive-guide-for-2025) |
+| RES-20261019-004 | GPU レンダリングを最適化する | Android Developers | 有用資料 | Triaged | [Open](https://developer.android.com/develop/xr/unity/performance/gpu-rendering?hl=ja) |
+| RES-20261019-005 | Vulkan 発展編05 GPU Driven Rendering：ComputeとIndirectで描画量を決める | Shader.jp | 有用資料 | Triaged | [Open](https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/) |
+| RES-20261019-006 | 【CEDEC2018】最新タイトルのグラフィックス最適化事例 | カプコン技研 | 有用資料 | Triaged | [Open](https://www.docswell.com/s/CAPCOM_RandD/ZXYVJG-cedec2018) |
+| RES-20261019-007 | Vulkan 第21回 Visibility Bufferで材質評価を後段へ移す | Shader.jp | 有用資料 | Triaged | [Open](https://www.shader.jp/blog/vulkan-21-visibility-buffer/) |
+| RES-20261019-008 | レンダリングはまだ進化しているか？ | カプコン技研 | 有用資料 | Triaged | [Open](https://www.docswell.com/s/CAPCOM_RandD/ZRXJP2-RE2023) |
+| RES-20261019-009 | DirectXの話 第182回：Visibility Buffer | もんしょの巣穴 | 有用資料 | Triaged | [Open](https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC182%E5%9B%9E) |
+| RES-20261019-010 | Test05 — Reversed ZとDepth Buffer | nagakagachi | 有用資料 | Triaged | [Open](https://nagakagachi.github.io/lab/webgpu/introduction/test05/) |
