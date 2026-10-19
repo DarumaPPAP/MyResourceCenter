@@ -128,4 +128,4 @@
 | RES-20261019-007 | Vulkan 第21回 Visibility Bufferで材質評価を後段へ移す | Shader.jp | 有用資料 | Triaged | [Open](https://www.shader.jp/blog/vulkan-21-visibility-buffer/) |
 | RES-20261019-008 | レンダリングはまだ進化しているか？ | カプコン技研 | 有用資料 | Triaged | [Open](https://www.docswell.com/s/CAPCOM_RandD/ZRXJP2-RE2023) |
 | RES-20261019-009 | DirectXの話 第182回：Visibility Buffer | もんしょの巣穴 | 有用資料 | Triaged | [Open](https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC182%E5%9B%9E) |
-| RES-20261019-010 | WebGPU introduction test05（本文取得待ち） | 未確認 | 有用資料 | Inbox | [Open](https://nagakagachi.github.io/lab/webgpu/introduction/test05/) |
+| RES-20261019-010 | Test05 — Reversed ZとDepth Buffer | nagakagachi | 有用資料 | Triaged | [Open](https://nagakagachi.github.io/lab/webgpu/introduction/test05/) |

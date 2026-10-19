@@ -43,7 +43,7 @@
   "counts": {
     "resources": 231,
     "default_eligible_resources": 70,
-    "investigation_eligible_resources": 140,
+    "investigation_eligible_resources": 141,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -6187,25 +6187,25 @@
     },
     {
       "resource_id": "RES-20261019-010",
-      "title": "WebGPU introduction test05（本文取得待ち）",
+      "title": "Test05 — Reversed ZとDepth Buffer",
       "source_uri": "https://nagakagachi.github.io/lab/webgpu/introduction/test05/",
       "drive_file_id": null,
-      "publisher": null,
+      "publisher": "nagakagachi",
       "kind": "website",
       "topics": [],
       "tags": [],
-      "summary": "Catalog entry: WebGPU introduction test05（本文取得待ち）",
+      "summary": "WebGPUのReversed Zを2つのCubeとDepth Bufferで検証するTypeScriptの学習デモ。depth32float、greater深度比較、Depth可視化、WGSLのコードと操作手順を公開している。",
       "key_facts": [],
-      "review_state": "Inbox",
+      "review_state": "Triaged",
       "use_state": "Reference",
-      "confidence": "Unverified",
-      "freshness": "Unknown",
+      "confidence": "Medium",
+      "freshness": "Current",
       "source_note": null,
       "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,
-        "investigation": false
+        "investigation": true
       }
     },
     {

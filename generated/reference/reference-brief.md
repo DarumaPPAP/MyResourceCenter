@@ -4,7 +4,7 @@
 
 - Snapshot: `ref-060FD63D8AE72D04`
 - Source revision: `sha256:e5f6b7d521e1c0bad2fda58ebd36c9e234d8a621d24c39b8dd5cc08a0806c4ad`
-- Resources: 231 (70 default / 140 investigation)
+- Resources: 231 (70 default / 141 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 

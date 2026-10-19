@@ -1416,7 +1416,9 @@
     "url": "https://garagefarm.net/jp-blog/gpu-rendering-a-comprehensive-guide-for-2025",
     "canonicalUrl": "https://garagefarm.net/jp-blog/gpu-rendering-a-comprehensive-guide-for-2025",
     "publisher": "GarageFarm.NET",
-    "authors": [],
+    "authors": [
+      "GarageFarm.NET"
+    ],
     "publishedAt": "2025-08-22",
     "registeredAt": "2026-10-19",
     "lastVerifiedAt": "2026-10-19",
@@ -1464,7 +1466,9 @@
     "url": "https://developer.android.com/develop/xr/unity/performance/gpu-rendering?hl=ja",
     "canonicalUrl": "https://developer.android.com/develop/xr/unity/performance/gpu-rendering?hl=ja",
     "publisher": "Android Developers",
-    "authors": [],
+    "authors": [
+      "Android Developers"
+    ],
     "publishedAt": "2026-05-19",
     "registeredAt": "2026-10-19",
     "lastVerifiedAt": "2026-10-19",
@@ -1677,8 +1681,10 @@
     "url": "https://www.docswell.com/s/CAPCOM_RandD/ZRXJP2-RE2023",
     "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/ZRXJP2-RE2023",
     "publisher": "カプコン技研",
-    "authors": [],
-    "publishedAt": null,
+    "authors": [
+      "カプコン技研"
+    ],
+    "publishedAt": "2023-11-27",
     "registeredAt": "2026-10-19",
     "lastVerifiedAt": "2026-10-19",
     "contentType": "conference-slides",
@@ -1776,31 +1782,36 @@
   {
     "id": "RES-20261019-010",
     "kind": "website",
-    "title": "WebGPU introduction test05（本文取得待ち）",
+    "title": "Test05 — Reversed ZとDepth Buffer",
     "url": "https://nagakagachi.github.io/lab/webgpu/introduction/test05/",
     "canonicalUrl": "https://nagakagachi.github.io/lab/webgpu/introduction/test05/",
-    "publisher": null,
-    "authors": [],
-    "publishedAt": null,
+    "publisher": "nagakagachi",
+    "authors": [
+      "nagakagachi"
+    ],
+    "publishedAt": "2026-10-17",
     "registeredAt": "2026-10-19",
-    "lastVerifiedAt": null,
-    "contentType": null,
+    "lastVerifiedAt": "2026-10-19",
+    "contentType": "interactive-demo",
     "domains": [],
     "topics": [],
     "engines": [],
     "languages": [],
-    "summary": null,
+    "summary": "WebGPUのReversed Zを2つのCubeとDepth Bufferで検証するTypeScriptの学習デモ。depth32float、greater深度比較、Depth可視化、WGSLのコードと操作手順を公開している。",
     "keyFacts": [],
-    "constraints": [],
-    "reviewState": "Inbox",
+    "constraints": [
+      "公開日は公開元GitHubの初出コミット日（2026-10-17）による代用。サイト掲載日とは限らない。",
+      "実験デモは学習目的。UnityやDirect3D 12との挙動・性能の同一性を保証しない。"
+    ],
+    "reviewState": "Triaged",
     "useState": "Reference",
-    "confidence": "Unverified",
-    "freshness": "Unknown",
+    "confidence": "Medium",
+    "freshness": "Current",
     "sourceNote": null,
     "tags": [],
     "category": "Tech",
     "visibility": "public-metadata",
-    "titleProvenance": "url-fallback",
-    "titleStatus": "pending"
+    "titleProvenance": "source-repository-frontmatter",
+    "titleStatus": "resolved"
   }
 ]
