@@ -1,0 +1,121 @@
+name: Sync validated public catalog to Portal
+
+on:
+  workflow_run:
+    workflows: ["Validate Resource Library"]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: mrc-to-portal-public-catalog
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # workflow_run is privileged. Process ONLY validated main pushes from this repo.
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'push' &&
+      github.event.workflow_run.head_branch == 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Skip superseded validation runs
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/${GITHUB_REPOSITORY}/commits/main" --jq '.sha')"
+          if [[ "$current" == "$SOURCE_SHA" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping superseded source commit $SOURCE_SHA (main is $current)."
+            echo "current=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download validated allowlisted projection
+        if: steps.latest.outputs.current == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALIDATION_RUN: ${{ github.event.workflow_run.id }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/public-catalog"
+          gh run download "$VALIDATION_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name public-catalog-pr4 --dir "$RUNNER_TEMP/public-catalog"
+
+      - name: Authenticate to the Portal repository
+        if: steps.latest.outputs.current == 'true'
+        id: portal-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.MRC_PORTAL_APP_ID }}
+          private-key: ${{ secrets.MRC_PORTAL_APP_PRIVATE_KEY }}
+          owner: DarumaPPAP
+          repositories: MyResourceCenter-Portal
+          permission-contents: write
+          permission-pull-requests: write
+
+      - name: Checkout Portal
+        if: steps.latest.outputs.current == 'true'
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: DarumaPPAP/MyResourceCenter-Portal
+          ref: main
+          token: ${{ steps.portal-token.outputs.token }}
+          path: portal
+          fetch-depth: 0
+
+      - name: Import and validate the Portal projection
+        if: steps.latest.outputs.current == 'true'
+        working-directory: portal
+        run: |
+          set -euo pipefail
+          python -m pip install --requirement tools/thumbnail-requirements.txt
+          python tools/sync_public_projection.py --projection "$RUNNER_TEMP/public-catalog"
+          python tools/test_sync_public_projection.py
+          python tools/validate_portal.py
+          python tools/validate_browser_viewer.py
+          node tools/test_repositories.cjs
+          node tools/test_human_portal.cjs
+          node tools/test_home.cjs
+          node tools/test_filter_state.cjs
+
+      - name: Open or update the single Portal sync PR
+        if: steps.latest.outputs.current == 'true'
+        working-directory: portal
+        env:
+          GH_TOKEN: ${{ steps.portal-token.outputs.token }}
+          SYNC_BRANCH: sync/mrc-public-catalog
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- catalog assets/generated
+          if git diff --cached --quiet; then
+            echo "No public changes; Portal sync PR is not needed."
+            exit 0
+          fi
+
+          git config user.name "mrc-portal-sync[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$SYNC_BRANCH"
+          git commit -m "chore: sync MRC public projection $(printf '%.12s' "$SOURCE_SHA")"
+          git push --force-with-lease origin "HEAD:refs/heads/$SYNC_BRANCH"
+
+          existing="$(gh pr list --repo DarumaPPAP/MyResourceCenter-Portal \
+            --state open --head "$SYNC_BRANCH" --json number --jq '.[0].number // empty')"
+          if [[ -n "$existing" ]]; then
+            echo "Updated existing Portal sync PR #$existing."
+          else
+            gh pr create --repo DarumaPPAP/MyResourceCenter-Portal \
+              --base main --head "$SYNC_BRANCH" \
+              --title "Sync validated MyResourceCenter public catalog" \
+              --body "Automated, review-gated import of MyResourceCenter's validated allowlist-only public projection. Source commit: $SOURCE_SHA. Only public Catalog and derived assets are changed. Portal CI must pass before merge; private Source Notes, Evidence, Originals and operational metadata stay out of this repository."
+          fi
