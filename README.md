@@ -156,3 +156,16 @@ GitHub roots normalize trailing slash, `.git`, and HTTP to HTTPS. Nested URLs, c
 `security/public-schema.json` generates `build/public-catalog/repositories.json` from visible Resources as a Repository-only public projection. It does not broaden Document summary publication. The Portal consumes this derived shape, never the private registry. CAS and FSR2 are explicitly selected implementation migrations; IDs, Collections and Relations are retained, Website-only fields are removed. Shared Site Icon caches remain private; public assets require actual references.
 
 MVP excludes source/README mirrors, GitHub live dashboards, new classification axes and volatile canonical facts.
+
+## Portal public catalog synchronization
+
+After a successful `Validate Resource Library` run on `main`, `.github/workflows/sync-portal-public-catalog.yml` downloads the **validated** allowlist-only `public-catalog-pr4` artifact. It checks that the validated source SHA is still `main`, then asks `MyResourceCenter-Portal` to import the public projection. Changes go to a single reviewable Portal PR (`sync/mrc-public-catalog`); nothing is auto-merged or deployed from this repository.
+
+**One-time cross-repository authorization:** install a dedicated GitHub App on `DarumaPPAP/MyResourceCenter-Portal` with **Contents: read/write** and **Pull requests: read/write**, and set these two **MyResourceCenter Actions secrets**:
+
+- `MRC_PORTAL_APP_ID`: installed GitHub App ID
+- `MRC_PORTAL_APP_PRIVATE_KEY`: that App's private key (PEM)
+
+Do not use the repository-scoped `GITHUB_TOKEN` to write to the other repository. Without these secrets the sync workflow cannot open Portal PRs; a passing Resource Center validation alone does **not** imply a successful Portal update. Review the Portal PR and its full CI before merge/deploy. Private Resource rows, source notes, original documents, evidence, and logs never cross the public projection boundary.
+
+The Portal importer uses legacy static catalog shards for compatibility. New Website/Repository public metadata and approved Collection memberships are automatically handled. Changes to the original Document inventory require a separate reviewed migration and make the importer fail explicitly; they must never silently bypass the Portal's Drive inventory checks.
