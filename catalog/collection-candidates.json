@@ -1122,93 +1122,6 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-900E1FB9E16BE7D7",
-    "suggestedTitle": "RayTracing",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260722-001",
-      "RES-20260724-018",
-      "RES-DOC-23F8ED177BB3",
-      "RES-DOC-FED96F58F884"
-    ],
-    "sharedTopics": [
-      "RayTracing"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260722-001",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260724-018",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-DOC-23F8ED177BB3",
-        "role": "research"
-      },
-      {
-        "id": "RES-DOC-FED96F58F884",
-        "role": "research"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260722-001",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity Surface Cache GI - Getting Started",
-            "matched": "getting started"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260724-018",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Graphics Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-23F8ED177BB3",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "SOUSA_SIGGRAPH_2025_Final",
-            "matched": "siggraph"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-FED96F58F884",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "sss-siggraph-2025-advances-published",
-            "matched": "siggraph"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "foundation",
-        "implementation",
-        "research"
-      ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → research: examine research directions"
-    },
-    "status": "pending-review"
-  },
-  {
     "id": "CAN-COL-997B1717EAD8DF35",
     "suggestedTitle": "Mobile",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
@@ -1677,6 +1590,115 @@
         "optimization"
       ],
       "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-E0E8D00A32469828",
+    "suggestedTitle": "RayTracing",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260722-001",
+      "RES-20260724-018",
+      "RES-20260815-003",
+      "RES-DOC-23F8ED177BB3",
+      "RES-DOC-FED96F58F884"
+    ],
+    "sharedTopics": [
+      "RayTracing"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260724-018",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260815-003",
+        "role": "production-case"
+      },
+      {
+        "id": "RES-DOC-23F8ED177BB3",
+        "role": "research"
+      },
+      {
+        "id": "RES-DOC-FED96F58F884",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260724-018",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Graphics Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260815-003",
+        "role": "production-case",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Ray tracing the world of Assassin's Creed Shadows",
+            "matched": "Ray tracing the world of Assassin's Creed Shadows"
+          },
+          {
+            "field": "engine",
+            "value": "Anvil / Assassin’s Creed Shadows",
+            "matched": "Assassin's Creed Shadows"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-23F8ED177BB3",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "SOUSA_SIGGRAPH_2025_Final",
+            "matched": "siggraph"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-FED96F58F884",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "sss-siggraph-2025-advances-published",
+            "matched": "siggraph"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "production-case",
+        "research"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → production-case: study its production application → research: examine research directions"
     },
     "status": "pending-review"
   },
