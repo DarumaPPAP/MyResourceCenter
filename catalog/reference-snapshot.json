@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-B1BDB1221F5F8679",
-  "source_revision": "sha256:142ff0df08a179e00bb6958fee32d318733b0866782a0fb93397d23956309f6e",
+  "snapshot_revision": "ref-D77744E5D6466333",
+  "source_revision": "sha256:40af005d306ac22783674e429a6645eb404230046f9b166fe04de8e1d7477edf",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 221,
+    "resources": 231,
     "default_eligible_resources": 70,
-    "investigation_eligible_resources": 131,
+    "investigation_eligible_resources": 140,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -5916,6 +5916,296 @@
       "eligibility": {
         "default": true,
         "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-001",
+      "title": "GPU駆動レンダリングへの取り組み",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/Z2GP4Z-2022-07-15-121419",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "RE ENGINE / GPU Driven Rendering / Indirect Drawing / GPU Culling / Parallel Render Commands"
+      ],
+      "tags": [
+        "Rendering",
+        "Optimization",
+        "Culling",
+        "DirectX"
+      ],
+      "summary": "GCC 2016のカプコン講演。中間描画コマンド、メッシュレンダラ、GPU駆動によるカリング・描画指示を説明する。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Stale",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-002",
+      "title": "DirectXの話 第190回：Work Graph 事始め その1",
+      "source_uri": "https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC190%E5%9B%9E",
+      "drive_file_id": null,
+      "publisher": "もんしょの巣穴",
+      "kind": "website",
+      "topics": [
+        "Direct3D 12 / Work Graph / GPU Driven Dispatch / ExecuteIndirect / Shader Model 6.8"
+      ],
+      "tags": [
+        "DirectX",
+        "ComputeShader",
+        "Rendering"
+      ],
+      "summary": "Direct3D 12 Work Graphの基本概念と、当時のプレビューAPIを使う初期化・コンパイル手順を解説する。記載の対応状況は2023年12月時点。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Aging",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-003",
+      "title": "GPUレンダリング： 3Dグラフィックスのス新しい戦略",
+      "source_uri": "https://garagefarm.net/jp-blog/gpu-rendering-a-comprehensive-guide-for-2025",
+      "drive_file_id": null,
+      "publisher": "GarageFarm.NET",
+      "kind": "website",
+      "topics": [
+        "GPU Rendering / Offline Rendering / 3D DCC / Render Farm / CPU versus GPU"
+      ],
+      "tags": [
+        "Rendering",
+        "Performance"
+      ],
+      "summary": "GPUによる3D制作・オフラインレンダリングを中心に、DCC、VRAM、CPUとの役割分担や運用条件を概説する。ゲームのリアルタイムGPU Driven Renderingとは別領域。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-004",
+      "title": "GPU レンダリングを最適化する",
+      "source_uri": "https://developer.android.com/develop/xr/unity/performance/gpu-rendering?hl=ja",
+      "drive_file_id": null,
+      "publisher": "Android Developers",
+      "kind": "website",
+      "topics": [
+        "Android XR / Unity / GPU Resident Drawer / GPU Occlusion Culling / URP Forward+ / Vulkan Buffer Discards"
+      ],
+      "tags": [
+        "Unity",
+        "URP",
+        "Mobile",
+        "Culling",
+        "Optimization"
+      ],
+      "summary": "Android XR向けUnityアプリのGPU最適化ガイド。GPU Resident Drawer、GPU Occlusion Culling、VulkanのBuffer Discardsなど、対象環境に依存する設定を説明する。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-005",
+      "title": "Vulkan 発展編05 GPU Driven Rendering：ComputeとIndirectで描画量を決める",
+      "source_uri": "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Vulkan / GPU Driven Rendering / Compute Shader / Meshlet Culling / Indirect Mesh Shader Dispatch"
+      ],
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "ComputeShader",
+        "Culling"
+      ],
+      "summary": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-006",
+      "title": "【CEDEC2018】最新タイトルのグラフィックス最適化事例",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/ZXYVJG-cedec2018",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "RE ENGINE / AABB SIMD Optimization / Frustum Culling / ExecuteIndirect / GPU Occlusion Culling"
+      ],
+      "tags": [
+        "Rendering",
+        "Optimization",
+        "Culling",
+        "Performance"
+      ],
+      "summary": "CEDEC 2018のカプコン講演。SIMDでのAABB・視錐台カリング処理と、Indirect Draw・オクルージョンカリングなどの実装事例を紹介する。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Stale",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-007",
+      "title": "Vulkan 第21回 Visibility Bufferで材質評価を後段へ移す",
+      "source_uri": "https://www.shader.jp/blog/vulkan-21-visibility-buffer/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Vulkan / Visibility Buffer / Deferred Material Evaluation / Material Classification / Tiled Lighting"
+      ],
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "Shader",
+        "ComputeShader"
+      ],
+      "summary": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-008",
+      "title": "レンダリングはまだ進化しているか？",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/ZRXJP2-RE2023",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "RE ENGINE / Rendering Evolution / Game Graphics / RE:2023"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "Optimization"
+      ],
+      "summary": "カプコンのRE:2023公開講演資料。レンダリング技術の進展をテーマにしたスライド。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Aging",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-009",
+      "title": "DirectXの話 第182回：Visibility Buffer",
+      "source_uri": "https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC182%E5%9B%9E",
+      "drive_file_id": null,
+      "publisher": "もんしょの巣穴",
+      "kind": "website",
+      "topics": [
+        "Direct3D 12 / Visibility Buffer / Material Classification / Deferred Texture / Tile-Based Indirect Draw"
+      ],
+      "tags": [
+        "DirectX",
+        "Rendering",
+        "Shader",
+        "Optimization"
+      ],
+      "summary": "32-bit Visibility BufferへのDraw・Polygon IDの格納、タイル単位の材質分類、間接描画の実装方針と制約を解説する。",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Aging",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261019-010",
+      "title": "WebGPU introduction test05（本文取得待ち）",
+      "source_uri": "https://nagakagachi.github.io/lab/webgpu/introduction/test05/",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: WebGPU introduction test05（本文取得待ち）",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
       }
     },
     {
