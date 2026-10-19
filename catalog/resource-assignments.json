@@ -4752,6 +4752,86 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-20261019-001",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-002",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-003",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-004",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-005",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-006",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-007",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-008",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-009",
+    "collectionAssignment": "unassigned",
+    "reason": "登録時のコレクション評価: メタデータのみではHigh-confidence membershipを確定しない（候補レビュー待ち）",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261019-010",
+    "collectionAssignment": "unassigned",
+    "reason": "本文未取得のためコレクション判定の根拠不足",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-DOC-123930B56625",
     "collectionAssignment": "unassigned",
     "reason": "no specific existing collection match",
