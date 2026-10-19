@@ -2,8 +2,8 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-D77744E5D6466333`
-- Source revision: `sha256:40af005d306ac22783674e429a6645eb404230046f9b166fe04de8e1d7477edf`
+- Snapshot: `ref-060FD63D8AE72D04`
+- Source revision: `sha256:e5f6b7d521e1c0bad2fda58ebd36c9e234d8a621d24c39b8dd5cc08a0806c4ad`
 - Resources: 231 (70 default / 140 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
