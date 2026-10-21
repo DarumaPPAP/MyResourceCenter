@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 231,
+  "count": 232,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -4823,6 +4823,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://nagakagachi.github.io/lab/webgpu/introduction/test05/"
+      }
+    },
+    {
+      "resourceId": "RES-20261021-001",
+      "kind": "repository",
+      "title": "Narimono（鳴物）",
+      "category": null,
+      "topics": [
+        "Unity 6 / AudioSource pooling / ScriptableObject Audio Cue / 3D audio distance culling / fade / concurrency control"
+      ],
+      "tags": [
+        "Unity",
+        "C#",
+        "Audio"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/SoraneDev/Narimono"
       }
     },
     {
