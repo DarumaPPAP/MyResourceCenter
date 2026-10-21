@@ -653,6 +653,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-2F0016D211A4EE17",
+    "resourceId": "RES-20261021-001",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-2F85A3943A013F7F",
     "resourceId": "RES-20260717-005",
     "collectionId": "COL-SHADER-OPTIMIZATION",
