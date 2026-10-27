@@ -589,6 +589,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-2C2964C328DA339C",
+    "resourceId": "RES-20261027-003",
+    "collectionId": "COL-AI-AGENT-ENGINEERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [
+        "AIAgent"
+      ],
+      "metadataSupport": [
+        "AIAgent"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-2C3014E124CF110B",
     "resourceId": "RES-20260904-013",
     "collectionId": "COL-CHARACTER-RENDERING",
