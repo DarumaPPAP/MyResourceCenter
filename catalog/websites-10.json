@@ -1241,5 +1241,263 @@
     "visibility": "public-metadata",
     "titleProvenance": "source-repository-frontmatter",
     "titleStatus": "resolved"
+  },
+  {
+    "id": "RES-20261027-001",
+    "kind": "website",
+    "title": "巨人に学ぶテストコードアンチパターン",
+    "url": "https://zenn.dev/rakuten_tech/articles/test_review_best_practices_ja",
+    "canonicalUrl": "https://zenn.dev/rakuten_tech/articles/test_review_best_practices_ja",
+    "publisher": "Rakuten Volunteers Tech Blog",
+    "authors": [
+      "日暮 立"
+    ],
+    "publishedAt": "2025-08-29",
+    "registeredAt": "2026-10-27",
+    "lastVerifiedAt": "2026-10-27",
+    "contentType": "technical-article",
+    "domains": [
+      "Programming"
+    ],
+    "topics": [
+      "Test Code / DAMP / DRY / Readability / Narrow Assertions / Over-mocking / Test Naming"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "テストコードでの過度なDRY適用、条件分岐を持つテスト、過剰なMock、曖昧なテスト名をアンチパターンとして扱い、読みやすく原因を特定しやすいテストの書き方をJava・Spockの例で説明する。",
+    "keyFacts": [
+      "テストでは変更時の共通化よりも、意図が読み取れるDAMPを重視する場面がある。",
+      "テスト内のif文や過度なMockは、検証対象の振る舞いや失敗理由を見えにくくする。"
+    ],
+    "constraints": [
+      "コード例はJava/Spockであり、Unity/C#への適用はテスト設計の原則を読み替える必要がある。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20261027-001.md",
+    "tags": [],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "derivedSummary": {
+      "text": "テストコードでの過度なDRY適用、条件分岐を持つテスト、過剰なMock、曖昧なテスト名をアンチパターンとして扱い、読みやすく原因を特定しやすいテストの書き方をJava・Spockの例で説明する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://zenn.dev/rakuten_tech/articles/test_review_best_practices_ja"
+      ]
+    }
+  },
+  {
+    "id": "RES-20261027-002",
+    "kind": "website",
+    "title": "自動テストの肥大化とどう向き合うか",
+    "url": "https://zenn.dev/frontendflat/articles/automated-test-size-tradeoff",
+    "canonicalUrl": "https://zenn.dev/frontendflat/articles/automated-test-size-tradeoff",
+    "publisher": "株式会社FLAT テックブログ",
+    "authors": [
+      "山村 祐貴"
+    ],
+    "publishedAt": "2026-07-06",
+    "registeredAt": "2026-10-27",
+    "lastVerifiedAt": "2026-10-27",
+    "contentType": "technical-article",
+    "domains": [
+      "Programming",
+      "Tools"
+    ],
+    "topics": [
+      "Automated Testing / Small Medium Large Tests / Test Size / CI Execution Time / Test Reliability / Trade-off"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "自動テストの肥大化を実行時間と変更への安心感から捉え、Small/Medium/Largeのサイズ分類、テスト粒度と忠実性のトレードオフ、AIへのテスト戦略の伝え方を考察する。",
+    "keyFacts": [
+      "テストサイズを実行速度と決定性などの運用特性で整理する。",
+      "小さいテストに寄せても、本番環境に近い統合箇所を見逃すリスクがある。"
+    ],
+    "constraints": [
+      "筆者の意見と特定のWebアプリ開発環境を前提とし、実行時間等の事例はUnity環境へ直接一般化できない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20261027-002.md",
+    "tags": [
+      "Performance",
+      "Optimization",
+      "Build"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "derivedSummary": {
+      "text": "自動テストの肥大化を実行時間と変更への安心感から捉え、Small/Medium/Largeのサイズ分類、テスト粒度と忠実性のトレードオフ、AIへのテスト戦略の伝え方を考察する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://zenn.dev/frontendflat/articles/automated-test-size-tradeoff"
+      ]
+    }
+  },
+  {
+    "id": "RES-20261027-003",
+    "kind": "website",
+    "title": "AI前提でE2Eテストを設計し直した話",
+    "url": "https://zenn.dev/asuene/articles/e2e-test-ai-driven-management",
+    "canonicalUrl": "https://zenn.dev/asuene/articles/e2e-test-ai-driven-management",
+    "publisher": "アスエネテックブログ",
+    "authors": [
+      "田代 豊"
+    ],
+    "publishedAt": "2026-07-28",
+    "registeredAt": "2026-10-27",
+    "lastVerifiedAt": "2026-10-27",
+    "contentType": "technical-article",
+    "domains": [
+      "Programming",
+      "AI",
+      "Tools"
+    ],
+    "topics": [
+      "AI Coding Agent / E2E Test / Gherkin / YAML Test Case Management / Test ID / Human AI Review"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "AIコーディングエージェントを前提にE2Eテスト作成と更新を設計し、Gherkin形式のYAMLテストケース管理、テストID、仕様レビューと生成コードレビューの役割分担を紹介する。",
+    "keyFacts": [
+      "テストケースをGiven/When/Then形式でYAMLに保存し、IDや優先度で管理する。",
+      "AIによる作成コスト低下を理由に正常系E2Eを広くカバーする判断を紹介する。"
+    ],
+    "constraints": [
+      "実践事例はフロントエンドとバックエンドが分離したWebアプリであり、E2E増加方針のコスト・品質効果が他環境でも成立するとは限らない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20261027-003.md",
+    "tags": [
+      "AI",
+      "AIAgent"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "derivedSummary": {
+      "text": "AIコーディングエージェントを前提にE2Eテスト作成と更新を設計し、Gherkin形式のYAMLテストケース管理、テストID、仕様レビューと生成コードレビューの役割分担を紹介する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://zenn.dev/asuene/articles/e2e-test-ai-driven-management"
+      ]
+    }
+  },
+  {
+    "id": "RES-20261027-004",
+    "kind": "website",
+    "title": "テストコードの設計について考える",
+    "url": "https://zenn.dev/ikemo/articles/test-code-design",
+    "canonicalUrl": "https://zenn.dev/ikemo/articles/test-code-design",
+    "publisher": "Zenn",
+    "authors": [
+      "Hideki Ikemoto"
+    ],
+    "publishedAt": "2022-01-08",
+    "registeredAt": "2026-10-27",
+    "lastVerifiedAt": "2026-10-27",
+    "contentType": "technical-article",
+    "domains": [
+      "Programming"
+    ],
+    "topics": [
+      "Software Test Design / Logic Tests / Mistake-proofing / Boundary Values / Unit Test Scope / Mutation Testing"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "機能テストの設計で「ロジック検証」と「ポカヨケ」を分けて考え、何をどの粒度でテストするか、境界値設計、テストの目的を考察する。",
+    "keyFacts": [
+      "ロジック検証と不注意による破綻を防ぐポカヨケをテスト目的として区別する。",
+      "コードを通すこと自体を目的化せず、同値分割や境界値などのテスト設計を重視する。"
+    ],
+    "constraints": [
+      "筆者のPython/Djangoチーム開発経験が前提であり、E2Eや非機能テスト、実際のテストコード記法は主題に含まれない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Aging",
+    "sourceNote": "sources/websites/notes/RES-20261027-004.md",
+    "tags": [],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "derivedSummary": {
+      "text": "機能テストの設計で「ロジック検証」と「ポカヨケ」を分けて考え、何をどの粒度でテストするか、境界値設計、テストの目的を考察する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://zenn.dev/ikemo/articles/test-code-design"
+      ]
+    }
+  },
+  {
+    "id": "RES-20261027-005",
+    "kind": "website",
+    "title": "テストの抜け漏れを防ぐ「コードカバレッジ」6つの種類と基準",
+    "url": "https://service.valtes.co.jp/s-test/blog/code-coverage_vol79/",
+    "canonicalUrl": "https://service.valtes.co.jp/s-test/blog/code-coverage_vol79/",
+    "publisher": "VALTES",
+    "authors": [],
+    "publishedAt": "2026-02-17",
+    "registeredAt": "2026-10-27",
+    "lastVerifiedAt": "2026-10-27",
+    "contentType": "technical-article",
+    "domains": [
+      "Programming"
+    ],
+    "topics": [
+      "Code Coverage / Statement Coverage / Branch Coverage / Condition Coverage / MC-DC / Test Metrics"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "コードカバレッジの意味と種類を説明し、網羅率を高めてもテスト設計・期待値の正しさやバグ不在が保証されるわけではないことを解説する。",
+    "keyFacts": [
+      "カバレッジはコードがどれだけ実行・検証対象になったかを可視化する指標として利用する。",
+      "100%カバレッジはバグの不在を意味せず、テストケースの質や要件定義を別途評価する必要がある。"
+    ],
+    "constraints": [
+      "説明中のカバレッジ指標を採用する際は、計測ツールが実際に対応する指標と算定方法を確認する。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "High",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-20261027-005.md",
+    "tags": [],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "derivedSummary": {
+      "text": "コードカバレッジの意味と種類を説明し、網羅率を高めてもテスト設計・期待値の正しさやバグ不在が保証されるわけではないことを解説する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://service.valtes.co.jp/s-test/blog/code-coverage_vol79/"
+      ]
+    }
   }
 ]
