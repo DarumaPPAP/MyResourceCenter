@@ -5061,7 +5061,8 @@
         "reason": "insufficient independent canonical topic corroboration",
         "evidence": {
           "metadataAnchors": [
-            "AIAgent"
+            "AIAgent",
+            "AI Agent"
           ],
           "metadataSupport": [
             "AIAgent"
