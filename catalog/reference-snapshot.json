@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-44D13A403B230D05",
-  "source_revision": "sha256:3cffb4adb38e0c8d424622865a88b025e32a8a99d5f073ca71b4de06b67d5ab3",
+  "snapshot_revision": "ref-739E795995CF06C8",
+  "source_revision": "sha256:2d1162f5edfe279b89243dd66f0973abbc9b16c657eb2a8d92500a78b25a2a1d",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 232,
-    "default_eligible_resources": 70,
-    "investigation_eligible_resources": 141,
+    "resources": 237,
+    "default_eligible_resources": 75,
+    "investigation_eligible_resources": 146,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -6235,6 +6235,151 @@
       "eligibility": {
         "default": false,
         "investigation": false
+      }
+    },
+    {
+      "resource_id": "RES-20261027-001",
+      "title": "巨人に学ぶテストコードアンチパターン",
+      "source_uri": "https://zenn.dev/rakuten_tech/articles/test_review_best_practices_ja",
+      "drive_file_id": null,
+      "publisher": "Rakuten Volunteers Tech Blog",
+      "kind": "website",
+      "topics": [
+        "Test Code / DAMP / DRY / Readability / Narrow Assertions / Over-mocking / Test Naming"
+      ],
+      "tags": [],
+      "summary": "テストコードでの過度なDRY適用、条件分岐を持つテスト、過剰なMock、曖昧なテスト名をアンチパターンとして扱い、読みやすく原因を特定しやすいテストの書き方をJava・Spockの例で説明する。",
+      "key_facts": [
+        "テストでは変更時の共通化よりも、意図が読み取れるDAMPを重視する場面がある。",
+        "テスト内のif文や過度なMockは、検証対象の振る舞いや失敗理由を見えにくくする。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-20261027-001.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261027-002",
+      "title": "自動テストの肥大化とどう向き合うか",
+      "source_uri": "https://zenn.dev/frontendflat/articles/automated-test-size-tradeoff",
+      "drive_file_id": null,
+      "publisher": "株式会社FLAT テックブログ",
+      "kind": "website",
+      "topics": [
+        "Automated Testing / Small Medium Large Tests / Test Size / CI Execution Time / Test Reliability / Trade-off"
+      ],
+      "tags": [
+        "Build"
+      ],
+      "summary": "自動テストの肥大化を実行時間と変更への安心感から捉え、Small/Medium/Largeのサイズ分類、テスト粒度と忠実性のトレードオフ、AIへのテスト戦略の伝え方を考察する。",
+      "key_facts": [
+        "テストサイズを実行速度と決定性などの運用特性で整理する。",
+        "小さいテストに寄せても、本番環境に近い統合箇所を見逃すリスクがある。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-20261027-002.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261027-003",
+      "title": "AI前提でE2Eテストを設計し直した話",
+      "source_uri": "https://zenn.dev/asuene/articles/e2e-test-ai-driven-management",
+      "drive_file_id": null,
+      "publisher": "アスエネテックブログ",
+      "kind": "website",
+      "topics": [
+        "AI Coding Agent / E2E Test / Gherkin / YAML Test Case Management / Test ID / Human AI Review"
+      ],
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "summary": "AIコーディングエージェントを前提にE2Eテスト作成と更新を設計し、Gherkin形式のYAMLテストケース管理、テストID、仕様レビューと生成コードレビューの役割分担を紹介する。",
+      "key_facts": [
+        "テストケースをGiven/When/Then形式でYAMLに保存し、IDや優先度で管理する。",
+        "AIによる作成コスト低下を理由に正常系E2Eを広くカバーする判断を紹介する。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-20261027-003.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261027-004",
+      "title": "テストコードの設計について考える",
+      "source_uri": "https://zenn.dev/ikemo/articles/test-code-design",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [
+        "Software Test Design / Logic Tests / Mistake-proofing / Boundary Values / Unit Test Scope / Mutation Testing"
+      ],
+      "tags": [],
+      "summary": "機能テストの設計で「ロジック検証」と「ポカヨケ」を分けて考え、何をどの粒度でテストするか、境界値設計、テストの目的を考察する。",
+      "key_facts": [
+        "ロジック検証と不注意による破綻を防ぐポカヨケをテスト目的として区別する。",
+        "コードを通すこと自体を目的化せず、同値分割や境界値などのテスト設計を重視する。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Aging",
+      "source_note": "sources/websites/notes/RES-20261027-004.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-20261027-005",
+      "title": "テストの抜け漏れを防ぐ「コードカバレッジ」6つの種類と基準",
+      "source_uri": "https://service.valtes.co.jp/s-test/blog/code-coverage_vol79/",
+      "drive_file_id": null,
+      "publisher": "VALTES",
+      "kind": "website",
+      "topics": [
+        "Code Coverage / Statement Coverage / Branch Coverage / Condition Coverage / MC-DC / Test Metrics"
+      ],
+      "tags": [],
+      "summary": "コードカバレッジの意味と種類を説明し、網羅率を高めてもテスト設計・期待値の正しさやバグ不在が保証されるわけではないことを解説する。",
+      "key_facts": [
+        "カバレッジはコードがどれだけ実行・検証対象になったかを可視化する指標として利用する。",
+        "100%カバレッジはバグの不在を意味せず、テストケースの質や要件定義を別途評価する必要がある。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-20261027-005.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
       }
     },
     {
