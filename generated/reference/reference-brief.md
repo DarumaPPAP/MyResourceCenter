@@ -2,9 +2,9 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-44D13A403B230D05`
-- Source revision: `sha256:3cffb4adb38e0c8d424622865a88b025e32a8a99d5f073ca71b4de06b67d5ab3`
-- Resources: 232 (70 default / 141 investigation)
+- Snapshot: `ref-739E795995CF06C8`
+- Source revision: `sha256:2d1162f5edfe279b89243dd66f0973abbc9b16c657eb2a8d92500a78b25a2a1d`
+- Resources: 237 (75 default / 146 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -471,6 +471,41 @@ GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Cl
 - Topics: GPUDriven, GPU-driven clustered forward shading with compute culling and subgroup compaction
 - Tags: —
 - Confidence / freshness: Medium / Aging
+
+### RES-20261027-001: 巨人に学ぶテストコードアンチパターン
+
+テストコードでの過度なDRY適用、条件分岐を持つテスト、過剰なMock、曖昧なテスト名をアンチパターンとして扱い、読みやすく原因を特定しやすいテストの書き方をJava・Spockの例で説明する。 — [https://zenn.dev/rakuten_tech/articles/test_review_best_practices_ja](https://zenn.dev/rakuten_tech/articles/test_review_best_practices_ja)
+- Topics: Test Code / DAMP / DRY / Readability / Narrow Assertions / Over-mocking / Test Naming
+- Tags: —
+- Confidence / freshness: High / Current
+
+### RES-20261027-002: 自動テストの肥大化とどう向き合うか
+
+自動テストの肥大化を実行時間と変更への安心感から捉え、Small/Medium/Largeのサイズ分類、テスト粒度と忠実性のトレードオフ、AIへのテスト戦略の伝え方を考察する。 — [https://zenn.dev/frontendflat/articles/automated-test-size-tradeoff](https://zenn.dev/frontendflat/articles/automated-test-size-tradeoff)
+- Topics: Automated Testing / Small Medium Large Tests / Test Size / CI Execution Time / Test Reliability / Trade-off
+- Tags: Build
+- Confidence / freshness: High / Current
+
+### RES-20261027-003: AI前提でE2Eテストを設計し直した話
+
+AIコーディングエージェントを前提にE2Eテスト作成と更新を設計し、Gherkin形式のYAMLテストケース管理、テストID、仕様レビューと生成コードレビューの役割分担を紹介する。 — [https://zenn.dev/asuene/articles/e2e-test-ai-driven-management](https://zenn.dev/asuene/articles/e2e-test-ai-driven-management)
+- Topics: AI Coding Agent / E2E Test / Gherkin / YAML Test Case Management / Test ID / Human AI Review
+- Tags: AI, AIAgent
+- Confidence / freshness: High / Current
+
+### RES-20261027-004: テストコードの設計について考える
+
+機能テストの設計で「ロジック検証」と「ポカヨケ」を分けて考え、何をどの粒度でテストするか、境界値設計、テストの目的を考察する。 — [https://zenn.dev/ikemo/articles/test-code-design](https://zenn.dev/ikemo/articles/test-code-design)
+- Topics: Software Test Design / Logic Tests / Mistake-proofing / Boundary Values / Unit Test Scope / Mutation Testing
+- Tags: —
+- Confidence / freshness: High / Aging
+
+### RES-20261027-005: テストの抜け漏れを防ぐ「コードカバレッジ」6つの種類と基準
+
+コードカバレッジの意味と種類を説明し、網羅率を高めてもテスト設計・期待値の正しさやバグ不在が保証されるわけではないことを解説する。 — [https://service.valtes.co.jp/s-test/blog/code-coverage_vol79/](https://service.valtes.co.jp/s-test/blog/code-coverage_vol79/)
+- Topics: Code Coverage / Statement Coverage / Branch Coverage / Condition Coverage / MC-DC / Test Metrics
+- Tags: —
+- Confidence / freshness: High / Current
 
 ### RES-WEB-536E7979AA74: MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装
 
