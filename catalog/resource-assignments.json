@@ -5034,6 +5034,62 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-20261027-001",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261027-002",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261027-003",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-AI-AGENT-ENGINEERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [
+            "AIAgent",
+            "AI Agent"
+          ],
+          "metadataSupport": [
+            "AIAgent"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261027-004",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-20261027-005",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-DOC-123930B56625",
     "collectionAssignment": "unassigned",
     "reason": "no specific existing collection match",
