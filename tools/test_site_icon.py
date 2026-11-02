@@ -32,6 +32,7 @@ class SiteIconTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);target=root/site_icon.site_icon_path('example.com')
             target.parent.mkdir(parents=True);target.write_bytes(png_bytes())
+            site_icon._record_provenance(root, 'example.com', 'site-provided', target.read_bytes(), 'success')
             with patch.object(site_icon,'fetch_icon_bytes',side_effect=AssertionError('cache should be reused')):
                 self.assertEqual(site_icon.acquire_site_icon(root,'https://example.com/article'),'READY')
 
@@ -62,9 +63,56 @@ class SiteIconTests(unittest.TestCase):
             self.assertEqual(site_icon.acquire_site_icon(root,'https://example.com/article'),'PENDING_SITE_ICON')
             self.assertTrue(target.is_symlink())
 
-    def test_icon_acquisition_failure_is_a_pending_presentation_state(self):
+    def test_fetch_failure_generates_a_tracked_fallback(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(site_icon,'fetch_icon_bytes',side_effect=OSError('offline')):
-            self.assertEqual(site_icon.acquire_site_icon(Path(temp),'https://example.com/article'),'PENDING_SITE_ICON')
+            root = Path(temp)
+            self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
+            path = root / site_icon.site_icon_path('example.com')
+            self.assertTrue(site_icon.validate_site_icon(path))
+            self.assertEqual(path.read_bytes(), site_icon.generated_icon_bytes('example.com'))
+            self.assertEqual(site_icon._read_provenance(root)['hosts']['example.com']['origin'], 'generated')
+
+    def test_generated_cache_is_not_retried_implicitly_but_can_be_refreshed(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')):
+                self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
+            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=AssertionError('must not retry')):
+                self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
+            with patch.object(site_icon, 'fetch_icon_bytes', return_value=(png_bytes(), 'image/png')):
+                self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article', refresh=True), 'READY')
+            self.assertEqual(site_icon._read_provenance(root)['hosts']['example.com']['origin'], 'site-provided')
+
+    def test_failed_refresh_preserves_existing_site_icon(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with patch.object(site_icon, 'fetch_icon_bytes', return_value=(png_bytes(), 'image/png')):
+                site_icon.acquire_site_icon(root, 'https://example.com/article')
+            before = (root / site_icon.site_icon_path('example.com')).read_bytes()
+            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')):
+                self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article', refresh=True), 'READY')
+            self.assertEqual((root / site_icon.site_icon_path('example.com')).read_bytes(), before)
+            self.assertEqual(site_icon._read_provenance(root)['hosts']['example.com']['origin'], 'site-provided')
+
+    def test_icon_audit_detects_missing_and_untracked_assets(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            catalog = root / 'catalog'
+            catalog.mkdir()
+            (catalog / 'websites.json').write_text('{"shards":["websites-01.json"]}')
+            (catalog / 'resources.json').write_text('{"shards":["resources-01.json"]}')
+            (catalog / 'websites-01.json').write_text('[{"id":"RES-1","url":"https://example.com/article"}]')
+            (catalog / 'resources-01.json').write_text('[{"id":"RES-1","visibility":"public-metadata"}]')
+            self.assertEqual(site_icon.audit_site_icons(root)['problems'][0]['reason'], 'missing_or_invalid')
+            generated = site_icon.generated_icon_bytes('example.com')
+            target = root / site_icon.site_icon_path('example.com')
+            target.parent.mkdir(parents=True)
+            target.write_bytes(generated)
+            self.assertEqual(site_icon.audit_site_icons(root)['problems'][0]['reason'], 'missing_provenance')
+            site_icon._record_provenance(root, 'example.com', 'generated', generated, 'failed', 'no_acceptable_icon')
+            self.assertEqual(site_icon.audit_site_icons(root)['problems'], [])
+            target.write_bytes(png_bytes())
+            self.assertEqual(site_icon.audit_site_icons(root)['problems'][0]['reason'], 'sha256_mismatch')
 
     def test_proxy_dns_fallback_allows_only_public_fqdn_hosts(self):
         with patch.object(site_icon.socket,'getaddrinfo',side_effect=socket.gaierror), patch.object(site_icon,'getproxies',return_value={'https':'proxy'}):

@@ -169,3 +169,22 @@ After a successful `Validate Resource Library` run on `main`, `.github/workflows
 Do not use the repository-scoped `GITHUB_TOKEN` to write to the other repository. Without these secrets the sync workflow cannot open Portal PRs; a passing Resource Center validation alone does **not** imply a successful Portal update. Review the Portal PR and its full CI before merge/deploy. Private Resource rows, source notes, original documents, evidence, and logs never cross the public projection boundary.
 
 The Portal importer uses legacy static catalog shards for compatibility. New Website/Repository public metadata and approved Collection memberships are automatically handled. Changes to the original Document inventory require a separate reviewed migration and make the importer fail explicitly; they must never silently bypass the Portal's Drive inventory checks.
+
+## Required Website Site Icons
+
+Every public Website host must have a valid local PNG in `assets/generated/site-icons/<host>.png`.
+The private `catalog/site-icon-provenance.json` records whether each image was acquired
+from the site (`site-provided`) or deterministically generated (`generated`), plus
+its SHA-256 and the most recent acquisition outcome. The initial generated assets are
+marked `not-attempted`: they are **not** claimed to be official favicons.
+
+```bash
+python tools/site_icon.py audit --strict
+python tools/site_icon.py backfill
+python tools/site_icon.py backfill --refresh-generated
+python tools/site_icon.py backfill --refresh
+```
+
+A fetch failure never overwrites a previously verified site-provided image.
+Do not add network fetching to PR validation. The Portal consumes only validated
+public PNG files; acquisition provenance remains private in MyResourceCenter.

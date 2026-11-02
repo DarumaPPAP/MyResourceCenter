@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import struct
+import threading
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 import io
@@ -236,8 +240,126 @@ def _write_icon(root: Path, relative_path: str, data: bytes) -> bool:
     return validate_site_icon(target)
 
 
+PROVENANCE_RELATIVE_PATH = "catalog/site-icon-provenance.json"
+_PROVENANCE_LOCK = threading.Lock()
+
+
+def _read_provenance(root: Path) -> dict:
+    path = Path(root) / PROVENANCE_RELATIVE_PATH
+    if path.is_symlink():
+        raise ValueError("Site Icon provenance must not be a symlink")
+    if not path.exists():
+        return {"schemaVersion": 1, "hosts": {}}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict) or data.get("schemaVersion") != 1 or not isinstance(data.get("hosts"), dict):
+        raise ValueError("Invalid Site Icon provenance manifest")
+    return data
+
+
+def _record_provenance(root: Path, host: str, origin: str, data: bytes,
+                       result: str, reason: str = "") -> None:
+    entry = {
+        "origin": origin,
+        "sha256": hashlib.sha256(data).hexdigest(),
+        "lastFetch": {"result": result, "reason": reason},
+    }
+    with _PROVENANCE_LOCK:
+        manifest = _read_provenance(root)
+        if manifest["hosts"].get(host) == entry:
+            return
+        manifest["hosts"][host] = entry
+        path = Path(root) / PROVENANCE_RELATIVE_PATH
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if path.is_symlink():
+            raise ValueError("Site Icon provenance must not be a symlink")
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         delete=False) as handle:
+            temporary = Path(handle.name)
+            json.dump(manifest, handle, ensure_ascii=False, indent=2, sort_keys=True)
+            handle.write("\n")
+        try:
+            os.replace(temporary, path)
+        finally:
+            temporary.unlink(missing_ok=True)
+
+
+def generated_icon_bytes(host: str) -> bytes:
+    """Stable 48x48 host-specific PNG; no fonts, random state, network or external brand assets."""
+    seed = 2166136261
+    for byte in host.encode("utf-8"):
+        seed = ((seed ^ byte) * 16777619) & 0xffffffff
+    foreground = (35 + (seed & 63), 60 + ((seed >> 7) & 63),
+                  85 + ((seed >> 14) & 63), 255)
+    background = (240, 245, 250, 255)
+    pixels = bytearray()
+    for y in range(48):
+        pixels.append(0)  # PNG scanline filter: none
+        for x in range(48):
+            column, row = (x - 4) // 8, (y - 4) // 8
+            mirror = column if column <= 2 else 4 - column
+            active = (0 <= column < 5 and 0 <= row < 5
+                      and 1 <= (x - 4) % 8 <= 6 and 1 <= (y - 4) % 8 <= 6
+                      and ((seed >> (row * 3 + mirror)) & 1))
+            pixels.extend(foreground if active else background)
+
+    def chunk(kind: bytes, content: bytes) -> bytes:
+        return (struct.pack(">I", len(content)) + kind + content
+                + struct.pack(">I", zlib.crc32(kind + content) & 0xffffffff))
+
+    return (b"\x89PNG\r\n\x1a\n"
+            + chunk(b"IHDR", struct.pack(">IIBBBBB", 48, 48, 8, 6, 0, 0, 0))
+            + chunk(b"IDAT", zlib.compress(bytes(pixels), level=0))
+            + chunk(b"IEND", b""))
+
+
+def _public_hosts(root: Path) -> dict[str, str]:
+    catalog = Path(root) / "catalog"
+    websites = _load_manifest_rows(catalog, "websites.json")
+    resources = {row.get("id"): row for row in _load_manifest_rows(catalog, "resources.json")}
+    hosts = {}
+    for row in websites:
+        visibility = row.get("visibility", resources.get(row.get("id"), {}).get("visibility", "public-metadata"))
+        if visibility != "public-metadata":
+            continue
+        url = row.get("canonicalUrl") or row.get("url") or ""
+        try:
+            hosts.setdefault(website_host(url), url)
+        except ValueError:
+            continue
+    return dict(sorted(hosts.items()))
+
+
+def audit_site_icons(root: Path) -> dict:
+    """Offline check. Files, rather than status fields, decide whether an icon is READY."""
+    manifest = _read_provenance(root)
+    problems, generated, provided = [], [], []
+    hosts = _public_hosts(root)
+    for host in hosts:
+        relative = site_icon_path(host)
+        target = _safe_cache_location(Path(root), relative)
+        if target is None or not validate_site_icon(target):
+            problems.append({"host": host, "reason": "missing_or_invalid"})
+            continue
+        entry = manifest["hosts"].get(host)
+        if not isinstance(entry, dict) or entry.get("origin") not in {"site-provided", "generated"}:
+            problems.append({"host": host, "reason": "missing_provenance"})
+            continue
+        if hashlib.sha256(target.read_bytes()).hexdigest() != entry.get("sha256"):
+            problems.append({"host": host, "reason": "sha256_mismatch"})
+            continue
+        if entry["origin"] == "generated":
+            generated.append(host)
+        else:
+            provided.append(host)
+    return {
+        "hosts": len(hosts), "ready": len(generated) + len(provided),
+        "siteProvided": len(provided), "generated": len(generated),
+        "generatedHosts": generated, "problems": problems,
+    }
+
+
 def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None, refresh: bool = False) -> str:
-    """Cache one valid icon per host, or return PENDING_SITE_ICON without failing intake."""
+    """Prefer same-host HTTPS site icons; fall back to a deterministic local PNG."""
     try:
         host = website_host(canonical_url)
         relative_path = site_icon_path(host)
@@ -246,9 +368,16 @@ def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None
     target = _safe_cache_location(Path(root), relative_path)
     if target is None:
         return "PENDING_SITE_ICON"
-    if target.exists() and validate_site_icon(target) and not refresh:
+    old_valid = validate_site_icon(target)
+    try:
+        old_entry = _read_provenance(root)["hosts"].get(host)
+    except (ValueError, OSError, json.JSONDecodeError):
+        return "PENDING_SITE_ICON"
+    recorded_valid = (old_valid and isinstance(old_entry, dict)
+                      and old_entry.get("origin") in {"site-provided", "generated"}
+                      and old_entry.get("sha256") == hashlib.sha256(target.read_bytes()).hexdigest())
+    if recorded_valid and not refresh:
         return "READY"
-    old_valid = target.exists() and validate_site_icon(target)
     for url in _icon_urls(canonical_url, html, host):
         try:
             data, content_type = fetch_icon_bytes(url)
@@ -256,44 +385,48 @@ def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None
         except (ValueError, OSError):
             continue
         if _write_icon(Path(root), relative_path, normalized):
+            _record_provenance(root, host, "site-provided", normalized, "success")
             return "READY"
-    return "READY" if old_valid else "PENDING_SITE_ICON"
+    # Never replace a previously verified site-provided icon on a temporary fetch failure.
+    if recorded_valid:
+        _record_provenance(root, host, old_entry["origin"], target.read_bytes(),
+                           "failed", "no_acceptable_icon")
+        return "READY"
+    # Unknown legacy images cannot be called site-provided without evidence.
+    generated = generated_icon_bytes(host)
+    if not _write_icon(Path(root), relative_path, generated):
+        return "PENDING_SITE_ICON"
+    _record_provenance(root, host, "generated", generated, "failed", "no_acceptable_icon")
+    return "READY"
 
 
-def backfill_site_icons(root: Path, *, refresh: bool = False) -> dict:
-    catalog = Path(root) / "catalog"
-    websites = _load_manifest_rows(catalog, "websites.json")
-    resources = {row.get("id"): row for row in _load_manifest_rows(catalog, "resources.json")}
-    unique = {}
-    for row in websites:
-        visibility = row.get("visibility", resources.get(row.get("id"), {}).get("visibility", "public-metadata"))
-        if visibility != "public-metadata":
-            continue
-        try:
-            host = website_host(row.get("canonicalUrl") or row.get("url") or "")
-        except ValueError:
-            continue
-        unique.setdefault(host, row.get("canonicalUrl") or row.get("url"))
-    ordered = sorted(unique.items())
-    with ThreadPoolExecutor(max_workers=min(4, len(ordered) or 1)) as executor:
-        statuses = executor.map(lambda item: acquire_site_icon(root, item[1], refresh=refresh), ordered)
-        results = {host: status for (host, _), status in zip(ordered, statuses)}
-    return {
-        "hosts": len(results),
-        "ready": sum(status == "READY" for status in results.values()),
-        "pending": sum(status != "READY" for status in results.values()),
-        "pendingHosts": [host for host, status in results.items() if status != "READY"],
-    }
+def backfill_site_icons(root: Path, *, refresh: bool = False, refresh_generated: bool = False) -> dict:
+    hosts = _public_hosts(root)
+    outcomes = {}
+    for host, url in hosts.items():
+        entry = _read_provenance(root)["hosts"].get(host)
+        should_refresh = refresh or (refresh_generated and isinstance(entry, dict)
+                                     and entry.get("origin") == "generated")
+        outcomes[host] = acquire_site_icon(root, url, refresh=should_refresh)
+    report = audit_site_icons(root)
+    report["pendingHosts"] = [host for host, outcome in outcomes.items() if outcome != "READY"]
+    return report
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("backfill",))
+    parser.add_argument("command", choices=("backfill", "audit"))
     parser.add_argument("--root", type=Path, default=ROOT)
-    parser.add_argument("--refresh", action="store_true", help="replace valid cached icons")
+    parser.add_argument("--refresh", action="store_true", help="retry all existing icons")
+    parser.add_argument("--refresh-generated", action="store_true", help="retry only generated icons")
+    parser.add_argument("--strict", action="store_true", help="fail if any public host has no valid, tracked icon")
     args = parser.parse_args()
-    result = backfill_site_icons(args.root, refresh=args.refresh)
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    report = (backfill_site_icons(args.root, refresh=args.refresh,
+                                  refresh_generated=args.refresh_generated)
+              if args.command == "backfill" else audit_site_icons(args.root))
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.strict and (report["problems"] or report.get("pendingHosts")):
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

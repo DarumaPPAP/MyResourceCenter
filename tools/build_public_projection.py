@@ -167,6 +167,8 @@ def build(output: Path, *, root=None) -> dict:
                 host = website_host(row.get("canonicalUrl") or row.get("url") or "")
                 icon_relative = site_icon_path(host)
                 icon_source = source_root / icon_relative
+                if not icon_source.exists() and not icon_source.is_symlink():
+                    raise ValueError(f"Missing required Site Icon for public Website host: {host}")
                 if icon_source.exists() or icon_source.is_symlink():
                     if not no_symlink_path(icon_source, source_root) or not validate_site_icon(icon_source):
                         raise ValueError("Website Site Icon must be a valid bounded local PNG")
