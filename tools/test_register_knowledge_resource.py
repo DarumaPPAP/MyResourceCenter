@@ -4,6 +4,18 @@ import unittest
 from unittest.mock import patch
 from pathlib import Path
 from register_knowledge_resource import register_website,register_document
+import site_icon
+from website_facets import website_host
+
+
+def offline_generated_icon(root, url, **kwargs):
+    host = website_host(url)
+    data = site_icon.generated_icon_bytes(host)
+    target = Path(root) / site_icon.site_icon_path(host)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    site_icon._record_provenance(root, host, 'generated', data, 'failed', 'test-offline')
+    return 'READY'
 
 VALID_WEBSITE_METADATA = {
     'registeredAt':'2026-09-30',
@@ -38,7 +50,7 @@ class RegistrationTests(unittest.TestCase):
             (c/name).write_text(json.dumps(value))
         schema_path=Path(__file__).parents[1]/'catalog/schema-v1.2.json'
         (c/'schema-v1.2.json').write_text(schema_path.read_text())
-        icon_patch=patch('register_knowledge_resource.acquire_site_icon',return_value='PENDING_SITE_ICON')
+        icon_patch=patch('register_knowledge_resource.acquire_site_icon',side_effect=offline_generated_icon)
         icon_patch.start();self.addCleanup(icon_patch.stop)
         preview_patch=patch('register_knowledge_resource.acquire_link_preview',return_value='PENDING_LINK_PREVIEW')
         preview_patch.start();self.addCleanup(preview_patch.stop)
@@ -76,7 +88,8 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(set(taxonomy['categories']),{'Tech','Idea'})
         self.assertEqual(len(taxonomy['tags']),50)
         self.assertTrue((self.root/'build/public-catalog/manifest.json').is_file())
-        self.assertEqual(result['siteIconStatus'],'PENDING_SITE_ICON')
+        self.assertEqual(result['siteIconStatus'],'READY')
+        self.assertTrue((self.root / site_icon.site_icon_path('example.com')).is_file())
         self.assertEqual(result['linkPreviewStatus'],'PENDING_LINK_PREVIEW')
 
     def test_existing_symlink_asset_blocks_registration_before_copy(self):
