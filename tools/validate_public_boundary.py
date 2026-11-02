@@ -140,7 +140,9 @@ def validate_site_icons(path: Path, websites: list[dict]) -> list[str]:
     if icon_root.is_symlink():
         return ["Site Icon directory cannot be a symlink"]
     if not icon_root.exists():
-        return errors
+        return errors + [f"missing public Site Icon: {name}" for name in sorted(expected)]
+    present = {asset.relative_to(path).as_posix() for asset in icon_root.rglob("*") if asset.is_file()}
+    errors.extend(f"missing public Site Icon: {name}" for name in sorted(expected - present))
     for asset in icon_root.rglob("*"):
         if asset.is_dir() and not asset.is_symlink():
             continue
