@@ -2,9 +2,9 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-C26A8ED431EC1530`
-- Source revision: `sha256:3d858047f1aedfd48f50e09fa5ae2cf240818873baacedf90778cd8fd8dab863`
-- Resources: 237 (75 default / 146 investigation)
+- Snapshot: `ref-BE8B7EDF7BD0AAB3`
+- Source revision: `sha256:b4b809a0d74040a61ea6b64ab36f2c9c59a04d02ec0478be6de4c4ca789ad4d5`
+- Resources: 251 (89 default / 160 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -507,6 +507,13 @@ AIコーディングエージェントを前提にE2Eテスト作成と更新を
 - Tags: —
 - Confidence / freshness: High / Current
 
+### RES-WEB-0ECD9A081677: Direct3D 12 第25回 DQSをComputeでキャッシュしShadowと共有する
+
+ComputeでDQS変形後の位置・法線・接線を48 B/頂点で保存し、ShadowとColorの頂点入力に再利用する。 — [https://www.shader.jp/blog/direct3d12-25-dual-quaternion-compute-cache/](https://www.shader.jp/blog/direct3d12-25-dual-quaternion-compute-cache/)
+- Topics: DQS / Compute Skinning Cache / HLSL / Shadow Reuse / GPU Buffer Barrier
+- Tags: DirectX, ComputeShader, Animation, Performance
+- Confidence / freshness: Medium / Current
+
 ### RES-WEB-536E7979AA74: MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装
 
 カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。 — [https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910](https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910)
@@ -514,12 +521,54 @@ AIコーディングエージェントを前提にE2Eテスト作成と更新を
 - Tags: Rendering, Particle, Optimization
 - Confidence / freshness: High / Stale
 
+### RES-WEB-551C3B566AAE: Direct3D 12 発展編05 GPU Driven Rendering：ComputeとIndirectで描画量を決める
+
+Computeで可視MeshletとIndirect引数を生成し、CPU ReadbackなしにExecuteIndirectからMesh Shaderを起動する実装を示す。 — [https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/](https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/)
+- Topics: D3D12 / GPU Driven / Meshlet / ExecuteIndirect / Compute Culling / Barrier
+- Tags: DirectX, ComputeShader, Rendering, Culling
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-5A24C95C95B8: Vulkan 発展編11 Mesh ShaderでDQSと動的カリングを実装する
+
+Mesh ShaderでDQSを直接実行しTask ShaderでActor×Meshletの保守境界を使う。Debug環境のSPIR-V出力差も検証。 — [https://www.shader.jp/blog/vulkan-advanced11-dual-quaternion-mesh-skinning/](https://www.shader.jp/blog/vulkan-advanced11-dual-quaternion-mesh-skinning/)
+- Topics: Vulkan / DQS / Mesh Shader / Task Shader / Conservative Meshlet Bounds / Debug DXC
+- Tags: Vulkan, Shader, Animation, Culling
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-650952303513: バインドレスをマテリアルからMesh Shader・レイトレーシングへ広げる
+
+Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。 — [https://www.shader.jp/blog/graphics-samples-bindless/](https://www.shader.jp/blog/graphics-samples-bindless/)
+- Topics: Bindless Descriptor / GPU Driven / D3D12 / Vulkan / Mesh Shader / Ray Tracing
+- Tags: DirectX, Vulkan, Rendering, Shader
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-81A6B0341D04: インライン・レイトレーシングをDeferredの影・反射・多数光源へ接続する
+
+RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。 — [https://www.shader.jp/blog/graphics-samples-inline-raytracing/](https://www.shader.jp/blog/graphics-samples-inline-raytracing/)
+- Topics: RayQuery / Inline Ray Tracing / Deferred / Shadow / Reflection / BVH Synchronization
+- Tags: DirectX, Vulkan, Rendering, RayTracing, Shader
+- Confidence / freshness: Medium / Current
+
 ### RES-WEB-843F3ED759B5: 『PSO2 ニュージェネシス』におけるトゥーン表示対応について
 
 既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。 — [https://techblog.sega.jp/entry/ngs_toon_techblog2023](https://techblog.sega.jp/entry/ngs_toon_techblog2023)
 - Topics: PSO2 NGS / Deferred and Forward Rendering / Toon Diffuse / Toon Specular / GBuffer / Outline Extraction / Transparent Alpha Mask / Face Normal Adjustment
 - Tags: Rendering, Shader, Lighting, Transparency
 - Confidence / freshness: High / Unknown
+
+### RES-WEB-B1565AF36742: Direct3D 12 発展編15 Mesh ShaderとRT PipelineでSceneを共有する
+
+Mesh ShaderでG-bufferを生成しRT Pipelineの影・反射と共通Geometry/Materialを参照。BindlessモードとGPU Drivenの組合せを比較。 — [https://www.shader.jp/blog/direct3d12-advanced15-bindless-hybrid/](https://www.shader.jp/blog/direct3d12-advanced15-bindless-hybrid/)
+- Topics: D3D12 / Bindless / Mesh Shader / RT Pipeline / SBT / Hybrid Rendering
+- Tags: DirectX, Rendering, Shader, RayTracing
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-B1DE3E6C3189: Direct3D 12 発展編17 Tiled照明へ点光源のレイによる影を加える
+
+Mesh Shader＋Tiled Deferredに点光源のRayQuery影を追加。Light ID順で影対象を固定しAll/Tiledの同条件比較を可能にする。 — [https://www.shader.jp/blog/direct3d12-advanced17-mesh-shader-tiled-inline-shadows/](https://www.shader.jp/blog/direct3d12-advanced17-mesh-shader-tiled-inline-shadows/)
+- Topics: Tiled Deferred / Mesh Shader / RayQuery / Point Light Shadow / Light Culling
+- Tags: DirectX, Rendering, RayTracing, Lighting
+- Confidence / freshness: Medium / Current
 
 ### RES-WEB-B56A00AAFF7D: 『PSO2ニュージェネシス』における雪原の跡付け表現について
 
@@ -534,6 +583,55 @@ NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラク�
 - Topics: Speech Recognition / Voice Asset Quality Assurance / Script Matching / Kana and Pinyin Normalization / Levenshtein Distance / Human Review
 - Tags: Audio, AI, Editor, AssetManagement
 - Confidence / freshness: High / Current
+
+### RES-WEB-BD05F98D31D7: glTFローダーをスキニングへ拡張する：ノード・ボーン・ウェイト・アニメーション
+
+LoadGltfSkinnedを追加し、Accessorのstride・Node/SkinのIndex・TRS補間・逆バインド・CPU検証からGPU転送まで実装。 — [https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/](https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/)
+- Topics: glTF / JOINTS_0 / Skin / Inverse Bind / TRS / Animation / C++ Loader
+- Tags: C++, Mesh, Animation, AssetManagement
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-C78600EDD4DB: Embedding Gemma 2 を C# から使用してマルチモーダル対応の検索アプリを作る
+
+C#＋ONNX Runtime/DirectMLで画像・PDF・動画・テキスト横断検索。967画像のIndexを822→155秒に短縮した実測付き。 — [https://zenn.dev/sora_kumo/articles/embedding-gemma-2-onnx](https://zenn.dev/sora_kumo/articles/embedding-gemma-2-onnx)
+- Topics: EmbeddingGemma 2 / ONNX Runtime / DirectML / WinUI3 / SQLite / Multimodal Search
+- Tags: C#, MachineLearning, RAG
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-CC0E0FB19BFD: UniRx, VContainer応用：Subjectを使ったEventBusと疎結合の重要性
+
+UniRxのSubjectとVContainerによるEventBusを実装例で解説し、通知側と購読側の依存を分離する。 — [https://zenn.dev/wanihyeong/articles/d3fca0bd61cae5](https://zenn.dev/wanihyeong/articles/d3fca0bd61cae5)
+- Topics: Unity / UniRx / Subject / EventBus / VContainer / UniTask / IDisposable
+- Tags: Unity, C#
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-DDA7F22AC58B: PIX 2610.28 - the biggest release of 2026
+
+Agility SDK 620/721に対応しShader Explorer、DirectX Dump Files、Capture解析・Shader命令プロファイル機能を拡充。 — [https://devblogs.microsoft.com/pix/pix-2610-28/](https://devblogs.microsoft.com/pix/pix-2610-28/)
+- Topics: PIX / DirectX 12 / Shader Explorer / GPU Capture / Dump Files / Agility SDK
+- Tags: DirectX, Shader, Rendering, Performance
+- Confidence / freshness: High / Current
+
+### RES-WEB-DF6A10337ED3: 三面図からスキニング用ロボットへ：CodexとBlenderによるアセット制作
+
+三面図からBlender Pythonでメッシュと53本の骨を生成し、ウェイトと人型モーションを調整してglTFを出力・変形検証する。 — [https://www.shader.jp/blog/silver-robot-blender-codex/](https://www.shader.jp/blog/silver-robot-blender-codex/)
+- Topics: Blender Python / Codex / Procedural Modeling / 53-bone Rig / glTF / Retarget
+- Tags: Mesh, Animation, AIAgent, AI
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-F88B83531B79: Vulkan 第26回 DeferredへRayQueryの太陽の影を加える
+
+Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。 — [https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/](https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/)
+- Topics: Vulkan / RayQuery / Deferred Lighting / Shadow Map / Acceleration Structure
+- Tags: Vulkan, Rendering, RayTracing, Lighting
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-FD7BF4CB8B60: Vulkan 発展編10 Mesh ShaderでスキニングとShadowを描画する
+
+Meshlet単位でボーン変形を実行し、Task Shaderでカメラとライトの可視性を別判定。動く手足に対応した境界を更新する。 — [https://www.shader.jp/blog/vulkan-advanced10-mesh-shader-skinning/](https://www.shader.jp/blog/vulkan-advanced10-mesh-shader-skinning/)
+- Topics: Vulkan / Mesh Shader / Task Shader / Skinning / Dynamic Meshlet Bounds / Shadow
+- Tags: Vulkan, Rendering, Shader, Animation, Culling
+- Confidence / freshness: Medium / Current
 
 ### RES-WEB-FEB14BD6991C: GPUスキニングの基礎と比較：LBS・DQSとVertex・Compute・Mesh Shader
 

@@ -376,6 +376,14 @@
         "result": "not-attempted",
         "reason": "initial-migration-no-network"
       }
+    },
+    "devblogs.microsoft.com": {
+      "origin": "generated",
+      "sha256": "aa8274a8395baee863a57314e4be26d9bbea95cbd66ae0fa8a088d9d2a0dc539",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
     }
   }
 }

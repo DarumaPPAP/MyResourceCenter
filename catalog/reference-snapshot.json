@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-C26A8ED431EC1530",
-  "source_revision": "sha256:3d858047f1aedfd48f50e09fa5ae2cf240818873baacedf90778cd8fd8dab863",
+  "snapshot_revision": "ref-BE8B7EDF7BD0AAB3",
+  "source_revision": "sha256:b4b809a0d74040a61ea6b64ab36f2c9c59a04d02ec0478be6de4c4ca789ad4d5",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 237,
-    "default_eligible_resources": 75,
-    "investigation_eligible_resources": 146,
+    "resources": 251,
+    "default_eligible_resources": 89,
+    "investigation_eligible_resources": 160,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7126,6 +7126,38 @@
       }
     },
     {
+      "resource_id": "RES-WEB-0ECD9A081677",
+      "title": "Direct3D 12 第25回 DQSをComputeでキャッシュしShadowと共有する",
+      "source_uri": "https://www.shader.jp/blog/direct3d12-25-dual-quaternion-compute-cache/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "DQS / Compute Skinning Cache / HLSL / Shadow Reuse / GPU Buffer Barrier"
+      ],
+      "tags": [
+        "DirectX",
+        "ComputeShader",
+        "Animation",
+        "Performance"
+      ],
+      "summary": "ComputeでDQS変形後の位置・法線・接線を48 B/頂点で保存し、ShadowとColorの頂点入力に再利用する。",
+      "key_facts": [
+        "ComputeでDQS変形後の位置・法線・接線を48 B/頂点で保存し、ShadowとColorの頂点入力に再利用する。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-0ECD9A081677.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-4312B3A9AD4B",
       "title": "What in The Graphics are Primitives?!",
       "source_uri": "https://www.3denginerd.com/blog/what-are-graphics-primitives",
@@ -7187,6 +7219,108 @@
       }
     },
     {
+      "resource_id": "RES-WEB-551C3B566AAE",
+      "title": "Direct3D 12 発展編05 GPU Driven Rendering：ComputeとIndirectで描画量を決める",
+      "source_uri": "https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "D3D12 / GPU Driven / Meshlet / ExecuteIndirect / Compute Culling / Barrier"
+      ],
+      "tags": [
+        "DirectX",
+        "ComputeShader",
+        "Rendering",
+        "Culling"
+      ],
+      "summary": "Computeで可視MeshletとIndirect引数を生成し、CPU ReadbackなしにExecuteIndirectからMesh Shaderを起動する実装を示す。",
+      "key_facts": [
+        "Computeで可視MeshletとIndirect引数を生成し、CPU ReadbackなしにExecuteIndirectからMesh Shaderを起動する実装を示す。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-551C3B566AAE.md",
+      "collection_ids": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-5A24C95C95B8",
+      "title": "Vulkan 発展編11 Mesh ShaderでDQSと動的カリングを実装する",
+      "source_uri": "https://www.shader.jp/blog/vulkan-advanced11-dual-quaternion-mesh-skinning/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Vulkan / DQS / Mesh Shader / Task Shader / Conservative Meshlet Bounds / Debug DXC"
+      ],
+      "tags": [
+        "Vulkan",
+        "Shader",
+        "Animation",
+        "Culling"
+      ],
+      "summary": "Mesh ShaderでDQSを直接実行しTask ShaderでActor×Meshletの保守境界を使う。Debug環境のSPIR-V出力差も検証。",
+      "key_facts": [
+        "Mesh ShaderでDQSを直接実行しTask ShaderでActor×Meshletの保守境界を使う。Debug環境のSPIR-V出力差も検証。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-5A24C95C95B8.md",
+      "collection_ids": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-650952303513",
+      "title": "バインドレスをマテリアルからMesh Shader・レイトレーシングへ広げる",
+      "source_uri": "https://www.shader.jp/blog/graphics-samples-bindless/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Bindless Descriptor / GPU Driven / D3D12 / Vulkan / Mesh Shader / Ray Tracing"
+      ],
+      "tags": [
+        "DirectX",
+        "Vulkan",
+        "Rendering",
+        "Shader"
+      ],
+      "summary": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
+      "key_facts": [
+        "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-650952303513.md",
+      "collection_ids": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-6AACB9BD9AC2",
       "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
       "source_uri": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/",
@@ -7208,6 +7342,41 @@
       "relation_refs": [],
       "eligibility": {
         "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-81A6B0341D04",
+      "title": "インライン・レイトレーシングをDeferredの影・反射・多数光源へ接続する",
+      "source_uri": "https://www.shader.jp/blog/graphics-samples-inline-raytracing/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "RayQuery / Inline Ray Tracing / Deferred / Shadow / Reflection / BVH Synchronization"
+      ],
+      "tags": [
+        "DirectX",
+        "Vulkan",
+        "Rendering",
+        "RayTracing",
+        "Shader"
+      ],
+      "summary": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
+      "key_facts": [
+        "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-81A6B0341D04.md",
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
         "investigation": true
       }
     },
@@ -7269,6 +7438,72 @@
       "relation_refs": [],
       "eligibility": {
         "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-B1565AF36742",
+      "title": "Direct3D 12 発展編15 Mesh ShaderとRT PipelineでSceneを共有する",
+      "source_uri": "https://www.shader.jp/blog/direct3d12-advanced15-bindless-hybrid/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "D3D12 / Bindless / Mesh Shader / RT Pipeline / SBT / Hybrid Rendering"
+      ],
+      "tags": [
+        "DirectX",
+        "Rendering",
+        "Shader",
+        "RayTracing"
+      ],
+      "summary": "Mesh ShaderでG-bufferを生成しRT Pipelineの影・反射と共通Geometry/Materialを参照。BindlessモードとGPU Drivenの組合せを比較。",
+      "key_facts": [
+        "Mesh ShaderでG-bufferを生成しRT Pipelineの影・反射と共通Geometry/Materialを参照。BindlessモードとGPU Drivenの組合せを比較。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-B1565AF36742.md",
+      "collection_ids": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-B1DE3E6C3189",
+      "title": "Direct3D 12 発展編17 Tiled照明へ点光源のレイによる影を加える",
+      "source_uri": "https://www.shader.jp/blog/direct3d12-advanced17-mesh-shader-tiled-inline-shadows/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Tiled Deferred / Mesh Shader / RayQuery / Point Light Shadow / Light Culling"
+      ],
+      "tags": [
+        "DirectX",
+        "Rendering",
+        "RayTracing",
+        "Lighting"
+      ],
+      "summary": "Mesh Shader＋Tiled Deferredに点光源のRayQuery影を追加。Light ID順で影対象を固定しAll/Tiledの同条件比較を可能にする。",
+      "key_facts": [
+        "Mesh Shader＋Tiled Deferredに点光源のRayQuery影を追加。Light ID順で影対象を固定しAll/Tiledの同条件比較を可能にする。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-B1DE3E6C3189.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
         "investigation": true
       }
     },
@@ -7341,6 +7576,163 @@
       }
     },
     {
+      "resource_id": "RES-WEB-BD05F98D31D7",
+      "title": "glTFローダーをスキニングへ拡張する：ノード・ボーン・ウェイト・アニメーション",
+      "source_uri": "https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "glTF / JOINTS_0 / Skin / Inverse Bind / TRS / Animation / C++ Loader"
+      ],
+      "tags": [
+        "C++",
+        "Mesh",
+        "Animation",
+        "AssetManagement"
+      ],
+      "summary": "LoadGltfSkinnedを追加し、Accessorのstride・Node/SkinのIndex・TRS補間・逆バインド・CPU検証からGPU転送まで実装。",
+      "key_facts": [
+        "LoadGltfSkinnedを追加し、Accessorのstride・Node/SkinのIndex・TRS補間・逆バインド・CPU検証からGPU転送まで実装。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-BD05F98D31D7.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-C78600EDD4DB",
+      "title": "Embedding Gemma 2 を C# から使用してマルチモーダル対応の検索アプリを作る",
+      "source_uri": "https://zenn.dev/sora_kumo/articles/embedding-gemma-2-onnx",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [
+        "EmbeddingGemma 2 / ONNX Runtime / DirectML / WinUI3 / SQLite / Multimodal Search"
+      ],
+      "tags": [
+        "C#",
+        "MachineLearning",
+        "RAG"
+      ],
+      "summary": "C#＋ONNX Runtime/DirectMLで画像・PDF・動画・テキスト横断検索。967画像のIndexを822→155秒に短縮した実測付き。",
+      "key_facts": [
+        "C#＋ONNX Runtime/DirectMLで画像・PDF・動画・テキスト横断検索。967画像のIndexを822→155秒に短縮した実測付き。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-C78600EDD4DB.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-CC0E0FB19BFD",
+      "title": "UniRx, VContainer応用：Subjectを使ったEventBusと疎結合の重要性",
+      "source_uri": "https://zenn.dev/wanihyeong/articles/d3fca0bd61cae5",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [
+        "Unity / UniRx / Subject / EventBus / VContainer / UniTask / IDisposable"
+      ],
+      "tags": [
+        "Unity",
+        "C#"
+      ],
+      "summary": "UniRxのSubjectとVContainerによるEventBusを実装例で解説し、通知側と購読側の依存を分離する。",
+      "key_facts": [
+        "UniRxのSubjectとVContainerによるEventBusを実装例で解説し、通知側と購読側の依存を分離する。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-CC0E0FB19BFD.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-DDA7F22AC58B",
+      "title": "PIX 2610.28 - the biggest release of 2026",
+      "source_uri": "https://devblogs.microsoft.com/pix/pix-2610-28/",
+      "drive_file_id": null,
+      "publisher": "Microsoft PIX",
+      "kind": "website",
+      "topics": [
+        "PIX / DirectX 12 / Shader Explorer / GPU Capture / Dump Files / Agility SDK"
+      ],
+      "tags": [
+        "DirectX",
+        "Shader",
+        "Rendering",
+        "Performance"
+      ],
+      "summary": "Agility SDK 620/721に対応しShader Explorer、DirectX Dump Files、Capture解析・Shader命令プロファイル機能を拡充。",
+      "key_facts": [
+        "Agility SDK 620/721に対応しShader Explorer、DirectX Dump Files、Capture解析・Shader命令プロファイル機能を拡充。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "High",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-DDA7F22AC58B.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-DF6A10337ED3",
+      "title": "三面図からスキニング用ロボットへ：CodexとBlenderによるアセット制作",
+      "source_uri": "https://www.shader.jp/blog/silver-robot-blender-codex/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Blender Python / Codex / Procedural Modeling / 53-bone Rig / glTF / Retarget"
+      ],
+      "tags": [
+        "Mesh",
+        "Animation",
+        "AIAgent",
+        "AI"
+      ],
+      "summary": "三面図からBlender Pythonでメッシュと53本の骨を生成し、ウェイトと人型モーションを調整してglTFを出力・変形検証する。",
+      "key_facts": [
+        "三面図からBlender Pythonでメッシュと53本の骨を生成し、ウェイトと人型モーションを調整してglTFを出力・変形検証する。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-DF6A10337ED3.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-ED2325489B10",
       "title": "グラフィックスとAI、その先を探る。",
       "source_uri": "https://www.shader.jp/",
@@ -7371,6 +7763,73 @@
       "relation_refs": [],
       "eligibility": {
         "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-F88B83531B79",
+      "title": "Vulkan 第26回 DeferredへRayQueryの太陽の影を加える",
+      "source_uri": "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Vulkan / RayQuery / Deferred Lighting / Shadow Map / Acceleration Structure"
+      ],
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "RayTracing",
+        "Lighting"
+      ],
+      "summary": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
+      "key_facts": [
+        "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-F88B83531B79.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-FD7BF4CB8B60",
+      "title": "Vulkan 発展編10 Mesh ShaderでスキニングとShadowを描画する",
+      "source_uri": "https://www.shader.jp/blog/vulkan-advanced10-mesh-shader-skinning/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Vulkan / Mesh Shader / Task Shader / Skinning / Dynamic Meshlet Bounds / Shadow"
+      ],
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "Shader",
+        "Animation",
+        "Culling"
+      ],
+      "summary": "Meshlet単位でボーン変形を実行し、Task Shaderでカメラとライトの可視性を別判定。動く手足に対応した境界を更新する。",
+      "key_facts": [
+        "Meshlet単位でボーン変形を実行し、Task Shaderでカメラとライトの可視性を別判定。動く手足に対応した境界を更新する。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-FD7BF4CB8B60.md",
+      "collection_ids": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
         "investigation": true
       }
     },
@@ -7566,6 +8025,26 @@
         {
           "resource_id": "RES-WEB-FEB14BD6991C",
           "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-551C3B566AAE",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-5A24C95C95B8",
+          "role": "implementation"
+        },
+        {
+          "resource_id": "RES-WEB-650952303513",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-B1565AF36742",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-FD7BF4CB8B60",
+          "role": "overview"
         }
       ]
     },
@@ -7655,6 +8134,10 @@
         {
           "resource_id": "RES-20260724-002",
           "role": "production-case"
+        },
+        {
+          "resource_id": "RES-WEB-81A6B0341D04",
+          "role": "overview"
         }
       ]
     },
