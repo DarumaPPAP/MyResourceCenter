@@ -51,6 +51,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-014855191474EC7E",
+    "from": "RES-20260716-002",
+    "to": "RES-WEB-C6F79BAAF290",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendering",
+          "texture"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-01CE74B21F4F7809",
     "from": "RES-20260904-021",
     "to": "RES-20260924-002",
@@ -131,6 +148,23 @@
           "culling",
           "directx",
           "meshlet"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-0347050F1D8B3383",
+    "from": "RES-20260724-001",
+    "to": "RES-WEB-184314A053A8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "ecs",
+          "rendering"
         ]
       }
     ],
@@ -743,6 +777,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-150C34C1F4C57E55",
+    "from": "RES-20260723-003",
+    "to": "RES-WEB-184314A053A8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "ecs",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-1562E075CAA2C884",
     "from": "RES-20260808-008",
     "to": "RES-20260808-009",
@@ -1079,6 +1130,23 @@
         "type": "metadata-match",
         "topics": [
           "meshshader",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-20BD0C296C046966",
+    "from": "RES-20260714-003",
+    "to": "RES-WEB-44EC3BEB529B",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "postprocessing",
           "rendering"
         ]
       }
@@ -1432,6 +1500,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-2B1D3B6A92E143BC",
+    "from": "RES-WEB-B56A00AAFF7D",
+    "to": "RES-WEB-C6F79BAAF290",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendering",
+          "texture"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-2BE842DBA608C766",
     "from": "RES-20261019-001",
     "to": "RES-20261019-008",
@@ -1649,6 +1734,23 @@
         "type": "metadata-match",
         "topics": [
           "culling",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-34F9A3E74B2859E4",
+    "from": "RES-WEB-44EC3BEB529B",
+    "to": "RES-WEB-843F3ED759B5",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "gbuffer",
           "rendering"
         ]
       }
@@ -2175,6 +2277,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-4D406903FFED84A0",
+    "from": "RES-20260714-003",
+    "to": "RES-WEB-184314A053A8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "mobile",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-4E2A384F6D9E7A96",
     "from": "RES-20261019-007",
     "to": "RES-WEB-81A6B0341D04",
@@ -2253,6 +2372,23 @@
         "type": "metadata-match",
         "topics": [
           "performance",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-501964B81C74C522",
+    "from": "RES-20260717-006",
+    "to": "RES-WEB-184314A053A8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "depthprepass",
           "rendering"
         ]
       }
@@ -3145,6 +3281,23 @@
         "type": "metadata-match",
         "topics": [
           "antialiasing",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-6C6E9EC011C9A973",
+    "from": "RES-20260904-002",
+    "to": "RES-WEB-184314A053A8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "mobile",
           "rendering"
         ]
       }
@@ -4047,6 +4200,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-88CC31B87F7ED199",
+    "from": "RES-20260724-002",
+    "to": "RES-WEB-184314A053A8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "ecs",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-8925CCC0F1F73DD6",
     "from": "RES-20260714-016",
     "to": "RES-20261019-006",
@@ -4091,6 +4261,23 @@
         "type": "metadata-match",
         "topics": [
           "performance",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-89D5956D2685CFE5",
+    "from": "RES-20260723-001",
+    "to": "RES-WEB-184314A053A8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "ecs",
           "rendering"
         ]
       }
@@ -4536,6 +4723,23 @@
         "type": "metadata-match",
         "topics": [
           "particle",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-9C78419152B18277",
+    "from": "RES-20260901-005",
+    "to": "RES-WEB-C6F79BAAF290",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "memory",
           "rendering"
         ]
       }
@@ -5587,6 +5791,23 @@
         "topics": [
           "culling",
           "directx"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-BD577C62759F01BD",
+    "from": "RES-20260904-023",
+    "to": "RES-WEB-C6F79BAAF290",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "memory",
+          "rendering"
         ]
       }
     ],
@@ -7137,6 +7358,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-ECF270535C80E73F",
+    "from": "RES-WEB-184314A053A8",
+    "to": "RES-WEB-44EC3BEB529B",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendering",
+          "unrealengine"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-ED1579CF1414FA7C",
     "from": "RES-20260714-017",
     "to": "RES-20260904-010",
@@ -7166,6 +7404,23 @@
           "rendering",
           "shadow",
           "vulkan"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-EE9812C1AD7CCDF7",
+    "from": "RES-20260901-001",
+    "to": "RES-WEB-C6F79BAAF290",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "rendering",
+          "texture"
         ]
       }
     ],
@@ -7373,6 +7628,23 @@
         "type": "metadata-match",
         "topics": [
           "antialiasing",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-F90399D0E169AEDC",
+    "from": "RES-20260716-004",
+    "to": "RES-WEB-44EC3BEB529B",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "postprocessing",
           "rendering"
         ]
       }

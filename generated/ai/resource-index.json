@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 251,
+  "count": 255,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5545,6 +5545,58 @@
       }
     },
     {
+      "resourceId": "RES-WEB-184314A053A8",
+      "kind": "website",
+      "title": "『NTE: Neverness to Everness』はどうやってオープンワールドをモバイルで動かしているのか。最適化テクニックを開発者が語る〖Unreal Fest Tokyo 2026〗",
+      "category": "Tech",
+      "topics": [
+        "World Partition / FastGeo / Mass Entity / NPC Actor promotion / Triple buffering / Depth Prepass / Vulkan subpass / CSM / Layer Shadow Map"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Mobile",
+        "Optimization",
+        "ECS",
+        "Rendering"
+      ],
+      "derivedSummary": {
+        "basis": [
+          "https://gamemakers.jp/article/2026_11_06_149665/"
+        ],
+        "classification": "source-grounded-derived",
+        "text": "都市型オープンワールド『NTE』のPC・モバイル最適化事例。World Partition先行ロード、Mass EntityとActorの段階的切替、トリプルバッファ、描画経路と影更新の負荷制御を紹介。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_11_06_149665/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-22E7B1EF5DC0",
+      "kind": "website",
+      "title": "Learn Verse",
+      "category": "Tech",
+      "topics": [
+        "Verse / UEFN / Scene Graph / Epic official documentation / Verse API reference"
+      ],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "derivedSummary": {
+        "basis": [
+          "https://magnusenebakk-epic.github.io/learn-verse/"
+        ],
+        "classification": "source-grounded-derived",
+        "text": "Verse言語、UEFNでのプログラミング、Scene Graph、API参照、公式ガイド、コミュニティへの学習リンク集。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://magnusenebakk-epic.github.io/learn-verse/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-4312B3A9AD4B",
       "kind": "website",
       "title": "What in The Graphics are Primitives?!",
@@ -5560,6 +5612,33 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.3denginerd.com/blog/what-are-graphics-primitives"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-44EC3BEB529B",
+      "kind": "website",
+      "title": "エンジン改造なしでアニメ調キャラクターを魅力的に。『モンギル：STAR DIVE』のTAが語る、アニメ表現マテリアル制作法〖Unreal Fest Tokyo 2026〗",
+      "category": "Tech",
+      "topics": [
+        "Anime character rendering / Anisotropic specular / BumpOffset / World Position Offset / DDX DDY / Laplacian outline / G-Buffer"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Shader",
+        "PostProcessing"
+      ],
+      "derivedSummary": {
+        "basis": [
+          "https://gamemakers.jp/article/2026_11_05_149525/"
+        ],
+        "classification": "source-grounded-derived",
+        "text": "『モンギル：STAR DIVE』のUE5アニメ調表現を講演レポート。髪と瞳の疑似表現、WPOによる眉、テクスチャのチャンネル再利用、ラプラシアンフィルタによる輪郭線を紹介。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_11_05_149525/"
       }
     },
     {
@@ -5901,6 +5980,33 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-C6F79BAAF290",
+      "kind": "website",
+      "title": "[번역] 버추얼 텍스처 간단히 살펴보기",
+      "category": "Tech",
+      "topics": [
+        "Virtual Texturing / MegaTexture / Clipmap / Quadtree page mapping / Page Table / Texture streaming"
+      ],
+      "tags": [
+        "Rendering",
+        "Texture",
+        "Memory",
+        "Optimization"
+      ],
+      "derivedSummary": {
+        "basis": [
+          "https://techartnomad.tistory.com/927"
+        ],
+        "classification": "source-grounded-derived",
+        "text": "Virtual Texturingの歴史、タイル単位の物理テクスチャ管理、クアッドツリーとページテーブルによるアドレス変換、Mip Fallbackを整理した韓国語翻訳記事。"
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techartnomad.tistory.com/927"
       }
     },
     {
