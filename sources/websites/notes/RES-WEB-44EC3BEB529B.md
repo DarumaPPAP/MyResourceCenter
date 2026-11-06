@@ -1,5 +1,5 @@
 <!-- WEBSITE_SOURCE_NOTE_V1 -->
-# エンジン改造なしでアニメ調キャラクターを魅力的に。『モンギル：STAR DIVE』のTAが語る、アニメ表現マテリアル制作法【Unreal Fest Tokyo 2026】
+# エンジン改造なしでアニメ調キャラクターを魅力的に。『モンギル：STAR DIVE』のTAが語る、アニメ表現マテリアル制作法〖Unreal Fest Tokyo 2026〗
 
 ## Source
 - URL: https://gamemakers.jp/article/2026_11_05_149525/
