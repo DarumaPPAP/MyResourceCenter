@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-BE8B7EDF7BD0AAB3",
-  "source_revision": "sha256:b4b809a0d74040a61ea6b64ab36f2c9c59a04d02ec0478be6de4c4ca789ad4d5",
+  "snapshot_revision": "ref-2C66B6A4DF757630",
+  "source_revision": "sha256:4ade014d9a99e22ea1e4dff2977b26b73cf2da89cc48ee0b6c04757f21c3cfa2",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 251,
-    "default_eligible_resources": 89,
-    "investigation_eligible_resources": 160,
+    "resources": 255,
+    "default_eligible_resources": 92,
+    "investigation_eligible_resources": 164,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7158,6 +7158,70 @@
       }
     },
     {
+      "resource_id": "RES-WEB-184314A053A8",
+      "title": "『NTE: Neverness to Everness』はどうやってオープンワールドをモバイルで動かしているのか。最適化テクニックを開発者が語る〖Unreal Fest Tokyo 2026〗",
+      "source_uri": "https://gamemakers.jp/article/2026_11_06_149665/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [
+        "World Partition / FastGeo / Mass Entity / NPC Actor promotion / Triple buffering / Depth Prepass / Vulkan subpass / CSM / Layer Shadow Map"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Mobile",
+        "Optimization",
+        "ECS",
+        "Rendering"
+      ],
+      "summary": "都市型オープンワールド『NTE』のPC・モバイル最適化事例。World Partition先行ロード、Mass EntityとActorの段階的切替、トリプルバッファ、描画経路と影更新の負荷制御を紹介。",
+      "key_facts": [
+        "NPC300体の比較で、Actor化の1フレーム当たり上限設定により22.456msから17.363msへ短縮したと講演で報告。",
+        "モバイルはDepth PrepassやVulkanサブパス、CSMと独自Layer Shadow Mapを活用し、影更新を複数フレームに分割した。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-184314A053A8.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-22E7B1EF5DC0",
+      "title": "Learn Verse",
+      "source_uri": "https://magnusenebakk-epic.github.io/learn-verse/",
+      "drive_file_id": null,
+      "publisher": "Magnus Enebakk (GitHub Pages)",
+      "kind": "website",
+      "topics": [
+        "Verse / UEFN / Scene Graph / Epic official documentation / Verse API reference"
+      ],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "summary": "Verse言語、UEFNでのプログラミング、Scene Graph、API参照、公式ガイド、コミュニティへの学習リンク集。",
+      "key_facts": [
+        "Verseの入門・言語仕様・API Reference・Scene Graph・開発者フォーラムへのリンクをまとめている。",
+        "公開元GitHubリポジトリの初回コミットは2026-10-19であり、ページ自体は公開日を明記していない。"
+      ],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-4312B3A9AD4B",
       "title": "What in The Graphics are Primitives?!",
       "source_uri": "https://www.3denginerd.com/blog/what-are-graphics-primitives",
@@ -7181,6 +7245,39 @@
       "relation_refs": [],
       "eligibility": {
         "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-44EC3BEB529B",
+      "title": "エンジン改造なしでアニメ調キャラクターを魅力的に。『モンギル：STAR DIVE』のTAが語る、アニメ表現マテリアル制作法〖Unreal Fest Tokyo 2026〗",
+      "source_uri": "https://gamemakers.jp/article/2026_11_05_149525/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [
+        "Anime character rendering / Anisotropic specular / BumpOffset / World Position Offset / DDX DDY / Laplacian outline / G-Buffer"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Shader",
+        "PostProcessing"
+      ],
+      "summary": "『モンギル：STAR DIVE』のUE5アニメ調表現を講演レポート。髪と瞳の疑似表現、WPOによる眉、テクスチャのチャンネル再利用、ラプラシアンフィルタによる輪郭線を紹介。",
+      "key_facts": [
+        "既存のカスタムシェーダーとG-Bufferを大きく変更せずに髪・目・眉・衣装・アウトラインの表現を調整した。",
+        "輪郭線はカスタムデプス差分にラプラシアンフィルタを適用し、ラフネス差分やステンシル値も利用。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-44EC3BEB529B.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
         "investigation": true
       }
     },
@@ -7600,6 +7697,39 @@
       "confidence": "Medium",
       "freshness": "Current",
       "source_note": "sources/websites/notes/RES-WEB-BD05F98D31D7.md",
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-C6F79BAAF290",
+      "title": "[번역] 버추얼 텍스처 간단히 살펴보기",
+      "source_uri": "https://techartnomad.tistory.com/927",
+      "drive_file_id": null,
+      "publisher": "TECHARTNOMAD | MAZELINE.TECH",
+      "kind": "website",
+      "topics": [
+        "Virtual Texturing / MegaTexture / Clipmap / Quadtree page mapping / Page Table / Texture streaming"
+      ],
+      "tags": [
+        "Rendering",
+        "Texture",
+        "Memory",
+        "Optimization"
+      ],
+      "summary": "Virtual Texturingの歴史、タイル単位の物理テクスチャ管理、クアッドツリーとページテーブルによるアドレス変換、Mip Fallbackを整理した韓国語翻訳記事。",
+      "key_facts": [
+        "仮想テクスチャのMip階層をタイル／ページに分割し、表示に必要な領域を物理テクスチャへ読み込む方式を解説。",
+        "アドレス変換としてクアッドツリーとページ単位のマッピングを比較し、探索コストとマッピング情報のメモリ消費を論じている。"
+      ],
+      "review_state": "Reviewed",
+      "use_state": "Reference",
+      "confidence": "Medium",
+      "freshness": "Current",
+      "source_note": "sources/websites/notes/RES-WEB-C6F79BAAF290.md",
       "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
