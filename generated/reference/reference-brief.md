@@ -2,9 +2,9 @@
 
 > This is a local navigation aid generated from catalog metadata and structured Evidence. It is not a copy of the canonical documents.
 
-- Snapshot: `ref-BE8B7EDF7BD0AAB3`
-- Source revision: `sha256:b4b809a0d74040a61ea6b64ab36f2c9c59a04d02ec0478be6de4c4ca789ad4d5`
-- Resources: 251 (89 default / 160 investigation)
+- Snapshot: `ref-09FF0E2DF95885A3`
+- Source revision: `sha256:d608edd5086a71caefa1e86ea2373f2b2287337f6802e581b0763d8a1eab554b`
+- Resources: 255 (92 default / 164 investigation)
 - Evidence-backed documents: 8
 - Canonical originals: Google Drive `/Sources`
 
@@ -514,6 +514,20 @@ ComputeでDQS変形後の位置・法線・接線を48 B/頂点で保存し、Sh
 - Tags: DirectX, ComputeShader, Animation, Performance
 - Confidence / freshness: Medium / Current
 
+### RES-WEB-184314A053A8: 『NTE: Neverness to Everness』はどうやってオープンワールドをモバイルで動かしているのか。最適化テクニックを開発者が語る〖Unreal Fest Tokyo 2026〗
+
+都市型オープンワールド『NTE』のPC・モバイル最適化事例。World Partition先行ロード、Mass EntityとActorの段階的切替、トリプルバッファ、描画経路と影更新の負荷制御を紹介。 — [https://gamemakers.jp/article/2026_11_06_149665/](https://gamemakers.jp/article/2026_11_06_149665/)
+- Topics: World Partition / FastGeo / Mass Entity / NPC Actor promotion / Triple buffering / Depth Prepass / Vulkan subpass / CSM / Layer Shadow Map
+- Tags: UnrealEngine, Mobile, Optimization, ECS, Rendering
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-44EC3BEB529B: エンジン改造なしでアニメ調キャラクターを魅力的に。『モンギル：STAR DIVE』のTAが語る、アニメ表現マテリアル制作法〖Unreal Fest Tokyo 2026〗
+
+『モンギル：STAR DIVE』のUE5アニメ調表現を講演レポート。髪と瞳の疑似表現、WPOによる眉、テクスチャのチャンネル再利用、ラプラシアンフィルタによる輪郭線を紹介。 — [https://gamemakers.jp/article/2026_11_05_149525/](https://gamemakers.jp/article/2026_11_05_149525/)
+- Topics: Anime character rendering / Anisotropic specular / BumpOffset / World Position Offset / DDX DDY / Laplacian outline / G-Buffer
+- Tags: UnrealEngine, Rendering, Shader, PostProcessing
+- Confidence / freshness: Medium / Current
+
 ### RES-WEB-536E7979AA74: MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装
 
 カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。 — [https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910](https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910)
@@ -589,6 +603,13 @@ NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラク�
 LoadGltfSkinnedを追加し、Accessorのstride・Node/SkinのIndex・TRS補間・逆バインド・CPU検証からGPU転送まで実装。 — [https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/](https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/)
 - Topics: glTF / JOINTS_0 / Skin / Inverse Bind / TRS / Animation / C++ Loader
 - Tags: C++, Mesh, Animation, AssetManagement
+- Confidence / freshness: Medium / Current
+
+### RES-WEB-C6F79BAAF290: [번역] 버추얼 텍스처 간단히 살펴보기
+
+Virtual Texturingの歴史、タイル単位の物理テクスチャ管理、クアッドツリーとページテーブルによるアドレス変換、Mip Fallbackを整理した韓国語翻訳記事。 — [https://techartnomad.tistory.com/927](https://techartnomad.tistory.com/927)
+- Topics: Virtual Texturing / MegaTexture / Clipmap / Quadtree page mapping / Page Table / Texture streaming
+- Tags: Rendering, Texture, Memory, Optimization
 - Confidence / freshness: Medium / Current
 
 ### RES-WEB-C78600EDD4DB: Embedding Gemma 2 を C# から使用してマルチモーダル対応の検索アプリを作る

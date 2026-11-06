@@ -81,6 +81,14 @@
         "reason": "initial-migration-no-network"
       }
     },
+    "devblogs.microsoft.com": {
+      "origin": "generated",
+      "sha256": "aa8274a8395baee863a57314e4be26d9bbea95cbd66ae0fa8a088d9d2a0dc539",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
+    },
     "developer.android.com": {
       "origin": "generated",
       "sha256": "07f8eedd7bf08f6abc703a917e512d535fc51041569e83bdd432de96dfba15df",
@@ -177,6 +185,14 @@
         "reason": "initial-migration-no-network"
       }
     },
+    "magnusenebakk-epic.github.io": {
+      "origin": "generated",
+      "sha256": "0745a100a669c34298777470a45302c9853e346e3cc3b8f32f2d3784669f47cd",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
+    },
     "medium.com": {
       "origin": "generated",
       "sha256": "38d8dd9317a543da5726888fea5462ccc8b883a0f5e412f6965e57e244a90523",
@@ -247,6 +263,14 @@
       "lastFetch": {
         "result": "not-attempted",
         "reason": "initial-migration-no-network"
+      }
+    },
+    "techartnomad.tistory.com": {
+      "origin": "generated",
+      "sha256": "62d73e9d14b07057415469b4adf621d6b1436b07ead5aa32079e79754c6e715c",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
       }
     },
     "techblog.sega.jp": {
@@ -375,14 +399,6 @@
       "lastFetch": {
         "result": "not-attempted",
         "reason": "initial-migration-no-network"
-      }
-    },
-    "devblogs.microsoft.com": {
-      "origin": "generated",
-      "sha256": "aa8274a8395baee863a57314e4be26d9bbea95cbd66ae0fa8a088d9d2a0dc539",
-      "lastFetch": {
-        "result": "not-attempted",
-        "reason": "resource-registration-offline-fallback"
       }
     }
   }

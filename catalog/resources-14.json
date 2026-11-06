@@ -2826,5 +2826,227 @@
         "https://zenn.dev/sora_kumo/articles/embedding-gemma-2-onnx"
       ]
     }
+  },
+  {
+    "id": "RES-WEB-C6F79BAAF290",
+    "title": "[번역] 버추얼 텍스처 간단히 살펴보기",
+    "url": "https://techartnomad.tistory.com/927",
+    "canonicalUrl": "https://techartnomad.tistory.com/927",
+    "publisher": "TECHARTNOMAD | MAZELINE.TECH",
+    "authors": [
+      "jplee（翻訳、原著：李兵）"
+    ],
+    "publishedAt": "2026-11-06",
+    "registeredAt": "2026-11-06",
+    "lastVerifiedAt": "2026-11-06",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "Virtual Texturing / MegaTexture / Clipmap / Quadtree page mapping / Page Table / Texture streaming"
+    ],
+    "engines": [],
+    "languages": [
+      "ko"
+    ],
+    "summary": "Virtual Texturingの歴史、タイル単位の物理テクスチャ管理、クアッドツリーとページテーブルによるアドレス変換、Mip Fallbackを整理した韓国語翻訳記事。",
+    "keyFacts": [
+      "仮想テクスチャのMip階層をタイル／ページに分割し、表示に必要な領域を物理テクスチャへ読み込む方式を解説。",
+      "アドレス変換としてクアッドツリーとページ単位のマッピングを比較し、探索コストとマッピング情報のメモリ消費を論じている。"
+    ],
+    "constraints": [
+      "原著者・翻訳者の二次資料であり、各方式の性能向上をUnity/URP実機で検証した記事ではない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-C6F79BAAF290.md",
+    "tags": [
+      "Rendering",
+      "Texture",
+      "Memory",
+      "Optimization"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "Virtual Texturingの歴史、タイル単位の物理テクスチャ管理、クアッドツリーとページテーブルによるアドレス変換、Mip Fallbackを整理した韓国語翻訳記事。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://techartnomad.tistory.com/927"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-22E7B1EF5DC0",
+    "title": "Learn Verse",
+    "url": "https://magnusenebakk-epic.github.io/learn-verse/",
+    "canonicalUrl": "https://magnusenebakk-epic.github.io/learn-verse/",
+    "publisher": "Magnus Enebakk (GitHub Pages)",
+    "authors": [
+      "Magnus Enebakk"
+    ],
+    "publishedAt": "2026-10-19",
+    "registeredAt": "2026-11-06",
+    "lastVerifiedAt": "2026-11-06",
+    "kind": "website",
+    "contentType": "learning-resource-index",
+    "domains": [
+      "Programming",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Verse / UEFN / Scene Graph / Epic official documentation / Verse API reference"
+    ],
+    "engines": [
+      "Unreal"
+    ],
+    "languages": [
+      "en"
+    ],
+    "summary": "Verse言語、UEFNでのプログラミング、Scene Graph、API参照、公式ガイド、コミュニティへの学習リンク集。",
+    "keyFacts": [
+      "Verseの入門・言語仕様・API Reference・Scene Graph・開発者フォーラムへのリンクをまとめている。",
+      "公開元GitHubリポジトリの初回コミットは2026-10-19であり、ページ自体は公開日を明記していない。"
+    ],
+    "constraints": [
+      "リンク集であり仕様書本文ではない。APIの最新仕様はリンク先のEpic公式ドキュメントと使用中のUEFNバージョンで確認する。",
+      "publishedAtは公開元GitHubの初回コミット日を使用。ページに公開日が明記されているわけではない。"
+    ],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": null,
+    "tags": [
+      "UnrealEngine"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "Verse言語、UEFNでのプログラミング、Scene Graph、API参照、公式ガイド、コミュニティへの学習リンク集。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://magnusenebakk-epic.github.io/learn-verse/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-44EC3BEB529B",
+    "title": "エンジン改造なしでアニメ調キャラクターを魅力的に。『モンギル：STAR DIVE』のTAが語る、アニメ表現マテリアル制作法〖Unreal Fest Tokyo 2026〗",
+    "url": "https://gamemakers.jp/article/2026_11_05_149525/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_05_149525/",
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "神谷 優斗"
+    ],
+    "publishedAt": "2026-11-05",
+    "registeredAt": "2026-11-06",
+    "lastVerifiedAt": "2026-11-06",
+    "kind": "website",
+    "contentType": "conference-report",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "Anime character rendering / Anisotropic specular / BumpOffset / World Position Offset / DDX DDY / Laplacian outline / G-Buffer"
+    ],
+    "engines": [
+      "Unreal"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "『モンギル：STAR DIVE』のUE5アニメ調表現を講演レポート。髪と瞳の疑似表現、WPOによる眉、テクスチャのチャンネル再利用、ラプラシアンフィルタによる輪郭線を紹介。",
+    "keyFacts": [
+      "既存のカスタムシェーダーとG-Bufferを大きく変更せずに髪・目・眉・衣装・アウトラインの表現を調整した。",
+      "輪郭線はカスタムデプス差分にラプラシアンフィルタを適用し、ラフネス差分やステンシル値も利用。"
+    ],
+    "constraints": [
+      "Unreal Engineのマテリアル／G-Buffer構成に依存し、Unity URPへ同一構成をそのまま移植できるとは限らない。",
+      "モバイルでは一部G-Buffer由来Scene Textureを使わず外周アウトラインに制限。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-44EC3BEB529B.md",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Shader",
+      "PostProcessing"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "『モンギル：STAR DIVE』のUE5アニメ調表現を講演レポート。髪と瞳の疑似表現、WPOによる眉、テクスチャのチャンネル再利用、ラプラシアンフィルタによる輪郭線を紹介。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://gamemakers.jp/article/2026_11_05_149525/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-184314A053A8",
+    "title": "『NTE: Neverness to Everness』はどうやってオープンワールドをモバイルで動かしているのか。最適化テクニックを開発者が語る〖Unreal Fest Tokyo 2026〗",
+    "url": "https://gamemakers.jp/article/2026_11_06_149665/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_06_149665/",
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "神谷 優斗"
+    ],
+    "publishedAt": "2026-11-06",
+    "registeredAt": "2026-11-06",
+    "lastVerifiedAt": "2026-11-06",
+    "kind": "website",
+    "contentType": "conference-report",
+    "domains": [
+      "Graphics",
+      "GameDevelopment"
+    ],
+    "topics": [
+      "World Partition / FastGeo / Mass Entity / NPC Actor promotion / Triple buffering / Depth Prepass / Vulkan subpass / CSM / Layer Shadow Map"
+    ],
+    "engines": [
+      "Unreal"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "都市型オープンワールド『NTE』のPC・モバイル最適化事例。World Partition先行ロード、Mass EntityとActorの段階的切替、トリプルバッファ、描画経路と影更新の負荷制御を紹介。",
+    "keyFacts": [
+      "NPC300体の比較で、Actor化の1フレーム当たり上限設定により22.456msから17.363msへ短縮したと講演で報告。",
+      "モバイルはDepth PrepassやVulkanサブパス、CSMと独自Layer Shadow Mapを活用し、影更新を複数フレームに分割した。"
+    ],
+    "constraints": [
+      "掲載値は講演で報告された条件付きの結果で、Unity/Switch等での効果は検証されていない。",
+      "モバイル遠景影は時間帯変化によるキャッシュ無効化で一時的に消える場合がある。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-184314A053A8.md",
+    "tags": [
+      "UnrealEngine",
+      "Mobile",
+      "Optimization",
+      "ECS",
+      "Rendering"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "都市型オープンワールド『NTE』のPC・モバイル最適化事例。World Partition先行ロード、Mass EntityとActorの段階的切替、トリプルバッファ、描画経路と影更新の負荷制御を紹介。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://gamemakers.jp/article/2026_11_06_149665/"
+      ]
+    }
   }
 ]
