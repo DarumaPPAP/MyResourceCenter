@@ -129,3 +129,11 @@
 | RES-20261019-008 | レンダリングはまだ進化しているか？ | カプコン技研 | 有用資料 | Triaged | [Open](https://www.docswell.com/s/CAPCOM_RandD/ZRXJP2-RE2023) |
 | RES-20261019-009 | DirectXの話 第182回：Visibility Buffer | もんしょの巣穴 | 有用資料 | Triaged | [Open](https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC182%E5%9B%9E) |
 | RES-20261019-010 | Test05 — Reversed ZとDepth Buffer | nagakagachi | 有用資料 | Triaged | [Open](https://nagakagachi.github.io/lab/webgpu/introduction/test05/) |
+| RES-WEB-BDFDDFA488C5 | 西川善司の3DGE：Primitive Shader対Mesh Shaderの真実。ジオメトリパイプライン戦争の内幕とAMDのゲーマー向けGPU戦略 | 4Gamer.net | 有用資料 | Reviewed | [Open](https://www.4gamer.net/games/660/G066019/20230213083/) |
+| RES-WEB-2A3775D8352D | Revisiting importance sampling | lisyarus blog | 有用資料 | Reviewed | [Open](https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html) |
+| RES-WEB-A9E26C91240B | [PREVIEW] Raytracing: Clustered Geometry, Partitioned TLAS, Indirect Acceleration Structure Builds | DirectX Developer Blog | 有用資料 | Reviewed | [Open](https://devblogs.microsoft.com/directx/clas-ptlas-preview/) |
+| RES-WEB-B363DE2B18E6 | 指数関数高さフォグ | shivaduke | 有用資料 | Reviewed | [Open](https://shivaduke28.github.io/yuruyuru-shader-meetup/) |
+| RES-WEB-F687C9839449 | シェーダーでCyberpunk: Edgerunners風の演出を作ってみた | Somahc / Sigreni | 有用資料 | Reviewed | [Open](https://somahc.github.io/yuru-shader-meetup-slides/) |
+| RES-WEB-E15BFEF85027 | MegaLights時代にライティングは何を考えるべき？膨大な動的ライトの有効活用TIPS【Unreal Fest Tokyo 2026】 | ゲームメーカーズ | 有用資料 | Reviewed | [Open](https://gamemakers.jp/article/2026_11_06_149634/) |
+| RES-WEB-49F1E7694201 | Neural Shaders, Explained With Clouds | Charles Grassi | 有用資料 | Reviewed | [Open](https://charlesgrassi.dev/blog/neural-volumetric-clouds/) |
+| RES-WEB-7DC8BF917AFA | Shadow Caster Volumes For The Culling Of Potential Shadow Casters | GameDev.net | 有用資料 | Reviewed | [Open](https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330) |

@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 255,
+  "count": 263,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5597,6 +5597,33 @@
       }
     },
     {
+      "resourceId": "RES-WEB-2A3775D8352D",
+      "kind": "website",
+      "title": "Revisiting importance sampling",
+      "category": "Tech",
+      "topics": [
+        "Importance sampling",
+        "Monte Carlo integration",
+        "Sign-changing integrands"
+      ],
+      "tags": [
+        "Rendering",
+        "RayTracing"
+      ],
+      "derivedSummary": {
+        "text": "符号変化を含む被積分関数について重要度サンプリングの分散を解析し、最適化分布を数式から導出する。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html"
+      }
+    },
+    {
       "resourceId": "RES-WEB-4312B3A9AD4B",
       "kind": "website",
       "title": "What in The Graphics are Primitives?!",
@@ -5639,6 +5666,36 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://gamemakers.jp/article/2026_11_05_149525/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-49F1E7694201",
+      "kind": "website",
+      "title": "Neural Shaders, Explained With Clouds",
+      "category": "Tech",
+      "topics": [
+        "Neural shaders",
+        "Volumetric clouds",
+        "Path tracing reference"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "MachineLearning",
+        "Unity",
+        "URP"
+      ],
+      "derivedSummary": {
+        "text": "ボリューメトリッククラウドの光散乱を学習した小規模ニューラルシェーダーで近似し、パストレーサの参照結果と比較する。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://charlesgrassi.dev/blog/neural-volumetric-clouds/"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://charlesgrassi.dev/blog/neural-volumetric-clouds/"
       }
     },
     {
@@ -5771,6 +5828,35 @@
       }
     },
     {
+      "resourceId": "RES-WEB-7DC8BF917AFA",
+      "kind": "website",
+      "title": "Shadow Caster Volumes For The Culling Of Potential Shadow Casters",
+      "category": "Tech",
+      "topics": [
+        "Shadow caster volumes",
+        "Frustum culling",
+        "Shadow mapping"
+      ],
+      "tags": [
+        "Culling",
+        "Rendering",
+        "Lighting",
+        "Optimization"
+      ],
+      "derivedSummary": {
+        "text": "視錐台外にある物体も可視範囲へ影を投影し得ることを踏まえ、Shadow Casterの候補ボリュームを幾何学的に求める手順を説明する。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330"
+      }
+    },
+    {
       "resourceId": "RES-WEB-81A6B0341D04",
       "kind": "website",
       "title": "インライン・レイトレーシングをDeferredの影・反射・多数光源へ接続する",
@@ -5846,6 +5932,35 @@
       }
     },
     {
+      "resourceId": "RES-WEB-A9E26C91240B",
+      "kind": "website",
+      "title": "[PREVIEW] Raytracing: Clustered Geometry, Partitioned TLAS, Indirect Acceleration Structure Builds",
+      "category": "Tech",
+      "topics": [
+        "DXR clustered geometry",
+        "Partitioned TLAS",
+        "Indirect acceleration structure builds"
+      ],
+      "tags": [
+        "DirectX",
+        "RayTracing",
+        "Rendering",
+        "Culling"
+      ],
+      "derivedSummary": {
+        "text": "DirectX RaytracingのClustered GeometryとPartitioned TLAS、GPU主導のAcceleration Structure構築・更新APIのプレビューを解説。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://devblogs.microsoft.com/directx/clas-ptlas-preview/"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://devblogs.microsoft.com/directx/clas-ptlas-preview/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-B1565AF36742",
       "kind": "website",
       "title": "Direct3D 12 発展編15 Mesh ShaderとRT PipelineでSceneを共有する",
@@ -5899,6 +6014,34 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/direct3d12-advanced17-mesh-shader-tiled-inline-shadows/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-B363DE2B18E6",
+      "kind": "website",
+      "title": "指数関数高さフォグ",
+      "category": "Tech",
+      "topics": [
+        "Exponential height fog",
+        "Volumetric scattering",
+        "Shader playground"
+      ],
+      "tags": [
+        "Shader",
+        "Rendering",
+        "Lighting"
+      ],
+      "derivedSummary": {
+        "text": "ゆるゆるシェーダー交流会#2の指数関数高さフォグを、スライド、解説、Playground、ソースコードを通して学べる資料。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://shivaduke28.github.io/yuruyuru-shader-meetup/"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://shivaduke28.github.io/yuruyuru-shader-meetup/"
       }
     },
     {
@@ -5980,6 +6123,37 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-BDFDDFA488C5",
+      "kind": "website",
+      "title": "西川善司の3DGE：Primitive Shader対Mesh Shaderの真実。ジオメトリパイプライン戦争の内幕とAMDのゲーマー向けGPU戦略",
+      "category": "Tech",
+      "topics": [
+        "Primitive Shader",
+        "Mesh Shader",
+        "AMD geometry pipeline"
+      ],
+      "tags": [
+        "Rendering",
+        "Mesh",
+        "AMD",
+        "Shader"
+      ],
+      "derivedSummary": {
+        "text": "AMDのPrimitive ShaderとMesh Shaderの違い、設計背景、Radeon GPUのジオメトリ処理戦略を関係者へのインタビューをもとに解説する。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://www.4gamer.net/games/660/G066019/20230213083/"
+        ]
+      },
+      "collections": [
+        "COL-GPU-DRIVEN"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.4gamer.net/games/660/G066019/20230213083/"
       }
     },
     {
@@ -6115,6 +6289,35 @@
       }
     },
     {
+      "resourceId": "RES-WEB-E15BFEF85027",
+      "kind": "website",
+      "title": "MegaLights時代にライティングは何を考えるべき？膨大な動的ライトの有効活用TIPS【Unreal Fest Tokyo 2026】",
+      "category": "Tech",
+      "topics": [
+        "MegaLights",
+        "Dynamic lighting",
+        "Unreal Fest Tokyo 2026"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Lighting",
+        "Rendering",
+        "Optimization"
+      ],
+      "derivedSummary": {
+        "text": "Unreal Fest Tokyo 2026のMegaLights講演を基に、大量の動的ライトの活用とライティング設計の考え方を紹介する。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://gamemakers.jp/article/2026_11_06_149634/"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_11_06_149634/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-ED2325489B10",
       "kind": "website",
       "title": "グラフィックスとAI、その先を探る。",
@@ -6140,6 +6343,34 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-F687C9839449",
+      "kind": "website",
+      "title": "シェーダーでCyberpunk: Edgerunners風の演出を作ってみた",
+      "category": "Tech",
+      "topics": [
+        "Stylized shader effects",
+        "Screen-space effect",
+        "Slidev"
+      ],
+      "tags": [
+        "Shader",
+        "Rendering",
+        "PostProcessing"
+      ],
+      "derivedSummary": {
+        "text": "2026年11月7日のゆるゆるシェーダー交流会#2で発表された、スタイライズされた演出表現のシェーダースライド。",
+        "classification": "source-grounded-derived",
+        "basis": [
+          "https://somahc.github.io/yuru-shader-meetup-slides/"
+        ]
+      },
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://somahc.github.io/yuru-shader-meetup-slides/"
       }
     },
     {

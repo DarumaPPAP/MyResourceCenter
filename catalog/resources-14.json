@@ -3048,5 +3048,422 @@
         "https://gamemakers.jp/article/2026_11_06_149665/"
       ]
     }
+  },
+  {
+    "id": "RES-WEB-BDFDDFA488C5",
+    "title": "西川善司の3DGE：Primitive Shader対Mesh Shaderの真実。ジオメトリパイプライン戦争の内幕とAMDのゲーマー向けGPU戦略",
+    "url": "https://www.4gamer.net/games/660/G066019/20230213083/",
+    "canonicalUrl": "https://www.4gamer.net/games/660/G066019/20230213083/",
+    "publisher": "4Gamer.net",
+    "authors": [
+      "西川善司"
+    ],
+    "publishedAt": "2023-02-14",
+    "registeredAt": "2026-11-09",
+    "lastVerifiedAt": "2026-11-09",
+    "kind": "website",
+    "contentType": "interview-feature",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "Primitive Shader",
+      "Mesh Shader",
+      "AMD geometry pipeline"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "AMDのPrimitive ShaderとMesh Shaderの違い、設計背景、Radeon GPUのジオメトリ処理戦略を関係者へのインタビューをもとに解説する。",
+    "keyFacts": [],
+    "constraints": [
+      "2023年当時の説明で、現行GPU全体への一般化はできない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-BDFDDFA488C5.md",
+    "tags": [
+      "Rendering",
+      "Mesh",
+      "AMD",
+      "Shader"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "AMDのPrimitive ShaderとMesh Shaderの違い、設計背景、Radeon GPUのジオメトリ処理戦略を関係者へのインタビューをもとに解説する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://www.4gamer.net/games/660/G066019/20230213083/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-2A3775D8352D",
+    "title": "Revisiting importance sampling",
+    "url": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html",
+    "canonicalUrl": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html",
+    "publisher": "lisyarus blog",
+    "authors": [
+      "lisyarus"
+    ],
+    "publishedAt": "2026-11-03",
+    "registeredAt": "2026-11-09",
+    "lastVerifiedAt": "2026-11-09",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "Importance sampling",
+      "Monte Carlo integration",
+      "Sign-changing integrands"
+    ],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": "符号変化を含む被積分関数について重要度サンプリングの分散を解析し、最適化分布を数式から導出する。",
+    "keyFacts": [],
+    "constraints": [
+      "理論的導出であり、GPU実装の性能向上を実証したものではない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-2A3775D8352D.md",
+    "tags": [
+      "Rendering",
+      "RayTracing"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "符号変化を含む被積分関数について重要度サンプリングの分散を解析し、最適化分布を数式から導出する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-A9E26C91240B",
+    "title": "[PREVIEW] Raytracing: Clustered Geometry, Partitioned TLAS, Indirect Acceleration Structure Builds",
+    "url": "https://devblogs.microsoft.com/directx/clas-ptlas-preview/",
+    "canonicalUrl": "https://devblogs.microsoft.com/directx/clas-ptlas-preview/",
+    "publisher": "DirectX Developer Blog",
+    "authors": [
+      "Amar Patel"
+    ],
+    "publishedAt": "2026-10-28",
+    "registeredAt": "2026-11-09",
+    "lastVerifiedAt": "2026-11-09",
+    "kind": "website",
+    "contentType": "developer-preview",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "DXR clustered geometry",
+      "Partitioned TLAS",
+      "Indirect acceleration structure builds"
+    ],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": "DirectX RaytracingのClustered GeometryとPartitioned TLAS、GPU主導のAcceleration Structure構築・更新APIのプレビューを解説。",
+    "keyFacts": [],
+    "constraints": [
+      "プレビュー仕様。Agility SDK、GPU、ドライバの対応条件を確認する必要がある。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-A9E26C91240B.md",
+    "tags": [
+      "DirectX",
+      "RayTracing",
+      "Rendering",
+      "Culling"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "DirectX RaytracingのClustered GeometryとPartitioned TLAS、GPU主導のAcceleration Structure構築・更新APIのプレビューを解説。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://devblogs.microsoft.com/directx/clas-ptlas-preview/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-B363DE2B18E6",
+    "title": "指数関数高さフォグ",
+    "url": "https://shivaduke28.github.io/yuruyuru-shader-meetup/",
+    "canonicalUrl": "https://shivaduke28.github.io/yuruyuru-shader-meetup/",
+    "publisher": "shivaduke",
+    "authors": [
+      "shivaduke"
+    ],
+    "publishedAt": "2026-11-07",
+    "registeredAt": "2026-11-09",
+    "lastVerifiedAt": "2026-11-09",
+    "kind": "website",
+    "contentType": "slides-and-demo",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "Exponential height fog",
+      "Volumetric scattering",
+      "Shader playground"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "ゆるゆるシェーダー交流会#2の指数関数高さフォグを、スライド、解説、Playground、ソースコードを通して学べる資料。",
+    "keyFacts": [],
+    "constraints": [
+      "2026年11月7日の公開GitHub更新と講演資料を日付根拠とする。Unity URP実機での効果は未検証。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-B363DE2B18E6.md",
+    "tags": [
+      "Shader",
+      "Rendering",
+      "Lighting"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "ゆるゆるシェーダー交流会#2の指数関数高さフォグを、スライド、解説、Playground、ソースコードを通して学べる資料。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://shivaduke28.github.io/yuruyuru-shader-meetup/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-F687C9839449",
+    "title": "シェーダーでCyberpunk: Edgerunners風の演出を作ってみた",
+    "url": "https://somahc.github.io/yuru-shader-meetup-slides/",
+    "canonicalUrl": "https://somahc.github.io/yuru-shader-meetup-slides/",
+    "publisher": "Somahc / Sigreni",
+    "authors": [
+      "Sigreni (Somahc)"
+    ],
+    "publishedAt": "2026-11-07",
+    "registeredAt": "2026-11-09",
+    "lastVerifiedAt": "2026-11-09",
+    "kind": "website",
+    "contentType": "presentation",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "Stylized shader effects",
+      "Screen-space effect",
+      "Slidev"
+    ],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": "2026年11月7日のゆるゆるシェーダー交流会#2で発表された、スタイライズされた演出表現のシェーダースライド。",
+    "keyFacts": [],
+    "constraints": [
+      "依頼元の/1は直接404であり、公開スライドのルートURLへ正規化した。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-F687C9839449.md",
+    "tags": [
+      "Shader",
+      "Rendering",
+      "PostProcessing"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "2026年11月7日のゆるゆるシェーダー交流会#2で発表された、スタイライズされた演出表現のシェーダースライド。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://somahc.github.io/yuru-shader-meetup-slides/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-E15BFEF85027",
+    "title": "MegaLights時代にライティングは何を考えるべき？膨大な動的ライトの有効活用TIPS【Unreal Fest Tokyo 2026】",
+    "url": "https://gamemakers.jp/article/2026_11_06_149634/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_06_149634/",
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "浜井 智史"
+    ],
+    "publishedAt": "2026-11-06",
+    "registeredAt": "2026-11-09",
+    "lastVerifiedAt": "2026-11-09",
+    "kind": "website",
+    "contentType": "conference-report",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "MegaLights",
+      "Dynamic lighting",
+      "Unreal Fest Tokyo 2026"
+    ],
+    "engines": [
+      "Unreal"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": "Unreal Fest Tokyo 2026のMegaLights講演を基に、大量の動的ライトの活用とライティング設計の考え方を紹介する。",
+    "keyFacts": [],
+    "constraints": [
+      "Unreal Engineの講演事例であり、Unity URPへの直接的な性能効果を保証しない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-E15BFEF85027.md",
+    "tags": [
+      "UnrealEngine",
+      "Lighting",
+      "Rendering",
+      "Optimization"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "Unreal Fest Tokyo 2026のMegaLights講演を基に、大量の動的ライトの活用とライティング設計の考え方を紹介する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://gamemakers.jp/article/2026_11_06_149634/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-49F1E7694201",
+    "title": "Neural Shaders, Explained With Clouds",
+    "url": "https://charlesgrassi.dev/blog/neural-volumetric-clouds/",
+    "canonicalUrl": "https://charlesgrassi.dev/blog/neural-volumetric-clouds/",
+    "publisher": "Charles Grassi",
+    "authors": [
+      "Charles Grassi"
+    ],
+    "publishedAt": "2026-08-19",
+    "registeredAt": "2026-11-09",
+    "lastVerifiedAt": "2026-11-09",
+    "kind": "website",
+    "contentType": "technical-article",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "Neural shaders",
+      "Volumetric clouds",
+      "Path tracing reference"
+    ],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "en"
+    ],
+    "summary": "ボリューメトリッククラウドの光散乱を学習した小規模ニューラルシェーダーで近似し、パストレーサの参照結果と比較する。",
+    "keyFacts": [],
+    "constraints": [
+      "掲載結果は著者の実験環境に依存し、Nintendo Switchでの効果は未検証。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Current",
+    "sourceNote": "sources/websites/notes/RES-WEB-49F1E7694201.md",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "MachineLearning",
+      "Unity",
+      "URP"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "ボリューメトリッククラウドの光散乱を学習した小規模ニューラルシェーダーで近似し、パストレーサの参照結果と比較する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://charlesgrassi.dev/blog/neural-volumetric-clouds/"
+      ]
+    }
+  },
+  {
+    "id": "RES-WEB-7DC8BF917AFA",
+    "title": "Shadow Caster Volumes For The Culling Of Potential Shadow Casters",
+    "url": "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330",
+    "canonicalUrl": "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330",
+    "publisher": "GameDev.net",
+    "authors": [
+      "Luke Hutchinson"
+    ],
+    "publishedAt": "2006-10-11",
+    "registeredAt": "2026-11-09",
+    "lastVerifiedAt": "2026-11-09",
+    "kind": "website",
+    "contentType": "technical-tutorial",
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [
+      "Shadow caster volumes",
+      "Frustum culling",
+      "Shadow mapping"
+    ],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": "視錐台外にある物体も可視範囲へ影を投影し得ることを踏まえ、Shadow Casterの候補ボリュームを幾何学的に求める手順を説明する。",
+    "keyFacts": [],
+    "constraints": [
+      "2006年の一般的アルゴリズム資料で、現行Unityの具体的APIを説明するものではない。"
+    ],
+    "reviewState": "Reviewed",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Aging",
+    "sourceNote": "sources/websites/notes/RES-WEB-7DC8BF917AFA.md",
+    "tags": [
+      "Culling",
+      "Rendering",
+      "Lighting",
+      "Optimization"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata",
+    "derivedSummary": {
+      "text": "視錐台外にある物体も可視範囲へ影を投影し得ることを踏まえ、Shadow Casterの候補ボリュームを幾何学的に求める手順を説明する。",
+      "classification": "source-grounded-derived",
+      "basis": [
+        "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330"
+      ]
+    }
   }
 ]
