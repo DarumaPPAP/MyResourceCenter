@@ -400,6 +400,54 @@
         "result": "not-attempted",
         "reason": "initial-migration-no-network"
       }
+    },
+    "www.4gamer.net": {
+      "origin": "generated",
+      "sha256": "300acfede237ebe97db97355cc3a50f19c1bbf94e714c2ef9ce0cea2f873fcf9",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
+    },
+    "lisyarus.github.io": {
+      "origin": "generated",
+      "sha256": "b521c9e2f0c74a5e7c3283ac6d9c8e8036afb1aa9046c9abb00ee80562471437",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
+    },
+    "shivaduke28.github.io": {
+      "origin": "generated",
+      "sha256": "84583d5bcadcf16a21270a9735915192183253124ecb2e6dc6f053330dd4cadb",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
+    },
+    "somahc.github.io": {
+      "origin": "generated",
+      "sha256": "9ad76fbee5ba2cc42a0a2a17f2cbac6f53dd71ebf7655cdf75e6357b3e504f3b",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
+    },
+    "charlesgrassi.dev": {
+      "origin": "generated",
+      "sha256": "9f7bf2caf036547356d4227892e95880d50a1e6db78bd4e033251051df82ee39",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
+    },
+    "gamedev.net": {
+      "origin": "generated",
+      "sha256": "917dc17698db971be16f255eb93739708cb6ff595b6a027a22f22cb88324f443",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "resource-registration-offline-fallback"
+      }
     }
   }
 }
