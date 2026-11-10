@@ -358,7 +358,7 @@ def audit_site_icons(root: Path) -> dict:
     }
 
 
-def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None, refresh: bool = False) -> str:
+def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None, refresh: bool = False, fetch_external: bool = True) -> str:
     """Prefer same-host HTTPS site icons; fall back to a deterministic local PNG."""
     try:
         host = website_host(canonical_url)
@@ -378,7 +378,7 @@ def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None
                       and old_entry.get("sha256") == hashlib.sha256(target.read_bytes()).hexdigest())
     if recorded_valid and not refresh:
         return "READY"
-    for url in _icon_urls(canonical_url, html, host):
+    for url in (_icon_urls(canonical_url, html, host) if fetch_external else []):
         try:
             data, content_type = fetch_icon_bytes(url)
             normalized = normalize_icon_bytes(data, content_type)

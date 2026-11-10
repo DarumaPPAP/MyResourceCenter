@@ -6,6 +6,9 @@ from pathlib import Path
 from register_knowledge_resource import register_website,register_document
 import site_icon
 from website_facets import website_host
+from register_websites_batch import register_websites_batch
+from website_metadata import acquire_website_metadata, extract_website_metadata
+from build_knowledge_brain import build as build_knowledge_brain
 
 
 def offline_generated_icon(root, url, **kwargs):
@@ -286,5 +289,131 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(schema['website']['registrationRequired'],['publisher','authors','publishedAt','contentType','category'])
         self.assertIn('category',schema['website']['required'])
         self.assertNotIn('contentType',schema['enums'])
+
+
+    def test_batch_extracts_article_facts_and_skips_unreachable_site(self):
+        html = """<script type="application/ld+json">
+        {"@type":"BlogPosting","headline":"A sourced headline",
+         "author":{"name":"Test Author"},"publisher":{"name":"Example Publisher"},
+         "datePublished":"2026-11-02T09:00:00Z"}</script>
+        <article><h1>A sourced headline</h1></article>"""
+        entries = [
+            {'url':'https://example.com/valid','category':'Tech',
+             'tags':['Rendering'],'html':html},
+            {'url':'https://example.com/unreachable','category':'Tech'}
+        ]
+        def acquire(url, *, html=None, title=''):
+            if 'unreachable' in url:
+                return {'title': {'sourceStatus':'HTTP_404'}, 'html':None, 'metadata':{}}
+            return acquire_website_metadata(url,html=html,title=title)
+        result=register_websites_batch(self.root,entries,acquire=acquire,workers=2)
+        self.assertEqual((result['registered'],result['skipped']),(1,1))
+        self.assertEqual([r['status'] for r in result['results']],
+                         ['REGISTERED','SKIPPED_SOURCE_UNAVAILABLE'])
+        self.assertEqual(result['results'][1]['reason'],'HTTP_404')
+        websites=json.loads((self.root/'catalog/websites-01.json').read_text())
+        self.assertEqual(len(websites),1)
+        self.assertEqual(websites[0]['title'],'A sourced headline')
+        self.assertEqual(websites[0]['publisher'],'Example Publisher')
+        self.assertEqual(websites[0]['authors'],['Test Author'])
+        self.assertEqual(websites[0]['publishedAt'],'2026-11-02')
+        self.assertEqual(websites[0]['contentType'],'blog-post')
+        self.assertEqual(json.loads((self.root/'catalog/meta.json').read_text())['websiteCount'],1)
+
+    def test_batch_missing_page_facts_skip_without_placeholder_or_catalog_mutation(self):
+        html='<article><h1>Article title</h1></article>'
+        result=register_websites_batch(self.root,[{
+            'url':'https://example.com/missing-facts',
+            'category':'Tech','tags':[],'html':html,
+        }])
+        self.assertEqual(result['registered'],0)
+        self.assertEqual(result['results'][0]['status'],'SKIPPED_MISSING_METADATA')
+        self.assertIn('publishedAt',result['results'][0]['missingMetadata'])
+        self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
+        self.assertFalse((self.root/'generated/ai/resource-index.json').exists())
+
+    def test_batch_duplicate_input_registers_only_once(self):
+        entry={'url':'https://example.com/duplicate', 'html':'<h1>Actual</h1>',
+               'metadata':dict(VALID_WEBSITE_METADATA)}
+        result=register_websites_batch(self.root,[entry,entry])
+        self.assertEqual((result['registered'],result['skipped']),(1,1))
+        self.assertEqual(result['results'][1]['status'],'SKIPPED_DUPLICATE')
+        self.assertEqual(len(json.loads((self.root/'catalog/resources-01.json').read_text())),1)
+
+    def test_batch_public_uses_offline_icon_and_delays_preview(self):
+        entry={'url':'https://example.com/public-batch', 'html':'<h1>Public batch</h1>',
+               'metadata':dict(VALID_WEBSITE_METADATA)}
+        with patch('site_icon.fetch_icon_bytes', side_effect=AssertionError('remote icon attempted')):
+            result=register_websites_batch(self.root,[entry],public=True)
+        self.assertEqual(result['registered'],1)
+        self.assertEqual(result['results'][0]['siteIconStatus'],'READY')
+        self.assertEqual(result['results'][0]['linkPreviewStatus'],'PENDING_LINK_PREVIEW')
+        self.assertEqual(len(json.loads((self.root/'build/public-catalog/websites.json').read_text())),1)
+
+    def test_batch_validation_failure_rolls_back_every_site(self):
+        entry={'url':'https://example.com/rollback-batch','html':'<h1>Actual</h1>',
+               'metadata':dict(VALID_WEBSITE_METADATA)}
+        before={p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()}
+        with patch('register_knowledge_resource._verify',
+                   side_effect=ValueError('deliberate validation failure')):
+            with self.assertRaisesRegex(ValueError,'deliberate validation failure'):
+                register_websites_batch(self.root,[entry])
+        self.assertEqual({p.name:p.read_bytes() for p in (self.root/'catalog').iterdir()},before)
+
+    def test_batch_retries_transient_source_once_not_http_404(self):
+        entry={'url':'https://example.com/transient',
+               'category':'Tech', 'tags':[]}
+        calls=[]
+        html='<article><h1>Recovered</h1></article>'
+        def acquire(url, *, html=None, title=''):
+            calls.append(url)
+            if len(calls)==1:
+                return {'title':{'sourceStatus':'HTTP_503'},'metadata':{},'html':None}
+            result=acquire_website_metadata(url,html=html or '<h1>Recovered</h1>',title=title)
+            return result
+        entry['metadata']=dict(VALID_WEBSITE_METADATA)
+        result=register_websites_batch(self.root,[entry],acquire=acquire)
+        self.assertEqual(result['registered'],1)
+        self.assertEqual(len(calls),2)
+
+    def test_extract_metadata_from_og_and_author_meta(self):
+        html = """<meta property="og:type" content="article">
+        <meta property="og:site_name" content="Graphics Blog">
+        <meta name="author" content="Jane Writer">
+        <meta property="article:published_time" content="2026-11-05T12:00:00Z">"""
+        metadata=extract_website_metadata(html)
+        self.assertEqual(metadata['publisher'],'Graphics Blog')
+        self.assertEqual(metadata['authors'],['Jane Writer'])
+        self.assertEqual(metadata['publishedAt'],'2026-11-05')
+        self.assertEqual(metadata['contentType'],'article')
+
+
+    def test_batch_rebuilds_knowledge_brain_once_for_multiple_sites(self):
+        entries=[
+            {'url':f'https://example.com/batch-{i}', 'html':f'<h1>Article {i}</h1>',
+             'metadata':dict(VALID_WEBSITE_METADATA)}
+            for i in range(3)
+        ]
+        with patch('register_websites_batch.build', wraps=build_knowledge_brain) as build_spy:
+            result=register_websites_batch(self.root,entries)
+        self.assertEqual(result['registered'],3)
+        self.assertEqual(build_spy.call_count,1)
+        self.assertEqual(len(json.loads((self.root/'catalog/websites-01.json').read_text())),3)
+
+    def test_batch_fills_explicitly_empty_metadata_from_verified_page(self):
+        html='''<script type="application/ld+json">
+        {"@type":"Article","headline":"Source Title",
+         "publisher":{"name":"Source Publisher"},"author":{"name":"Source Author"},
+         "datePublished":"2026-11-09"}</script><article><h1>Source Title</h1></article>'''
+        entry={'url':'https://example.com/empty-fields','html':html,
+               'metadata':{'category':'Tech','publisher':'','authors':[],
+                           'publishedAt':None,'contentType':'','tags':[]}}
+        result=register_websites_batch(self.root,[entry])
+        self.assertEqual(result['registered'],1)
+        row=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
+        self.assertEqual(row['publisher'],'Source Publisher')
+        self.assertEqual(row['authors'],['Source Author'])
+        self.assertEqual(row['publishedAt'],'2026-11-09')
+        self.assertEqual(row['contentType'],'article')
 
 if __name__=='__main__':unittest.main()
