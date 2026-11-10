@@ -187,7 +187,7 @@ class _PublicRedirectHandler(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
-def fetch_website_title(url, input_title=''):
+def fetch_website_page(url, input_title=''):
     """Read one website at registration, falling back explicitly on failure.
 
     Responses are bounded to 1 MiB, socket operations to 5 seconds, and reading
@@ -224,9 +224,17 @@ def fetch_website_title(url, input_title=''):
             html = b''.join(chunks).decode(encoding, errors='replace')
         result = resolve_website_title(html, input_title, url)
         result['sourceStatus'] = 'available'
+        result['html'] = html  # transient, never stored in Catalog
         return result
     except ValueError:
         fallback['sourceStatus'] = 'BLOCKED_UNSAFE_URL'
     except (OSError, urllib.error.URLError, http.client.HTTPException, LookupError):
         fallback['sourceStatus'] = 'PENDING_SOURCE_UNAVAILABLE'
     return fallback
+
+
+def fetch_website_title(url, input_title=''):
+    """Backwards-compatible, metadata-only title API (never exposes page HTML)."""
+    result = fetch_website_page(url, input_title=input_title)
+    result.pop('html', None)
+    return result
