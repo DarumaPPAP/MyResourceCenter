@@ -2455,5 +2455,365 @@
         "https://gamemakers.jp/article/2026_11_06_149665/"
       ]
     }
+  },
+  {
+    "id": "RES-20261110-001",
+    "title": "西川善司の3DGE：Primitive Shader対Mesh Shaderの真実。ジオメトリパイプライン戦争の内幕とAMDのゲーマー向けGPU戦略",
+    "url": "https://www.4gamer.net/games/660/G066019/20230213083/",
+    "canonicalUrl": "https://www.4gamer.net/games/660/G066019/20230213083/",
+    "publisher": "4Gamer.net",
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": "2026-11-10",
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [],
+    "languages": [
+      "ja"
+    ],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Rendering",
+      "Shader",
+      "Mesh",
+      "AMD"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-002",
+    "title": "Revisiting importance sampling",
+    "url": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html",
+    "canonicalUrl": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html",
+    "publisher": "lisyarus blog",
+    "authors": [],
+    "publishedAt": "2026-11-03",
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": "2026-11-10",
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "RayTracing",
+      "Rendering",
+      "Optimization"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-003",
+    "title": "[PREVIEW] Raytracing: Clustered Geometry, Partitioned TLAS, Indirect Acceleration Structure Builds",
+    "url": "https://devblogs.microsoft.com/directx/clas-ptlas-preview/",
+    "canonicalUrl": "https://devblogs.microsoft.com/directx/clas-ptlas-preview/",
+    "publisher": "DirectX Developer Blog",
+    "authors": [],
+    "publishedAt": "2026-10-28",
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": "2026-11-10",
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "DirectX",
+      "RayTracing",
+      "Rendering",
+      "Mesh"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-004",
+    "title": "ゆるゆるシェーダー勉強会（タイトル確認待ち）",
+    "url": "https://shivaduke28.github.io/yuruyuru-shader-meetup/",
+    "canonicalUrl": "https://shivaduke28.github.io/yuruyuru-shader-meetup/",
+    "publisher": null,
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": null,
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [],
+    "languages": [],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Shader",
+      "Rendering"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-005",
+    "title": "ゆるシェーダー勉強会スライド（タイトル確認待ち）",
+    "url": "https://somahc.github.io/yuru-shader-meetup-slides/1",
+    "canonicalUrl": "https://somahc.github.io/yuru-shader-meetup-slides/1",
+    "publisher": null,
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": null,
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [],
+    "languages": [],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Shader",
+      "Rendering"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-006",
+    "title": "MegaLights時代にライティングは何を考えるべき？膨大な動的ライトの有効活用TIPS〖Unreal Fest Tokyo 2026〗",
+    "url": "https://gamemakers.jp/article/2026_11_06_149634/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_06_149634/",
+    "publisher": "ゲームメーカーズ",
+    "authors": [],
+    "publishedAt": "2026-11-06",
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": "2026-11-10",
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "GameDevelopment"
+    ],
+    "topics": [],
+    "engines": [
+      "Unreal"
+    ],
+    "languages": [
+      "ja"
+    ],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "UnrealEngine",
+      "Lighting",
+      "Rendering",
+      "Optimization"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-007",
+    "title": "Endfield Behind the Frame（タイトル確認待ち）",
+    "url": "https://endfield-behind-the-frame.vinluo46.chatgpt.site/en",
+    "canonicalUrl": "https://endfield-behind-the-frame.vinluo46.chatgpt.site/en",
+    "publisher": null,
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": null,
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [],
+    "languages": [],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Rendering"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-008",
+    "title": "Neural Shaders, Explained With Clouds",
+    "url": "https://charlesgrassi.dev/blog/neural-volumetric-clouds/",
+    "canonicalUrl": "https://charlesgrassi.dev/blog/neural-volumetric-clouds/",
+    "publisher": "Charles Grassi",
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": "2026-11-10",
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [
+      "Unity"
+    ],
+    "languages": [
+      "en"
+    ],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Unity",
+      "URP",
+      "Shader",
+      "MachineLearning",
+      "Rendering"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-009",
+    "title": "Split Radiance Cascades",
+    "url": "https://www.jacktollenaar.top/articles/split-rc.html",
+    "canonicalUrl": "https://www.jacktollenaar.top/articles/split-rc.html",
+    "publisher": "Jack Tollenaar",
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": "2026-11-10",
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Rendering",
+      "Lighting",
+      "RayTracing"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-20261110-010",
+    "title": "Shadow Caster Volumes For The Culling Of Potential Shadow Casters",
+    "url": "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330",
+    "canonicalUrl": "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330",
+    "publisher": "GameDev.net",
+    "authors": [],
+    "publishedAt": null,
+    "registeredAt": "2026-11-10",
+    "lastVerifiedAt": "2026-11-10",
+    "kind": "website",
+    "contentType": null,
+    "domains": [
+      "Graphics"
+    ],
+    "topics": [],
+    "engines": [],
+    "languages": [
+      "en"
+    ],
+    "summary": null,
+    "keyFacts": [],
+    "constraints": [],
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Medium",
+    "freshness": "Unknown",
+    "sourceNote": null,
+    "tags": [
+      "Culling",
+      "Lighting",
+      "Rendering",
+      "Optimization"
+    ],
+    "category": "Tech",
+    "visibility": "public-metadata"
   }
 ]
