@@ -39,6 +39,35 @@ jobs:
             echo "current=false" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Verify Portal GitHub App credentials
+        if: steps.latest.outputs.current == 'true'
+        env:
+          PORTAL_APP_CLIENT_ID: ${{ vars.MRC_PORTAL_APP_CLIENT_ID }}
+          PORTAL_APP_PRIVATE_KEY: ${{ secrets.MRC_PORTAL_APP_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "$PORTAL_APP_CLIENT_ID" ]]; then
+            echo '::error::Missing MRC_PORTAL_APP_CLIENT_ID variable in MyResourceCenter Actions settings'
+            exit 1
+          fi
+          if [[ -z "$PORTAL_APP_PRIVATE_KEY" ]]; then
+            echo '::error::Missing MRC_PORTAL_APP_PRIVATE_KEY secret in MyResourceCenter Actions settings'
+            exit 1
+          fi
+
+      - name: Authenticate to the Portal repository
+        if: steps.latest.outputs.current == 'true'
+        id: portal-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.MRC_PORTAL_APP_CLIENT_ID }}
+          private-key: ${{ secrets.MRC_PORTAL_APP_PRIVATE_KEY }}
+          owner: DarumaPPAP
+          repositories: MyResourceCenter-Portal
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: Download validated allowlisted projection
         if: steps.latest.outputs.current == 'true'
         env:
@@ -78,18 +107,6 @@ jobs:
           node tools/test_human_portal.cjs
           node tools/test_home.cjs
           node tools/test_filter_state.cjs
-
-      - name: Authenticate to the Portal repository
-        if: steps.latest.outputs.current == 'true'
-        id: portal-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        with:
-          app-id: ${{ secrets.MRC_PORTAL_APP_ID }}
-          private-key: ${{ secrets.MRC_PORTAL_APP_PRIVATE_KEY }}
-          owner: DarumaPPAP
-          repositories: MyResourceCenter-Portal
-          permission-contents: write
-          permission-pull-requests: write
 
       - name: Open or update the single Portal sync PR
         if: steps.latest.outputs.current == 'true'
