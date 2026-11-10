@@ -228,6 +228,8 @@ def fetch_website_page(url, input_title=''):
         return result
     except ValueError:
         fallback['sourceStatus'] = 'BLOCKED_UNSAFE_URL'
+    except urllib.error.HTTPError as exc:
+        fallback['sourceStatus'] = f'HTTP_{exc.code}'
     except (OSError, urllib.error.URLError, http.client.HTTPException, LookupError):
         fallback['sourceStatus'] = 'PENDING_SOURCE_UNAVAILABLE'
     return fallback
