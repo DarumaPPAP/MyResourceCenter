@@ -226,6 +226,7 @@ class SiteIconTests(unittest.TestCase):
         urls = site_icon._icon_urls('https://example.com/article', html, 'example.com')
         self.assertEqual(len(urls), site_icon.MAX_ICON_CANDIDATES)
         self.assertEqual(urls[0], 'https://example.com/icon-0.png')
+        self.assertEqual(urls[-1], 'https://example.com/favicon.ico')
 
     def test_backfill_rejects_unbounded_concurrency(self):
         with tempfile.TemporaryDirectory() as temp:
