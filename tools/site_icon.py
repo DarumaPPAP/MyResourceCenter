@@ -197,6 +197,36 @@ def fetch_icon_bytes(url: str) -> tuple[bytes, str]:
         raise ValueError("Site Icon could not be acquired safely") from exc
 
 
+MAX_ICON_PAGE_BYTES = 256 * 1024
+ICON_PAGE_TIMEOUT = 5
+MAX_ICON_CANDIDATES = 5
+
+
+def fetch_icon_page_html(canonical_url: str, host: str) -> str | None:
+    """Read a bounded same-origin HTML prefix for favicon links; do not persist it."""
+    if not _safe_icon_url(canonical_url, host) or not _public_dns(host):
+        return None
+    try:
+        request = Request(canonical_url, headers={
+            "User-Agent": "MyResourceCenter-SiteIcon/1.0",
+            "Accept": "text/html,application/xhtml+xml",
+            "Accept-Encoding": "identity",
+        })
+        opener = build_opener(_SameHostRedirect(host))
+        with opener.open(request, timeout=ICON_PAGE_TIMEOUT) as response:
+            if response.getcode() != 200 or response.headers.get_content_type() not in {
+                "text/html", "application/xhtml+xml"
+            }:
+                return None
+            if not _safe_icon_url(response.geturl(), host):
+                return None
+            prefix = response.read(MAX_ICON_PAGE_BYTES)
+            charset = response.headers.get_content_charset() or "utf-8"
+        return prefix.decode(charset, errors="replace")
+    except (ValueError, URLError, TimeoutError, OSError, LookupError, UnicodeError):
+        return None
+
+
 def _icon_urls(canonical_url: str, html: str | None, host: str) -> list[str]:
     urls = []
     if isinstance(html, str) and html:
@@ -216,7 +246,7 @@ def _icon_urls(canonical_url: str, html: str | None, host: str) -> list[str]:
     fallback = f"https://{host_url}/favicon.ico"
     if fallback not in urls:
         urls.append(fallback)
-    return urls
+    return urls[:MAX_ICON_CANDIDATES]
 
 
 def _write_icon(root: Path, relative_path: str, data: bytes) -> bool:
@@ -400,16 +430,34 @@ def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None
     return "READY"
 
 
-def backfill_site_icons(root: Path, *, refresh: bool = False, refresh_generated: bool = False) -> dict:
+def backfill_site_icons(root: Path, *, refresh: bool = False,
+                        refresh_generated: bool = False, workers: int = 4) -> dict:
+    """Refresh icons in bounded parallel work, preserving verified existing caches."""
+    if not 1 <= workers <= 8:
+        raise ValueError("workers must be between 1 and 8")
+    root = Path(root)
     hosts = _public_hosts(root)
-    outcomes = {}
-    for host, url in hosts.items():
-        entry = _read_provenance(root)["hosts"].get(host)
-        should_refresh = refresh or (refresh_generated and isinstance(entry, dict)
-                                     and entry.get("origin") == "generated")
-        outcomes[host] = acquire_site_icon(root, url, refresh=should_refresh)
+    provenance = _read_provenance(root)["hosts"]
+    initial_generated = {host for host in hosts
+                         if provenance.get(host, {}).get("origin") == "generated"}
+
+    def update(item: tuple[str, str]) -> tuple[str, str, bool]:
+        host, url = item
+        previous = provenance.get(host, {})
+        should_refresh = refresh or (
+            refresh_generated and previous.get("origin") == "generated"
+        )
+        html = fetch_icon_page_html(url, host) if should_refresh else None
+        status = acquire_site_icon(root, url, html=html, refresh=should_refresh)
+        return host, status, should_refresh
+
+    with ThreadPoolExecutor(max_workers=min(workers, max(1, len(hosts)))) as executor:
+        processed = list(executor.map(update, hosts.items()))
+    outcomes = {host: status for host, status, _ in processed}
     report = audit_site_icons(root)
-    report["pendingHosts"] = [host for host, outcome in outcomes.items() if outcome != "READY"]
+    report["attemptedHosts"] = sum(refreshed for _, _, refreshed in processed)
+    report["upgradedHosts"] = sorted(initial_generated - set(report["generatedHosts"]))
+    report["pendingHosts"] = [host for host, status in outcomes.items() if status != "READY"]
     return report
 
 
@@ -419,10 +467,11 @@ def main() -> None:
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--refresh", action="store_true", help="retry all existing icons")
     parser.add_argument("--refresh-generated", action="store_true", help="retry only generated icons")
+    parser.add_argument("--workers", type=int, default=4, help="parallel backfill limit (1..8)")
     parser.add_argument("--strict", action="store_true", help="fail if any public host has no valid, tracked icon")
     args = parser.parse_args()
     report = (backfill_site_icons(args.root, refresh=args.refresh,
-                                  refresh_generated=args.refresh_generated)
+                                  refresh_generated=args.refresh_generated, workers=args.workers)
               if args.command == "backfill" else audit_site_icons(args.root))
     print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.strict and (report["problems"] or report.get("pendingHosts")):
