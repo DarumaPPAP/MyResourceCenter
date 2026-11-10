@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-9090F566733CEE1F",
-  "source_revision": "sha256:408ee9ad7b38c4f3208fcb6f0be0f0c2faf72efbb122be3a3e26c09dd18f456e",
+  "snapshot_revision": "ref-F8CA7D78047D46B9",
+  "source_revision": "sha256:96f841c08bbfb891dfb5caa21d4435fcc0a06b23c43b0bdc1c1a78cee6d5ad2a",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 265,
+    "resources": 271,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 171,
+    "investigation_eligible_resources": 177,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7398,6 +7398,36 @@
       }
     },
     {
+      "resource_id": "RES-WEB-004C52ADE78B",
+      "title": "【Unity】Mesh Rendererから卒業して爆速パフォーマンスをゲットしよう。BatchRendererGroup 2022の詳解",
+      "source_uri": "https://infiniteloop.co.jp/tech-blog/2023/06/unity_brg_06_2023/",
+      "drive_file_id": null,
+      "publisher": "インフィニットループ技術ブログ",
+      "kind": "website",
+      "topics": [
+        "BatchRendererGroup / Renderer / GPU Instancing"
+      ],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Optimization",
+        "Culling"
+      ],
+      "summary": "Catalog entry: 【Unity】Mesh Rendererから卒業して爆速パフォーマンスをゲットしよう。BatchRendererGroup 2022の詳解。Topics: BatchRendererGroup / Renderer / GPU Instancing。Tags: Unity, Rendering, Optimization, Culling",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-0ECD9A081677",
       "title": "Direct3D 12 第25回 DQSをComputeでキャッシュしShadowと共有する",
       "source_uri": "https://www.shader.jp/blog/direct3d12-25-dual-quaternion-compute-cache/",
@@ -7588,6 +7618,37 @@
       }
     },
     {
+      "resource_id": "RES-WEB-53F75839F1A2",
+      "title": "描かない物体をどう決めるか：Frustum・Occlusion Query・Software・Hi-Z",
+      "source_uri": "https://www.shader.jp/blog/graphics-samples-culling/",
+      "drive_file_id": null,
+      "publisher": "Shader.jp",
+      "kind": "website",
+      "topics": [
+        "Frustum Culling / Occlusion Query / Software Occlusion / Hi-Z"
+      ],
+      "tags": [
+        "Rendering",
+        "Culling",
+        "Optimization",
+        "DirectX",
+        "Vulkan"
+      ],
+      "summary": "Catalog entry: 描かない物体をどう決めるか：Frustum・Occlusion Query・Software・Hi-Z。Topics: Frustum Culling / Occlusion Query / Software Occlusion / Hi-Z。Tags: Rendering, Culling, Optimization, DirectX, Vulkan",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-551C3B566AAE",
       "title": "Direct3D 12 発展編05 GPU Driven Rendering：ComputeとIndirectで描画量を決める",
       "source_uri": "https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/",
@@ -7690,6 +7751,36 @@
       }
     },
     {
+      "resource_id": "RES-WEB-6704A81D62CC",
+      "title": "【Unity】 AnimationCurveをBurstで使えるようにスレッドセーフ化しよう",
+      "source_uri": "https://infiniteloop.co.jp/tech-blog/2023/06/animationcurve_burst_0621/",
+      "drive_file_id": null,
+      "publisher": "インフィニットループ技術ブログ",
+      "kind": "website",
+      "topics": [
+        "AnimationCurve / Burst / Thread Safety"
+      ],
+      "tags": [
+        "Unity",
+        "Animation",
+        "C#",
+        "Performance"
+      ],
+      "summary": "Catalog entry: 【Unity】 AnimationCurveをBurstで使えるようにスレッドセーフ化しよう。Topics: AnimationCurve / Burst / Thread Safety。Tags: Unity, Animation, C#, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-6AACB9BD9AC2",
       "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
       "source_uri": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/",
@@ -7701,6 +7792,36 @@
       ],
       "tags": [],
       "summary": "Catalog entry: Practical Tips for Implementing Subsurface Scattering in a Ray Tracer。Topics: BSSRDF / PBRT / Subsurface Scattering Sampling Robustness",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-7F072DDCAC9D",
+      "title": "【Unity】BlendShapeを倍速化！GPU処理を自分で書いて、Unity公式BlendShapeのパフォーマンスに勝ってみよう！",
+      "source_uri": "https://infiniteloop.co.jp/tech-blog/2023/08/blendshape_oreore/",
+      "drive_file_id": null,
+      "publisher": "インフィニットループ技術ブログ",
+      "kind": "website",
+      "topics": [
+        "GPU BlendShape / Compute Shader / SkinnedMeshRenderer"
+      ],
+      "tags": [
+        "Unity",
+        "Animation",
+        "Shader",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: 【Unity】BlendShapeを倍速化！GPU処理を自分で書いて、Unity公式BlendShapeのパフォーマンスに勝ってみよう！。Topics: GPU BlendShape / Compute Shader / SkinnedMeshRenderer。Tags: Unity, Animation, Shader, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -7780,6 +7901,36 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-9EF0674A48C2",
+      "title": "【Unity】AnimatorやPlayableGraphからも卒業！？スキニング・スケルタルアニメーションの独自実装をして全局面で勝つ・前編【中級者向け】",
+      "source_uri": "https://infiniteloop.co.jp/tech-blog/2023/07/animatorreplacepart1/",
+      "drive_file_id": null,
+      "publisher": "インフィニットループ技術ブログ",
+      "kind": "website",
+      "topics": [
+        "Animator / PlayableGraph / Custom Skeletal Animation"
+      ],
+      "tags": [
+        "Unity",
+        "Animation",
+        "Optimization",
+        "C#"
+      ],
+      "summary": "Catalog entry: 【Unity】AnimatorやPlayableGraphからも卒業！？スキニング・スケルタルアニメーションの独自実装をして全局面で勝つ・前編【中級者向け】。Topics: Animator / PlayableGraph / Custom Skeletal Animation。Tags: Unity, Animation, Optimization, C#",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -8067,6 +8218,35 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-D1141C314BEF",
+      "title": "Wid3R: Wide Field-of-View 3D Reconstruction via Camera Model Conditioning",
+      "source_uri": "https://arxiv.org/html/2602.05321v2",
+      "drive_file_id": null,
+      "publisher": "arXiv",
+      "kind": "website",
+      "topics": [
+        "Wid3R / Wide Field-of-View / 3D Reconstruction / Camera Model Conditioning"
+      ],
+      "tags": [
+        "MachineLearning",
+        "Rendering",
+        "Camera"
+      ],
+      "summary": "Catalog entry: Wid3R: Wide Field-of-View 3D Reconstruction via Camera Model Conditioning。Topics: Wid3R / Wide Field-of-View / 3D Reconstruction / Camera Model Conditioning。Tags: MachineLearning, Rendering, Camera",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
