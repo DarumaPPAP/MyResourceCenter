@@ -456,7 +456,9 @@ def backfill_site_icons(root: Path, *, refresh: bool = False,
     outcomes = {host: status for host, status, _ in processed}
     report = audit_site_icons(root)
     report["attemptedHosts"] = sum(refreshed for _, _, refreshed in processed)
-    report["upgradedHosts"] = sorted(initial_generated - set(report["generatedHosts"]))
+    updated = _read_provenance(root)["hosts"]
+    report["upgradedHosts"] = sorted(host for host in initial_generated
+                                     if updated.get(host, {}).get("origin") == "site-provided")
     report["pendingHosts"] = [host for host, status in outcomes.items() if status != "READY"]
     return report
 
