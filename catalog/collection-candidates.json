@@ -185,45 +185,174 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-0FBBE68F5F701275",
-    "suggestedTitle": "ComputeShader",
+    "id": "CAN-COL-115309126E708456",
+    "suggestedTitle": "C#",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
-      "RES-20260715-002",
-      "RES-20260715-003",
-      "RES-20260717-002",
-      "RES-20260717-003",
-      "RES-20260722-001",
-      "RES-20260901-002",
-      "RES-20260901-003",
-      "RES-20260901-004",
-      "RES-20260901-005",
-      "RES-20261019-005",
-      "RES-20261019-007",
-      "RES-WEB-0ECD9A081677",
-      "RES-WEB-551C3B566AAE",
-      "RES-WEB-FEB14BD6991C"
+      "RES-20260714-011",
+      "RES-20260714-013",
+      "RES-20260714-015",
+      "RES-20260904-005",
+      "RES-20260904-011",
+      "RES-WEB-6704A81D62CC",
+      "RES-WEB-9EF0674A48C2",
+      "RES-WEB-CC0E0FB19BFD"
     ],
     "sharedTopics": [
-      "ComputeShader"
+      "C#"
     ],
     "suggestedReadingPath": [
       {
-        "id": "RES-20260722-001",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260717-003",
+        "id": "RES-20260714-013",
         "role": "implementation"
       },
       {
-        "id": "RES-20260901-002",
-        "role": "implementation"
+        "id": "RES-20260714-011",
+        "role": "optimization"
       },
       {
-        "id": "RES-20260901-003",
-        "role": "implementation"
+        "id": "RES-20260714-015",
+        "role": "optimization"
       },
+      {
+        "id": "RES-20260904-005",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-011",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-6704A81D62CC",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-9EF0674A48C2",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-CC0E0FB19BFD",
+        "role": "advanced"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260714-013",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "「IDOLY PRIDE」の着替えのカメラ実装の紹介",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-015",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-005",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-6704A81D62CC",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-9EF0674A48C2",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-CC0E0FB19BFD",
+        "role": "advanced",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "UniRx, VContainer応用：Subjectを使ったEventBusと疎結合の重要性",
+            "matched": "応用"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization",
+        "advanced"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance → advanced: extend to advanced material"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-1CCA154DDABF6739",
+    "suggestedTitle": "Vulkan",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20261019-005",
+      "RES-20261019-007",
+      "RES-WEB-53F75839F1A2",
+      "RES-WEB-5A24C95C95B8",
+      "RES-WEB-650952303513",
+      "RES-WEB-81A6B0341D04",
+      "RES-WEB-F88B83531B79",
+      "RES-WEB-FEB14BD6991C"
+    ],
+    "sharedTopics": [
+      "Vulkan"
+    ],
+    "suggestedReadingPath": [
       {
         "id": "RES-20261019-005",
         "role": "implementation"
@@ -233,31 +362,23 @@
         "role": "implementation"
       },
       {
-        "id": "RES-WEB-551C3B566AAE",
+        "id": "RES-WEB-5A24C95C95B8",
         "role": "implementation"
       },
       {
-        "id": "RES-20260715-002",
-        "role": "optimization"
+        "id": "RES-WEB-650952303513",
+        "role": "implementation"
       },
       {
-        "id": "RES-20260715-003",
-        "role": "optimization"
+        "id": "RES-WEB-81A6B0341D04",
+        "role": "implementation"
       },
       {
-        "id": "RES-20260717-002",
-        "role": "optimization"
+        "id": "RES-WEB-F88B83531B79",
+        "role": "implementation"
       },
       {
-        "id": "RES-20260901-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260901-005",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-0ECD9A081677",
+        "id": "RES-WEB-53F75839F1A2",
         "role": "optimization"
       },
       {
@@ -266,50 +387,6 @@
       }
     ],
     "roleEvidence": [
-      {
-        "resourceId": "RES-20260722-001",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity Surface Cache GI - Getting Started",
-            "matched": "getting started"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-002",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その２（シミュレーション編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
-            "matched": "実装"
-          }
-        ]
-      },
       {
         "resourceId": "RES-20261019-005",
         "role": "implementation",
@@ -339,6 +416,582 @@
         ]
       },
       {
+        "resourceId": "RES-WEB-5A24C95C95B8",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Vulkan 発展編11 Mesh ShaderでDQSと動的カリングを実装する",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-650952303513",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-bindless/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-81A6B0341D04",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-F88B83531B79",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-53F75839F1A2",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-FEB14BD6991C",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-3CDCA23044C32908",
+    "suggestedTitle": "LOD",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-017",
+      "RES-20260715-008",
+      "RES-20260904-010",
+      "RES-DOC-E32D3A630AB0"
+    ],
+    "sharedTopics": [
+      "LOD"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260714-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-008",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-010",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-DOC-E32D3A630AB0",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260714-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-010",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-E32D3A630AB0",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "large_scale_cbt_slides_siggraph_advances_2024",
+            "matched": "siggraph"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "optimization",
+        "research"
+      ],
+      "reason": "optimization: improve measured performance → research: examine research directions"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-45F636B891120F14",
+    "suggestedTitle": "Texture",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-015",
+      "RES-20260901-001",
+      "RES-20260904-011",
+      "RES-20260904-017",
+      "RES-20260904-019",
+      "RES-WEB-B56A00AAFF7D",
+      "RES-WEB-C6F79BAAF290"
+    ],
+    "sharedTopics": [
+      "Texture"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260901-001",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-015",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-011",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-019",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-C6F79BAAF290",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260901-001",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その１（レンダリング編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-015",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-011",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-019",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-C6F79BAAF290",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "implementation",
+        "optimization"
+      ],
+      "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-4FE4883DEF4DE992",
+    "suggestedTitle": "RayTracing",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260722-001",
+      "RES-20260724-018",
+      "RES-20260815-003",
+      "RES-20261110-002",
+      "RES-DOC-23F8ED177BB3",
+      "RES-DOC-FED96F58F884",
+      "RES-WEB-650952303513",
+      "RES-WEB-81A6B0341D04",
+      "RES-WEB-B1565AF36742",
+      "RES-WEB-F88B83531B79"
+    ],
+    "sharedTopics": [
+      "RayTracing"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260724-018",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-650952303513",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-81A6B0341D04",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-B1565AF36742",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-F88B83531B79",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260815-003",
+        "role": "production-case"
+      },
+      {
+        "id": "RES-20261110-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-DOC-23F8ED177BB3",
+        "role": "research"
+      },
+      {
+        "id": "RES-DOC-FED96F58F884",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260724-018",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Graphics Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-650952303513",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-bindless/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-81A6B0341D04",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B1565AF36742",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "RT Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-F88B83531B79",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260815-003",
+        "role": "production-case",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Ray tracing the world of Assassin's Creed Shadows",
+            "matched": "Ray tracing the world of Assassin's Creed Shadows"
+          },
+          {
+            "field": "engine",
+            "value": "Anvil / Assassin’s Creed Shadows",
+            "matched": "Assassin's Creed Shadows"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261110-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-23F8ED177BB3",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "SOUSA_SIGGRAPH_2025_Final",
+            "matched": "siggraph"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-FED96F58F884",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "sss-siggraph-2025-advances-published",
+            "matched": "siggraph"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "production-case",
+        "optimization",
+        "research"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → production-case: study its production application → optimization: improve measured performance → research: examine research directions"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-50D57EF2319FB6CF",
+    "suggestedTitle": "DirectX",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260715-002",
+      "RES-20260715-003",
+      "RES-20260715-006",
+      "RES-20261019-001",
+      "RES-20261019-009",
+      "RES-WEB-0ECD9A081677",
+      "RES-WEB-53F75839F1A2",
+      "RES-WEB-551C3B566AAE",
+      "RES-WEB-650952303513",
+      "RES-WEB-81A6B0341D04",
+      "RES-WEB-B1565AF36742",
+      "RES-WEB-DDA7F22AC58B"
+    ],
+    "sharedTopics": [
+      "DirectX"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-WEB-551C3B566AAE",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-650952303513",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-81A6B0341D04",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-B1565AF36742",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260715-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-006",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-009",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-0ECD9A081677",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-53F75839F1A2",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-DDA7F22AC58B",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
         "resourceId": "RES-WEB-551C3B566AAE",
         "role": "implementation",
         "evidence": [
@@ -349,6 +1002,45 @@
             "basis": [
               "https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/"
             ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-650952303513",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-bindless/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-81A6B0341D04",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B1565AF36742",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "RT Pipeline",
+            "matched": "pipeline"
           }
         ]
       },
@@ -375,7 +1067,7 @@
         ]
       },
       {
-        "resourceId": "RES-20260717-002",
+        "resourceId": "RES-20260715-006",
         "role": "optimization",
         "evidence": [
           {
@@ -386,34 +1078,24 @@
         ]
       },
       {
-        "resourceId": "RES-20260901-004",
+        "resourceId": "RES-20261019-001",
         "role": "optimization",
         "evidence": [
           {
             "field": "tags",
             "value": "Optimization",
             "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
           }
         ]
       },
       {
-        "resourceId": "RES-20260901-005",
+        "resourceId": "RES-20261019-009",
         "role": "optimization",
         "evidence": [
           {
             "field": "tags",
             "value": "Optimization",
             "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
           }
         ]
       },
@@ -429,7 +1111,18 @@
         ]
       },
       {
-        "resourceId": "RES-WEB-FEB14BD6991C",
+        "resourceId": "RES-WEB-53F75839F1A2",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-DDA7F22AC58B",
         "role": "optimization",
         "evidence": [
           {
@@ -442,16 +1135,15 @@
     ],
     "progressionReason": {
       "roleOrder": [
-        "foundation",
         "implementation",
         "optimization"
       ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
+      "reason": "implementation: build the technique → optimization: improve measured performance"
     },
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-250F16909E10AA2B",
+    "id": "CAN-COL-53270C156B309980",
     "suggestedTitle": "Rendering",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -486,8 +1178,10 @@
       "RES-20261110-002",
       "RES-20261110-006",
       "RES-20261110-010",
+      "RES-WEB-004C52ADE78B",
       "RES-WEB-184314A053A8",
       "RES-WEB-536E7979AA74",
+      "RES-WEB-53F75839F1A2",
       "RES-WEB-551C3B566AAE",
       "RES-WEB-650952303513",
       "RES-WEB-81A6B0341D04",
@@ -652,11 +1346,19 @@
         "role": "optimization"
       },
       {
+        "id": "RES-WEB-004C52ADE78B",
+        "role": "optimization"
+      },
+      {
         "id": "RES-WEB-184314A053A8",
         "role": "optimization"
       },
       {
         "id": "RES-WEB-536E7979AA74",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-53F75839F1A2",
         "role": "optimization"
       },
       {
@@ -1126,6 +1828,17 @@
         ]
       },
       {
+        "resourceId": "RES-WEB-004C52ADE78B",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
         "resourceId": "RES-WEB-184314A053A8",
         "role": "optimization",
         "evidence": [
@@ -1138,6 +1851,17 @@
       },
       {
         "resourceId": "RES-WEB-536E7979AA74",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-53F75839F1A2",
         "role": "optimization",
         "evidence": [
           {
@@ -1202,7 +1926,7 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-34BB1FC6F40184B7",
+    "id": "CAN-COL-7470320F26B2EC10",
     "suggestedTitle": "Culling",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -1217,6 +1941,8 @@
       "RES-20261019-005",
       "RES-20261019-006",
       "RES-20261110-010",
+      "RES-WEB-004C52ADE78B",
+      "RES-WEB-53F75839F1A2",
       "RES-WEB-551C3B566AAE",
       "RES-WEB-5A24C95C95B8"
     ],
@@ -1274,6 +2000,14 @@
       },
       {
         "id": "RES-20261110-010",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-004C52ADE78B",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-53F75839F1A2",
         "role": "optimization"
       }
     ],
@@ -1436,51 +2170,9 @@
             "matched": "optimization"
           }
         ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-3CDCA23044C32908",
-    "suggestedTitle": "LOD",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-017",
-      "RES-20260715-008",
-      "RES-20260904-010",
-      "RES-DOC-E32D3A630AB0"
-    ],
-    "sharedTopics": [
-      "LOD"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260714-017",
-        "role": "optimization"
       },
       {
-        "id": "RES-20260715-008",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-010",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-DOC-E32D3A630AB0",
-        "role": "research"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260714-017",
+        "resourceId": "RES-WEB-004C52ADE78B",
         "role": "optimization",
         "evidence": [
           {
@@ -1491,163 +2183,7 @@
         ]
       },
       {
-        "resourceId": "RES-20260715-008",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-010",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-E32D3A630AB0",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "large_scale_cbt_slides_siggraph_advances_2024",
-            "matched": "siggraph"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "optimization",
-        "research"
-      ],
-      "reason": "optimization: improve measured performance → research: examine research directions"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-45F636B891120F14",
-    "suggestedTitle": "Texture",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-015",
-      "RES-20260901-001",
-      "RES-20260904-011",
-      "RES-20260904-017",
-      "RES-20260904-019",
-      "RES-WEB-B56A00AAFF7D",
-      "RES-WEB-C6F79BAAF290"
-    ],
-    "sharedTopics": [
-      "Texture"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260901-001",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-015",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-011",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-017",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-019",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-B56A00AAFF7D",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-C6F79BAAF290",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260901-001",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その１（レンダリング編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-015",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-017",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-019",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-B56A00AAFF7D",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-C6F79BAAF290",
+        "resourceId": "RES-WEB-53F75839F1A2",
         "role": "optimization",
         "evidence": [
           {
@@ -1668,7 +2204,7 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-4E6498FAB045338E",
+    "id": "CAN-COL-79E5FCD0B6DF06BE",
     "suggestedTitle": "Animation",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
@@ -1677,6 +2213,9 @@
       "RES-20260904-015",
       "RES-WEB-0ECD9A081677",
       "RES-WEB-5A24C95C95B8",
+      "RES-WEB-6704A81D62CC",
+      "RES-WEB-7F072DDCAC9D",
+      "RES-WEB-9EF0674A48C2",
       "RES-WEB-BD05F98D31D7",
       "RES-WEB-FEB14BD6991C"
     ],
@@ -1706,6 +2245,18 @@
       },
       {
         "id": "RES-WEB-0ECD9A081677",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-6704A81D62CC",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-7F072DDCAC9D",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-9EF0674A48C2",
         "role": "optimization"
       },
       {
@@ -1784,6 +2335,39 @@
         ]
       },
       {
+        "resourceId": "RES-WEB-6704A81D62CC",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-7F072DDCAC9D",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-9EF0674A48C2",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
         "resourceId": "RES-WEB-FEB14BD6991C",
         "role": "optimization",
         "evidence": [
@@ -1801,205 +2385,6 @@
         "optimization"
       ],
       "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-4FE4883DEF4DE992",
-    "suggestedTitle": "RayTracing",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260722-001",
-      "RES-20260724-018",
-      "RES-20260815-003",
-      "RES-20261110-002",
-      "RES-DOC-23F8ED177BB3",
-      "RES-DOC-FED96F58F884",
-      "RES-WEB-650952303513",
-      "RES-WEB-81A6B0341D04",
-      "RES-WEB-B1565AF36742",
-      "RES-WEB-F88B83531B79"
-    ],
-    "sharedTopics": [
-      "RayTracing"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260722-001",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260724-018",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-650952303513",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-81A6B0341D04",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-B1565AF36742",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-F88B83531B79",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260815-003",
-        "role": "production-case"
-      },
-      {
-        "id": "RES-20261110-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-DOC-23F8ED177BB3",
-        "role": "research"
-      },
-      {
-        "id": "RES-DOC-FED96F58F884",
-        "role": "research"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260722-001",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity Surface Cache GI - Getting Started",
-            "matched": "getting started"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260724-018",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Graphics Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-650952303513",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-bindless/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-81A6B0341D04",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-B1565AF36742",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "RT Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-F88B83531B79",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260815-003",
-        "role": "production-case",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Ray tracing the world of Assassin's Creed Shadows",
-            "matched": "Ray tracing the world of Assassin's Creed Shadows"
-          },
-          {
-            "field": "engine",
-            "value": "Anvil / Assassin’s Creed Shadows",
-            "matched": "Assassin's Creed Shadows"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261110-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-23F8ED177BB3",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "SOUSA_SIGGRAPH_2025_Final",
-            "matched": "siggraph"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-FED96F58F884",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "sss-siggraph-2025-advances-published",
-            "matched": "siggraph"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "foundation",
-        "implementation",
-        "production-case",
-        "optimization",
-        "research"
-      ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → production-case: study its production application → optimization: improve measured performance → research: examine research directions"
     },
     "status": "pending-review"
   },
@@ -2155,6 +2540,288 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-COL-D220EF0EA1A07CD8",
+    "suggestedTitle": "ComputeShader",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260715-002",
+      "RES-20260715-003",
+      "RES-20260717-002",
+      "RES-20260717-003",
+      "RES-20260722-001",
+      "RES-20260901-002",
+      "RES-20260901-003",
+      "RES-20260901-004",
+      "RES-20260901-005",
+      "RES-20261019-005",
+      "RES-20261019-007",
+      "RES-WEB-0ECD9A081677",
+      "RES-WEB-551C3B566AAE",
+      "RES-WEB-7F072DDCAC9D",
+      "RES-WEB-FEB14BD6991C"
+    ],
+    "sharedTopics": [
+      "ComputeShader"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260717-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260901-002",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260901-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-005",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-007",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-551C3B566AAE",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260715-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260717-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260901-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260901-005",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-0ECD9A081677",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-7F072DDCAC9D",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-FEB14BD6991C",
+        "role": "optimization"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-002",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その２（シミュレーション編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-005",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-007",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-21-visibility-buffer/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-551C3B566AAE",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Computeで可視MeshletとIndirect引数を生成し、CPU ReadbackなしにExecuteIndirectからMesh Shaderを起動する実装を示す。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-005",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-0ECD9A081677",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-7F072DDCAC9D",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-FEB14BD6991C",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "optimization"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-COL-D7616F49C5296FBF",
     "suggestedTitle": "Mesh",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
@@ -2288,213 +2955,6 @@
       },
       {
         "resourceId": "RES-20260730-007",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-DAF83DD09969979C",
-    "suggestedTitle": "DirectX",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260715-002",
-      "RES-20260715-003",
-      "RES-20260715-006",
-      "RES-20261019-001",
-      "RES-20261019-009",
-      "RES-WEB-0ECD9A081677",
-      "RES-WEB-551C3B566AAE",
-      "RES-WEB-650952303513",
-      "RES-WEB-81A6B0341D04",
-      "RES-WEB-B1565AF36742",
-      "RES-WEB-DDA7F22AC58B"
-    ],
-    "sharedTopics": [
-      "DirectX"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-WEB-551C3B566AAE",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-650952303513",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-81A6B0341D04",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-B1565AF36742",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260715-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-003",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-006",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261019-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261019-009",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-0ECD9A081677",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-DDA7F22AC58B",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-WEB-551C3B566AAE",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Computeで可視MeshletとIndirect引数を生成し、CPU ReadbackなしにExecuteIndirectからMesh Shaderを起動する実装を示す。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-650952303513",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-bindless/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-81A6B0341D04",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-B1565AF36742",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "RT Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-003",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-006",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-009",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-0ECD9A081677",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-DDA7F22AC58B",
         "role": "optimization",
         "evidence": [
           {
@@ -2802,274 +3262,6 @@
             "field": "tags",
             "value": "Optimization",
             "matched": "optimization"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-EDD0CC7D4EAF01A2",
-    "suggestedTitle": "C#",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-011",
-      "RES-20260714-013",
-      "RES-20260714-015",
-      "RES-20260904-005",
-      "RES-20260904-011",
-      "RES-WEB-CC0E0FB19BFD"
-    ],
-    "sharedTopics": [
-      "C#"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260714-013",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-011",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260714-015",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-005",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-011",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-CC0E0FB19BFD",
-        "role": "advanced"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260714-013",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "「IDOLY PRIDE」の着替えのカメラ実装の紹介",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-015",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-005",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-011",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-CC0E0FB19BFD",
-        "role": "advanced",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "UniRx, VContainer応用：Subjectを使ったEventBusと疎結合の重要性",
-            "matched": "応用"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization",
-        "advanced"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance → advanced: extend to advanced material"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-FC04E3DEECB7EB2C",
-    "suggestedTitle": "Vulkan",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20261019-005",
-      "RES-20261019-007",
-      "RES-WEB-5A24C95C95B8",
-      "RES-WEB-650952303513",
-      "RES-WEB-81A6B0341D04",
-      "RES-WEB-F88B83531B79",
-      "RES-WEB-FEB14BD6991C"
-    ],
-    "sharedTopics": [
-      "Vulkan"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20261019-005",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20261019-007",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-5A24C95C95B8",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-650952303513",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-81A6B0341D04",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-F88B83531B79",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-FEB14BD6991C",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20261019-005",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-007",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/vulkan-21-visibility-buffer/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-5A24C95C95B8",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Vulkan 発展編11 Mesh ShaderでDQSと動的カリングを実装する",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-650952303513",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-bindless/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-81A6B0341D04",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-F88B83531B79",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-FEB14BD6991C",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
           }
         ]
       }
