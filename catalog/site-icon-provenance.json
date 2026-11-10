@@ -81,6 +81,14 @@
         "reason": "initial-migration-no-network"
       }
     },
+    "charlesgrassi.dev": {
+      "origin": "generated",
+      "sha256": "859855c95c2663754e362d490d5e3051202a8a5270b1c201d4df378ac6d46c23",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "non-network-fallback-generated-for-registration"
+      }
+    },
     "devblogs.microsoft.com": {
       "origin": "generated",
       "sha256": "aa8274a8395baee863a57314e4be26d9bbea95cbd66ae0fa8a088d9d2a0dc539",
@@ -121,12 +129,28 @@
         "reason": "initial-migration-no-network"
       }
     },
+    "endfield-behind-the-frame.vinluo46.chatgpt.site": {
+      "origin": "generated",
+      "sha256": "731c150c5200d2fee2765111d49e7d6761ec0fa8548b71134faa04ee796061d2",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "non-network-fallback-generated-for-registration"
+      }
+    },
     "engineering.cocone.io": {
       "origin": "generated",
       "sha256": "d0ab9c0c682809b497291af5b798a220351742806cffff974f0de7bd16660589",
       "lastFetch": {
         "result": "not-attempted",
         "reason": "initial-migration-no-network"
+      }
+    },
+    "gamedev.net": {
+      "origin": "generated",
+      "sha256": "13e8691255efdfe64a96d38920a0f0af69f93b230e5f87458c070fb1fe108a3f",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "non-network-fallback-generated-for-registration"
       }
     },
     "gamemakers.jp": {
@@ -175,6 +199,14 @@
       "lastFetch": {
         "result": "not-attempted",
         "reason": "initial-migration-no-network"
+      }
+    },
+    "lisyarus.github.io": {
+      "origin": "generated",
+      "sha256": "b01d11d432827019ba9f442a17f77d342a91b786883d26dc325586cf7389d14a",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "non-network-fallback-generated-for-registration"
       }
     },
     "logicalbeat.co.jp": {
@@ -241,12 +273,28 @@
         "reason": "initial-migration-no-network"
       }
     },
+    "shivaduke28.github.io": {
+      "origin": "generated",
+      "sha256": "3298a845133e40a23b0d5ebad5ff8447ef44585eba9c645899278574eb70b3b7",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "non-network-fallback-generated-for-registration"
+      }
+    },
     "sites.google.com": {
       "origin": "generated",
       "sha256": "a9b17c8e1d5bbe5d2a5b889b99b70960a7b1514854a288b63151f0b6baf40dca",
       "lastFetch": {
         "result": "not-attempted",
         "reason": "initial-migration-no-network"
+      }
+    },
+    "somahc.github.io": {
+      "origin": "generated",
+      "sha256": "9cdefe8715a2ef0dd97607b961e71552c02e32318b767914442de83bcf937084",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "non-network-fallback-generated-for-registration"
       }
     },
     "speakerdeck.com": {
@@ -297,6 +345,14 @@
         "reason": "initial-migration-no-network"
       }
     },
+    "www.4gamer.net": {
+      "origin": "generated",
+      "sha256": "fcababddbfafa385d61025c6eaeec03df42b2201887ef10924c654d768d056fa",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "non-network-fallback-generated-for-registration"
+      }
+    },
     "www.4rknova.com": {
       "origin": "generated",
       "sha256": "474e764348e82cf819de872fb99715b71ba4fd2973bcd1d6220c40c39f6d2628",
@@ -335,6 +391,14 @@
       "lastFetch": {
         "result": "not-attempted",
         "reason": "initial-migration-no-network"
+      }
+    },
+    "www.jacktollenaar.top": {
+      "origin": "generated",
+      "sha256": "caedf2ed94d0785a3a7434a3529153a2be4a4b0ad7e278507eb6671646b4d6ee",
+      "lastFetch": {
+        "result": "not-attempted",
+        "reason": "non-network-fallback-generated-for-registration"
       }
     },
     "www.jp.square-enix.com": {

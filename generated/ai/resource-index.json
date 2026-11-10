@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 255,
+  "count": 265,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -4958,6 +4958,188 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://service.valtes.co.jp/s-test/blog/code-coverage_vol79/"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-001",
+      "kind": "website",
+      "title": "西川善司の3DGE：Primitive Shader対Mesh Shaderの真実。ジオメトリパイプライン戦争の内幕とAMDのゲーマー向けGPU戦略",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "Mesh",
+        "AMD"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.4gamer.net/games/660/G066019/20230213083/"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-002",
+      "kind": "website",
+      "title": "Revisiting importance sampling",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "RayTracing",
+        "Rendering",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-003",
+      "kind": "website",
+      "title": "[PREVIEW] Raytracing: Clustered Geometry, Partitioned TLAS, Indirect Acceleration Structure Builds",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "DirectX",
+        "RayTracing",
+        "Rendering",
+        "Mesh"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://devblogs.microsoft.com/directx/clas-ptlas-preview/"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-004",
+      "kind": "website",
+      "title": "ゆるゆるシェーダー交流会 #2 発表スライド",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Shader",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://shivaduke28.github.io/yuruyuru-shader-meetup/"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-005",
+      "kind": "website",
+      "title": "ゆるゆるシェーダー交流会 #2 WebGL LTスライド",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Shader",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://somahc.github.io/yuru-shader-meetup-slides/1"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-006",
+      "kind": "website",
+      "title": "MegaLights時代にライティングは何を考えるべき？膨大な動的ライトの有効活用TIPS〖Unreal Fest Tokyo 2026〗",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Lighting",
+        "Rendering",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_11_06_149634/"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-007",
+      "kind": "website",
+      "title": "Behind the Frame: Endfield",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://endfield-behind-the-frame.vinluo46.chatgpt.site/en"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-008",
+      "kind": "website",
+      "title": "Neural Shaders, Explained With Clouds",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "MachineLearning",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://charlesgrassi.dev/blog/neural-volumetric-clouds/"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-009",
+      "kind": "website",
+      "title": "Split Radiance Cascades",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "RayTracing"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.jacktollenaar.top/articles/split-rc.html"
+      }
+    },
+    {
+      "resourceId": "RES-20261110-010",
+      "kind": "website",
+      "title": "Shadow Caster Volumes For The Culling Of Potential Shadow Casters",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Culling",
+        "Lighting",
+        "Rendering",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330"
       }
     },
     {
