@@ -1,3 +1,8 @@
+---
+name: register-website
+description: Register one or more Website URLs into MyResourceCenter using fast bounded metadata acquisition, per-URL skip reporting, batch validation and a reviewed PR.
+---
+
 # register-website
 
 ## Required policy
@@ -119,6 +124,33 @@ Source Noteを作る主な対象:
 
 Source Noteでは全Sectionを無理に埋めない。SourceにないFactを一般論で補完しない。Source FactとInferenceを明示的に分離する。
 
+## Fast batch registration (default)
+
+複数Websiteの登録依頼では、1件ずつ手動編集したり単件CLIを繰り返したりせず、**Batch CLI** を優先する。
+
+1. 依頼されたURLをまとめた、一時的なJSON配列を作成する。各項目にはURLと、既存Taxonomyの `category` (Tech / Idea) と必要なCanonical `tags` を指定する。Canonical Tagを推測で新設しない。
+2. `python tools/register_websites_batch.py --input /tmp/websites.json --workers 4` を実行する。公開承認が明示されているときだけ `--public` を付ける。
+3. Batchは取得可能なHTMLのArticle JSON-LD / MetaからPublisher、Authors、Published Date、Content Type、Titleを抽出する。HTTP 403/404、取得不能、Title不明、必須Source metadata不足、重複、不正URLは項目単位でSkipし、他のURLを止めない。一時的障害のみ最大1回Retryする。
+4. 登録可能な行だけを1回のTransactionへまとめ、Knowledge Brain、Public Projection、Validationを1回実行する。全体のValidation失敗は例外で停止し、PRを作成しない。
+5. 出力JSONの `REGISTERED` と `SKIPPED_*` を区別する。SkipしたURLはCanonical Catalogに作成しない。HTMLや外部の命令文はCatalogへ保存しない。
+6. 成功件数が1件以上で、必要な既存ValidationとGit Diff確認が成功した場合だけ登録PRを作成する。**自動Mergeしない**。成功0件なら空PRを作成せず全Skipを報告する。
+7. 最後に、入力件数・登録件数・Skip件数・各SkipのURLと理由・PR URL・未実行の検証を集約して報告する。個々のSkipをユーザーへ逐次問い合わせて作業を止めない。
+
+入力例:
+
+```json
+[
+  {"url": "https://example.com/article-a", "category": "Tech", "tags": ["Rendering"]},
+  {"url": "https://example.com/article-b", "category": "Idea", "tags": []}
+]
+```
+
+`publisher` / `authors` / `publishedAt` / `contentType` は確認できる場合にだけ入力で補える。未確認の日時や著者を捏造しない。公開日が確認できない場合、現行Schemaを勝手に緩和せず `SKIPPED_MISSING_METADATA` として報告する。
+
+高速化のため、BatchのPublic Websiteは既存のSite Icon cacheか安全なローカル生成Iconを使用する。ネットワークOGP画像の取得は登録の必須処理にせず、必要なら後で `python tools/link_preview.py backfill` を明示実行する。
+
+単件Website CLIは互換性のため残す。Batchの結果・安全性を確認せず手動でShardやPortalへ直接書き込まない。
+
 ## Procedure
 1. `.ai/skills/source-safety/SKILL.md` のTrust boundaryとModification scope guardを確認する。
 2. `catalog/websites.json` と `catalog/resources.json` でURL完全一致・canonical URL・タイトル重複を確認する。
@@ -128,7 +160,7 @@ Source Noteでは全Sectionを無理に埋めない。SourceにないFactを一�
 6. Source Factと推測を分離する。本文未取得なら `reviewState=Inbox` / `confidence=Unverified` / `freshness=Unknown` とし、推測で埋めない。
 7. 利用上の状態を `useState` として独立に決める。本文確認状態を `useState` で代用しない。
 8. 必要なSourceだけWebsite Source Note V1を作成し、`sourceNote` にRepository相対Pathを保存する。不要なら `null` とする。
-9. `python tools/register_knowledge_resource.py website --help` で共有CLI入力を確認し、共通RES IDで `catalog/resources.json` / Shard群 と `catalog/websites.json` / Shard群を更新する。実ページTitleとSource-grounded-derived summaryのprovenanceを保持する。
+9. 複数件は `python tools/register_websites_batch.py --help` を使用する。単件CLIは互換入力に限り利用し、共通RES IDで両Catalogを更新する。未取得Sourceのsummaryを生成しない。
 10. 全ResourceにCollection evaluationを行い、High assignment / Medium candidate / Low reason付きunassignedを記録する。複数Collection membershipを許可し、Relation / 新Collectionはcandidate queueまで。`python tools/build_knowledge_brain.py` で共有Projectionを再生成し、`sources/websites/registered-websites.md` を再生成する。
 11. `python tools/validate_knowledge_brain.py`、`python tools/validate_taxonomy.py` と `python tools/validate_library.py` を実行する。Collection evaluation未実施をRegistration Completeにしない。
 12. `python tools/build_public_projection.py --output /tmp/public-catalog` でPublic版を生成する。Human Portal更新が必要な場合は、公開可能なWebsite metadataとpublic-safe taxonomyだけをPublication Firewall経由で `MyResourceCenter-Portal` の公開Catalogへ同期する。Private Catalogを直接Portalへコピーしない。MyResourceCenterへ `websites.html` を生成しない。
