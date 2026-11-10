@@ -68,7 +68,8 @@ def _prepare(entry, root, *, acquire=acquire_website_metadata):
         # Explicit caller metadata wins. Only fields absent from the input
         # can be filled from source-grounded structured data.
         for key, value in page['metadata'].items():
-            metadata.setdefault(key, value)
+            if key not in metadata or metadata[key] is None or metadata[key] == '' or metadata[key] == []:
+                metadata[key] = value
         missing = [key for key in ('publisher', 'authors', 'publishedAt', 'contentType')
                    if not metadata.get(key)]
         if missing:
