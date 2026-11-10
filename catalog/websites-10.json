@@ -2462,12 +2462,14 @@
     "url": "https://www.4gamer.net/games/660/G066019/20230213083/",
     "canonicalUrl": "https://www.4gamer.net/games/660/G066019/20230213083/",
     "publisher": "4Gamer.net",
-    "authors": [],
-    "publishedAt": null,
+    "authors": [
+      "西川善司"
+    ],
+    "publishedAt": "2023-02-14",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": "2026-11-10",
     "kind": "website",
-    "contentType": null,
+    "contentType": "interview",
     "domains": [
       "Graphics"
     ],
@@ -2482,7 +2484,7 @@
     "reviewState": "Triaged",
     "useState": "Reference",
     "confidence": "Medium",
-    "freshness": "Unknown",
+    "freshness": "Stale",
     "sourceNote": null,
     "tags": [
       "Rendering",
@@ -2499,12 +2501,14 @@
     "url": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html",
     "canonicalUrl": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html",
     "publisher": "lisyarus blog",
-    "authors": [],
+    "authors": [
+      "lisyarus"
+    ],
     "publishedAt": "2026-11-03",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": "2026-11-10",
     "kind": "website",
-    "contentType": null,
+    "contentType": "technical-article",
     "domains": [
       "Graphics"
     ],
@@ -2534,13 +2538,15 @@
     "title": "[PREVIEW] Raytracing: Clustered Geometry, Partitioned TLAS, Indirect Acceleration Structure Builds",
     "url": "https://devblogs.microsoft.com/directx/clas-ptlas-preview/",
     "canonicalUrl": "https://devblogs.microsoft.com/directx/clas-ptlas-preview/",
-    "publisher": "DirectX Developer Blog",
-    "authors": [],
+    "publisher": "Microsoft DirectX Developer Blog",
+    "authors": [
+      "Amar Patel"
+    ],
     "publishedAt": "2026-10-28",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": "2026-11-10",
     "kind": "website",
-    "contentType": null,
+    "contentType": "technical-article",
     "domains": [
       "Graphics"
     ],
@@ -2568,16 +2574,18 @@
   },
   {
     "id": "RES-20261110-004",
-    "title": "ゆるゆるシェーダー勉強会（タイトル確認待ち）",
+    "title": "ゆるゆるシェーダー交流会 #2 発表スライド",
     "url": "https://shivaduke28.github.io/yuruyuru-shader-meetup/",
     "canonicalUrl": "https://shivaduke28.github.io/yuruyuru-shader-meetup/",
-    "publisher": null,
-    "authors": [],
-    "publishedAt": null,
+    "publisher": "shivaduke28 (GitHub Pages)",
+    "authors": [
+      "shivaduke28"
+    ],
+    "publishedAt": "2026-11-07",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": null,
     "kind": "website",
-    "contentType": null,
+    "contentType": "conference-slides",
     "domains": [
       "Graphics"
     ],
@@ -2586,7 +2594,9 @@
     "languages": [],
     "summary": null,
     "keyFacts": [],
-    "constraints": [],
+    "constraints": [
+      "公開日は作者による2026-11-07のスライド共有投稿を根拠とした初回公開確認日。ページ内の明示的公開日ではない。"
+    ],
     "reviewState": "Inbox",
     "useState": "Reference",
     "confidence": "Unverified",
@@ -2601,16 +2611,18 @@
   },
   {
     "id": "RES-20261110-005",
-    "title": "ゆるシェーダー勉強会スライド（タイトル確認待ち）",
+    "title": "ゆるゆるシェーダー交流会 #2 WebGL LTスライド",
     "url": "https://somahc.github.io/yuru-shader-meetup-slides/1",
     "canonicalUrl": "https://somahc.github.io/yuru-shader-meetup-slides/1",
-    "publisher": null,
-    "authors": [],
-    "publishedAt": null,
+    "publisher": "Soma Sekine (GitHub Pages)",
+    "authors": [
+      "Soma Sekine"
+    ],
+    "publishedAt": "2026-11-07",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": null,
     "kind": "website",
-    "contentType": null,
+    "contentType": "conference-slides",
     "domains": [
       "Graphics"
     ],
@@ -2619,7 +2631,9 @@
     "languages": [],
     "summary": null,
     "keyFacts": [],
-    "constraints": [],
+    "constraints": [
+      "公開日は作者による2026-11-07の共有投稿とGitHub commitを根拠とした初回公開確認日。ページ内の明示的公開日ではない。"
+    ],
     "reviewState": "Inbox",
     "useState": "Reference",
     "confidence": "Unverified",
@@ -2638,12 +2652,14 @@
     "url": "https://gamemakers.jp/article/2026_11_06_149634/",
     "canonicalUrl": "https://gamemakers.jp/article/2026_11_06_149634/",
     "publisher": "ゲームメーカーズ",
-    "authors": [],
+    "authors": [
+      "浜井 智史"
+    ],
     "publishedAt": "2026-11-06",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": "2026-11-10",
     "kind": "website",
-    "contentType": null,
+    "contentType": "conference-report",
     "domains": [
       "GameDevelopment"
     ],
@@ -2673,16 +2689,18 @@
   },
   {
     "id": "RES-20261110-007",
-    "title": "Endfield Behind the Frame（タイトル確認待ち）",
+    "title": "Behind the Frame: Endfield",
     "url": "https://endfield-behind-the-frame.vinluo46.chatgpt.site/en",
     "canonicalUrl": "https://endfield-behind-the-frame.vinluo46.chatgpt.site/en",
-    "publisher": null,
-    "authors": [],
-    "publishedAt": null,
+    "publisher": "vinluo46.chatgpt.site",
+    "authors": [
+      "vinluo46"
+    ],
+    "publishedAt": "2026-11-09",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": null,
     "kind": "website",
-    "contentType": null,
+    "contentType": "visual-explainer",
     "domains": [
       "Graphics"
     ],
@@ -2691,7 +2709,9 @@
     "languages": [],
     "summary": null,
     "keyFacts": [],
-    "constraints": [],
+    "constraints": [
+      "公開日は2026-11-09に観測された外部共有投稿の日付であり、Webサイト内の公開日および作者名は未検証。"
+    ],
     "reviewState": "Inbox",
     "useState": "Reference",
     "confidence": "Unverified",
@@ -2709,12 +2729,14 @@
     "url": "https://charlesgrassi.dev/blog/neural-volumetric-clouds/",
     "canonicalUrl": "https://charlesgrassi.dev/blog/neural-volumetric-clouds/",
     "publisher": "Charles Grassi",
-    "authors": [],
-    "publishedAt": null,
+    "authors": [
+      "Charles Grassi"
+    ],
+    "publishedAt": "2026-08-19",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": "2026-11-10",
     "kind": "website",
-    "contentType": null,
+    "contentType": "technical-article",
     "domains": [
       "Graphics"
     ],
@@ -2749,12 +2771,14 @@
     "url": "https://www.jacktollenaar.top/articles/split-rc.html",
     "canonicalUrl": "https://www.jacktollenaar.top/articles/split-rc.html",
     "publisher": "Jack Tollenaar",
-    "authors": [],
-    "publishedAt": null,
+    "authors": [
+      "Jack Tollenaar"
+    ],
+    "publishedAt": "2026-10-27",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": "2026-11-10",
     "kind": "website",
-    "contentType": null,
+    "contentType": "technical-article",
     "domains": [
       "Graphics"
     ],
@@ -2785,12 +2809,14 @@
     "url": "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330",
     "canonicalUrl": "https://gamedev.net/tutorials/programming/general-and-gameplay-programming/shadow-caster-volumes-for-the-culling-of-potential-shadow-casters-r2330",
     "publisher": "GameDev.net",
-    "authors": [],
-    "publishedAt": null,
+    "authors": [
+      "Luke Hutchinson"
+    ],
+    "publishedAt": "2006-10-11",
     "registeredAt": "2026-11-10",
     "lastVerifiedAt": "2026-11-10",
     "kind": "website",
-    "contentType": null,
+    "contentType": "technical-article",
     "domains": [
       "Graphics"
     ],
@@ -2805,7 +2831,7 @@
     "reviewState": "Triaged",
     "useState": "Reference",
     "confidence": "Medium",
-    "freshness": "Unknown",
+    "freshness": "Stale",
     "sourceNote": null,
     "tags": [
       "Culling",
