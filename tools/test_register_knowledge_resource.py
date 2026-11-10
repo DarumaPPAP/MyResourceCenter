@@ -8,6 +8,7 @@ import site_icon
 from website_facets import website_host
 from register_websites_batch import register_websites_batch
 from website_metadata import acquire_website_metadata, extract_website_metadata
+from build_knowledge_brain import build as build_knowledge_brain
 
 
 def offline_generated_icon(root, url, **kwargs):
@@ -385,5 +386,34 @@ class RegistrationTests(unittest.TestCase):
         self.assertEqual(metadata['authors'],['Jane Writer'])
         self.assertEqual(metadata['publishedAt'],'2026-11-05')
         self.assertEqual(metadata['contentType'],'article')
+
+
+    def test_batch_rebuilds_knowledge_brain_once_for_multiple_sites(self):
+        entries=[
+            {'url':f'https://example.com/batch-{i}', 'html':f'<h1>Article {i}</h1>',
+             'metadata':dict(VALID_WEBSITE_METADATA)}
+            for i in range(3)
+        ]
+        with patch('register_websites_batch.build', wraps=build_knowledge_brain) as build_spy:
+            result=register_websites_batch(self.root,entries)
+        self.assertEqual(result['registered'],3)
+        self.assertEqual(build_spy.call_count,1)
+        self.assertEqual(len(json.loads((self.root/'catalog/websites-01.json').read_text())),3)
+
+    def test_batch_fills_explicitly_empty_metadata_from_verified_page(self):
+        html='''<script type="application/ld+json">
+        {"@type":"Article","headline":"Source Title",
+         "publisher":{"name":"Source Publisher"},"author":{"name":"Source Author"},
+         "datePublished":"2026-11-09"}</script><article><h1>Source Title</h1></article>'''
+        entry={'url':'https://example.com/empty-fields','html':html,
+               'metadata':{'category':'Tech','publisher':'','authors':[],
+                           'publishedAt':None,'contentType':'','tags':[]}}
+        result=register_websites_batch(self.root,[entry])
+        self.assertEqual(result['registered'],1)
+        row=json.loads((self.root/'catalog/websites-01.json').read_text())[0]
+        self.assertEqual(row['publisher'],'Source Publisher')
+        self.assertEqual(row['authors'],['Source Author'])
+        self.assertEqual(row['publishedAt'],'2026-11-09')
+        self.assertEqual(row['contentType'],'article')
 
 if __name__=='__main__':unittest.main()
