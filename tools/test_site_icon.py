@@ -125,5 +125,116 @@ class SiteIconTests(unittest.TestCase):
             self.assertFalse(site_icon._public_dns('example.com'))
 
 
+    def test_generated_site_icon_backfill_uses_declared_link_and_upgrades(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            catalog = root / 'catalog'
+            catalog.mkdir()
+            (catalog / 'websites.json').write_text('{"shards":["websites-01.json"]}')
+            (catalog / 'resources.json').write_text('{"shards":["resources-01.json"]}')
+            (catalog / 'websites-01.json').write_text(
+                '[{"id":"RES-1","url":"https://example.com/article"}]')
+            (catalog / 'resources-01.json').write_text(
+                '[{"id":"RES-1","visibility":"public-metadata"}]')
+            original = site_icon.generated_icon_bytes('example.com')
+            asset = root / site_icon.site_icon_path('example.com')
+            asset.parent.mkdir(parents=True)
+            asset.write_bytes(original)
+            site_icon._record_provenance(
+                root, 'example.com', 'generated', original, 'failed', 'initial-no-network')
+            urls = []
+
+            def fake_icon_fetch(url):
+                urls.append(url)
+                if url == 'https://example.com/assets/brand.png':
+                    return png_bytes(), 'image/png'
+                raise AssertionError(f'unexpected icon URL {url}')
+
+            with patch.object(site_icon, 'fetch_icon_page_html',
+                              return_value='<head><link rel="icon" href="/assets/brand.png"></head>') as html_fetch, \
+                 patch.object(site_icon, 'fetch_icon_bytes', side_effect=fake_icon_fetch):
+                report = site_icon.backfill_site_icons(root, refresh_generated=True, workers=2)
+            self.assertEqual(report['attemptedHosts'], 1)
+            self.assertEqual(report['upgradedHosts'], ['example.com'])
+            self.assertEqual(report['siteProvided'], 1)
+            self.assertEqual(urls, ['https://example.com/assets/brand.png'])
+            self.assertEqual(html_fetch.call_count, 1)
+            self.assertNotEqual(asset.read_bytes(), original)
+
+    def test_failed_generated_refresh_keeps_original_icon_and_origin(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            catalog = root / 'catalog'
+            catalog.mkdir()
+            (catalog / 'websites.json').write_text('{"shards":["websites-01.json"]}')
+            (catalog / 'resources.json').write_text('{"shards":["resources-01.json"]}')
+            (catalog / 'websites-01.json').write_text(
+                '[{"id":"RES-1","url":"https://example.com/article"}]')
+            (catalog / 'resources-01.json').write_text(
+                '[{"id":"RES-1","visibility":"public-metadata"}]')
+            original = site_icon.generated_icon_bytes('example.com')
+            asset = root / site_icon.site_icon_path('example.com')
+            asset.parent.mkdir(parents=True)
+            asset.write_bytes(original)
+            site_icon._record_provenance(
+                root, 'example.com', 'generated', original, 'failed', 'initial-no-network')
+            with patch.object(site_icon, 'fetch_icon_page_html',
+                              return_value='<link rel="icon" href="/missing.png">'), \
+                 patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')):
+                report = site_icon.backfill_site_icons(root, refresh_generated=True)
+            self.assertEqual(report['attemptedHosts'], 1)
+            self.assertEqual(report['upgradedHosts'], [])
+            self.assertEqual(report['generated'], 1)
+            self.assertEqual(asset.read_bytes(), original)
+
+    def test_backfill_with_no_refresh_does_not_fetch_cached_icons(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            catalog = root / 'catalog'
+            catalog.mkdir()
+            (catalog / 'websites.json').write_text('{"shards":["websites-01.json"]}')
+            (catalog / 'resources.json').write_text('{"shards":["resources-01.json"]}')
+            (catalog / 'websites-01.json').write_text(
+                '[{"id":"RES-1","url":"https://example.com/article"}]')
+            (catalog / 'resources-01.json').write_text(
+                '[{"id":"RES-1","visibility":"public-metadata"}]')
+            asset = root / site_icon.site_icon_path('example.com')
+            asset.parent.mkdir(parents=True)
+            asset.write_bytes(png_bytes())
+            site_icon._record_provenance(
+                root, 'example.com', 'site-provided', asset.read_bytes(), 'success')
+            with patch.object(site_icon, 'fetch_icon_page_html',
+                              side_effect=AssertionError('must not fetch HTML')), \
+                 patch.object(site_icon, 'fetch_icon_bytes',
+                              side_effect=AssertionError('must not fetch icon')):
+                report = site_icon.backfill_site_icons(root, refresh_generated=True)
+            self.assertEqual(report['attemptedHosts'], 0)
+            self.assertEqual(report['siteProvided'], 1)
+            self.assertEqual(report['upgradedHosts'], [])
+
+    def test_public_html_fetch_refuses_private_network_before_request(self):
+        with patch.object(site_icon, '_public_dns', return_value=False), \
+             patch.object(site_icon, 'build_opener',
+                          side_effect=AssertionError('must not create network request')):
+            self.assertIsNone(site_icon.fetch_icon_page_html(
+                'https://example.com/article', 'example.com'))
+
+    def test_bounded_icon_candidate_count(self):
+        html = ''.join(
+            f'<link rel="icon" href="/icon-{index}.png">'
+            for index in range(20))
+        urls = site_icon._icon_urls('https://example.com/article', html, 'example.com')
+        self.assertEqual(len(urls), site_icon.MAX_ICON_CANDIDATES)
+        self.assertEqual(urls[0], 'https://example.com/icon-0.png')
+
+    def test_backfill_rejects_unbounded_concurrency(self):
+        with tempfile.TemporaryDirectory() as temp:
+            for workers in (0, 9):
+                with self.subTest(workers=workers), self.assertRaisesRegex(
+                    ValueError, 'workers must be between'
+                ):
+                    site_icon.backfill_site_icons(Path(temp), workers=workers)
+
+
 if __name__ == '__main__':
     unittest.main()
