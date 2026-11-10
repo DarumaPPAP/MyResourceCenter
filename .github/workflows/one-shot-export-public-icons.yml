@@ -1,0 +1,75 @@
+name: One-shot Validated Public Icons Export
+
+on:
+  push:
+    branches:
+      - ops/export-validated-public-icons-20261110
+    paths:
+      - .github/workflows/one-shot-export-public-icons.yml
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ops/export-validated-public-icons-20261110
+          persist-credentials: true
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --requirement tools/thumbnail-requirements.txt
+      - name: Validate published allowlist and icon provenance
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/site_icon.py audit --strict
+          python tools/build_public_projection.py --output "$RUNNER_TEMP/public-catalog"
+          python tools/validate_safe_pipeline.py
+      - name: Export only site-provided public PNGs as transfer-safe text
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          source = Path(os.environ["GITHUB_WORKSPACE"])
+          public = Path(os.environ["RUNNER_TEMP"]) / "public-catalog" / "assets/generated/site-icons"
+          provenance = json.loads((source / "catalog/site-icon-provenance.json").read_text())
+          icons = {}
+          for host, data in sorted(provenance["hosts"].items()):
+              if data["origin"] != "site-provided":
+                  continue
+              name = host + ".png"
+              target = public / name
+              if not target.is_file():
+                  continue  # never export private-only hosts
+              image = target.read_bytes()
+              digest = hashlib.sha256(image).hexdigest()
+              if digest != data["sha256"]:
+                  raise SystemExit("Icon integrity mismatch: " + host)
+              icons[name] = {"sha256": digest, "base64": base64.b64encode(image).decode("ascii")}
+          if len(icons) != 33:
+              raise SystemExit(f"Unexpected verified public icon count: {len(icons)}")
+          payload = {"sourceCommit": "572889177ffd6ab3101f2a127f48c16b2a1c3348", "icons": icons}
+          (source / ".tmp-validated-public-icons-20261110.json").write_text(
+              json.dumps(payload, ensure_ascii=True, separators=(",", ":")) + "\n"
+          )
+          print("Verified public site-provided PNGs exported:", len(icons))
+          PY
+      - name: Store transfer payload on disposable Source branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -- .tmp-validated-public-icons-20261110.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "ops: stage validated public icons for Portal transfer"
+          git push origin HEAD:refs/heads/ops/export-validated-public-icons-20261110
