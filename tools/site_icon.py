@@ -246,7 +246,10 @@ def _icon_urls(canonical_url: str, html: str | None, host: str) -> list[str]:
     fallback = f"https://{host_url}/favicon.ico"
     if fallback not in urls:
         urls.append(fallback)
-    return urls[:MAX_ICON_CANDIDATES]
+    candidates = urls[:MAX_ICON_CANDIDATES]
+    if fallback not in candidates and len(urls) > MAX_ICON_CANDIDATES:
+        candidates[-1] = fallback
+    return candidates
 
 
 def _write_icon(root: Path, relative_path: str, data: bytes) -> bool:
