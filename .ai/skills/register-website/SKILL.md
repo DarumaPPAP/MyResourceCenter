@@ -18,12 +18,12 @@ Catalog Schema v1.2ではWebsiteを単なるBookmarkではなく、Source Fact�
 ## Actual title at registration
 
 登録時に実ページから `Structured Data article headline → Article main heading → valid h1 → og:title → HTML title → manual/input title → URL` の順でTitleを取得する。
-取得不能ならfallback / provenance / pendingを保持する。AI創作Titleや未確認Source-grounded summaryを作らない。
+単件互換CLIでは取得不能時のfallback / provenance / pendingを保持する。Fast Batchでは取得不能なURLをSkipする。AI創作Titleや未確認Source-grounded summaryを作らない。
 全Websiteの定期巡回・Title定期自動更新を行わない。個別Refreshは選択されたResourceだけを扱う。
 
 ## Website presentation cache
 
-公開Website登録では、Canonical metadataとは分離したPresentation AssetとしてローカルSite IconとOGP Link Previewの取得を試みる。
+単件互換登録では、Canonical metadataとは分離したPresentation AssetとしてローカルSite IconとOGP Link Previewの取得を試みる。Fast BatchではCached / Local Generated Site Iconのみを用い、OGP Link Previewは後で任意Backfillする。
 
 - Site Icon: host単位の `assets/generated/site-icons/<host>.png`
 - Link Preview: Resource単位の `assets/generated/link-previews/<RES-ID>.webp`
@@ -152,20 +152,16 @@ Source Noteでは全Sectionを無理に埋めない。SourceにないFactを一�
 単件Website CLIは互換性のため残す。Batchの結果・安全性を確認せず手動でShardやPortalへ直接書き込まない。
 
 ## Procedure
-1. `.ai/skills/source-safety/SKILL.md` のTrust boundaryとModification scope guardを確認する。
-2. `catalog/websites.json` と `catalog/resources.json` でURL完全一致・canonical URL・タイトル重複を確認する。
-3. Redirect等を確認できる場合だけ `canonicalUrl` を確定する。確認できない場合は入力URLを初期canonical candidateとして保持する。
-4. 公開元、著者、公開日、資料種別、技術領域、要約、確認済み事実、制約、タグ、信頼度、鮮度をSourceから取得する。
-5. `catalog/taxonomy.json` でCategoryとflat canonical Tagを確認する。Categoryは必須。未登録TagやTag AliasをCatalogへ保存しない。
-6. Source Factと推測を分離する。本文未取得なら `reviewState=Inbox` / `confidence=Unverified` / `freshness=Unknown` とし、推測で埋めない。
-7. 利用上の状態を `useState` として独立に決める。本文確認状態を `useState` で代用しない。
-8. 必要なSourceだけWebsite Source Note V1を作成し、`sourceNote` にRepository相対Pathを保存する。不要なら `null` とする。
-9. 複数件は `python tools/register_websites_batch.py --help` を使用する。単件CLIは互換入力に限り利用し、共通RES IDで両Catalogを更新する。未取得Sourceのsummaryを生成しない。
-10. 全ResourceにCollection evaluationを行い、High assignment / Medium candidate / Low reason付きunassignedを記録する。複数Collection membershipを許可し、Relation / 新Collectionはcandidate queueまで。`python tools/build_knowledge_brain.py` で共有Projectionを再生成し、`sources/websites/registered-websites.md` を再生成する。
-11. `python tools/validate_knowledge_brain.py`、`python tools/validate_taxonomy.py` と `python tools/validate_library.py` を実行する。Collection evaluation未実施をRegistration Completeにしない。
-12. `python tools/build_public_projection.py --output /tmp/public-catalog` でPublic版を生成する。Human Portal更新が必要な場合は、公開可能なWebsite metadataとpublic-safe taxonomyだけをPublication Firewall経由で `MyResourceCenter-Portal` の公開Catalogへ同期する。Private Catalogを直接Portalへコピーしない。MyResourceCenterへ `websites.html` を生成しない。
-13. `python tools/validate_safe_pipeline.py` を実行し、public projection / private field / sensitive data境界を確認する。
-14. Unity固有の実装判断が必要な場合も、この登録タスクでは派生実装Knowledgeを新設せず、Catalog / Evidence / AI Compactを根拠として別の実装タスクで扱う。
+
+1. Governance / Source SafetyのTrust boundaryとControl File変更規則を確認する。
+2. 登録対象を一覧化し、既存TaxonomyのCategory / Tagを付ける。確認できないSource Factは推測で補わない。
+3. 複数URLでは上記 **Fast batch registration** のCLIを使用する。単件互換処理は必要時のみ使う。
+4. Batch Resultの `REGISTERED` と `SKIPPED_*` を照合する。重複、Source取得不能、Metadata不足、Validation Errorを区別する。
+5. 必要なCatalog / Knowledge Brain / Public Boundary / CI検証を通してから、成功分のみの変更PRを作成する。自動Mergeしない。
+6. 最後に結果件数、Skip理由、PR URL、検証状態を報告する。
+7. Source Noteや深い技術分析が必要な場合は、**登録後に確定したRES ID** を使って別工程で作成する。高速登録をSource Note作成待ちで止めない。
+
+`sources/websites/registered-websites.md` は正本ではなく旧来の派生一覧。現在のBatch CLIはこのファイルを更新しないため、再生成済みと報告しない。正本は `catalog/websites.json` / Shardsとし、一覧の統一Generatorは別の整備タスクで扱う。
 
 ## Source change rule
 
