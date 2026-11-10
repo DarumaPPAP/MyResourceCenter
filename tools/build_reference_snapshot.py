@@ -329,7 +329,6 @@ def build_snapshot() -> dict:
     default_count = sum(bool(item["eligibility"]["default"]) for item in resource_records)
     investigation_count = sum(bool(item["eligibility"]["investigation"]) for item in resource_records)
     revision = source_revision()
-    print('SNAPSHOT_REVISION_PROBE:', revision)
     return {
         "schema_version": "1.0.0",
         "kind": "myresourcecenter-reference-snapshot",
