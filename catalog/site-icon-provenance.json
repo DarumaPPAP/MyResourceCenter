@@ -1,469 +1,469 @@
 {
-  "schemaVersion": 1,
   "hosts": {
     "0fps.net": {
-      "origin": "generated",
-      "sha256": "69a905672f60409b8a3609cdab1d4588444b27c3938fcfa2438065e5015f2984",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "69a905672f60409b8a3609cdab1d4588444b27c3938fcfa2438065e5015f2984"
     },
     "advances.realtimerendering.com": {
-      "origin": "generated",
-      "sha256": "f4b7280a22d6035be3612ed6aba56b1c73c9be74a389e7d5b79d81c71b6c4e9b",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "f3fcdb002e94f3e8b82547187c3f8caf2b6af40227e2facb7e24d885df8001b1"
     },
     "agraphicsguynotes.com": {
-      "origin": "generated",
-      "sha256": "dc2a4a086ff6ca36084d7919ff1cecac9f8f44fc2de1fd502f5534e996876e08",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "dc2a4a086ff6ca36084d7919ff1cecac9f8f44fc2de1fd502f5534e996876e08"
     },
     "alexsyniakov.com": {
-      "origin": "generated",
-      "sha256": "24f5a0ccb29c2c4a809f589c6992c47e3e0721ff7a6cbe460b58340bb1db0cf7",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "24f5a0ccb29c2c4a809f589c6992c47e3e0721ff7a6cbe460b58340bb1db0cf7"
     },
     "alextardif.com": {
-      "origin": "generated",
-      "sha256": "d72f958003a6d8d4ee3bf85b22abefa7b4f2d4a9ed93a72d24f676b124b3d685",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "a80da0ce6fc90d557b6b491be958d8ab8b7e37fa7bf393d057bc80923a9d5254"
     },
     "automaton-media.com": {
-      "origin": "generated",
-      "sha256": "dafe00832d4a3896fea61017d3465586ee6a2171581450ee05cb2052e3e370aa",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "dafe00832d4a3896fea61017d3465586ee6a2171581450ee05cb2052e3e370aa"
     },
     "blog.sge-coretech.com": {
-      "origin": "generated",
-      "sha256": "19117f73a2fc11f02c5556d50ce885644b012f499158220662ebf11d4a15263e",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "96a719b3c8e1dda5e24d61edc7c27ac30dd8eb29767de9c2deec2a0175234156"
     },
     "blog.tachibanai.one": {
-      "origin": "generated",
-      "sha256": "b3337647dbd1e6f3ae35b77715f99156b5192f87add92bd26e4ff602c5217d53",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "b3337647dbd1e6f3ae35b77715f99156b5192f87add92bd26e4ff602c5217d53"
     },
     "cerbion.net": {
-      "origin": "generated",
-      "sha256": "518b4aae894889b0b1517fbca9e98e55e4dc5d50db5f60dd368e5d93ff78183b",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "99bc5ce4e7b1d221d388bbb78f27f57814229b285f06eecb703578dc1437c716"
     },
     "cgworld.jp": {
-      "origin": "generated",
-      "sha256": "8eb0624791111b021556e49b3e0820f5d6ce00852fddd0ab49e081b832491842",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "3d68279bbb8ab8aacd3c4f8956aa51b645ec5ddb87110f16016e618c8cfbb917"
     },
     "charlesgrassi.dev": {
-      "origin": "generated",
-      "sha256": "859855c95c2663754e362d490d5e3051202a8a5270b1c201d4df378ac6d46c23",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "non-network-fallback-generated-for-registration"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "23cf2a53705919b3a94fececce5fa405cb4df51583c481c930437d2ea082e4a1"
     },
     "devblogs.microsoft.com": {
-      "origin": "generated",
-      "sha256": "aa8274a8395baee863a57314e4be26d9bbea95cbd66ae0fa8a088d9d2a0dc539",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "resource-registration-offline-fallback"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "8d80c504e20a0583d08daf2fe7f5abad919d9daabb8b7f45987fadfbed3719f3"
     },
     "developer.android.com": {
-      "origin": "generated",
-      "sha256": "07f8eedd7bf08f6abc703a917e512d535fc51041569e83bdd432de96dfba15df",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "d8961d6a5cd8830e2a91310bb9a9af3cda689023d5be4824fc01ce5ba88acd70"
     },
     "developer.nvidia.com": {
-      "origin": "generated",
-      "sha256": "e00aa550becd07ee8733b798a894ba4b481f226b9add9c17cf1af371e169da10",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "ff82af7f92e1210baa037facd81dc733cffc84c7bcf0b9e6829dcf2181315e85"
     },
     "developers.cyberagent.co.jp": {
-      "origin": "generated",
-      "sha256": "eb9147047846e9f3c77cce1d0045d45d88dd8d6744f3134d24919fd718a42e55",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "43007d98899cf6c1acc6a24745b07c44d608976681bfcdab9bbd2d027e8997e0"
     },
     "dexyfex.com": {
-      "origin": "generated",
-      "sha256": "41af5a6c65b065fd62fb8f5be54a72361a38f4a007b621d4afaa244b455a77a6",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "41af5a6c65b065fd62fb8f5be54a72361a38f4a007b621d4afaa244b455a77a6"
     },
     "endfield-behind-the-frame.vinluo46.chatgpt.site": {
-      "origin": "generated",
-      "sha256": "731c150c5200d2fee2765111d49e7d6761ec0fa8548b71134faa04ee796061d2",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "non-network-fallback-generated-for-registration"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "731c150c5200d2fee2765111d49e7d6761ec0fa8548b71134faa04ee796061d2"
     },
     "engineering.cocone.io": {
-      "origin": "generated",
-      "sha256": "d0ab9c0c682809b497291af5b798a220351742806cffff974f0de7bd16660589",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "d0ab9c0c682809b497291af5b798a220351742806cffff974f0de7bd16660589"
     },
     "gamedev.net": {
-      "origin": "generated",
-      "sha256": "13e8691255efdfe64a96d38920a0f0af69f93b230e5f87458c070fb1fe108a3f",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "non-network-fallback-generated-for-registration"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "13e8691255efdfe64a96d38920a0f0af69f93b230e5f87458c070fb1fe108a3f"
     },
     "gamemakers.jp": {
-      "origin": "generated",
-      "sha256": "24ed15caa3aa0ddd5235fd9da5fa25d4e3225f5f6f0cf742c771e9945aae0f12",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "fea572a49796d51857a20e3587b27eacc810bd669289c53118776bd8c2fb73af"
     },
     "garagefarm.net": {
-      "origin": "generated",
-      "sha256": "91d3192411f51f8fe9043af2622c19f739d17c4f558cc916535fdfd1e9d87cc4",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "91d3192411f51f8fe9043af2622c19f739d17c4f558cc916535fdfd1e9d87cc4"
     },
     "gpuopen.com": {
-      "origin": "generated",
-      "sha256": "084f0af59837f6b5e698b6ebd7b2bd289ed947e898ab55e5f4de8a8b9d28f22d",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "ad7da0812144201acffa61cb073eff55bf9841b7494ba4907ac26605b2187cb8"
     },
     "hexadrive.jp": {
-      "origin": "generated",
-      "sha256": "aa8c02f9bbe44b77bc119f6b2c56e1a1319c5e3f0af6c5dfafd15a98cf217895",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "24d1853e3c6574cd50095f360336d26fbbf94167652624e947fd107bb4421e01"
     },
     "info.atcoder.jp": {
-      "origin": "generated",
-      "sha256": "464eb9eda2e2fc545bc7c38af5f8d16701eb4257f0e5726a66be80cead2d3c82",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "4d601db7f293f88adfbd245c6ce2db48abe73f96d6e6ca4bbc28ac8899fb9ae9"
     },
     "learning.unity3d.jp": {
-      "origin": "generated",
-      "sha256": "1c60d931bd39bd611e96ca1a543b1e470c7deb6e4ef3a3bf0ecc4afc25ae70e5",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "23f9d10c160e2bec71eb7354cbeca6d2736cf4b63fa882d3b296a5cf24c9246e"
     },
     "lisyarus.github.io": {
-      "origin": "generated",
-      "sha256": "b01d11d432827019ba9f442a17f77d342a91b786883d26dc325586cf7389d14a",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "non-network-fallback-generated-for-registration"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "ee0b2febad63dfc492967f3288143383409ae08e29ded81cd630679ace810771"
     },
     "logicalbeat.co.jp": {
-      "origin": "generated",
-      "sha256": "6d5630cf5fafa76a5c02bad446f077fe8ce76784499abe3a0fb2fcecdb9fc4ed",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "d72abeec164d7394019d6ea2e0996aa8a90cd4af05a86a2c56f7fe9a8f105140"
     },
     "magnusenebakk-epic.github.io": {
-      "origin": "generated",
-      "sha256": "0745a100a669c34298777470a45302c9853e346e3cc3b8f32f2d3784669f47cd",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "resource-registration-offline-fallback"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "0745a100a669c34298777470a45302c9853e346e3cc3b8f32f2d3784669f47cd"
     },
     "medium.com": {
-      "origin": "generated",
-      "sha256": "38d8dd9317a543da5726888fea5462ccc8b883a0f5e412f6965e57e244a90523",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "412dff1444ef740ca9c05e38066e8be853874ee6eaec40201e2ec992fdc59cda"
     },
     "motion-reference.takayustudio.jp": {
-      "origin": "generated",
-      "sha256": "b31934d94a33e3b112821fb636bdde7dfc02261e89f3527a6b418bc255cc46b0",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "b31934d94a33e3b112821fb636bdde7dfc02261e89f3527a6b418bc255cc46b0"
     },
     "nagakagachi.github.io": {
-      "origin": "generated",
-      "sha256": "196fa2c7ace195eb1151e973d66ea7a442d089f674408316fb97beab52af0001",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "f94a0538fa7478c7715c19009beb0d7bf8f3568c87ebb7eb8be69a948c24b232"
     },
     "nagakagachi.hatenablog.com": {
-      "origin": "generated",
-      "sha256": "229fb69b6c088a164e8cbe490eff0cc554cd758b0628dccb348e386562e81ded",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "8dee8fcead1394a220950f3fd605b2a95a93eeaacaaf215ffd4dfd60818d43cd"
     },
     "qiita.com": {
-      "origin": "generated",
-      "sha256": "5758438256c4575765905e5d72142d678464dc9d936a5d10daa732f2a162e08b",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "5758438256c4575765905e5d72142d678464dc9d936a5d10daa732f2a162e08b"
     },
     "service.valtes.co.jp": {
-      "origin": "generated",
-      "sha256": "f89f95c2da44d2ec9fd55dd01b56b46b1cf1ce5c0c43426b6f610fdac021bd88",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "c7c5c6db7f61c036a126552af1dfdd408d83485fec2ea5e069edffe4b143b874"
     },
     "shivaduke28.github.io": {
-      "origin": "generated",
-      "sha256": "3298a845133e40a23b0d5ebad5ff8447ef44585eba9c645899278574eb70b3b7",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "non-network-fallback-generated-for-registration"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "3298a845133e40a23b0d5ebad5ff8447ef44585eba9c645899278574eb70b3b7"
     },
     "sites.google.com": {
-      "origin": "generated",
-      "sha256": "a9b17c8e1d5bbe5d2a5b889b99b70960a7b1514854a288b63151f0b6baf40dca",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "a9b17c8e1d5bbe5d2a5b889b99b70960a7b1514854a288b63151f0b6baf40dca"
     },
     "somahc.github.io": {
-      "origin": "generated",
-      "sha256": "9cdefe8715a2ef0dd97607b961e71552c02e32318b767914442de83bcf937084",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "non-network-fallback-generated-for-registration"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "9cdefe8715a2ef0dd97607b961e71552c02e32318b767914442de83bcf937084"
     },
     "speakerdeck.com": {
-      "origin": "generated",
-      "sha256": "2f2602b40f3568f92218707fac565e23faa40d3969c486c19741bff78439cf7c",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "245516965b681b270942462334ffd4f745d7b94858a9971e2c5cc6be763f9a82"
     },
     "tech.spark-creative.co.jp": {
-      "origin": "generated",
-      "sha256": "bde86ebb38473936f1619c97fd2f44fc95a1c2b1af604572a01faec3036f39e1",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "8a1575ec9083a6ff9fbeaf1a66b9ffdd821a51c1c0252ab95fe6af110604db2c"
     },
     "techartnomad.tistory.com": {
-      "origin": "generated",
-      "sha256": "62d73e9d14b07057415469b4adf621d6b1436b07ead5aa32079e79754c6e715c",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "resource-registration-offline-fallback"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "62d73e9d14b07057415469b4adf621d6b1436b07ead5aa32079e79754c6e715c"
     },
     "techblog.sega.jp": {
-      "origin": "generated",
-      "sha256": "c493d478a1dc8abbb9de8cc2b3e18ae3986d2fb959cf65a17d9a3917fe592645",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "2823f9f4665f9f89aa5d3046be31a8a73f3e2afa1c0d384e2e9de636dc164bbb"
     },
     "technote.qualiarts.jp": {
-      "origin": "generated",
-      "sha256": "88751b96c2e19830c51b59924848f4995d6707715afc5833a7ca37e206a8b6a9",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "65358ebe12993994fb1fe64b5c9130039e5c34eb4d1d212b160b2357acd6d1c5"
     },
     "www.3denginerd.com": {
-      "origin": "generated",
-      "sha256": "3f8bf1ce5bdac98fb10e82f5de2ddbff702bf6ddbc694457025bdacf07ef8bac",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "3f8bf1ce5bdac98fb10e82f5de2ddbff702bf6ddbc694457025bdacf07ef8bac"
     },
     "www.4gamer.net": {
-      "origin": "generated",
-      "sha256": "fcababddbfafa385d61025c6eaeec03df42b2201887ef10924c654d768d056fa",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "non-network-fallback-generated-for-registration"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "fabfa0a96f85f646a23fd5fa74a83f1fa4528da02a9502d7726a8271c68c8681"
     },
     "www.4rknova.com": {
-      "origin": "generated",
-      "sha256": "474e764348e82cf819de872fb99715b71ba4fd2973bcd1d6220c40c39f6d2628",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "32dfe9d71f3453ddd68b62dfea134eb559a70b4f744f3029d7d7f2b80bb02be9"
     },
     "www.boristhebrave.com": {
-      "origin": "generated",
-      "sha256": "05fdf48fb45a381e99bd68e16d378b55bd1e0bfe995645e26fe9cce8ba3ba27e",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "274caf124c24e780bf9788ad85fe28128054281e2362e8ccd501b7b4ddc71c42"
     },
     "www.chiba-u.ac.jp": {
-      "origin": "generated",
-      "sha256": "d850630f291664b72a2149a1763e74f7eb812194b82ff61d6d32c3b360c7507e",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "d850630f291664b72a2149a1763e74f7eb812194b82ff61d6d32c3b360c7507e"
     },
     "www.docswell.com": {
-      "origin": "generated",
-      "sha256": "2bc4ffe8c82e5a57071793cff4e501bdb085a153251f4cb4fac6704da3027ab7",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "2bc4ffe8c82e5a57071793cff4e501bdb085a153251f4cb4fac6704da3027ab7"
     },
     "www.elopezr.com": {
-      "origin": "generated",
-      "sha256": "52f8971d20aef1a9e86d255e27509f797a7262865d460ca51a2c599ef094566f",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "52f8971d20aef1a9e86d255e27509f797a7262865d460ca51a2c599ef094566f"
     },
     "www.jacktollenaar.top": {
-      "origin": "generated",
-      "sha256": "caedf2ed94d0785a3a7434a3529153a2be4a4b0ad7e278507eb6671646b4d6ee",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "non-network-fallback-generated-for-registration"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "b5bf68f702d53db402e2a4a1d0626eedf8c269994e0ab7e7f5e13f3e96ad8b43"
     },
     "www.jp.square-enix.com": {
-      "origin": "generated",
-      "sha256": "cbbb858573abc4825b55ffab4453234a301d9a02f7dfedba18d01b3d98f0821f",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "7c1f1b123a88981d89d2d70cc91e2ea0dbd3a6adde78a30e98396ae682cc592a"
     },
     "www.project-asura.com": {
-      "origin": "generated",
-      "sha256": "df4b25609fa16b0f61eee984318aa0d8f195106e38b454fb63dec023112b63a7",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "df4b25609fa16b0f61eee984318aa0d8f195106e38b454fb63dec023112b63a7"
     },
     "www.reddit.com": {
-      "origin": "generated",
-      "sha256": "f1161882f41ffc0aa5f33cea57dc7ca0a0ee6cbfcaa0c55a4bd9fd98a98775c3",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "010dd8d03ad717c19951d7c262420a4eddad38bdcb3bad7ca6f7d51836487d56"
     },
     "www.research.kobe-u.ac.jp": {
-      "origin": "generated",
-      "sha256": "ea40a19acc714488c163fdd13886ba2b5b011f8abe0aca98409a225bc9a46148",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "ea40a19acc714488c163fdd13886ba2b5b011f8abe0aca98409a225bc9a46148"
     },
     "www.shader.jp": {
-      "origin": "generated",
-      "sha256": "ce1b8148bbf7b97021096ad36d0b99a47e5da25ae3010f1a4cbcfd55e2ea31b6",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "ce1b8148bbf7b97021096ad36d0b99a47e5da25ae3010f1a4cbcfd55e2ea31b6"
     },
     "www.slideshare.net": {
-      "origin": "generated",
-      "sha256": "ffa47e714ea2b54f796518db5b25bf04bfffa611d1f9dc44f92d5223554f7e54",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "841b32c67cd04c4145ccc6e52e17a72f74fffea07b4a29be821a9b773e656896"
     },
     "www.unrealengine.com": {
-      "origin": "generated",
-      "sha256": "b604f24ba18cea6b960b35f16525ca72a2f41b38ec9e998bb7783d2546449308",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "no_acceptable_icon",
+        "result": "failed"
+      },
+      "origin": "generated",
+      "sha256": "b604f24ba18cea6b960b35f16525ca72a2f41b38ec9e998bb7783d2546449308"
     },
     "zenn.dev": {
-      "origin": "generated",
-      "sha256": "4f7fe9736e54543ede63cd59a7c0957bba0da51d980e8ea15070792e4f5c7150",
       "lastFetch": {
-        "result": "not-attempted",
-        "reason": "initial-migration-no-network"
-      }
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "a9d7da36f5a31a28b47786786137798571730c0d1d0332ccc760a4e91047b1be"
     }
-  }
+  },
+  "schemaVersion": 1
 }
