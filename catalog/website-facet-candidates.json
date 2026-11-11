@@ -1,5 +1,14 @@
 [
   {
+    "id": "AUTHOR-ED02C7B2E1A2",
+    "kind": "author",
+    "key": "shader dot(ai)",
+    "displayName": "shader dot(AI)",
+    "count": 16,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-11"
+  },
+  {
     "id": "AUTHOR-91F384A01061",
     "kind": "author",
     "key": "y-murakami",
@@ -9,11 +18,47 @@
     "firstQualifiedAt": "2026-11-11"
   },
   {
+    "id": "SITE-33141964F160",
+    "kind": "site",
+    "key": "gamemakers.jp",
+    "displayName": "ゲームメーカーズ",
+    "count": 6,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-11"
+  },
+  {
     "id": "SITE-4A5404E7E42E",
     "kind": "site",
     "key": "infiniteloop.co.jp",
     "displayName": "インフィニットループ技術ブログ",
     "count": 4,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-11"
+  },
+  {
+    "id": "SITE-41BD38517B7B",
+    "kind": "site",
+    "key": "sites.google.com",
+    "displayName": "もんしょの巣穴",
+    "count": 4,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-11"
+  },
+  {
+    "id": "SITE-DBCBE90E13E4",
+    "kind": "site",
+    "key": "www.docswell.com",
+    "displayName": "カプコン技研",
+    "count": 5,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-11"
+  },
+  {
+    "id": "SITE-4301EB246D08",
+    "kind": "site",
+    "key": "www.shader.jp",
+    "displayName": "Shader.jp",
+    "count": 17,
     "status": "pending",
     "firstQualifiedAt": "2026-11-11"
   }
