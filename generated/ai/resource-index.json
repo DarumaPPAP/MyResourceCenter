@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 271,
+  "count": 276,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5721,6 +5721,27 @@
       }
     },
     {
+      "resourceId": "RES-WEB-06F3D4C81456",
+      "kind": "website",
+      "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
+      "category": "Tech",
+      "topics": [
+        "Neural Texture Compression / Anisotropic Filtering / LOD"
+      ],
+      "tags": [
+        "Texture",
+        "Rendering",
+        "MachineLearning",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://arxiv.org/abs/2611.12650"
+      }
+    },
+    {
       "resourceId": "RES-WEB-0ECD9A081677",
       "kind": "website",
       "title": "Direct3D 12 第25回 DQSをComputeでキャッシュしShadowと共有する",
@@ -5776,6 +5797,28 @@
       }
     },
     {
+      "resourceId": "RES-WEB-1D28C22C389C",
+      "kind": "website",
+      "title": "Unity パフォーマンスチューニング ティップス 2026",
+      "category": "Tech",
+      "topics": [
+        "Unity 6 / Performance Tuning / GraphicsStateCollection / RenderGraph / Shader / Animation / AssetBundle"
+      ],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Optimization",
+        "Performance",
+        "RenderGraph"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/index.html"
+      }
+    },
+    {
       "resourceId": "RES-WEB-22E7B1EF5DC0",
       "kind": "website",
       "title": "Learn Verse",
@@ -5797,6 +5840,24 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://magnusenebakk-epic.github.io/learn-verse/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-2A7BEF12D816",
+      "kind": "website",
+      "title": "[발표해설] 인폴드 게임즈의 《인피니티 니키》, GDC 첫 발표: 총괄 프로듀서가 전하는 중국·일본 팀의 협업과 신진 인재 육성",
+      "category": "Idea",
+      "topics": [
+        "Infinity Nikki / GDC / Game Design / Cross-cultural Team Collaboration / Level Design"
+      ],
+      "tags": [
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techartnomad.tistory.com/930"
       }
     },
     {
@@ -5948,6 +6009,27 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/vulkan-advanced11-dual-quaternion-mesh-skinning/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-5EC9858F43ED",
+      "kind": "website",
+      "title": "Light baking with Unity CLI",
+      "category": "Tech",
+      "topics": [
+        "Unity CLI / Light Baking / Automation / URP"
+      ],
+      "tags": [
+        "Unity",
+        "Editor",
+        "Lighting",
+        "Build"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.youtube.com/watch?v=yssXY1oKxEk"
       }
     },
     {
@@ -6131,6 +6213,27 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/direct3d12-21-visibility-buffer/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-A82A743C4F50",
+      "kind": "website",
+      "title": "Real-Time Volumetric Light Transport Inference without a Path",
+      "category": "Tech",
+      "topics": [
+        "Volumetric Rendering / Light Transport / Neural Inference"
+      ],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "MachineLearning",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://arxiv.org/abs/2611.12103"
       }
     },
     {
