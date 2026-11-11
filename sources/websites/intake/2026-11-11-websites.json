@@ -1,0 +1,87 @@
+{
+  "batchDate": "2026-11-11",
+  "mode": "public-metadata",
+  "sourceOfTruth": "catalog/resources.json + catalog/websites.json",
+  "registered": [
+    {
+      "url": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/index.html",
+      "resourceId": "RES-WEB-1D28C22C389C",
+      "title": "Unity パフォーマンスチューニング ティップス 2026",
+      "publishedAt": "2026-11-11",
+      "publisher": "サイバーエージェント ゲーム・エンターテイメント事業部",
+      "authors": [
+        "サイバーエージェント ゲーム・エンターテイメント事業部"
+      ],
+      "contentType": "web-book"
+    },
+    {
+      "url": "https://techartnomad.tistory.com/930",
+      "resourceId": "RES-WEB-2A7BEF12D816",
+      "title": "[발표해설] 인폴드 게임즈의 《인피니티 니키》, GDC 첫 발표: 총괄 프로듀서가 전하는 중국·일본 팀의 협업과 신진 인재 육성",
+      "publishedAt": "2026-11-10",
+      "publisher": "TechArtNomad",
+      "authors": [
+        "jplee"
+      ],
+      "contentType": "conference-commentary"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.12650",
+      "resourceId": "RES-WEB-06F3D4C81456",
+      "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
+      "publishedAt": "2026-11-09",
+      "publisher": "arXiv",
+      "authors": [
+        "Shin Fujieda",
+        "Takahiro Harada"
+      ],
+      "contentType": "research-paper"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.12103",
+      "resourceId": "RES-WEB-A82A743C4F50",
+      "title": "Real-Time Volumetric Light Transport Inference without a Path",
+      "publishedAt": "2026-11-09",
+      "publisher": "arXiv",
+      "authors": [
+        "Ludwic Leonard",
+        "Ruediger Westermann"
+      ],
+      "contentType": "research-paper"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=yssXY1oKxEk",
+      "resourceId": "RES-WEB-5EC9858F43ED",
+      "title": "Light baking with Unity CLI",
+      "publishedAt": "2026-10-27",
+      "publisher": "Unity",
+      "authors": [
+        "Unity"
+      ],
+      "contentType": "technical-video"
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://gamemakers.jp/article/2026_11_11_150171/",
+      "title": "シーン管理と画面遷移を1本のツリーに統合。サムザップ、内製のUnity向け画面遷移フレームワーク「Spica.Navigation」の設計をブログで解説",
+      "publishedAt": "2026-11-11",
+      "publisher": "ゲームメーカーズ",
+      "missing": [
+        "authors"
+      ],
+      "status": "SKIPPED_MISSING_METADATA"
+    },
+    {
+      "url": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+      "title": "株式会社Pict - ライティングの物理学初級編",
+      "publisher": "株式会社Pict",
+      "missing": [
+        "authors",
+        "publishedAt"
+      ],
+      "status": "SKIPPED_MISSING_METADATA"
+    }
+  ],
+  "registrationNote": "Metadata is grounded in linked publisher/paper sources; source content is not copied. Registration-time batch CLI not available in connected GitHub tools; review and validation required before merge."
+}
