@@ -185,183 +185,6 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-05DB71ECBF6F2937",
-    "suggestedTitle": "RayTracing",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260722-001",
-      "RES-20260724-018",
-      "RES-20261110-002",
-      "RES-DOC-23F8ED177BB3",
-      "RES-DOC-FED96F58F884",
-      "RES-WEB-650952303513",
-      "RES-WEB-81A6B0341D04",
-      "RES-WEB-B1565AF36742",
-      "RES-WEB-F88B83531B79"
-    ],
-    "sharedTopics": [
-      "RayTracing"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260722-001",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260724-018",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-650952303513",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-81A6B0341D04",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-B1565AF36742",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-F88B83531B79",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20261110-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-DOC-23F8ED177BB3",
-        "role": "research"
-      },
-      {
-        "id": "RES-DOC-FED96F58F884",
-        "role": "research"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260722-001",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity Surface Cache GI - Getting Started",
-            "matched": "getting started"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260724-018",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Graphics Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-650952303513",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-bindless/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-81A6B0341D04",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-B1565AF36742",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "RT Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-F88B83531B79",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261110-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-23F8ED177BB3",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "SOUSA_SIGGRAPH_2025_Final",
-            "matched": "siggraph"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-DOC-FED96F58F884",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "sss-siggraph-2025-advances-published",
-            "matched": "siggraph"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "foundation",
-        "implementation",
-        "optimization",
-        "research"
-      ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance → research: examine research directions"
-    },
-    "status": "pending-review"
-  },
-  {
     "id": "CAN-COL-0D5DD550D5885C02",
     "suggestedTitle": "Rendering",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
@@ -1510,6 +1333,205 @@
         "optimization"
       ],
       "reason": "implementation: build the technique → optimization: improve measured performance"
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-COL-4FE4883DEF4DE992",
+    "suggestedTitle": "RayTracing",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260722-001",
+      "RES-20260724-018",
+      "RES-20260815-003",
+      "RES-20261110-002",
+      "RES-DOC-23F8ED177BB3",
+      "RES-DOC-FED96F58F884",
+      "RES-WEB-650952303513",
+      "RES-WEB-81A6B0341D04",
+      "RES-WEB-B1565AF36742",
+      "RES-WEB-F88B83531B79"
+    ],
+    "sharedTopics": [
+      "RayTracing"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260722-001",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260724-018",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-650952303513",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-81A6B0341D04",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-B1565AF36742",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-F88B83531B79",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260815-003",
+        "role": "production-case"
+      },
+      {
+        "id": "RES-20261110-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-DOC-23F8ED177BB3",
+        "role": "research"
+      },
+      {
+        "id": "RES-DOC-FED96F58F884",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260722-001",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity Surface Cache GI - Getting Started",
+            "matched": "getting started"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260724-018",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Graphics Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-650952303513",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-bindless/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-81A6B0341D04",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B1565AF36742",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "RT Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-F88B83531B79",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260815-003",
+        "role": "production-case",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Ray tracing the world of Assassin's Creed Shadows",
+            "matched": "Ray tracing the world of Assassin's Creed Shadows"
+          },
+          {
+            "field": "engine",
+            "value": "Anvil / Assassin’s Creed Shadows",
+            "matched": "Assassin's Creed Shadows"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261110-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-23F8ED177BB3",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "SOUSA_SIGGRAPH_2025_Final",
+            "matched": "siggraph"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-FED96F58F884",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "sss-siggraph-2025-advances-published",
+            "matched": "siggraph"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "production-case",
+        "optimization",
+        "research"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → production-case: study its production application → optimization: improve measured performance → research: examine research directions"
     },
     "status": "pending-review"
   },
