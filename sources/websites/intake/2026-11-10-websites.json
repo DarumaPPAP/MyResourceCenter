@@ -1,0 +1,198 @@
+[
+  {
+    "url": "https://infiniteloop.co.jp/tech-blog/2023/08/blendshape_oreore/",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Animation",
+      "Shader",
+      "Optimization"
+    ],
+    "publisher": "インフィニットループ技術ブログ",
+    "authors": [
+      "y-murakami"
+    ],
+    "publishedAt": "2023-08-08",
+    "contentType": "technical-article",
+    "topics": [
+      "GPU BlendShape / Compute Shader / SkinnedMeshRenderer"
+    ],
+    "title": "【Unity】BlendShapeを倍速化！GPU処理を自分で書いて、Unity公式BlendShapeのパフォーマンスに勝ってみよう！"
+  },
+  {
+    "url": "https://infiniteloop.co.jp/tech-blog/2023/07/animatorreplacepart1/",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Animation",
+      "Optimization",
+      "C#"
+    ],
+    "publisher": "インフィニットループ技術ブログ",
+    "authors": [
+      "y-murakami"
+    ],
+    "publishedAt": "2023-07-26",
+    "contentType": "technical-article",
+    "topics": [
+      "Animator / PlayableGraph / Custom Skeletal Animation"
+    ],
+    "title": "【Unity】AnimatorやPlayableGraphからも卒業！？スキニング・スケルタルアニメーションの独自実装をして全局面で勝つ・前編【中級者向け】"
+  },
+  {
+    "url": "https://infiniteloop.co.jp/tech-blog/2023/06/animationcurve_burst_0621/",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Animation",
+      "C#",
+      "Performance"
+    ],
+    "publisher": "インフィニットループ技術ブログ",
+    "authors": [
+      "y-murakami"
+    ],
+    "publishedAt": "2023-06-21",
+    "contentType": "technical-article",
+    "topics": [
+      "AnimationCurve / Burst / Thread Safety"
+    ],
+    "title": "【Unity】 AnimationCurveをBurstで使えるようにスレッドセーフ化しよう"
+  },
+  {
+    "url": "https://infiniteloop.co.jp/tech-blog/2023/06/unity_brg_06_2023/",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Optimization",
+      "Culling"
+    ],
+    "publisher": "インフィニットループ技術ブログ",
+    "authors": [
+      "y-murakami"
+    ],
+    "publishedAt": "2023-06-06",
+    "contentType": "technical-article",
+    "topics": [
+      "BatchRendererGroup / Renderer / GPU Instancing"
+    ],
+    "title": "【Unity】Mesh Rendererから卒業して爆速パフォーマンスをゲットしよう。BatchRendererGroup 2022の詳解"
+  },
+  {
+    "url": "https://www.shader.jp/blog/graphics-samples-culling/",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Culling",
+      "Optimization",
+      "DirectX",
+      "Vulkan"
+    ],
+    "publisher": "Shader.jp",
+    "authors": [
+      "shader dot(AI)"
+    ],
+    "publishedAt": "2026-11-10",
+    "contentType": "technical-article",
+    "topics": [
+      "Frustum Culling / Occlusion Query / Software Occlusion / Hi-Z"
+    ],
+    "title": "描かない物体をどう決めるか：Frustum・Occlusion Query・Software・Hi-Z"
+  },
+  {
+    "url": "https://gamemakers.jp/article/2026_11_09_149945/",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Lighting",
+      "Optimization"
+    ],
+    "publisher": "ゲームメーカーズ",
+    "publishedAt": "2026-11-09",
+    "contentType": "news-article",
+    "topics": [
+      "Gears of War: E-Day / MegaLights / Fast Geometry Streaming"
+    ],
+    "title": "マズルフラッシュにも影を付ける。『Gears of War: E-Day』での「MegaLights」活用など、開発元がUE5技術の数々を語った配信アーカイブが公開中"
+  },
+  {
+    "url": "https://arxiv.org/html/2602.05321v2",
+    "category": "Tech",
+    "tags": [
+      "MachineLearning",
+      "Rendering",
+      "Camera"
+    ],
+    "publisher": "arXiv",
+    "authors": [
+      "Dongki Jung",
+      "Jaehoon Choi",
+      "Adil Qureshi",
+      "Somi Jeong",
+      "Dinesh Manocha",
+      "Suyong Yeon"
+    ],
+    "publishedAt": "2026-03-26",
+    "contentType": "research-paper",
+    "topics": [
+      "Wid3R / Wide Field-of-View / 3D Reconstruction / Camera Model Conditioning"
+    ],
+    "title": "Wid3R: Wide Field-of-View 3D Reconstruction via Camera Model Conditioning"
+  },
+  {
+    "url": "https://gamemakers.jp/article/2026_11_10_148518/",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "AI",
+      "AIAgent"
+    ],
+    "publisher": "ゲームメーカーズ",
+    "publishedAt": "2026-11-10",
+    "contentType": "news-article",
+    "topics": [
+      "RenderDoc / Claude Code / Shader Debugging"
+    ],
+    "title": "実機の描画不具合をリビルドなしで検証し、1時間弱で回避策を発見。「RenderDoc」「Claude Code」の連携手法をサイバーエージェント「コアテク」が解説"
+  },
+  {
+    "url": "https://learn.microsoft.com/ja-jp/windows/pix/agentic-tooling/use-pix-with-ai-agents",
+    "category": "Tech",
+    "tags": [
+      "DirectX",
+      "Performance",
+      "AIAgent",
+      "Shader"
+    ],
+    "publisher": "Microsoft Learn",
+    "authors": [
+      "Austin Kinross"
+    ],
+    "contentType": "documentation",
+    "topics": [
+      "PIX API / MCP / AI Agent / GPU Capture"
+    ],
+    "title": "AI エージェントで PIX を使用する"
+  },
+  {
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=ja",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "AIAgent",
+      "Editor"
+    ],
+    "publisher": "Epic Games",
+    "authors": [
+      "Epic Games"
+    ],
+    "contentType": "documentation",
+    "topics": [
+      "Unreal MCP / Unreal Editor / Model Context Protocol"
+    ],
+    "title": "Unreal MCP"
+  }
+]

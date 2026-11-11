@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 265,
+  "count": 271,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5700,6 +5700,27 @@
       }
     },
     {
+      "resourceId": "RES-WEB-004C52ADE78B",
+      "kind": "website",
+      "title": "【Unity】Mesh Rendererから卒業して爆速パフォーマンスをゲットしよう。BatchRendererGroup 2022の詳解",
+      "category": "Tech",
+      "topics": [
+        "BatchRendererGroup / Renderer / GPU Instancing"
+      ],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Optimization",
+        "Culling"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://infiniteloop.co.jp/tech-blog/2023/06/unity_brg_06_2023/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-0ECD9A081677",
       "kind": "website",
       "title": "Direct3D 12 第25回 DQSをComputeでキャッシュしShadowと共有する",
@@ -5850,6 +5871,28 @@
       }
     },
     {
+      "resourceId": "RES-WEB-53F75839F1A2",
+      "kind": "website",
+      "title": "描かない物体をどう決めるか：Frustum・Occlusion Query・Software・Hi-Z",
+      "category": "Tech",
+      "topics": [
+        "Frustum Culling / Occlusion Query / Software Occlusion / Hi-Z"
+      ],
+      "tags": [
+        "Rendering",
+        "Culling",
+        "Optimization",
+        "DirectX",
+        "Vulkan"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-culling/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-551C3B566AAE",
       "kind": "website",
       "title": "Direct3D 12 発展編05 GPU Driven Rendering：ComputeとIndirectで描画量を決める",
@@ -5937,6 +5980,27 @@
       }
     },
     {
+      "resourceId": "RES-WEB-6704A81D62CC",
+      "kind": "website",
+      "title": "【Unity】 AnimationCurveをBurstで使えるようにスレッドセーフ化しよう",
+      "category": "Tech",
+      "topics": [
+        "AnimationCurve / Burst / Thread Safety"
+      ],
+      "tags": [
+        "Unity",
+        "Animation",
+        "C#",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://infiniteloop.co.jp/tech-blog/2023/06/animationcurve_burst_0621/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-6AACB9BD9AC2",
       "kind": "website",
       "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
@@ -5950,6 +6014,27 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-7F072DDCAC9D",
+      "kind": "website",
+      "title": "【Unity】BlendShapeを倍速化！GPU処理を自分で書いて、Unity公式BlendShapeのパフォーマンスに勝ってみよう！",
+      "category": "Tech",
+      "topics": [
+        "GPU BlendShape / Compute Shader / SkinnedMeshRenderer"
+      ],
+      "tags": [
+        "Unity",
+        "Animation",
+        "Shader",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://infiniteloop.co.jp/tech-blog/2023/08/blendshape_oreore/"
       }
     },
     {
@@ -6007,6 +6092,27 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-9EF0674A48C2",
+      "kind": "website",
+      "title": "【Unity】AnimatorやPlayableGraphからも卒業！？スキニング・スケルタルアニメーションの独自実装をして全局面で勝つ・前編【中級者向け】",
+      "category": "Tech",
+      "topics": [
+        "Animator / PlayableGraph / Custom Skeletal Animation"
+      ],
+      "tags": [
+        "Unity",
+        "Animation",
+        "Optimization",
+        "C#"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://infiniteloop.co.jp/tech-blog/2023/07/animatorreplacepart1/"
       }
     },
     {
@@ -6240,6 +6346,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://zenn.dev/wanihyeong/articles/d3fca0bd61cae5"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-D1141C314BEF",
+      "kind": "website",
+      "title": "Wid3R: Wide Field-of-View 3D Reconstruction via Camera Model Conditioning",
+      "category": "Tech",
+      "topics": [
+        "Wid3R / Wide Field-of-View / 3D Reconstruction / Camera Model Conditioning"
+      ],
+      "tags": [
+        "MachineLearning",
+        "Rendering",
+        "Camera"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://arxiv.org/html/2602.05321v2"
       }
     },
     {
