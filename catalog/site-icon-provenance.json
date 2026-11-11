@@ -40,6 +40,14 @@
       "origin": "site-provided",
       "sha256": "a80da0ce6fc90d557b6b491be958d8ab8b7e37fa7bf393d057bc80923a9d5254"
     },
+    "arxiv.org": {
+      "origin": "generated",
+      "sha256": "dbd612e47fb576c203203c610a9c2d8d76044c254a8d6eb0f1d9df070e264567",
+      "lastFetch": {
+        "result": "failed",
+        "reason": "no_acceptable_icon"
+      }
+    },
     "automaton-media.com": {
       "lastFetch": {
         "reason": "no_acceptable_icon",
@@ -183,6 +191,14 @@
       },
       "origin": "site-provided",
       "sha256": "24d1853e3c6574cd50095f360336d26fbbf94167652624e947fd107bb4421e01"
+    },
+    "infiniteloop.co.jp": {
+      "origin": "generated",
+      "sha256": "16a0631f1ee1cf760e0b1739809ca1fd6da6483f739ca9595a1cb2a5ef7727d2",
+      "lastFetch": {
+        "result": "failed",
+        "reason": "no_acceptable_icon"
+      }
     },
     "info.atcoder.jp": {
       "lastFetch": {

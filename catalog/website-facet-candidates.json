@@ -1,1 +1,20 @@
-[]
+[
+  {
+    "id": "AUTHOR-91F384A01061",
+    "kind": "author",
+    "key": "y-murakami",
+    "displayName": "y-murakami",
+    "count": 4,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-11"
+  },
+  {
+    "id": "SITE-4A5404E7E42E",
+    "kind": "site",
+    "key": "infiniteloop.co.jp",
+    "displayName": "インフィニットループ技術ブログ",
+    "count": 4,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-11"
+  }
+]
