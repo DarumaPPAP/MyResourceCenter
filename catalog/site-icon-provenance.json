@@ -96,6 +96,14 @@
       "origin": "site-provided",
       "sha256": "23cf2a53705919b3a94fececce5fa405cb4df51583c481c930437d2ea082e4a1"
     },
+    "cyberagentgameentertainment.github.io": {
+      "origin": "generated",
+      "sha256": "80525c3784fe78376f63b03c127a5f3730ba1bc21d84058cfd115d6a5e8ee441",
+      "lastFetch": {
+        "result": "failed",
+        "reason": "no_acceptable_icon"
+      }
+    },
     "devblogs.microsoft.com": {
       "lastFetch": {
         "reason": "",
@@ -471,6 +479,14 @@
       },
       "origin": "generated",
       "sha256": "b604f24ba18cea6b960b35f16525ca72a2f41b38ec9e998bb7783d2546449308"
+    },
+    "www.youtube.com": {
+      "origin": "generated",
+      "sha256": "a1e1637f5e240aff7af5a9219d5835cec5b64dcb8f8396e49d3700626155b56e",
+      "lastFetch": {
+        "result": "failed",
+        "reason": "no_acceptable_icon"
+      }
     },
     "zenn.dev": {
       "lastFetch": {
