@@ -3464,7 +3464,7 @@
     "contentType": "technical-article",
     "titleProvenance": "h1",
     "titleStatus": "resolved",
-    "visibility": "private"
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-WEB-9EF0674A48C2",
@@ -3495,7 +3495,7 @@
     "contentType": "technical-article",
     "titleProvenance": "h1",
     "titleStatus": "resolved",
-    "visibility": "private"
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-WEB-6704A81D62CC",
@@ -3526,7 +3526,7 @@
     "contentType": "technical-article",
     "titleProvenance": "h1",
     "titleStatus": "resolved",
-    "visibility": "private"
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-WEB-004C52ADE78B",
@@ -3557,7 +3557,7 @@
     "contentType": "technical-article",
     "titleProvenance": "h1",
     "titleStatus": "resolved",
-    "visibility": "private"
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-WEB-53F75839F1A2",
@@ -3589,7 +3589,7 @@
     "contentType": "technical-article",
     "titleProvenance": "h1",
     "titleStatus": "resolved",
-    "visibility": "private"
+    "visibility": "public-metadata"
   },
   {
     "id": "RES-WEB-D1141C314BEF",
@@ -3624,6 +3624,6 @@
     "contentType": "research-paper",
     "titleProvenance": "h1",
     "titleStatus": "resolved",
-    "visibility": "private"
+    "visibility": "public-metadata"
   }
 ]
