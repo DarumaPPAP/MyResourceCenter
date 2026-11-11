@@ -1,0 +1,134 @@
+[
+  {
+    "url": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/index.html",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Performance",
+      "Optimization",
+      "RenderGraph",
+      "Animation"
+    ],
+    "publisher": "サイバーエージェント ゲーム・エンターテイメント事業部",
+    "authors": [
+      "サイバーエージェント ゲーム・エンターテイメント事業部 執筆チーム"
+    ],
+    "publishedAt": "2026-11-11",
+    "contentType": "technical-guide",
+    "topics": [
+      "Unity 6 / Performance Tuning Tips 2026 / 21 Chapters"
+    ],
+    "title": "Unity パフォーマンスチューニング ティップス 2026"
+  },
+  {
+    "url": "https://gamemakers.jp/article/2026_11_11_150171/",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "UI",
+      "Editor"
+    ],
+    "publisher": "ゲームメーカーズ",
+    "publishedAt": "2026-11-11",
+    "contentType": "news-article",
+    "topics": [
+      "Spica.Navigation / Scene Management / Screen Navigation / Sumzap"
+    ],
+    "title": "シーン管理と画面遷移を1本のツリーに統合。サムザップ、内製のUnity向け画面遷移フレームワーク「Spica.Navigation」の設計をブログで解説"
+  },
+  {
+    "url": "https://techartnomad.tistory.com/930",
+    "category": "Idea",
+    "tags": [
+      "AI"
+    ],
+    "publisher": "TechArtNomad",
+    "authors": [
+      "jplee"
+    ],
+    "publishedAt": "2026-11-10",
+    "contentType": "conference-report",
+    "topics": [
+      "Infinity Nikki / GDC / Multi-Language Team Collaboration / Game Design / Mentoring"
+    ],
+    "title": "[발표해설] 인폴드 게임즈의 《인피니티 니키》, GDC 첫 발표: 총괄 프로듀서가 전하는 중국·일본 팀의 협업과 신진 인재 육성"
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.12650",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Texture",
+      "MachineLearning",
+      "LOD"
+    ],
+    "publisher": "arXiv",
+    "authors": [
+      "Shin Fujieda",
+      "Takahiro Harada"
+    ],
+    "publishedAt": "2026-11-09",
+    "contentType": "research-paper",
+    "topics": [
+      "AF-NTC / Neural Texture Compression / Anisotropic Filtering / LOD"
+    ],
+    "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression"
+  },
+  {
+    "url": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+    "category": "Tech",
+    "tags": [
+      "Lighting",
+      "Physics"
+    ],
+    "publisher": "株式会社Pict",
+    "authors": [
+      "株式会社Pict"
+    ],
+    "contentType": "technical-article",
+    "topics": [
+      "Photographic Lighting Physics / Light Source / Penumbra / Light Distribution"
+    ],
+    "title": "株式会社Pict - ライティングの物理学初級編"
+  },
+  {
+    "url": "https://arxiv.org/abs/2611.12103",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Lighting",
+      "MachineLearning"
+    ],
+    "publisher": "arXiv",
+    "authors": [
+      "Ludwic Leonard",
+      "Ruediger Westermann"
+    ],
+    "publishedAt": "2026-11-09",
+    "contentType": "research-paper",
+    "topics": [
+      "Volumetric Rendering / Learned Light Transport / Volumetric Clouds / Image-Space Inference"
+    ],
+    "title": "Real-Time Volumetric Light Transport Inference without a Path"
+  },
+  {
+    "url": "https://www.youtube.com/watch?v=yssXY1oKxEk",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Lighting",
+      "Editor",
+      "AIAgent"
+    ],
+    "publisher": "Unity",
+    "authors": [
+      "Unity"
+    ],
+    "publishedAt": "2026-10-27",
+    "contentType": "video",
+    "topics": [
+      "Unity CLI / Light Baking Automation / Custom CLI Commands / Multi-Scene Review"
+    ],
+    "title": "Light baking with Unity CLI"
+  }
+]
