@@ -130,5 +130,125 @@
       "Unity CLI / Light Baking Automation / Custom CLI Commands / Multi-Scene Review"
     ],
     "title": "Light baking with Unity CLI"
+  },
+  {
+    "url": "https://www.docswell.com/s/EpicGamesJapan/57VP8J-2024-03-04-235031",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Load",
+      "LOD",
+      "Culling"
+    ],
+    "publisher": "Epic Games Japan",
+    "authors": [
+      "Takashi Suzuki"
+    ],
+    "publishedAt": "2024-03-05",
+    "contentType": "presentation-slides",
+    "topics": [
+      "World Partition / Streaming Cells / Data Layers / Level Instance / HLOD / OFPA"
+    ],
+    "title": "WorldPartition2024"
+  },
+  {
+    "url": "https://www.docswell.com/s/EpicGamesJapan/KGPLMK-UE_CEDEC2022_MassFramework",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "ECS",
+      "AI",
+      "Performance"
+    ],
+    "publisher": "Epic Games Japan",
+    "authors": [
+      "Ken Kuwano"
+    ],
+    "publishedAt": "2022-08-24",
+    "contentType": "presentation-slides",
+    "topics": [
+      "Mass Framework / Mass Entity / StateTree / SmartObjects / ZoneGraph / Crowd Simulation"
+    ],
+    "title": "Unreal Engine 5 - Mass Frameworkを用いた群衆AI制御の解説【CEDEC 2022】"
+  },
+  {
+    "url": "https://developers.cyberagent.co.jp/blog/archives/67259/",
+    "category": "Tech",
+    "tags": [
+      "AIAgent",
+      "AI",
+      "LLM"
+    ],
+    "publisher": "CyberAgent Developers Blog",
+    "authors": [
+      "広瀬 エイトル"
+    ],
+    "publishedAt": "2026-11-06",
+    "contentType": "technical-article",
+    "topics": [
+      "Knowledge Catalog / Open Knowledge Format / Context Engineering / Agent Knowledge Retrieval / Tenant Isolation"
+    ],
+    "title": "Knowledge Catalog で AI エージェントに社内の知識を渡す基盤づくり – ミッション型インターン体験記"
+  },
+  {
+    "url": "https://techartnomad.tistory.com/932",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "PostProcessing",
+      "Lighting"
+    ],
+    "publisher": "TECHARTNOMAD",
+    "authors": [
+      "jplee"
+    ],
+    "publishedAt": "2026-11-11",
+    "contentType": "technical-article",
+    "topics": [
+      "Honkai Star Rail / Frame Capture / GBuffer / Character Shadow / Deferred Rendering / TAA"
+    ],
+    "title": "[번역] 【붕괴: 스타레일】프레임 캡처로 살펴본 렌더링"
+  },
+  {
+    "url": "https://tech.sumzap.co.jp/entry/unity-navigation-framework-design-and-implementation",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "UI",
+      "Load",
+      "Editor"
+    ],
+    "publisher": "Sumzap Engineering Blog",
+    "authors": [
+      "中北 龍秀"
+    ],
+    "publishedAt": "2026-11-06",
+    "contentType": "technical-article",
+    "topics": [
+      "Spica.Navigation / Scene Management / Root Session Screen / Navigation Graph / Async Transitions / EditMode Tests"
+    ],
+    "title": "シーン管理と画面遷移を統合するUnityナビゲーション基盤の設計と実装"
+  },
+  {
+    "url": "https://tech.sumzap.co.jp/entry/frame-debugger-all-events-to-csv",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Editor",
+      "URP",
+      "Performance"
+    ],
+    "publisher": "Sumzap Engineering Blog",
+    "authors": [
+      "財津 大睦"
+    ],
+    "publishedAt": "2026-11-10",
+    "contentType": "technical-article",
+    "topics": [
+      "Frame Debugger / CSV Export / Reflection / Unity 6 / URP 17 / Draw Call Comparison"
+    ],
+    "title": "Frame Debugger を全部 CSV に書き出した話"
   }
 ]
