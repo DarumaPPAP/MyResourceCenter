@@ -1,0 +1,235 @@
+{
+  "batchDate": "2026-11-12",
+  "mode": "batch-input-public-metadata",
+  "note": "Verified source metadata for batch registration; this file is NOT itself a canonical registration. Apply via register_websites_batch.py with --public and run repository validation. Missing first publication date is kept pending without fabrication.",
+  "websites": [
+    {
+      "url": "https://cgworld.jp/article/202611-zibraai.html",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Optimization",
+        "Mesh"
+      ],
+      "topics": [
+        "ZibraVDB",
+        "ZibraGDS",
+        "GPU Decoding",
+        "Volumetric Data Compression"
+      ],
+      "title": "大容量のエフェクトデータを圧縮し、リアルタイムに描画。Zibra AIに聞く「ZibraVDB」＆「ZibraGDS」の開発と活用",
+      "publisher": "CGWORLD",
+      "authors": [
+        "尾形美幸"
+      ],
+      "publishedAt": "2026-11-12",
+      "contentType": "technical-interview"
+    },
+    {
+      "url": "https://arxiv.org/abs/2611.14451",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Shader",
+        "MachineLearning"
+      ],
+      "topics": [
+        "Real-Time Skin Rendering",
+        "Screen-Space Subsurface Scattering",
+        "Inverse Rendering"
+      ],
+      "title": "A Lightweight Differentiable Method for Real-Time Skin Rendering and Digitization",
+      "publisher": "arXiv",
+      "authors": [
+        "Mario Marquez-Balduque",
+        "Carlos Rodriguez-Pardo",
+        "Jorge Lopez-Moreno"
+      ],
+      "publishedAt": "2026-11-10",
+      "contentType": "research-paper"
+    },
+    {
+      "url": "https://catlikecoding.com/godot/procedural-gpu-patterns/11-independent-curl/",
+      "category": "Tech",
+      "tags": [
+        "Godot",
+        "Shader",
+        "Rendering"
+      ],
+      "topics": [
+        "Independent Curl",
+        "Procedural GPU Patterns",
+        "Noise"
+      ],
+      "title": "Independent Curl",
+      "publisher": "Catlike Coding",
+      "authors": [
+        "Jasper Flick"
+      ],
+      "publishedAt": "2026-11-11",
+      "contentType": "technical-tutorial"
+    },
+    {
+      "url": "https://cgworld.jp/special-feature/202610-lasengle.html",
+      "category": "Tech",
+      "tags": [
+        "Animation",
+        "Mesh"
+      ],
+      "topics": [
+        "Lasengle",
+        "Stylized Animation",
+        "Rigging",
+        "Character Modeling"
+      ],
+      "title": "ラセングル求人企画【第1回／全6回】「最強のセルルック」を共に創る。アニメーターの表現を支える、モデルとリグ",
+      "publisher": "CGWORLD",
+      "authors": [
+        "尾形美幸"
+      ],
+      "publishedAt": "2026-10-09",
+      "contentType": "production-interview"
+    },
+    {
+      "url": "https://cgworld.jp/special-feature/202611-lasengle.html",
+      "category": "Tech",
+      "tags": [
+        "Animation",
+        "Mesh",
+        "Rendering",
+        "Editor"
+      ],
+      "topics": [
+        "Lasengle",
+        "Cel Look",
+        "Subsurface Scattering",
+        "Auto Morph",
+        "Rig Automation"
+      ],
+      "title": "ラセングル求人企画【第2回／全6回】「最強のセルルック」を共に創る。表現の追求から制作の自動化まで、モデラーとTAの挑戦",
+      "publisher": "CGWORLD",
+      "authors": [
+        "尾形美幸"
+      ],
+      "publishedAt": "2026-11-11",
+      "contentType": "production-interview"
+    },
+    {
+      "url": "https://www.docswell.com/s/gamemakers/57NPRG-GameMakersScramble2026_ArchivesA4",
+      "category": "Idea",
+      "tags": [],
+      "topics": [
+        "GameMakers Scramble 2026",
+        "Art Direction",
+        "Project Launch",
+        "Game Art"
+      ],
+      "title": "アートディレクター視点で解き明かす、新規プロジェクトの立ち上げ方",
+      "publisher": "ゲームメーカーズ / Docswell",
+      "authors": [
+        "藤田 大介"
+      ],
+      "publishedAt": "2026-11-12",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://pc.watch.impress.co.jp/docs/news/2155676.html",
+      "category": "Tech",
+      "tags": [
+        "LLM",
+        "AI",
+        "AIAgent"
+      ],
+      "topics": [
+        "Local LLM",
+        "Square Enix",
+        "Nemotron",
+        "AI for Game Development"
+      ],
+      "title": "ローカルLLMはゲーム開発に使えるか、スクウェア・エニックスがNemotronで検証",
+      "publisher": "PC Watch",
+      "authors": [
+        "池紀彦"
+      ],
+      "publishedAt": "2026-11-11",
+      "contentType": "technical-news"
+    },
+    {
+      "url": "https://arxiv.org/abs/2601.23065",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "MachineLearning"
+      ],
+      "topics": [
+        "EAG-PT",
+        "3D Gaussian Splatting",
+        "Path Tracing",
+        "Scene Reconstruction"
+      ],
+      "title": "EAG-PT: Emission-Aware Gaussians and Path Tracing for Diffuse Indoor Scene Reconstruction and Editing",
+      "publisher": "arXiv",
+      "authors": [
+        "Xijie Yang",
+        "Mulin Yu",
+        "Changjian Jiang",
+        "Kerui Ren",
+        "Tao Lu",
+        "Jiangmiao Pang",
+        "Dahua Lin",
+        "Bo Dai",
+        "Linning Xu"
+      ],
+      "publishedAt": "2026-01-30",
+      "contentType": "research-paper"
+    },
+    {
+      "url": "https://3dnchu.com/archives/rtgi-3dgs-chenxiao-hu/",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "MachineLearning"
+      ],
+      "topics": [
+        "Dynamic Global Illumination",
+        "3D Gaussian Splatting",
+        "Real-Time GI",
+        "Hybrid Mesh Scene"
+      ],
+      "title": "Dynamic Global Illumination for InteractiveGaussian Splatting Scenes in Real Time | 3D Gaussian Splattingとポリゴンメッシュが混在したシーンで動的にGIをリアルタイム描画する研究技術！ソースコードも公開！",
+      "publisher": "3D人-3dnchu-",
+      "authors": [
+        "Ymt3D"
+      ],
+      "publishedAt": "2026-11-03",
+      "contentType": "technical-news"
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://www.howtovulkan.com/",
+      "title": "How to Vulkan in 2026",
+      "publisher": "How to Vulkan",
+      "authors": [
+        "Sascha Willems"
+      ],
+      "lastUpdatedAt": "2026-10-30",
+      "contentType": "technical-tutorial",
+      "category": "Tech",
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "Shader"
+      ],
+      "status": "SKIPPED_MISSING_METADATA",
+      "missing": [
+        "publishedAt"
+      ],
+      "reason": "The site states its last update date, but not the exact first publication date. Do not substitute lastUpdatedAt for publishedAt."
+    }
+  ]
+}
