@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-77C2ECA284826954",
-  "source_revision": "sha256:8e9f54592900e7d9175703e3d83677be09bc74c65450918dd3370d5ee9971c7c",
+  "snapshot_revision": "ref-222FED19A6E15A94",
+  "source_revision": "sha256:15c161ca2700eff1c95caa501575d62067aab648e57d5c5cf34c688c541ba8ed",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -6494,7 +6494,7 @@
     {
       "resource_id": "RES-20261110-005",
       "title": "ゆるゆるシェーダー交流会 #2 WebGL LTスライド",
-      "source_uri": "https://somahc.github.io/yuru-shader-meetup-slides/1",
+      "source_uri": "https://somahc.github.io/yuru-shader-meetup-slides/",
       "drive_file_id": null,
       "publisher": "Soma Sekine (GitHub Pages)",
       "kind": "website",
