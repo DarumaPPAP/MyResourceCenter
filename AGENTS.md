@@ -75,3 +75,16 @@ Repository変更は **Validation + Pull Request** を標準とする。
 3. Validation / Diff確認。
 4. branch → main のPRを作る。
 5. Required Gateを確認してMergeする。
+
+
+## ChatGPT-only Website registration
+
+Website登録の通常経路は **ChatGPT + GitHub connector + GitHub Actions** で完結させる。Codex Local / 手元のPython / 手動Git操作をユーザーに要求しない。
+
+1. 最新mainから `registration/websites/<unique-id>` ブランチを新規作成し、`sources/websites/intake/YYYY-MM-DD-websites-request.json` **1ファイルだけ**をPushする。新規登録候補は `websites`、著者・公開日等の根拠が足りないものは `pending` に分離する。Public Portal同期が明示的に許可された場合のみ `mode: batch-input-public-metadata` を指定する。
+2. `.github/workflows/register-websites-chatgpt.yml` のPush起動で **既存の `tools/register_websites_batch.py`** を実行させる。登録件数・Skip理由と全Validatorの結果を確認する。生成物を手書きで補完せず、失敗時は登録済みと報告しない。
+3. Actionsが生成ファイルを同じブランチにCommitした後にPRを作る。Actionsの `GITHUB_TOKEN` によるPushではCIが自動再起動しないため、**PR作成後の最終HEADに対するRequired CI** を必ず確認する。
+4. CI Green・差分レビュー後にMyResourceCenter PRをMergeし、既存のallowlist-only Portal同期で作成されたPortal PRを別途検証・Mergeする。Private Catalog、Source Notes、原本を直接Portalへコピーしない。
+5. 実行不可・一部Skip・検証失敗・ブランチ保護でPushできない場合は、PRをReadyにしたりMergeしたりしない。GitHub上の失敗証跡を報告し、必要なら新しい登録専用ブランチで再試行する。CLIを回避した直接Catalog編集は標準経路にしない。
+
+このControl変更はユーザーから明示された「ChatGPTだけで作業できることを必須とする」要件に基づく。
