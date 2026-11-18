@@ -111,6 +111,15 @@ jobs:
               raise SystemExit('Not all sources were registered; do not commit partial output')
           PY
 
+      - name: Retry source-provided icons after canonical registration
+        shell: bash
+        run: |
+          set -euo pipefail
+          # The fast batch CLI intentionally creates deterministic placeholders.
+          # Upgrade them from safe HTTPS site favicons before committing assets.
+          python tools/site_icon.py backfill --refresh-generated --workers 4 |
+            tee "$RUNNER_TEMP/site-icon-backfill-report.json"
+
       - name: Regenerate deterministic Reference Snapshot
         run: python tools/build_reference_snapshot.py
 
