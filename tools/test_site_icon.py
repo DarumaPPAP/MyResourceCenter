@@ -353,6 +353,9 @@ class SiteIconTests(unittest.TestCase):
             self.assertTrue(site_icon._service_host_allowed('google-s2', 't1.gstatic.com'))
             self.assertFalse(site_icon._service_host_allowed('duckduckgo', 't1.gstatic.com'))
             self.assertEqual(site_icon._favicon_service_urls('127.0.0.1'), [])
+            self.assertEqual(site_icon._favicon_service_urls('server.internal'), [])
+            self.assertEqual(site_icon._favicon_service_urls('intranet.local'), [])
+            self.assertEqual(site_icon._favicon_service_urls('singlehost'), [])
 
     def test_backfill_rejects_unbounded_concurrency(self):
         with tempfile.TemporaryDirectory() as temp:
