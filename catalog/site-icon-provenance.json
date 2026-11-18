@@ -2,11 +2,11 @@
   "hosts": {
     "0fps.net": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "69a905672f60409b8a3609cdab1d4588444b27c3938fcfa2438065e5015f2984"
+      "origin": "site-provided",
+      "sha256": "8b32eaa56f9acc2ee5b9ee51a25a5a8c551d351b4c38ebc18164981c77f2c7c1"
     },
     "3dnchu.com": {
       "lastFetch": {
@@ -34,11 +34,11 @@
     },
     "alexsyniakov.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "24f5a0ccb29c2c4a809f589c6992c47e3e0721ff7a6cbe460b58340bb1db0cf7"
+      "origin": "site-provided",
+      "sha256": "8b32eaa56f9acc2ee5b9ee51a25a5a8c551d351b4c38ebc18164981c77f2c7c1"
     },
     "alextardif.com": {
       "lastFetch": {
@@ -70,7 +70,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "96a719b3c8e1dda5e24d61edc7c27ac30dd8eb29767de9c2deec2a0175234156"
+      "sha256": "7ce18891e3c1889bd1c0f7a419e0909e3844e8e9ae3133cdd7ddfaa9bc78b82b"
     },
     "blog.tachibanai.one": {
       "lastFetch": {
@@ -86,7 +86,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "f71356b71296c6e60091f6bd7e2548b0cf980ed407fe0c2b7953beb456865763"
+      "sha256": "241296f35d0bd2c1ed6f4d0df0d8ca82184d2f2ff803103a76622d461c21dc60"
     },
     "cerbion.net": {
       "lastFetch": {
@@ -102,7 +102,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "3d68279bbb8ab8aacd3c4f8956aa51b645ec5ddb87110f16016e618c8cfbb917"
+      "sha256": "d38389cf276f4eccb4c48f9521a90e949066474d0de559454672a9997b0c5a7e"
     },
     "charlesgrassi.dev": {
       "lastFetch": {
@@ -110,7 +110,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "23cf2a53705919b3a94fececce5fa405cb4df51583c481c930437d2ea082e4a1"
+      "sha256": "8c838bb09027d165ee66fa8617dcd35dbf2d410a0a259c8513344a7c206ddca3"
     },
     "cyberagentgameentertainment.github.io": {
       "lastFetch": {
@@ -126,7 +126,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "8d80c504e20a0583d08daf2fe7f5abad919d9daabb8b7f45987fadfbed3719f3"
+      "sha256": "1b981eab6583f7deb33701bbba1d8aff1cceb96e0b37b7765d488bac82a4d5f6"
     },
     "developer.android.com": {
       "lastFetch": {
@@ -134,7 +134,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "d8961d6a5cd8830e2a91310bb9a9af3cda689023d5be4824fc01ce5ba88acd70"
+      "sha256": "4c10abe1df863e3142aa3bd7d209eb0bcce1bec17097753bfe1ad27459742596"
     },
     "developer.nvidia.com": {
       "lastFetch": {
@@ -150,15 +150,15 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "43007d98899cf6c1acc6a24745b07c44d608976681bfcdab9bbd2d027e8997e0"
+      "sha256": "76d19be3df87d5716b47b0121726bb256c075803e03768573c54b79490f4bb0f"
     },
     "dexyfex.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "41af5a6c65b065fd62fb8f5be54a72361a38f4a007b621d4afaa244b455a77a6"
+      "origin": "site-provided",
+      "sha256": "f5913bd0bb475342674222c9fb46cd60c60bb511170866fe73f93a4d1c0c1f81"
     },
     "endfield-behind-the-frame.vinluo46.chatgpt.site": {
       "lastFetch": {
@@ -190,15 +190,15 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "fea572a49796d51857a20e3587b27eacc810bd669289c53118776bd8c2fb73af"
+      "sha256": "e754509c1eb0b7f8d43371a332a3c0137c95f604a565fcab3c06013ef180dd3b"
     },
     "garagefarm.net": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "91d3192411f51f8fe9043af2622c19f739d17c4f558cc916535fdfd1e9d87cc4"
+      "origin": "site-provided",
+      "sha256": "009c02d4a749700ed56af2b25f46d58e7d7f142a91ed98daba9c15587a649905"
     },
     "gpuopen.com": {
       "lastFetch": {
@@ -206,7 +206,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "ad7da0812144201acffa61cb073eff55bf9841b7494ba4907ac26605b2187cb8"
+      "sha256": "7c4859cf714e7af5061487e4ef97a896837aa875a3ec6ff758026fef3ad73e22"
     },
     "hexadrive.jp": {
       "lastFetch": {
@@ -230,7 +230,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "4d601db7f293f88adfbd245c6ce2db48abe73f96d6e6ca4bbc28ac8899fb9ae9"
+      "sha256": "82a416750234b7aeec67245f7971feb17f1a3f74bd76f936f6a04d787f2779b4"
     },
     "learning.unity3d.jp": {
       "lastFetch": {
@@ -254,7 +254,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "d72abeec164d7394019d6ea2e0996aa8a90cd4af05a86a2c56f7fe9a8f105140"
+      "sha256": "7652352a91828f91b68c4fab990ef7649f9ebe4aa66aaacaf2d8af10ecc347b3"
     },
     "magnusenebakk-epic.github.io": {
       "lastFetch": {
@@ -286,7 +286,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "f94a0538fa7478c7715c19009beb0d7bf8f3568c87ebb7eb8be69a948c24b232"
+      "sha256": "2b8e1b28793737c53215eb2b06f71cef10645f001f4c97bab54259c02327bba3"
     },
     "nagakagachi.hatenablog.com": {
       "lastFetch": {
@@ -294,7 +294,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "8dee8fcead1394a220950f3fd605b2a95a93eeaacaaf215ffd4dfd60818d43cd"
+      "sha256": "4eb8ac46edb648bb38050e1fffea40ae00deded3592d720140dba34ac1f1db33"
     },
     "pc.watch.impress.co.jp": {
       "lastFetch": {
@@ -306,11 +306,11 @@
     },
     "qiita.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "5758438256c4575765905e5d72142d678464dc9d936a5d10daa732f2a162e08b"
+      "origin": "site-provided",
+      "sha256": "ac4fab5c3e0f32228b8e1323b291fc23ab102087919348d1692cdd9d8d69798f"
     },
     "service.valtes.co.jp": {
       "lastFetch": {
@@ -330,19 +330,19 @@
     },
     "sites.google.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "a9b17c8e1d5bbe5d2a5b889b99b70960a7b1514854a288b63151f0b6baf40dca"
+      "origin": "site-provided",
+      "sha256": "288cc215374f0d31ca70aaa41cf7468ddca30b2d8c3ef32843872debeb32238c"
     },
     "somahc.github.io": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "9cdefe8715a2ef0dd97607b961e71552c02e32318b767914442de83bcf937084"
+      "origin": "site-provided",
+      "sha256": "f7876638f4f6cff7e672061ce1de4973d11c5c8c2c366b6152a3303331f9a64e"
     },
     "speakerdeck.com": {
       "lastFetch": {
@@ -350,7 +350,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "245516965b681b270942462334ffd4f745d7b94858a9971e2c5cc6be763f9a82"
+      "sha256": "c0364f1d44ebb8cfe0fb2dd791e56a2325984a5f8f6645dafc8a448ca2e69890"
     },
     "tech.spark-creative.co.jp": {
       "lastFetch": {
@@ -358,7 +358,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "8a1575ec9083a6ff9fbeaf1a66b9ffdd821a51c1c0252ab95fe6af110604db2c"
+      "sha256": "128aaefc5d1e20f554ba08124fb7b4a111c68edde037fc16a64c4e3959c10377"
     },
     "tech.sumzap.co.jp": {
       "lastFetch": {
@@ -366,15 +366,15 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "c151e33711b350d9cdb4fc821e6dd0484a224d8c6935a6a7abea57f195269a20"
+      "sha256": "ff45d8b7b903674f51be983b3ad8baf62d1c77dc153bfb8f17f2c32401701d58"
     },
     "techartnomad.tistory.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "62d73e9d14b07057415469b4adf621d6b1436b07ead5aa32079e79754c6e715c"
+      "origin": "site-provided",
+      "sha256": "bda3c615acd1f1ec65a8642dc66f0cb5939dc814dfd478ebb48629ef675efbd5"
     },
     "techblog.sega.jp": {
       "lastFetch": {
@@ -382,7 +382,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "2823f9f4665f9f89aa5d3046be31a8a73f3e2afa1c0d384e2e9de636dc164bbb"
+      "sha256": "08eb05014f32c907dff5d0c7bca671fc8545660d8ab0a5b79e63f8b1327c68cc"
     },
     "technote.qualiarts.jp": {
       "lastFetch": {
@@ -390,15 +390,15 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "65358ebe12993994fb1fe64b5c9130039e5c34eb4d1d212b160b2357acd6d1c5"
+      "sha256": "d24b524d9354a59171bda3a83ca9d249fc7818fad2680a98bef959f059f3671a"
     },
     "www.3denginerd.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "3f8bf1ce5bdac98fb10e82f5de2ddbff702bf6ddbc694457025bdacf07ef8bac"
+      "origin": "site-provided",
+      "sha256": "2b9fa0ace65b76d81c3c6bcde1894216d715a17189bf0fd4b3312f3450582a15"
     },
     "www.4gamer.net": {
       "lastFetch": {
@@ -414,7 +414,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "32dfe9d71f3453ddd68b62dfea134eb559a70b4f744f3029d7d7f2b80bb02be9"
+      "sha256": "40eb251d7af69078c0f1f867d1ea926575a4ee1f17a039789951d9ff073246e4"
     },
     "www.boristhebrave.com": {
       "lastFetch": {
@@ -422,7 +422,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "274caf124c24e780bf9788ad85fe28128054281e2362e8ccd501b7b4ddc71c42"
+      "sha256": "cb16d823232df73f64bb0cc3f5ad20c06efb34355073a1a9f75b680e177f9587"
     },
     "www.chiba-u.ac.jp": {
       "lastFetch": {
@@ -434,11 +434,11 @@
     },
     "www.docswell.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "2bc4ffe8c82e5a57071793cff4e501bdb085a153251f4cb4fac6704da3027ab7"
+      "origin": "site-provided",
+      "sha256": "b4c99765d9591360c3fa8ceaacc0f18b2e08cb1e18756bdd11bc5baafd9036c1"
     },
     "www.elopezr.com": {
       "lastFetch": {
@@ -518,7 +518,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "26ad1e8f4c01bafec894b9de225bc9bbd0efbdd559a7cffda280cadaa258d042"
+      "sha256": "eb31e80c4fc24333b25bbfa962b4c5b3cdfa41ae1f6dd7c82991c9d60d1b26e0"
     },
     "zenn.dev": {
       "lastFetch": {
@@ -526,7 +526,7 @@
         "result": "success"
       },
       "origin": "site-provided",
-      "sha256": "a9d7da36f5a31a28b47786786137798571730c0d1d0332ccc760a4e91047b1be"
+      "sha256": "46ad9fb8f3477c62b9785448e58cf9f7edaf42f8f1e3b386ae4fd26cd7b63ee6"
     }
   },
   "schemaVersion": 1
