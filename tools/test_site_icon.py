@@ -36,18 +36,68 @@ class SiteIconTests(unittest.TestCase):
             with patch.object(site_icon,'fetch_icon_bytes',side_effect=AssertionError('cache should be reused')):
                 self.assertEqual(site_icon.acquire_site_icon(root,'https://example.com/article'),'READY')
 
-    def test_same_origin_icon_metadata_is_cached_as_normalized_png(self):
+    def test_declared_cdn_icon_and_high_resolution_candidate_are_preferred(self):
         with tempfile.TemporaryDirectory() as temp:
-            fetched=[]
+            fetched = []
+
             def fetch(url):
                 fetched.append(url)
-                return png_bytes(), 'image/png'
-            with patch.object(site_icon,'fetch_icon_bytes',side_effect=fetch):
-                status=site_icon.acquire_site_icon(Path(temp),'https://example.com/article',
-                    html='<link rel="icon" href="https://icons.example.net/track.svg"><link rel="icon" href="/brand.png">')
-            self.assertEqual(status,'READY')
-            self.assertEqual(fetched,['https://example.com/brand.png'])
-            self.assertTrue(site_icon.validate_site_icon(Path(temp)/site_icon.site_icon_path('example.com')))
+                if url == 'https://bcdn.example.net/assets/favicon.ico':
+                    return png_bytes((64, 64)), 'image/png'
+                if url == 'https://example.com/assets/touch-icon.png':
+                    return png_bytes((180, 180)), 'image/png'
+                raise AssertionError(f'unexpected icon URL: {url}')
+
+            html = ('<link rel="shortcut icon" href="https://bcdn.example.net/assets/favicon.ico">'
+                    '<link rel="shortcut icon" href="/assets/touch-icon.png">'
+                    '<link rel="icon" type="image/svg+xml" href="https://bcdn.example.net/favicon.svg">')
+            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=fetch):
+                status = site_icon.acquire_site_icon(
+                    Path(temp), 'https://example.com/article', html=html)
+
+            self.assertEqual(status, 'READY')
+            self.assertEqual(fetched, [
+                'https://bcdn.example.net/assets/favicon.ico',
+                'https://example.com/assets/touch-icon.png'])
+            output = Path(temp) / site_icon.site_icon_path('example.com')
+            self.assertTrue(site_icon.validate_site_icon(output))
+            with Image.open(output) as image:
+                self.assertEqual(image.size, (180, 180))
+            self.assertEqual(
+                site_icon._read_provenance(Path(temp))['hosts']['example.com']['origin'],
+                'site-provided')
+
+    def test_refresh_never_downgrades_verified_real_favicon(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            original = png_bytes((180, 180))
+            target = root / site_icon.site_icon_path('example.com')
+            target.parent.mkdir(parents=True)
+            target.write_bytes(original)
+            site_icon._record_provenance(root, 'example.com', 'site-provided',
+                                         original, 'success')
+            with patch.object(site_icon, 'fetch_icon_bytes',
+                              return_value=(png_bytes((16, 16)), 'image/png')):
+                self.assertEqual(site_icon.acquire_site_icon(
+                    root, 'https://example.com/article', refresh=True), 'READY')
+            self.assertEqual(target.read_bytes(), original)
+
+    def test_off_host_icon_must_be_page_declared_https_not_arbitrary_link(self):
+        html = ('<link rel="icon" href="http://cdn.example.net/favicon.ico">'
+                '<link rel="stylesheet" href="https://cdn.example.net/icons.css">'
+                '<link rel="icon" href="https://t1.daumcdn.net/favicon.png">')
+        urls = site_icon._icon_urls('https://example.com/article', html, 'example.com')
+        self.assertEqual(urls, [
+            'https://t1.daumcdn.net/favicon.png',
+            'https://example.com/favicon.ico'
+        ])
+
+    def test_icon_download_blocks_private_declared_cdn_before_transport(self):
+        with patch.object(site_icon, '_public_dns', return_value=False), \
+             patch.object(site_icon, 'build_opener',
+                          side_effect=AssertionError('network must not be used')):
+            with self.assertRaisesRegex(ValueError, 'public same-host HTTPS'):
+                site_icon.fetch_icon_bytes('https://cdn.example.net/favicon.ico')
 
     def test_invalid_active_oversized_and_symlink_icon_data_is_rejected_safely(self):
         for data in (b'<svg xmlns="http://www.w3.org/2000/svg"></svg>', b'<html>not an icon</html>'):
