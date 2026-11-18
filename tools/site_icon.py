@@ -233,20 +233,22 @@ def _icon_urls(canonical_url: str, html: str | None, host: str) -> list[str]:
         parser = _IconLinkParser()
         parser.feed(html)
         for href in parser.hrefs:
-            candidate = urljoin(canonical_url, href)
             try:
+                candidate = urljoin(canonical_url, href)
                 parsed = urlsplit(candidate)
-                if parsed.scheme.lower() == "http" and website_host(candidate) == host and parsed.port in (None, 80):
+                # External data:, javascript:, empty-host, and malformed link
+                # targets are invalid data, not fatal registration errors.
+                icon_host = website_host(candidate)
+                if parsed.scheme.lower() == "http" and icon_host == host and parsed.port in (None, 80):
                     candidate = urlunsplit(("https", parsed.netloc, parsed.path, parsed.query, ""))
+                # Only a page-declared HTTPS icon CDN is allowed. The actual
+                # download checks public DNS and pins redirects to this host.
+                if (_safe_icon_url(candidate, website_host(candidate))
+                        and not urlsplit(candidate).path.lower().endswith(".svg")
+                        and candidate not in urls):
+                    urls.append(candidate)
             except ValueError:
                 continue
-            # A page may explicitly declare its favicon on a separate HTTPS CDN.
-            # Only URLs from rel=icon/apple-touch-icon are considered; never infer
-            # cross-host icon endpoints or follow redirects across icon hosts.
-            if (_safe_icon_url(candidate, website_host(candidate))
-                    and not urlsplit(candidate).path.lower().endswith(".svg")
-                    and candidate not in urls):
-                urls.append(candidate)
     host_url = _url_host_part(host)
     fallback = f"https://{host_url}/favicon.ico"
     if fallback not in urls:
