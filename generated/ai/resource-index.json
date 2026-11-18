@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 276,
+  "count": 291,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -4507,11 +4507,11 @@
         "RenderGraph"
       ],
       "derivedSummary": {
-        "text": "Custom SRPの方向光・その他ライトのシャドウ描画をRaster Render Passに変更し、データ設定をUnsafe Passに分離する。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://catlikecoding.com/unity/custom-srp/7-3/"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "Custom SRPの方向光・その他ライトのシャドウ描画をRaster Render Passに変更し、データ設定をUnsafe Passに分離する。"
       },
       "collections": [],
       "relations": [],
@@ -4532,11 +4532,11 @@
         "Transparency"
       ],
       "derivedSummary": {
-        "text": "AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://techblog.kayac.com/2025/12/08/100000"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "AccumulationとRevealageのMRTを利用したURP Weighted OITの実装例。Unity 2022.3 / URP 14.0.11を使用。"
       },
       "collections": [
         "COL-OIT"
@@ -4557,11 +4557,11 @@
       ],
       "tags": [],
       "derivedSummary": {
-        "text": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://logdahl.net/p/gpu-driven"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "GPU上のIndirect Draw生成、Frustum Culling、Subgroup Ballot Compaction、Clustered Forward Lightingの設計と著者の実測を解説する。"
       },
       "collections": [
         "COL-GPU-DRIVEN"
@@ -4586,11 +4586,11 @@
         "DirectX"
       ],
       "derivedSummary": {
-        "text": "GCC 2016のカプコン講演。中間描画コマンド、メッシュレンダラ、GPU駆動によるカリング・描画指示を説明する。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://www.docswell.com/s/CAPCOM_RandD/Z2GP4Z-2022-07-15-121419"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "GCC 2016のカプコン講演。中間描画コマンド、メッシュレンダラ、GPU駆動によるカリング・描画指示を説明する。"
       },
       "collections": [],
       "relations": [],
@@ -4612,11 +4612,11 @@
         "Rendering"
       ],
       "derivedSummary": {
-        "text": "Direct3D 12 Work Graphの基本概念と、当時のプレビューAPIを使う初期化・コンパイル手順を解説する。記載の対応状況は2023年12月時点。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC190%E5%9B%9E"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "Direct3D 12 Work Graphの基本概念と、当時のプレビューAPIを使う初期化・コンパイル手順を解説する。記載の対応状況は2023年12月時点。"
       },
       "collections": [],
       "relations": [],
@@ -4637,11 +4637,11 @@
         "Performance"
       ],
       "derivedSummary": {
-        "text": "GPUによる3D制作・オフラインレンダリングを中心に、DCC、VRAM、CPUとの役割分担や運用条件を概説する。ゲームのリアルタイムGPU Driven Renderingとは別領域。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://garagefarm.net/jp-blog/gpu-rendering-a-comprehensive-guide-for-2025"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "GPUによる3D制作・オフラインレンダリングを中心に、DCC、VRAM、CPUとの役割分担や運用条件を概説する。ゲームのリアルタイムGPU Driven Renderingとは別領域。"
       },
       "collections": [],
       "relations": [],
@@ -4665,11 +4665,11 @@
         "Optimization"
       ],
       "derivedSummary": {
-        "text": "Android XR向けUnityアプリのGPU最適化ガイド。GPU Resident Drawer、GPU Occlusion Culling、VulkanのBuffer Discardsなど、対象環境に依存する設定を説明する。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://developer.android.com/develop/xr/unity/performance/gpu-rendering?hl=ja"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "Android XR向けUnityアプリのGPU最適化ガイド。GPU Resident Drawer、GPU Occlusion Culling、VulkanのBuffer Discardsなど、対象環境に依存する設定を説明する。"
       },
       "collections": [],
       "relations": [],
@@ -4692,11 +4692,11 @@
         "Culling"
       ],
       "derivedSummary": {
-        "text": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。"
       },
       "collections": [],
       "relations": [],
@@ -4719,11 +4719,11 @@
         "Performance"
       ],
       "derivedSummary": {
-        "text": "CEDEC 2018のカプコン講演。SIMDでのAABB・視錐台カリング処理と、Indirect Draw・オクルージョンカリングなどの実装事例を紹介する。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://www.docswell.com/s/CAPCOM_RandD/ZXYVJG-cedec2018"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "CEDEC 2018のカプコン講演。SIMDでのAABB・視錐台カリング処理と、Indirect Draw・オクルージョンカリングなどの実装事例を紹介する。"
       },
       "collections": [],
       "relations": [],
@@ -4746,11 +4746,11 @@
         "ComputeShader"
       ],
       "derivedSummary": {
-        "text": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://www.shader.jp/blog/vulkan-21-visibility-buffer/"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。"
       },
       "collections": [],
       "relations": [],
@@ -4772,11 +4772,11 @@
         "Optimization"
       ],
       "derivedSummary": {
-        "text": "カプコンのRE:2023公開講演資料。レンダリング技術の進展をテーマにしたスライド。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://www.docswell.com/s/CAPCOM_RandD/ZRXJP2-RE2023"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "カプコンのRE:2023公開講演資料。レンダリング技術の進展をテーマにしたスライド。"
       },
       "collections": [],
       "relations": [],
@@ -4799,11 +4799,11 @@
         "Optimization"
       ],
       "derivedSummary": {
-        "text": "32-bit Visibility BufferへのDraw・Polygon IDの格納、タイル単位の材質分類、間接描画の実装方針と制約を解説する。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://sites.google.com/site/monshonosuana/directx%E3%81%AE%E8%A9%B1/directx%E3%81%AE%E8%A9%B1-%E7%AC%AC182%E5%9B%9E"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "32-bit Visibility BufferへのDraw・Polygon IDの格納、タイル単位の材質分類、間接描画の実装方針と制約を解説する。"
       },
       "collections": [],
       "relations": [],
@@ -5721,6 +5721,31 @@
       }
     },
     {
+      "resourceId": "RES-WEB-013D52210B16",
+      "kind": "website",
+      "title": "ラセングル求人企画【第2回／全6回】「最強のセルルック」を共に創る。表現の追求から制作の自動化まで、モデラーとTAの挑戦",
+      "category": "Tech",
+      "topics": [
+        "Lasengle",
+        "Cel Look",
+        "Subsurface Scattering",
+        "Auto Morph",
+        "Rig Automation"
+      ],
+      "tags": [
+        "Animation",
+        "Mesh",
+        "Rendering",
+        "Editor"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://cgworld.jp/special-feature/202611-lasengle.html"
+      }
+    },
+    {
       "resourceId": "RES-WEB-06F3D4C81456",
       "kind": "website",
       "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
@@ -5861,6 +5886,50 @@
       }
     },
     {
+      "resourceId": "RES-WEB-35A6BC004999",
+      "kind": "website",
+      "title": "Independent Curl",
+      "category": "Tech",
+      "topics": [
+        "Independent Curl",
+        "Procedural GPU Patterns",
+        "Noise"
+      ],
+      "tags": [
+        "Godot",
+        "Shader",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://catlikecoding.com/godot/procedural-gpu-patterns/11-independent-curl/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-3E7918840D51",
+      "kind": "website",
+      "title": "ラセングル求人企画【第1回／全6回】「最強のセルルック」を共に創る。アニメーターの表現を支える、モデルとリグ",
+      "category": "Tech",
+      "topics": [
+        "Lasengle",
+        "Stylized Animation",
+        "Rigging",
+        "Character Modeling"
+      ],
+      "tags": [
+        "Animation",
+        "Mesh"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://cgworld.jp/special-feature/202610-lasengle.html"
+      }
+    },
+    {
       "resourceId": "RES-WEB-4312B3A9AD4B",
       "kind": "website",
       "title": "What in The Graphics are Primitives?!",
@@ -5906,6 +5975,27 @@
       }
     },
     {
+      "resourceId": "RES-WEB-530EC9748083",
+      "kind": "website",
+      "title": "シーン管理と画面遷移を統合するUnityナビゲーション基盤の設計と実装",
+      "category": "Tech",
+      "topics": [
+        "Spica.Navigation / Scene Management / Root Session Screen / Navigation Graph / Async Transitions / EditMode Tests"
+      ],
+      "tags": [
+        "Unity",
+        "UI",
+        "Load",
+        "Editor"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.sumzap.co.jp/entry/unity-navigation-framework-design-and-implementation"
+      }
+    },
+    {
       "resourceId": "RES-WEB-536E7979AA74",
       "kind": "website",
       "title": "MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装",
@@ -5919,11 +6009,11 @@
         "Optimization"
       ],
       "derivedSummary": {
-        "text": "カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://www.docswell.com/s/CAPCOM_RandD/Z7DPJK-2022-07-15-133910"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "カプコン『モンスターハンター：ワールド』のGPU Particle実装事例。エミッター一括更新、Particle Header/Emitter Range、Bitonic Sort、Compute Shaderの段階的処理、Indirect Draw引数生成、非同期Computeによる処理隠蔽、GPUバッファの整理とデバッグ・性能上の注意点を解説する。"
       },
       "collections": [],
       "relations": [],
@@ -6099,6 +6189,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-74FE706FC83E",
+      "kind": "website",
+      "title": "アートディレクター視点で解き明かす、新規プロジェクトの立ち上げ方",
+      "category": "Idea",
+      "topics": [
+        "GameMakers Scramble 2026",
+        "Art Direction",
+        "Project Launch",
+        "Game Art"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/gamemakers/57NPRG-GameMakersScramble2026_ArchivesA4"
+      }
+    },
+    {
       "resourceId": "RES-WEB-7F072DDCAC9D",
       "kind": "website",
       "title": "【Unity】BlendShapeを倍速化！GPU処理を自分で書いて、Unity公式BlendShapeのパフォーマンスに勝ってみよう！",
@@ -6117,6 +6226,48 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://infiniteloop.co.jp/tech-blog/2023/08/blendshape_oreore/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-803AC8AB3713",
+      "kind": "website",
+      "title": "[번역] 【붕괴: 스타레일】프레임 캡처로 살펴본 렌더링",
+      "category": "Tech",
+      "topics": [
+        "Honkai Star Rail / Frame Capture / GBuffer / Character Shadow / Deferred Rendering / TAA"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "PostProcessing",
+        "Lighting"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techartnomad.tistory.com/932"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-80D33CD35617",
+      "kind": "website",
+      "title": "Unreal Engine 5 - Mass Frameworkを用いた群衆AI制御の解説【CEDEC 2022】",
+      "category": "Tech",
+      "topics": [
+        "Mass Framework / Mass Entity / StateTree / SmartObjects / ZoneGraph / Crowd Simulation"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "ECS",
+        "AI",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/KGPLMK-UE_CEDEC2022_MassFramework"
       }
     },
     {
@@ -6164,16 +6315,65 @@
         "Transparency"
       ],
       "derivedSummary": {
-        "text": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。"
       },
       "collections": [],
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-85AFDBFAFA6C",
+      "kind": "website",
+      "title": "Dynamic Global Illumination for InteractiveGaussian Splatting Scenes in Real Time | 3D Gaussian Splattingとポリゴンメッシュが混在したシーンで動的にGIをリアルタイム描画する研究技術！ソースコードも公開！",
+      "category": "Tech",
+      "topics": [
+        "Dynamic Global Illumination",
+        "3D Gaussian Splatting",
+        "Real-Time GI",
+        "Hybrid Mesh Scene"
+      ],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "MachineLearning"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://3dnchu.com/archives/rtgi-3dgs-chenxiao-hu/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-874A9E59108A",
+      "kind": "website",
+      "title": "ローカルLLMはゲーム開発に使えるか、スクウェア・エニックスがNemotronで検証",
+      "category": "Tech",
+      "topics": [
+        "Local LLM",
+        "Square Enix",
+        "Nemotron",
+        "AI for Game Development"
+      ],
+      "tags": [
+        "LLM",
+        "AI",
+        "AIAgent"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-GAME-DEVELOPMENT-AI"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://pc.watch.impress.co.jp/docs/news/2155676.html"
       }
     },
     {
@@ -6307,11 +6507,11 @@
         "Optimization"
       ],
       "derivedSummary": {
-        "text": "NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラクター・オブジェクトの深度と軌跡テクスチャ、フィルタ、テッセレーションで実現した事例。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://techblog.sega.jp/entry/ngs_snowfield_techblog2024"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "NGSの雪原の足跡・設置オブジェクト跡を、地形・キャラクター・オブジェクトの深度と軌跡テクスチャ、フィルタ、テッセレーションで実現した事例。"
       },
       "collections": [],
       "relations": [],
@@ -6334,11 +6534,11 @@
         "AssetManagement"
       ],
       "derivedSummary": {
-        "text": "数千～数万件の収録音声を対象に、Excel台本と音声ファイルを突合し、音声認識と文字列類似度から人が優先して確認すべき音声を抽出する検収支援ツールの開発事例。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://techblog.sega.jp/entry/sound-20261013"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "数千～数万件の収録音声を対象に、Excel台本と音声ファイルを突合し、音声認識と文字列類似度から人が優先して確認すべき音声を抽出する検収支援ツールの開発事例。"
       },
       "collections": [],
       "relations": [],
@@ -6371,6 +6571,51 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-C189ECA32031",
+      "kind": "website",
+      "title": "Computer Science > Computer Vision and Pattern Recognition",
+      "category": "Tech",
+      "topics": [
+        "Real-Time Skin Rendering",
+        "Screen-Space Subsurface Scattering",
+        "Inverse Rendering"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "MachineLearning"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://arxiv.org/abs/2611.14451"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-C3A2C3CF5022",
+      "kind": "website",
+      "title": "大容量のエフェクトデータを圧縮し、リアルタイムに描画。Zibra AIに聞く「ZibraVDB」＆「ZibraGDS」の開発と活用",
+      "category": "Tech",
+      "topics": [
+        "ZibraVDB",
+        "ZibraGDS",
+        "GPU Decoding",
+        "Volumetric Data Compression"
+      ],
+      "tags": [
+        "Rendering",
+        "Optimization",
+        "Mesh"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://cgworld.jp/article/202611-zibraai.html"
       }
     },
     {
@@ -6472,6 +6717,27 @@
       }
     },
     {
+      "resourceId": "RES-WEB-DD6178381F69",
+      "kind": "website",
+      "title": "WorldPartition2024",
+      "category": "Tech",
+      "topics": [
+        "World Partition / Streaming Cells / Data Layers / Level Instance / HLOD / OFPA"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Load",
+        "LOD",
+        "Culling"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/57VP8J-2024-03-04-235031"
+      }
+    },
+    {
       "resourceId": "RES-WEB-DDA7F22AC58B",
       "kind": "website",
       "title": "PIX 2610.28 - the biggest release of 2026",
@@ -6526,6 +6792,30 @@
       }
     },
     {
+      "resourceId": "RES-WEB-E75A11A39018",
+      "kind": "website",
+      "title": "Computer Science > Graphics",
+      "category": "Tech",
+      "topics": [
+        "EAG-PT",
+        "3D Gaussian Splatting",
+        "Path Tracing",
+        "Scene Reconstruction"
+      ],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "MachineLearning"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://arxiv.org/abs/2601.23065"
+      }
+    },
+    {
       "resourceId": "RES-WEB-ED2325489B10",
       "kind": "website",
       "title": "グラフィックスとAI、その先を探る。",
@@ -6541,16 +6831,38 @@
         "AI"
       ],
       "derivedSummary": {
-        "text": "Direct3D 12とVulkanの比較可能なC++サンプル、Shader・PBR・IBL・Shadow・HDR・Compute、およびAI関連の技術記事と制作記録を掲載するサイト。",
-        "classification": "source-grounded-derived",
         "basis": [
           "https://www.shader.jp/"
-        ]
+        ],
+        "classification": "source-grounded-derived",
+        "text": "Direct3D 12とVulkanの比較可能なC++サンプル、Shader・PBR・IBL・Shadow・HDR・Compute、およびAI関連の技術記事と制作記録を掲載するサイト。"
       },
       "collections": [],
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-ED5DA0DC6253",
+      "kind": "website",
+      "title": "Frame Debugger を全部 CSV に書き出した話",
+      "category": "Tech",
+      "topics": [
+        "Frame Debugger / CSV Export / Reflection / Unity 6 / URP 17 / Draw Call Comparison"
+      ],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Editor",
+        "URP",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.sumzap.co.jp/entry/frame-debugger-all-events-to-csv"
       }
     },
     {
@@ -6578,6 +6890,28 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-F8A7C45910BF",
+      "kind": "website",
+      "title": "Knowledge Catalog で AI エージェントに社内の知識を渡す基盤づくり – ミッション型インターン体験記",
+      "category": "Tech",
+      "topics": [
+        "Knowledge Catalog / Open Knowledge Format / Context Engineering / Agent Knowledge Retrieval / Tenant Isolation"
+      ],
+      "tags": [
+        "AIAgent",
+        "AI",
+        "LLM"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-AI-AGENT-ENGINEERING"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://developers.cyberagent.co.jp/blog/archives/67259/"
       }
     },
     {
