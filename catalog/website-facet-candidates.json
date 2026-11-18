@@ -9,6 +9,15 @@
     "firstQualifiedAt": "2026-11-11"
   },
   {
+    "id": "AUTHOR-920E668A2DF4",
+    "kind": "author",
+    "key": "unity technologies japan",
+    "displayName": "Unity Technologies Japan",
+    "count": 15,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-18"
+  },
+  {
     "id": "AUTHOR-91F384A01061",
     "kind": "author",
     "key": "y-murakami",
@@ -66,8 +75,8 @@
     "id": "SITE-DBCBE90E13E4",
     "kind": "site",
     "key": "www.docswell.com",
-    "displayName": "カプコン技研",
-    "count": 8,
+    "displayName": "Unity Technologies Japan",
+    "count": 23,
     "status": "pending",
     "firstQualifiedAt": "2026-11-11"
   },

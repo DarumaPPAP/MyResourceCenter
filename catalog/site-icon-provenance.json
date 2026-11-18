@@ -74,11 +74,11 @@
     },
     "blog.tachibanai.one": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "duckduckgo",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "b3337647dbd1e6f3ae35b77715f99156b5192f87add92bd26e4ff602c5217d53"
+      "origin": "provider",
+      "sha256": "963a41b6dd753a2e30d8120336dbbc69587e17e721c1194be6f31c3eabc6691d"
     },
     "catlikecoding.com": {
       "lastFetch": {

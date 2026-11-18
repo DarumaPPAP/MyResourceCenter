@@ -3677,5 +3677,465 @@
     "titleProvenance": "json-ld",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-0148D9DE22AC",
+    "kind": "website",
+    "title": "Unite 2026 Tokyo - Roadmap",
+    "url": "https://www.docswell.com/s/UnityJapan/54NPRN-2026-11-17-153743",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/54NPRN-2026-11-17-153743",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity"
+    ],
+    "topics": [
+      "Unity roadmap",
+      "Unite 2026 Tokyo"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-17",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-71F6B2A2BE4A",
+    "kind": "website",
+    "title": "『hololive Dreams (ホロライブドリームス)』の背景づくりと24時間ライティング",
+    "url": "https://www.docswell.com/s/UnityJapan/Z1QGE8-2026-11-17-184813",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/Z1QGE8-2026-11-17-184813",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Lighting",
+      "Rendering"
+    ],
+    "topics": [
+      "hololive Dreams",
+      "24-hour lighting",
+      "Environment art"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-17",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-EE7C711C809F",
+    "kind": "website",
+    "title": "Unity 6世代のコンテンツ管理最前線 ― AddressablesとContent Directories",
+    "url": "https://www.docswell.com/s/UnityJapan/Z4NP78-2026-11-18-141915",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/Z4NP78-2026-11-18-141915",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AssetManagement",
+      "Load"
+    ],
+    "topics": [
+      "Addressables",
+      "Content Directories"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-18",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-95539E6C1E5E",
+    "kind": "website",
+    "title": "高速で美しいUnityの2D表現",
+    "url": "https://www.docswell.com/s/UnityJapan/ZQ2W4M-2026-11-16-235111",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/ZQ2W4M-2026-11-16-235111",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Performance"
+    ],
+    "topics": [
+      "Unity 2D rendering"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-16",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-5E005DB40BD8",
+    "kind": "website",
+    "title": "全UIを洗い直して作った、IRIAMのUI基盤とその運用",
+    "url": "https://www.docswell.com/s/UnityJapan/5GN7VP-2026-11-17-184906",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/5GN7VP-2026-11-17-184906",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "UI",
+      "Editor"
+    ],
+    "topics": [
+      "IRIAM",
+      "UI architecture"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-17",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-F373C0811648",
+    "kind": "website",
+    "title": "Unity 7が来る前に：CoreCLR 移行の仕組みと実践",
+    "url": "https://www.docswell.com/s/UnityJapan/5Q2WJW-2026-11-18-141452",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/5Q2WJW-2026-11-18-141452",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "C#",
+      "Performance"
+    ],
+    "topics": [
+      "CoreCLR",
+      "Unity 7"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-18",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3D239AA93293",
+    "kind": "website",
+    "title": "AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件",
+    "url": "https://www.docswell.com/s/UnityJapan/ZMQN3G-2026-11-17-000520",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/ZMQN3G-2026-11-17-000520",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AIAgent",
+      "AI"
+    ],
+    "topics": [
+      "Agentic Unity development"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-17",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C92DEB98BEAB",
+    "kind": "website",
+    "title": "Unity CLIを活用した迅速なプロトタイピング",
+    "url": "https://www.docswell.com/s/UnityJapan/ZJWMVJ-2026-11-18-141631",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/ZJWMVJ-2026-11-18-141631",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Editor",
+      "AIAgent"
+    ],
+    "topics": [
+      "Unity CLI",
+      "Prototyping"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-18",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-A5B591626EC8",
+    "kind": "website",
+    "title": "Unity 6におけるUI構築：新機能のご紹介",
+    "url": "https://www.docswell.com/s/UnityJapan/Z8NP62-2026-11-16-234510",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/Z8NP62-2026-11-16-234510",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "UI",
+      "Editor"
+    ],
+    "topics": [
+      "Unity 6",
+      "UI Toolkit"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-16",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C1D6E3E00713",
+    "kind": "website",
+    "title": "軽くて、美しくて、どんな環境でも動くURPライティングの最前線",
+    "url": "https://www.docswell.com/s/UnityJapan/53JWYM-2026-11-16-235027",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/53JWYM-2026-11-16-235027",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "URP",
+      "Lighting",
+      "Performance"
+    ],
+    "topics": [
+      "URP lighting"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-16",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-8EB0A46DC54E",
+    "kind": "website",
+    "title": "ECS For All：進化するUnityのゲームプレイアーキテクチャ",
+    "url": "https://www.docswell.com/s/UnityJapan/57NP6J-2026-11-16-235408",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/57NP6J-2026-11-16-235408",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "ECS",
+      "Performance"
+    ],
+    "topics": [
+      "Unity ECS",
+      "Gameplay architecture"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-16",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-613092DF8623",
+    "kind": "website",
+    "title": "常に俺だけトークンが足りないのは何故！？コストを意識したUnityエージェンティック開発のすすめ",
+    "url": "https://www.docswell.com/s/UnityJapan/ZR8RM3-2026-11-16-234500",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/ZR8RM3-2026-11-16-234500",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AIAgent",
+      "LLM"
+    ],
+    "topics": [
+      "Token cost",
+      "Agentic development"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-16",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-86384E683B86",
+    "kind": "website",
+    "title": "BIRPからURPへ ― 移行に必要な情報をまとめて解説",
+    "url": "https://www.docswell.com/s/UnityJapan/KJWMRQ-2026-11-16-235814",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/KJWMRQ-2026-11-16-235814",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "URP",
+      "Rendering"
+    ],
+    "topics": [
+      "BIRP-to-URP migration"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-16",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-736849A424DC",
+    "kind": "website",
+    "title": "AIでXRアプリが作れる時代に、開発者は何を知っておくべきか？",
+    "url": "https://www.docswell.com/s/UnityJapan/ZDM87L-2026-11-17-082446",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/ZDM87L-2026-11-17-082446",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AI",
+      "AIAgent"
+    ],
+    "topics": [
+      "XR application development"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-17",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-2D82BFA393F2",
+    "kind": "website",
+    "title": "3D生成AIで、ゲームの「0→1」が変わる ― Unity制作の実例に見る「Meshy」の組み込み方",
+    "url": "https://www.docswell.com/s/UnityJapan/K9NP7P-2026-11-17-185028",
+    "canonicalUrl": "https://www.docswell.com/s/UnityJapan/K9NP7P-2026-11-17-185028",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AI",
+      "Mesh"
+    ],
+    "topics": [
+      "Meshy",
+      "3D generation AI"
+    ],
+    "publisher": "Unity Technologies Japan",
+    "authors": [
+      "Unity Technologies Japan"
+    ],
+    "publishedAt": "2026-11-17",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]
