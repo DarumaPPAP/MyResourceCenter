@@ -50,6 +50,7 @@ class _TitleParser(HTMLParser):
         self.stack = []
         self.headings = []
         self.og_titles = []
+        self.citation_titles = []
         self.html_titles = []
         self.structured_data = []
 
@@ -73,6 +74,8 @@ class _TitleParser(HTMLParser):
             self.headings.append(node)
         if tag == 'title' and visible:
             self.html_titles.append(node)
+        if tag == 'meta' and visible and attrs.get('name', '').lower() == 'citation_title':
+            self.citation_titles.append(attrs.get('content', ''))
         if tag == 'meta' and visible and attrs.get('property', attrs.get('name', '')).lower() == 'og:title':
             self.og_titles.append(attrs.get('content', ''))
         if tag not in _VOID_TAGS:
@@ -135,6 +138,9 @@ def resolve_website_title(html, input_title='', url=''):
     candidates = []
     for raw in parser.structured_data:
         candidates.extend((value, 'json-ld') for value in _article_headlines(raw))
+    # Scholarly pages (e.g. arXiv) may have an H1 containing only the category.
+    # citation_title is explicitly the paper title, so prefer it to page headings.
+    candidates.extend((value, 'citation-title') for value in parser.citation_titles)
     # Main article h1 wins over a section h2 regardless of markup ordering.
     for heading_tag in ('h1', 'h2'):
         candidates.extend((''.join(node['parts']), 'article-heading')
