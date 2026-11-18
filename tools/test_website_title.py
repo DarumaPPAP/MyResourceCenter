@@ -45,6 +45,20 @@ class WebsiteTitleTests(unittest.TestCase):
                 self.assert_title('<h1>Site branding</h1>' + markup,
                                   'Real title', 'article-heading')
 
+    def test_citation_title_beats_arxiv_subject_heading(self):
+        # arXiv's first visible H1 is a subject, not a paper title.
+        self.assert_title('''<meta name="citation_title"
+             content="A Lightweight Differentiable Method for Real-Time Skin Rendering and Digitization">
+             <h1>Computer Science &gt; Computer Vision and Pattern Recognition</h1>
+             <h1>Title: A Lightweight Differentiable Method for Real-Time Skin Rendering and Digitization</h1>''',
+             'A Lightweight Differentiable Method for Real-Time Skin Rendering and Digitization',
+             'citation-title')
+
+    def test_unusable_citation_title_falls_through_to_article_h1(self):
+        self.assert_title('<meta name="citation_title" content="Untitled">'
+                          '<article><h1>Actual research title</h1></article>',
+                          'Actual research title', 'article-heading')
+
     def test_visible_h1_beats_og_and_html_title(self):
         self.assert_title('<h1>Visible <em>GPU</em> title</h1>'
                           '<meta property="og:title" content="Open graph"><title>HTML</title>',
