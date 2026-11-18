@@ -18,6 +18,24 @@
     "firstQualifiedAt": "2026-11-11"
   },
   {
+    "id": "SITE-1E7B5582C920",
+    "kind": "site",
+    "key": "arxiv.org",
+    "displayName": "arXiv",
+    "count": 5,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-18"
+  },
+  {
+    "id": "SITE-6781DA4F843F",
+    "kind": "site",
+    "key": "cgworld.jp",
+    "displayName": "CGWORLD",
+    "count": 4,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-18"
+  },
+  {
     "id": "SITE-33141964F160",
     "kind": "site",
     "key": "gamemakers.jp",
@@ -49,7 +67,7 @@
     "kind": "site",
     "key": "www.docswell.com",
     "displayName": "カプコン技研",
-    "count": 5,
+    "count": 8,
     "status": "pending",
     "firstQualifiedAt": "2026-11-11"
   },

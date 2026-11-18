@@ -3780,5 +3780,495 @@
     "titleProvenance": "youtube-metadata",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C3A2C3CF5022",
+    "kind": "website",
+    "title": "大容量のエフェクトデータを圧縮し、リアルタイムに描画。Zibra AIに聞く「ZibraVDB」＆「ZibraGDS」の開発と活用",
+    "url": "https://cgworld.jp/article/202611-zibraai.html",
+    "canonicalUrl": "https://cgworld.jp/article/202611-zibraai.html",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Optimization",
+      "Mesh"
+    ],
+    "topics": [
+      "ZibraVDB",
+      "ZibraGDS",
+      "GPU Decoding",
+      "Volumetric Data Compression"
+    ],
+    "publisher": "CGWORLD",
+    "authors": [
+      "尾形美幸"
+    ],
+    "publishedAt": "2026-11-12",
+    "contentType": "technical-interview",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C189ECA32031",
+    "kind": "website",
+    "title": "A Lightweight Differentiable Method for Real-Time Skin Rendering and Digitization",
+    "url": "https://arxiv.org/abs/2611.14451",
+    "canonicalUrl": "https://arxiv.org/abs/2611.14451",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "MachineLearning"
+    ],
+    "topics": [
+      "Real-Time Skin Rendering",
+      "Screen-Space Subsurface Scattering",
+      "Inverse Rendering"
+    ],
+    "publisher": "arXiv",
+    "authors": [
+      "Mario Marquez-Balduque",
+      "Carlos Rodriguez-Pardo",
+      "Jorge Lopez-Moreno"
+    ],
+    "publishedAt": "2026-11-10",
+    "contentType": "research-paper",
+    "titleProvenance": "citation-title",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-35A6BC004999",
+    "kind": "website",
+    "title": "Independent Curl",
+    "url": "https://catlikecoding.com/godot/procedural-gpu-patterns/11-independent-curl/",
+    "canonicalUrl": "https://catlikecoding.com/godot/procedural-gpu-patterns/11-independent-curl/",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Godot",
+      "Shader",
+      "Rendering"
+    ],
+    "topics": [
+      "Independent Curl",
+      "Procedural GPU Patterns",
+      "Noise"
+    ],
+    "publisher": "Catlike Coding",
+    "authors": [
+      "Jasper Flick"
+    ],
+    "publishedAt": "2026-11-11",
+    "contentType": "technical-tutorial",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3E7918840D51",
+    "kind": "website",
+    "title": "ラセングル求人企画【第1回／全6回】「最強のセルルック」を共に創る。アニメーターの表現を支える、モデルとリグ",
+    "url": "https://cgworld.jp/special-feature/202610-lasengle.html",
+    "canonicalUrl": "https://cgworld.jp/special-feature/202610-lasengle.html",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Animation",
+      "Mesh"
+    ],
+    "topics": [
+      "Lasengle",
+      "Stylized Animation",
+      "Rigging",
+      "Character Modeling"
+    ],
+    "publisher": "CGWORLD",
+    "authors": [
+      "尾形美幸"
+    ],
+    "publishedAt": "2026-10-09",
+    "contentType": "production-interview",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-013D52210B16",
+    "kind": "website",
+    "title": "ラセングル求人企画【第2回／全6回】「最強のセルルック」を共に創る。表現の追求から制作の自動化まで、モデラーとTAの挑戦",
+    "url": "https://cgworld.jp/special-feature/202611-lasengle.html",
+    "canonicalUrl": "https://cgworld.jp/special-feature/202611-lasengle.html",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Animation",
+      "Mesh",
+      "Rendering",
+      "Editor"
+    ],
+    "topics": [
+      "Lasengle",
+      "Cel Look",
+      "Subsurface Scattering",
+      "Auto Morph",
+      "Rig Automation"
+    ],
+    "publisher": "CGWORLD",
+    "authors": [
+      "尾形美幸"
+    ],
+    "publishedAt": "2026-11-11",
+    "contentType": "production-interview",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-74FE706FC83E",
+    "kind": "website",
+    "title": "アートディレクター視点で解き明かす、新規プロジェクトの立ち上げ方",
+    "url": "https://www.docswell.com/s/gamemakers/57NPRG-GameMakersScramble2026_ArchivesA4",
+    "canonicalUrl": "https://www.docswell.com/s/gamemakers/57NPRG-GameMakersScramble2026_ArchivesA4",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Idea",
+    "tags": [],
+    "topics": [
+      "GameMakers Scramble 2026",
+      "Art Direction",
+      "Project Launch",
+      "Game Art"
+    ],
+    "publisher": "ゲームメーカーズ / Docswell",
+    "authors": [
+      "藤田 大介"
+    ],
+    "publishedAt": "2026-11-12",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-874A9E59108A",
+    "kind": "website",
+    "title": "ローカルLLMはゲーム開発に使えるか、スクウェア・エニックスがNemotronで検証",
+    "url": "https://pc.watch.impress.co.jp/docs/news/2155676.html",
+    "canonicalUrl": "https://pc.watch.impress.co.jp/docs/news/2155676.html",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "LLM",
+      "AI",
+      "AIAgent"
+    ],
+    "topics": [
+      "Local LLM",
+      "Square Enix",
+      "Nemotron",
+      "AI for Game Development"
+    ],
+    "publisher": "PC Watch",
+    "authors": [
+      "池紀彦"
+    ],
+    "publishedAt": "2026-11-11",
+    "contentType": "technical-news",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-E75A11A39018",
+    "kind": "website",
+    "title": "EAG-PT: Emission-Aware Gaussians and Path Tracing for Diffuse Indoor Scene Reconstruction and Editing",
+    "url": "https://arxiv.org/abs/2601.23065",
+    "canonicalUrl": "https://arxiv.org/abs/2601.23065",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Lighting",
+      "RayTracing",
+      "MachineLearning"
+    ],
+    "topics": [
+      "EAG-PT",
+      "3D Gaussian Splatting",
+      "Path Tracing",
+      "Scene Reconstruction"
+    ],
+    "publisher": "arXiv",
+    "authors": [
+      "Xijie Yang",
+      "Mulin Yu",
+      "Changjian Jiang",
+      "Kerui Ren",
+      "Tao Lu",
+      "Jiangmiao Pang",
+      "Dahua Lin",
+      "Bo Dai",
+      "Linning Xu"
+    ],
+    "publishedAt": "2026-01-30",
+    "contentType": "research-paper",
+    "titleProvenance": "citation-title",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-85AFDBFAFA6C",
+    "kind": "website",
+    "title": "Dynamic Global Illumination for InteractiveGaussian Splatting Scenes in Real Time | 3D Gaussian Splattingとポリゴンメッシュが混在したシーンで動的にGIをリアルタイム描画する研究技術！ソースコードも公開！",
+    "url": "https://3dnchu.com/archives/rtgi-3dgs-chenxiao-hu/",
+    "canonicalUrl": "https://3dnchu.com/archives/rtgi-3dgs-chenxiao-hu/",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Lighting",
+      "RayTracing",
+      "MachineLearning"
+    ],
+    "topics": [
+      "Dynamic Global Illumination",
+      "3D Gaussian Splatting",
+      "Real-Time GI",
+      "Hybrid Mesh Scene"
+    ],
+    "publisher": "3D人-3dnchu-",
+    "authors": [
+      "Ymt3D"
+    ],
+    "publishedAt": "2026-11-03",
+    "contentType": "technical-news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-DD6178381F69",
+    "kind": "website",
+    "title": "WorldPartition2024",
+    "url": "https://www.docswell.com/s/EpicGamesJapan/57VP8J-2024-03-04-235031",
+    "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/57VP8J-2024-03-04-235031",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Load",
+      "LOD",
+      "Culling"
+    ],
+    "topics": [
+      "World Partition / Streaming Cells / Data Layers / Level Instance / HLOD / OFPA"
+    ],
+    "publisher": "Epic Games Japan",
+    "authors": [
+      "Takashi Suzuki"
+    ],
+    "publishedAt": "2024-03-05",
+    "contentType": "presentation-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-80D33CD35617",
+    "kind": "website",
+    "title": "Unreal Engine 5 - Mass Frameworkを用いた群衆AI制御の解説【CEDEC 2022】",
+    "url": "https://www.docswell.com/s/EpicGamesJapan/KGPLMK-UE_CEDEC2022_MassFramework",
+    "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/KGPLMK-UE_CEDEC2022_MassFramework",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "ECS",
+      "AI",
+      "Performance"
+    ],
+    "topics": [
+      "Mass Framework / Mass Entity / StateTree / SmartObjects / ZoneGraph / Crowd Simulation"
+    ],
+    "publisher": "Epic Games Japan",
+    "authors": [
+      "Ken Kuwano"
+    ],
+    "publishedAt": "2022-08-24",
+    "contentType": "presentation-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-F8A7C45910BF",
+    "kind": "website",
+    "title": "Knowledge Catalog で AI エージェントに社内の知識を渡す基盤づくり – ミッション型インターン体験記",
+    "url": "https://developers.cyberagent.co.jp/blog/archives/67259/",
+    "canonicalUrl": "https://developers.cyberagent.co.jp/blog/archives/67259/",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AIAgent",
+      "AI",
+      "LLM"
+    ],
+    "topics": [
+      "Knowledge Catalog / Open Knowledge Format / Context Engineering / Agent Knowledge Retrieval / Tenant Isolation"
+    ],
+    "publisher": "CyberAgent Developers Blog",
+    "authors": [
+      "広瀬 エイトル"
+    ],
+    "publishedAt": "2026-11-06",
+    "contentType": "technical-article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-803AC8AB3713",
+    "kind": "website",
+    "title": "[번역] 【붕괴: 스타레일】프레임 캡처로 살펴본 렌더링",
+    "url": "https://techartnomad.tistory.com/932",
+    "canonicalUrl": "https://techartnomad.tistory.com/932",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "PostProcessing",
+      "Lighting"
+    ],
+    "topics": [
+      "Honkai Star Rail / Frame Capture / GBuffer / Character Shadow / Deferred Rendering / TAA"
+    ],
+    "publisher": "TECHARTNOMAD",
+    "authors": [
+      "jplee"
+    ],
+    "publishedAt": "2026-11-11",
+    "contentType": "technical-article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-530EC9748083",
+    "kind": "website",
+    "title": "シーン管理と画面遷移を統合するUnityナビゲーション基盤の設計と実装",
+    "url": "https://tech.sumzap.co.jp/entry/unity-navigation-framework-design-and-implementation",
+    "canonicalUrl": "https://tech.sumzap.co.jp/entry/unity-navigation-framework-design-and-implementation",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "UI",
+      "Load",
+      "Editor"
+    ],
+    "topics": [
+      "Spica.Navigation / Scene Management / Root Session Screen / Navigation Graph / Async Transitions / EditMode Tests"
+    ],
+    "publisher": "Sumzap Engineering Blog",
+    "authors": [
+      "中北 龍秀"
+    ],
+    "publishedAt": "2026-11-06",
+    "contentType": "technical-article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-ED5DA0DC6253",
+    "kind": "website",
+    "title": "Frame Debugger を全部 CSV に書き出した話",
+    "url": "https://tech.sumzap.co.jp/entry/frame-debugger-all-events-to-csv",
+    "canonicalUrl": "https://tech.sumzap.co.jp/entry/frame-debugger-all-events-to-csv",
+    "registeredAt": "2026-11-18",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Editor",
+      "URP",
+      "Performance"
+    ],
+    "topics": [
+      "Frame Debugger / CSV Export / Reflection / Unity 6 / URP 17 / Draw Call Comparison"
+    ],
+    "publisher": "Sumzap Engineering Blog",
+    "authors": [
+      "財津 大睦"
+    ],
+    "publishedAt": "2026-11-10",
+    "contentType": "technical-article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-222FED19A6E15A94",
-  "source_revision": "sha256:15c161ca2700eff1c95caa501575d62067aab648e57d5c5cf34c688c541ba8ed",
+  "snapshot_revision": "ref-F4ADE6DD5192D5CB",
+  "source_revision": "sha256:35740116651abe5ae1b55bf4cb10a2295690e03a2e51b2106f8cc736cbe31d23",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 276,
+    "resources": 291,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 182,
+    "investigation_eligible_resources": 197,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7428,6 +7428,40 @@
       }
     },
     {
+      "resource_id": "RES-WEB-013D52210B16",
+      "title": "ラセングル求人企画【第2回／全6回】「最強のセルルック」を共に創る。表現の追求から制作の自動化まで、モデラーとTAの挑戦",
+      "source_uri": "https://cgworld.jp/special-feature/202611-lasengle.html",
+      "drive_file_id": null,
+      "publisher": "CGWORLD",
+      "kind": "website",
+      "topics": [
+        "Lasengle",
+        "Cel Look",
+        "Subsurface Scattering",
+        "Auto Morph",
+        "Rig Automation"
+      ],
+      "tags": [
+        "Animation",
+        "Mesh",
+        "Rendering",
+        "Editor"
+      ],
+      "summary": "Catalog entry: ラセングル求人企画【第2回／全6回】「最強のセルルック」を共に創る。表現の追求から制作の自動化まで、モデラーとTAの挑戦。Topics: Lasengle, Cel Look, Subsurface Scattering, Auto Morph。Tags: Animation, Mesh, Rendering, Editor",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-06F3D4C81456",
       "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
       "source_uri": "https://arxiv.org/abs/2611.12650",
@@ -7612,6 +7646,68 @@
       }
     },
     {
+      "resource_id": "RES-WEB-35A6BC004999",
+      "title": "Independent Curl",
+      "source_uri": "https://catlikecoding.com/godot/procedural-gpu-patterns/11-independent-curl/",
+      "drive_file_id": null,
+      "publisher": "Catlike Coding",
+      "kind": "website",
+      "topics": [
+        "Independent Curl",
+        "Procedural GPU Patterns",
+        "Noise"
+      ],
+      "tags": [
+        "Godot",
+        "Shader",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: Independent Curl。Topics: Independent Curl, Procedural GPU Patterns, Noise。Tags: Godot, Shader, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-3E7918840D51",
+      "title": "ラセングル求人企画【第1回／全6回】「最強のセルルック」を共に創る。アニメーターの表現を支える、モデルとリグ",
+      "source_uri": "https://cgworld.jp/special-feature/202610-lasengle.html",
+      "drive_file_id": null,
+      "publisher": "CGWORLD",
+      "kind": "website",
+      "topics": [
+        "Lasengle",
+        "Stylized Animation",
+        "Rigging",
+        "Character Modeling"
+      ],
+      "tags": [
+        "Animation",
+        "Mesh"
+      ],
+      "summary": "Catalog entry: ラセングル求人企画【第1回／全6回】「最強のセルルック」を共に創る。アニメーターの表現を支える、モデルとリグ。Topics: Lasengle, Stylized Animation, Rigging, Character Modeling。Tags: Animation, Mesh",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-4312B3A9AD4B",
       "title": "What in The Graphics are Primitives?!",
       "source_uri": "https://www.3denginerd.com/blog/what-are-graphics-primitives",
@@ -7668,6 +7764,36 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-530EC9748083",
+      "title": "シーン管理と画面遷移を統合するUnityナビゲーション基盤の設計と実装",
+      "source_uri": "https://tech.sumzap.co.jp/entry/unity-navigation-framework-design-and-implementation",
+      "drive_file_id": null,
+      "publisher": "Sumzap Engineering Blog",
+      "kind": "website",
+      "topics": [
+        "Spica.Navigation / Scene Management / Root Session Screen / Navigation Graph / Async Transitions / EditMode Tests"
+      ],
+      "tags": [
+        "Unity",
+        "UI",
+        "Load",
+        "Editor"
+      ],
+      "summary": "Catalog entry: シーン管理と画面遷移を統合するUnityナビゲーション基盤の設計と実装。Topics: Spica.Navigation / Scene Management / Root Session Screen / Navigation Graph / Async Transitions / EditMode Tests。Tags: Unity, UI, Load, Editor",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -7924,6 +8050,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-74FE706FC83E",
+      "title": "アートディレクター視点で解き明かす、新規プロジェクトの立ち上げ方",
+      "source_uri": "https://www.docswell.com/s/gamemakers/57NPRG-GameMakersScramble2026_ArchivesA4",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ / Docswell",
+      "kind": "website",
+      "topics": [
+        "GameMakers Scramble 2026",
+        "Art Direction",
+        "Project Launch",
+        "Game Art"
+      ],
+      "tags": [],
+      "summary": "Catalog entry: アートディレクター視点で解き明かす、新規プロジェクトの立ち上げ方。Topics: GameMakers Scramble 2026, Art Direction, Project Launch, Game Art",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-7F072DDCAC9D",
       "title": "【Unity】BlendShapeを倍速化！GPU処理を自分で書いて、Unity公式BlendShapeのパフォーマンスに勝ってみよう！",
       "source_uri": "https://infiniteloop.co.jp/tech-blog/2023/08/blendshape_oreore/",
@@ -7940,6 +8094,66 @@
         "Optimization"
       ],
       "summary": "Catalog entry: 【Unity】BlendShapeを倍速化！GPU処理を自分で書いて、Unity公式BlendShapeのパフォーマンスに勝ってみよう！。Topics: GPU BlendShape / Compute Shader / SkinnedMeshRenderer。Tags: Unity, Animation, Shader, Optimization",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-803AC8AB3713",
+      "title": "[번역] 【붕괴: 스타레일】프레임 캡처로 살펴본 렌더링",
+      "source_uri": "https://techartnomad.tistory.com/932",
+      "drive_file_id": null,
+      "publisher": "TECHARTNOMAD",
+      "kind": "website",
+      "topics": [
+        "Honkai Star Rail / Frame Capture / GBuffer / Character Shadow / Deferred Rendering / TAA"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "PostProcessing",
+        "Lighting"
+      ],
+      "summary": "Catalog entry: [번역] 【붕괴: 스타레일】프레임 캡처로 살펴본 렌더링。Topics: Honkai Star Rail / Frame Capture / GBuffer / Character Shadow / Deferred Rendering / TAA。Tags: Rendering, Shader, PostProcessing, Lighting",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-80D33CD35617",
+      "title": "Unreal Engine 5 - Mass Frameworkを用いた群衆AI制御の解説【CEDEC 2022】",
+      "source_uri": "https://www.docswell.com/s/EpicGamesJapan/KGPLMK-UE_CEDEC2022_MassFramework",
+      "drive_file_id": null,
+      "publisher": "Epic Games Japan",
+      "kind": "website",
+      "topics": [
+        "Mass Framework / Mass Entity / StateTree / SmartObjects / ZoneGraph / Crowd Simulation"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "ECS",
+        "AI",
+        "Performance"
+      ],
+      "summary": "Catalog entry: Unreal Engine 5 - Mass Frameworkを用いた群衆AI制御の解説【CEDEC 2022】。Topics: Mass Framework / Mass Entity / StateTree / SmartObjects / ZoneGraph / Crowd Simulation。Tags: UnrealEngine, ECS, AI, Performance",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8019,6 +8233,73 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-85AFDBFAFA6C",
+      "title": "Dynamic Global Illumination for InteractiveGaussian Splatting Scenes in Real Time | 3D Gaussian Splattingとポリゴンメッシュが混在したシーンで動的にGIをリアルタイム描画する研究技術！ソースコードも公開！",
+      "source_uri": "https://3dnchu.com/archives/rtgi-3dgs-chenxiao-hu/",
+      "drive_file_id": null,
+      "publisher": "3D人-3dnchu-",
+      "kind": "website",
+      "topics": [
+        "Dynamic Global Illumination",
+        "3D Gaussian Splatting",
+        "Real-Time GI",
+        "Hybrid Mesh Scene"
+      ],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "MachineLearning"
+      ],
+      "summary": "Catalog entry: Dynamic Global Illumination for InteractiveGaussian Splatting Scenes in Real Time | 3D Gaussian Splattingとポリゴンメッシュが混在したシーンで動的にGIをリアルタイム描画する研究技術！ソースコードも公開！。Topics: Dynamic Global Illumination, 3D Gaussian Splatting, Real-Time GI, Hybrid Mesh Scene。Tags: Rendering, Lighting, RayTracing, MachineLearning",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-874A9E59108A",
+      "title": "ローカルLLMはゲーム開発に使えるか、スクウェア・エニックスがNemotronで検証",
+      "source_uri": "https://pc.watch.impress.co.jp/docs/news/2155676.html",
+      "drive_file_id": null,
+      "publisher": "PC Watch",
+      "kind": "website",
+      "topics": [
+        "Local LLM",
+        "Square Enix",
+        "Nemotron",
+        "AI for Game Development"
+      ],
+      "tags": [
+        "LLM",
+        "AI",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: ローカルLLMはゲーム開発に使えるか、スクウェア・エニックスがNemotronで検証。Topics: Local LLM, Square Enix, Nemotron, AI for Game Development。Tags: LLM, AI, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-GAME-DEVELOPMENT-AI"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -8276,6 +8557,69 @@
       }
     },
     {
+      "resource_id": "RES-WEB-C189ECA32031",
+      "title": "A Lightweight Differentiable Method for Real-Time Skin Rendering and Digitization",
+      "source_uri": "https://arxiv.org/abs/2611.14451",
+      "drive_file_id": null,
+      "publisher": "arXiv",
+      "kind": "website",
+      "topics": [
+        "Real-Time Skin Rendering",
+        "Screen-Space Subsurface Scattering",
+        "Inverse Rendering"
+      ],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "MachineLearning"
+      ],
+      "summary": "Catalog entry: A Lightweight Differentiable Method for Real-Time Skin Rendering and Digitization。Topics: Real-Time Skin Rendering, Screen-Space Subsurface Scattering, Inverse Rendering。Tags: Rendering, Shader, MachineLearning",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-C3A2C3CF5022",
+      "title": "大容量のエフェクトデータを圧縮し、リアルタイムに描画。Zibra AIに聞く「ZibraVDB」＆「ZibraGDS」の開発と活用",
+      "source_uri": "https://cgworld.jp/article/202611-zibraai.html",
+      "drive_file_id": null,
+      "publisher": "CGWORLD",
+      "kind": "website",
+      "topics": [
+        "ZibraVDB",
+        "ZibraGDS",
+        "GPU Decoding",
+        "Volumetric Data Compression"
+      ],
+      "tags": [
+        "Rendering",
+        "Optimization",
+        "Mesh"
+      ],
+      "summary": "Catalog entry: 大容量のエフェクトデータを圧縮し、リアルタイムに描画。Zibra AIに聞く「ZibraVDB」＆「ZibraGDS」の開発と活用。Topics: ZibraVDB, ZibraGDS, GPU Decoding, Volumetric Data Compression。Tags: Rendering, Optimization, Mesh",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-C6F79BAAF290",
       "title": "[번역] 버추얼 텍스처 간단히 살펴보기",
       "source_uri": "https://techartnomad.tistory.com/927",
@@ -8399,6 +8743,36 @@
       }
     },
     {
+      "resource_id": "RES-WEB-DD6178381F69",
+      "title": "WorldPartition2024",
+      "source_uri": "https://www.docswell.com/s/EpicGamesJapan/57VP8J-2024-03-04-235031",
+      "drive_file_id": null,
+      "publisher": "Epic Games Japan",
+      "kind": "website",
+      "topics": [
+        "World Partition / Streaming Cells / Data Layers / Level Instance / HLOD / OFPA"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Load",
+        "LOD",
+        "Culling"
+      ],
+      "summary": "Catalog entry: WorldPartition2024。Topics: World Partition / Streaming Cells / Data Layers / Level Instance / HLOD / OFPA。Tags: UnrealEngine, Load, LOD, Culling",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-DDA7F22AC58B",
       "title": "PIX 2610.28 - the biggest release of 2026",
       "source_uri": "https://devblogs.microsoft.com/pix/pix-2610-28/",
@@ -8463,6 +8837,39 @@
       }
     },
     {
+      "resource_id": "RES-WEB-E75A11A39018",
+      "title": "EAG-PT: Emission-Aware Gaussians and Path Tracing for Diffuse Indoor Scene Reconstruction and Editing",
+      "source_uri": "https://arxiv.org/abs/2601.23065",
+      "drive_file_id": null,
+      "publisher": "arXiv",
+      "kind": "website",
+      "topics": [
+        "EAG-PT",
+        "3D Gaussian Splatting",
+        "Path Tracing",
+        "Scene Reconstruction"
+      ],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "MachineLearning"
+      ],
+      "summary": "Catalog entry: EAG-PT: Emission-Aware Gaussians and Path Tracing for Diffuse Indoor Scene Reconstruction and Editing。Topics: EAG-PT, 3D Gaussian Splatting, Path Tracing, Scene Reconstruction。Tags: Rendering, Lighting, RayTracing, MachineLearning",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-ED2325489B10",
       "title": "グラフィックスとAI、その先を探る。",
       "source_uri": "https://www.shader.jp/",
@@ -8488,6 +8895,37 @@
       "use_state": "Reference",
       "confidence": "Medium",
       "freshness": "Current",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-ED5DA0DC6253",
+      "title": "Frame Debugger を全部 CSV に書き出した話",
+      "source_uri": "https://tech.sumzap.co.jp/entry/frame-debugger-all-events-to-csv",
+      "drive_file_id": null,
+      "publisher": "Sumzap Engineering Blog",
+      "kind": "website",
+      "topics": [
+        "Frame Debugger / CSV Export / Reflection / Unity 6 / URP 17 / Draw Call Comparison"
+      ],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Editor",
+        "URP",
+        "Performance"
+      ],
+      "summary": "Catalog entry: Frame Debugger を全部 CSV に書き出した話。Topics: Frame Debugger / CSV Export / Reflection / Unity 6 / URP 17 / Draw Call Comparison。Tags: Unity, Rendering, Editor, URP, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
       "relation_refs": [],
@@ -8525,6 +8963,37 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-F8A7C45910BF",
+      "title": "Knowledge Catalog で AI エージェントに社内の知識を渡す基盤づくり – ミッション型インターン体験記",
+      "source_uri": "https://developers.cyberagent.co.jp/blog/archives/67259/",
+      "drive_file_id": null,
+      "publisher": "CyberAgent Developers Blog",
+      "kind": "website",
+      "topics": [
+        "Knowledge Catalog / Open Knowledge Format / Context Engineering / Agent Knowledge Retrieval / Tenant Isolation"
+      ],
+      "tags": [
+        "AIAgent",
+        "AI",
+        "LLM"
+      ],
+      "summary": "Catalog entry: Knowledge Catalog で AI エージェントに社内の知識を渡す基盤づくり – ミッション型インターン体験記。Topics: Knowledge Catalog / Open Knowledge Format / Context Engineering / Agent Knowledge Retrieval / Tenant Isolation。Tags: AIAgent, AI, LLM",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-AI-AGENT-ENGINEERING"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -8624,6 +9093,10 @@
         {
           "resource_id": "RES-20260904-026",
           "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-F8A7C45910BF",
+          "role": "overview"
         }
       ]
     },
@@ -8713,6 +9186,10 @@
         },
         {
           "resource_id": "RES-20260904-027",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-874A9E59108A",
           "role": "overview"
         }
       ]
