@@ -45,12 +45,15 @@ jobs:
           from pathlib import Path
 
           request = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
-          if not isinstance(request, dict) or request != {
-              'mode': 'refresh-generated-site-icons'
-          }:
-              raise SystemExit('Only the explicit generated-icon refresh operation is allowed')
+          if not isinstance(request, dict) or request not in (
+              {'mode': 'refresh-generated-site-icons'},
+              {'mode': 'refresh-all-site-icons'},
+          ):
+              raise SystemExit('Only explicit bounded site-icon refresh operations are allowed')
           PY
           echo "request=$request" >> "$GITHUB_OUTPUT"
+          mode="$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["mode"])' "$request")"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python 3.12
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -64,8 +67,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python tools/site_icon.py backfill --refresh-generated --workers 4 |
-            tee "$RUNNER_TEMP/site-icon-refresh-report.json"
+          if [[ "${{ steps.request.outputs.mode }}" == 'refresh-all-site-icons' ]]; then
+            python tools/site_icon.py backfill --refresh --workers 4 |
+              tee "$RUNNER_TEMP/site-icon-refresh-report.json"
+          else
+            python tools/site_icon.py backfill --refresh-generated --workers 4 |
+              tee "$RUNNER_TEMP/site-icon-refresh-report.json"
+          fi
 
       - name: Show actual upgrades and remaining generated placeholders
         shell: bash
@@ -85,8 +93,11 @@ jobs:
               f"- Generated placeholders remaining: {report['generated']}",
               f"- Refresh attempts: {report['attemptedHosts']}",
               f"- Upgraded to site-provided: {len(report['upgradedHosts'])}",
+              f"- Higher-resolution existing icons: {len(report.get('improvedExistingHosts', []))}",
           ]
           lines += [f"- Upgraded: {host}" for host in report['upgradedHosts']]
+          lines += [f"- Higher-resolution replacement: {host}"
+                    for host in report.get('improvedExistingHosts', [])]
           lines += [f"- Still pending: {host}" for host in report.get('pendingHosts', [])]
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
               output.write('\n'.join(lines) + '\n')

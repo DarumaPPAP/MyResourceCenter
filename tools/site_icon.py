@@ -178,7 +178,7 @@ def _public_dns(host: str) -> bool:
 
 
 def fetch_icon_bytes(url: str) -> tuple[bytes, str]:
-    """Download one same-host HTTPS icon with DNS, redirect, and size bounds."""
+    """Download a declared HTTPS icon, pinning redirects to its own public host."""
     try:
         host = website_host(url)
         if not _safe_icon_url(url, host) or not _public_dns(host):
@@ -240,7 +240,12 @@ def _icon_urls(canonical_url: str, html: str | None, host: str) -> list[str]:
                     candidate = urlunsplit(("https", parsed.netloc, parsed.path, parsed.query, ""))
             except ValueError:
                 continue
-            if _safe_icon_url(candidate, host) and candidate not in urls:
+            # A page may explicitly declare its favicon on a separate HTTPS CDN.
+            # Only URLs from rel=icon/apple-touch-icon are considered; never infer
+            # cross-host icon endpoints or follow redirects across icon hosts.
+            if (_safe_icon_url(candidate, website_host(candidate))
+                    and not urlsplit(candidate).path.lower().endswith(".svg")
+                    and candidate not in urls):
                 urls.append(candidate)
     host_url = _url_host_part(host)
     fallback = f"https://{host_url}/favicon.ico"
@@ -392,7 +397,7 @@ def audit_site_icons(root: Path) -> dict:
 
 
 def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None, refresh: bool = False, fetch_external: bool = True) -> str:
-    """Prefer same-host HTTPS site icons; fall back to a deterministic local PNG."""
+    """Prefer the highest-resolution safe site-declared raster favicon."""
     try:
         host = website_host(canonical_url)
         relative_path = site_icon_path(host)
@@ -411,14 +416,39 @@ def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None
                       and old_entry.get("sha256") == hashlib.sha256(target.read_bytes()).hexdigest())
     if recorded_valid and not refresh:
         return "READY"
+    # A source favicon may be only 16x16 even when a 180x180 touch icon is
+    # declared later in the page. Compare normalized raster dimensions.
+    old_quality = (-1, -1)
+    if recorded_valid and old_entry["origin"] == "site-provided":
+        with Image.open(io.BytesIO(target.read_bytes())) as image:
+            old_quality = (min(image.size), image.width * image.height)
+
+    best_png = None
+    best_quality = (-1, -1)
+    fallback = f"https://{_url_host_part(host)}/favicon.ico"
     for url in (_icon_urls(canonical_url, html, host) if fetch_external else []):
+        # The conventional /favicon.ico path is a fallback, not a reason to
+        # replace a usable page-declared icon with a smaller graphic.
+        if best_png is not None and url == fallback:
+            continue
         try:
             data, content_type = fetch_icon_bytes(url)
             normalized = normalize_icon_bytes(data, content_type)
+            with Image.open(io.BytesIO(normalized)) as image:
+                quality = (min(image.size), image.width * image.height)
         except (ValueError, OSError):
             continue
-        if _write_icon(Path(root), relative_path, normalized):
-            _record_provenance(root, host, "site-provided", normalized, "success")
+        if quality > best_quality:
+            best_png, best_quality = normalized, quality
+        if best_quality[0] >= 256:
+            break
+
+    # Never replace a verified real favicon with a lower-resolution candidate.
+    if best_png is not None:
+        if recorded_valid and old_entry["origin"] == "site-provided" and best_quality <= old_quality:
+            return "READY"
+        if _write_icon(Path(root), relative_path, best_png):
+            _record_provenance(root, host, "site-provided", best_png, "success")
             return "READY"
     # Never replace a previously verified site-provided icon on a temporary fetch failure.
     if recorded_valid:
@@ -443,6 +473,8 @@ def backfill_site_icons(root: Path, *, refresh: bool = False,
     provenance = _read_provenance(root)["hosts"]
     initial_generated = {host for host in hosts
                          if provenance.get(host, {}).get("origin") == "generated"}
+    initial_site_provided = {host: provenance[host].get("sha256") for host in hosts
+                             if provenance.get(host, {}).get("origin") == "site-provided"}
 
     def update(item: tuple[str, str]) -> tuple[str, str, bool]:
         host, url = item
@@ -462,6 +494,10 @@ def backfill_site_icons(root: Path, *, refresh: bool = False,
     updated = _read_provenance(root)["hosts"]
     report["upgradedHosts"] = sorted(host for host in initial_generated
                                      if updated.get(host, {}).get("origin") == "site-provided")
+    report["improvedExistingHosts"] = sorted(
+        host for host, previous_sha in initial_site_provided.items()
+        if updated.get(host, {}).get("origin") == "site-provided"
+        and updated[host].get("sha256") != previous_sha)
     report["pendingHosts"] = [host for host, status in outcomes.items() if status != "READY"]
     return report
 
