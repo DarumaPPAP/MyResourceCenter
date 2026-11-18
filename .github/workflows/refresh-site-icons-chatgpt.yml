@@ -1,0 +1,139 @@
+name: Backfill Site Icons from ChatGPT
+
+# ChatGPT requests a bounded retry by pushing one data-only request branch.
+# Real site-provided favicons replace generated placeholders when safe to fetch.
+on:
+  push:
+    branches:
+      - 'maintenance/site-icons/**'
+    paths:
+      - 'sources/websites/maintenance/site-icon-refresh-request.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-site-icons-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'DarumaPPAP/MyResourceCenter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out isolated maintenance branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Verify explicit, data-only request
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          mapfile -d '' -t changed < <(git diff --name-only -z origin/main...HEAD)
+          request='sources/websites/maintenance/site-icon-refresh-request.json'
+          if (( ${#changed[@]} != 1 )) || [[ "${changed[0]}" != "$request" ]]; then
+            echo '::error::Only the fixed site-icon refresh request file may differ from main.'
+            exit 1
+          fi
+          python - "$request" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          request = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          if not isinstance(request, dict) or request != {
+              'mode': 'refresh-generated-site-icons'
+          }:
+              raise SystemExit('Only the explicit generated-icon refresh operation is allowed')
+          PY
+          echo "request=$request" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned thumbnail codec
+        run: python -m pip install --requirement tools/thumbnail-requirements.txt
+
+      - name: Retry generated Site Icons using the existing bounded fetcher
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/site_icon.py backfill --refresh-generated --workers 4 |
+            tee "$RUNNER_TEMP/site-icon-refresh-report.json"
+
+      - name: Show actual upgrades and remaining generated placeholders
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/site-icon-refresh-report.json" <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          lines = [
+              '## Site Icon refresh',
+              f"- Public hosts: {report['hosts']}",
+              f"- Site-provided: {report['siteProvided']}",
+              f"- Generated placeholders remaining: {report['generated']}",
+              f"- Refresh attempts: {report['attemptedHosts']}",
+              f"- Upgraded to site-provided: {len(report['upgradedHosts'])}",
+          ]
+          lines += [f"- Upgraded: {host}" for host in report['upgradedHosts']]
+          lines += [f"- Still pending: {host}" for host in report.get('pendingHosts', [])]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+              output.write('\n'.join(lines) + '\n')
+          if report['problems'] or report.get('pendingHosts'):
+              raise SystemExit('Site Icon refresh produced invalid or pending assets')
+          PY
+
+      - name: Validate source and public boundary after refresh
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/site_icon.py audit --strict
+          python tools/validate_library.py
+          python tools/validate_safe_pipeline.py
+
+      - name: Commit only real icon upgrades to the maintenance branch
+        shell: bash
+        env:
+          REQUEST: ${{ steps.request.outputs.request }}
+        run: |
+          set -euo pipefail
+          git add -A -- catalog/site-icon-provenance.json assets/generated/site-icons
+          while IFS= read -r -d '' file; do
+            case "$file" in
+              catalog/site-icon-provenance.json|assets/generated/site-icons/*.png) ;;
+              *) echo "::error::Unexpected staged file: $file"; exit 1 ;;
+            esac
+          done < <(git diff --cached --name-only -z)
+          if git diff --cached --quiet; then
+            echo 'No better source-provided icons were retrieved; no publication PR needed.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # A request is an execution trigger, not canonical repository data.
+          # Remove it from the branch so a PR contains only reviewed icon assets.
+          git rm -- "$REQUEST"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'fix(websites): replace generated icons with verified site-provided favicons'
+          git push origin "HEAD:${GITHUB_REF}"
+          echo 'Icon upgrades pushed. Open and validate a Source PR before merging.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Retain refresh report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+        with:
+          name: site-icon-refresh-report
+          path: ${{ runner.temp }}/site-icon-refresh-report.json
+          if-no-files-found: ignore
+          retention-days: 7
