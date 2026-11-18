@@ -92,6 +92,17 @@ class SiteIconTests(unittest.TestCase):
             'https://example.com/favicon.ico'
         ])
 
+    def test_malformed_page_declared_icons_are_skipped_without_aborting_batch(self):
+        html = ('<link rel="icon" href="data:image/png;base64,deadbeef">'
+                '<link rel="icon" href="javascript:alert(1)">'
+                '<link rel="icon" href="mailto:somebody@example.com">'
+                '<link rel="icon" href="https://cdn.example.net/icon.png">')
+        self.assertEqual(site_icon._icon_urls(
+            'https://example.com/article', html, 'example.com'), [
+                'https://cdn.example.net/icon.png',
+                'https://example.com/favicon.ico',
+            ])
+
     def test_icon_download_blocks_private_declared_cdn_before_transport(self):
         with patch.object(site_icon, '_public_dns', return_value=False), \
              patch.object(site_icon, 'build_opener',
