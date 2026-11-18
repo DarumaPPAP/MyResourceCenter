@@ -173,10 +173,13 @@ The Portal importer uses legacy static catalog shards for compatibility. New Web
 ## Required Website Site Icons
 
 Every public Website host must have a valid local PNG in `assets/generated/site-icons/<host>.png`.
-The private `catalog/site-icon-provenance.json` records whether each image was acquired
-from the site (`site-provided`) or deterministically generated (`generated`), plus
-its SHA-256 and the most recent acquisition outcome. The initial generated assets are
-marked `not-attempted`: they are **not** claimed to be official favicons.
+The private `catalog/site-icon-provenance.json` records whether each image was
+obtained directly from the source website (`site-provided`), fetched as a
+**last resort** from a favicon API (`provider`, with Google S2 or DuckDuckGo
+recorded separately), or deterministically generated (`generated`). It also
+records SHA-256 and the most recent acquisition outcome. An API result is
+**not proof of the site's official logo**: providers can return generic icons.
+The initial generated assets are **not** claimed to be official favicons.
 
 ```bash
 python tools/site_icon.py audit --strict
@@ -186,5 +189,12 @@ python tools/site_icon.py backfill --refresh
 ```
 
 A fetch failure never overwrites a previously verified site-provided image.
+For missing source favicons, a bounded GitHub Actions backfill tries fixed
+HTTPS Google S2 and DuckDuckGo endpoints. Reject unsupported/non-raster and
+under-32px results; cache accepted PNGs locally. Browser visitors never request
+the provider endpoints directly. These services are **not supported contractual
+APIs**, so the flow remains functional when they fail. `provider` icons must
+never be reported as confirmed source-provided favicons.
+
 Do not add network fetching to PR validation. The Portal consumes only validated
 public PNG files; acquisition provenance remains private in MyResourceCenter.
