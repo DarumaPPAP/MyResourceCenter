@@ -10,11 +10,11 @@
     },
     "3dnchu.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "b963f183d2cfb4c7eb103b5135bf5d27cfb8c87b01a1fa25a9befc8405ecbe28"
+      "origin": "site-provided",
+      "sha256": "63ac41e141f48c594ca2002767993fabc6bb67f53518f930c74f9c1d6c2f616b"
     },
     "advances.realtimerendering.com": {
       "lastFetch": {
@@ -50,11 +50,11 @@
     },
     "arxiv.org": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "dbd612e47fb576c203203c610a9c2d8d76044c254a8d6eb0f1d9df070e264567"
+      "origin": "site-provided",
+      "sha256": "255db4f37c367c7397412eadf24d87480c31047a5c90be8277be37d2a8a466ff"
     },
     "automaton-media.com": {
       "lastFetch": {
@@ -82,11 +82,11 @@
     },
     "catlikecoding.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "e6fe9f2be67c6dd83fb802ebc0e8ac872650bf074974e53601ad258a55755cc3"
+      "origin": "site-provided",
+      "sha256": "f71356b71296c6e60091f6bd7e2548b0cf980ed407fe0c2b7953beb456865763"
     },
     "cerbion.net": {
       "lastFetch": {
@@ -218,11 +218,11 @@
     },
     "infiniteloop.co.jp": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "16a0631f1ee1cf760e0b1739809ca1fd6da6483f739ca9595a1cb2a5ef7727d2"
+      "origin": "site-provided",
+      "sha256": "c32b04d42e050affc36719f2e71824c192327ba867ab2b1339ebd0188471580f"
     },
     "info.atcoder.jp": {
       "lastFetch": {
@@ -298,11 +298,11 @@
     },
     "pc.watch.impress.co.jp": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "76a6fe3f21a1e0f70c3a5f2971f2bf2f34d8711cb432927188edac56206d560b"
+      "origin": "site-provided",
+      "sha256": "42688cad6c84369b60857dc95709d5ca01562fe2a42a7da1ae0d729e560314ba"
     },
     "qiita.com": {
       "lastFetch": {
@@ -362,11 +362,11 @@
     },
     "tech.sumzap.co.jp": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "aa27726491cef7403c3f389358869a9a2dce9507343e977123ca146b26ad2902"
+      "origin": "site-provided",
+      "sha256": "c151e33711b350d9cdb4fc821e6dd0484a224d8c6935a6a7abea57f195269a20"
     },
     "techartnomad.tistory.com": {
       "lastFetch": {
@@ -514,11 +514,11 @@
     },
     "www.youtube.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "a1e1637f5e240aff7af5a9219d5835cec5b64dcb8f8396e49d3700626155b56e"
+      "origin": "site-provided",
+      "sha256": "26ad1e8f4c01bafec894b9de225bc9bbd0efbdd559a7cffda280cadaa258d042"
     },
     "zenn.dev": {
       "lastFetch": {
