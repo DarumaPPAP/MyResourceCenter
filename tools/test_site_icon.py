@@ -125,7 +125,9 @@ class SiteIconTests(unittest.TestCase):
             self.assertTrue(target.is_symlink())
 
     def test_fetch_failure_generates_a_tracked_fallback(self):
-        with tempfile.TemporaryDirectory() as temp, patch.object(site_icon,'fetch_icon_bytes',side_effect=OSError('offline')):
+        with tempfile.TemporaryDirectory() as temp, \
+             patch.object(site_icon,'fetch_icon_bytes',side_effect=OSError('offline')), \
+             patch.object(site_icon,'fetch_service_icon_bytes',side_effect=OSError('offline')):
             root = Path(temp)
             self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
             path = root / site_icon.site_icon_path('example.com')
@@ -136,7 +138,8 @@ class SiteIconTests(unittest.TestCase):
     def test_generated_cache_is_not_retried_implicitly_but_can_be_refreshed(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
-            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')):
+            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')), \
+                 patch.object(site_icon, 'fetch_service_icon_bytes', side_effect=OSError('offline')):
                 self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
             with patch.object(site_icon, 'fetch_icon_bytes', side_effect=AssertionError('must not retry')):
                 self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
@@ -241,7 +244,8 @@ class SiteIconTests(unittest.TestCase):
                 root, 'example.com', 'generated', original, 'failed', 'initial-no-network')
             with patch.object(site_icon, 'fetch_icon_page_html',
                               return_value='<link rel="icon" href="/missing.png">'), \
-                 patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')):
+                 patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')), \
+                 patch.object(site_icon, 'fetch_service_icon_bytes', side_effect=OSError('offline')):
                 report = site_icon.backfill_site_icons(root, refresh_generated=True)
             self.assertEqual(report['attemptedHosts'], 1)
             self.assertEqual(report['upgradedHosts'], [])
@@ -288,6 +292,67 @@ class SiteIconTests(unittest.TestCase):
         self.assertEqual(len(urls), site_icon.MAX_ICON_CANDIDATES)
         self.assertEqual(urls[0], 'https://example.com/icon-0.png')
         self.assertEqual(urls[-1], 'https://example.com/favicon.ico')
+
+    def test_provider_fallback_is_cached_and_not_called_on_repeat(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            calls = []
+
+            def service(url, provider):
+                calls.append((provider, url))
+                return png_bytes((128 if provider == 'google-s2' else 64, 128 if provider == 'google-s2' else 64)), 'image/png'
+
+            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')), \
+                 patch.object(site_icon, 'fetch_service_icon_bytes', side_effect=service):
+                self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
+            self.assertEqual([entry[0] for entry in calls], ['google-s2', 'duckduckgo'])
+            self.assertTrue(calls[0][1].startswith('https://www.google.com/s2/favicons?'))
+            entry = site_icon._read_provenance(root)['hosts']['example.com']
+            self.assertEqual(entry['origin'], 'provider')
+            self.assertEqual(entry['lastFetch']['reason'], 'google-s2')
+            with patch.object(site_icon, 'fetch_service_icon_bytes',
+                              side_effect=AssertionError('provider should not be called')):
+                self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
+
+    def test_provider_tiny_images_rejected_and_no_network_when_disabled(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')), \
+                 patch.object(site_icon, 'fetch_service_icon_bytes',
+                              return_value=(png_bytes((16, 16)), 'image/png')):
+                self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article'), 'READY')
+            self.assertEqual(site_icon._read_provenance(root)['hosts']['example.com']['origin'], 'generated')
+        with tempfile.TemporaryDirectory() as temp:
+            with patch.object(site_icon, 'fetch_service_icon_bytes',
+                              side_effect=AssertionError('provider must not be used')):
+                self.assertEqual(site_icon.acquire_site_icon(Path(temp), 'https://example.com/article',
+                                                             fetch_external=False), 'READY')
+
+    def test_site_provided_icon_not_replaced_by_provider_even_on_refresh(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            png = png_bytes((32, 32))
+            target = root / site_icon.site_icon_path('example.com')
+            target.parent.mkdir(parents=True)
+            target.write_bytes(png)
+            site_icon._record_provenance(root, 'example.com', 'site-provided', png, 'success')
+            with patch.object(site_icon, 'fetch_icon_bytes', side_effect=OSError('offline')), \
+                 patch.object(site_icon, 'fetch_service_icon_bytes',
+                              side_effect=AssertionError('provider must not overwrite site-provided')):
+                self.assertEqual(site_icon.acquire_site_icon(root, 'https://example.com/article',
+                                                             refresh=True), 'READY')
+            self.assertEqual(target.read_bytes(), png)
+
+    def test_service_redirect_rejects_arbitrary_cross_host(self):
+        with patch.object(site_icon, '_public_dns', return_value=True):
+            redirect = site_icon._ServiceRedirect('google-s2')
+            self.assertIsNone(redirect.redirect_request(None, None, 302, 'Found', {},
+                'https://example.evil/favicon.png'))
+            self.assertIsNone(redirect.redirect_request(None, None, 302, 'Found', {},
+                'http://t1.gstatic.com/faviconV2'))
+            self.assertTrue(site_icon._service_host_allowed('google-s2', 't1.gstatic.com'))
+            self.assertFalse(site_icon._service_host_allowed('duckduckgo', 't1.gstatic.com'))
+            self.assertEqual(site_icon._favicon_service_urls('127.0.0.1'), [])
 
     def test_backfill_rejects_unbounded_concurrency(self):
         with tempfile.TemporaryDirectory() as temp:
