@@ -58,11 +58,11 @@
     },
     "automaton-media.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "google-s2",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "dafe00832d4a3896fea61017d3465586ee6a2171581450ee05cb2052e3e370aa"
+      "origin": "provider",
+      "sha256": "eac284734c0e40b5a7c0c68c4e8105bddb490c15dd9a19010cd7167f875d02df"
     },
     "blog.sge-coretech.com": {
       "lastFetch": {
@@ -170,19 +170,19 @@
     },
     "engineering.cocone.io": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "google-s2",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "d0ab9c0c682809b497291af5b798a220351742806cffff974f0de7bd16660589"
+      "origin": "provider",
+      "sha256": "15956d24313b84311b587e39f81554f9a1367a6d64c3d78451eec57823c25ea0"
     },
     "gamedev.net": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "google-s2",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "13e8691255efdfe64a96d38920a0f0af69f93b230e5f87458c070fb1fe108a3f"
+      "origin": "provider",
+      "sha256": "1620c7dff283fccbf7dc3cadbe0b07262b51825c6eef3e5d2e7573d2b1bfe0b3"
     },
     "gamemakers.jp": {
       "lastFetch": {
@@ -426,11 +426,11 @@
     },
     "www.chiba-u.ac.jp": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "google-s2",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "d850630f291664b72a2149a1763e74f7eb812194b82ff61d6d32c3b360c7507e"
+      "origin": "provider",
+      "sha256": "f4dbc0d56901109d5798d7c42fdafa8adc1bced29ec0dc14581767838f1e2752"
     },
     "www.docswell.com": {
       "lastFetch": {
@@ -466,11 +466,11 @@
     },
     "www.project-asura.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "google-s2",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "df4b25609fa16b0f61eee984318aa0d8f195106e38b454fb63dec023112b63a7"
+      "origin": "provider",
+      "sha256": "8ded11c505eac891477c6a1fc764b2def3e634a82486dfeaabe296e405d49be2"
     },
     "www.reddit.com": {
       "lastFetch": {
@@ -506,11 +506,11 @@
     },
     "www.unrealengine.com": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "google-s2",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "b604f24ba18cea6b960b35f16525ca72a2f41b38ec9e998bb7783d2546449308"
+      "origin": "provider",
+      "sha256": "8af57c83e3002ac3dfb5f33a117ba11daaeec10b5ab4e2a593b7bd694f47b0f4"
     },
     "www.youtube.com": {
       "lastFetch": {
