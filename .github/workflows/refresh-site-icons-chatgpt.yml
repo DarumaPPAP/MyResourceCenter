@@ -90,12 +90,15 @@ jobs:
               '## Site Icon refresh',
               f"- Public hosts: {report['hosts']}",
               f"- Site-provided: {report['siteProvided']}",
+              f"- API provider (not site-verified): {report.get('provider', 0)}",
               f"- Generated placeholders remaining: {report['generated']}",
               f"- Refresh attempts: {report['attemptedHosts']}",
               f"- Upgraded to site-provided: {len(report['upgradedHosts'])}",
               f"- Higher-resolution existing icons: {len(report.get('improvedExistingHosts', []))}",
           ]
           lines += [f"- Upgraded: {host}" for host in report['upgradedHosts']]
+          lines += [f"- API provider fallback: {host}"
+                    for host in report.get('providerUpgradedHosts', [])]
           lines += [f"- Higher-resolution replacement: {host}"
                     for host in report.get('improvedExistingHosts', [])]
           lines += [f"- Still pending: {host}" for host in report.get('pendingHosts', [])]
