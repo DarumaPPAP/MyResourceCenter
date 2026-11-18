@@ -200,7 +200,10 @@ def fetch_icon_bytes(url: str) -> tuple[bytes, str]:
 
 def _favicon_service_urls(site_host: str) -> list[tuple[str, str]]:
     """Use fixed third-party endpoints, never a URL supplied by page HTML."""
-    if ":" in site_host or not re.fullmatch(r"[a-z0-9.-]{3,253}", site_host):
+    reserved = (".localhost", ".local", ".internal", ".test", ".invalid",
+                ".example", ".onion", ".arpa")
+    if (":" in site_host or not re.fullmatch(r"[a-z0-9.-]{3,253}", site_host)
+            or "." not in site_host or site_host.endswith(reserved)):
         return []
     try:
         ipaddress.ip_address(site_host)
