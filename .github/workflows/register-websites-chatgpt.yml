@@ -1,0 +1,156 @@
+name: Register Websites from ChatGPT
+
+# GitHub connector creates one new request branch and pushes only intake metadata.
+# The canonical CLI runs on Actions, never on the user's local machine.
+on:
+  push:
+    branches:
+      - 'registration/websites/**'
+    paths:
+      - 'sources/websites/intake/*-websites-request.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: register-websites-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  register:
+    if: github.repository == 'DarumaPPAP/MyResourceCenter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out registration branch
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+
+      - name: Validate branch scope and registration intent
+        id: request
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          mapfile -d '' -t changed < <(git diff --name-only -z origin/main...HEAD)
+          if (( ${#changed[@]} != 1 )); then
+            echo '::error::Registration branch must change exactly one intake JSON file against main.'
+            exit 1
+          fi
+          request="${changed[0]}"
+          if [[ ! "$request" =~ ^sources/websites/intake/[0-9]{4}-[0-9]{2}-[0-9]{2}-websites-request\.json$ ]]; then
+            echo '::error::Unexpected changed path; control files must not be part of registration branches.'
+            exit 1
+          fi
+          echo "request=$request" >> "$GITHUB_OUTPUT"
+          python - "$request" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          data = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          if not isinstance(data, dict) or data.get('mode') != 'batch-input-public-metadata':
+              raise SystemExit('Registration requires explicit public-metadata mode')
+          websites = data.get('websites')
+          if not isinstance(websites, list) or not 1 <= len(websites) <= 50:
+              raise SystemExit('Registration requires 1-50 website entries')
+          if any(not isinstance(entry, dict) or not isinstance(entry.get('url'), str)
+                 or 'html' in entry for entry in websites):
+              raise SystemExit('Website entries must be URL metadata only; raw HTML is not permitted')
+          urls = [entry['url'] for entry in websites]
+          if len(urls) != len(set(urls)):
+              raise SystemExit('Registration request contains duplicate URLs')
+          pending = data.get('pending', [])
+          if not isinstance(pending, list) or any(not isinstance(item, dict) for item in pending):
+              raise SystemExit('pending must be a list of metadata objects')
+          if any(item.get('url') in urls for item in pending):
+              raise SystemExit('Pending source must not also appear in websites')
+          print(f'Validated {len(websites)} candidates and {len(pending)} pending items')
+          PY
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: '3.12'
+
+      - name: Install pinned thumbnail codec
+        run: python -m pip install --requirement tools/thumbnail-requirements.txt
+
+      - name: Register through the canonical batch CLI
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/register_websites_batch.py \
+            --input "${{ steps.request.outputs.request }}" \
+            --workers 4 --public | tee "$RUNNER_TEMP/website-registration-report.json"
+
+      - name: Require full registration and report per-URL results
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/website-registration-report.json" "${{ steps.request.outputs.request }}" <<'PY'
+          import json
+          import os
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8'))
+          request = json.loads(Path(sys.argv[2]).read_text(encoding='utf-8'))
+          expected = len(request['websites'])
+          registered = report.get('registered', 0)
+          skipped = report.get('skipped', 0)
+          lines = ['## Website registration result', f'- Expected: {expected}',
+                   f'- REGISTERED: {registered}', f'- SKIPPED: {skipped}']
+          for item in report.get('results', []):
+              lines.append(f"- {item.get('status', 'UNKNOWN')}: {item.get('url', '')}"
+                           f" ({item.get('reason', '')})")
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+              output.write('\n'.join(lines) + '\n')
+          if report.get('attempted') != expected or registered != expected or skipped != 0:
+              raise SystemExit('Not all sources were registered; do not commit partial output')
+          PY
+
+      - name: Regenerate deterministic Reference Snapshot
+        run: python tools/build_reference_snapshot.py
+
+      - name: Validate Catalog and public boundary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/validate_knowledge_brain.py
+          python tools/validate_reference_snapshot.py
+          python tools/validate_catalog_schema.py
+          python tools/validate_library.py
+          python tools/site_icon.py audit --strict
+          python tools/validate_safe_pipeline.py
+
+      - name: Commit validated derived files to the same branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          git add -A -- catalog generated/ai generated/reference assets/generated/site-icons
+          while IFS= read -r -d '' changed; do
+            case "$changed" in
+              catalog/*|generated/ai/*|generated/reference/*|assets/generated/site-icons/*) ;;
+              *) echo "::error::Unexpected staged path: $changed"; exit 1 ;;
+            esac
+          done < <(git diff --cached --name-only -z)
+          if git diff --cached --quiet; then
+            echo '::error::Canonical CLI produced no tracked Catalog changes.'
+            exit 1
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'feat(websites): register verified sources using canonical batch CLI'
+          git push origin "HEAD:${GITHUB_REF}"
+          echo 'Generated data pushed. Open a PR now to run Required CI on the final HEAD.' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Preserve registration report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v4.6.2
+        with:
+          name: website-registration-report
+          path: ${{ runner.temp }}/website-registration-report.json
+          if-no-files-found: ignore
+          retention-days: 7
