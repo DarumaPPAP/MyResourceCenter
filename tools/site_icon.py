@@ -17,7 +17,7 @@ import re
 import socket
 import tempfile
 from urllib.error import URLError
-from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.parse import quote, urlencode, urljoin, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener, getproxies
 
 from PIL import Image, UnidentifiedImageError
@@ -197,6 +197,83 @@ def fetch_icon_bytes(url: str) -> tuple[bytes, str]:
         raise ValueError("Site Icon could not be acquired safely") from exc
 
 
+
+def _favicon_service_urls(site_host: str) -> list[tuple[str, str]]:
+    """Use fixed third-party endpoints, never a URL supplied by page HTML."""
+    reserved = (".localhost", ".local", ".internal", ".test", ".invalid",
+                ".example", ".onion", ".arpa")
+    if (":" in site_host or not re.fullmatch(r"[a-z0-9.-]{3,253}", site_host)
+            or "." not in site_host or site_host.endswith(reserved)):
+        return []
+    try:
+        ipaddress.ip_address(site_host)
+        return []
+    except ValueError:
+        pass
+    return [
+        ("google-s2", "https://www.google.com/s2/favicons?" + urlencode({
+            "domain": site_host, "sz": "128"
+        })),
+        ("duckduckgo", "https://icons.duckduckgo.com/ip3/" + quote(site_host, safe=".-") + ".ico"),
+    ]
+
+
+def _service_host_allowed(provider: str, host: str) -> bool:
+    if provider == "google-s2":
+        return host == "www.google.com" or host.endswith(".gstatic.com")
+    if provider == "duckduckgo":
+        return host == "icons.duckduckgo.com"
+    return False
+
+
+class _ServiceRedirect(HTTPRedirectHandler):
+    """A Google favicon redirect may go to Google-owned gstatic; never elsewhere."""
+    max_redirections = 4
+
+    def __init__(self, provider: str):
+        super().__init__()
+        self.provider = provider
+
+    def redirect_request(self, request, file_pointer, code, message, headers, new_url):
+        try:
+            host = website_host(new_url)
+        except ValueError:
+            return None
+        if not (_service_host_allowed(self.provider, host)
+                and _safe_icon_url(new_url, host) and _public_dns(host)):
+            return None
+        return super().redirect_request(request, file_pointer, code, message, headers, new_url)
+
+
+def fetch_service_icon_bytes(url: str, provider: str) -> tuple[bytes, str]:
+    """Fetch from an explicitly allowed provider, with bounded public HTTPS redirects."""
+    try:
+        host = website_host(url)
+        if not (_service_host_allowed(provider, host) and _safe_icon_url(url, host)
+                and _public_dns(host)):
+            raise ValueError("Unapproved favicon service URL")
+        request = Request(url, headers={
+            "User-Agent": "MyResourceCenter-SiteIcon/1.0",
+            "Accept": "image/png,image/webp,image/jpeg,image/gif,image/x-icon",
+        })
+        opener = build_opener(_ServiceRedirect(provider))
+        with opener.open(request, timeout=8) as response:
+            final_host = website_host(response.geturl())
+            if response.getcode() != 200 or not (
+                _service_host_allowed(provider, final_host)
+                and _safe_icon_url(response.geturl(), final_host)
+                and _public_dns(final_host)
+            ):
+                raise ValueError("Unapproved favicon service response")
+            mime = response.headers.get("Content-Type", "")
+            data = response.read(MAX_ICON_BYTES + 1)
+        if len(data) > MAX_ICON_BYTES:
+            raise ValueError("Favicon service response exceeds 512 KiB")
+        return data, mime
+    except (URLError, TimeoutError, OSError) as exc:
+        raise ValueError("Favicon service fetch failed safely") from exc
+
+
 MAX_ICON_PAGE_BYTES = 256 * 1024
 ICON_PAGE_TIMEOUT = 5
 MAX_ICON_CANDIDATES = 5
@@ -372,7 +449,7 @@ def _public_hosts(root: Path) -> dict[str, str]:
 def audit_site_icons(root: Path) -> dict:
     """Offline check. Files, rather than status fields, decide whether an icon is READY."""
     manifest = _read_provenance(root)
-    problems, generated, provided = [], [], []
+    problems, generated, provided, providers = [], [], [], []
     hosts = _public_hosts(root)
     for host in hosts:
         relative = site_icon_path(host)
@@ -381,7 +458,7 @@ def audit_site_icons(root: Path) -> dict:
             problems.append({"host": host, "reason": "missing_or_invalid"})
             continue
         entry = manifest["hosts"].get(host)
-        if not isinstance(entry, dict) or entry.get("origin") not in {"site-provided", "generated"}:
+        if not isinstance(entry, dict) or entry.get("origin") not in {"site-provided", "provider", "generated"}:
             problems.append({"host": host, "reason": "missing_provenance"})
             continue
         if hashlib.sha256(target.read_bytes()).hexdigest() != entry.get("sha256"):
@@ -389,12 +466,14 @@ def audit_site_icons(root: Path) -> dict:
             continue
         if entry["origin"] == "generated":
             generated.append(host)
+        elif entry["origin"] == "provider":
+            providers.append(host)
         else:
             provided.append(host)
     return {
-        "hosts": len(hosts), "ready": len(generated) + len(provided),
-        "siteProvided": len(provided), "generated": len(generated),
-        "generatedHosts": generated, "problems": problems,
+        "hosts": len(hosts), "ready": len(generated) + len(provided) + len(providers),
+        "siteProvided": len(provided), "provider": len(providers), "generated": len(generated),
+        "providerHosts": providers, "generatedHosts": generated, "problems": problems,
     }
 
 
@@ -414,14 +493,14 @@ def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None
     except (ValueError, OSError, json.JSONDecodeError):
         return "PENDING_SITE_ICON"
     recorded_valid = (old_valid and isinstance(old_entry, dict)
-                      and old_entry.get("origin") in {"site-provided", "generated"}
+                      and old_entry.get("origin") in {"site-provided", "provider", "generated"}
                       and old_entry.get("sha256") == hashlib.sha256(target.read_bytes()).hexdigest())
     if recorded_valid and not refresh:
         return "READY"
     # A source favicon may be only 16x16 even when a 180x180 touch icon is
     # declared later in the page. Compare normalized raster dimensions.
     old_quality = (-1, -1)
-    if recorded_valid and old_entry["origin"] == "site-provided":
+    if recorded_valid and old_entry["origin"] in {"site-provided", "provider"}:
         with Image.open(io.BytesIO(target.read_bytes())) as image:
             old_quality = (min(image.size), image.width * image.height)
 
@@ -452,7 +531,32 @@ def acquire_site_icon(root: Path, canonical_url: str, *, html: str | None = None
         if _write_icon(Path(root), relative_path, best_png):
             _record_provenance(root, host, "site-provided", best_png, "success")
             return "READY"
-    # Never replace a previously verified site-provided icon on a temporary fetch failure.
+    # A service is a last resort, not the canonical favicon source. Cache the
+    # decoded bytes locally so visitors never call third parties from Portal.
+    # Do not use an API-derived icon to overwrite a verified site-provided icon.
+    if fetch_external and (not recorded_valid or old_entry["origin"] != "site-provided"):
+        api_png, api_quality, api_name = None, (-1, -1), ""
+        for provider, url in _favicon_service_urls(host):
+            try:
+                data, content_type = fetch_service_icon_bytes(url, provider)
+                normalized = normalize_icon_bytes(data, content_type)
+                with Image.open(io.BytesIO(normalized)) as image:
+                    quality = (min(image.size), image.width * image.height)
+            except (ValueError, OSError):
+                continue
+            # Reject 16px generic/low-quality results, but do not equate
+            # larger images with a verified brand identity.
+            if quality[0] < 32:
+                continue
+            if quality > api_quality:
+                api_png, api_quality, api_name = normalized, quality, provider
+        if api_png is not None and (not recorded_valid
+                                    or old_entry["origin"] == "generated"
+                                    or api_quality > old_quality):
+            if _write_icon(Path(root), relative_path, api_png):
+                _record_provenance(root, host, "provider", api_png, "success", api_name)
+                return "READY"
+    # Keep existing verified icons if the site and provider endpoints fail.
     if recorded_valid:
         _record_provenance(root, host, old_entry["origin"], target.read_bytes(),
                            "failed", "no_acceptable_icon")
@@ -496,6 +600,8 @@ def backfill_site_icons(root: Path, *, refresh: bool = False,
     updated = _read_provenance(root)["hosts"]
     report["upgradedHosts"] = sorted(host for host in initial_generated
                                      if updated.get(host, {}).get("origin") == "site-provided")
+    report["providerUpgradedHosts"] = sorted(host for host in initial_generated
+                                             if updated.get(host, {}).get("origin") == "provider")
     report["improvedExistingHosts"] = sorted(
         host for host, previous_sha in initial_site_provided.items()
         if updated.get(host, {}).get("origin") == "site-provided"
