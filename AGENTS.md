@@ -90,5 +90,6 @@ Website登録の通常経路は **ChatGPT + GitHub connector + GitHub Actions** 
 6. 登録CLIは高速化のためSite Iconの代替画像を生成する場合がある。登録Workflowは生成後に `tools/site_icon.py backfill --refresh-generated` を実行し、実際のSite Iconを安全なHTTPS取得で再試行する。**監査のREADYはローカル画像の存在を意味するだけであり、実サイトのFavicon取得成功とは区別**する。
 7. 既存Iconの画質修正・再取得では、新しい `maintenance/site-icons/<unique-id>` ブランチに固定パス `sources/websites/maintenance/site-icon-refresh-request.json` だけをPushする。要求は `{"mode":"refresh-all-site-icons"}`（生成画像と低解像度の実Iconを再確認）または `{"mode":"refresh-generated-site-icons"}`（生成画像のみ）に限定。`.github/workflows/refresh-site-icons-chatgpt.yml` が既存のbounded fetcherと検証を実行し、改善されたSite IconとprovenanceだけをCommitする。Actions後にChatGPTでPRを作成し、Required CI確認・Merge・Portal同期を行う。
 8. HTMLから明示された `rel=icon` / `apple-touch-icon` のHTTPSアイコンはCDNが元サイトと別hostでもよい。ただし公開DNS・同一アイコンhost内Redirect・許可された画像形式・サイズ・応答時間の制限を必ず維持する。最良の解像度を採用し、既存の検証済み実Iconを低解像度版で上書きしない。取得失敗時は既存アイコンを維持し、取得成功として報告しない。
+9. 公式HTML/faviconの取得が失敗した場合に限り、ChatGPT専用GitHub ActionsからGoogle S2/DuckDuckGoの固定FaviconサービスURLを安全な公開HTTPS接続で試す。取得したPNGはGitHub経由でPortalにキャッシュし、閲覧者のブラウザから外部サービスを直接呼び出さない。取得元は `origin=provider` とプロバイダー名を記録し、`site-provided` と混同しない。画像が返っても正しいブランドロゴと証明されたわけではないため、汎用アイコン・低解像度画像は可能な範囲で除外する。外部プロバイダーの仕様変更・停止を想定し、失敗時は既存キャッシュか代替画像で継続する。
 
 このControl変更はユーザーから明示された「ChatGPTだけで作業できることを必須とする」要件に基づく。
