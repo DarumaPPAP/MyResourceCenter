@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-F4ADE6DD5192D5CB",
-  "source_revision": "sha256:35740116651abe5ae1b55bf4cb10a2295690e03a2e51b2106f8cc736cbe31d23",
+  "snapshot_revision": "ref-61DB38206E36C112",
+  "source_revision": "sha256:ae07beb1e0ac785caf55df6aca0a422670d15cb51b7d59112cfc42f5037f3703",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 291,
+    "resources": 306,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 197,
+    "investigation_eligible_resources": 212,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7462,6 +7462,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-0148D9DE22AC",
+      "title": "Unite 2026 Tokyo - Roadmap",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/54NPRN-2026-11-17-153743",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Unity roadmap",
+        "Unite 2026 Tokyo"
+      ],
+      "tags": [
+        "Unity"
+      ],
+      "summary": "Catalog entry: Unite 2026 Tokyo - Roadmap。Topics: Unity roadmap, Unite 2026 Tokyo。Tags: Unity",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-06F3D4C81456",
       "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
       "source_uri": "https://arxiv.org/abs/2611.12650",
@@ -7646,6 +7674,36 @@
       }
     },
     {
+      "resource_id": "RES-WEB-2D82BFA393F2",
+      "title": "3D生成AIで、ゲームの「0→1」が変わる ― Unity制作の実例に見る「Meshy」の組み込み方",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/K9NP7P-2026-11-17-185028",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Meshy",
+        "3D generation AI"
+      ],
+      "tags": [
+        "Unity",
+        "AI",
+        "Mesh"
+      ],
+      "summary": "Catalog entry: 3D生成AIで、ゲームの「0→1」が変わる ― Unity制作の実例に見る「Meshy」の組み込み方。Topics: Meshy, 3D generation AI。Tags: Unity, AI, Mesh",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-35A6BC004999",
       "title": "Independent Curl",
       "source_uri": "https://catlikecoding.com/godot/procedural-gpu-patterns/11-independent-curl/",
@@ -7670,6 +7728,37 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-3D239AA93293",
+      "title": "AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/ZMQN3G-2026-11-17-000520",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Agentic Unity development"
+      ],
+      "tags": [
+        "Unity",
+        "AIAgent",
+        "AI"
+      ],
+      "summary": "Catalog entry: AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件。Topics: Agentic Unity development。Tags: Unity, AIAgent, AI",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-AI-AGENT-ENGINEERING"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -7931,6 +8020,36 @@
       }
     },
     {
+      "resource_id": "RES-WEB-5E005DB40BD8",
+      "title": "全UIを洗い直して作った、IRIAMのUI基盤とその運用",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/5GN7VP-2026-11-17-184906",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "IRIAM",
+        "UI architecture"
+      ],
+      "tags": [
+        "Unity",
+        "UI",
+        "Editor"
+      ],
+      "summary": "Catalog entry: 全UIを洗い直して作った、IRIAMのUI基盤とその運用。Topics: IRIAM, UI architecture。Tags: Unity, UI, Editor",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-5EC9858F43ED",
       "title": "Light baking with Unity CLI",
       "source_uri": "https://www.youtube.com/watch?v=yssXY1oKxEk",
@@ -7947,6 +8066,36 @@
         "Build"
       ],
       "summary": "Catalog entry: Light baking with Unity CLI。Topics: Unity CLI / Light Baking / Automation / URP。Tags: Unity, Editor, Lighting, Build",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-613092DF8623",
+      "title": "常に俺だけトークンが足りないのは何故！？コストを意識したUnityエージェンティック開発のすすめ",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/ZR8RM3-2026-11-16-234500",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Token cost",
+        "Agentic development"
+      ],
+      "tags": [
+        "Unity",
+        "AIAgent",
+        "LLM"
+      ],
+      "summary": "Catalog entry: 常に俺だけトークンが足りないのは何故！？コストを意識したUnityエージェンティック開発のすすめ。Topics: Token cost, Agentic development。Tags: Unity, AIAgent, LLM",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8036,6 +8185,66 @@
       ],
       "tags": [],
       "summary": "Catalog entry: Practical Tips for Implementing Subsurface Scattering in a Ray Tracer。Topics: BSSRDF / PBRT / Subsurface Scattering Sampling Robustness",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-71F6B2A2BE4A",
+      "title": "『hololive Dreams (ホロライブドリームス)』の背景づくりと24時間ライティング",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/Z1QGE8-2026-11-17-184813",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "hololive Dreams",
+        "24-hour lighting",
+        "Environment art"
+      ],
+      "tags": [
+        "Unity",
+        "Lighting",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: 『hololive Dreams (ホロライブドリームス)』の背景づくりと24時間ライティング。Topics: hololive Dreams, 24-hour lighting, Environment art。Tags: Unity, Lighting, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-736849A424DC",
+      "title": "AIでXRアプリが作れる時代に、開発者は何を知っておくべきか？",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/ZDM87L-2026-11-17-082446",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "XR application development"
+      ],
+      "tags": [
+        "Unity",
+        "AI",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: AIでXRアプリが作れる時代に、開発者は何を知っておくべきか？。Topics: XR application development。Tags: Unity, AI, AIAgent",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8270,6 +8479,35 @@
       }
     },
     {
+      "resource_id": "RES-WEB-86384E683B86",
+      "title": "BIRPからURPへ ― 移行に必要な情報をまとめて解説",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/KJWMRQ-2026-11-16-235814",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "BIRP-to-URP migration"
+      ],
+      "tags": [
+        "Unity",
+        "URP",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: BIRPからURPへ ― 移行に必要な情報をまとめて解説。Topics: BIRP-to-URP migration。Tags: Unity, URP, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-874A9E59108A",
       "title": "ローカルLLMはゲーム開発に使えるか、スクウェア・エニックスがNemotronで検証",
       "source_uri": "https://pc.watch.impress.co.jp/docs/news/2155676.html",
@@ -8297,6 +8535,67 @@
       "collection_ids": [
         "COL-GAME-DEVELOPMENT-AI"
       ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-8EB0A46DC54E",
+      "title": "ECS For All：進化するUnityのゲームプレイアーキテクチャ",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/57NP6J-2026-11-16-235408",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Unity ECS",
+        "Gameplay architecture"
+      ],
+      "tags": [
+        "Unity",
+        "ECS",
+        "Performance"
+      ],
+      "summary": "Catalog entry: ECS For All：進化するUnityのゲームプレイアーキテクチャ。Topics: Unity ECS, Gameplay architecture。Tags: Unity, ECS, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-UNITY-ECS"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-95539E6C1E5E",
+      "title": "高速で美しいUnityの2D表現",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/ZQ2W4M-2026-11-16-235111",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Unity 2D rendering"
+      ],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Performance"
+      ],
+      "summary": "Catalog entry: 高速で美しいUnityの2D表現。Topics: Unity 2D rendering。Tags: Unity, Rendering, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -8347,6 +8646,36 @@
         "DirectX"
       ],
       "summary": "Catalog entry: Direct3D 12 第21回 Visibility Bufferで材質評価を後段へ移す。Topics: Visibility Buffer / Triangle ID / Barycentric Reconstruction / Material Evaluation。Tags: DirectX",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-A5B591626EC8",
+      "title": "Unity 6におけるUI構築：新機能のご紹介",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/Z8NP62-2026-11-16-234510",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Unity 6",
+        "UI Toolkit"
+      ],
+      "tags": [
+        "Unity",
+        "UI",
+        "Editor"
+      ],
+      "summary": "Catalog entry: Unity 6におけるUI構築：新機能のご紹介。Topics: Unity 6, UI Toolkit。Tags: Unity, UI, Editor",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8588,6 +8917,36 @@
       }
     },
     {
+      "resource_id": "RES-WEB-C1D6E3E00713",
+      "title": "軽くて、美しくて、どんな環境でも動くURPライティングの最前線",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/53JWYM-2026-11-16-235027",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "URP lighting"
+      ],
+      "tags": [
+        "Unity",
+        "URP",
+        "Lighting",
+        "Performance"
+      ],
+      "summary": "Catalog entry: 軽くて、美しくて、どんな環境でも動くURPライティングの最前線。Topics: URP lighting。Tags: Unity, URP, Lighting, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-C3A2C3CF5022",
       "title": "大容量のエフェクトデータを圧縮し、リアルタイムに描画。Zibra AIに聞く「ZibraVDB」＆「ZibraGDS」の開発と活用",
       "source_uri": "https://cgworld.jp/article/202611-zibraai.html",
@@ -8680,6 +9039,36 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-C92DEB98BEAB",
+      "title": "Unity CLIを活用した迅速なプロトタイピング",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/ZJWMVJ-2026-11-18-141631",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Unity CLI",
+        "Prototyping"
+      ],
+      "tags": [
+        "Unity",
+        "Editor",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: Unity CLIを活用した迅速なプロトタイピング。Topics: Unity CLI, Prototyping。Tags: Unity, Editor, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -8935,6 +9324,66 @@
       }
     },
     {
+      "resource_id": "RES-WEB-EE7C711C809F",
+      "title": "Unity 6世代のコンテンツ管理最前線 ― AddressablesとContent Directories",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/Z4NP78-2026-11-18-141915",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "Addressables",
+        "Content Directories"
+      ],
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load"
+      ],
+      "summary": "Catalog entry: Unity 6世代のコンテンツ管理最前線 ― AddressablesとContent Directories。Topics: Addressables, Content Directories。Tags: Unity, AssetManagement, Load",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-F373C0811648",
+      "title": "Unity 7が来る前に：CoreCLR 移行の仕組みと実践",
+      "source_uri": "https://www.docswell.com/s/UnityJapan/5Q2WJW-2026-11-18-141452",
+      "drive_file_id": null,
+      "publisher": "Unity Technologies Japan",
+      "kind": "website",
+      "topics": [
+        "CoreCLR",
+        "Unity 7"
+      ],
+      "tags": [
+        "Unity",
+        "C#",
+        "Performance"
+      ],
+      "summary": "Catalog entry: Unity 7が来る前に：CoreCLR 移行の仕組みと実践。Topics: CoreCLR, Unity 7。Tags: Unity, C#, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-F88B83531B79",
       "title": "Vulkan 第26回 DeferredへRayQueryの太陽の影を加える",
       "source_uri": "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/",
@@ -9096,6 +9545,10 @@
         },
         {
           "resource_id": "RES-WEB-F8A7C45910BF",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-3D239AA93293",
           "role": "overview"
         }
       ]
@@ -9447,6 +9900,10 @@
         },
         {
           "resource_id": "RES-20260724-002",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-8EB0A46DC54E",
           "role": "overview"
         }
       ]
