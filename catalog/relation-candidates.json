@@ -550,6 +550,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-096EA0C99C6519B6",
+    "from": "RES-20260723-002",
+    "to": "RES-WEB-AD8E55F65E8B",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "ecs",
+          "performance"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-0975916B806F66A6",
     "from": "RES-WEB-004C52ADE78B",
     "to": "RES-WEB-FD7BF4CB8B60",
@@ -680,6 +697,23 @@
         "topics": [
           "rendergraph",
           "urp"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-0B665999B54AF028",
+    "from": "RES-WEB-9D84633F7562",
+    "to": "RES-WEB-DD6178381F69",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "hlod",
+          "lod"
         ]
       }
     ],
@@ -850,6 +884,23 @@
         "topics": [
           "culling",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-0D8E3E42E54E594C",
+    "from": "RES-20260715-008",
+    "to": "RES-WEB-9D84633F7562",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "lod",
+          "mesh"
         ]
       }
     ],
@@ -4428,6 +4479,40 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-5823E318ABB709AD",
+    "from": "RES-20260730-009",
+    "to": "RES-WEB-DC5188CCCED1",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "build",
+          "unrealengine"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-587BBE2CE6D34F87",
+    "from": "RES-WEB-8EB0A46DC54E",
+    "to": "RES-WEB-AD8E55F65E8B",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "ecs",
+          "performance"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-591350AB18340027",
     "from": "RES-20261019-001",
     "to": "RES-20261019-009",
@@ -5913,6 +5998,23 @@
         "topics": [
           "assetmanagement",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-7503ADF91B07DB63",
+    "from": "RES-20260714-006",
+    "to": "RES-WEB-DD5A411915DE",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "c#",
+          "ecs"
         ]
       }
     ],
@@ -8426,6 +8528,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-A5E9E81F97DE1D5C",
+    "from": "RES-WEB-80D33CD35617",
+    "to": "RES-WEB-AD8E55F65E8B",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "ecs",
+          "performance"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-A608486ED9AFF652",
     "from": "RES-20260730-004",
     "to": "RES-20260730-005",
@@ -9610,6 +9729,24 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-BE7CDBA70280363F",
+    "from": "RES-WEB-22E7B1EF5DC0",
+    "to": "RES-WEB-6830D78FCC6A",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "scenegraph",
+          "unrealengine",
+          "verse"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-BE9407AC4A0713BE",
     "from": "RES-20260908-002",
     "to": "RES-WEB-551C3B566AAE",
@@ -9621,6 +9758,23 @@
         "topics": [
           "directx",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-BF6DF8429768212F",
+    "from": "RES-20260730-004",
+    "to": "RES-WEB-9D84633F7562",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "lod",
+          "mesh"
         ]
       }
     ],
@@ -11408,6 +11562,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-E08FE516B03A792C",
+    "from": "RES-20260730-007",
+    "to": "RES-WEB-9D84633F7562",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "mesh",
+          "performance"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-E0AFB50AFCF0C710",
     "from": "RES-20260904-018",
     "to": "RES-20261019-006",
@@ -11675,6 +11846,23 @@
         "topics": [
           "hybridresolution",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-E690951BF1DA16C1",
+    "from": "RES-20260904-010",
+    "to": "RES-WEB-9D84633F7562",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "lod",
+          "performance"
         ]
       }
     ],

@@ -6391,6 +6391,14 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-6830D78FCC6A",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-6AACB9BD9AC2",
     "collectionAssignment": "unassigned",
     "reason": "no specific existing collection match",
@@ -6790,6 +6798,39 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-9D84633F7562",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-MOBILE-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-9EF0674A48C2",
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
@@ -6897,6 +6938,21 @@
         }
       }
     ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-WEB-AD8E55F65E8B",
+    "collectionAssignment": "assigned",
+    "reason": "canonical membership retained or high-confidence assignment",
+    "assignments": [
+      {
+        "collectionId": "COL-UNITY-ECS",
+        "role": "overview",
+        "confidence": "High",
+        "reason": "canonical reviewed membership"
+      }
+    ],
+    "candidates": [],
     "evaluationVersion": "1.0.0"
   },
   {
@@ -7265,6 +7321,29 @@
         }
       }
     ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-WEB-DC5188CCCED1",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-WEB-DD5A411915DE",
+    "collectionAssignment": "assigned",
+    "reason": "canonical membership retained or high-confidence assignment",
+    "assignments": [
+      {
+        "collectionId": "COL-UNITY-ECS",
+        "role": "overview",
+        "confidence": "High",
+        "reason": "canonical reviewed membership"
+      }
+    ],
+    "candidates": [],
     "evaluationVersion": "1.0.0"
   },
   {

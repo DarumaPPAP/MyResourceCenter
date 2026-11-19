@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 306,
+  "count": 311,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -6277,6 +6277,28 @@
       }
     },
     {
+      "resourceId": "RES-WEB-6830D78FCC6A",
+      "kind": "website",
+      "title": "【日本語版】Verse：Verseとは何か？そして、私たちがVerseを作った理由 | Unreal Fest Tokyo 2026",
+      "category": "Tech",
+      "topics": [
+        "Verse",
+        "Unreal Engine 6",
+        "Scene Graph",
+        "Programming Language Design",
+        "Unreal Fest Tokyo 2026"
+      ],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/KN766R-UE_UFT2026_Verse_JA"
+      }
+    },
+    {
       "resourceId": "RES-WEB-6AACB9BD9AC2",
       "kind": "website",
       "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
@@ -6586,6 +6608,32 @@
       }
     },
     {
+      "resourceId": "RES-WEB-9D84633F7562",
+      "kind": "website",
+      "title": "ハイスピードアクション実現のための徹底的な最適化｜NINJA GAIDEN 4 開発ブログ",
+      "category": "Tech",
+      "topics": [
+        "NINJA GAIDEN 4",
+        "HLOD",
+        "Merged Mesh",
+        "InstaLOD",
+        "120 FPS",
+        "Production Optimization"
+      ],
+      "tags": [
+        "Optimization",
+        "Performance",
+        "LOD",
+        "Mesh"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.platinumgames.co.jp/dev-ninjagaiden4/article/137"
+      }
+    },
+    {
       "resourceId": "RES-WEB-9EF0674A48C2",
       "kind": "website",
       "title": "【Unity】AnimatorやPlayableGraphからも卒業！？スキニング・スケルタルアニメーションの独自実装をして全局面で勝つ・前編【中級者向け】",
@@ -6664,6 +6712,30 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://arxiv.org/abs/2611.12103"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-AD8E55F65E8B",
+      "kind": "website",
+      "title": "ECSでゲームロジックをシンプルに、そして速く！自社エンジン SOL-AVES の ECS 活用事例",
+      "category": "Tech",
+      "topics": [
+        "SOL-AVES",
+        "Game Logic",
+        "ECS Workflow",
+        "GameMakers Scramble 2026"
+      ],
+      "tags": [
+        "ECS",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-UNITY-ECS"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/gamemakers/51QGG2-GameMakersScramble2026_ArchivesB4"
       }
     },
     {
@@ -6986,6 +7058,56 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://arxiv.org/html/2602.05321v2"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-DC5188CCCED1",
+      "kind": "website",
+      "title": "Unreal Engine Horde をより理解したい人・検証する人に贈る 知っておきたいポイントとTips 導入効果も一部ご紹介",
+      "category": "Tech",
+      "topics": [
+        "Horde",
+        "BuildGraph",
+        "Unreal Build Accelerator",
+        "Preflight",
+        "AutoSDK"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Build"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://techblog.sega.jp/entry/Horde-20261113"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-DD5A411915DE",
+      "kind": "website",
+      "title": "自分用Unity ECS辞書 Unity 6.6版",
+      "category": "Tech",
+      "topics": [
+        "Unity 6.6",
+        "Entities",
+        "EntityId",
+        "SystemAPI.Query",
+        "IJobEntity",
+        "UnityObjectRef"
+      ],
+      "tags": [
+        "Unity",
+        "ECS",
+        "C#"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-UNITY-ECS"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/seikasan/items/a64fc9e828432838815d"
       }
     },
     {

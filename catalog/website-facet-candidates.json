@@ -72,11 +72,20 @@
     "firstQualifiedAt": "2026-11-11"
   },
   {
+    "id": "SITE-474B870885DC",
+    "kind": "site",
+    "key": "techblog.sega.jp",
+    "displayName": "SEGA TECH Blog",
+    "count": 4,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-19"
+  },
+  {
     "id": "SITE-DBCBE90E13E4",
     "kind": "site",
     "key": "www.docswell.com",
     "displayName": "Unity Technologies Japan",
-    "count": 23,
+    "count": 25,
     "status": "pending",
     "firstQualifiedAt": "2026-11-11"
   },

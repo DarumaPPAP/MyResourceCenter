@@ -400,6 +400,129 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-COL-18357CB86D2B5280",
+    "suggestedTitle": "LOD",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-017",
+      "RES-20260715-008",
+      "RES-20260904-010",
+      "RES-DOC-E32D3A630AB0",
+      "RES-WEB-06F3D4C81456",
+      "RES-WEB-9D84633F7562"
+    ],
+    "sharedTopics": [
+      "LOD"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-20260714-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-008",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-010",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-06F3D4C81456",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-9D84633F7562",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-DOC-E32D3A630AB0",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-20260714-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-010",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-06F3D4C81456",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-9D84633F7562",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-DOC-E32D3A630AB0",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "large_scale_cbt_slides_siggraph_advances_2024",
+            "matched": "siggraph"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "optimization",
+        "research"
+      ],
+      "reason": "optimization: improve measured performance → research: examine research directions"
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-COL-1CCA154DDABF6739",
     "suggestedTitle": "Vulkan",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
@@ -2458,22 +2581,47 @@
     "status": "pending-review"
   },
   {
-    "id": "CAN-COL-86DC6148BDA66E7A",
-    "suggestedTitle": "LOD",
+    "id": "CAN-COL-88C0953DD5BB99AB",
+    "suggestedTitle": "Mesh",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
     "members": [
-      "RES-20260714-017",
+      "RES-20260715-004",
+      "RES-20260715-006",
+      "RES-20260715-007",
       "RES-20260715-008",
-      "RES-20260904-010",
-      "RES-DOC-E32D3A630AB0",
-      "RES-WEB-06F3D4C81456"
+      "RES-20260724-018",
+      "RES-20260730-003",
+      "RES-20260730-007",
+      "RES-WEB-9D84633F7562",
+      "RES-WEB-BD05F98D31D7",
+      "RES-WEB-C3A2C3CF5022"
     ],
     "sharedTopics": [
-      "LOD"
+      "Mesh"
     ],
     "suggestedReadingPath": [
       {
-        "id": "RES-20260714-017",
+        "id": "RES-20260724-018",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260730-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-BD05F98D31D7",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260715-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-006",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-007",
         "role": "optimization"
       },
       {
@@ -2481,21 +2629,79 @@
         "role": "optimization"
       },
       {
-        "id": "RES-20260904-010",
+        "id": "RES-20260730-007",
         "role": "optimization"
       },
       {
-        "id": "RES-WEB-06F3D4C81456",
+        "id": "RES-WEB-9D84633F7562",
         "role": "optimization"
       },
       {
-        "id": "RES-DOC-E32D3A630AB0",
-        "role": "research"
+        "id": "RES-WEB-C3A2C3CF5022",
+        "role": "optimization"
       }
     ],
     "roleEvidence": [
       {
-        "resourceId": "RES-20260714-017",
+        "resourceId": "RES-20260724-018",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Graphics Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260730-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Implementing Surface Nets in Godot",
+            "matched": "implementing"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-BD05F98D31D7",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "LoadGltfSkinnedを追加し、Accessorのstride・Node/SkinのIndex・TRS補間・逆バインド・CPU検証からGPU転送まで実装。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-007",
         "role": "optimization",
         "evidence": [
           {
@@ -2517,7 +2723,7 @@
         ]
       },
       {
-        "resourceId": "RES-20260904-010",
+        "resourceId": "RES-20260730-007",
         "role": "optimization",
         "evidence": [
           {
@@ -2528,7 +2734,23 @@
         ]
       },
       {
-        "resourceId": "RES-WEB-06F3D4C81456",
+        "resourceId": "RES-WEB-9D84633F7562",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-C3A2C3CF5022",
         "role": "optimization",
         "evidence": [
           {
@@ -2537,25 +2759,14 @@
             "matched": "optimization"
           }
         ]
-      },
-      {
-        "resourceId": "RES-DOC-E32D3A630AB0",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "large_scale_cbt_slides_siggraph_advances_2024",
-            "matched": "siggraph"
-          }
-        ]
       }
     ],
     "progressionReason": {
       "roleOrder": [
-        "optimization",
-        "research"
+        "implementation",
+        "optimization"
       ],
-      "reason": "optimization: improve measured performance → research: examine research directions"
+      "reason": "implementation: build the technique → optimization: improve measured performance"
     },
     "status": "pending-review"
   },
@@ -3273,175 +3484,6 @@
         "optimization"
       ],
       "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-E6ACFBD84072BC53",
-    "suggestedTitle": "Mesh",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260715-004",
-      "RES-20260715-006",
-      "RES-20260715-007",
-      "RES-20260715-008",
-      "RES-20260724-018",
-      "RES-20260730-003",
-      "RES-20260730-007",
-      "RES-WEB-BD05F98D31D7",
-      "RES-WEB-C3A2C3CF5022"
-    ],
-    "sharedTopics": [
-      "Mesh"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-20260724-018",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260730-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-BD05F98D31D7",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260715-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-006",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-007",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-008",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260730-007",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-C3A2C3CF5022",
-        "role": "optimization"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-20260724-018",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Graphics Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260730-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Implementing Surface Nets in Godot",
-            "matched": "implementing"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-BD05F98D31D7",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "LoadGltfSkinnedを追加し、Accessorのstride・Node/SkinのIndex・TRS補間・逆バインド・CPU検証からGPU転送まで実装。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-gltf-skinning-loader/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-004",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-006",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-007",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-008",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260730-007",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-C3A2C3CF5022",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "implementation",
-        "optimization"
-      ],
-      "reason": "implementation: build the technique → optimization: improve measured performance"
     },
     "status": "pending-review"
   },
