@@ -1,0 +1,142 @@
+{
+  "batchDate": "2026-11-19",
+  "mode": "batch-input-public-metadata",
+  "note": "Six user-requested public technical resources. Titles, publishers, authors or publishing accounts, and publication dates confirmed from source pages / indexed page content on 2026-11-19. Publisher account is used for Docswell author attribution, not inferred speaker authorship. Register using canonical GitHub Actions batch CLI and publish only allowlist-safe metadata via existing reviewed Portal synchronization. Distinct Verse original Japanese slide and Gamemakers event report are separate source resources.",
+  "websites": [
+    {
+      "url": "https://techblog.sega.jp/entry/Horde-20261113",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Build"
+      ],
+      "topics": [
+        "Horde",
+        "BuildGraph",
+        "Unreal Build Accelerator",
+        "Preflight",
+        "AutoSDK"
+      ],
+      "title": "Unreal Engine Horde をより理解したい人・検証する人に贈る 知っておきたいポイントとTips 導入効果も一部ご紹介",
+      "publisher": "SEGA TECH Blog",
+      "authors": [
+        "門脇 優貴"
+      ],
+      "publishedAt": "2026-11-13",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://www.docswell.com/s/gamemakers/51QGG2-GameMakersScramble2026_ArchivesB4",
+      "category": "Tech",
+      "tags": [
+        "ECS",
+        "Performance"
+      ],
+      "topics": [
+        "SOL-AVES",
+        "Game Logic",
+        "ECS Workflow",
+        "GameMakers Scramble 2026"
+      ],
+      "title": "ECSでゲームロジックをシンプルに、そして速く！自社エンジン SOL-AVES の ECS 活用事例",
+      "publisher": "ゲームメーカーズ",
+      "authors": [
+        "ゲームメーカーズ"
+      ],
+      "publishedAt": "2026-11-19",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://www.docswell.com/s/EpicGamesJapan/KN766R-UE_UFT2026_Verse_JA",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine"
+      ],
+      "topics": [
+        "Verse",
+        "Unreal Engine 6",
+        "Scene Graph",
+        "Programming Language Design",
+        "Unreal Fest Tokyo 2026"
+      ],
+      "title": "【日本語版】Verse：Verseとは何か？そして、私たちがVerseを作った理由 | Unreal Fest Tokyo 2026",
+      "publisher": "エピック ゲームズ ジャパン",
+      "authors": [
+        "エピック ゲームズ ジャパン"
+      ],
+      "publishedAt": "2026-11-19",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://www.platinumgames.co.jp/dev-ninjagaiden4/article/137",
+      "category": "Tech",
+      "tags": [
+        "Optimization",
+        "Performance",
+        "LOD",
+        "Mesh"
+      ],
+      "topics": [
+        "NINJA GAIDEN 4",
+        "HLOD",
+        "Merged Mesh",
+        "InstaLOD",
+        "120 FPS",
+        "Production Optimization"
+      ],
+      "title": "ハイスピードアクション実現のための徹底的な最適化",
+      "publisher": "プラチナゲームズ",
+      "authors": [
+        "村上 学"
+      ],
+      "publishedAt": "2025-10-17",
+      "contentType": "production-case"
+    },
+    {
+      "url": "https://qiita.com/seikasan/items/a64fc9e828432838815d",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "ECS",
+        "C#"
+      ],
+      "topics": [
+        "Unity 6.6",
+        "Entities",
+        "EntityId",
+        "SystemAPI.Query",
+        "IJobEntity",
+        "UnityObjectRef"
+      ],
+      "title": "自分用Unity ECS辞書 Unity 6.6版",
+      "publisher": "Qiita",
+      "authors": [
+        "seikasan"
+      ],
+      "publishedAt": "2026-11-18",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_11_05_149373/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine"
+      ],
+      "topics": [
+        "Verse",
+        "Unreal Engine 6",
+        "Scene Graph",
+        "Failure Context",
+        "Unreal Fest Tokyo 2026"
+      ],
+      "title": "UE6で完全移行が決まった「Verse」の基本をおさらい。Epic GamesのVerseエバンジェリストが解説する、プログラミング言語としての特徴【Unreal Fest Tokyo 2026】",
+      "publisher": "ゲームメーカーズ",
+      "authors": [
+        "神谷 優斗"
+      ],
+      "publishedAt": "2026-11-05",
+      "contentType": "conference-report"
+    }
+  ],
+  "pending": []
+}
