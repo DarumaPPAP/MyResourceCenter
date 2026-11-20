@@ -464,6 +464,14 @@
       "origin": "site-provided",
       "sha256": "7c1f1b123a88981d89d2d70cc91e2ea0dbd3a6adde78a30e98396ae682cc592a"
     },
+    "www.platinumgames.co.jp": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "f6adc56237e6f95bf1e4eaa99de245808792e908e82e49a1a46ae5feddb70c84"
+    },
     "www.project-asura.com": {
       "lastFetch": {
         "reason": "google-s2",

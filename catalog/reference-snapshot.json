@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-61DB38206E36C112",
-  "source_revision": "sha256:ae07beb1e0ac785caf55df6aca0a422670d15cb51b7d59112cfc42f5037f3703",
+  "snapshot_revision": "ref-66218C5B50BF221D",
+  "source_revision": "sha256:b172f4b1b4a420624457ef09b6fac8c7eb91f124e7ebed24409e337effc53a6b",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 306,
+    "resources": 311,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 212,
+    "investigation_eligible_resources": 217,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -8174,6 +8174,37 @@
       }
     },
     {
+      "resource_id": "RES-WEB-6830D78FCC6A",
+      "title": "【日本語版】Verse：Verseとは何か？そして、私たちがVerseを作った理由 | Unreal Fest Tokyo 2026",
+      "source_uri": "https://www.docswell.com/s/EpicGamesJapan/KN766R-UE_UFT2026_Verse_JA",
+      "drive_file_id": null,
+      "publisher": "エピック ゲームズ ジャパン",
+      "kind": "website",
+      "topics": [
+        "Verse",
+        "Unreal Engine 6",
+        "Scene Graph",
+        "Programming Language Design",
+        "Unreal Fest Tokyo 2026"
+      ],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "summary": "Catalog entry: 【日本語版】Verse：Verseとは何か？そして、私たちがVerseを作った理由 | Unreal Fest Tokyo 2026。Topics: Verse, Unreal Engine 6, Scene Graph, Programming Language Design。Tags: UnrealEngine",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-6AACB9BD9AC2",
       "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
       "source_uri": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/",
@@ -8603,6 +8634,41 @@
       }
     },
     {
+      "resource_id": "RES-WEB-9D84633F7562",
+      "title": "ハイスピードアクション実現のための徹底的な最適化｜NINJA GAIDEN 4 開発ブログ",
+      "source_uri": "https://www.platinumgames.co.jp/dev-ninjagaiden4/article/137",
+      "drive_file_id": null,
+      "publisher": "プラチナゲームズ",
+      "kind": "website",
+      "topics": [
+        "NINJA GAIDEN 4",
+        "HLOD",
+        "Merged Mesh",
+        "InstaLOD",
+        "120 FPS",
+        "Production Optimization"
+      ],
+      "tags": [
+        "Optimization",
+        "Performance",
+        "LOD",
+        "Mesh"
+      ],
+      "summary": "Catalog entry: ハイスピードアクション実現のための徹底的な最適化｜NINJA GAIDEN 4 開発ブログ。Topics: NINJA GAIDEN 4, HLOD, Merged Mesh, InstaLOD。Tags: Optimization, Performance, LOD, Mesh",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-9EF0674A48C2",
       "title": "【Unity】AnimatorやPlayableGraphからも卒業！？スキニング・スケルタルアニメーションの独自実装をして全局面で勝つ・前編【中級者向け】",
       "source_uri": "https://infiniteloop.co.jp/tech-blog/2023/07/animatorreplacepart1/",
@@ -8713,6 +8779,39 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-AD8E55F65E8B",
+      "title": "ECSでゲームロジックをシンプルに、そして速く！自社エンジン SOL-AVES の ECS 活用事例",
+      "source_uri": "https://www.docswell.com/s/gamemakers/51QGG2-GameMakersScramble2026_ArchivesB4",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [
+        "SOL-AVES",
+        "Game Logic",
+        "ECS Workflow",
+        "GameMakers Scramble 2026"
+      ],
+      "tags": [
+        "ECS",
+        "Performance"
+      ],
+      "summary": "Catalog entry: ECSでゲームロジックをシンプルに、そして速く！自社エンジン SOL-AVES の ECS 活用事例。Topics: SOL-AVES, Game Logic, ECS Workflow, GameMakers Scramble 2026。Tags: ECS, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-UNITY-ECS"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -9125,6 +9224,74 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-DC5188CCCED1",
+      "title": "Unreal Engine Horde をより理解したい人・検証する人に贈る 知っておきたいポイントとTips 導入効果も一部ご紹介",
+      "source_uri": "https://techblog.sega.jp/entry/Horde-20261113",
+      "drive_file_id": null,
+      "publisher": "SEGA TECH Blog",
+      "kind": "website",
+      "topics": [
+        "Horde",
+        "BuildGraph",
+        "Unreal Build Accelerator",
+        "Preflight",
+        "AutoSDK"
+      ],
+      "tags": [
+        "UnrealEngine",
+        "Build"
+      ],
+      "summary": "Catalog entry: Unreal Engine Horde をより理解したい人・検証する人に贈る 知っておきたいポイントとTips 導入効果も一部ご紹介。Topics: Horde, BuildGraph, Unreal Build Accelerator, Preflight。Tags: UnrealEngine, Build",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-DD5A411915DE",
+      "title": "自分用Unity ECS辞書 Unity 6.6版",
+      "source_uri": "https://qiita.com/seikasan/items/a64fc9e828432838815d",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [
+        "Unity 6.6",
+        "Entities",
+        "EntityId",
+        "SystemAPI.Query",
+        "IJobEntity",
+        "UnityObjectRef"
+      ],
+      "tags": [
+        "Unity",
+        "ECS",
+        "C#"
+      ],
+      "summary": "Catalog entry: 自分用Unity ECS辞書 Unity 6.6版。Topics: Unity 6.6, Entities, EntityId, SystemAPI.Query。Tags: Unity, ECS, C#",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-UNITY-ECS"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -9904,6 +10071,14 @@
         },
         {
           "resource_id": "RES-WEB-8EB0A46DC54E",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-AD8E55F65E8B",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-DD5A411915DE",
           "role": "overview"
         }
       ]
