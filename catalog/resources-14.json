@@ -4898,5 +4898,256 @@
     "titleProvenance": "json-ld",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-B0009DED2BA0",
+    "kind": "website",
+    "title": "『ストリートファイター6』から『モンスターハンターワイルズ』へと続く、再現可能なサーバー設計思想と基盤化のプロセス [RE:2026 2026年10月2日登壇]",
+    "url": "https://www.docswell.com/s/CAPCOM_RandD/KGNPRX-RE2026-EAST-1",
+    "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/KGNPRX-RE2026-EAST-1",
+    "registeredAt": "2026-11-20",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [],
+    "topics": [
+      "Server Architecture",
+      "ace.Network",
+      "RE ENGINE",
+      "CAPCOM RE:2026"
+    ],
+    "publisher": "カプコン技研",
+    "authors": [
+      "カプコン技研"
+    ],
+    "publishedAt": "2026-11-13",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-A47CF6FDAFDF",
+    "kind": "website",
+    "title": "14言語同時リリース！内製ローカライズシステム「LOCO」とRE ENGINEの連携が支える、物量に屈しないワークフロー [RE:2026 2026年10月2日登壇]",
+    "url": "https://www.docswell.com/s/CAPCOM_RandD/Z9NQJV-RE2026-EAST-3",
+    "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/Z9NQJV-RE2026-EAST-3",
+    "registeredAt": "2026-11-20",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [],
+    "topics": [
+      "LOCO",
+      "Localization Workflow",
+      "RE ENGINE",
+      "CAPCOM RE:2026"
+    ],
+    "publisher": "カプコン技研",
+    "authors": [
+      "カプコン技研"
+    ],
+    "publishedAt": "2026-11-13",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-A537EDEB2B35",
+    "kind": "website",
+    "title": "『モンスターハンター ブリッジ』を支える技術～未踏の映像環境を実現したマルチモニターレンダリングの実装 [RE:2026 2026年10月2日登壇]",
+    "url": "https://www.docswell.com/s/CAPCOM_RandD/5L3PWG-RE2026-EAST-5",
+    "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/5L3PWG-RE2026-EAST-5",
+    "registeredAt": "2026-11-20",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Camera"
+    ],
+    "topics": [
+      "Multi-Monitor Rendering",
+      "Multi-GPU",
+      "360-degree Theater",
+      "RE ENGINE"
+    ],
+    "publisher": "カプコン技研",
+    "authors": [
+      "カプコン技研"
+    ],
+    "publishedAt": "2026-11-13",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C8177F1EE985",
+    "kind": "website",
+    "title": "『鬼武者 Way of the Sword』『モンスターハンターワイルズ』のVFXに息吹を与える「VORTEXEL」 [RE:2026 2026年10月2日登壇]",
+    "url": "https://www.docswell.com/s/CAPCOM_RandD/KPRPE4-RE2026-EAST-7",
+    "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/KPRPE4-RE2026-EAST-7",
+    "registeredAt": "2026-11-20",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Particle",
+      "Rendering"
+    ],
+    "topics": [
+      "VORTEXEL",
+      "VFX",
+      "GPU Simulation",
+      "RE ENGINE"
+    ],
+    "publisher": "カプコン技研",
+    "authors": [
+      "カプコン技研"
+    ],
+    "publishedAt": "2026-11-13",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-039EE2FD1B48",
+    "kind": "website",
+    "title": "次世代に向けRE ENGINEをさらに進化させる「REX」プロジェクトの展望と未来 [RE:2026 2026年10月2日登壇]",
+    "url": "https://www.docswell.com/s/CAPCOM_RandD/56N2QW-RE2026-WEST-1",
+    "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/56N2QW-RE2026-WEST-1",
+    "registeredAt": "2026-11-20",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "C#",
+      "AI",
+      "AIAgent"
+    ],
+    "topics": [
+      "REX",
+      "RE:Dox",
+      "RE:Runtime",
+      "RE:Log",
+      "RE ENGINE"
+    ],
+    "publisher": "カプコン技研",
+    "authors": [
+      "カプコン技研"
+    ],
+    "publishedAt": "2026-11-13",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-FBD614A530BA",
+    "kind": "website",
+    "title": "実用化の時代へ！『バイオハザード レクイエム』『プラグマタ』リアルタイムパストレーシング実践事例 [RE:2026 2026年10月2日登壇]",
+    "url": "https://www.docswell.com/s/CAPCOM_RandD/5VJ3LQ-RE2026-WEST-6",
+    "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/5VJ3LQ-RE2026-WEST-6",
+    "registeredAt": "2026-11-20",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "RayTracing",
+      "Rendering",
+      "Lighting"
+    ],
+    "topics": [
+      "Real-Time Path Tracing",
+      "Denoising",
+      "Resident Evil Requiem",
+      "Pragmata"
+    ],
+    "publisher": "カプコン技研",
+    "authors": [
+      "カプコン技研"
+    ],
+    "publishedAt": "2026-11-13",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C50142D5C4BC",
+    "kind": "website",
+    "title": "『バイオハザード レクイエム』へとつながる『バイオハザード』シリーズとRE ENGINEの歩み、そして技術への挑戦 [RE:2026 2026年10月2日登壇]",
+    "url": "https://www.docswell.com/s/CAPCOM_RandD/51QNPV-RE2026-WEST-7",
+    "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/51QNPV-RE2026-WEST-7",
+    "registeredAt": "2026-11-20",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [],
+    "topics": [
+      "RE ENGINE History",
+      "Resident Evil Series",
+      "Engine Development",
+      "CAPCOM RE:2026"
+    ],
+    "publisher": "カプコン技研",
+    "authors": [
+      "カプコン技研"
+    ],
+    "publishedAt": "2026-11-13",
+    "contentType": "conference-slides",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-5F22F0B8251E",
+    "kind": "website",
+    "title": "Introduction to Spherical Harmonics for Graphics Programmers",
+    "url": "https://gpfault.net/posts/sph.html",
+    "canonicalUrl": "https://gpfault.net/posts/sph.html",
+    "registeredAt": "2026-11-20",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Lighting",
+      "Shader"
+    ],
+    "topics": [
+      "Spherical Harmonics",
+      "Irradiance",
+      "Real-Time Graphics",
+      "SH Lighting"
+    ],
+    "publisher": "General Protection Fault",
+    "authors": [
+      "nicebyte"
+    ],
+    "publishedAt": "2026-04-12",
+    "contentType": "technical-article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]
