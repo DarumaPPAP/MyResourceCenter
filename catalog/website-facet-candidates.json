@@ -27,6 +27,15 @@
     "firstQualifiedAt": "2026-11-11"
   },
   {
+    "id": "AUTHOR-02201B8517EC",
+    "kind": "author",
+    "key": "カプコン技研",
+    "displayName": "カプコン技研",
+    "count": 8,
+    "status": "pending",
+    "firstQualifiedAt": "2026-11-20"
+  },
+  {
     "id": "SITE-1E7B5582C920",
     "kind": "site",
     "key": "arxiv.org",
@@ -85,7 +94,7 @@
     "kind": "site",
     "key": "www.docswell.com",
     "displayName": "Unity Technologies Japan",
-    "count": 25,
+    "count": 32,
     "status": "pending",
     "firstQualifiedAt": "2026-11-11"
   },

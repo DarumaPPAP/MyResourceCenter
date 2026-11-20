@@ -567,6 +567,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-1DB73219DF65BE70",
+    "resourceId": "RES-WEB-5F22F0B8251E",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Shader"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-1DE529ED3572A341",
     "resourceId": "RES-20260717-006",
     "collectionId": "COL-MOBILE-RENDERING",
@@ -1521,6 +1536,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-4C464B5CBB23DC40",
+    "resourceId": "RES-WEB-5F22F0B8251E",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-4FE70EE901F62C50",
     "resourceId": "RES-DOC-5E758CD2CEDD",
     "collectionId": "COL-TEMPORAL-RENDERING",
@@ -1836,6 +1866,21 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-6672F30188C81946",
+    "resourceId": "RES-WEB-FBD614A530BA",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
       ],
       "titleAnchors": []
     },
@@ -2402,6 +2447,24 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Lighting"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-7BFBD8CAFC3C45A3",
+    "resourceId": "RES-WEB-039EE2FD1B48",
+    "collectionId": "COL-AI-AGENT-ENGINEERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [
+        "AIAgent",
+        "AI Agent"
+      ],
+      "metadataSupport": [
+        "AIAgent"
       ],
       "titleAnchors": []
     },

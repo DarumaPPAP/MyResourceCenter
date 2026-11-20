@@ -200,6 +200,14 @@
       "origin": "site-provided",
       "sha256": "009c02d4a749700ed56af2b25f46d58e7d7f142a91ed98daba9c15587a649905"
     },
+    "gpfault.net": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "0c47d8b90e5f3c1039ac43aa9f9591a614fd484ed707ad1b0570590c7e741678"
+    },
     "gpuopen.com": {
       "lastFetch": {
         "reason": "",

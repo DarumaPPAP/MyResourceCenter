@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-66218C5B50BF221D",
-  "source_revision": "sha256:b172f4b1b4a420624457ef09b6fac8c7eb91f124e7ebed24409e337effc53a6b",
+  "snapshot_revision": "ref-134A8A1578A1ED6D",
+  "source_revision": "sha256:c55312e86692efb7a21bce1a91b547da014066bfb5ed1dc8ff82ddfa62f69ca3",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 311,
+    "resources": 319,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 217,
+    "investigation_eligible_resources": 225,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7490,6 +7490,39 @@
       }
     },
     {
+      "resource_id": "RES-WEB-039EE2FD1B48",
+      "title": "次世代に向けRE ENGINEをさらに進化させる「REX」プロジェクトの展望と未来 [RE:2026 2026年10月2日登壇]",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/56N2QW-RE2026-WEST-1",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "REX",
+        "RE:Dox",
+        "RE:Runtime",
+        "RE:Log",
+        "RE ENGINE"
+      ],
+      "tags": [
+        "C#",
+        "AI",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: 次世代に向けRE ENGINEをさらに進化させる「REX」プロジェクトの展望と未来 [RE:2026 2026年10月2日登壇]。Topics: REX, RE:Dox, RE:Runtime, RE:Log。Tags: C#, AI, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-06F3D4C81456",
       "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
       "source_uri": "https://arxiv.org/abs/2611.12650",
@@ -8066,6 +8099,38 @@
         "Build"
       ],
       "summary": "Catalog entry: Light baking with Unity CLI。Topics: Unity CLI / Light Baking / Automation / URP。Tags: Unity, Editor, Lighting, Build",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-5F22F0B8251E",
+      "title": "Introduction to Spherical Harmonics for Graphics Programmers",
+      "source_uri": "https://gpfault.net/posts/sph.html",
+      "drive_file_id": null,
+      "publisher": "General Protection Fault",
+      "kind": "website",
+      "topics": [
+        "Spherical Harmonics",
+        "Irradiance",
+        "Real-Time Graphics",
+        "SH Lighting"
+      ],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "Shader"
+      ],
+      "summary": "Catalog entry: Introduction to Spherical Harmonics for Graphics Programmers。Topics: Spherical Harmonics, Irradiance, Real-Time Graphics, SH Lighting。Tags: Rendering, Lighting, Shader",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8726,6 +8791,65 @@
       }
     },
     {
+      "resource_id": "RES-WEB-A47CF6FDAFDF",
+      "title": "14言語同時リリース！内製ローカライズシステム「LOCO」とRE ENGINEの連携が支える、物量に屈しないワークフロー [RE:2026 2026年10月2日登壇]",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/Z9NQJV-RE2026-EAST-3",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "LOCO",
+        "Localization Workflow",
+        "RE ENGINE",
+        "CAPCOM RE:2026"
+      ],
+      "tags": [],
+      "summary": "Catalog entry: 14言語同時リリース！内製ローカライズシステム「LOCO」とRE ENGINEの連携が支える、物量に屈しないワークフロー [RE:2026 2026年10月2日登壇]。Topics: LOCO, Localization Workflow, RE ENGINE, CAPCOM RE:2026",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-A537EDEB2B35",
+      "title": "『モンスターハンター ブリッジ』を支える技術～未踏の映像環境を実現したマルチモニターレンダリングの実装 [RE:2026 2026年10月2日登壇]",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/5L3PWG-RE2026-EAST-5",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "Multi-Monitor Rendering",
+        "Multi-GPU",
+        "360-degree Theater",
+        "RE ENGINE"
+      ],
+      "tags": [
+        "Rendering",
+        "Camera"
+      ],
+      "summary": "Catalog entry: 『モンスターハンター ブリッジ』を支える技術～未踏の映像環境を実現したマルチモニターレンダリングの実装 [RE:2026 2026年10月2日登壇]。Topics: Multi-Monitor Rendering, Multi-GPU, 360-degree Theater, RE ENGINE。Tags: Rendering, Camera",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-A5B591626EC8",
       "title": "Unity 6におけるUI構築：新機能のご紹介",
       "source_uri": "https://www.docswell.com/s/UnityJapan/Z8NP62-2026-11-16-234510",
@@ -8812,6 +8936,34 @@
       "collection_ids": [
         "COL-UNITY-ECS"
       ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-B0009DED2BA0",
+      "title": "『ストリートファイター6』から『モンスターハンターワイルズ』へと続く、再現可能なサーバー設計思想と基盤化のプロセス [RE:2026 2026年10月2日登壇]",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/KGNPRX-RE2026-EAST-1",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "Server Architecture",
+        "ace.Network",
+        "RE ENGINE",
+        "CAPCOM RE:2026"
+      ],
+      "tags": [],
+      "summary": "Catalog entry: 『ストリートファイター6』から『モンスターハンターワイルズ』へと続く、再現可能なサーバー設計思想と基盤化のプロセス [RE:2026 2026年10月2日登壇]。Topics: Server Architecture, ace.Network, RE ENGINE, CAPCOM RE:2026",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -9078,6 +9230,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-C50142D5C4BC",
+      "title": "『バイオハザード レクイエム』へとつながる『バイオハザード』シリーズとRE ENGINEの歩み、そして技術への挑戦 [RE:2026 2026年10月2日登壇]",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/51QNPV-RE2026-WEST-7",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "RE ENGINE History",
+        "Resident Evil Series",
+        "Engine Development",
+        "CAPCOM RE:2026"
+      ],
+      "tags": [],
+      "summary": "Catalog entry: 『バイオハザード レクイエム』へとつながる『バイオハザード』シリーズとRE ENGINEの歩み、そして技術への挑戦 [RE:2026 2026年10月2日登壇]。Topics: RE ENGINE History, Resident Evil Series, Engine Development, CAPCOM RE:2026",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-C6F79BAAF290",
       "title": "[번역] 버추얼 텍스처 간단히 살펴보기",
       "source_uri": "https://techartnomad.tistory.com/927",
@@ -9138,6 +9318,37 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-C8177F1EE985",
+      "title": "『鬼武者 Way of the Sword』『モンスターハンターワイルズ』のVFXに息吹を与える「VORTEXEL」 [RE:2026 2026年10月2日登壇]",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/KPRPE4-RE2026-EAST-7",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "VORTEXEL",
+        "VFX",
+        "GPU Simulation",
+        "RE ENGINE"
+      ],
+      "tags": [
+        "Particle",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: 『鬼武者 Way of the Sword』『モンスターハンターワイルズ』のVFXに息吹を与える「VORTEXEL」 [RE:2026 2026年10月2日登壇]。Topics: VORTEXEL, VFX, GPU Simulation, RE ENGINE。Tags: Particle, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -9607,6 +9818,38 @@
       "collection_ids": [
         "COL-AI-AGENT-ENGINEERING"
       ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-FBD614A530BA",
+      "title": "実用化の時代へ！『バイオハザード レクイエム』『プラグマタ』リアルタイムパストレーシング実践事例 [RE:2026 2026年10月2日登壇]",
+      "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/5VJ3LQ-RE2026-WEST-6",
+      "drive_file_id": null,
+      "publisher": "カプコン技研",
+      "kind": "website",
+      "topics": [
+        "Real-Time Path Tracing",
+        "Denoising",
+        "Resident Evil Requiem",
+        "Pragmata"
+      ],
+      "tags": [
+        "RayTracing",
+        "Rendering",
+        "Lighting"
+      ],
+      "summary": "Catalog entry: 実用化の時代へ！『バイオハザード レクイエム』『プラグマタ』リアルタイムパストレーシング実践事例 [RE:2026 2026年10月2日登壇]。Topics: Real-Time Path Tracing, Denoising, Resident Evil Requiem, Pragmata。Tags: RayTracing, Rendering, Lighting",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,
