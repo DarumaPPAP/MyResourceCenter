@@ -1,0 +1,190 @@
+{
+  "batchDate": "2026-11-20",
+  "mode": "batch-input-public-metadata",
+  "note": "Nine user-requested public technical/reference URLs. CAPCOM Docswell slides are official @CAPCOM_RandD uploads, published 2026-11-13; conference presentation date (2026-10-02) is not their Docswell publication date. gpfault article publication date and nicebyte attribution, and Gamer byline/date were confirmed on the source pages. Use the canonical GitHub Actions batch registration CLI, never hand-edit generated catalog or public portal; allowlist-only Portal synchronization requires reviewed PRs.",
+  "websites": [
+    {
+      "url": "https://www.docswell.com/s/CAPCOM_RandD/KGNPRX-RE2026-EAST-1",
+      "category": "Tech",
+      "tags": [],
+      "topics": [
+        "Server Architecture",
+        "ace.Network",
+        "RE ENGINE",
+        "CAPCOM RE:2026"
+      ],
+      "title": "『ストリートファイター6』から『モンスターハンターワイルズ』へと続く、再現可能なサーバー設計思想と基盤化のプロセス [RE:2026 2026年10月2日登壇]",
+      "publisher": "カプコン技研",
+      "authors": [
+        "カプコン技研"
+      ],
+      "publishedAt": "2026-11-13",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://www.docswell.com/s/CAPCOM_RandD/Z9NQJV-RE2026-EAST-3",
+      "category": "Tech",
+      "tags": [],
+      "topics": [
+        "LOCO",
+        "Localization Workflow",
+        "RE ENGINE",
+        "CAPCOM RE:2026"
+      ],
+      "title": "14言語同時リリース！内製ローカライズシステム「LOCO」とRE ENGINEの連携が支える、物量に屈しないワークフロー [RE:2026 2026年10月2日登壇]",
+      "publisher": "カプコン技研",
+      "authors": [
+        "カプコン技研"
+      ],
+      "publishedAt": "2026-11-13",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://www.docswell.com/s/CAPCOM_RandD/5L3PWG-RE2026-EAST-5",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Camera"
+      ],
+      "topics": [
+        "Multi-Monitor Rendering",
+        "Multi-GPU",
+        "360-degree Theater",
+        "RE ENGINE"
+      ],
+      "title": "『モンスターハンター ブリッジ』を支える技術～未踏の映像環境を実現したマルチモニターレンダリングの実装 [RE:2026 2026年10月2日登壇]",
+      "publisher": "カプコン技研",
+      "authors": [
+        "カプコン技研"
+      ],
+      "publishedAt": "2026-11-13",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://www.docswell.com/s/CAPCOM_RandD/KPRPE4-RE2026-EAST-7",
+      "category": "Tech",
+      "tags": [
+        "Particle",
+        "Rendering"
+      ],
+      "topics": [
+        "VORTEXEL",
+        "VFX",
+        "GPU Simulation",
+        "RE ENGINE"
+      ],
+      "title": "『鬼武者 Way of the Sword』『モンスターハンターワイルズ』のVFXに息吹を与える「VORTEXEL」 [RE:2026 2026年10月2日登壇]",
+      "publisher": "カプコン技研",
+      "authors": [
+        "カプコン技研"
+      ],
+      "publishedAt": "2026-11-13",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://www.docswell.com/s/CAPCOM_RandD/56N2QW-RE2026-WEST-1",
+      "category": "Tech",
+      "tags": [
+        "C#",
+        "AI",
+        "AIAgent"
+      ],
+      "topics": [
+        "REX",
+        "RE:Dox",
+        "RE:Runtime",
+        "RE:Log",
+        "RE ENGINE"
+      ],
+      "title": "次世代に向けRE ENGINEをさらに進化させる「REX」プロジェクトの展望と未来 [RE:2026 2026年10月2日登壇]",
+      "publisher": "カプコン技研",
+      "authors": [
+        "カプコン技研"
+      ],
+      "publishedAt": "2026-11-13",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://www.docswell.com/s/CAPCOM_RandD/5VJ3LQ-RE2026-WEST-6",
+      "category": "Tech",
+      "tags": [
+        "RayTracing",
+        "Rendering",
+        "Lighting"
+      ],
+      "topics": [
+        "Real-Time Path Tracing",
+        "Denoising",
+        "Resident Evil Requiem",
+        "Pragmata"
+      ],
+      "title": "実用化の時代へ！『バイオハザード レクイエム』『プラグマタ』リアルタイムパストレーシング実践事例 [RE:2026 2026年10月2日登壇]",
+      "publisher": "カプコン技研",
+      "authors": [
+        "カプコン技研"
+      ],
+      "publishedAt": "2026-11-13",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://www.docswell.com/s/CAPCOM_RandD/51QNPV-RE2026-WEST-7",
+      "category": "Tech",
+      "tags": [],
+      "topics": [
+        "RE ENGINE History",
+        "Resident Evil Series",
+        "Engine Development",
+        "CAPCOM RE:2026"
+      ],
+      "title": "『バイオハザード レクイエム』へとつながる『バイオハザード』シリーズとRE ENGINEの歩み、そして技術への挑戦 [RE:2026 2026年10月2日登壇]",
+      "publisher": "カプコン技研",
+      "authors": [
+        "カプコン技研"
+      ],
+      "publishedAt": "2026-11-13",
+      "contentType": "conference-slides"
+    },
+    {
+      "url": "https://gpfault.net/posts/sph.html",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "Shader"
+      ],
+      "topics": [
+        "Spherical Harmonics",
+        "Irradiance",
+        "Real-Time Graphics",
+        "SH Lighting"
+      ],
+      "title": "Introduction to Spherical Harmonics for Graphics Programmers",
+      "publisher": "General Protection Fault",
+      "authors": [
+        "nicebyte"
+      ],
+      "publishedAt": "2026-04-12",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://www.gamer.ne.jp/news/202611190060/",
+      "category": "Idea",
+      "tags": [],
+      "topics": [
+        "SANABI",
+        "Game Direction",
+        "Game Design",
+        "Creative Direction",
+        "CEDEC+KYUSHU 2026"
+      ],
+      "title": "「SANABI」を3人の歴戦ディレクターが徹底解体！0から1を生むために不可欠なエゴと無視力について語られたゲームディレクター研究会【CEDEC+KYUSHU 2026】",
+      "publisher": "Gamer",
+      "authors": [
+        "アサミリナ"
+      ],
+      "publishedAt": "2026-11-19",
+      "contentType": "conference-report"
+    }
+  ],
+  "pending": []
+}
