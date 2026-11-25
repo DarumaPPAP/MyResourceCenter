@@ -23,6 +23,8 @@ Catalog Schema v1.2ではWebsiteを単なるBookmarkではなく、Source Fact�
 
 ## Website presentation cache
 
+画像の未取得診断・再取得・Source / Portal PR・Pages公開確認の実行手順は **`.ai/skills/website-image-maintenance/SKILL.md`** を正本として適用する。このSkillには登録時の責務のみを記載し、取得・公開処理を重複実装しない。
+
 単件互換登録では、Canonical metadataとは分離したPresentation AssetとしてローカルSite IconとOGP Link Previewの取得を試みる。Fast BatchではCached / Local Generated Site Iconのみを用い、OGP Link Previewは後で任意Backfillする。
 
 - Site Icon: host単位の `assets/generated/site-icons/<host>.png`
@@ -31,8 +33,10 @@ Catalog Schema v1.2ではWebsiteを単なるBookmarkではなく、Source Fact�
 - 外部Rasterはpublic destination / redirect / byte size / pixel dimensionsを検証し、static WebPへ再encodeする
 - `previewImage` はCanonical Catalogへ保存せず、valid cacheが存在する場合だけPublic Projectionが付与する
 - 取得不能は `PENDING_LINK_PREVIEW` とし、Website登録自体を失敗させない
+- Site Iconのキャッシュ `READY` はPNGの存在・妥当性であって、実サイト提供アイコンの取得成功ではない。生成代替画像 / 外部Provider / サイト提供は `catalog/site-icon-provenance.json` の `origin` で判別する
+- Portal Websiteカードは有効なLink Preview → Site Icon → Globeの順でFallbackする。Site Iconがあってもページ固有の表紙を取得したとは扱わない
 
-既存公開Websiteの一括補完は `python tools/link_preview.py backfill` を使う。既存のvalid cacheを置換する必要が明示された場合だけ `--refresh` を付ける。Portalから外部OGP URLを直接取得・Hotlinkしない。
+既存公開Websiteの一括補完は `python tools/link_preview.py backfill --root .` を使う。既存のvalid cacheを置換する必要が明示された場合だけ `--refresh` を付ける。Portalから外部OGP URLを直接取得・Hotlinkしない。Pages公開まで含む完了判断は `website-image-maintenance` に従う。
 
 ## Input
 - URL
@@ -147,7 +151,7 @@ Source Noteでは全Sectionを無理に埋めない。SourceにないFactを一�
 
 `publisher` / `authors` / `publishedAt` / `contentType` は確認できる場合にだけ入力で補える。未確認の日時や著者を捏造しない。公開日が確認できない場合、現行Schemaを勝手に緩和せず `SKIPPED_MISSING_METADATA` として報告する。
 
-高速化のため、BatchのPublic Websiteは既存のSite Icon cacheか安全なローカル生成Iconを使用する。ネットワークOGP画像の取得は登録の必須処理にせず、必要なら後で `python tools/link_preview.py backfill` を明示実行する。
+高速化のため、BatchのPublic Websiteは既存のSite Icon cacheか安全なローカル生成Iconを使用する。既存の `.github/workflows/register-websites-chatgpt.yml` はCanonical登録後に `tools/site_icon.py backfill --refresh-generated` を試みるが、ネットワークOGP画像の取得は行わない。OGP補完は別の `.github/workflows/backfill-link-previews.yml`（mainでの明示 `workflow_dispatch` 等）を用い、取得分のSource PR → allowlist-only Portal同期PR → Pages Deploy / 公開URL read-backの順に確認する。画像未取得はWebsite登録失敗と混同しない。
 
 単件Website CLIは互換性のため残す。Batchの結果・安全性を確認せず手動でShardやPortalへ直接書き込まない。
 
@@ -160,6 +164,7 @@ Source Noteでは全Sectionを無理に埋めない。SourceにないFactを一�
 5. 必要なCatalog / Knowledge Brain / Public Boundary / CI検証を通してから、成功分のみの変更PRを作成する。自動Mergeしない。
 6. 最後に結果件数、Skip理由、PR URL、検証状態を報告する。
 7. Source Noteや深い技術分析が必要な場合は、**登録後に確定したRES ID** を使って別工程で作成する。高速登録をSource Note作成待ちで止めない。
+8. 利用者が「Icon / サムネイルも表示したい」と依頼した場合は `website-image-maintenance` を続けて適用し、Site IconとOGP表紙を分離して取得・検証する。GitHubのSource / Portalへの反映と公開URLの画像read-backが終わっていなければ「表示完了」と報告しない。
 
 `sources/websites/registered-websites.md` は正本ではなく旧来の派生一覧。現在のBatch CLIはこのファイルを更新しないため、再生成済みと報告しない。正本は `catalog/websites.json` / Shardsとし、一覧の統一Generatorは別の整備タスクで扱う。
 
