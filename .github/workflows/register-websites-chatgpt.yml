@@ -120,6 +120,41 @@ jobs:
           python tools/site_icon.py backfill --refresh-generated --workers 4 |
             tee "$RUNNER_TEMP/site-icon-backfill-report.json"
 
+      - name: Acquire Link Previews for newly registered public Websites
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/website-registration-report.json" <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          path = Path(sys.argv[1])
+          report = json.loads(path.read_text(encoding='utf-8'))
+          rows = [row for row in report['results'] if row['status'] == 'REGISTERED']
+          ids = [row['resourceId'] for row in rows]
+          if not ids or len(ids) != report['registered'] or len(ids) != len(set(ids)):
+              raise SystemExit('Invalid registration IDs for Link Preview acquisition')
+          args = [sys.executable, 'tools/link_preview.py', 'backfill', '--root', '.']
+          for identity in ids:
+              args.extend(['--resource-id', identity])
+          result = json.loads(subprocess.check_output(args, text=True))
+          pending = set(result['pendingResourceIds'])
+          if (result['websites'] != len(ids) or result['ready'] + result['pending'] != len(ids)
+                  or result['pending'] != len(pending) or not pending <= set(ids)):
+              raise SystemExit('Link Preview report does not cover registered IDs')
+          for row in rows:
+              row['linkPreviewStatus'] = 'PENDING_LINK_PREVIEW' if row['resourceId'] in pending else 'READY'
+          path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+          print(json.dumps(result, ensure_ascii=False, indent=2))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as output:
+              output.write('\n## Link Preview acquisition\n')
+              for row in rows:
+                  output.write(f"- {row['resourceId']}: {row['linkPreviewStatus']}\n")
+          PY
+
       - name: Regenerate deterministic Reference Snapshot
         run: python tools/build_reference_snapshot.py
 
@@ -138,10 +173,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          git add -A -- catalog generated/ai generated/reference assets/generated/site-icons
+          git add -A -- catalog generated/ai generated/reference assets/generated/site-icons assets/generated/link-previews
           while IFS= read -r -d '' changed; do
             case "$changed" in
-              catalog/*|generated/ai/*|generated/reference/*|assets/generated/site-icons/*) ;;
+              catalog/*|generated/ai/*|generated/reference/*|assets/generated/site-icons/*|assets/generated/link-previews/*.webp) ;;
               *) echo "::error::Unexpected staged path: $changed"; exit 1 ;;
             esac
           done < <(git diff --cached --name-only -z)
