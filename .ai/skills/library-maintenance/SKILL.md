@@ -54,6 +54,18 @@ Identity / Assignment / Candidate / AI/Public Projectionは `.ai/skills/resource
 5. `python tools/build_public_projection.py --output /tmp/public-catalog` と `python tools/validate_safe_pipeline.py` を通す。Public presentationからraw driveId / filename / provenance / internal stateを除く。
 6. Required validationとdiffを確認する。Source access / source backfill / pending renderer / English deploy blockerはmetadata修復結果と別々に報告する。
 
+## Source / Portal / Pages reconciliation
+
+公開登録・同期監査の共通手順。Source / Portalの内部ファイル数やManifestの件数だけで同期完了としない。
+
+1. Source main SHA、Portal main SHA、対象の登録RES ID、Source側の公開許可を固定する。Sourceの `catalog/resources.json` / `catalog/websites.json` は全shardを読み、公開対象は `tools/build_public_projection.py` と `security/public-schema.json` の既存規則で決定する。非公開Resourceを同期漏れと判定しない。
+2. SourceのPR後mainに対する `Validate Resource Library` のpush Runを確認し、検証済みPublic Projectionと `Sync validated public catalog to Portal` のworkflow_runを照合する。Workflow成功だけでPortal反映済みとしない。同期PRが存在しない場合はログでNOOP・superseded・失敗を区別する。
+3. Portal同期PRの最終HEADとsourceCommitを確認し、公開Projectionに対するID集合・重複・追加/削除・allowlist範囲・asset参照をレビューする。Websiteは `catalog/websites.json` と `catalog/websites-latest-01.json` ～ `-04.json`（現行構成）を全て合算する。Resource全体は `catalog/resources.json`、`resources-06.json` とWebsiteのlatest shardsから現行importerの配置規則に従って照合する。Documentは `document-presentation.json` のresourceId、Repositoryは `repositories.json` のidを比較する。legacy document inventoryの件数とpresentation件数を混同しない。
+4. Portal PRの `Validate Portal` / `Browser Smoke` 成功を最終HEADで確認し、明示Merge許可に従ってMergeする。Portal mainを再取得し、対象IDの存在と公開件数、欠落・余分・重複を記録する。
+5. GitHub Pagesのmain deploy Job成功を確認し、公開 `catalog/manifest.json` と全Website shard、必要なdocument / repository JSONをHTTP取得して対象ID・件数・重複を照合する。ManifestのsourceCommitが古い場合、Sourceとの差分と同期ログのNOOPを確認し、公開データ変更がなければSHA差だけで異常判定しない。HTTP成功だけでブラウザ表示まで成功したと主張しない。
+6. 画像の有無・実データは `website-image-maintenance` の手順で別に確認する。全公開IDが同期していても画像Pendingはあり得る。
+7. Source登録、Portal Merge、Pages deploy、公開read-back、ブラウザ確認を独立した状態として報告する。未確認・失敗Gateに応じて復旧する。Private Catalogを直接PortalへコピーしたりValidatorを弱めたりしない。
+
 ## Validation
 
 - `tools/validate_knowledge_brain.py`
