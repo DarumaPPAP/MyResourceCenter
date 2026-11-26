@@ -155,6 +155,16 @@ Source Noteでは全Sectionを無理に埋めない。SourceにないFactを一�
 
 単件Website CLIは互換性のため残す。Batchの結果・安全性を確認せず手動でShardやPortalへ直接書き込まない。
 
+## ChatGPT / Actions registration recovery gate
+
+- 登録依頼の全URLを正規化・重複照合し、入力総数 = 既存登録済み + 今回の実行候補 + Pending / 対象外（重複を二重計上しない）として追跡する。URLごとに根拠・分類・結果を保持する。
+- AGENTS.md の専用branch + intake JSON + `register-websites-chatgpt.yml` を使用する。intake commit SHAに対応する **push event** のWorkflow Runを確認する。PR event専用のRun一覧が空でも未実行とは判断しない。GitHub ActionsのRun一覧（REST `GET /repos/{owner}/{repo}/actions/runs?head_sha=<intake-sha>`）からWorkflow名・event・head SHA・run IDを照合し、Job / Step / log / registration reportを確認する。
+- 現行Workflowは `websites` の全件成功を要求する。CLIの `REGISTERED` はrunner内の結果であり、後続Gate失敗時には永続化されない。全件成功・Validator成功・生成コミットのremote branch read-backを確認するまで「登録済み」と報告しない。
+- `SKIPPED_SOURCE_UNAVAILABLE`（例: HTTP 403）、`SKIPPED_MISSING_METADATA` 等の項目単位の失敗で全体が止まった場合、ログのURL別結果を根拠に、最新mainから別の登録専用branchを作成する。成功候補を `websites`、未解消URLを理由・元Run参照付きの `pending` に分離し、正式Workflowを再実行する。既存mainへの重複登録を再確認する。取得不能のURLを削除して依頼件数をごまかさない。全体Validator失敗を項目分離で隠さず原因を調査する。
+- 生成後、intake・Catalog / derived filesの差分、登録RES ID・URL・件数を照合してPRを作成する。最終HEADの `Validate Resource Library` / `Validate Asset Reference System` の成功とReview、明示Merge許可を確認してMergeする。Merge後mainで対象IDを再取得する。
+- 公開承認済みWebsiteについては `library-maintenance` の **Source / Portal / Pages reconciliation** を適用する。Portal同期PR・Required CI・Merge・Pages deploy・公開JSON read-backまで確認できたものを公開完了とする。画像の未取得は別状態として `website-image-maintenance` で扱う。
+- 報告は依頼件数、既存登録済み、CLI内成功、Source Merge確認済み、Portal公開確認済み、Pending（URL・理由・Run）、未確認Gateを区別する。Run実行中や接続制約で取得不能の場合は中断位置を明示し、完了を推定しない。
+
 ## Procedure
 
 1. Governance / Source SafetyのTrust boundaryとControl File変更規則を確認する。
