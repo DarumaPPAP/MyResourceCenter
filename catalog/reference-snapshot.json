@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-134A8A1578A1ED6D",
-  "source_revision": "sha256:c55312e86692efb7a21bce1a91b547da014066bfb5ed1dc8ff82ddfa62f69ca3",
+  "snapshot_revision": "ref-E64DAF6C9716B21C",
+  "source_revision": "sha256:2a6df5345dd8e09cf785c7f1305459cb27ff96e9e74661ad482a3ca272e4426b",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 319,
+    "resources": 325,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 225,
+    "investigation_eligible_resources": 231,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7428,6 +7428,31 @@
       }
     },
     {
+      "resource_id": "RES-WEB-005A7C23308B",
+      "title": "ざっくりVerse解説",
+      "source_uri": "https://qiita.com/GorosukeDev/items/b4f57ea88da18826f8d5",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "summary": "Catalog entry: ざっくりVerse解説。Tags: UnrealEngine",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-013D52210B16",
       "title": "ラセングル求人企画【第2回／全6回】「最強のセルルック」を共に創る。表現の追求から制作の自動化まで、モデラーとTAの挑戦",
       "source_uri": "https://cgworld.jp/special-feature/202611-lasengle.html",
@@ -7539,6 +7564,35 @@
         "Optimization"
       ],
       "summary": "Catalog entry: Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression。Topics: Neural Texture Compression / Anisotropic Filtering / LOD。Tags: Texture, Rendering, MachineLearning, Optimization",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-0B65279E0576",
+      "title": "Ray tracing large, dynamic worlds with RT-MLAS",
+      "source_uri": "https://gpuopen.com/learn/amd-rt-mlas-vulkan/",
+      "drive_file_id": null,
+      "publisher": "AMD GPUOpen",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AMD",
+        "RayTracing",
+        "Vulkan",
+        "Rendering",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: Ray tracing large, dynamic worlds with RT-MLAS。Tags: AMD, RayTracing, Vulkan, Rendering, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8015,6 +8069,34 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-560915B21E8A",
+      "title": "トゥーン調キャラクターのタイツ表現",
+      "source_uri": "https://tech.sumzap.co.jp/entry/toon-character-tights-wet-expression",
+      "drive_file_id": null,
+      "publisher": "Sumzap Engineering Blog",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: トゥーン調キャラクターのタイツ表現。Tags: Unity, URP, Shader, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -9071,6 +9153,32 @@
       }
     },
     {
+      "resource_id": "RES-WEB-B9110B23D1F4",
+      "title": "テスト自動化の先、テスト自律化に向けて",
+      "source_uri": "https://speakerdeck.com/mineo_matsuya/jidouka-no-saki-tesuto-jiritsuka-ni-muke-te-pptx",
+      "drive_file_id": null,
+      "publisher": "Speaker Deck",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: テスト自動化の先、テスト自律化に向けて。Tags: AI, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-BB68795658CE",
       "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
       "source_uri": "https://techblog.sega.jp/entry/sound-20261013",
@@ -9244,6 +9352,34 @@
       ],
       "tags": [],
       "summary": "Catalog entry: 『バイオハザード レクイエム』へとつながる『バイオハザード』シリーズとRE ENGINEの歩み、そして技術への挑戦 [RE:2026 2026年10月2日登壇]。Topics: RE ENGINE History, Resident Evil Series, Engine Development, CAPCOM RE:2026",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-C6D17F2308E5",
+      "title": "『学園アイドルマスター』UI演出はUnity拡張の内製ツールで実装。画面越しでもキャラを間近に見せる技法【CEDEC+KYUSHU 2026】",
+      "source_uri": "https://gamemakers.jp/article/2026_11_20_151270/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "UI",
+        "Editor",
+        "Animation"
+      ],
+      "summary": "Catalog entry: 『学園アイドルマスター』UI演出はUnity拡張の内製ツールで実装。画面越しでもキャラを間近に見せる技法【CEDEC+KYUSHU 2026】。Tags: Unity, UI, Editor, Animation",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9688,6 +9824,34 @@
         "Performance"
       ],
       "summary": "Catalog entry: Frame Debugger を全部 CSV に書き出した話。Topics: Frame Debugger / CSV Export / Reflection / Unity 6 / URP 17 / Draw Call Comparison。Tags: Unity, Rendering, Editor, URP, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-EDB62A31A158",
+      "title": "テクスチャなしで魔法陣を描くHLSL実装（SDF／自動ルーン／3D多層視差）",
+      "source_uri": "https://qiita.com/YYYGame/items/e59485469244adb57237",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: テクスチャなしで魔法陣を描くHLSL実装（SDF／自動ルーン／3D多層視差）。Tags: Unity, URP, Shader, Rendering",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",

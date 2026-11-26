@@ -1,0 +1,119 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://tech.sumzap.co.jp/entry/toon-character-tights-wet-expression",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering"
+      ],
+      "publisher": "Sumzap Engineering Blog",
+      "authors": [
+        "財津 大睦"
+      ],
+      "publishedAt": "2026-11-20",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_11_20_151270/",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "UI",
+        "Editor",
+        "Animation"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "authors": [
+        "浜井 智史"
+      ],
+      "publishedAt": "2026-11-20",
+      "contentType": "conference-report"
+    },
+    {
+      "url": "https://qiita.com/GorosukeDev/items/b4f57ea88da18826f8d5",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "GorosukeDev"
+      ],
+      "publishedAt": "2026-11-22",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://gpuopen.com/learn/amd-rt-mlas-vulkan/",
+      "category": "Tech",
+      "tags": [
+        "AMD",
+        "RayTracing",
+        "Vulkan",
+        "Rendering",
+        "Optimization"
+      ],
+      "publisher": "AMD GPUOpen",
+      "authors": [
+        "Andy Wright"
+      ],
+      "publishedAt": "2026-11-24",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://speakerdeck.com/mineo_matsuya/jidouka-no-saki-tesuto-jiritsuka-ni-muke-te-pptx",
+      "category": "Tech",
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "publisher": "Speaker Deck",
+      "authors": [
+        "松谷 峰生"
+      ],
+      "publishedAt": "2026-11-23",
+      "contentType": "presentation"
+    },
+    {
+      "url": "https://qiita.com/YYYGame/items/e59485469244adb57237",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "YYYGame"
+      ],
+      "publishedAt": "2026-11-25",
+      "contentType": "technical-article"
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://discussions.unity.com/t/neural-texture-compression-in-unity-6-7/1742548",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "URP",
+        "Texture",
+        "MachineLearning",
+        "Memory"
+      ],
+      "publisher": "Unity",
+      "authors": [
+        "IsaacsUnity"
+      ],
+      "publishedAt": "2026-11-23",
+      "contentType": "technical-article",
+      "status": "SKIPPED_SOURCE_UNAVAILABLE",
+      "reason": "HTTP_403 from canonical registration runner; public page metadata verified separately; retry via canonical CLI",
+      "previousRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/45610907108"
+    }
+  ]
+}

@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 319,
+  "count": 325,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5721,6 +5721,22 @@
       }
     },
     {
+      "resourceId": "RES-WEB-005A7C23308B",
+      "kind": "website",
+      "title": "ざっくりVerse解説",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/GorosukeDev/items/b4f57ea88da18826f8d5"
+      }
+    },
+    {
       "resourceId": "RES-WEB-013D52210B16",
       "kind": "website",
       "title": "ラセングル求人企画【第2回／全6回】「最強のセルルック」を共に創る。表現の追求から制作の自動化まで、モデラーとTAの挑戦",
@@ -5807,6 +5823,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://arxiv.org/abs/2611.12650"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-0B65279E0576",
+      "kind": "website",
+      "title": "Ray tracing large, dynamic worlds with RT-MLAS",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AMD",
+        "RayTracing",
+        "Vulkan",
+        "Rendering",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gpuopen.com/learn/amd-rt-mlas-vulkan/"
       }
     },
     {
@@ -6156,6 +6192,25 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-560915B21E8A",
+      "kind": "website",
+      "title": "トゥーン調キャラクターのタイツ表現",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.sumzap.co.jp/entry/toon-character-tights-wet-expression"
       }
     },
     {
@@ -6929,6 +6984,23 @@
       }
     },
     {
+      "resourceId": "RES-WEB-B9110B23D1F4",
+      "kind": "website",
+      "title": "テスト自動化の先、テスト自律化に向けて",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://speakerdeck.com/mineo_matsuya/jidouka-no-saki-tesuto-jiritsuka-ni-muke-te-pptx"
+      }
+    },
+    {
       "resourceId": "RES-WEB-BB68795658CE",
       "kind": "website",
       "title": "大量の音声データの中から音声認識で“聞くべき音声”を見つける、音声検収ツールの開発",
@@ -7065,6 +7137,25 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/51QNPV-RE2026-WEST-7"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-C6D17F2308E5",
+      "kind": "website",
+      "title": "『学園アイドルマスター』UI演出はUnity拡張の内製ツールで実装。画面越しでもキャラを間近に見せる技法【CEDEC+KYUSHU 2026】",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "UI",
+        "Editor",
+        "Animation"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_11_20_151270/"
       }
     },
     {
@@ -7405,6 +7496,25 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://tech.sumzap.co.jp/entry/frame-debugger-all-events-to-csv"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-EDB62A31A158",
+      "kind": "website",
+      "title": "テクスチャなしで魔法陣を描くHLSL実装（SDF／自動ルーン／3D多層視差）",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/YYYGame/items/e59485469244adb57237"
       }
     },
     {
