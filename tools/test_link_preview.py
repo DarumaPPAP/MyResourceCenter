@@ -120,6 +120,22 @@ class LinkPreviewTests(unittest.TestCase):
             self.assertTrue(target.is_symlink())
             self.assertEqual(secret.read_bytes(), b"keep")
 
+    def test_targeted_backfill_only_fetches_selected_public_websites(self):
+        public = {"id": "RES-PUBLIC", "url": "https://example.com/public"}
+        other = {"id": "RES-OTHER", "url": "https://example.com/other"}
+        private = {"id": "RES-PRIVATE", "url": "https://example.com/private", "visibility": "private"}
+        with tempfile.TemporaryDirectory() as temp, patch.object(
+            link_preview, "_load_manifest_rows", side_effect=lambda _root, name: [public, other, private]
+        ), patch.object(link_preview, "acquire_link_preview", return_value="READY") as acquire:
+            root = Path(temp)
+            result = link_preview.backfill_link_previews(root, resource_ids=["RES-PUBLIC"])
+            self.assertEqual(result, {"websites": 1, "ready": 1, "pending": 0, "pendingResourceIds": []})
+            acquire.assert_called_once_with(root, "RES-PUBLIC", public["url"], refresh=False)
+            for selection in (["RES-PRIVATE"], ["RES-UNKNOWN"], ["RES-PUBLIC", "RES-PUBLIC"], []):
+                with self.subTest(selection=selection), self.assertRaises(ValueError):
+                    link_preview.backfill_link_previews(root, resource_ids=selection)
+            self.assertEqual(acquire.call_count, 1)
+
 
 if __name__ == "__main__":
     unittest.main()
