@@ -37,7 +37,7 @@ description: MyResourceCenterのWebsite Site Icon / OGP Link Previewの未取得
 1. Portalに `previewImage` がない公開WebsiteをRES-ID単位で抽出し、Sourceの公開可否・既存 `assets/generated/link-previews/<RES-ID>.webp` の有無・有効性を照合する。Site Iconの有無だけで未取得数を判定しない。
 2. 現行 `tools/link_preview.py` の候補順 `og:image:secure_url → og:image:url → og:image → twitter:image → twitter:image:src` に従う。HTMLの見た目やCSS classを根拠に画像URLを手作業で推測・登録しない。
 3. 再取得には `python tools/link_preview.py backfill --root .` を使用する。有効な既存キャッシュは維持し、明示的な再生成判断がある場合だけ `--refresh`。JPEG / PNG / GIF / WebPなどの許可されたRasterは、形式・容量・サイズ・公開URL・Redirectの検証後に静的WebPへ正規化する。SVG/HTMLや不正な宛先は拒否する。
-4. `.github/workflows/backfill-link-previews.yml` は `workflow_dispatch` またはWorkflowファイル自体のmain変更で起動する。**通常のWebsite登録のたびには実行されない**。結果は `chore/link-preview-assets-<run-id>` にPushされるだけでPRは自動作成・自動Mergeされない。
+4. `.github/workflows/backfill-link-previews.yml` は `workflow_dispatch` またはWorkflowファイル自体のmain変更で起動する。**通常のWebsite登録のたびにはこの一括Workflowを実行しない**。新規登録は `register-websites-chatgpt.yml` の対象RES ID限定の取得工程で処理する。結果は `chore/link-preview-assets-<run-id>` にPushされるだけでPRは自動作成・自動Mergeされない。
 5. GitHub Actions起動が接続ツールから利用不可の場合のみ、隔離された実行環境で**リポジトリの同じ `tools/link_preview.py`** を実行し、`validate_link_preview` に合格したWebPをGit Blob / TreeでSourceの専用branchに追加してよい。HTMLやOGP候補を自作の別パーサで無検証のまま代替しない。元のSource CatalogやPrivate metadataを直接編集しない。
 6. `READY` と `PENDING_LINK_PREVIEW` をサイト単位で記録。HTTP 403/404、HTML非対応、OGP不在、画像取得失敗を成功扱いしない。取得できた画像のみPRに追加し、残りは未取得として報告する。
 
@@ -55,6 +55,7 @@ description: MyResourceCenterのWebsite Site Icon / OGP Link Previewの未取得
 
 - Catalogの公開ID同期・PagesのJSON read-backには `.ai/skills/library-maintenance/SKILL.md` の **Source / Portal / Pages reconciliation** を適用する。画像のREADY件数は公開Resource全件のID照合に代用しない。
 
+- 公開Website登録時は追加依頼不要で画像取得を実行する。登録RES ID全件についてSite IconのoriginとLink PreviewのREADY/PENDING_LINK_PREVIEW、Source/Portal/Pagesの画像read-backを別々に確認する。取得不能はPending、未実行は未実行として区別する。
 - 対象数・取得成功数・未取得数を現行のSource/Portal Snapshotから算出し、過去の実績値を現在件数として流用しない。
 - Source PR URL、最終HEADとCI、Merge状態、Portal PR URLとCI、Pages Workflow実行結果、公開URLのread-backをそれぞれ区別して報告。
 - `READY` は画像Cache検証、`Merged` はGit反映、`Deployed` はPages配信、`Public read-back` は公開確認を意味する。途中を飛ばして「修正完了」「表示済み」と報告しない。
