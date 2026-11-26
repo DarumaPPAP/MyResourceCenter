@@ -53,6 +53,8 @@ description: MyResourceCenterのWebsite Site Icon / OGP Link Previewの未取得
 
 ## 完了条件 / 報告
 
+- Catalogの公開ID同期・PagesのJSON read-backには `.ai/skills/library-maintenance/SKILL.md` の **Source / Portal / Pages reconciliation** を適用する。画像のREADY件数は公開Resource全件のID照合に代用しない。
+
 - 対象数・取得成功数・未取得数を現行のSource/Portal Snapshotから算出し、過去の実績値を現在件数として流用しない。
 - Source PR URL、最終HEADとCI、Merge状態、Portal PR URLとCI、Pages Workflow実行結果、公開URLのread-backをそれぞれ区別して報告。
 - `READY` は画像Cache検証、`Merged` はGit反映、`Deployed` はPages配信、`Public read-back` は公開確認を意味する。途中を飛ばして「修正完了」「表示済み」と報告しない。
