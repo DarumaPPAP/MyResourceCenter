@@ -312,7 +312,13 @@ def acquire_link_preview(
     return "READY" if old_valid else "PENDING_LINK_PREVIEW"
 
 
-def backfill_link_previews(root: Path, *, refresh: bool = False) -> dict:
+def backfill_link_previews(root: Path, *, refresh: bool = False, resource_ids: list[str] | None = None) -> dict:
+    selected = None if resource_ids is None else set(resource_ids)
+    if selected is not None:
+        if not selected or len(selected) != len(resource_ids):
+            raise ValueError("Resource selection must be nonempty and unique")
+        for resource_id in selected:
+            link_preview_path(resource_id)
     root = Path(root)
     catalog = root / "catalog"
     websites = _load_manifest_rows(catalog, "websites.json")
@@ -328,7 +334,10 @@ def backfill_link_previews(root: Path, *, refresh: bool = False) -> dict:
             link_preview_path(resource_id)
         except ValueError:
             continue
-        work.append((resource_id, canonical_url))
+        if selected is None or resource_id in selected:
+            work.append((resource_id, canonical_url))
+    if selected is not None and selected != {resource_id for resource_id, _ in work}:
+        raise ValueError("Resource selection contains unknown or non-public Websites")
     work.sort()
     with ThreadPoolExecutor(max_workers=min(4, len(work) or 1)) as executor:
         statuses = executor.map(
@@ -349,8 +358,9 @@ def main() -> None:
     parser.add_argument("command", choices=("backfill",))
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--refresh", action="store_true", help="replace valid cached previews")
+    parser.add_argument("--resource-id", action="append", dest="resource_ids", help="only acquire the selected public Website RES IDs (repeatable)")
     args = parser.parse_args()
-    result = backfill_link_previews(args.root, refresh=args.refresh)
+    result = backfill_link_previews(args.root, refresh=args.refresh, resource_ids=args.resource_ids)
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
