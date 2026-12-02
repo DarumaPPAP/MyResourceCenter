@@ -5319,5 +5319,214 @@
     "titleProvenance": "json-ld",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-4EB9D3D08858",
+    "kind": "website",
+    "title": "Go × GCPで挑む、品質とスピードを再現するゲームバックエンド組織づくり",
+    "url": "https://tech.sumzap.co.jp/entry/go-gcp-game-backend-engineering",
+    "canonicalUrl": "https://tech.sumzap.co.jp/entry/go-gcp-game-backend-engineering",
+    "registeredAt": "2026-12-02",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [],
+    "topics": [
+      "Go",
+      "GCP",
+      "Game backend",
+      "Protocol Buffers",
+      "Cloud Run",
+      "Cloud Spanner"
+    ],
+    "publisher": "Sumzap Engineering Blog",
+    "authors": [
+      "朝倉 信晴"
+    ],
+    "publishedAt": "2026-12-01",
+    "contentType": "technical-article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-72D4339DC74C",
+    "kind": "website",
+    "title": "アセット管理をAddressables→Content Directoriesへ移行してみた【Unityゲーム開発者ギルド Advent Calendar 2026】",
+    "url": "https://qiita.com/Aless35/items/050ba1fd0b3a5b4f6710",
+    "canonicalUrl": "https://qiita.com/Aless35/items/050ba1fd0b3a5b4f6710",
+    "registeredAt": "2026-12-02",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AssetManagement",
+      "Load"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "Aless35"
+    ],
+    "publishedAt": "2026-11-30",
+    "contentType": "technical-article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-E87327A19AAC",
+    "kind": "website",
+    "title": "『モンギル：STAR DIVE』 Anime-Style Look、完成度を超えて魅力へ | Unreal Fest Tokyo 2026",
+    "url": "https://www.docswell.com/s/EpicGamesJapan/K3JXGY-2026-12-01-152149",
+    "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/K3JXGY-MONGIL_UFTOKYO26",
+    "registeredAt": "2026-12-02",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Shader"
+    ],
+    "topics": [],
+    "publisher": "エピック ゲームズ ジャパン",
+    "authors": [
+      "Ahn WonChul"
+    ],
+    "publishedAt": "2026-12-01",
+    "contentType": "presentation",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-9CC034EF9428",
+    "kind": "website",
+    "title": "[Tokyo DevDays 26&#039;] MegaLights入門 - その仕組みと最適化方法について",
+    "url": "https://www.docswell.com/s/EpicGamesJapan/Z27EW1-DayDays26-MegaLights",
+    "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/Z27EW1-DayDays26-MegaLights",
+    "registeredAt": "2026-12-02",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Lighting",
+      "RayTracing",
+      "Optimization"
+    ],
+    "topics": [],
+    "publisher": "エピック ゲームズ ジャパン",
+    "authors": [
+      "澤田 祐太朗"
+    ],
+    "publishedAt": "2026-08-31",
+    "contentType": "presentation",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3A0787C4AAC5",
+    "kind": "website",
+    "title": "フォトリアルをさらなる高みへ ～「ACE COMBAT 8」 における実装と工夫について～ | Unreal Fest Tokyo 2026",
+    "url": "https://www.docswell.com/s/EpicGamesJapan/ZJWJ4V-2026-12-01-154627",
+    "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/ZJWJ4V-ACECOMBAT_UFTOKYO26",
+    "registeredAt": "2026-12-02",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Lighting",
+      "Performance"
+    ],
+    "topics": [],
+    "publisher": "エピック ゲームズ ジャパン",
+    "authors": [
+      "安井章",
+      "中村翔",
+      "山之内 みどり",
+      "上西 進也"
+    ],
+    "publishedAt": "2026-12-01",
+    "contentType": "presentation",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3FBDAC33FDDA",
+    "kind": "website",
+    "title": "NTE：マルチプラットフォームの実践・最適化 | Unreal Fest Tokyo 2026",
+    "url": "https://www.docswell.com/s/EpicGamesJapan/58NX2L-2026-12-01-150501",
+    "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/58NX2L-NTE_UFTOKYO26",
+    "registeredAt": "2026-12-02",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Mobile",
+      "Optimization",
+      "Rendering",
+      "Load"
+    ],
+    "topics": [],
+    "publisher": "エピック ゲームズ ジャパン",
+    "authors": [
+      "Jinwei Shi",
+      "Zheng Shengwen"
+    ],
+    "publishedAt": "2026-12-01",
+    "contentType": "presentation",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-67019D5EA400",
+    "kind": "website",
+    "title": "アニメ調キャラクターと写実的な街並みはどうなじませているのか。「NTE」の夜景や天候，広がる街を軽く美しく見せる工夫を開発チームに聞く［インタビュー］",
+    "url": "https://www.4gamer.net/games/817/G081722/20261127029/",
+    "canonicalUrl": "https://www.4gamer.net/games/817/G081722/20261127029/",
+    "registeredAt": "2026-12-02",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Lighting",
+      "Optimization"
+    ],
+    "topics": [],
+    "publisher": "4Gamer.net",
+    "authors": [
+      "或鷹"
+    ],
+    "publishedAt": "2026-12-02",
+    "contentType": "interview",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]
