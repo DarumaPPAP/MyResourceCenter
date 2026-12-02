@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 325,
+  "count": 332,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -6008,6 +6008,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-3A0787C4AAC5",
+      "kind": "website",
+      "title": "フォトリアルをさらなる高みへ ～「ACE COMBAT 8」 における実装と工夫について～ | Unreal Fest Tokyo 2026",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/ZJWJ4V-ACECOMBAT_UFTOKYO26"
+      }
+    },
+    {
       "resourceId": "RES-WEB-3D239AA93293",
       "kind": "website",
       "title": "AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件",
@@ -6049,6 +6068,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://cgworld.jp/special-feature/202610-lasengle.html"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-3FBDAC33FDDA",
+      "kind": "website",
+      "title": "NTE：マルチプラットフォームの実践・最適化 | Unreal Fest Tokyo 2026",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Mobile",
+        "Optimization",
+        "Rendering",
+        "Load"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/58NX2L-NTE_UFTOKYO26"
       }
     },
     {
@@ -6094,6 +6133,27 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://gamemakers.jp/article/2026_11_05_149525/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-4EB9D3D08858",
+      "kind": "website",
+      "title": "Go × GCPで挑む、品質とスピードを再現するゲームバックエンド組織づくり",
+      "category": "Tech",
+      "topics": [
+        "Go",
+        "GCP",
+        "Game backend",
+        "Protocol Buffers",
+        "Cloud Run",
+        "Cloud Spanner"
+      ],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.sumzap.co.jp/entry/go-gcp-game-backend-engineering"
       }
     },
     {
@@ -6358,6 +6418,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-67019D5EA400",
+      "kind": "website",
+      "title": "アニメ調キャラクターと写実的な街並みはどうなじませているのか。「NTE」の夜景や天候，広がる街を軽く美しく見せる工夫を開発チームに聞く［インタビュー］",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.4gamer.net/games/817/G081722/20261127029/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-6704A81D62CC",
       "kind": "website",
       "title": "【Unity】 AnimationCurveをBurstで使えるようにスレッドセーフ化しよう",
@@ -6436,6 +6515,24 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/UnityJapan/Z1QGE8-2026-11-17-184813"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-72D4339DC74C",
+      "kind": "website",
+      "title": "アセット管理をAddressables→Content Directoriesへ移行してみた【Unityゲーム開発者ギルド Advent Calendar 2026】",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/Aless35/items/050ba1fd0b3a5b4f6710"
       }
     },
     {
@@ -6707,6 +6804,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/UnityJapan/ZQ2W4M-2026-11-16-235111"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-9CC034EF9428",
+      "kind": "website",
+      "title": "[Tokyo DevDays 26&#039;] MegaLights入門 - その仕組みと最適化方法について",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/Z27EW1-DayDays26-MegaLights"
       }
     },
     {
@@ -7446,6 +7563,24 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://arxiv.org/abs/2601.23065"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-E87327A19AAC",
+      "kind": "website",
+      "title": "『モンギル：STAR DIVE』 Anime-Style Look、完成度を超えて魅力へ | Unreal Fest Tokyo 2026",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Shader"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/K3JXGY-MONGIL_UFTOKYO26"
       }
     },
     {

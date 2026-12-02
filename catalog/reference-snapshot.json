@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-E64DAF6C9716B21C",
-  "source_revision": "sha256:2a6df5345dd8e09cf785c7f1305459cb27ff96e9e74661ad482a3ca272e4426b",
+  "snapshot_revision": "ref-E0482C32BAE19156",
+  "source_revision": "sha256:4d3d8bb4a2b368171c398475ab94ffabed388af2a81c6ea246fcf79420bfdd37",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 325,
+    "resources": 332,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 231,
+    "investigation_eligible_resources": 238,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7822,6 +7822,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-3A0787C4AAC5",
+      "title": "フォトリアルをさらなる高みへ ～「ACE COMBAT 8」 における実装と工夫について～ | Unreal Fest Tokyo 2026",
+      "source_uri": "https://www.docswell.com/s/EpicGamesJapan/ZJWJ4V-ACECOMBAT_UFTOKYO26",
+      "drive_file_id": null,
+      "publisher": "エピック ゲームズ ジャパン",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Performance"
+      ],
+      "summary": "Catalog entry: フォトリアルをさらなる高みへ ～「ACE COMBAT 8」 における実装と工夫について～ | Unreal Fest Tokyo 2026。Tags: UnrealEngine, Rendering, Lighting, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-3D239AA93293",
       "title": "AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件",
       "source_uri": "https://www.docswell.com/s/UnityJapan/ZMQN3G-2026-11-17-000520",
@@ -7870,6 +7898,35 @@
         "Mesh"
       ],
       "summary": "Catalog entry: ラセングル求人企画【第1回／全6回】「最強のセルルック」を共に創る。アニメーターの表現を支える、モデルとリグ。Topics: Lasengle, Stylized Animation, Rigging, Character Modeling。Tags: Animation, Mesh",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-3FBDAC33FDDA",
+      "title": "NTE：マルチプラットフォームの実践・最適化 | Unreal Fest Tokyo 2026",
+      "source_uri": "https://www.docswell.com/s/EpicGamesJapan/58NX2L-NTE_UFTOKYO26",
+      "drive_file_id": null,
+      "publisher": "エピック ゲームズ ジャパン",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Mobile",
+        "Optimization",
+        "Rendering",
+        "Load"
+      ],
+      "summary": "Catalog entry: NTE：マルチプラットフォームの実践・最適化 | Unreal Fest Tokyo 2026。Tags: UnrealEngine, Mobile, Optimization, Rendering, Load",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -7940,6 +7997,36 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-4EB9D3D08858",
+      "title": "Go × GCPで挑む、品質とスピードを再現するゲームバックエンド組織づくり",
+      "source_uri": "https://tech.sumzap.co.jp/entry/go-gcp-game-backend-engineering",
+      "drive_file_id": null,
+      "publisher": "Sumzap Engineering Blog",
+      "kind": "website",
+      "topics": [
+        "Go",
+        "GCP",
+        "Game backend",
+        "Protocol Buffers",
+        "Cloud Run",
+        "Cloud Spanner"
+      ],
+      "tags": [],
+      "summary": "Catalog entry: Go × GCPで挑む、品質とスピードを再現するゲームバックエンド組織づくり。Topics: Go, GCP, Game backend, Protocol Buffers",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -8291,6 +8378,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-67019D5EA400",
+      "title": "アニメ調キャラクターと写実的な街並みはどうなじませているのか。「NTE」の夜景や天候，広がる街を軽く美しく見せる工夫を開発チームに聞く［インタビュー］",
+      "source_uri": "https://www.4gamer.net/games/817/G081722/20261127029/",
+      "drive_file_id": null,
+      "publisher": "4Gamer.net",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: アニメ調キャラクターと写実的な街並みはどうなじませているのか。「NTE」の夜景や天候，広がる街を軽く美しく見せる工夫を開発チームに聞く［インタビュー］。Tags: UnrealEngine, Rendering, Lighting, Optimization",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-6704A81D62CC",
       "title": "【Unity】 AnimationCurveをBurstで使えるようにスレッドセーフ化しよう",
       "source_uri": "https://infiniteloop.co.jp/tech-blog/2023/06/animationcurve_burst_0621/",
@@ -8394,6 +8509,33 @@
         "Rendering"
       ],
       "summary": "Catalog entry: 『hololive Dreams (ホロライブドリームス)』の背景づくりと24時間ライティング。Topics: hololive Dreams, 24-hour lighting, Environment art。Tags: Unity, Lighting, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-72D4339DC74C",
+      "title": "アセット管理をAddressables→Content Directoriesへ移行してみた【Unityゲーム開発者ギルド Advent Calendar 2026】",
+      "source_uri": "https://qiita.com/Aless35/items/050ba1fd0b3a5b4f6710",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load"
+      ],
+      "summary": "Catalog entry: アセット管理をAddressables→Content Directoriesへ移行してみた【Unityゲーム開発者ギルド Advent Calendar 2026】。Tags: Unity, AssetManagement, Load",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8767,6 +8909,35 @@
         "Performance"
       ],
       "summary": "Catalog entry: 高速で美しいUnityの2D表現。Topics: Unity 2D rendering。Tags: Unity, Rendering, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-9CC034EF9428",
+      "title": "[Tokyo DevDays 26&#039;] MegaLights入門 - その仕組みと最適化方法について",
+      "source_uri": "https://www.docswell.com/s/EpicGamesJapan/Z27EW1-DayDays26-MegaLights",
+      "drive_file_id": null,
+      "publisher": "エピック ゲームズ ジャパン",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: [Tokyo DevDays 26&#039;] MegaLights入門 - その仕組みと最適化方法について。Tags: UnrealEngine, Rendering, Lighting, RayTracing, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9759,6 +9930,33 @@
         "MachineLearning"
       ],
       "summary": "Catalog entry: EAG-PT: Emission-Aware Gaussians and Path Tracing for Diffuse Indoor Scene Reconstruction and Editing。Topics: EAG-PT, 3D Gaussian Splatting, Path Tracing, Scene Reconstruction。Tags: Rendering, Lighting, RayTracing, MachineLearning",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-E87327A19AAC",
+      "title": "『モンギル：STAR DIVE』 Anime-Style Look、完成度を超えて魅力へ | Unreal Fest Tokyo 2026",
+      "source_uri": "https://www.docswell.com/s/EpicGamesJapan/K3JXGY-MONGIL_UFTOKYO26",
+      "drive_file_id": null,
+      "publisher": "エピック ゲームズ ジャパン",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Shader"
+      ],
+      "summary": "Catalog entry: 『モンギル：STAR DIVE』 Anime-Style Look、完成度を超えて魅力へ | Unreal Fest Tokyo 2026。Tags: UnrealEngine, Rendering, Shader",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
