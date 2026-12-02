@@ -1,0 +1,146 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://tech.sumzap.co.jp/entry/go-gcp-game-backend-engineering",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Sumzap Engineering Blog",
+      "authors": [
+        "朝倉 信晴"
+      ],
+      "publishedAt": "2026-12-01",
+      "contentType": "technical-article",
+      "topics": [
+        "Go",
+        "GCP",
+        "Game backend",
+        "Protocol Buffers",
+        "Cloud Run",
+        "Cloud Spanner"
+      ]
+    },
+    {
+      "url": "https://qiita.com/Aless35/items/050ba1fd0b3a5b4f6710",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "Aless35"
+      ],
+      "publishedAt": "2026-11-30",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://www.docswell.com/s/EpicGamesJapan/K3JXGY-2026-12-01-152149",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Shader"
+      ],
+      "publisher": "エピック ゲームズ ジャパン",
+      "authors": [
+        "Ahn WonChul"
+      ],
+      "publishedAt": "2026-12-01",
+      "contentType": "presentation",
+      "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/K3JXGY-MONGIL_UFTOKYO26"
+    },
+    {
+      "url": "https://www.docswell.com/s/EpicGamesJapan/Z27EW1-DayDays26-MegaLights",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "RayTracing",
+        "Optimization"
+      ],
+      "publisher": "エピック ゲームズ ジャパン",
+      "authors": [
+        "澤田 祐太朗"
+      ],
+      "publishedAt": "2026-08-31",
+      "contentType": "presentation"
+    },
+    {
+      "url": "https://www.docswell.com/s/EpicGamesJapan/ZJWJ4V-2026-12-01-154627",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Performance"
+      ],
+      "publisher": "エピック ゲームズ ジャパン",
+      "authors": [
+        "安井章",
+        "中村翔",
+        "山之内 みどり",
+        "上西 進也"
+      ],
+      "publishedAt": "2026-12-01",
+      "contentType": "presentation",
+      "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/ZJWJ4V-ACECOMBAT_UFTOKYO26"
+    },
+    {
+      "url": "https://www.docswell.com/s/EpicGamesJapan/58NX2L-2026-12-01-150501",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Mobile",
+        "Optimization",
+        "Rendering",
+        "Load"
+      ],
+      "publisher": "エピック ゲームズ ジャパン",
+      "authors": [
+        "Jinwei Shi",
+        "Zheng Shengwen"
+      ],
+      "publishedAt": "2026-12-01",
+      "contentType": "presentation",
+      "canonicalUrl": "https://www.docswell.com/s/EpicGamesJapan/58NX2L-NTE_UFTOKYO26"
+    },
+    {
+      "url": "https://www.4gamer.net/games/817/G081722/20261127029/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Optimization"
+      ],
+      "publisher": "4Gamer.net",
+      "authors": [
+        "或鷹"
+      ],
+      "publishedAt": "2026-12-02",
+      "contentType": "interview"
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://gamemakers.jp/article/2026_12_02_152680/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Physics",
+        "ComputeShader",
+        "Animation"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-12-02",
+      "contentType": "news",
+      "title": "UE5.8で揺れものを手軽にふわっと動かせる。クロスシミュレーションプラグイン「Chiffon」、MITライセンスで無料公開",
+      "status": "PENDING_AUTHOR_VERIFICATION",
+      "reason": "Article and publication date verified again; neither visible article byline nor author metadata found in source HTML. Plugin author is not article author.",
+      "previousRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/46883247068"
+    }
+  ]
+}
