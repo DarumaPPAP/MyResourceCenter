@@ -81,6 +81,15 @@
     "firstQualifiedAt": "2026-11-11"
   },
   {
+    "id": "SITE-F4FF4FCD4943",
+    "kind": "site",
+    "key": "tech.sumzap.co.jp",
+    "displayName": "Sumzap Engineering Blog",
+    "count": 4,
+    "status": "pending",
+    "firstQualifiedAt": "2026-12-02"
+  },
+  {
     "id": "SITE-474B870885DC",
     "kind": "site",
     "key": "techblog.sega.jp",
@@ -94,7 +103,7 @@
     "kind": "site",
     "key": "www.docswell.com",
     "displayName": "Unity Technologies Japan",
-    "count": 32,
+    "count": 36,
     "status": "pending",
     "firstQualifiedAt": "2026-11-11"
   },
