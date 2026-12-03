@@ -5,7 +5,7 @@ from unittest.mock import patch
 from pathlib import Path
 from register_knowledge_resource import register_website,register_document
 import site_icon
-from website_facets import website_host
+from website_facets import build_candidate_state, project_approved_facets, website_host
 from register_websites_batch import register_websites_batch
 from website_metadata import acquire_website_metadata, extract_website_metadata
 from build_knowledge_brain import build as build_knowledge_brain
@@ -331,6 +331,31 @@ class RegistrationTests(unittest.TestCase):
         self.assertIn('publishedAt',result['results'][0]['missingMetadata'])
         self.assertEqual(json.loads((self.root/'catalog/resources-01.json').read_text()),[])
         self.assertFalse((self.root/'generated/ai/resource-index.json').exists())
+
+    def test_batch_projects_unknown_only_when_author_is_unavailable(self):
+        html = """<script type="application/ld+json">
+        {"@type":"Article","headline":"No byline","publisher":{"name":"Example Publisher"},
+         "datePublished":"2026-12-02"}</script><article><h1>No byline</h1></article>"""
+        result = register_websites_batch(self.root, [
+            {'url':'https://example.com/no-byline','category':'Tech','html':html},
+        ], public=True)
+        self.assertEqual(result['registered'], 1, result)
+        for path in ('catalog/resources-01.json', 'catalog/websites-01.json',
+                     'build/public-catalog/websites.json'):
+            row = json.loads((self.root / path).read_text())[0]
+            self.assertEqual(row['authors'], ['unknown'])
+            self.assertEqual(row['publishedAt'], '2026-12-02')
+            self.assertEqual(row['publisher'], 'Example Publisher')
+
+    def test_unknown_author_is_not_a_facet_candidate_or_published_facet(self):
+        websites = [{'id':f'RES-{i}', 'url':f'https://example.com/{i}',
+                     'authors':['unknown', 'Real Author']} for i in range(4)]
+        candidates = build_candidate_state(websites, {}, [])
+        self.assertEqual([item['key'] for item in candidates if item['kind'] == 'author'],
+                         ['real author'])
+        approvals = {'authors':[{'key':'unknown'}, {'key':'real author'}]}
+        projected = project_approved_facets(websites, approvals)
+        self.assertEqual([item['key'] for item in projected['authors']], ['real author'])
 
     def test_batch_duplicate_input_registers_only_once(self):
         entry={'url':'https://example.com/duplicate', 'html':'<h1>Actual</h1>',
