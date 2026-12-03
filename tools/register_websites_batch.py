@@ -19,7 +19,7 @@ from register_knowledge_resource import (
 )
 from resource_identity import safe_http_url
 from repository_resource import reject_repository_duplicate
-from website_metadata import acquire_website_metadata
+from website_metadata import UNKNOWN_AUTHOR, acquire_website_metadata
 from website_facets import normalize_author, rebuild_candidates, website_host
 from site_icon import acquire_site_icon
 from build_knowledge_brain import build
@@ -65,11 +65,14 @@ def _prepare(entry, root, *, acquire=acquire_website_metadata):
         title = page['title']
         if title.get('titleStatus') != 'resolved':
             return {'url': url, 'status': 'SKIPPED_UNRESOLVED_TITLE'}
-        # Explicit caller metadata wins. Only fields absent from the input
-        # can be filled from source-grounded structured data.
+        # Prefer explicit source-grounded metadata. The unknown author
+        # sentinel is not an attribution and yields to an extracted byline.
         for key, value in page['metadata'].items():
-            if key not in metadata or metadata[key] is None or metadata[key] == '' or metadata[key] == []:
+            if (metadata.get(key) in (None, '', [])
+                    or (key == 'authors' and metadata[key] == [UNKNOWN_AUTHOR])):
                 metadata[key] = value
+        if metadata.get('authors') in (None, '', []):
+            metadata['authors'] = [UNKNOWN_AUTHOR]
         missing = [key for key in ('publisher', 'authors', 'publishedAt', 'contentType')
                    if not metadata.get(key)]
         if missing:

@@ -12,6 +12,8 @@ import re
 import unicodedata
 from urllib.parse import urlsplit
 
+from website_metadata import UNKNOWN_AUTHOR
+
 
 def website_host(url: str) -> str:
     """Return a normalized hostname (including subdomain) from a safe HTTP URL."""
@@ -80,7 +82,7 @@ def _display_names(rows: list[dict]) -> tuple[dict[str, Counter[str]], dict[str,
         for author in row.get("authors") or []:
             if isinstance(author, str) and author.strip():
                 author_key = normalize_author(author)
-                if author_key not in seen_authors:
+                if author_key != UNKNOWN_AUTHOR and author_key not in seen_authors:
                     author_names[author_key][author.strip()] += 1
                     seen_authors.add(author_key)
     return site_names, author_names
@@ -119,7 +121,7 @@ def build_candidate_state(
             if not isinstance(author, str) or not author.strip():
                 continue
             author_key = normalize_author(author)
-            if author_key in seen_authors:
+            if author_key == UNKNOWN_AUTHOR or author_key in seen_authors:
                 continue
             seen_authors.add(author_key)
             counts[("author", author_key)].add(identity)
@@ -172,7 +174,7 @@ def project_approved_facets(rows: list[dict], approvals: dict) -> dict:
             if not isinstance(author, str) or not author.strip():
                 continue
             key = normalize_author(author)
-            if key not in seen_authors:
+            if key != UNKNOWN_AUTHOR and key not in seen_authors:
                 author_ids[key].add(identity)
                 seen_authors.add(key)
     active_sites = {key for key, identities in site_ids.items() if len(identities) > 3}

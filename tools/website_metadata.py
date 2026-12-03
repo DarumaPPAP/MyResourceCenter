@@ -12,6 +12,9 @@ import re
 from website_title import _TitleParser, _text, resolve_website_title, fetch_website_page
 
 
+UNKNOWN_AUTHOR = "unknown"
+
+
 ARTICLE_TYPES = {'Article': 'article', 'NewsArticle': 'news-article',
                  'BlogPosting': 'blog-post', 'TechArticle': 'technical-article',
                  'ScholarlyArticle': 'scholarly-article'}
