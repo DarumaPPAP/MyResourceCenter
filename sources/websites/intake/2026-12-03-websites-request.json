@@ -1,0 +1,20 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://gamemakers.jp/article/2026_12_02_152680/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Physics",
+        "ComputeShader",
+        "Animation"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-12-02",
+      "contentType": "news",
+      "title": "UE5.8で揺れものを手軽にふわっと動かせる。クロスシミュレーションプラグイン「Chiffon」、MITライセンスで無料公開"
+    }
+  ],
+  "pending": []
+}
