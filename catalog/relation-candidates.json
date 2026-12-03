@@ -6497,6 +6497,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-6D9B4A1F19663313",
+    "from": "RES-20260714-008",
+    "to": "RES-WEB-8D6D6D59FDE3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "physics"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-6E0C5BB12E3D55AE",
     "from": "RES-20260730-009",
     "to": "RES-WEB-DD6178381F69",
@@ -6815,6 +6832,23 @@
         "topics": [
           "c#",
           "performance"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-7237411C48E2EF53",
+    "from": "RES-20260901-002",
+    "to": "RES-WEB-8D6D6D59FDE3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "computeshader",
+          "physics"
         ]
       }
     ],
@@ -7776,6 +7810,23 @@
         "topics": [
           "particle",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-845668DBF24A253E",
+    "from": "RES-20260908-001",
+    "to": "RES-WEB-8D6D6D59FDE3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "computeshader",
+          "physics"
         ]
       }
     ],
@@ -8896,6 +8947,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-96985D5DF93F5637",
+    "from": "RES-WEB-0ECD9A081677",
+    "to": "RES-WEB-8D6D6D59FDE3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "computeshader"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-96C579B891C07F2D",
     "from": "RES-20260904-017",
     "to": "RES-20260904-020",
@@ -9102,6 +9170,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-9A1F39B0B2CB5D67",
+    "from": "RES-WEB-7F072DDCAC9D",
+    "to": "RES-WEB-8D6D6D59FDE3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "computeshader"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-9A226240426D33B3",
     "from": "RES-20261019-005",
     "to": "RES-WEB-5A24C95C95B8",
@@ -9268,6 +9353,23 @@
           "mesh",
           "surfacenets",
           "voxel"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-9D92472AA2813B24",
+    "from": "RES-20260901-003",
+    "to": "RES-WEB-8D6D6D59FDE3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "computeshader",
+          "physics"
         ]
       }
     ],
@@ -11410,6 +11512,23 @@
         "topics": [
           "mesh",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-C026ED33441C64D1",
+    "from": "RES-WEB-8D6D6D59FDE3",
+    "to": "RES-WEB-FEB14BD6991C",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "computeshader"
         ]
       }
     ],
@@ -14817,6 +14936,23 @@
         "topics": [
           "computeshader",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-FA1B0BE00C4A06F8",
+    "from": "RES-20260714-011",
+    "to": "RES-WEB-8D6D6D59FDE3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "physics"
         ]
       }
     ],

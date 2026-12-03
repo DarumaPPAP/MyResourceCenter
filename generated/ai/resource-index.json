@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 332,
+  "count": 333,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -6761,6 +6761,25 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://pc.watch.impress.co.jp/docs/news/2155676.html"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-8D6D6D59FDE3",
+      "kind": "website",
+      "title": "UE5.8で揺れものを手軽にふわっと動かせる。クロスシミュレーションプラグイン「Chiffon」、MITライセンスで無料公開",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Physics",
+        "ComputeShader",
+        "Animation"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_12_02_152680/"
       }
     },
     {
