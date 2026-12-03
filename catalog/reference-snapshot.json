@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-E0482C32BAE19156",
-  "source_revision": "sha256:4d3d8bb4a2b368171c398475ab94ffabed388af2a81c6ea246fcf79420bfdd37",
+  "snapshot_revision": "ref-8BC7810290C3FA82",
+  "source_revision": "sha256:e3b36d1daceb90035622903853c079702311f5b995eee92701a3e7484a29b507",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 332,
+    "resources": 333,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 238,
+    "investigation_eligible_resources": 239,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -8855,6 +8855,34 @@
       "collection_ids": [
         "COL-GAME-DEVELOPMENT-AI"
       ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-8D6D6D59FDE3",
+      "title": "UE5.8で揺れものを手軽にふわっと動かせる。クロスシミュレーションプラグイン「Chiffon」、MITライセンスで無料公開",
+      "source_uri": "https://gamemakers.jp/article/2026_12_02_152680/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Physics",
+        "ComputeShader",
+        "Animation"
+      ],
+      "summary": "Catalog entry: UE5.8で揺れものを手軽にふわっと動かせる。クロスシミュレーションプラグイン「Chiffon」、MITライセンスで無料公開。Tags: UnrealEngine, Physics, ComputeShader, Animation",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,

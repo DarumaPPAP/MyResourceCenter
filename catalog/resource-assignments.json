@@ -7022,6 +7022,14 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-8D6D6D59FDE3",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-8EB0A46DC54E",
     "collectionAssignment": "assigned",
     "reason": "canonical membership retained or high-confidence assignment",
