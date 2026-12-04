@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 333,
+  "count": 337,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5826,6 +5826,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-0901726079B4",
+      "kind": "website",
+      "title": "「DirectX 12」でニューラルレンダリングなどの行列演算を、GPUメーカーを問わず共通のコードで書ける。「Shader Model 6.10」が製品版のゲームで利用可能",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "DirectX",
+        "Shader",
+        "Rendering",
+        "MachineLearning"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_12_03_152854/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-0B65279E0576",
       "kind": "website",
       "title": "Ray tracing large, dynamic worlds with RT-MLAS",
@@ -5843,6 +5862,28 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://gpuopen.com/learn/amd-rt-mlas-vulkan/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-0BC83911A794",
+      "kind": "website",
+      "title": "Tight Bounding Boxes for Voxels and Bricks in a Signed Distance Field Ray Tracer",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "RayTracing",
+        "Voxel",
+        "Optimization",
+        "NVIDIA"
+      ],
+      "derivedSummary": null,
+      "collections": [
+        "COL-VOXEL-GEOMETRY"
+      ],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://research.nvidia.com/publication/2023-05_tight-bounding-boxes-voxels-and-bricks-signed-distance-field-ray-tracer"
       }
     },
     {
@@ -5870,6 +5911,24 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/direct3d12-25-dual-quaternion-compute-cache/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-15295053CA89",
+      "kind": "website",
+      "title": "【Unity】正式リリースされた公式 Unity CLI の概要、サードパーティ製CLI/MCP とどちらを使うべきか",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Editor",
+        "AIAgent"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://light11.hatenadiary.com/entry/2026/12/03/135717"
       }
     },
     {
@@ -6614,6 +6673,25 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://techartnomad.tistory.com/932"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-8088FE9DF0FF",
+      "kind": "website",
+      "title": "サイバーエージェント、『Unity パフォーマンスチューニング ティップス 2026』を無料公開 モバイルゲーム開発の知見を350ページ超の一冊に",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Performance",
+        "Optimization",
+        "Mobile"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html"
       }
     },
     {
