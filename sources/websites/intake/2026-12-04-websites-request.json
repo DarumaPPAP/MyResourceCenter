@@ -1,0 +1,145 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://research.nvidia.com/publication/2023-05_tight-bounding-boxes-voxels-and-bricks-signed-distance-field-ray-tracer",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "RayTracing",
+        "Voxel",
+        "Optimization",
+        "NVIDIA"
+      ],
+      "publisher": "NVIDIA",
+      "authors": [
+        "Herman Hansson-Söderlund",
+        "Tomas Akenine-Möller"
+      ],
+      "publishedAt": "2023-05-10"
+    },
+    {
+      "url": "https://light11.hatenadiary.com/entry/2026/12/03/135717",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Editor",
+        "AIAgent"
+      ],
+      "publisher": "LIGHT11",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "url": "https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Performance",
+        "Optimization",
+        "Mobile"
+      ],
+      "publisher": "CGWORLD",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_12_03_152854/",
+      "category": "Tech",
+      "tags": [
+        "DirectX",
+        "Shader",
+        "Rendering",
+        "MachineLearning"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-12-03",
+      "contentType": "news"
+    },
+    {
+      "url": "https://qiita.com/asakuranobuharu11/items/f16582610c3d992e12a6",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Qiita"
+    },
+    {
+      "url": "https://zenn.dev/shiron/articles/f2ce9bdae96eec",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Zenn"
+    },
+    {
+      "url": "https://qiita.com/kerimeka/items/3d68413b934f218e4efa",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Qiita"
+    },
+    {
+      "url": "https://light11.hatenadiary.com/entry/2026/12/04/132748",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Editor",
+        "AIAgent"
+      ],
+      "publisher": "LIGHT11",
+      "authors": [
+        "halya_11"
+      ],
+      "publishedAt": "2026-12-04",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://someiyoshino.info/entry/2026/12/03/000000",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Shader",
+        "UI"
+      ],
+      "publisher": "土屋つかさの技術ブログは今か無しか",
+      "authors": [
+        "土屋つかさ"
+      ],
+      "publishedAt": "2026-12-03",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://gamedev-cheatsheet.com/",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Performance",
+        "AI"
+      ],
+      "publisher": "Game Dev Cheat Sheet",
+      "authors": [
+        "Nicolas Zullo"
+      ],
+      "publishedAt": "2025-12-01",
+      "contentType": "learning-resource-index"
+    },
+    {
+      "url": "https://technote.qualiarts.jp/article/113",
+      "category": "Tech",
+      "tags": [
+        "Mobile",
+        "Performance",
+        "Optimization"
+      ],
+      "publisher": "QualiArtsエンジニアブログ",
+      "authors": [
+        "karamaru_alpha"
+      ],
+      "publishedAt": "2026-12-03",
+      "contentType": "production-case"
+    },
+    {
+      "url": "https://zenn.dev/kiankinakomochi/articles/kunai-deterministic-particle-engine",
+      "category": "Tech",
+      "tags": [
+        "Particle"
+      ],
+      "publisher": "Zenn"
+    }
+  ]
+}
