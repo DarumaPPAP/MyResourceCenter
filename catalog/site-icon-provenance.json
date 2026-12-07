@@ -248,6 +248,14 @@
       "origin": "site-provided",
       "sha256": "23f9d10c160e2bec71eb7354cbeca6d2736cf4b63fa882d3b296a5cf24c9246e"
     },
+    "light11.hatenadiary.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "128aaefc5d1e20f554ba08124fb7b4a111c68edde037fc16a64c4e3959c10377"
+    },
     "lisyarus.github.io": {
       "lastFetch": {
         "reason": "",
@@ -319,6 +327,14 @@
       },
       "origin": "site-provided",
       "sha256": "ac4fab5c3e0f32228b8e1323b291fc23ab102087919348d1692cdd9d8d69798f"
+    },
+    "research.nvidia.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "ff82af7f92e1210baa037facd81dc733cffc84c7bcf0b9e6829dcf2181315e85"
     },
     "service.valtes.co.jp": {
       "lastFetch": {

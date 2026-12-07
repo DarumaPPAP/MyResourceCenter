@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-8BC7810290C3FA82",
-  "source_revision": "sha256:e3b36d1daceb90035622903853c079702311f5b995eee92701a3e7484a29b507",
+  "snapshot_revision": "ref-41FB17F42987BC1B",
+  "source_revision": "sha256:5287eb3933497bb08f3cdd198090780d3a3b95ba5774632bee9615ec242e8bd3",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 333,
+    "resources": 337,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 239,
+    "investigation_eligible_resources": 243,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7578,6 +7578,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-0901726079B4",
+      "title": "「DirectX 12」でニューラルレンダリングなどの行列演算を、GPUメーカーを問わず共通のコードで書ける。「Shader Model 6.10」が製品版のゲームで利用可能",
+      "source_uri": "https://gamemakers.jp/article/2026_12_03_152854/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "DirectX",
+        "Shader",
+        "Rendering",
+        "MachineLearning"
+      ],
+      "summary": "Catalog entry: 「DirectX 12」でニューラルレンダリングなどの行列演算を、GPUメーカーを問わず共通のコードで書ける。「Shader Model 6.10」が製品版のゲームで利用可能。Tags: DirectX, Shader, Rendering, MachineLearning",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-0B65279E0576",
       "title": "Ray tracing large, dynamic worlds with RT-MLAS",
       "source_uri": "https://gpuopen.com/learn/amd-rt-mlas-vulkan/",
@@ -7600,6 +7628,37 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-0BC83911A794",
+      "title": "Tight Bounding Boxes for Voxels and Bricks in a Signed Distance Field Ray Tracer",
+      "source_uri": "https://research.nvidia.com/publication/2023-05_tight-bounding-boxes-voxels-and-bricks-signed-distance-field-ray-tracer",
+      "drive_file_id": null,
+      "publisher": "NVIDIA",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "RayTracing",
+        "Voxel",
+        "Optimization",
+        "NVIDIA"
+      ],
+      "summary": "Catalog entry: Tight Bounding Boxes for Voxels and Bricks in a Signed Distance Field Ray Tracer。Tags: Rendering, RayTracing, Voxel, Optimization, NVIDIA",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-VOXEL-GEOMETRY"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -7635,6 +7694,33 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-15295053CA89",
+      "title": "【Unity】正式リリースされた公式 Unity CLI の概要、サードパーティ製CLI/MCP とどちらを使うべきか",
+      "source_uri": "https://light11.hatenadiary.com/entry/2026/12/03/135717",
+      "drive_file_id": null,
+      "publisher": "LIGHT11",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Editor",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: 【Unity】正式リリースされた公式 Unity CLI の概要、サードパーティ製CLI/MCP とどちらを使うべきか。Tags: Unity, Editor, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -8653,6 +8739,34 @@
         "Lighting"
       ],
       "summary": "Catalog entry: [번역] 【붕괴: 스타레일】프레임 캡처로 살펴본 렌더링。Topics: Honkai Star Rail / Frame Capture / GBuffer / Character Shadow / Deferred Rendering / TAA。Tags: Rendering, Shader, PostProcessing, Lighting",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-8088FE9DF0FF",
+      "title": "サイバーエージェント、『Unity パフォーマンスチューニング ティップス 2026』を無料公開 モバイルゲーム開発の知見を350ページ超の一冊に",
+      "source_uri": "https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html",
+      "drive_file_id": null,
+      "publisher": "CGWORLD",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Performance",
+        "Optimization",
+        "Mobile"
+      ],
+      "summary": "Catalog entry: サイバーエージェント、『Unity パフォーマンスチューニング ティップス 2026』を無料公開 モバイルゲーム開発の知見を350ページ超の一冊に。Tags: Unity, Performance, Optimization, Mobile",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -10761,6 +10875,10 @@
         },
         {
           "resource_id": "RES-20260730-004",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-0BC83911A794",
           "role": "overview"
         }
       ]

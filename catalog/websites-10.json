@@ -4964,5 +4964,122 @@
     "titleProvenance": "article-heading",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-0BC83911A794",
+    "kind": "website",
+    "title": "Tight Bounding Boxes for Voxels and Bricks in a Signed Distance Field Ray Tracer",
+    "url": "https://research.nvidia.com/publication/2023-05_tight-bounding-boxes-voxels-and-bricks-signed-distance-field-ray-tracer",
+    "canonicalUrl": "https://research.nvidia.com/publication/2023-05_tight-bounding-boxes-voxels-and-bricks-signed-distance-field-ray-tracer",
+    "registeredAt": "2026-12-04",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "RayTracing",
+      "Voxel",
+      "Optimization",
+      "NVIDIA"
+    ],
+    "topics": [],
+    "publisher": "NVIDIA",
+    "authors": [
+      "Herman Hansson-Söderlund",
+      "Tomas Akenine-Möller"
+    ],
+    "publishedAt": "2023-05-10",
+    "contentType": "scholarly-article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-15295053CA89",
+    "kind": "website",
+    "title": "【Unity】正式リリースされた公式 Unity CLI の概要、サードパーティ製CLI/MCP とどちらを使うべきか",
+    "url": "https://light11.hatenadiary.com/entry/2026/12/03/135717",
+    "canonicalUrl": "https://light11.hatenadiary.com/entry/2026/12/03/135717",
+    "registeredAt": "2026-12-04",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Editor",
+      "AIAgent"
+    ],
+    "topics": [],
+    "publisher": "LIGHT11",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-03",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-8088FE9DF0FF",
+    "kind": "website",
+    "title": "サイバーエージェント、『Unity パフォーマンスチューニング ティップス 2026』を無料公開 モバイルゲーム開発の知見を350ページ超の一冊に",
+    "url": "https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html",
+    "canonicalUrl": "https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html",
+    "registeredAt": "2026-12-04",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Performance",
+      "Optimization",
+      "Mobile"
+    ],
+    "topics": [],
+    "publisher": "CGWORLD",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-03",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-0901726079B4",
+    "kind": "website",
+    "title": "「DirectX 12」でニューラルレンダリングなどの行列演算を、GPUメーカーを問わず共通のコードで書ける。「Shader Model 6.10」が製品版のゲームで利用可能",
+    "url": "https://gamemakers.jp/article/2026_12_03_152854/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_12_03_152854/",
+    "registeredAt": "2026-12-04",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "DirectX",
+      "Shader",
+      "Rendering",
+      "MachineLearning"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-03",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]

@@ -1,0 +1,58 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://research.nvidia.com/publication/2023-05_tight-bounding-boxes-voxels-and-bricks-signed-distance-field-ray-tracer",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "RayTracing",
+        "Voxel",
+        "Optimization",
+        "NVIDIA"
+      ],
+      "publisher": "NVIDIA",
+      "authors": [
+        "Herman Hansson-Söderlund",
+        "Tomas Akenine-Möller"
+      ],
+      "publishedAt": "2023-05-10"
+    },
+    {
+      "url": "https://light11.hatenadiary.com/entry/2026/12/03/135717",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Editor",
+        "AIAgent"
+      ],
+      "publisher": "LIGHT11",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "url": "https://cgworld.jp/flashnews/01-202612-CA-UnityTips.html",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Performance",
+        "Optimization",
+        "Mobile"
+      ],
+      "publisher": "CGWORLD",
+      "publishedAt": "2026-12-03"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_12_03_152854/",
+      "category": "Tech",
+      "tags": [
+        "DirectX",
+        "Shader",
+        "Rendering",
+        "MachineLearning"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-12-03",
+      "contentType": "news"
+    }
+  ]
+}

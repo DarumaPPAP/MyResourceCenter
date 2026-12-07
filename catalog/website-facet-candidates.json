@@ -49,7 +49,7 @@
     "kind": "site",
     "key": "cgworld.jp",
     "displayName": "CGWORLD",
-    "count": 4,
+    "count": 5,
     "status": "pending",
     "firstQualifiedAt": "2026-11-18"
   },
@@ -58,7 +58,7 @@
     "kind": "site",
     "key": "gamemakers.jp",
     "displayName": "ゲームメーカーズ",
-    "count": 8,
+    "count": 9,
     "status": "pending",
     "firstQualifiedAt": "2026-11-11"
   },
