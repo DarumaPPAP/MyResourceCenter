@@ -5081,5 +5081,147 @@
     "titleProvenance": "article-heading",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-03A0C8D69682",
+    "kind": "website",
+    "title": "ゲーム開発の現場で考えたチームづくり",
+    "url": "https://qiita.com/s9i/items/2134a314f2d8bc283a1d",
+    "canonicalUrl": "https://qiita.com/s9i/items/2134a314f2d8bc283a1d",
+    "registeredAt": "2026-12-07",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Idea",
+    "tags": [],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "s9i"
+    ],
+    "publishedAt": "2026-12-06",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-6352A2B10C21",
+    "kind": "website",
+    "title": "「Vulkan」に移行した『ドラゴンクエストウォーク』、スキル演出中に60fpsに届かないフレームの割合が59%→4%に。Googleがブログ記事で解説",
+    "url": "https://gamemakers.jp/article/2026_12_07_153103/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_12_07_153103/",
+    "registeredAt": "2026-12-07",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Vulkan",
+      "Rendering",
+      "Mobile",
+      "Performance",
+      "Optimization"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-07",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-AD844698A6C8",
+    "kind": "website",
+    "title": "GTA 6 Graphics Rendering: What We Know So Far",
+    "url": "https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far",
+    "canonicalUrl": "https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far",
+    "registeredAt": "2026-12-07",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "RayTracing",
+      "Lighting",
+      "Performance"
+    ],
+    "topics": [],
+    "publisher": "Ben Houston",
+    "authors": [
+      "Ben Houston"
+    ],
+    "publishedAt": "2026-11-28",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-464268FEF865",
+    "kind": "website",
+    "title": "Unreal Engine 5でシーケンスを自動構築する",
+    "url": "https://www.monolithsoft.co.jp/techblog/articles/000682.html",
+    "canonicalUrl": "https://www.monolithsoft.co.jp/techblog/articles/000682.html",
+    "registeredAt": "2026-12-07",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Editor",
+      "Animation",
+      "Camera"
+    ],
+    "topics": [],
+    "publisher": "モノリスソフト",
+    "authors": [
+      "石垣"
+    ],
+    "publishedAt": "2026-12-07",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-8E16A9120F1C",
+    "kind": "website",
+    "title": "UE5作品のSwitch 2移植事例やCD PROJEKT REDによるクロスシミュ解説の講演も。「Digital Dragons 2026」のアーカイブ動画が公開",
+    "url": "https://gamemakers.jp/article/2026_12_06_152991/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_12_06_152991/",
+    "registeredAt": "2026-12-07",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Optimization",
+      "Physics",
+      "Performance"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-06",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]
