@@ -64,6 +64,14 @@
       "origin": "provider",
       "sha256": "eac284734c0e40b5a7c0c68c4e8105bddb490c15dd9a19010cd7167f875d02df"
     },
+    "ben3d.ca": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "dd1a84c9108ca9e75910908766f98603388d2380098ae9555d2bdbb79b6d7f14"
+    },
     "blog.sge-coretech.com": {
       "lastFetch": {
         "reason": "",
@@ -487,6 +495,14 @@
       },
       "origin": "site-provided",
       "sha256": "7c1f1b123a88981d89d2d70cc91e2ea0dbd3a6adde78a30e98396ae682cc592a"
+    },
+    "www.monolithsoft.co.jp": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "46df1bbf2d551acd16769b4c8ef4b47ade6eaffea7312d5ab9d2752757af1774"
     },
     "www.platinumgames.co.jp": {
       "lastFetch": {

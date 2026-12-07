@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-41FB17F42987BC1B",
-  "source_revision": "sha256:5287eb3933497bb08f3cdd198090780d3a3b95ba5774632bee9615ec242e8bd3",
+  "snapshot_revision": "ref-EA28836309C825AE",
+  "source_revision": "sha256:ee2db3ed727c2466e624cea340ed9e0ba54f5e24a306fc662b81b0f39131565c",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 337,
+    "resources": 342,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 243,
+    "investigation_eligible_resources": 248,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7548,6 +7548,29 @@
       }
     },
     {
+      "resource_id": "RES-WEB-03A0C8D69682",
+      "title": "ゲーム開発の現場で考えたチームづくり",
+      "source_uri": "https://qiita.com/s9i/items/2134a314f2d8bc283a1d",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: ゲーム開発の現場で考えたチームづくり",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-06F3D4C81456",
       "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
       "source_uri": "https://arxiv.org/abs/2611.12650",
@@ -8087,6 +8110,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-464268FEF865",
+      "title": "Unreal Engine 5でシーケンスを自動構築する",
+      "source_uri": "https://www.monolithsoft.co.jp/techblog/articles/000682.html",
+      "drive_file_id": null,
+      "publisher": "モノリスソフト",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Editor",
+        "Animation",
+        "Camera"
+      ],
+      "summary": "Catalog entry: Unreal Engine 5でシーケンスを自動構築する。Tags: UnrealEngine, Editor, Animation, Camera",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-4EB9D3D08858",
       "title": "Go × GCPで挑む、品質とスピードを再現するゲームバックエンド組織づくり",
       "source_uri": "https://tech.sumzap.co.jp/entry/go-gcp-game-backend-engineering",
@@ -8416,6 +8467,35 @@
         "LLM"
       ],
       "summary": "Catalog entry: 常に俺だけトークンが足りないのは何故！？コストを意識したUnityエージェンティック開発のすすめ。Topics: Token cost, Agentic development。Tags: Unity, AIAgent, LLM",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-6352A2B10C21",
+      "title": "「Vulkan」に移行した『ドラゴンクエストウォーク』、スキル演出中に60fpsに届かないフレームの割合が59%→4%に。Googleがブログ記事で解説",
+      "source_uri": "https://gamemakers.jp/article/2026_12_07_153103/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "Mobile",
+        "Performance",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: 「Vulkan」に移行した『ドラゴンクエストウォーク』、スキル演出中に60fpsに届かないフレームの割合が59%→4%に。Googleがブログ記事で解説。Tags: Vulkan, Rendering, Mobile, Performance, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9004,6 +9084,35 @@
       }
     },
     {
+      "resource_id": "RES-WEB-8E16A9120F1C",
+      "title": "UE5作品のSwitch 2移植事例やCD PROJEKT REDによるクロスシミュ解説の講演も。「Digital Dragons 2026」のアーカイブ動画が公開",
+      "source_uri": "https://gamemakers.jp/article/2026_12_06_152991/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Optimization",
+        "Physics",
+        "Performance"
+      ],
+      "summary": "Catalog entry: UE5作品のSwitch 2移植事例やCD PROJEKT REDによるクロスシミュ解説の講演も。「Digital Dragons 2026」のアーカイブ動画が公開。Tags: UnrealEngine, Rendering, Optimization, Physics, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-8EB0A46DC54E",
       "title": "ECS For All：進化するUnityのゲームプレイアーキテクチャ",
       "source_uri": "https://www.docswell.com/s/UnityJapan/57NP6J-2026-11-16-235408",
@@ -9291,6 +9400,34 @@
         "Performance"
       ],
       "summary": "Catalog entry: Real-Time Volumetric Light Transport Inference without a Path。Topics: Volumetric Rendering / Light Transport / Neural Inference。Tags: Rendering, Lighting, MachineLearning, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-AD844698A6C8",
+      "title": "GTA 6 Graphics Rendering: What We Know So Far",
+      "source_uri": "https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far",
+      "drive_file_id": null,
+      "publisher": "Ben Houston",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "RayTracing",
+        "Lighting",
+        "Performance"
+      ],
+      "summary": "Catalog entry: GTA 6 Graphics Rendering: What We Know So Far。Tags: Rendering, RayTracing, Lighting, Performance",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",

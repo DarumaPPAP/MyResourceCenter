@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 337,
+  "count": 342,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5805,6 +5805,20 @@
       }
     },
     {
+      "resourceId": "RES-WEB-03A0C8D69682",
+      "kind": "website",
+      "title": "ゲーム開発の現場で考えたチームづくり",
+      "category": "Idea",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/s9i/items/2134a314f2d8bc283a1d"
+      }
+    },
+    {
       "resourceId": "RES-WEB-06F3D4C81456",
       "kind": "website",
       "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
@@ -6195,6 +6209,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-464268FEF865",
+      "kind": "website",
+      "title": "Unreal Engine 5でシーケンスを自動構築する",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Editor",
+        "Animation",
+        "Camera"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.monolithsoft.co.jp/techblog/articles/000682.html"
+      }
+    },
+    {
       "resourceId": "RES-WEB-4EB9D3D08858",
       "kind": "website",
       "title": "Go × GCPで挑む、品質とスピードを再現するゲームバックエンド組織づくり",
@@ -6445,6 +6478,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/UnityJapan/ZR8RM3-2026-11-16-234500"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-6352A2B10C21",
+      "kind": "website",
+      "title": "「Vulkan」に移行した『ドラゴンクエストウォーク』、スキル演出中に60fpsに届かないフレームの割合が59%→4%に。Googleがブログ記事で解説",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "Mobile",
+        "Performance",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_12_07_153103/"
       }
     },
     {
@@ -6861,6 +6914,26 @@
       }
     },
     {
+      "resourceId": "RES-WEB-8E16A9120F1C",
+      "kind": "website",
+      "title": "UE5作品のSwitch 2移植事例やCD PROJEKT REDによるクロスシミュ解説の講演も。「Digital Dragons 2026」のアーカイブ動画が公開",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Optimization",
+        "Physics",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_12_06_152991/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-8EB0A46DC54E",
       "kind": "website",
       "title": "ECS For All：進化するUnityのゲームプレイアーキテクチャ",
@@ -7069,6 +7142,25 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://arxiv.org/abs/2611.12103"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-AD844698A6C8",
+      "kind": "website",
+      "title": "GTA 6 Graphics Rendering: What We Know So Far",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "RayTracing",
+        "Lighting",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far"
       }
     },
     {

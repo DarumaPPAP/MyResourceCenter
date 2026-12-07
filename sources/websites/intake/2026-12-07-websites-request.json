@@ -1,0 +1,86 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://qiita.com/s9i/items/2134a314f2d8bc283a1d",
+      "category": "Idea",
+      "tags": [],
+      "publisher": "Qiita",
+      "authors": [
+        "s9i"
+      ],
+      "publishedAt": "2026-12-06",
+      "contentType": "article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_12_07_153103/",
+      "category": "Tech",
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "Mobile",
+        "Performance",
+        "Optimization"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-12-07",
+      "contentType": "news"
+    },
+    {
+      "url": "https://ben3d.ca/blog/gta-6-graphics-rendering-what-we-know-so-far",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "RayTracing",
+        "Lighting",
+        "Performance"
+      ],
+      "publisher": "Ben Houston",
+      "authors": [
+        "Ben Houston"
+      ],
+      "publishedAt": "2026-11-28",
+      "contentType": "article"
+    },
+    {
+      "url": "https://www.monolithsoft.co.jp/techblog/articles/000682.html",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Editor",
+        "Animation",
+        "Camera"
+      ],
+      "publisher": "モノリスソフト",
+      "authors": [
+        "石垣"
+      ],
+      "publishedAt": "2026-12-07",
+      "contentType": "article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_12_06_152991/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Optimization",
+        "Physics",
+        "Performance"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-12-06",
+      "contentType": "news"
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://tokoik.github.io/gg.pdf",
+      "reason": "PDF Document: canonical Google Drive Original not identified; document registration requires read-only Drive identity."
+    },
+    {
+      "url": "https://github.com/Yothuba3/unity-led-gi",
+      "reason": "Repository resource: separate canonical repository CLI required; not a Website."
+    }
+  ]
+}
