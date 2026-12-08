@@ -1,34 +1,266 @@
 {
   "mode": "batch-input-public-metadata",
+  "note": "Replacement for PR #178: retain its five validated candidates and add three source-verified update-date fallback candidates (explicit user permission). Four sources withdrawn from active backlog. Historical receipts are retained only as history. Do not retry withdrawn items. Only remaining pending source: graphics lecture PDF.",
+  "previousRequests": [
+    {
+      "mode": "batch-input-public-metadata",
+      "websites": [
+        {
+          "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+          "category": "Tech",
+          "tags": [
+            "AMD",
+            "Rendering",
+            "MachineLearning",
+            "RayTracing",
+            "Lighting"
+          ],
+          "publisher": "AMD GPUOpen",
+          "authors": [
+            "Karthik Mohan Kumar",
+            "Damian Andrysiak",
+            "Pedro Antonio Pena",
+            "Kunal Tyagi",
+            "Rama Harihara"
+          ],
+          "publishedAt": "2026-12-07",
+          "contentType": "article"
+        }
+      ],
+      "pending": [
+        {
+          "kind": "document",
+          "filename": "sig-audio_2026_03.pdf",
+          "title": "サウンドマネージャーを作ろう！ [座学編]",
+          "reason": "Attached PDF verified; canonical Google Drive Original not identified. Drive read-only and document CLI gate must be respected."
+        }
+      ]
+    }
+  ],
   "websites": [
     {
-      "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+      "url": "https://gamemakers.jp/article/2026_11_11_150171/",
       "category": "Tech",
       "tags": [
-        "AMD",
+        "Unity",
+        "UI",
+        "Editor"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-11-11",
+      "contentType": "news"
+    },
+    {
+      "url": "https://www.howtovulkan.com/",
+      "category": "Tech",
+      "tags": [
+        "Vulkan",
         "Rendering",
-        "MachineLearning",
-        "RayTracing",
-        "Lighting"
+        "Shader"
       ],
-      "publisher": "AMD GPUOpen",
+      "publisher": "How to Vulkan",
       "authors": [
-        "Karthik Mohan Kumar",
-        "Damian Andrysiak",
-        "Pedro Antonio Pena",
-        "Kunal Tyagi",
-        "Rama Harihara"
+        "Sascha Willems"
       ],
-      "publishedAt": "2026-12-07",
-      "contentType": "article"
+      "publishedAt": "2026-01-03",
+      "contentType": "technical-tutorial"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_11_05_149373/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "authors": [
+        "神谷 優斗"
+      ],
+      "publishedAt": "2026-11-05",
+      "contentType": "conference-report"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_11_09_149945/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Optimization"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-11-09",
+      "contentType": "news"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_11_10_148518/",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Shader",
+        "AI",
+        "AIAgent"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-11-10",
+      "contentType": "news"
+    },
+    {
+      "url": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+      "category": "Tech",
+      "tags": [
+        "Lighting",
+        "Physics"
+      ],
+      "publisher": "株式会社Pict",
+      "authors": [
+        "株式会社Pict"
+      ],
+      "publishedAt": "2026-07-30",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://learn.microsoft.com/ja-jp/windows/pix/agentic-tooling/use-pix-with-ai-agents",
+      "category": "Tech",
+      "tags": [
+        "DirectX",
+        "Performance",
+        "AIAgent",
+        "Shader"
+      ],
+      "publisher": "Microsoft Learn",
+      "authors": [
+        "Austin Kinross"
+      ],
+      "publishedAt": "2026-10-27",
+      "contentType": "documentation"
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=ja",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "AIAgent",
+        "Editor"
+      ],
+      "publisher": "Epic Games",
+      "authors": [
+        "Epic Games"
+      ],
+      "publishedAt": "2026-11-10",
+      "contentType": "documentation"
     }
   ],
   "pending": [
     {
+      "url": "https://tokoik.github.io/gg.pdf",
+      "kind": "document",
+      "reason": "Original retrieval attempted; 31 MB exceeds available file transfer limit."
+    }
+  ],
+  "metadataEvidence": [
+    {
+      "url": "https://www.howtovulkan.com/",
+      "field": "publishedAt",
+      "value": "2026-01-03",
+      "source": "https://saschawillems.de/blog/2026/01/03/new-how-to-vulkan-in-2026-tutorial/"
+    },
+    {
+      "url": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+      "field": "publishedAt",
+      "value": "2026-07-30",
+      "dateBasis": "lastUpdatedAt",
+      "originalPublicationDate": null,
+      "source": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+      "sourceField": "HTML data-last-updated-at-time",
+      "sourceValue": "1785370839415",
+      "timestampUTC": "2026-07-30T00:20:39.415Z",
+      "note": "Google Sites page HTML update indicator; not first publication date."
+    },
+    {
+      "url": "https://learn.microsoft.com/ja-jp/windows/pix/agentic-tooling/use-pix-with-ai-agents",
+      "field": "publishedAt",
+      "value": "2026-10-27",
+      "dateBasis": "lastUpdatedAt",
+      "originalPublicationDate": null,
+      "source": "https://learn.microsoft.com/ja-jp/windows/pix/agentic-tooling/use-pix-with-ai-agents",
+      "sourceField": "updated_at",
+      "sourceValue": "2026-10-27T22:09:00Z",
+      "note": "Microsoft Learn metadata; use UTC date, not ms.date or first publication."
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=ja",
+      "field": "publishedAt",
+      "value": "2026-11-10",
+      "dateBasis": "lastUpdatedAt",
+      "originalPublicationDate": null,
+      "source": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=ja",
+      "sourceField": "serverApp-state document updated_at",
+      "sourceValue": "2026-11-10T22:00:05.793Z",
+      "revisionId": 5005080,
+      "note": "Document slug unreal-mcp-in-unreal-editor, revision YYAeM6; UTC date."
+    }
+  ],
+  "recoveryRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/48057547041",
+  "withdrawn": [
+    {
+      "url": "https://github.com/Yothuba3/unity-led-gi",
+      "kind": "repository",
+      "reason": "Dedicated canonical repository CLI execution route not available through existing Actions.",
+      "status": "WITHDRAWN_BY_USER",
+      "withdrawnAt": "2026-12-08",
+      "withdrawalReason": "User requested removal from active registration backlog; no deletion of source or Drive file."
+    },
+    {
       "kind": "document",
       "filename": "sig-audio_2026_03.pdf",
       "title": "サウンドマネージャーを作ろう！ [座学編]",
-      "reason": "Attached PDF verified; canonical Google Drive Original not identified. Drive read-only and document CLI gate must be respected."
+      "reason": "Original copied into canonical Drive Sources intake; catalog registration CLI still required.",
+      "status": "WITHDRAWN_BY_USER",
+      "withdrawnAt": "2026-12-08",
+      "withdrawalReason": "User requested removal from active registration backlog; no deletion of source or Drive file."
+    },
+    {
+      "url": "https://www.gamer.ne.jp/news/202611190060/",
+      "category": "Idea",
+      "tags": [],
+      "publisher": "Gamer",
+      "authors": [
+        "アサミリナ"
+      ],
+      "publishedAt": "2026-11-19",
+      "contentType": "conference-report",
+      "status": "WITHDRAWN_BY_USER",
+      "reason": "HTTP_403 on canonical retry",
+      "previousRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/48057547041",
+      "withdrawnAt": "2026-12-08",
+      "withdrawalReason": "User requested removal from active registration backlog; no deletion of source or Drive file."
+    },
+    {
+      "url": "https://discussions.unity.com/t/neural-texture-compression-in-unity-6-7/1742548",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "URP",
+        "Texture",
+        "MachineLearning",
+        "Memory"
+      ],
+      "publisher": "Unity",
+      "authors": [
+        "IsaacsUnity"
+      ],
+      "publishedAt": "2026-11-23",
+      "contentType": "technical-article",
+      "status": "WITHDRAWN_BY_USER",
+      "reason": "HTTP_403 on canonical retry",
+      "previousRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/48057547041",
+      "withdrawnAt": "2026-12-08",
+      "withdrawalReason": "User requested removal from active registration backlog; no deletion of source or Drive file."
     }
-  ]
+  ],
+  "supersedesPullRequest": 178,
+  "dateFallback": {
+    "approval": "2026-12-08 user explicitly authorized using a confirmed update date when first publication date is unknown",
+    "storage": "Legacy publishedAt field requires a date; metadataEvidence records the actual date basis and source value. No claim of first publication."
+  }
 }
