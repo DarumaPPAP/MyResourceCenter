@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-7D5D54EB51581BA6",
-  "source_revision": "sha256:44e65b3f43378781be377aa3e695ccb3de2a9a0683b8efd908bd96e4087a7b60",
+  "snapshot_revision": "ref-4EC787340358A676",
+  "source_revision": "sha256:c9f62bdbcd5718e359857cf67ff8248afc362fd649fa1ffb8a0e8ed79fb9a362",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 343,
+    "resources": 351,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 249,
+    "investigation_eligible_resources": 257,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7748,6 +7748,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-183BEDA84733",
+      "title": "マズルフラッシュにも影を付ける。『Gears of War: E-Day』での「MegaLights」活用など、開発元がUE5技術の数々を語った配信アーカイブが公開中",
+      "source_uri": "https://gamemakers.jp/article/2026_11_09_149945/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: マズルフラッシュにも影を付ける。『Gears of War: E-Day』での「MegaLights」活用など、開発元がUE5技術の数々を語った配信アーカイブが公開中。Tags: UnrealEngine, Rendering, Lighting, Optimization",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-184314A053A8",
       "title": "『NTE: Neverness to Everness』はどうやってオープンワールドをモバイルで動かしているのか。最適化テクニックを開発者が語る〖Unreal Fest Tokyo 2026〗",
       "source_uri": "https://gamemakers.jp/article/2026_11_06_149665/",
@@ -7834,6 +7862,34 @@
       "use_state": "Reference",
       "confidence": "Medium",
       "freshness": "Current",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-29EF45FFF612",
+      "title": "実機の描画不具合をリビルドなしで検証し、1時間弱で回避策を発見。「RenderDoc」「Claude Code」の連携手法をサイバーエージェント「コアテク」が解説",
+      "source_uri": "https://gamemakers.jp/article/2026_11_10_148518/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "Shader",
+        "AI",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: 実機の描画不具合をリビルドなしで検証し、1時間弱で回避策を発見。「RenderDoc」「Claude Code」の連携手法をサイバーエージェント「コアテク」が解説。Tags: Rendering, Shader, AI, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
       "relation_refs": [],
@@ -8960,6 +9016,36 @@
       }
     },
     {
+      "resource_id": "RES-WEB-85150A7FEB5B",
+      "title": "AI エージェントで PIX を使用する",
+      "source_uri": "https://learn.microsoft.com/ja-jp/windows/pix/agentic-tooling/use-pix-with-ai-agents",
+      "drive_file_id": null,
+      "publisher": "Microsoft Learn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "DirectX",
+        "Performance",
+        "AIAgent",
+        "Shader"
+      ],
+      "summary": "Catalog entry: AI エージェントで PIX を使用する。Tags: DirectX, Performance, AIAgent, Shader",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-AI-AGENT-ENGINEERING"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-85AFDBFAFA6C",
       "title": "Dynamic Global Illumination for InteractiveGaussian Splatting Scenes in Real Time | 3D Gaussian Splattingとポリゴンメッシュが混在したシーンで動的にGIをリアルタイム描画する研究技術！ソースコードも公開！",
       "source_uri": "https://3dnchu.com/archives/rtgi-3dgs-chenxiao-hu/",
@@ -9008,6 +9094,33 @@
         "Rendering"
       ],
       "summary": "Catalog entry: BIRPからURPへ ― 移行に必要な情報をまとめて解説。Topics: BIRP-to-URP migration。Tags: Unity, URP, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-864DA8998E43",
+      "title": "シーン管理と画面遷移を1本のツリーに統合。サムザップ、内製のUnity向け画面遷移フレームワーク「Spica.Navigation」の設計をブログで解説",
+      "source_uri": "https://gamemakers.jp/article/2026_11_11_150171/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "UI",
+        "Editor"
+      ],
+      "summary": "Catalog entry: シーン管理と画面遷移を1本のツリーに統合。サムザップ、内製のUnity向け画面遷移フレームワーク「Spica.Navigation」の設計をブログで解説。Tags: Unity, UI, Editor",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9145,6 +9258,33 @@
       }
     },
     {
+      "resource_id": "RES-WEB-954D8AFDE034",
+      "title": "Unreal MCP",
+      "source_uri": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=ja",
+      "drive_file_id": null,
+      "publisher": "Epic Games",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine",
+        "AIAgent",
+        "Editor"
+      ],
+      "summary": "Catalog entry: Unreal MCP。Tags: UnrealEngine, AIAgent, Editor",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-95539E6C1E5E",
       "title": "高速で美しいUnityの2D表現",
       "source_uri": "https://www.docswell.com/s/UnityJapan/ZQ2W4M-2026-11-16-235111",
@@ -9160,6 +9300,33 @@
         "Performance"
       ],
       "summary": "Catalog entry: 高速で美しいUnityの2D表現。Topics: Unity 2D rendering。Tags: Unity, Rendering, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-9B679AF13F67",
+      "title": "How to Vulkan in 2026",
+      "source_uri": "https://www.howtovulkan.com/",
+      "drive_file_id": null,
+      "publisher": "How to Vulkan",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Vulkan",
+        "Rendering",
+        "Shader"
+      ],
+      "summary": "Catalog entry: How to Vulkan in 2026。Tags: Vulkan, Rendering, Shader",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9594,6 +9761,31 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-B3BB7FF9245A",
+      "title": "UE6で完全移行が決まった「Verse」の基本をおさらい。Epic GamesのVerseエバンジェリストが解説する、プログラミング言語としての特徴【Unreal Fest Tokyo 2026】",
+      "source_uri": "https://gamemakers.jp/article/2026_11_05_149373/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UnrealEngine"
+      ],
+      "summary": "Catalog entry: UE6で完全移行が決まった「Verse」の基本をおさらい。Epic GamesのVerseエバンジェリストが解説する、プログラミング言語としての特徴【Unreal Fest Tokyo 2026】。Tags: UnrealEngine",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -10527,6 +10719,32 @@
       }
     },
     {
+      "resource_id": "RES-WEB-FD2C93EBB655",
+      "title": "ライティングの物理学",
+      "source_uri": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+      "drive_file_id": null,
+      "publisher": "株式会社Pict",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Lighting",
+        "Physics"
+      ],
+      "summary": "Catalog entry: ライティングの物理学。Tags: Lighting, Physics",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-FD7BF4CB8B60",
       "title": "Vulkan 発展編10 Mesh ShaderでスキニングとShadowを描画する",
       "source_uri": "https://www.shader.jp/blog/vulkan-advanced10-mesh-shader-skinning/",
@@ -10629,6 +10847,10 @@
         },
         {
           "resource_id": "RES-WEB-3D239AA93293",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-85150A7FEB5B",
           "role": "overview"
         }
       ]

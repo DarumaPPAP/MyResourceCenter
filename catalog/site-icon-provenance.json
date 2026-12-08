@@ -128,6 +128,14 @@
       "origin": "generated",
       "sha256": "80525c3784fe78376f63b03c127a5f3730ba1bc21d84058cfd115d6a5e8ee441"
     },
+    "dev.epicgames.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "01cd0346a8d2465011ed0933998353ff0599a36ee3b169e0023b558fb9e6ef86"
+    },
     "devblogs.microsoft.com": {
       "lastFetch": {
         "reason": "",
@@ -247,6 +255,22 @@
       },
       "origin": "site-provided",
       "sha256": "82a416750234b7aeec67245f7971feb17f1a3f74bd76f936f6a04d787f2779b4"
+    },
+    "info.pict-pe.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "bbe5c8a24bba19ab8e75023038ee93ae7247e4aafb9610600fada240e95d8c5a"
+    },
+    "learn.microsoft.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "8d80c504e20a0583d08daf2fe7f5abad919d9daabb8b7f45987fadfbed3719f3"
     },
     "learning.unity3d.jp": {
       "lastFetch": {
@@ -479,6 +503,14 @@
       },
       "origin": "generated",
       "sha256": "52f8971d20aef1a9e86d255e27509f797a7262865d460ca51a2c599ef094566f"
+    },
+    "www.howtovulkan.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "d4178890b58ee7887e48c70de0a75a91dfe8e099b077beb85dbe6d0a56a807de"
     },
     "www.jacktollenaar.top": {
       "lastFetch": {
