@@ -5850,5 +5850,145 @@
     "titleProvenance": "json-ld",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-864DA8998E43",
+    "kind": "website",
+    "title": "シーン管理と画面遷移を1本のツリーに統合。サムザップ、内製のUnity向け画面遷移フレームワーク「Spica.Navigation」の設計をブログで解説",
+    "url": "https://gamemakers.jp/article/2026_11_11_150171/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_11_150171/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "UI",
+      "Editor"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-11-11",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-9B679AF13F67",
+    "kind": "website",
+    "title": "How to Vulkan in 2026",
+    "url": "https://www.howtovulkan.com/",
+    "canonicalUrl": "https://www.howtovulkan.com/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Vulkan",
+      "Rendering",
+      "Shader"
+    ],
+    "topics": [],
+    "publisher": "How to Vulkan",
+    "authors": [
+      "Sascha Willems"
+    ],
+    "publishedAt": "2026-01-03",
+    "contentType": "technical-tutorial",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-B3BB7FF9245A",
+    "kind": "website",
+    "title": "UE6で完全移行が決まった「Verse」の基本をおさらい。Epic GamesのVerseエバンジェリストが解説する、プログラミング言語としての特徴【Unreal Fest Tokyo 2026】",
+    "url": "https://gamemakers.jp/article/2026_11_05_149373/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_05_149373/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "神谷 優斗"
+    ],
+    "publishedAt": "2026-11-05",
+    "contentType": "conference-report",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-183BEDA84733",
+    "kind": "website",
+    "title": "マズルフラッシュにも影を付ける。『Gears of War: E-Day』での「MegaLights」活用など、開発元がUE5技術の数々を語った配信アーカイブが公開中",
+    "url": "https://gamemakers.jp/article/2026_11_09_149945/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_09_149945/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Lighting",
+      "Optimization"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-11-09",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-29EF45FFF612",
+    "kind": "website",
+    "title": "実機の描画不具合をリビルドなしで検証し、1時間弱で回避策を発見。「RenderDoc」「Claude Code」の連携手法をサイバーエージェント「コアテク」が解説",
+    "url": "https://gamemakers.jp/article/2026_11_10_148518/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_10_148518/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "AI",
+      "AIAgent"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-11-10",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]

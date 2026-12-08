@@ -480,6 +480,14 @@
       "origin": "generated",
       "sha256": "52f8971d20aef1a9e86d255e27509f797a7262865d460ca51a2c599ef094566f"
     },
+    "www.howtovulkan.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "d4178890b58ee7887e48c70de0a75a91dfe8e099b077beb85dbe6d0a56a807de"
+    },
     "www.jacktollenaar.top": {
       "lastFetch": {
         "reason": "",
