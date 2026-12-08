@@ -7450,6 +7450,42 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-A1B440D893EF",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-CHARACTER-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Lighting"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-GAME-DEVELOPMENT-AI",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [
+            "MachineLearning",
+            "Machine Learning"
+          ],
+          "metadataSupport": [
+            "MachineLearning"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-A47CF6FDAFDF",
     "collectionAssignment": "unassigned",
     "reason": "no specific existing collection match",
