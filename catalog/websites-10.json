@@ -5223,5 +5223,39 @@
     "titleProvenance": "article-heading",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-A1B440D893EF",
+    "kind": "website",
+    "title": "Turning a frozen diffusion transformer into a high-fidelity, controllable renderer",
+    "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+    "canonicalUrl": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AMD",
+      "Rendering",
+      "MachineLearning",
+      "RayTracing",
+      "Lighting"
+    ],
+    "topics": [],
+    "publisher": "AMD GPUOpen",
+    "authors": [
+      "Karthik Mohan Kumar",
+      "Damian Andrysiak",
+      "Pedro Antonio Pena",
+      "Kunal Tyagi",
+      "Rama Harihara"
+    ],
+    "publishedAt": "2026-12-07",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]

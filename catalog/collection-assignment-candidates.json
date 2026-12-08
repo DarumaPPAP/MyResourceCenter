@@ -1716,6 +1716,24 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-4E5ACCED7DA95A6E",
+    "resourceId": "RES-WEB-A1B440D893EF",
+    "collectionId": "COL-GAME-DEVELOPMENT-AI",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [
+        "MachineLearning",
+        "Machine Learning"
+      ],
+      "metadataSupport": [
+        "MachineLearning"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-4FE70EE901F62C50",
     "resourceId": "RES-DOC-5E758CD2CEDD",
     "collectionId": "COL-TEMPORAL-RENDERING",
@@ -4657,6 +4675,21 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-C97E6BC57867D233",
+    "resourceId": "RES-WEB-A1B440D893EF",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
       ],
       "titleAnchors": []
     },

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-EA28836309C825AE",
-  "source_revision": "sha256:ee2db3ed727c2466e624cea340ed9e0ba54f5e24a306fc662b81b0f39131565c",
+  "snapshot_revision": "ref-7D5D54EB51581BA6",
+  "source_revision": "sha256:44e65b3f43378781be377aa3e695ccb3de2a9a0683b8efd908bd96e4087a7b60",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 342,
+    "resources": 343,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 248,
+    "investigation_eligible_resources": 249,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -9281,6 +9281,35 @@
         "DirectX"
       ],
       "summary": "Catalog entry: Direct3D 12 第21回 Visibility Bufferで材質評価を後段へ移す。Topics: Visibility Buffer / Triangle ID / Barycentric Reconstruction / Material Evaluation。Tags: DirectX",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-A1B440D893EF",
+      "title": "Turning a frozen diffusion transformer into a high-fidelity, controllable renderer",
+      "source_uri": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+      "drive_file_id": null,
+      "publisher": "AMD GPUOpen",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AMD",
+        "Rendering",
+        "MachineLearning",
+        "RayTracing",
+        "Lighting"
+      ],
+      "summary": "Catalog entry: Turning a frozen diffusion transformer into a high-fidelity, controllable renderer。Tags: AMD, Rendering, MachineLearning, RayTracing, Lighting",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",

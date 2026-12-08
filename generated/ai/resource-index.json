@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 342,
+  "count": 343,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -7059,6 +7059,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/direct3d12-21-visibility-buffer/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-A1B440D893EF",
+      "kind": "website",
+      "title": "Turning a frozen diffusion transformer into a high-fidelity, controllable renderer",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AMD",
+        "Rendering",
+        "MachineLearning",
+        "RayTracing",
+        "Lighting"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gpuopen.com/learn/dags-generative-rendering-research/"
       }
     },
     {

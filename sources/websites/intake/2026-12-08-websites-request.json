@@ -1,0 +1,34 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+      "category": "Tech",
+      "tags": [
+        "AMD",
+        "Rendering",
+        "MachineLearning",
+        "RayTracing",
+        "Lighting"
+      ],
+      "publisher": "AMD GPUOpen",
+      "authors": [
+        "Karthik Mohan Kumar",
+        "Damian Andrysiak",
+        "Pedro Antonio Pena",
+        "Kunal Tyagi",
+        "Rama Harihara"
+      ],
+      "publishedAt": "2026-12-07",
+      "contentType": "article"
+    }
+  ],
+  "pending": [
+    {
+      "kind": "document",
+      "filename": "sig-audio_2026_03.pdf",
+      "title": "サウンドマネージャーを作ろう！ [座学編]",
+      "reason": "Attached PDF verified; canonical Google Drive Original not identified. Drive read-only and document CLI gate must be respected."
+    }
+  ]
+}
