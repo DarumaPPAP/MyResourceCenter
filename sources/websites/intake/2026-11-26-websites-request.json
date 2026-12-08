@@ -94,7 +94,8 @@
       "contentType": "technical-article"
     }
   ],
-  "pending": [
+  "pending": [],
+  "withdrawn": [
     {
       "url": "https://discussions.unity.com/t/neural-texture-compression-in-unity-6-7/1742548",
       "category": "Tech",
@@ -111,9 +112,11 @@
       ],
       "publishedAt": "2026-11-23",
       "contentType": "technical-article",
-      "status": "SKIPPED_SOURCE_UNAVAILABLE",
+      "status": "WITHDRAWN_BY_USER",
       "reason": "HTTP_403 from canonical registration runner; public page metadata verified separately; retry via canonical CLI",
-      "previousRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/45610907108"
+      "previousRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/45610907108",
+      "previousStatus": "SKIPPED_SOURCE_UNAVAILABLE",
+      "withdrawnAt": "2026-12-08"
     }
   ]
 }

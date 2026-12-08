@@ -117,7 +117,8 @@
       "contentType": "technical-article"
     }
   ],
-  "pending": [
+  "pending": [],
+  "resolved": [
     {
       "url": "https://gamemakers.jp/article/2026_11_05_149373/",
       "category": "Tech",
@@ -138,8 +139,11 @@
       ],
       "publishedAt": "2026-11-05",
       "contentType": "conference-report",
-      "status": "SKIPPED_SOURCE_UNAVAILABLE",
-      "reason": "GitHub Actions canonical batch CLI could not retrieve live source HTML (run 44531390554). Source metadata verified independently, but production fetch failed. Requires source fetch recovery; do not register or publish without canonical CLI acceptance."
+      "status": "RESOLVED_REGISTERED",
+      "reason": "GitHub Actions canonical batch CLI could not retrieve live source HTML (run 44531390554). Source metadata verified independently, but production fetch failed. Requires source fetch recovery; do not register or publish without canonical CLI acceptance.",
+      "previousStatus": "SKIPPED_SOURCE_UNAVAILABLE",
+      "resourceId": "RES-WEB-B3BB7FF9245A",
+      "resolutionRecordedAt": "2026-12-08"
     }
   ]
 }

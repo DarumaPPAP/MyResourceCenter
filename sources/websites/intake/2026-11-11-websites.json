@@ -61,7 +61,9 @@
       "contentType": "technical-video"
     }
   ],
-  "pending": [
+  "pending": [],
+  "registrationNote": "Metadata is grounded in linked publisher/paper sources; source content is not copied. Registration-time batch CLI not available in connected GitHub tools; review and validation required before merge.",
+  "resolved": [
     {
       "url": "https://gamemakers.jp/article/2026_11_11_150171/",
       "title": "シーン管理と画面遷移を1本のツリーに統合。サムザップ、内製のUnity向け画面遷移フレームワーク「Spica.Navigation」の設計をブログで解説",
@@ -70,7 +72,10 @@
       "missing": [
         "authors"
       ],
-      "status": "SKIPPED_MISSING_METADATA"
+      "status": "RESOLVED_REGISTERED",
+      "previousStatus": "SKIPPED_MISSING_METADATA",
+      "resourceId": "RES-WEB-864DA8998E43",
+      "resolutionRecordedAt": "2026-12-08"
     },
     {
       "url": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
@@ -80,8 +85,10 @@
         "authors",
         "publishedAt"
       ],
-      "status": "SKIPPED_MISSING_METADATA"
+      "status": "RESOLVED_REGISTERED",
+      "previousStatus": "SKIPPED_MISSING_METADATA",
+      "resourceId": "RES-WEB-FD2C93EBB655",
+      "resolutionRecordedAt": "2026-12-08"
     }
-  ],
-  "registrationNote": "Metadata is grounded in linked publisher/paper sources; source content is not copied. Registration-time batch CLI not available in connected GitHub tools; review and validation required before merge."
+  ]
 }
