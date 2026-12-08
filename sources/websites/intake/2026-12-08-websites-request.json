@@ -1,34 +1,174 @@
 {
   "mode": "batch-input-public-metadata",
+  "note": "Retry of outstanding Website registration requests after reconciliation against main. Previous same-day intake retained verbatim in previousRequests; already registered rows must not be passed to CLI again.",
+  "previousRequests": [
+    {
+      "mode": "batch-input-public-metadata",
+      "websites": [
+        {
+          "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+          "category": "Tech",
+          "tags": [
+            "AMD",
+            "Rendering",
+            "MachineLearning",
+            "RayTracing",
+            "Lighting"
+          ],
+          "publisher": "AMD GPUOpen",
+          "authors": [
+            "Karthik Mohan Kumar",
+            "Damian Andrysiak",
+            "Pedro Antonio Pena",
+            "Kunal Tyagi",
+            "Rama Harihara"
+          ],
+          "publishedAt": "2026-12-07",
+          "contentType": "article"
+        }
+      ],
+      "pending": [
+        {
+          "kind": "document",
+          "filename": "sig-audio_2026_03.pdf",
+          "title": "サウンドマネージャーを作ろう！ [座学編]",
+          "reason": "Attached PDF verified; canonical Google Drive Original not identified. Drive read-only and document CLI gate must be respected."
+        }
+      ]
+    }
+  ],
   "websites": [
     {
-      "url": "https://gpuopen.com/learn/dags-generative-rendering-research/",
+      "url": "https://gamemakers.jp/article/2026_11_11_150171/",
       "category": "Tech",
       "tags": [
-        "AMD",
+        "Unity",
+        "UI",
+        "Editor"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-11-11",
+      "contentType": "news"
+    },
+    {
+      "url": "https://www.howtovulkan.com/",
+      "category": "Tech",
+      "tags": [
+        "Vulkan",
         "Rendering",
-        "MachineLearning",
-        "RayTracing",
-        "Lighting"
+        "Shader"
       ],
-      "publisher": "AMD GPUOpen",
+      "publisher": "How to Vulkan",
       "authors": [
-        "Karthik Mohan Kumar",
-        "Damian Andrysiak",
-        "Pedro Antonio Pena",
-        "Kunal Tyagi",
-        "Rama Harihara"
+        "Sascha Willems"
       ],
-      "publishedAt": "2026-12-07",
-      "contentType": "article"
+      "publishedAt": "2026-01-03",
+      "contentType": "technical-tutorial"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_11_05_149373/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "authors": [
+        "神谷 優斗"
+      ],
+      "publishedAt": "2026-11-05",
+      "contentType": "conference-report"
+    },
+    {
+      "url": "https://www.gamer.ne.jp/news/202611190060/",
+      "category": "Idea",
+      "tags": [],
+      "publisher": "Gamer",
+      "authors": [
+        "アサミリナ"
+      ],
+      "publishedAt": "2026-11-19",
+      "contentType": "conference-report"
+    },
+    {
+      "url": "https://discussions.unity.com/t/neural-texture-compression-in-unity-6-7/1742548",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "URP",
+        "Texture",
+        "MachineLearning",
+        "Memory"
+      ],
+      "publisher": "Unity",
+      "authors": [
+        "IsaacsUnity"
+      ],
+      "publishedAt": "2026-11-23",
+      "contentType": "technical-article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_11_09_149945/",
+      "category": "Tech",
+      "tags": [
+        "UnrealEngine",
+        "Rendering",
+        "Lighting",
+        "Optimization"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-11-09",
+      "contentType": "news"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_11_10_148518/",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Shader",
+        "AI",
+        "AIAgent"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-11-10",
+      "contentType": "news"
     }
   ],
   "pending": [
     {
+      "url": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+      "reason": "Source retrieved again; publication date still unverified."
+    },
+    {
+      "url": "https://learn.microsoft.com/ja-jp/windows/pix/agentic-tooling/use-pix-with-ai-agents",
+      "reason": "Source retrieved again; ms.date and updated_at are present but first publication date unverified; linked GitHub history unavailable."
+    },
+    {
+      "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=ja",
+      "reason": "Source retrieved again; first publication date unverified."
+    },
+    {
+      "url": "https://tokoik.github.io/gg.pdf",
+      "kind": "document",
+      "reason": "Original retrieval attempted; 31 MB exceeds available file transfer limit."
+    },
+    {
+      "url": "https://github.com/Yothuba3/unity-led-gi",
+      "kind": "repository",
+      "reason": "Dedicated canonical repository CLI execution route not available through existing Actions."
+    },
+    {
       "kind": "document",
       "filename": "sig-audio_2026_03.pdf",
       "title": "サウンドマネージャーを作ろう！ [座学編]",
-      "reason": "Attached PDF verified; canonical Google Drive Original not identified. Drive read-only and document CLI gate must be respected."
+      "reason": "Original copied into canonical Drive Sources intake; catalog registration CLI still required."
+    }
+  ],
+  "metadataEvidence": [
+    {
+      "url": "https://www.howtovulkan.com/",
+      "field": "publishedAt",
+      "value": "2026-01-03",
+      "source": "https://saschawillems.de/blog/2026/01/03/new-how-to-vulkan-in-2026-tutorial/"
     }
   ]
 }
