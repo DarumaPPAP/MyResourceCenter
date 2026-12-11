@@ -1,0 +1,145 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://qiita.com/fk_chang/items/f82279c10f06244852c0",
+      "category": "Idea",
+      "tags": [],
+      "publisher": "Qiita",
+      "authors": [
+        "fk_chang"
+      ],
+      "publishedAt": "2026-12-09",
+      "contentType": "article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_05_28_138588/",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Transparency",
+        "Voxel",
+        "Performance"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-05-28",
+      "contentType": "article"
+    },
+    {
+      "url": "https://discussions.unity.com/t/ugui-in-unity-6-7-lts/1743699",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "UI"
+      ],
+      "publisher": "Unity Discussions",
+      "authors": [
+        "rustum"
+      ],
+      "publishedAt": "2026-12-10",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/nigiri/items/c9cc2efee76a81fc2a0e",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "nigiri"
+      ],
+      "publishedAt": "2022-01-18",
+      "contentType": "article"
+    },
+    {
+      "url": "https://graphics-programming.org/blog/virtual-shadow-maps",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "Memory",
+        "Optimization"
+      ],
+      "publisher": "Graphics Programming Discord",
+      "authors": [
+        "Matěj Sakmary",
+        "Jaker",
+        "Justin Hall",
+        "LVSTRI"
+      ],
+      "publishedAt": "2026-10-12",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/takaminmin/items/698dad16a0d3a654b7e5",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Qiita",
+      "authors": [
+        "takaminmin"
+      ],
+      "publishedAt": "2024-06-10",
+      "contentType": "article"
+    },
+    {
+      "url": "https://www.splunk.com/ja_jp/blog/security/hashing-cryptography.html",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Splunk",
+      "authors": [
+        "Laiba Siddiqui"
+      ],
+      "publishedAt": "2026-06-03",
+      "contentType": "article"
+    },
+    {
+      "url": "https://zenn.dev/tajicode/articles/da1381c439ad27",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Zenn",
+      "authors": [
+        "tajima"
+      ],
+      "publishedAt": "2025-09-24",
+      "contentType": "article"
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://qiita.com/advent-calendar/2026/unity",
+      "kind": "website",
+      "title": "Unity Advent Calendar 2026",
+      "reason": "公開日未確認。カレンダーの開催日を公開日とみなさない。"
+    },
+    {
+      "url": "https://qiita.com/rarudonet/items/b22124b85d1dbc09144d",
+      "kind": "website",
+      "reason": "Source取得不能。必須metadata未確認。"
+    },
+    {
+      "url": "https://light11.hatenadiary.com/entry/2026/12/11/130930",
+      "kind": "website",
+      "reason": "Source取得不能。URLの日付だけで公開日を確定しない。"
+    },
+    {
+      "url": "https://github.com/Unity-Technologies/UnityDataTools",
+      "kind": "repository",
+      "title": "UnityDataTools",
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "GitHub"
+      ],
+      "reason": "GitHub APIで公開Repositoryと確認済み。Repository専用CLIのChatGPT Actions実行経路が現行mainに存在しないためWebsiteとして代替登録しない。"
+    },
+    {
+      "url": "https://www.hello-algo.com/ja/chapter_hashing/hash_algorithm/",
+      "kind": "website",
+      "title": "6.3 ハッシュアルゴリズム",
+      "reason": "公開日未確認。更新日を無断で代用しない。"
+    }
+  ]
+}
