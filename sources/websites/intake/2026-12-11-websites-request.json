@@ -107,39 +107,5 @@
       "contentType": "article"
     }
   ],
-  "pending": [
-    {
-      "url": "https://qiita.com/advent-calendar/2026/unity",
-      "kind": "website",
-      "title": "Unity Advent Calendar 2026",
-      "reason": "公開日未確認。カレンダーの開催日を公開日とみなさない。"
-    },
-    {
-      "url": "https://qiita.com/rarudonet/items/b22124b85d1dbc09144d",
-      "kind": "website",
-      "reason": "Source取得不能。必須metadata未確認。"
-    },
-    {
-      "url": "https://light11.hatenadiary.com/entry/2026/12/11/130930",
-      "kind": "website",
-      "reason": "Source取得不能。URLの日付だけで公開日を確定しない。"
-    },
-    {
-      "url": "https://github.com/Unity-Technologies/UnityDataTools",
-      "kind": "repository",
-      "title": "UnityDataTools",
-      "tags": [
-        "Unity",
-        "AssetManagement",
-        "GitHub"
-      ],
-      "reason": "GitHub APIで公開Repositoryと確認済み。Repository専用CLIのChatGPT Actions実行経路が現行mainに存在しないためWebsiteとして代替登録しない。"
-    },
-    {
-      "url": "https://www.hello-algo.com/ja/chapter_hashing/hash_algorithm/",
-      "kind": "website",
-      "title": "6.3 ハッシュアルゴリズム",
-      "reason": "公開日未確認。更新日を無断で代用しない。"
-    }
-  ]
+  "pending": []
 }
