@@ -362,6 +362,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-0F00C8A572E0AA32",
+    "resourceId": "RES-WEB-D54DE5B65791",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-0F12332ED27FA806",
     "resourceId": "RES-WEB-3FBDAC33FDDA",
     "collectionId": "COL-SHADER-OPTIMIZATION",
@@ -1919,6 +1934,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-533B6511F10AE687",
+    "resourceId": "RES-WEB-E94A0A1533E1",
+    "collectionId": "COL-VOXEL-GEOMETRY",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [
+        "Voxel"
+      ],
+      "metadataSupport": [
+        "Voxel"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-54C38B7A032DC94A",
     "resourceId": "RES-WEB-CC0E0FB19BFD",
     "collectionId": "COL-UNITY-ECS",
@@ -2900,6 +2932,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-81CEA13575B8F62A",
+    "resourceId": "RES-WEB-F38C3D6530C3",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-8264C27FFE969E19",
     "resourceId": "RES-20260904-003",
     "collectionId": "COL-SHADER-OPTIMIZATION",
@@ -3185,6 +3232,21 @@
       "metadataAnchors": [],
       "metadataSupport": [
         "Unity"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-8AF783F1274E3E80",
+    "resourceId": "RES-WEB-D54DE5B65791",
+    "collectionId": "COL-CHARACTER-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Lighting"
       ],
       "titleAnchors": []
     },
@@ -4756,6 +4818,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-C8346C88936B604D",
+    "resourceId": "RES-WEB-D54DE5B65791",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-C8812DDBBA27076E",
     "resourceId": "RES-WEB-C78600EDD4DB",
     "collectionId": "COL-GAME-DEVELOPMENT-AI",
@@ -5297,6 +5374,25 @@
         "Optimization"
       ],
       "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-DE751CC7E2906B84",
+    "resourceId": "RES-WEB-E94A0A1533E1",
+    "collectionId": "COL-OIT",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Transparency",
+        "Transparency",
+        "Voxel"
+      ],
+      "titleAnchors": [
+        "AVBOIT"
+      ]
     },
     "status": "pending-review"
   },

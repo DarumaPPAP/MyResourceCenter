@@ -5848,6 +5848,14 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-06C14AF199CA",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-06F3D4C81456",
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
@@ -6620,6 +6628,14 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-5D5A84C1E29A",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-5E005DB40BD8",
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
@@ -6992,6 +7008,14 @@
   },
   {
     "resourceId": "RES-WEB-74FE706FC83E",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-WEB-7846CF18E5D9",
     "collectionAssignment": "unassigned",
     "reason": "no specific existing collection match",
     "assignments": [],
@@ -8170,6 +8194,14 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-CAFE1C5E8FE0",
+    "collectionAssignment": "unassigned",
+    "reason": "no specific existing collection match",
+    "assignments": [],
+    "candidates": [],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-CC0E0FB19BFD",
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
@@ -8207,6 +8239,51 @@
           ],
           "metadataSupport": [
             "MachineLearning"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-WEB-D54DE5B65791",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-MOBILE-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-CHARACTER-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Lighting"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-SHADER-OPTIMIZATION",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Optimization"
           ],
           "titleAnchors": []
         }
@@ -8348,6 +8425,45 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-E94A0A1533E1",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-OIT",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Transparency",
+            "Transparency",
+            "Voxel"
+          ],
+          "titleAnchors": [
+            "AVBOIT"
+          ]
+        }
+      },
+      {
+        "collectionId": "COL-VOXEL-GEOMETRY",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [
+            "Voxel"
+          ],
+          "metadataSupport": [
+            "Voxel"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-ED2325489B10",
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
@@ -8445,6 +8561,27 @@
   },
   {
     "resourceId": "RES-WEB-F373C0811648",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-UNITY-ECS",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Unity"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-WEB-F38C3D6530C3",
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
     "assignments": [],
