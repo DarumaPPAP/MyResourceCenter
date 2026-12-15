@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 358,
+  "count": 361,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -6152,6 +6152,26 @@
       }
     },
     {
+      "resourceId": "RES-WEB-3A0A5B4BAF74",
+      "kind": "website",
+      "title": "Lessons",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "MachineLearning",
+        "Mesh",
+        "Lighting",
+        "Camera"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://jjbannister.github.io/tinydiffrast/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-3D239AA93293",
       "kind": "website",
       "title": "AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件",
@@ -7637,6 +7657,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-C594DEADAC20",
+      "kind": "website",
+      "title": "『呪術廻戦 ファントムパレード』シネマティックシーンの3D対応 ~Spineと3Dキャラクターをなじませるまで~",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Animation",
+        "Camera"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.sumzap.co.jp/entry/3d-cinematic-scene-in-jujutsuphanpara"
+      }
+    },
+    {
       "resourceId": "RES-WEB-C6D17F2308E5",
       "kind": "website",
       "title": "『学園アイドルマスター』UI演出はUnity拡張の内製ツールで実装。画面越しでもキャラを間近に見せる技法【CEDEC+KYUSHU 2026】",
@@ -8013,6 +8052,24 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://gamemakers.jp/article/2026_05_28_138588/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-EBF3CFC85A2A",
+      "kind": "website",
+      "title": "AIによる自律的なテスト実行の現在地",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent",
+        "LLM"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://speakerdeck.com/mineo_matsuya/ai-niyoru-jiritsutekina-tesuto-jikkou-no-genzaichi-pptx"
       }
     },
     {

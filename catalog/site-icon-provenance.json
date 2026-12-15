@@ -272,6 +272,14 @@
       "origin": "site-provided",
       "sha256": "bbe5c8a24bba19ab8e75023038ee93ae7247e4aafb9610600fada240e95d8c5a"
     },
+    "jjbannister.github.io": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "719aa3578b32cd90598b0893fc052c5be075d24701b5cb14845d83681567c729"
+    },
     "learn.microsoft.com": {
       "lastFetch": {
         "reason": "",

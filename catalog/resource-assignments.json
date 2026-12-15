@@ -6350,6 +6350,42 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-3A0A5B4BAF74",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-CHARACTER-RENDERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Lighting"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-GAME-DEVELOPMENT-AI",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [
+            "MachineLearning",
+            "Machine Learning"
+          ],
+          "metadataSupport": [
+            "MachineLearning"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-3D239AA93293",
     "collectionAssignment": "assigned",
     "reason": "canonical membership retained or high-confidence assignment",
@@ -8058,6 +8094,27 @@
     "evaluationVersion": "1.0.0"
   },
   {
+    "resourceId": "RES-WEB-C594DEADAC20",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-UNITY-ECS",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [],
+          "metadataSupport": [
+            "Unity"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
     "resourceId": "RES-WEB-C6D17F2308E5",
     "collectionAssignment": "candidate",
     "reason": "review metadata candidates",
@@ -8456,6 +8513,44 @@
           ],
           "metadataSupport": [
             "Voxel"
+          ],
+          "titleAnchors": []
+        }
+      }
+    ],
+    "evaluationVersion": "1.0.0"
+  },
+  {
+    "resourceId": "RES-WEB-EBF3CFC85A2A",
+    "collectionAssignment": "candidate",
+    "reason": "review metadata candidates",
+    "assignments": [],
+    "candidates": [
+      {
+        "collectionId": "COL-GAME-DEVELOPMENT-AI",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [
+            "LLM"
+          ],
+          "metadataSupport": [
+            "LLM"
+          ],
+          "titleAnchors": []
+        }
+      },
+      {
+        "collectionId": "COL-AI-AGENT-ENGINEERING",
+        "confidence": "Medium",
+        "reason": "insufficient independent canonical topic corroboration",
+        "evidence": {
+          "metadataAnchors": [
+            "AIAgent",
+            "AI Agent"
+          ],
+          "metadataSupport": [
+            "AIAgent"
           ],
           "titleAnchors": []
         }
