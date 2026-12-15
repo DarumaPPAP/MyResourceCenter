@@ -232,6 +232,14 @@
       "origin": "site-provided",
       "sha256": "7c4859cf714e7af5061487e4ef97a896837aa875a3ec6ff758026fef3ad73e22"
     },
+    "graphics-programming.org": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "763fcb86ef5d8a6b763e05a5b65ab4c60935f5efed35fb8075a2f8c955b3f582"
+    },
     "hexadrive.jp": {
       "lastFetch": {
         "reason": "",
@@ -322,11 +330,11 @@
     },
     "motion-reference.takayustudio.jp": {
       "lastFetch": {
-        "reason": "no_acceptable_icon",
-        "result": "failed"
+        "reason": "google-s2",
+        "result": "success"
       },
-      "origin": "generated",
-      "sha256": "b31934d94a33e3b112821fb636bdde7dfc02261e89f3527a6b418bc255cc46b0"
+      "origin": "provider",
+      "sha256": "94318ccfe2c48b28f00c9d6cc7c3e5b61f6eb25f33c2dd277bb91b5f7a11ec20"
     },
     "nagakagachi.github.io": {
       "lastFetch": {
@@ -583,6 +591,14 @@
       },
       "origin": "site-provided",
       "sha256": "841b32c67cd04c4145ccc6e52e17a72f74fffea07b4a29be821a9b773e656896"
+    },
+    "www.splunk.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "85cf4247e3e941d84275939b86ddfa931c520e0663663907073d11b36b978558"
     },
     "www.unrealengine.com": {
       "lastFetch": {

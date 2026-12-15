@@ -847,6 +847,1158 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-COL-312D17705DBE11FF",
+    "suggestedTitle": "Rendering",
+    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
+    "members": [
+      "RES-20260714-016",
+      "RES-20260714-017",
+      "RES-20260715-004",
+      "RES-20260715-005",
+      "RES-20260717-003",
+      "RES-20260717-004",
+      "RES-20260723-001",
+      "RES-20260723-003",
+      "RES-20260724-001",
+      "RES-20260724-002",
+      "RES-20260724-017",
+      "RES-20260724-018",
+      "RES-20260901-001",
+      "RES-20260901-003",
+      "RES-20260901-005",
+      "RES-20260904-001",
+      "RES-20260904-002",
+      "RES-20260904-010",
+      "RES-20260904-028",
+      "RES-20260907-001",
+      "RES-20260928-001",
+      "RES-20261019-001",
+      "RES-20261019-003",
+      "RES-20261019-005",
+      "RES-20261019-006",
+      "RES-20261019-007",
+      "RES-20261019-008",
+      "RES-20261019-009",
+      "RES-20261110-002",
+      "RES-20261110-006",
+      "RES-20261110-010",
+      "RES-WEB-004C52ADE78B",
+      "RES-WEB-06F3D4C81456",
+      "RES-WEB-0B65279E0576",
+      "RES-WEB-0BC83911A794",
+      "RES-WEB-183BEDA84733",
+      "RES-WEB-184314A053A8",
+      "RES-WEB-1D28C22C389C",
+      "RES-WEB-3A0787C4AAC5",
+      "RES-WEB-3FBDAC33FDDA",
+      "RES-WEB-536E7979AA74",
+      "RES-WEB-53F75839F1A2",
+      "RES-WEB-551C3B566AAE",
+      "RES-WEB-5F22F0B8251E",
+      "RES-WEB-6352A2B10C21",
+      "RES-WEB-650952303513",
+      "RES-WEB-67019D5EA400",
+      "RES-WEB-81A6B0341D04",
+      "RES-WEB-843F3ED759B5",
+      "RES-WEB-85AFDBFAFA6C",
+      "RES-WEB-8E16A9120F1C",
+      "RES-WEB-95539E6C1E5E",
+      "RES-WEB-9CC034EF9428",
+      "RES-WEB-A537EDEB2B35",
+      "RES-WEB-A82A743C4F50",
+      "RES-WEB-AD844698A6C8",
+      "RES-WEB-B1565AF36742",
+      "RES-WEB-B56A00AAFF7D",
+      "RES-WEB-C3A2C3CF5022",
+      "RES-WEB-C6F79BAAF290",
+      "RES-WEB-D54DE5B65791",
+      "RES-WEB-DDA7F22AC58B",
+      "RES-WEB-E94A0A1533E1",
+      "RES-WEB-ED5DA0DC6253",
+      "RES-WEB-EDB62A31A158",
+      "RES-WEB-F88B83531B79",
+      "RES-WEB-FEB14BD6991C"
+    ],
+    "sharedTopics": [
+      "Rendering"
+    ],
+    "suggestedReadingPath": [
+      {
+        "id": "RES-WEB-5F22F0B8251E",
+        "role": "foundation"
+      },
+      {
+        "id": "RES-20260715-005",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260717-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260717-004",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260724-018",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260901-001",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260901-003",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-005",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20261019-007",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-551C3B566AAE",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-650952303513",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-81A6B0341D04",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-843F3ED759B5",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-A537EDEB2B35",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-B1565AF36742",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-EDB62A31A158",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-WEB-F88B83531B79",
+        "role": "implementation"
+      },
+      {
+        "id": "RES-20260714-016",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260714-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260715-004",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260723-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260723-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260724-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260724-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260724-017",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260901-005",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-010",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260904-028",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260907-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20260928-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-001",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-003",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-006",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-008",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261019-009",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261110-002",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261110-006",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-20261110-010",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-004C52ADE78B",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-06F3D4C81456",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-0B65279E0576",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-0BC83911A794",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-183BEDA84733",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-184314A053A8",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-1D28C22C389C",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-3A0787C4AAC5",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-3FBDAC33FDDA",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-536E7979AA74",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-53F75839F1A2",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-6352A2B10C21",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-67019D5EA400",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-8E16A9120F1C",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-95539E6C1E5E",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-9CC034EF9428",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-A82A743C4F50",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-AD844698A6C8",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-C3A2C3CF5022",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-C6F79BAAF290",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-D54DE5B65791",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-DDA7F22AC58B",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-E94A0A1533E1",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-ED5DA0DC6253",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-FEB14BD6991C",
+        "role": "optimization"
+      },
+      {
+        "id": "RES-WEB-85AFDBFAFA6C",
+        "role": "research"
+      }
+    ],
+    "roleEvidence": [
+      {
+        "resourceId": "RES-WEB-5F22F0B8251E",
+        "role": "foundation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Introduction to Spherical Harmonics for Graphics Programmers",
+            "matched": "introduction"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-005",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Rendering Pipeline基礎",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260717-004",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260724-018",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "Graphics Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-001",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その１（レンダリング編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-003",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-005",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-007",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-21-visibility-buffer/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-551C3B566AAE",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Computeで可視MeshletとIndirect引数を生成し、CPU ReadbackなしにExecuteIndirectからMesh Shaderを起動する実装を示す。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-650952303513",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-bindless/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-81A6B0341D04",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-843F3ED759B5",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。",
+            "matched": "実装",
+            "basis": [
+              "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-A537EDEB2B35",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "『モンスターハンター ブリッジ』を支える技術～未踏の映像環境を実現したマルチモニターレンダリングの実装 [RE:2026 2026年10月2日登壇]",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B1565AF36742",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "topics",
+            "value": "RT Pipeline",
+            "matched": "pipeline"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-EDB62A31A158",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "テクスチャなしで魔法陣を描くHLSL実装（SDF／自動ルーン／3D多層視差）",
+            "matched": "実装"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-F88B83531B79",
+        "role": "implementation",
+        "evidence": [
+          {
+            "field": "derivedSummary",
+            "value": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
+            "matched": "実装",
+            "basis": [
+              "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
+            ]
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-016",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260714-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260715-004",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260723-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260723-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260724-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260724-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260724-017",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260901-005",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-010",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260904-028",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260907-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20260928-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-001",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-003",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-008",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261019-009",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261110-002",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261110-006",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-20261110-010",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-004C52ADE78B",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-06F3D4C81456",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-0B65279E0576",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-0BC83911A794",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-183BEDA84733",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-184314A053A8",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-1D28C22C389C",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-3A0787C4AAC5",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-3FBDAC33FDDA",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-536E7979AA74",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-53F75839F1A2",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-6352A2B10C21",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          },
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-67019D5EA400",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-8E16A9120F1C",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          },
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-95539E6C1E5E",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-9CC034EF9428",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-A82A743C4F50",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-AD844698A6C8",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-B56A00AAFF7D",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-C3A2C3CF5022",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-C6F79BAAF290",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-D54DE5B65791",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Optimization",
+            "matched": "optimization"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-DDA7F22AC58B",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-E94A0A1533E1",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-ED5DA0DC6253",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-FEB14BD6991C",
+        "role": "optimization",
+        "evidence": [
+          {
+            "field": "tags",
+            "value": "Performance",
+            "matched": "performance"
+          }
+        ]
+      },
+      {
+        "resourceId": "RES-WEB-85AFDBFAFA6C",
+        "role": "research",
+        "evidence": [
+          {
+            "field": "title",
+            "value": "Dynamic Global Illumination for InteractiveGaussian Splatting Scenes in Real Time | 3D Gaussian Splattingとポリゴンメッシュが混在したシーンで動的にGIをリアルタイム描画する研究技術！ソースコードも公開！",
+            "matched": "研究"
+          }
+        ]
+      }
+    ],
+    "progressionReason": {
+      "roleOrder": [
+        "foundation",
+        "implementation",
+        "optimization",
+        "research"
+      ],
+      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance → research: examine research directions"
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-COL-3F6D405B80921C4F",
     "suggestedTitle": "Physics",
     "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
@@ -1820,1126 +2972,6 @@
         "optimization"
       ],
       "reason": "implementation: build the technique → optimization: improve measured performance"
-    },
-    "status": "pending-review"
-  },
-  {
-    "id": "CAN-COL-7D7E2607A591BFA9",
-    "suggestedTitle": "Rendering",
-    "reason": "three or more resources share an explicit canonical topic with independent role evidence and a diverse reading progression",
-    "members": [
-      "RES-20260714-016",
-      "RES-20260714-017",
-      "RES-20260715-004",
-      "RES-20260715-005",
-      "RES-20260717-003",
-      "RES-20260717-004",
-      "RES-20260723-001",
-      "RES-20260723-003",
-      "RES-20260724-001",
-      "RES-20260724-002",
-      "RES-20260724-017",
-      "RES-20260724-018",
-      "RES-20260901-001",
-      "RES-20260901-003",
-      "RES-20260901-005",
-      "RES-20260904-001",
-      "RES-20260904-002",
-      "RES-20260904-010",
-      "RES-20260904-028",
-      "RES-20260907-001",
-      "RES-20260928-001",
-      "RES-20261019-001",
-      "RES-20261019-003",
-      "RES-20261019-005",
-      "RES-20261019-006",
-      "RES-20261019-007",
-      "RES-20261019-008",
-      "RES-20261019-009",
-      "RES-20261110-002",
-      "RES-20261110-006",
-      "RES-20261110-010",
-      "RES-WEB-004C52ADE78B",
-      "RES-WEB-06F3D4C81456",
-      "RES-WEB-0B65279E0576",
-      "RES-WEB-0BC83911A794",
-      "RES-WEB-183BEDA84733",
-      "RES-WEB-184314A053A8",
-      "RES-WEB-1D28C22C389C",
-      "RES-WEB-3A0787C4AAC5",
-      "RES-WEB-3FBDAC33FDDA",
-      "RES-WEB-536E7979AA74",
-      "RES-WEB-53F75839F1A2",
-      "RES-WEB-551C3B566AAE",
-      "RES-WEB-5F22F0B8251E",
-      "RES-WEB-6352A2B10C21",
-      "RES-WEB-650952303513",
-      "RES-WEB-67019D5EA400",
-      "RES-WEB-81A6B0341D04",
-      "RES-WEB-843F3ED759B5",
-      "RES-WEB-85AFDBFAFA6C",
-      "RES-WEB-8E16A9120F1C",
-      "RES-WEB-95539E6C1E5E",
-      "RES-WEB-9CC034EF9428",
-      "RES-WEB-A537EDEB2B35",
-      "RES-WEB-A82A743C4F50",
-      "RES-WEB-AD844698A6C8",
-      "RES-WEB-B1565AF36742",
-      "RES-WEB-B56A00AAFF7D",
-      "RES-WEB-C3A2C3CF5022",
-      "RES-WEB-C6F79BAAF290",
-      "RES-WEB-DDA7F22AC58B",
-      "RES-WEB-ED5DA0DC6253",
-      "RES-WEB-EDB62A31A158",
-      "RES-WEB-F88B83531B79",
-      "RES-WEB-FEB14BD6991C"
-    ],
-    "sharedTopics": [
-      "Rendering"
-    ],
-    "suggestedReadingPath": [
-      {
-        "id": "RES-WEB-5F22F0B8251E",
-        "role": "foundation"
-      },
-      {
-        "id": "RES-20260715-005",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260717-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260717-004",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260724-018",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260901-001",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260901-003",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20261019-005",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20261019-007",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-551C3B566AAE",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-650952303513",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-81A6B0341D04",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-843F3ED759B5",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-A537EDEB2B35",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-B1565AF36742",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-EDB62A31A158",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-WEB-F88B83531B79",
-        "role": "implementation"
-      },
-      {
-        "id": "RES-20260714-016",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260714-017",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260715-004",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260723-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260723-003",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260724-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260724-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260724-017",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260901-005",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-010",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260904-028",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260907-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20260928-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261019-001",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261019-003",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261019-006",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261019-008",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261019-009",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261110-002",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261110-006",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-20261110-010",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-004C52ADE78B",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-06F3D4C81456",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-0B65279E0576",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-0BC83911A794",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-183BEDA84733",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-184314A053A8",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-1D28C22C389C",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-3A0787C4AAC5",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-3FBDAC33FDDA",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-536E7979AA74",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-53F75839F1A2",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-6352A2B10C21",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-67019D5EA400",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-8E16A9120F1C",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-95539E6C1E5E",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-9CC034EF9428",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-A82A743C4F50",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-AD844698A6C8",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-B56A00AAFF7D",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-C3A2C3CF5022",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-C6F79BAAF290",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-DDA7F22AC58B",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-ED5DA0DC6253",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-FEB14BD6991C",
-        "role": "optimization"
-      },
-      {
-        "id": "RES-WEB-85AFDBFAFA6C",
-        "role": "research"
-      }
-    ],
-    "roleEvidence": [
-      {
-        "resourceId": "RES-WEB-5F22F0B8251E",
-        "role": "foundation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Introduction to Spherical Harmonics for Graphics Programmers",
-            "matched": "introduction"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-005",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Rendering Pipeline基礎",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "［Unity］海洋シミュレーションFFT Oceanを実装したい",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260717-004",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Unity、URP、RenderFeature を用いたマルチパスレンダリング【実装編】",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260724-018",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "Graphics Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-001",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その１（レンダリング編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-003",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "流体シミュレーションを実装してみたい その３（燃焼モデル編）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-005",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "可視MeshletリストとIndirect起動引数をComputeで生成し、可視数のCPU readbackを挟まずGPU側で描画量を制御するVulkan実装と検証手順。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/vulkan-advanced05-gpu-driven-rendering/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-007",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Vulkanで複数G-bufferを三角形IDとDepthに置き換え、Computeで頂点属性・UV勾配を復元して後段のPBR材質評価を行う実装例。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/vulkan-21-visibility-buffer/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-551C3B566AAE",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Computeで可視MeshletとIndirect引数を生成し、CPU ReadbackなしにExecuteIndirectからMesh Shaderを起動する実装を示す。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/direct3d12-advanced05-gpu-driven-rendering/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-650952303513",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Descriptor参照とGPU Driven描画命令集約を分離し、D3D12/Vulkanの実装と46条件×5反復の比較を提示。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-bindless/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-81A6B0341D04",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "RayQueryの探索とヒット先材質の復元を分離し、Deferredの影・反射・多数光源へ統合。DXR/Vulkanの実装と比較条件を紹介。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-843F3ED759B5",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "既存の非トゥーン前提データを維持しつつ、NGSでDeferred/Forward経路へ多段階Diffuse・Specularと輪郭抽出を追加した実装事例。顔法線とラフネス調整、半透明Outlineへの対処も解説。",
-            "matched": "実装",
-            "basis": [
-              "https://techblog.sega.jp/entry/ngs_toon_techblog2023"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-A537EDEB2B35",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "『モンスターハンター ブリッジ』を支える技術～未踏の映像環境を実現したマルチモニターレンダリングの実装 [RE:2026 2026年10月2日登壇]",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-B1565AF36742",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "topics",
-            "value": "RT Pipeline",
-            "matched": "pipeline"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-EDB62A31A158",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "テクスチャなしで魔法陣を描くHLSL実装（SDF／自動ルーン／3D多層視差）",
-            "matched": "実装"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-F88B83531B79",
-        "role": "implementation",
-        "evidence": [
-          {
-            "field": "derivedSummary",
-            "value": "Vulkan Compute DeferredにRayQueryのDirectional Shadowを追加し、Shadow Mapと切替比較できる実装。",
-            "matched": "実装",
-            "basis": [
-              "https://www.shader.jp/blog/vulkan-26-inline-raytracing-shadows/"
-            ]
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-016",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260714-017",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260715-004",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260723-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260723-003",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260724-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260724-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260724-017",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260901-005",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-010",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260904-028",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260907-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20260928-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-001",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-003",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-006",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-008",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261019-009",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261110-002",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261110-006",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-20261110-010",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-004C52ADE78B",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-06F3D4C81456",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-0B65279E0576",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-0BC83911A794",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-183BEDA84733",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-184314A053A8",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-1D28C22C389C",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-3A0787C4AAC5",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-3FBDAC33FDDA",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-536E7979AA74",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-53F75839F1A2",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-6352A2B10C21",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          },
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-67019D5EA400",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-8E16A9120F1C",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          },
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-95539E6C1E5E",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-9CC034EF9428",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-A82A743C4F50",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-AD844698A6C8",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-B56A00AAFF7D",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-C3A2C3CF5022",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-C6F79BAAF290",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Optimization",
-            "matched": "optimization"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-DDA7F22AC58B",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-ED5DA0DC6253",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-FEB14BD6991C",
-        "role": "optimization",
-        "evidence": [
-          {
-            "field": "tags",
-            "value": "Performance",
-            "matched": "performance"
-          }
-        ]
-      },
-      {
-        "resourceId": "RES-WEB-85AFDBFAFA6C",
-        "role": "research",
-        "evidence": [
-          {
-            "field": "title",
-            "value": "Dynamic Global Illumination for InteractiveGaussian Splatting Scenes in Real Time | 3D Gaussian Splattingとポリゴンメッシュが混在したシーンで動的にGIをリアルタイム描画する研究技術！ソースコードも公開！",
-            "matched": "研究"
-          }
-        ]
-      }
-    ],
-    "progressionReason": {
-      "roleOrder": [
-        "foundation",
-        "implementation",
-        "optimization",
-        "research"
-      ],
-      "reason": "foundation: learn the prerequisites → implementation: build the technique → optimization: improve measured performance → research: examine research directions"
     },
     "status": "pending-review"
   },

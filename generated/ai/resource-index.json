@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 351,
+  "count": 358,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5819,6 +5819,20 @@
       }
     },
     {
+      "resourceId": "RES-WEB-06C14AF199CA",
+      "kind": "website",
+      "title": "ハッシュ化 / SHA-256 をアルゴリズムからきちんと理解する",
+      "category": "Tech",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/takaminmin/items/698dad16a0d3a654b7e5"
+      }
+    },
+    {
       "resourceId": "RES-WEB-06F3D4C81456",
       "kind": "website",
       "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
@@ -6433,6 +6447,20 @@
       }
     },
     {
+      "resourceId": "RES-WEB-5D5A84C1E29A",
+      "kind": "website",
+      "title": "暗号技術におけるハッシュ化の解説：仕組みやアルゴリズムから実際の活用例まで",
+      "category": "Tech",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://www.splunk.com/ja_jp/blog/security/hashing-cryptography.html"
+      }
+    },
+    {
       "resourceId": "RES-WEB-5E005DB40BD8",
       "kind": "website",
       "title": "全UIを洗い直して作った、IRIAMのUI基盤とその運用",
@@ -6722,6 +6750,20 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/gamemakers/57NPRG-GameMakersScramble2026_ArchivesA4"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-7846CF18E5D9",
+      "kind": "website",
+      "title": "ハッシュアルゴリズムまとめ",
+      "category": "Tech",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/tajicode/articles/da1381c439ad27"
       }
     },
     {
@@ -7710,6 +7752,20 @@
       }
     },
     {
+      "resourceId": "RES-WEB-CAFE1C5E8FE0",
+      "kind": "website",
+      "title": "「ドーパミン出たわ」って本当？ 「来た！」と思う瞬間を、報酬予測から考える",
+      "category": "Idea",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/fk_chang/items/f82279c10f06244852c0"
+      }
+    },
+    {
       "resourceId": "RES-WEB-CC0E0FB19BFD",
       "kind": "website",
       "title": "UniRx, VContainer応用：Subjectを使ったEventBusと疎結合の重要性",
@@ -7752,6 +7808,25 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://arxiv.org/html/2602.05321v2"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-D54DE5B65791",
+      "kind": "website",
+      "title": "Virtual Shadow Maps",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "Memory",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://graphics-programming.org/blog/virtual-shadow-maps"
       }
     },
     {
@@ -7922,6 +7997,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-E94A0A1533E1",
+      "kind": "website",
+      "title": "PS5の4K描画で約5ミリ秒のパフォーマンスを実現。Activision、CoD向けレンダリング技術「AVBOIT」の解説資料を公開",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "Transparency",
+        "Voxel",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_05_28_138588/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-ED2325489B10",
       "kind": "website",
       "title": "グラフィックスとAI、その先を探る。",
@@ -8030,6 +8124,24 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/UnityJapan/5Q2WJW-2026-11-18-141452"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-F38C3D6530C3",
+      "kind": "website",
+      "title": "AddressableでAssetBundleを暗号化して扱う",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/nigiri/items/c9cc2efee76a81fc2a0e"
       }
     },
     {

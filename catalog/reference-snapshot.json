@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-4EC787340358A676",
-  "source_revision": "sha256:c9f62bdbcd5718e359857cf67ff8248afc362fd649fa1ffb8a0e8ed79fb9a362",
+  "snapshot_revision": "ref-EF7974EFB3CCF351",
+  "source_revision": "sha256:443d41d1cd49b3321007177f60e5820187ad641a282bb1153b0f03c47ed78113",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 351,
+    "resources": 358,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 257,
+    "investigation_eligible_resources": 264,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7571,6 +7571,29 @@
       }
     },
     {
+      "resource_id": "RES-WEB-06C14AF199CA",
+      "title": "ハッシュ化 / SHA-256 をアルゴリズムからきちんと理解する",
+      "source_uri": "https://qiita.com/takaminmin/items/698dad16a0d3a654b7e5",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: ハッシュ化 / SHA-256 をアルゴリズムからきちんと理解する",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-06F3D4C81456",
       "title": "Explicit LOD-Conditioned Anisotropic Filtering for Neural Texture Compression",
       "source_uri": "https://arxiv.org/abs/2611.12650",
@@ -8415,6 +8438,29 @@
       }
     },
     {
+      "resource_id": "RES-WEB-5D5A84C1E29A",
+      "title": "暗号技術におけるハッシュ化の解説：仕組みやアルゴリズムから実際の活用例まで",
+      "source_uri": "https://www.splunk.com/ja_jp/blog/security/hashing-cryptography.html",
+      "drive_file_id": null,
+      "publisher": "Splunk",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: 暗号技術におけるハッシュ化の解説：仕組みやアルゴリズムから実際の活用例まで",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-5E005DB40BD8",
       "title": "全UIを洗い直して作った、IRIAMのUI基盤とその運用",
       "source_uri": "https://www.docswell.com/s/UnityJapan/5GN7VP-2026-11-17-184906",
@@ -8815,6 +8861,29 @@
       ],
       "tags": [],
       "summary": "Catalog entry: アートディレクター視点で解き明かす、新規プロジェクトの立ち上げ方。Topics: GameMakers Scramble 2026, Art Direction, Project Launch, Game Art",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-7846CF18E5D9",
+      "title": "ハッシュアルゴリズムまとめ",
+      "source_uri": "https://zenn.dev/tajicode/articles/da1381c439ad27",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: ハッシュアルゴリズムまとめ",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -10190,6 +10259,29 @@
       }
     },
     {
+      "resource_id": "RES-WEB-CAFE1C5E8FE0",
+      "title": "「ドーパミン出たわ」って本当？ 「来た！」と思う瞬間を、報酬予測から考える",
+      "source_uri": "https://qiita.com/fk_chang/items/f82279c10f06244852c0",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: 「ドーパミン出たわ」って本当？ 「来た！」と思う瞬間を、報酬予測から考える",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-CC0E0FB19BFD",
       "title": "UniRx, VContainer応用：Subjectを使ったEventBusと疎結合の重要性",
       "source_uri": "https://zenn.dev/wanihyeong/articles/d3fca0bd61cae5",
@@ -10235,6 +10327,34 @@
         "Camera"
       ],
       "summary": "Catalog entry: Wid3R: Wide Field-of-View 3D Reconstruction via Camera Model Conditioning。Topics: Wid3R / Wide Field-of-View / 3D Reconstruction / Camera Model Conditioning。Tags: MachineLearning, Rendering, Camera",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-D54DE5B65791",
+      "title": "Virtual Shadow Maps",
+      "source_uri": "https://graphics-programming.org/blog/virtual-shadow-maps",
+      "drive_file_id": null,
+      "publisher": "Graphics Programming Discord",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "Lighting",
+        "Memory",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: Virtual Shadow Maps。Tags: Rendering, Lighting, Memory, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -10471,6 +10591,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-E94A0A1533E1",
+      "title": "PS5の4K描画で約5ミリ秒のパフォーマンスを実現。Activision、CoD向けレンダリング技術「AVBOIT」の解説資料を公開",
+      "source_uri": "https://gamemakers.jp/article/2026_05_28_138588/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "Transparency",
+        "Voxel",
+        "Performance"
+      ],
+      "summary": "Catalog entry: PS5の4K描画で約5ミリ秒のパフォーマンスを実現。Activision、CoD向けレンダリング技術「AVBOIT」の解説資料を公開。Tags: Rendering, Transparency, Voxel, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-ED2325489B10",
       "title": "グラフィックスとAI、その先を探る。",
       "source_uri": "https://www.shader.jp/",
@@ -10610,6 +10758,33 @@
         "Performance"
       ],
       "summary": "Catalog entry: Unity 7が来る前に：CoreCLR 移行の仕組みと実践。Topics: CoreCLR, Unity 7。Tags: Unity, C#, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-F38C3D6530C3",
+      "title": "AddressableでAssetBundleを暗号化して扱う",
+      "source_uri": "https://qiita.com/nigiri/items/c9cc2efee76a81fc2a0e",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load"
+      ],
+      "summary": "Catalog entry: AddressableでAssetBundleを暗号化して扱う。Tags: Unity, AssetManagement, Load",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
