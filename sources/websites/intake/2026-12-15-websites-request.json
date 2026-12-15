@@ -1,0 +1,105 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://qiita.com/KatsuyaKawabe/items/4f69fa45baf5b5dab133",
+      "tags": [
+        "Performance",
+        "Optimization"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "KatsuyaKawabe"
+      ],
+      "publishedAt": "2026-12-14",
+      "category": "Tech",
+      "contentType": "article"
+    },
+    {
+      "url": "https://zenn.dev/watabe_h/articles/unity-content-directories-asset",
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load",
+        "Memory",
+        "Build"
+      ],
+      "publisher": "Zenn",
+      "authors": [
+        "わたべ"
+      ],
+      "publishedAt": "2026-12-15",
+      "category": "Tech",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/mittan1330/items/23d22b023ffb7ec3c112",
+      "tags": [
+        "Unity",
+        "Audio"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "mittan1330"
+      ],
+      "publishedAt": "2026-12-13",
+      "category": "Tech",
+      "contentType": "article"
+    },
+    {
+      "url": "https://fergusfinn.com/blog/what-happens-when-you-run-a-gpu-kernel/",
+      "tags": [
+        "NVIDIA",
+        "C++",
+        "Performance",
+        "Memory"
+      ],
+      "publisher": "fergusfinn.com",
+      "publishedAt": "2026-06-29",
+      "category": "Tech",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/YYYGame/items/7333b2857bf0024a972e",
+      "tags": [
+        "Unity",
+        "Shader",
+        "URP",
+        "Rendering"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "YYYGame"
+      ],
+      "publishedAt": "2026-12-14",
+      "category": "Tech",
+      "contentType": "article"
+    },
+    {
+      "url": "https://tech.sumzap.co.jp/entry/toon-character-rainy-look",
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering",
+        "Lighting"
+      ],
+      "publisher": "Sumzap Engineering Blog",
+      "publishedAt": "2026-12-15",
+      "category": "Tech",
+      "contentType": "article"
+    }
+  ],
+  "pending": [
+    {
+      "kind": "repository",
+      "url": "https://github.com/keijiro/astra-char-motion",
+      "title": "keijiro/astra-char-motion",
+      "tags": [
+        "Animation",
+        "AI"
+      ],
+      "reason": "Public availability verified via GitHub API. Repository resource requires the dedicated shared repository CLI; Website-only Actions workflow cannot register it."
+    }
+  ]
+}
