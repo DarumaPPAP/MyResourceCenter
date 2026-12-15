@@ -124,7 +124,8 @@
       "contentType": "interview"
     }
   ],
-  "pending": [
+  "pending": [],
+  "resolved": [
     {
       "url": "https://gamemakers.jp/article/2026_12_02_152680/",
       "category": "Tech",
@@ -138,9 +139,12 @@
       "publishedAt": "2026-12-02",
       "contentType": "news",
       "title": "UE5.8で揺れものを手軽にふわっと動かせる。クロスシミュレーションプラグイン「Chiffon」、MITライセンスで無料公開",
-      "status": "PENDING_AUTHOR_VERIFICATION",
+      "status": "RESOLVED_REGISTERED",
       "reason": "Article and publication date verified again; neither visible article byline nor author metadata found in source HTML. Plugin author is not article author.",
-      "previousRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/46883247068"
+      "previousRun": "https://github.com/DarumaPPAP/MyResourceCenter/actions/runs/46883247068",
+      "previousStatus": "PENDING_AUTHOR_VERIFICATION",
+      "resourceId": "RES-WEB-8D6D6D59FDE3",
+      "resolutionRecordedAt": "2026-12-08"
     }
   ]
 }

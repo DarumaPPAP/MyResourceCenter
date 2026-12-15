@@ -5257,5 +5257,229 @@
     "titleProvenance": "json-ld",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-864DA8998E43",
+    "kind": "website",
+    "title": "シーン管理と画面遷移を1本のツリーに統合。サムザップ、内製のUnity向け画面遷移フレームワーク「Spica.Navigation」の設計をブログで解説",
+    "url": "https://gamemakers.jp/article/2026_11_11_150171/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_11_150171/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "UI",
+      "Editor"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-11-11",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-9B679AF13F67",
+    "kind": "website",
+    "title": "How to Vulkan in 2026",
+    "url": "https://www.howtovulkan.com/",
+    "canonicalUrl": "https://www.howtovulkan.com/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Vulkan",
+      "Rendering",
+      "Shader"
+    ],
+    "topics": [],
+    "publisher": "How to Vulkan",
+    "authors": [
+      "Sascha Willems"
+    ],
+    "publishedAt": "2026-01-03",
+    "contentType": "technical-tutorial",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-B3BB7FF9245A",
+    "kind": "website",
+    "title": "UE6で完全移行が決まった「Verse」の基本をおさらい。Epic GamesのVerseエバンジェリストが解説する、プログラミング言語としての特徴【Unreal Fest Tokyo 2026】",
+    "url": "https://gamemakers.jp/article/2026_11_05_149373/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_05_149373/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "神谷 優斗"
+    ],
+    "publishedAt": "2026-11-05",
+    "contentType": "conference-report",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-183BEDA84733",
+    "kind": "website",
+    "title": "マズルフラッシュにも影を付ける。『Gears of War: E-Day』での「MegaLights」活用など、開発元がUE5技術の数々を語った配信アーカイブが公開中",
+    "url": "https://gamemakers.jp/article/2026_11_09_149945/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_09_149945/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "Rendering",
+      "Lighting",
+      "Optimization"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-11-09",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-29EF45FFF612",
+    "kind": "website",
+    "title": "実機の描画不具合をリビルドなしで検証し、1時間弱で回避策を発見。「RenderDoc」「Claude Code」の連携手法をサイバーエージェント「コアテク」が解説",
+    "url": "https://gamemakers.jp/article/2026_11_10_148518/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_11_10_148518/",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "Shader",
+      "AI",
+      "AIAgent"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-11-10",
+    "contentType": "news",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-FD2C93EBB655",
+    "kind": "website",
+    "title": "ライティングの物理学",
+    "url": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+    "canonicalUrl": "https://info.pict-pe.com/lab/%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%81%AE%E7%89%A9%E7%90%86%E5%AD%A6%E5%88%9D%E7%B4%9A%E7%B7%A8",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Lighting",
+      "Physics"
+    ],
+    "topics": [],
+    "publisher": "株式会社Pict",
+    "authors": [
+      "株式会社Pict"
+    ],
+    "publishedAt": "2026-07-30",
+    "contentType": "technical-article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-85150A7FEB5B",
+    "kind": "website",
+    "title": "AI エージェントで PIX を使用する",
+    "url": "https://learn.microsoft.com/ja-jp/windows/pix/agentic-tooling/use-pix-with-ai-agents",
+    "canonicalUrl": "https://learn.microsoft.com/ja-jp/windows/pix/agentic-tooling/use-pix-with-ai-agents",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "DirectX",
+      "Performance",
+      "AIAgent",
+      "Shader"
+    ],
+    "topics": [],
+    "publisher": "Microsoft Learn",
+    "authors": [
+      "Austin Kinross"
+    ],
+    "publishedAt": "2026-10-27",
+    "contentType": "documentation",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-954D8AFDE034",
+    "kind": "website",
+    "title": "Unreal MCP",
+    "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=ja",
+    "canonicalUrl": "https://dev.epicgames.com/documentation/unreal-engine/unreal-mcp-in-unreal-editor?lang=ja",
+    "registeredAt": "2026-12-08",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "UnrealEngine",
+      "AIAgent",
+      "Editor"
+    ],
+    "topics": [],
+    "publisher": "Epic Games",
+    "authors": [
+      "Epic Games"
+    ],
+    "publishedAt": "2026-11-10",
+    "contentType": "documentation",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]

@@ -73,14 +73,22 @@
       "contentType": "news"
     }
   ],
-  "pending": [
+  "pending": [],
+  "carriedForward": [
     {
       "url": "https://tokoik.github.io/gg.pdf",
-      "reason": "PDF Document: canonical Google Drive Original not identified; document registration requires read-only Drive identity."
-    },
+      "reason": "PDF Document: canonical Google Drive Original not identified; document registration requires read-only Drive identity.",
+      "status": "CARRIED_FORWARD",
+      "activeIntake": "sources/websites/intake/2026-12-08-websites-request.json"
+    }
+  ],
+  "withdrawn": [
     {
       "url": "https://github.com/Yothuba3/unity-led-gi",
-      "reason": "Repository resource: separate canonical repository CLI required; not a Website."
+      "reason": "Repository resource: separate canonical repository CLI required; not a Website.",
+      "previousStatus": "PENDING",
+      "status": "WITHDRAWN_BY_USER",
+      "withdrawnAt": "2026-12-08"
     }
   ]
 }

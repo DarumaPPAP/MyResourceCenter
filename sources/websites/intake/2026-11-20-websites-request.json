@@ -167,7 +167,8 @@
       "contentType": "technical-article"
     }
   ],
-  "pending": [
+  "pending": [],
+  "withdrawn": [
     {
       "url": "https://www.gamer.ne.jp/news/202611190060/",
       "category": "Idea",
@@ -186,8 +187,10 @@
       ],
       "publishedAt": "2026-11-19",
       "contentType": "conference-report",
-      "status": "SKIPPED_SOURCE_UNAVAILABLE",
-      "reason": "GitHub Actions canonical registration batch received HTTP_403 for this source (run 44728663308). Source title, published date and byline were verified via direct page access, but repository policy forbids treating independent verification as successful canonical registration. Requires safe source-fetch recovery; not registered."
+      "status": "WITHDRAWN_BY_USER",
+      "reason": "GitHub Actions canonical registration batch received HTTP_403 for this source (run 44728663308). Source title, published date and byline were verified via direct page access, but repository policy forbids treating independent verification as successful canonical registration. Requires safe source-fetch recovery; not registered.",
+      "previousStatus": "SKIPPED_SOURCE_UNAVAILABLE",
+      "withdrawnAt": "2026-12-08"
     }
   ]
 }
