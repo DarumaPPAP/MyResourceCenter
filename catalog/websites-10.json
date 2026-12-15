@@ -5666,5 +5666,92 @@
     "titleProvenance": "article-heading",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C594DEADAC20",
+    "kind": "website",
+    "title": "『呪術廻戦 ファントムパレード』シネマティックシーンの3D対応 ~Spineと3Dキャラクターをなじませるまで~",
+    "url": "https://tech.sumzap.co.jp/entry/3d-cinematic-scene-in-jujutsuphanpara",
+    "canonicalUrl": "https://tech.sumzap.co.jp/entry/3d-cinematic-scene-in-jujutsuphanpara",
+    "registeredAt": "2026-12-15",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Animation",
+      "Camera"
+    ],
+    "topics": [],
+    "publisher": "Sumzap Engineering Blog",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-08",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3A0A5B4BAF74",
+    "kind": "website",
+    "title": "Lessons",
+    "url": "https://jjbannister.github.io/tinydiffrast/",
+    "canonicalUrl": "https://jjbannister.github.io/tinydiffrast/",
+    "registeredAt": "2026-12-15",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "MachineLearning",
+      "Mesh",
+      "Lighting",
+      "Camera"
+    ],
+    "topics": [],
+    "publisher": "TinyDiffRast",
+    "authors": [
+      "Jordan J. Bannister"
+    ],
+    "publishedAt": "2024-10-18",
+    "contentType": "technical-tutorial",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-EBF3CFC85A2A",
+    "kind": "website",
+    "title": "AIによる自律的なテスト実行の現在地",
+    "url": "https://speakerdeck.com/mineo_matsuya/ai-niyoru-jiritsutekina-tesuto-jikkou-no-genzaichi-pptx",
+    "canonicalUrl": "https://speakerdeck.com/mineo_matsuya/ai-niyoru-jiritsutekina-tesuto-jikkou-no-genzaichi-pptx",
+    "registeredAt": "2026-12-15",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AI",
+      "AIAgent",
+      "LLM"
+    ],
+    "topics": [],
+    "publisher": "Speaker Deck",
+    "authors": [
+      "松谷 峰生"
+    ],
+    "publishedAt": "2026-12-06",
+    "contentType": "presentation",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]

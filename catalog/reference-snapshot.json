@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-EF7974EFB3CCF351",
-  "source_revision": "sha256:443d41d1cd49b3321007177f60e5820187ad641a282bb1153b0f03c47ed78113",
+  "snapshot_revision": "ref-EEAF2C3A5CC326AF",
+  "source_revision": "sha256:3a665c3a3fb426eb854885e552bda24e877443d58c60e368068d8c36295c209c",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 358,
+    "resources": 361,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 264,
+    "investigation_eligible_resources": 267,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -8038,6 +8038,35 @@
       }
     },
     {
+      "resource_id": "RES-WEB-3A0A5B4BAF74",
+      "title": "Lessons",
+      "source_uri": "https://jjbannister.github.io/tinydiffrast/",
+      "drive_file_id": null,
+      "publisher": "TinyDiffRast",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "MachineLearning",
+        "Mesh",
+        "Lighting",
+        "Camera"
+      ],
+      "summary": "Catalog entry: Lessons。Tags: Rendering, MachineLearning, Mesh, Lighting, Camera",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-3D239AA93293",
       "title": "AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件",
       "source_uri": "https://www.docswell.com/s/UnityJapan/ZMQN3G-2026-11-17-000520",
@@ -10106,6 +10135,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-C594DEADAC20",
+      "title": "『呪術廻戦 ファントムパレード』シネマティックシーンの3D対応 ~Spineと3Dキャラクターをなじませるまで~",
+      "source_uri": "https://tech.sumzap.co.jp/entry/3d-cinematic-scene-in-jujutsuphanpara",
+      "drive_file_id": null,
+      "publisher": "Sumzap Engineering Blog",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Animation",
+        "Camera"
+      ],
+      "summary": "Catalog entry: 『呪術廻戦 ファントムパレード』シネマティックシーンの3D対応 ~Spineと3Dキャラクターをなじませるまで~。Tags: Unity, Rendering, Animation, Camera",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-C6D17F2308E5",
       "title": "『学園アイドルマスター』UI演出はUnity拡張の内製ツールで実装。画面越しでもキャラを間近に見せる技法【CEDEC+KYUSHU 2026】",
       "source_uri": "https://gamemakers.jp/article/2026_11_20_151270/",
@@ -10605,6 +10662,33 @@
         "Performance"
       ],
       "summary": "Catalog entry: PS5の4K描画で約5ミリ秒のパフォーマンスを実現。Activision、CoD向けレンダリング技術「AVBOIT」の解説資料を公開。Tags: Rendering, Transparency, Voxel, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-EBF3CFC85A2A",
+      "title": "AIによる自律的なテスト実行の現在地",
+      "source_uri": "https://speakerdeck.com/mineo_matsuya/ai-niyoru-jiritsutekina-tesuto-jikkou-no-genzaichi-pptx",
+      "drive_file_id": null,
+      "publisher": "Speaker Deck",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent",
+        "LLM"
+      ],
+      "summary": "Catalog entry: AIによる自律的なテスト実行の現在地。Tags: AI, AIAgent, LLM",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",

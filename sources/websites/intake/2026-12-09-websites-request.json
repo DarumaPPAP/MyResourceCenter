@@ -1,0 +1,146 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://tech.sumzap.co.jp/entry/3d-cinematic-scene-in-jujutsuphanpara",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Animation",
+        "Camera"
+      ],
+      "publisher": "Sumzap Engineering Blog",
+      "publishedAt": "2026-12-08",
+      "contentType": "article"
+    },
+    {
+      "url": "https://jjbannister.github.io/tinydiffrast/",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "MachineLearning",
+        "Mesh",
+        "Lighting",
+        "Camera"
+      ],
+      "publisher": "TinyDiffRast",
+      "authors": [
+        "Jordan J. Bannister"
+      ],
+      "publishedAt": "2024-10-18",
+      "contentType": "technical-tutorial"
+    },
+    {
+      "url": "https://speakerdeck.com/mineo_matsuya/ai-niyoru-jiritsutekina-tesuto-jikkou-no-genzaichi-pptx",
+      "category": "Tech",
+      "tags": [
+        "AI",
+        "AIAgent",
+        "LLM"
+      ],
+      "publisher": "Speaker Deck",
+      "authors": [
+        "松谷 峰生"
+      ],
+      "publishedAt": "2026-12-06",
+      "contentType": "presentation"
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://scenerepresentations.org/courses/2023/fall/inverse-graphics/",
+      "title": "Machine Learning for Inverse Graphics",
+      "publisher": "MIT Scene Representation Group",
+      "category": "Tech",
+      "tags": [
+        "MachineLearning",
+        "Rendering"
+      ],
+      "reason": "Course content verified; neither exact first-publication date nor page-specific update date verified. Course start date is not page publication metadata."
+    },
+    {
+      "url": "https://github.com/jrouwe/JoltPhysics",
+      "title": "Jolt Physics",
+      "tags": [
+        "C++",
+        "Physics",
+        "Performance"
+      ],
+      "topics": [
+        "Rigid body physics",
+        "Collision detection",
+        "Multicore"
+      ],
+      "kind": "repository",
+      "status": "PENDING_CLI_EXECUTION",
+      "reason": "Public repository and README verified. Dedicated repository registration CLI required; existing Actions workflow handles Websites only. Do not register as Website."
+    },
+    {
+      "url": "https://github.com/TokisanGames/Terrain3D",
+      "title": "Terrain3D",
+      "tags": [
+        "Godot",
+        "C++",
+        "Rendering",
+        "LOD",
+        "Editor"
+      ],
+      "topics": [
+        "Terrain",
+        "Heightmaps",
+        "Foliage instancing"
+      ],
+      "kind": "repository",
+      "status": "PENDING_CLI_EXECUTION",
+      "reason": "Public repository and README verified. Dedicated repository registration CLI required; existing Actions workflow handles Websites only. Do not register as Website."
+    },
+    {
+      "url": "https://github.com/Cysharp/MagicOnion",
+      "title": "MagicOnion",
+      "tags": [
+        "Unity",
+        "C#"
+      ],
+      "topics": [
+        "gRPC",
+        ".NET",
+        "Real-time RPC"
+      ],
+      "kind": "repository",
+      "status": "PENDING_CLI_EXECUTION",
+      "reason": "Public repository and README verified. Dedicated repository registration CLI required; existing Actions workflow handles Websites only. Do not register as Website."
+    },
+    {
+      "url": "https://github.com/xikhar/pixelcore",
+      "title": "pixelcore",
+      "tags": [
+        "AIAgent",
+        "Rendering",
+        "Lighting",
+        "Animation"
+      ],
+      "topics": [
+        "Pixel art",
+        "WebGL2",
+        "Agent Skill"
+      ],
+      "kind": "repository",
+      "status": "PENDING_CLI_EXECUTION",
+      "reason": "Public repository and README verified. Dedicated repository registration CLI required; existing Actions workflow handles Websites only. Do not register as Website."
+    }
+  ],
+  "metadataEvidence": [
+    {
+      "url": "https://jjbannister.github.io/tinydiffrast/",
+      "field": "publishedAt",
+      "value": "2024-10-18",
+      "dateBasis": "lastUpdatedAt",
+      "originalPublicationDate": null,
+      "source": "https://github.com/JJBannister/tinydiffrast/commit/17452765e21ba5d320be5367c9c5b30f78879ee5",
+      "sourceField": "docs source update commit",
+      "timestampUTC": "2024-10-18T16:25:46Z",
+      "note": "Updated date used with prior explicit user authorization; not initial publication."
+    }
+  ]
+}
