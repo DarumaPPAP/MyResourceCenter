@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-EEAF2C3A5CC326AF",
-  "source_revision": "sha256:3a665c3a3fb426eb854885e552bda24e877443d58c60e368068d8c36295c209c",
+  "snapshot_revision": "ref-3BA0AC758A245371",
+  "source_revision": "sha256:d7ef958e03859ad9dabcbc879070d6457c6a76cce506f1f4dd2d6f5af7b9b234",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 361,
+    "resources": 375,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 267,
+    "investigation_eligible_resources": 281,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7744,6 +7744,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-14F247651756",
+      "title": "URPのForward+をコードで理解する",
+      "source_uri": "https://zenn.dev/ny111/articles/urp-forward-plus",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Lighting",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: URPのForward+をコードで理解する。Tags: Unity, URP, Lighting, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-15295053CA89",
       "title": "【Unity】正式リリースされた公式 Unity CLI の概要、サードパーティ製CLI/MCP とどちらを使うべきか",
       "source_uri": "https://light11.hatenadiary.com/entry/2026/12/03/135717",
@@ -7935,6 +7963,32 @@
         "AI"
       ],
       "summary": "Catalog entry: [발표해설] 인폴드 게임즈의 《인피니티 니키》, GDC 첫 발표: 총괄 프로듀서가 전하는 중국·일본 팀의 협업과 신진 인재 육성。Topics: Infinity Nikki / GDC / Game Design / Cross-cultural Team Collaboration / Level Design。Tags: AI",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-2C79D38CE4C5",
+      "title": "【Unity】壊れにくく、中身が見える。セーブデータ管理プラグイン「Saven」をリリースしました",
+      "source_uri": "https://qiita.com/IShix/items/12eaf93cc9d1090de6b0",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "C#"
+      ],
+      "summary": "Catalog entry: 【Unity】壊れにくく、中身が見える。セーブデータ管理プラグイン「Saven」をリリースしました。Tags: Unity, C#",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8246,6 +8300,64 @@
       }
     },
     {
+      "resource_id": "RES-WEB-47D35EA17D96",
+      "title": "Unity6からRenderGraphを使いこなそう！応用実装編1「RenderPassの構築」",
+      "source_uri": "https://blog.sge-coretech.com/entry/2024/09/11/105032",
+      "drive_file_id": null,
+      "publisher": "CORETECH ENGINEER BLOG",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "summary": "Catalog entry: Unity6からRenderGraphを使いこなそう！応用実装編1「RenderPassの構築」。Tags: Unity, RenderGraph, URP",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-4D95782E71CF",
+      "title": "第2章 RenderGraphのUnsafePassを使うべき場面",
+      "source_uri": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/zhang-yubing-1.html",
+      "drive_file_id": null,
+      "publisher": "サイバーエージェント ゲーム・エンターテイメント事業部",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: 第2章 RenderGraphのUnsafePassを使うべき場面。Tags: Unity, RenderGraph, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-4EB9D3D08858",
       "title": "Go × GCPで挑む、品質とスピードを再現するゲームバックエンド組織づくり",
       "source_uri": "https://tech.sumzap.co.jp/entry/go-gcp-game-backend-engineering",
@@ -8433,6 +8545,37 @@
       }
     },
     {
+      "resource_id": "RES-WEB-5901FCFD95F5",
+      "title": "Unity6からRenderGraphを使いこなそう！応用実装編3「FrameBufferFetch」",
+      "source_uri": "https://blog.sge-coretech.com/entry/2025/02/21/165851",
+      "drive_file_id": null,
+      "publisher": "CORETECH ENGINEER BLOG",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP",
+        "Mobile",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: Unity6からRenderGraphを使いこなそう！応用実装編3「FrameBufferFetch」。Tags: Unity, RenderGraph, URP, Mobile, Optimization",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-5A24C95C95B8",
       "title": "Vulkan 発展編11 Mesh ShaderでDQSと動的カリングを実装する",
       "source_uri": "https://www.shader.jp/blog/vulkan-advanced11-dual-quaternion-mesh-skinning/",
@@ -8575,6 +8718,35 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-5F74FF4B2478",
+      "title": "Unity6 RenderGraphでcameraColorを差し替えて戻しBlitを回避する手法",
+      "source_uri": "https://blog.sge-coretech.com/entry/2025/09/12/122325",
+      "drive_file_id": null,
+      "publisher": "CORETECH ENGINEER BLOG",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "summary": "Catalog entry: Unity6 RenderGraphでcameraColorを差し替えて戻しBlitを回避する手法。Tags: Unity, RenderGraph, URP",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -9267,6 +9439,35 @@
       }
     },
     {
+      "resource_id": "RES-WEB-8A86F13C5D7C",
+      "title": "Unity6からRenderGraphを使いこなそう！応用実装編4「SubPass/NativeRenderPassの仕組み」",
+      "source_uri": "https://blog.sge-coretech.com/entry/2025/05/07/142406",
+      "drive_file_id": null,
+      "publisher": "CORETECH ENGINEER BLOG",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "summary": "Catalog entry: Unity6からRenderGraphを使いこなそう！応用実装編4「SubPass/NativeRenderPassの仕組み」。Tags: Unity, RenderGraph, URP",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-8D6D6D59FDE3",
       "title": "UE5.8で揺れものを手軽にふわっと動かせる。クロスシミュレーションプラグイン「Chiffon」、MITライセンスで無料公開",
       "source_uri": "https://gamemakers.jp/article/2026_12_02_152680/",
@@ -9405,6 +9606,35 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-959221633AD4",
+      "title": "Unity6からRenderGraphを使いこなそう ー 基本機能編",
+      "source_uri": "https://blog.sge-coretech.com/entry/2024/06/04/171757",
+      "drive_file_id": null,
+      "publisher": "CORETECH ENGINEER BLOG",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "summary": "Catalog entry: Unity6からRenderGraphを使いこなそう ー 基本機能編。Tags: Unity, RenderGraph, URP",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -9553,6 +9783,35 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-9FF16417CABE",
+      "title": "Unity6からRenderGraphを使いこなそう！応用実装編2「データの受け渡し」",
+      "source_uri": "https://blog.sge-coretech.com/entry/2024/10/16/183856",
+      "drive_file_id": null,
+      "publisher": "CORETECH ENGINEER BLOG",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "summary": "Catalog entry: Unity6からRenderGraphを使いこなそう！応用実装編2「データの受け渡し」。Tags: Unity, RenderGraph, URP",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -9874,6 +10133,32 @@
         "UnrealEngine"
       ],
       "summary": "Catalog entry: UE6で完全移行が決まった「Verse」の基本をおさらい。Epic GamesのVerseエバンジェリストが解説する、プログラミング言語としての特徴【Unreal Fest Tokyo 2026】。Tags: UnrealEngine",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-B3E3618022B4",
+      "title": "Radiance Sweeping",
+      "source_uri": "https://jason.today/radiance-sweeping-post",
+      "drive_file_id": null,
+      "publisher": "jason.today",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "Lighting"
+      ],
+      "summary": "Catalog entry: Radiance Sweeping。Tags: Rendering, Lighting",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -10369,6 +10654,37 @@
       }
     },
     {
+      "resource_id": "RES-WEB-CD4871AC349C",
+      "title": "RenderGraphのメモリ帯域削減 ― SoCのメモリ階層から実機計測まで",
+      "source_uri": "https://zenn.dev/applibot_tech/articles/rendergraph-memory-bandwidth",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "Mobile",
+        "Performance",
+        "Memory"
+      ],
+      "summary": "Catalog entry: RenderGraphのメモリ帯域削減 ― SoCのメモリ階層から実機計測まで。Tags: Unity, RenderGraph, Mobile, Performance, Memory",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-D1141C314BEF",
       "title": "Wid3R: Wide Field-of-View 3D Reconstruction via Camera Model Conditioning",
       "source_uri": "https://arxiv.org/html/2602.05321v2",
@@ -10391,6 +10707,35 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-D439B83AE757",
+      "title": "【Unity6.3新機能】RenderGraph関連の新機能・変更点",
+      "source_uri": "https://blog.sge-coretech.com/entry/2026/01/21/115330",
+      "drive_file_id": null,
+      "publisher": "CORETECH ENGINEER BLOG",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "summary": "Catalog entry: 【Unity6.3新機能】RenderGraph関連の新機能・変更点。Tags: Unity, RenderGraph, URP",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -10621,6 +10966,33 @@
       }
     },
     {
+      "resource_id": "RES-WEB-E82C4FD6CC11",
+      "title": "第3章 URPのFinalBlitPassを省略する方法",
+      "source_uri": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/zhang-yubing-2.html",
+      "drive_file_id": null,
+      "publisher": "サイバーエージェント ゲーム・エンターテイメント事業部",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: 第3章 URPのFinalBlitPassを省略する方法。Tags: Unity, URP, Optimization",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-E87327A19AAC",
       "title": "『モンギル：STAR DIVE』 Anime-Style Look、完成度を超えて魅力へ | Unreal Fest Tokyo 2026",
       "source_uri": "https://www.docswell.com/s/EpicGamesJapan/K3JXGY-MONGIL_UFTOKYO26",
@@ -10669,6 +11041,37 @@
       "freshness": "Unknown",
       "source_note": null,
       "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-E9C63FF6DB75",
+      "title": "第1章 Unity 6 Render Graph タイルメモリ最適化",
+      "source_uri": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/kiyohara-takayuki-1.html",
+      "drive_file_id": null,
+      "publisher": "サイバーエージェント ゲーム・エンターテイメント事業部",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "Mobile",
+        "Memory",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: 第1章 Unity 6 Render Graph タイルメモリ最適化。Tags: Unity, RenderGraph, Mobile, Memory, Optimization",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [
+        "COL-RENDERING-ARCHITECTURE"
+      ],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -11358,6 +11761,46 @@
         },
         {
           "resource_id": "RES-WEB-81A6B0341D04",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-47D35EA17D96",
+          "role": "implementation"
+        },
+        {
+          "resource_id": "RES-WEB-4D95782E71CF",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-5901FCFD95F5",
+          "role": "implementation"
+        },
+        {
+          "resource_id": "RES-WEB-5F74FF4B2478",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-8A86F13C5D7C",
+          "role": "implementation"
+        },
+        {
+          "resource_id": "RES-WEB-959221633AD4",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-9FF16417CABE",
+          "role": "implementation"
+        },
+        {
+          "resource_id": "RES-WEB-CD4871AC349C",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-D439B83AE757",
+          "role": "overview"
+        },
+        {
+          "resource_id": "RES-WEB-E9C63FF6DB75",
           "role": "overview"
         }
       ]
