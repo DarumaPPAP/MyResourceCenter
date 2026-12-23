@@ -36,6 +36,15 @@
     "firstQualifiedAt": "2026-11-20"
   },
   {
+    "id": "AUTHOR-CDB44E0A079C",
+    "kind": "author",
+    "key": "チャン ユービン",
+    "displayName": "チャン ユービン",
+    "count": 9,
+    "status": "pending",
+    "firstQualifiedAt": "2026-12-23"
+  },
+  {
     "id": "SITE-1E7B5582C920",
     "kind": "site",
     "key": "arxiv.org",
@@ -45,6 +54,15 @@
     "firstQualifiedAt": "2026-11-18"
   },
   {
+    "id": "SITE-1A0BDA94D2D7",
+    "kind": "site",
+    "key": "blog.sge-coretech.com",
+    "displayName": "CORETECH ENGINEER BLOG",
+    "count": 9,
+    "status": "pending",
+    "firstQualifiedAt": "2026-12-23"
+  },
+  {
     "id": "SITE-6781DA4F843F",
     "kind": "site",
     "key": "cgworld.jp",
@@ -52,6 +70,15 @@
     "count": 5,
     "status": "pending",
     "firstQualifiedAt": "2026-11-18"
+  },
+  {
+    "id": "SITE-CEC75F048325",
+    "kind": "site",
+    "key": "cyberagentgameentertainment.github.io",
+    "displayName": "サイバーエージェント ゲーム・エンターテイメント事業部",
+    "count": 4,
+    "status": "pending",
+    "firstQualifiedAt": "2026-12-23"
   },
   {
     "id": "SITE-33141964F160",

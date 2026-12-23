@@ -272,6 +272,14 @@
       "origin": "site-provided",
       "sha256": "bbe5c8a24bba19ab8e75023038ee93ae7247e4aafb9610600fada240e95d8c5a"
     },
+    "jason.today": {
+      "lastFetch": {
+        "reason": "google-s2",
+        "result": "success"
+      },
+      "origin": "provider",
+      "sha256": "9b289c4dea76ea2741ae35ace422134ccd5c5f689c7bd4ed3c34007cc7af744e"
+    },
     "jjbannister.github.io": {
       "lastFetch": {
         "reason": "",
