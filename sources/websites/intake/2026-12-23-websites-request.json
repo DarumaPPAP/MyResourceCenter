@@ -1,0 +1,221 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://jason.today/radiance-sweeping-post",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "Lighting"
+      ],
+      "publisher": "jason.today",
+      "authors": [
+        "Jason McGhee"
+      ],
+      "publishedAt": "2026-12-21",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/IShix/items/12eaf93cc9d1090de6b0",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "C#"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "IShix"
+      ],
+      "publishedAt": "2026-12-21",
+      "contentType": "article"
+    },
+    {
+      "url": "https://zenn.dev/ny111/articles/urp-forward-plus",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "URP",
+        "Lighting",
+        "Rendering"
+      ],
+      "publisher": "Zenn",
+      "authors": [
+        "nakata_yusuke"
+      ],
+      "publishedAt": "2026-12-22",
+      "contentType": "article"
+    },
+    {
+      "url": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/kiyohara-takayuki-1.html",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "Mobile",
+        "Memory",
+        "Optimization"
+      ],
+      "publisher": "サイバーエージェント ゲーム・エンターテイメント事業部",
+      "authors": [
+        "清原 隆行"
+      ],
+      "publishedAt": "2026-11-11",
+      "contentType": "web-book"
+    },
+    {
+      "url": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/zhang-yubing-1.html",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "Rendering"
+      ],
+      "publisher": "サイバーエージェント ゲーム・エンターテイメント事業部",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2026-11-11",
+      "contentType": "web-book"
+    },
+    {
+      "url": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/zhang-yubing-2.html",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "URP",
+        "Optimization"
+      ],
+      "publisher": "サイバーエージェント ゲーム・エンターテイメント事業部",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2026-11-11",
+      "contentType": "web-book"
+    },
+    {
+      "url": "https://blog.sge-coretech.com/entry/2024/06/04/171757",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "publisher": "CORETECH ENGINEER BLOG",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2024-06-04",
+      "contentType": "article"
+    },
+    {
+      "url": "https://blog.sge-coretech.com/entry/2024/09/11/105032",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "publisher": "CORETECH ENGINEER BLOG",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2024-09-11",
+      "contentType": "article"
+    },
+    {
+      "url": "https://blog.sge-coretech.com/entry/2024/10/16/183856",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "publisher": "CORETECH ENGINEER BLOG",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2024-10-16",
+      "contentType": "article"
+    },
+    {
+      "url": "https://blog.sge-coretech.com/entry/2025/02/21/165851",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP",
+        "Mobile",
+        "Optimization"
+      ],
+      "publisher": "CORETECH ENGINEER BLOG",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2025-02-21",
+      "contentType": "article"
+    },
+    {
+      "url": "https://blog.sge-coretech.com/entry/2025/05/07/142406",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "publisher": "CORETECH ENGINEER BLOG",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2025-05-07",
+      "contentType": "article"
+    },
+    {
+      "url": "https://blog.sge-coretech.com/entry/2025/09/12/122325",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "publisher": "CORETECH ENGINEER BLOG",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2025-09-12",
+      "contentType": "article"
+    },
+    {
+      "url": "https://blog.sge-coretech.com/entry/2026/01/21/115330",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "URP"
+      ],
+      "publisher": "CORETECH ENGINEER BLOG",
+      "authors": [
+        "チャン ユービン"
+      ],
+      "publishedAt": "2026-01-21",
+      "contentType": "article"
+    },
+    {
+      "url": "https://zenn.dev/applibot_tech/articles/rendergraph-memory-bandwidth",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "RenderGraph",
+        "Mobile",
+        "Performance",
+        "Memory"
+      ],
+      "publisher": "Zenn",
+      "authors": [
+        "nakata_yusuke"
+      ],
+      "publishedAt": "2026-09-30",
+      "contentType": "article"
+    }
+  ],
+  "pending": []
+}
