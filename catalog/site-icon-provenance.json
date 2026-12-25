@@ -88,6 +88,14 @@
       "origin": "provider",
       "sha256": "963a41b6dd753a2e30d8120336dbbc69587e17e721c1194be6f31c3eabc6691d"
     },
+    "blog.yucchiy.com": {
+      "lastFetch": {
+        "reason": "google-s2",
+        "result": "success"
+      },
+      "origin": "provider",
+      "sha256": "dfe840a41959799a177af541626005001d9721fea56fd38870ef69bf5eaf67c2"
+    },
     "catlikecoding.com": {
       "lastFetch": {
         "reason": "",
@@ -176,6 +184,14 @@
       "origin": "site-provided",
       "sha256": "f5913bd0bb475342674222c9fb46cd60c60bb511170866fe73f93a4d1c0c1f81"
     },
+    "donabenabe.hatenablog.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "e13a0b5ba06fe8856774dd9436ef5e986f11a76b19bc2bf3373f828a8d221aee"
+    },
     "endfield-behind-the-frame.vinluo46.chatgpt.site": {
       "lastFetch": {
         "reason": "no_acceptable_icon",
@@ -191,6 +207,14 @@
       },
       "origin": "provider",
       "sha256": "15956d24313b84311b587e39f81554f9a1367a6d64c3d78451eec57823c25ea0"
+    },
+    "esprog.hatenablog.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "5ed54bab37fd78606f5fd4f90b66137b4922ca69de37f0839ca43a93c71114e3"
     },
     "gamedev.net": {
       "lastFetch": {
@@ -368,6 +392,14 @@
       "origin": "site-provided",
       "sha256": "4eb8ac46edb648bb38050e1fffea40ae00deded3592d720140dba34ac1f1db33"
     },
+    "note.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "cc0196b3e60766c4ad3bea7315c2dfbd2af110804a27e2c3d443f3da1ea927e9"
+    },
     "pc.watch.impress.co.jp": {
       "lastFetch": {
         "reason": "",
@@ -471,6 +503,14 @@
       },
       "origin": "site-provided",
       "sha256": "d24b524d9354a59171bda3a83ca9d249fc7818fad2680a98bef959f059f3671a"
+    },
+    "unimul-tech.hatenablog.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "36384c4bb7c4041005b7546199e8088db25bfb81a271871dad39e930e51d1259"
     },
     "www.3denginerd.com": {
       "lastFetch": {

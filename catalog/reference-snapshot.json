@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-3BA0AC758A245371",
-  "source_revision": "sha256:d7ef958e03859ad9dabcbc879070d6457c6a76cce506f1f4dd2d6f5af7b9b234",
+  "snapshot_revision": "ref-F6AA93741AA0B93C",
+  "source_revision": "sha256:47a8abc06a6174e2e43957a79ad0ed5a4b0937531acd17162f4d10fd9db21c82",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 375,
+    "resources": 406,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 281,
+    "investigation_eligible_resources": 312,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7571,6 +7571,58 @@
       }
     },
     {
+      "resource_id": "RES-WEB-06502A8CE3D1",
+      "title": "アニメのような動きを目指して、Unityでコマ落としを見比べてみた",
+      "source_uri": "https://qiita.com/kamioka-zap/items/f532d4566fa512b41f53",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Animation",
+        "C#"
+      ],
+      "summary": "Catalog entry: アニメのような動きを目指して、Unityでコマ落としを見比べてみた。Tags: Unity, Animation, C#",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-0660851D4189",
+      "title": "クリエイターがAIで「動く要件定義」を作り、エンジニアが仕上げる ― 定型業務の自動化ツールを作った話",
+      "source_uri": "https://qiita.com/kojima_akira/items/8b13e0609eb770a97ee2",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI"
+      ],
+      "summary": "Catalog entry: クリエイターがAIで「動く要件定義」を作り、エンジニアが仕上げる ― 定型業務の自動化ツールを作った話。Tags: AI",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-06C14AF199CA",
       "title": "ハッシュ化 / SHA-256 をアルゴリズムからきちんと理解する",
       "source_uri": "https://qiita.com/takaminmin/items/698dad16a0d3a654b7e5",
@@ -7652,6 +7704,33 @@
       }
     },
     {
+      "resource_id": "RES-WEB-0B04BF2F115A",
+      "title": "Unity 7.0 Alpha の C# 開発環境を試す | Yucchiy's Note",
+      "source_uri": "https://blog.yucchiy.com/2026/12/unity7-alpha-csharp-dev-environment",
+      "drive_file_id": null,
+      "publisher": "Yucchiy's Note",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "C#",
+        "Editor"
+      ],
+      "summary": "Catalog entry: Unity 7.0 Alpha の C# 開発環境を試す | Yucchiy's Note。Tags: Unity, C#, Editor",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-0B65279E0576",
       "title": "Ray tracing large, dynamic worlds with RT-MLAS",
       "source_uri": "https://gpuopen.com/learn/amd-rt-mlas-vulkan/",
@@ -7705,6 +7784,31 @@
       "collection_ids": [
         "COL-VOXEL-GEOMETRY"
       ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-0DEFA6B535E2",
+      "title": "MCPの認可サーバーを自前で実装して学んだ OAuth 2.1",
+      "source_uri": "https://developers.cyberagent.co.jp/blog/archives/67779/",
+      "drive_file_id": null,
+      "publisher": "CyberAgent Developers Blog",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: MCPの認可サーバーを自前で実装して学んだ OAuth 2.1。Tags: AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -7892,6 +7996,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-1FD723A9DFC9",
+      "title": "【Unity】新しいSSAOの手法「CORTAO」を実装してみた",
+      "source_uri": "https://qiita.com/numachi0622/items/12af929e6f001352bb3a",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Shader",
+        "PostProcessing"
+      ],
+      "summary": "Catalog entry: 【Unity】新しいSSAOの手法「CORTAO」を実装してみた。Tags: Unity, Rendering, Shader, PostProcessing",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-22E7B1EF5DC0",
       "title": "Learn Verse",
       "source_uri": "https://magnusenebakk-epic.github.io/learn-verse/",
@@ -8033,6 +8165,31 @@
       }
     },
     {
+      "resource_id": "RES-WEB-351A7B104C67",
+      "title": "漫画を描くようにデザインをしよう",
+      "source_uri": "https://note.com/noted_sloth6111/n/n19cf5a2c295c",
+      "drive_file_id": null,
+      "publisher": "note",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "UI"
+      ],
+      "summary": "Catalog entry: 漫画を描くようにデザインをしよう。Tags: UI",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-35A6BC004999",
       "title": "Independent Curl",
       "source_uri": "https://catlikecoding.com/godot/procedural-gpu-patterns/11-independent-curl/",
@@ -8121,6 +8278,32 @@
       }
     },
     {
+      "resource_id": "RES-WEB-3A966ECCD37B",
+      "title": "みんなも作ろう、自分用AIダッシュボード",
+      "source_uri": "https://qiita.com/ref3000/items/8849c4d92eedda0da2b9",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: みんなも作ろう、自分用AIダッシュボード。Tags: AI, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-3D239AA93293",
       "title": "AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件",
       "source_uri": "https://www.docswell.com/s/UnityJapan/ZMQN3G-2026-11-17-000520",
@@ -8145,6 +8328,32 @@
       "collection_ids": [
         "COL-AI-AGENT-ENGINEERING"
       ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-3D28B8643159",
+      "title": "「AIを活用」を超えて、ゲーム開発を「AIが遂行」する環境を目指して",
+      "source_uri": "https://tech.sumzap.co.jp/entry/from-using-ai-to-ai-driven-game-development",
+      "drive_file_id": null,
+      "publisher": "Sumzap Engineering Blog",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "summary": "Catalog entry: 「AIを活用」を超えて、ゲーム開発を「AIが遂行」する環境を目指して。Tags: AI, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -8329,6 +8538,59 @@
       }
     },
     {
+      "resource_id": "RES-WEB-495AA70E4730",
+      "title": "【Unity】iPhone Duo のセーフエリアとレイアウト対応について考える",
+      "source_uri": "https://qiita.com/mao_/items/c787cd60ce91e74dfb1f",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Mobile",
+        "UI"
+      ],
+      "summary": "Catalog entry: 【Unity】iPhone Duo のセーフエリアとレイアウト対応について考える。Tags: Unity, Mobile, UI",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-4A13CDABC91C",
+      "title": "UnityYAMLに向き合う話",
+      "source_uri": "https://qiita.com/yakisabananoka/items/4ec4808dab5b7d54e7b2",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AssetManagement"
+      ],
+      "summary": "Catalog entry: UnityYAMLに向き合う話。Tags: Unity, AssetManagement",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-4D95782E71CF",
       "title": "第2章 RenderGraphのUnsafePassを使うべき場面",
       "source_uri": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/zhang-yubing-1.html",
@@ -8374,6 +8636,31 @@
       ],
       "tags": [],
       "summary": "Catalog entry: Go × GCPで挑む、品質とスピードを再現するゲームバックエンド組織づくり。Topics: Go, GCP, Game backend, Protocol Buffers",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-51ADF39BDDC1",
+      "title": "AI 駆動・マルチクラウド・モノレポな Terraform のディレクトリ構成を公開します",
+      "source_uri": "https://qiita.com/jaramon/items/fe1b386a9380b5b90e7f",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI"
+      ],
+      "summary": "Catalog entry: AI 駆動・マルチクラウド・モノレポな Terraform のディレクトリ構成を公開します。Tags: AI",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8784,6 +9071,31 @@
       }
     },
     {
+      "resource_id": "RES-WEB-62B5C88CDDCC",
+      "title": "dotsを活用したWrike管理を試してみた話",
+      "source_uri": "https://qiita.com/ta9mi000/items/00f07d71e4d2d312d0a7",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI"
+      ],
+      "summary": "Catalog entry: dotsを活用したWrike管理を試してみた話。Tags: AI",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-6352A2B10C21",
       "title": "「Vulkan」に移行した『ドラゴンクエストウォーク』、スキル演出中に60fpsに届かないフレームの割合が59%→4%に。Googleがブログ記事で解説",
       "source_uri": "https://gamemakers.jp/article/2026_12_07_153103/",
@@ -8936,6 +9248,33 @@
       }
     },
     {
+      "resource_id": "RES-WEB-693C69D15732",
+      "title": "AIコーディングエージェントで作業ごとにモデルとエフォートを振り分ける仕組みを作る（Codex / Claude Code / Grok Build）",
+      "source_uri": "https://light11.hatenadiary.com/entry/2026/12/25/130201",
+      "drive_file_id": null,
+      "publisher": "LIGHT11",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent",
+        "LLM"
+      ],
+      "summary": "Catalog entry: AIコーディングエージェントで作業ごとにモデルとエフォートを振り分ける仕組みを作る（Codex / Claude Code / Grok Build）。Tags: AI, AIAgent, LLM",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-6AACB9BD9AC2",
       "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
       "source_uri": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/",
@@ -8947,6 +9286,32 @@
       ],
       "tags": [],
       "summary": "Catalog entry: Practical Tips for Implementing Subsurface Scattering in a Ray Tracer。Topics: BSSRDF / PBRT / Subsurface Scattering Sampling Robustness",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-6E07B082CEF9",
+      "title": "XREAL AURAでバーチャルキャラクターと同じ空間を共有する",
+      "source_uri": "https://donabenabe.hatenablog.com/entry/XREALAURAwithCharacter",
+      "drive_file_id": null,
+      "publisher": "土鍋で雑多煮",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: XREAL AURAでバーチャルキャラクターと同じ空間を共有する。Tags: Unity, Rendering",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9062,6 +9427,32 @@
       ],
       "tags": [],
       "summary": "Catalog entry: アートディレクター視点で解き明かす、新規プロジェクトの立ち上げ方。Topics: GameMakers Scramble 2026, Art Direction, Project Launch, Game Art",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-7600851B6763",
+      "title": "Unityで音声に耳で聞こえないウォーターマークを埋め込んでみる",
+      "source_uri": "https://qiita.com/thammin/items/28c62b1ecb118d0366e5",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Audio"
+      ],
+      "summary": "Catalog entry: Unityで音声に耳で聞こえないウォーターマークを埋め込んでみる。Tags: Unity, Audio",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9248,6 +9639,58 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-81E18EE3609C",
+      "title": "UnityのOnParticleUpdateJobScheduledで落ち葉を散らかしまくろう",
+      "source_uri": "https://zenn.dev/shiwasu/articles/50a3b0646cf8d2",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Particle"
+      ],
+      "summary": "Catalog entry: UnityのOnParticleUpdateJobScheduledで落ち葉を散らかしまくろう。Tags: Unity, Particle",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-83ABF162FB58",
+      "title": "C# の数式だけで作ったピアノの音でクリスマスソングを奏でる",
+      "source_uri": "https://unimul-tech.hatenablog.com/entry/csharp-piano-synthesis-christmas",
+      "drive_file_id": null,
+      "publisher": "UniMul | Engineers' Blog",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "C#",
+        "Audio"
+      ],
+      "summary": "Catalog entry: C# の数式だけで作ったピアノの音でクリスマスソングを奏でる。Tags: C#, Audio",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
@@ -9439,6 +9882,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-8812F5ECC6C8",
+      "title": "Unityで作るスクリーンスペースディゾルブと粒の再集合",
+      "source_uri": "https://zenn.dev/romgameclient/articles/93a823e34b5118",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "ComputeShader"
+      ],
+      "summary": "Catalog entry: Unityで作るスクリーンスペースディゾルブと粒の再集合。Tags: Unity, URP, Shader, ComputeShader",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-8A86F13C5D7C",
       "title": "Unity6からRenderGraphを使いこなそう！応用実装編4「SubPass/NativeRenderPassの仕組み」",
       "source_uri": "https://blog.sge-coretech.com/entry/2025/05/07/142406",
@@ -9461,6 +9932,29 @@
       "collection_ids": [
         "COL-RENDERING-ARCHITECTURE"
       ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-8A914302C22A",
+      "title": "現場で使える算術テンソル幾何",
+      "source_uri": "https://note.com/japan_d2/n/n012cb44f62a7",
+      "drive_file_id": null,
+      "publisher": "note",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: 現場で使える算術テンソル幾何",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -9511,6 +10005,32 @@
         "Performance"
       ],
       "summary": "Catalog entry: UE5作品のSwitch 2移植事例やCD PROJEKT REDによるクロスシミュ解説の講演も。「Digital Dragons 2026」のアーカイブ動画が公開。Tags: UnrealEngine, Rendering, Optimization, Physics, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-8E71824A0BC7",
+      "title": "Unity エンジニアがチラ裏スクリプトこそ C#/.NET で書くべき理由",
+      "source_uri": "https://zenn.dev/matsuataru/articles/csharp_script_for_unity_engineer_adcale_2026",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "C#"
+      ],
+      "summary": "Catalog entry: Unity エンジニアがチラ裏スクリプトこそ C#/.NET で書くべき理由。Tags: Unity, C#",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9642,6 +10162,32 @@
       }
     },
     {
+      "resource_id": "RES-WEB-9946EB04E754",
+      "title": "AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること",
+      "source_uri": "https://qiita.com/iida_ryota/items/6486008c147fd56ff2b3",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AI"
+      ],
+      "summary": "Catalog entry: AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること。Tags: Unity, AI",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-9B679AF13F67",
       "title": "How to Vulkan in 2026",
       "source_uri": "https://www.howtovulkan.com/",
@@ -9655,6 +10201,33 @@
         "Shader"
       ],
       "summary": "Catalog entry: How to Vulkan in 2026。Tags: Vulkan, Rendering, Shader",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-9C3532F4D857",
+      "title": "AIでコードの手書きが減ったのでいっそ閲覧専用の軽量自作エディタを作ってみた話",
+      "source_uri": "https://qiita.com/Haru184/items/edb113a659e87804dfe6",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "AI",
+        "C#",
+        "Editor"
+      ],
+      "summary": "Catalog entry: AIでコードの手書きが減ったのでいっそ閲覧専用の軽量自作エディタを作ってみた話。Tags: AI, C#, Editor",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -9953,6 +10526,55 @@
         "Performance"
       ],
       "summary": "Catalog entry: Real-Time Volumetric Light Transport Inference without a Path。Topics: Volumetric Rendering / Light Transport / Neural Inference。Tags: Rendering, Lighting, MachineLearning, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-AC0FDD7818C6",
+      "title": "MySQL・PostgreSQL・TiDB・DSQL・SpannerでゲームサーバーのDBアクセスを最適化してみた",
+      "source_uri": "https://qiita.com/kaz2ngt/items/10deb0561b1244231300",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Optimization",
+        "Performance"
+      ],
+      "summary": "Catalog entry: MySQL・PostgreSQL・TiDB・DSQL・SpannerでゲームサーバーのDBアクセスを最適化してみた。Tags: Optimization, Performance",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-AC8EFA8A9CD1",
+      "title": "Connect がブラウザで双方向ストリーミングに対応したので試してみた",
+      "source_uri": "https://qiita.com/orange-na/items/0cf3f442920146bc0916",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: Connect がブラウザで双方向ストリーミングに対応したので試してみた",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -10360,6 +10982,31 @@
       }
     },
     {
+      "resource_id": "RES-WEB-C2D0B7EAF3B3",
+      "title": "GitHub Actionsで擬似的に実現していた「はてなブログの予約投稿」を標準機能へ移行した話",
+      "source_uri": "https://qiita.com/UniMul/items/85717327ad80caee855f",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "GitHub"
+      ],
+      "summary": "Catalog entry: GitHub Actionsで擬似的に実現していた「はてなブログの予約投稿」を標準機能へ移行した話。Tags: GitHub",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-C3A2C3CF5022",
       "title": "大容量のエフェクトデータを圧縮し、リアルタイムに描画。Zibra AIに聞く「ZibraVDB」＆「ZibraGDS」の開発と活用",
       "source_uri": "https://cgworld.jp/article/202611-zibraai.html",
@@ -10406,6 +11053,32 @@
       ],
       "tags": [],
       "summary": "Catalog entry: 『バイオハザード レクイエム』へとつながる『バイオハザード』シリーズとRE ENGINEの歩み、そして技術への挑戦 [RE:2026 2026年10月2日登壇]。Topics: RE ENGINE History, Resident Evil Series, Engine Development, CAPCOM RE:2026",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-C53A2B2DBE63",
+      "title": "Unity ParticleSystemをJobSystemで操作する 調査メモ",
+      "source_uri": "https://zenn.dev/oroorokabu/articles/d088bea11a618e",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Particle"
+      ],
+      "summary": "Catalog entry: Unity ParticleSystemをJobSystemで操作する 調査メモ。Tags: Unity, Particle",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -10771,6 +11444,32 @@
       }
     },
     {
+      "resource_id": "RES-WEB-D710DC0FDDA5",
+      "title": "AIのコード調査や提案を自分の判断につなげる「計画書作業フロー」を考えてみた",
+      "source_uri": "https://qiita.com/reo_chocsar/items/c4c37f7cd648b6527e4b",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AI"
+      ],
+      "summary": "Catalog entry: AIのコード調査や提案を自分の判断につなげる「計画書作業フロー」を考えてみた。Tags: Unity, AI",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-DC5188CCCED1",
       "title": "Unreal Engine Horde をより理解したい人・検証する人に贈る 知っておきたいポイントとTips 導入効果も一部ご紹介",
       "source_uri": "https://techblog.sega.jp/entry/Horde-20261113",
@@ -10933,6 +11632,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-E62F1C7F1FA3",
+      "title": "Neural Texture基礎とUnityのNTCについて",
+      "source_uri": "https://esprog.hatenablog.com/entry/2026/12/18/011023",
+      "drive_file_id": null,
+      "publisher": "しゅみぷろ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Texture",
+        "MachineLearning",
+        "Memory"
+      ],
+      "summary": "Catalog entry: Neural Texture基礎とUnityのNTCについて。Tags: Unity, Texture, MachineLearning, Memory",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-E75A11A39018",
       "title": "EAG-PT: Emission-Aware Gaussians and Path Tracing for Diffuse Indoor Scene Reconstruction and Editing",
       "source_uri": "https://arxiv.org/abs/2601.23065",
@@ -11020,6 +11747,29 @@
       }
     },
     {
+      "resource_id": "RES-WEB-E92739A4CC84",
+      "title": "常に新たなものを創り続ける姿勢こそがレベルファイブの“個性”――日野 晃博氏が語るIP創造術【CEDEC+KYUSHU 2026】",
+      "source_uri": "https://gamemakers.jp/article/2026_12_25_153060/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: 常に新たなものを創り続ける姿勢こそがレベルファイブの“個性”――日野 晃博氏が語るIP創造術【CEDEC+KYUSHU 2026】",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-E94A0A1533E1",
       "title": "PS5の4K描画で約5ミリ秒のパフォーマンスを実現。Activision、CoD向けレンダリング技術「AVBOIT」の解説資料を公開",
       "source_uri": "https://gamemakers.jp/article/2026_05_28_138588/",
@@ -11072,6 +11822,29 @@
       "collection_ids": [
         "COL-RENDERING-ARCHITECTURE"
       ],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-EB36E0B86C89",
+      "title": "プロジェクト管理ツール Plane を AWS にセルフホストした際のまとめ",
+      "source_uri": "https://qiita.com/kuboshun/items/d0170bc6909d897d182e",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [],
+      "summary": "Catalog entry: プロジェクト管理ツール Plane を AWS にセルフホストした際のまとめ",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
       "relation_refs": [],
       "eligibility": {
         "default": false,
@@ -11272,6 +12045,31 @@
         "Load"
       ],
       "summary": "Catalog entry: AddressableでAssetBundleを暗号化して扱う。Tags: Unity, AssetManagement, Load",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-F6EA21CC2746",
+      "title": "キャラクターモデルの可愛いについて考える",
+      "source_uri": "https://zenn.dev/hello_5246/articles/badf0587d70ccc",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Mesh"
+      ],
+      "summary": "Catalog entry: キャラクターモデルの可愛いについて考える。Tags: Mesh",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",

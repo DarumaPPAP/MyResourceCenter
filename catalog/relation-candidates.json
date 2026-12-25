@@ -238,6 +238,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-0272BBED80734DCB",
+    "from": "RES-20260722-001",
+    "to": "RES-WEB-8812F5ECC6C8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "computeshader",
+          "urp"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-02A038CE4E98D24C",
     "from": "RES-WEB-464268FEF865",
     "to": "RES-WEB-C6D17F2308E5",
@@ -3540,6 +3557,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-25A19A4121877830",
+    "from": "RES-20260714-018",
+    "to": "RES-WEB-495AA70E4730",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "mobile",
+          "ui"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-25B294991D17DDDA",
     "from": "RES-20260901-002",
     "to": "RES-20260901-003",
@@ -4688,6 +4722,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-35E7376E9D554D87",
+    "from": "RES-WEB-06F3D4C81456",
+    "to": "RES-WEB-E62F1C7F1FA3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "machinelearning",
+          "texture"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-36EB9D7DCA672C6B",
     "from": "RES-20261019-005",
     "to": "RES-WEB-F88B83531B79",
@@ -5178,6 +5229,23 @@
         "topics": [
           "memory",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-3E3B829E1F6A3150",
+    "from": "RES-20260714-009",
+    "to": "RES-WEB-0B04BF2F115A",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "c#",
+          "editor"
         ]
       }
     ],
@@ -6539,6 +6607,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-500AF594D4C8F590",
+    "from": "RES-20260730-013",
+    "to": "RES-WEB-693C69D15732",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "aiagent",
+          "llm"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-501964B81C74C522",
     "from": "RES-20260717-006",
     "to": "RES-WEB-184314A053A8",
@@ -7596,6 +7681,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-5E54A61BA692DB65",
+    "from": "RES-20260904-011",
+    "to": "RES-WEB-9C3532F4D857",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "c#",
+          "editor"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-5E6C16A30EFA305E",
     "from": "RES-WEB-0901726079B4",
     "to": "RES-WEB-DDA7F22AC58B",
@@ -7766,6 +7868,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-612C2A34A00766C9",
+    "from": "RES-WEB-693C69D15732",
+    "to": "RES-WEB-EBF3CFC85A2A",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "aiagent",
+          "llm"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-614C7323F9B165E6",
     "from": "RES-20260901-005",
     "to": "RES-20260904-014",
@@ -7879,6 +7998,23 @@
         "type": "metadata-match",
         "topics": [
           "rendergraph",
+          "urp"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-6235719E2705AAC4",
+    "from": "RES-20260908-001",
+    "to": "RES-WEB-8812F5ECC6C8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "computeshader",
           "urp"
         ]
       }
@@ -11139,6 +11275,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-8816DD22FB7CFD94",
+    "from": "RES-20260904-011",
+    "to": "RES-WEB-0B04BF2F115A",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "c#",
+          "editor"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-88180B94CB9A569D",
     "from": "RES-20260904-005",
     "to": "RES-20260904-014",
@@ -11681,6 +11834,23 @@
           "culling",
           "reengine",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-8E988DA204166467",
+    "from": "RES-WEB-613092DF8623",
+    "to": "RES-WEB-693C69D15732",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "aiagent",
+          "llm"
         ]
       }
     ],
@@ -12864,6 +13034,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-9B3B52BA535B8E5C",
+    "from": "RES-WEB-693C69D15732",
+    "to": "RES-WEB-F8A7C45910BF",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "aiagent",
+          "llm"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-9C78419152B18277",
     "from": "RES-20260901-005",
     "to": "RES-WEB-C6F79BAAF290",
@@ -12968,6 +13155,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-9D0CF606339ADAAC",
+    "from": "RES-20260716-004",
+    "to": "RES-WEB-1FD723A9DFC9",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "postprocessing",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-9D1F0FA26CEE7E91",
     "from": "RES-20260901-001",
     "to": "RES-WEB-B56A00AAFF7D",
@@ -13031,6 +13235,23 @@
         "topics": [
           "computeshader",
           "physics"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-9DA6D9DE0040E2AC",
+    "from": "RES-WEB-06502A8CE3D1",
+    "to": "RES-WEB-9EF0674A48C2",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "c#"
         ]
       }
     ],
@@ -13272,6 +13493,23 @@
         "topics": [
           "performance",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-9FC9CCE74473732F",
+    "from": "RES-20260714-006",
+    "to": "RES-WEB-06502A8CE3D1",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "c#"
         ]
       }
     ],
@@ -13654,6 +13892,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-A3A771DE842B2289",
+    "from": "RES-WEB-693C69D15732",
+    "to": "RES-WEB-874A9E59108A",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "aiagent",
+          "llm"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-A3A9D822120D0D71",
     "from": "RES-20260730-004",
     "to": "RES-20260730-008",
@@ -13835,6 +14090,23 @@
         "topics": [
           "machinelearning",
           "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-A5B28705A3D363E1",
+    "from": "RES-20260717-002",
+    "to": "RES-WEB-8812F5ECC6C8",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "computeshader",
+          "urp"
         ]
       }
     ],
@@ -15519,6 +15791,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-BB4CCFF6C0EACACD",
+    "from": "RES-20260714-009",
+    "to": "RES-WEB-9C3532F4D857",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "c#",
+          "editor"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-BB5901B15FA872E9",
     "from": "RES-WEB-864DA8998E43",
     "to": "RES-WEB-C6D17F2308E5",
@@ -16646,6 +16935,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-C795225CABBF6A21",
+    "from": "RES-WEB-1FD723A9DFC9",
+    "to": "RES-WEB-44EC3BEB529B",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "postprocessing",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-C79B8BE2A8A061F4",
     "from": "RES-WEB-A1B440D893EF",
     "to": "RES-WEB-B1565AF36742",
@@ -17176,6 +17482,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-CCED727442B59766",
+    "from": "RES-WEB-06502A8CE3D1",
+    "to": "RES-WEB-6704A81D62CC",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "c#"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-CD5C2C713242800A",
     "from": "RES-20260928-001",
     "to": "RES-WEB-536E7979AA74",
@@ -17536,6 +17859,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-D20B41D57F36DE7A",
+    "from": "RES-WEB-0B04BF2F115A",
+    "to": "RES-WEB-9C3532F4D857",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "c#",
+          "editor"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-D24AFA70328B58FA",
     "from": "RES-20260717-003",
     "to": "RES-20260901-005",
@@ -17598,6 +17938,23 @@
         "type": "metadata-match",
         "topics": [
           "culling",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-D35AE980ACC00F94",
+    "from": "RES-20260714-003",
+    "to": "RES-WEB-1FD723A9DFC9",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "postprocessing",
           "rendering"
         ]
       }
@@ -18339,6 +18696,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-DCD55F0EB6828AC2",
+    "from": "RES-20260904-003",
+    "to": "RES-WEB-495AA70E4730",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "mobile",
+          "ui"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-DCDA0541B678033E",
     "from": "RES-WEB-A82A743C4F50",
     "to": "RES-WEB-AD844698A6C8",
@@ -18519,6 +18893,23 @@
         "type": "metadata-match",
         "topics": [
           "antialiasing",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-DF493A4E4320BFA1",
+    "from": "RES-WEB-1FD723A9DFC9",
+    "to": "RES-WEB-803AC8AB3713",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "postprocessing",
           "rendering"
         ]
       }
@@ -19704,6 +20095,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-ED993DE97FA97479",
+    "from": "RES-WEB-C6F79BAAF290",
+    "to": "RES-WEB-E62F1C7F1FA3",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "memory",
+          "texture"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-EDAA3021F01626BA",
     "from": "RES-WEB-0B65279E0576",
     "to": "RES-WEB-650952303513",
@@ -20341,6 +20749,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-F6FD38C46D7D6E2A",
+    "from": "RES-20260714-011",
+    "to": "RES-WEB-06502A8CE3D1",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "animation",
+          "c#"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-F750A8CBD461CAF4",
     "from": "RES-20260714-010",
     "to": "RES-WEB-3E7918840D51",
@@ -20607,6 +21032,23 @@
         "topics": [
           "c#",
           "未分類"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-REL-FAA03A931EF5F51F",
+    "from": "RES-20261021-001",
+    "to": "RES-WEB-83ABF162FB58",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "audio",
+          "c#"
         ]
       }
     ],
