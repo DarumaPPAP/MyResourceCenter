@@ -1,0 +1,432 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://zenn.dev/oroorokabu/articles/d088bea11a618e",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Particle"
+      ],
+      "publisher": "Zenn",
+      "authors": [
+        "Otokami_Orokabu"
+      ],
+      "publishedAt": "2024-12-04",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/ta9mi000/items/00f07d71e4d2d312d0a7",
+      "category": "Tech",
+      "tags": [
+        "AI"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "ta9mi000"
+      ],
+      "publishedAt": "2026-12-22",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/numachi0622/items/12af929e6f001352bb3a",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Shader",
+        "PostProcessing"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "numachi0622"
+      ],
+      "publishedAt": "2026-12-24",
+      "contentType": "article"
+    },
+    {
+      "url": "https://note.com/japan_d2/n/n012cb44f62a7",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "note",
+      "authors": [
+        "Japan Digital Design, Inc."
+      ],
+      "publishedAt": "2026-12-21",
+      "contentType": "article"
+    },
+    {
+      "url": "https://light11.hatenadiary.com/entry/2026/12/25/130201",
+      "category": "Tech",
+      "tags": [
+        "AI",
+        "AIAgent",
+        "LLM"
+      ],
+      "publisher": "LIGHT11",
+      "authors": [
+        "unknown"
+      ],
+      "publishedAt": "2026-12-25",
+      "contentType": "article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_12_25_153060/",
+      "category": "Idea",
+      "tags": [],
+      "publisher": "ゲームメーカーズ",
+      "authors": [
+        "浜井 智史"
+      ],
+      "publishedAt": "2026-12-25",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/orange-na/items/0cf3f442920146bc0916",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Qiita",
+      "authors": [
+        "orange-na"
+      ],
+      "publishedAt": "2026-12-13",
+      "contentType": "article"
+    },
+    {
+      "url": "https://zenn.dev/matsuataru/articles/csharp_script_for_unity_engineer_adcale_2026",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "C#"
+      ],
+      "publisher": "Zenn",
+      "authors": [
+        "matsuataru"
+      ],
+      "publishedAt": "2026-12-15",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/thammin/items/28c62b1ecb118d0366e5",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Audio"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "thammin"
+      ],
+      "publishedAt": "2026-12-06",
+      "contentType": "article"
+    },
+    {
+      "url": "https://zenn.dev/hello_5246/articles/badf0587d70ccc",
+      "category": "Idea",
+      "tags": [
+        "Mesh"
+      ],
+      "publisher": "Zenn",
+      "authors": [
+        "hello_5246"
+      ],
+      "publishedAt": "2026-12-20",
+      "contentType": "article"
+    },
+    {
+      "url": "https://zenn.dev/romgameclient/articles/93a823e34b5118",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "ComputeShader"
+      ],
+      "publisher": "Zenn",
+      "authors": [
+        "Rom"
+      ],
+      "publishedAt": "2026-12-02",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/UniMul/items/85717327ad80caee855f",
+      "category": "Tech",
+      "tags": [
+        "GitHub"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "UniMul"
+      ],
+      "publishedAt": "2026-12-02",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/kamioka-zap/items/f532d4566fa512b41f53",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Animation",
+        "C#"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "kamioka-zap"
+      ],
+      "publishedAt": "2026-12-06",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/reo_chocsar/items/c4c37f7cd648b6527e4b",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "AI"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "reo_chocsar"
+      ],
+      "publishedAt": "2026-12-14",
+      "contentType": "article"
+    },
+    {
+      "url": "https://tech.sumzap.co.jp/entry/from-using-ai-to-ai-driven-game-development",
+      "category": "Tech",
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "publisher": "Sumzap Engineering Blog",
+      "authors": [
+        "守田"
+      ],
+      "publishedAt": "2026-12-13",
+      "contentType": "article"
+    },
+    {
+      "url": "https://unimul-tech.hatenablog.com/entry/csharp-piano-synthesis-christmas",
+      "category": "Tech",
+      "tags": [
+        "C#",
+        "Audio"
+      ],
+      "publisher": "UniMul | Engineers' Blog",
+      "authors": [
+        "UniMul"
+      ],
+      "publishedAt": "2026-12-25",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/kojima_akira/items/8b13e0609eb770a97ee2",
+      "category": "Tech",
+      "tags": [
+        "AI"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "kojima_akira"
+      ],
+      "publishedAt": "2026-12-22",
+      "contentType": "article"
+    },
+    {
+      "url": "https://donabenabe.hatenablog.com/entry/XREALAURAwithCharacter",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Rendering"
+      ],
+      "publisher": "土鍋で雑多煮",
+      "authors": [
+        "unknown"
+      ],
+      "publishedAt": "2026-12-20",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/iida_ryota/items/6486008c147fd56ff2b3",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "AI"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "iida_ryota"
+      ],
+      "publishedAt": "2026-12-21",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/Haru184/items/edb113a659e87804dfe6",
+      "category": "Tech",
+      "tags": [
+        "AI",
+        "C#",
+        "Editor"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "Haru184"
+      ],
+      "publishedAt": "2026-12-21",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/yakisabananoka/items/4ec4808dab5b7d54e7b2",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "AssetManagement"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "yakisabananoka"
+      ],
+      "publishedAt": "2026-11-30",
+      "contentType": "article"
+    },
+    {
+      "url": "https://blog.yucchiy.com/2026/12/unity7-alpha-csharp-dev-environment",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "C#",
+        "Editor"
+      ],
+      "publisher": "Yucchiy's Note",
+      "authors": [
+        "向井 祐一郎"
+      ],
+      "publishedAt": "2026-12-02",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/jaramon/items/fe1b386a9380b5b90e7f",
+      "category": "Tech",
+      "tags": [
+        "AI"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "jaramon"
+      ],
+      "publishedAt": "2026-12-05",
+      "contentType": "article"
+    },
+    {
+      "url": "https://zenn.dev/shiwasu/articles/50a3b0646cf8d2",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Particle"
+      ],
+      "publisher": "Zenn",
+      "authors": [
+        "shiwasu"
+      ],
+      "publishedAt": "2026-12-16",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/kuboshun/items/d0170bc6909d897d182e",
+      "category": "Tech",
+      "tags": [],
+      "publisher": "Qiita",
+      "authors": [
+        "kuboshun"
+      ],
+      "publishedAt": "2026-12-14",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/kaz2ngt/items/10deb0561b1244231300",
+      "category": "Tech",
+      "tags": [
+        "Optimization",
+        "Performance"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "kaz2ngt"
+      ],
+      "publishedAt": "2026-12-13",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/mao_/items/c787cd60ce91e74dfb1f",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Mobile",
+        "UI"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "mao_"
+      ],
+      "publishedAt": "2026-12-23",
+      "contentType": "article"
+    },
+    {
+      "url": "https://esprog.hatenablog.com/entry/2026/12/18/011023",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "Texture",
+        "MachineLearning",
+        "Memory"
+      ],
+      "publisher": "しゅみぷろ",
+      "authors": [
+        "unknown"
+      ],
+      "publishedAt": "2026-12-18",
+      "contentType": "article"
+    },
+    {
+      "url": "https://developers.cyberagent.co.jp/blog/archives/67779/",
+      "category": "Tech",
+      "tags": [
+        "AIAgent"
+      ],
+      "publisher": "CyberAgent Developers Blog",
+      "authors": [
+        "kenty"
+      ],
+      "publishedAt": "2026-12-25",
+      "contentType": "article"
+    },
+    {
+      "url": "https://qiita.com/ref3000/items/8849c4d92eedda0da2b9",
+      "category": "Tech",
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "publisher": "Qiita",
+      "authors": [
+        "ref3000"
+      ],
+      "publishedAt": "2026-12-16",
+      "contentType": "article"
+    },
+    {
+      "url": "https://note.com/noted_sloth6111/n/n19cf5a2c295c",
+      "category": "Idea",
+      "tags": [
+        "UI"
+      ],
+      "publisher": "note",
+      "authors": [
+        "ほげほげ"
+      ],
+      "publishedAt": "2026-12-02",
+      "contentType": "article"
+    }
+  ],
+  "pending": []
+}
