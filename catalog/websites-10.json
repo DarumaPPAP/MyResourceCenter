@@ -6150,5 +6150,834 @@
     "titleProvenance": "article-heading",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C53A2B2DBE63",
+    "kind": "website",
+    "title": "Unity ParticleSystemをJobSystemで操作する 調査メモ",
+    "url": "https://zenn.dev/oroorokabu/articles/d088bea11a618e",
+    "canonicalUrl": "https://zenn.dev/oroorokabu/articles/d088bea11a618e",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Particle"
+    ],
+    "topics": [],
+    "publisher": "Zenn",
+    "authors": [
+      "Otokami_Orokabu"
+    ],
+    "publishedAt": "2024-12-04",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-62B5C88CDDCC",
+    "kind": "website",
+    "title": "dotsを活用したWrike管理を試してみた話",
+    "url": "https://qiita.com/ta9mi000/items/00f07d71e4d2d312d0a7",
+    "canonicalUrl": "https://qiita.com/ta9mi000/items/00f07d71e4d2d312d0a7",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AI"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "ta9mi000"
+    ],
+    "publishedAt": "2026-12-22",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-1FD723A9DFC9",
+    "kind": "website",
+    "title": "【Unity】新しいSSAOの手法「CORTAO」を実装してみた",
+    "url": "https://qiita.com/numachi0622/items/12af929e6f001352bb3a",
+    "canonicalUrl": "https://qiita.com/numachi0622/items/12af929e6f001352bb3a",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Rendering",
+      "Shader",
+      "PostProcessing"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "numachi0622"
+    ],
+    "publishedAt": "2026-12-24",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-8A914302C22A",
+    "kind": "website",
+    "title": "現場で使える算術テンソル幾何",
+    "url": "https://note.com/japan_d2/n/n012cb44f62a7",
+    "canonicalUrl": "https://note.com/japan_d2/n/n012cb44f62a7",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [],
+    "topics": [],
+    "publisher": "note",
+    "authors": [
+      "Japan Digital Design, Inc."
+    ],
+    "publishedAt": "2026-12-21",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-693C69D15732",
+    "kind": "website",
+    "title": "AIコーディングエージェントで作業ごとにモデルとエフォートを振り分ける仕組みを作る（Codex / Claude Code / Grok Build）",
+    "url": "https://light11.hatenadiary.com/entry/2026/12/25/130201",
+    "canonicalUrl": "https://light11.hatenadiary.com/entry/2026/12/25/130201",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AI",
+      "AIAgent",
+      "LLM"
+    ],
+    "topics": [],
+    "publisher": "LIGHT11",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-25",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-E92739A4CC84",
+    "kind": "website",
+    "title": "常に新たなものを創り続ける姿勢こそがレベルファイブの“個性”――日野 晃博氏が語るIP創造術【CEDEC+KYUSHU 2026】",
+    "url": "https://gamemakers.jp/article/2026_12_25_153060/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_12_25_153060/",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Idea",
+    "tags": [],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "浜井 智史"
+    ],
+    "publishedAt": "2026-12-25",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-AC8EFA8A9CD1",
+    "kind": "website",
+    "title": "Connect がブラウザで双方向ストリーミングに対応したので試してみた",
+    "url": "https://qiita.com/orange-na/items/0cf3f442920146bc0916",
+    "canonicalUrl": "https://qiita.com/orange-na/items/0cf3f442920146bc0916",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "orange-na"
+    ],
+    "publishedAt": "2026-12-13",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-8E71824A0BC7",
+    "kind": "website",
+    "title": "Unity エンジニアがチラ裏スクリプトこそ C#/.NET で書くべき理由",
+    "url": "https://zenn.dev/matsuataru/articles/csharp_script_for_unity_engineer_adcale_2026",
+    "canonicalUrl": "https://zenn.dev/matsuataru/articles/csharp_script_for_unity_engineer_adcale_2026",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "C#"
+    ],
+    "topics": [],
+    "publisher": "Zenn",
+    "authors": [
+      "matsuataru"
+    ],
+    "publishedAt": "2026-12-15",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-7600851B6763",
+    "kind": "website",
+    "title": "Unityで音声に耳で聞こえないウォーターマークを埋め込んでみる",
+    "url": "https://qiita.com/thammin/items/28c62b1ecb118d0366e5",
+    "canonicalUrl": "https://qiita.com/thammin/items/28c62b1ecb118d0366e5",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Audio"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "thammin"
+    ],
+    "publishedAt": "2026-12-06",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-F6EA21CC2746",
+    "kind": "website",
+    "title": "キャラクターモデルの可愛いについて考える",
+    "url": "https://zenn.dev/hello_5246/articles/badf0587d70ccc",
+    "canonicalUrl": "https://zenn.dev/hello_5246/articles/badf0587d70ccc",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Idea",
+    "tags": [
+      "Mesh"
+    ],
+    "topics": [],
+    "publisher": "Zenn",
+    "authors": [
+      "hello_5246"
+    ],
+    "publishedAt": "2026-12-20",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-8812F5ECC6C8",
+    "kind": "website",
+    "title": "Unityで作るスクリーンスペースディゾルブと粒の再集合",
+    "url": "https://zenn.dev/romgameclient/articles/93a823e34b5118",
+    "canonicalUrl": "https://zenn.dev/romgameclient/articles/93a823e34b5118",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "URP",
+      "Shader",
+      "ComputeShader"
+    ],
+    "topics": [],
+    "publisher": "Zenn",
+    "authors": [
+      "Rom"
+    ],
+    "publishedAt": "2026-12-02",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-C2D0B7EAF3B3",
+    "kind": "website",
+    "title": "GitHub Actionsで擬似的に実現していた「はてなブログの予約投稿」を標準機能へ移行した話",
+    "url": "https://qiita.com/UniMul/items/85717327ad80caee855f",
+    "canonicalUrl": "https://qiita.com/UniMul/items/85717327ad80caee855f",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "GitHub"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "UniMul"
+    ],
+    "publishedAt": "2026-12-02",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-06502A8CE3D1",
+    "kind": "website",
+    "title": "アニメのような動きを目指して、Unityでコマ落としを見比べてみた",
+    "url": "https://qiita.com/kamioka-zap/items/f532d4566fa512b41f53",
+    "canonicalUrl": "https://qiita.com/kamioka-zap/items/f532d4566fa512b41f53",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Animation",
+      "C#"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "kamioka-zap"
+    ],
+    "publishedAt": "2026-12-06",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-D710DC0FDDA5",
+    "kind": "website",
+    "title": "AIのコード調査や提案を自分の判断につなげる「計画書作業フロー」を考えてみた",
+    "url": "https://qiita.com/reo_chocsar/items/c4c37f7cd648b6527e4b",
+    "canonicalUrl": "https://qiita.com/reo_chocsar/items/c4c37f7cd648b6527e4b",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AI"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "reo_chocsar"
+    ],
+    "publishedAt": "2026-12-14",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3D28B8643159",
+    "kind": "website",
+    "title": "「AIを活用」を超えて、ゲーム開発を「AIが遂行」する環境を目指して",
+    "url": "https://tech.sumzap.co.jp/entry/from-using-ai-to-ai-driven-game-development",
+    "canonicalUrl": "https://tech.sumzap.co.jp/entry/from-using-ai-to-ai-driven-game-development",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AI",
+      "AIAgent"
+    ],
+    "topics": [],
+    "publisher": "Sumzap Engineering Blog",
+    "authors": [
+      "守田"
+    ],
+    "publishedAt": "2026-12-13",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-83ABF162FB58",
+    "kind": "website",
+    "title": "C# の数式だけで作ったピアノの音でクリスマスソングを奏でる",
+    "url": "https://unimul-tech.hatenablog.com/entry/csharp-piano-synthesis-christmas",
+    "canonicalUrl": "https://unimul-tech.hatenablog.com/entry/csharp-piano-synthesis-christmas",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "C#",
+      "Audio"
+    ],
+    "topics": [],
+    "publisher": "UniMul | Engineers' Blog",
+    "authors": [
+      "UniMul"
+    ],
+    "publishedAt": "2026-12-25",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-0660851D4189",
+    "kind": "website",
+    "title": "クリエイターがAIで「動く要件定義」を作り、エンジニアが仕上げる ― 定型業務の自動化ツールを作った話",
+    "url": "https://qiita.com/kojima_akira/items/8b13e0609eb770a97ee2",
+    "canonicalUrl": "https://qiita.com/kojima_akira/items/8b13e0609eb770a97ee2",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AI"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "kojima_akira"
+    ],
+    "publishedAt": "2026-12-22",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-6E07B082CEF9",
+    "kind": "website",
+    "title": "XREAL AURAでバーチャルキャラクターと同じ空間を共有する",
+    "url": "https://donabenabe.hatenablog.com/entry/XREALAURAwithCharacter",
+    "canonicalUrl": "https://donabenabe.hatenablog.com/entry/XREALAURAwithCharacter",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Rendering"
+    ],
+    "topics": [],
+    "publisher": "土鍋で雑多煮",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-20",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-9946EB04E754",
+    "kind": "website",
+    "title": "AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること",
+    "url": "https://qiita.com/iida_ryota/items/6486008c147fd56ff2b3",
+    "canonicalUrl": "https://qiita.com/iida_ryota/items/6486008c147fd56ff2b3",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AI"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "iida_ryota"
+    ],
+    "publishedAt": "2026-12-21",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-9C3532F4D857",
+    "kind": "website",
+    "title": "AIでコードの手書きが減ったのでいっそ閲覧専用の軽量自作エディタを作ってみた話",
+    "url": "https://qiita.com/Haru184/items/edb113a659e87804dfe6",
+    "canonicalUrl": "https://qiita.com/Haru184/items/edb113a659e87804dfe6",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AI",
+      "C#",
+      "Editor"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "Haru184"
+    ],
+    "publishedAt": "2026-12-21",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-4A13CDABC91C",
+    "kind": "website",
+    "title": "UnityYAMLに向き合う話",
+    "url": "https://qiita.com/yakisabananoka/items/4ec4808dab5b7d54e7b2",
+    "canonicalUrl": "https://qiita.com/yakisabananoka/items/4ec4808dab5b7d54e7b2",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AssetManagement"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "yakisabananoka"
+    ],
+    "publishedAt": "2026-11-30",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-0B04BF2F115A",
+    "kind": "website",
+    "title": "Unity 7.0 Alpha の C# 開発環境を試す | Yucchiy's Note",
+    "url": "https://blog.yucchiy.com/2026/12/unity7-alpha-csharp-dev-environment",
+    "canonicalUrl": "https://blog.yucchiy.com/2026/12/unity7-alpha-csharp-dev-environment",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "C#",
+      "Editor"
+    ],
+    "topics": [],
+    "publisher": "Yucchiy's Note",
+    "authors": [
+      "向井 祐一郎"
+    ],
+    "publishedAt": "2026-12-02",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-51ADF39BDDC1",
+    "kind": "website",
+    "title": "AI 駆動・マルチクラウド・モノレポな Terraform のディレクトリ構成を公開します",
+    "url": "https://qiita.com/jaramon/items/fe1b386a9380b5b90e7f",
+    "canonicalUrl": "https://qiita.com/jaramon/items/fe1b386a9380b5b90e7f",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AI"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "jaramon"
+    ],
+    "publishedAt": "2026-12-05",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-81E18EE3609C",
+    "kind": "website",
+    "title": "UnityのOnParticleUpdateJobScheduledで落ち葉を散らかしまくろう",
+    "url": "https://zenn.dev/shiwasu/articles/50a3b0646cf8d2",
+    "canonicalUrl": "https://zenn.dev/shiwasu/articles/50a3b0646cf8d2",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Particle"
+    ],
+    "topics": [],
+    "publisher": "Zenn",
+    "authors": [
+      "shiwasu"
+    ],
+    "publishedAt": "2026-12-16",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-EB36E0B86C89",
+    "kind": "website",
+    "title": "プロジェクト管理ツール Plane を AWS にセルフホストした際のまとめ",
+    "url": "https://qiita.com/kuboshun/items/d0170bc6909d897d182e",
+    "canonicalUrl": "https://qiita.com/kuboshun/items/d0170bc6909d897d182e",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "kuboshun"
+    ],
+    "publishedAt": "2026-12-14",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-AC0FDD7818C6",
+    "kind": "website",
+    "title": "MySQL・PostgreSQL・TiDB・DSQL・SpannerでゲームサーバーのDBアクセスを最適化してみた",
+    "url": "https://qiita.com/kaz2ngt/items/10deb0561b1244231300",
+    "canonicalUrl": "https://qiita.com/kaz2ngt/items/10deb0561b1244231300",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Optimization",
+      "Performance"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "kaz2ngt"
+    ],
+    "publishedAt": "2026-12-13",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-495AA70E4730",
+    "kind": "website",
+    "title": "【Unity】iPhone Duo のセーフエリアとレイアウト対応について考える",
+    "url": "https://qiita.com/mao_/items/c787cd60ce91e74dfb1f",
+    "canonicalUrl": "https://qiita.com/mao_/items/c787cd60ce91e74dfb1f",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Mobile",
+      "UI"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "mao_"
+    ],
+    "publishedAt": "2026-12-23",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-E62F1C7F1FA3",
+    "kind": "website",
+    "title": "Neural Texture基礎とUnityのNTCについて",
+    "url": "https://esprog.hatenablog.com/entry/2026/12/18/011023",
+    "canonicalUrl": "https://esprog.hatenablog.com/entry/2026/12/18/011023",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Texture",
+      "MachineLearning",
+      "Memory"
+    ],
+    "topics": [],
+    "publisher": "しゅみぷろ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-18",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-0DEFA6B535E2",
+    "kind": "website",
+    "title": "MCPの認可サーバーを自前で実装して学んだ OAuth 2.1",
+    "url": "https://developers.cyberagent.co.jp/blog/archives/67779/",
+    "canonicalUrl": "https://developers.cyberagent.co.jp/blog/archives/67779/",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AIAgent"
+    ],
+    "topics": [],
+    "publisher": "CyberAgent Developers Blog",
+    "authors": [
+      "kenty"
+    ],
+    "publishedAt": "2026-12-25",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3A966ECCD37B",
+    "kind": "website",
+    "title": "みんなも作ろう、自分用AIダッシュボード",
+    "url": "https://qiita.com/ref3000/items/8849c4d92eedda0da2b9",
+    "canonicalUrl": "https://qiita.com/ref3000/items/8849c4d92eedda0da2b9",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "AI",
+      "AIAgent"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "ref3000"
+    ],
+    "publishedAt": "2026-12-16",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-351A7B104C67",
+    "kind": "website",
+    "title": "漫画を描くようにデザインをしよう",
+    "url": "https://note.com/noted_sloth6111/n/n19cf5a2c295c",
+    "canonicalUrl": "https://note.com/noted_sloth6111/n/n19cf5a2c295c",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Idea",
+    "tags": [
+      "UI"
+    ],
+    "topics": [],
+    "publisher": "note",
+    "authors": [
+      "ほげほげ"
+    ],
+    "publishedAt": "2026-12-02",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]

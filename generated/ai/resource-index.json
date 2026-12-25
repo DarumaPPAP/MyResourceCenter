@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 375,
+  "count": 406,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5819,6 +5819,40 @@
       }
     },
     {
+      "resourceId": "RES-WEB-06502A8CE3D1",
+      "kind": "website",
+      "title": "アニメのような動きを目指して、Unityでコマ落としを見比べてみた",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Animation",
+        "C#"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/kamioka-zap/items/f532d4566fa512b41f53"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-0660851D4189",
+      "kind": "website",
+      "title": "クリエイターがAIで「動く要件定義」を作り、エンジニアが仕上げる ― 定型業務の自動化ツールを作った話",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/kojima_akira/items/8b13e0609eb770a97ee2"
+      }
+    },
+    {
       "resourceId": "RES-WEB-06C14AF199CA",
       "kind": "website",
       "title": "ハッシュ化 / SHA-256 をアルゴリズムからきちんと理解する",
@@ -5873,6 +5907,24 @@
       }
     },
     {
+      "resourceId": "RES-WEB-0B04BF2F115A",
+      "kind": "website",
+      "title": "Unity 7.0 Alpha の C# 開発環境を試す | Yucchiy's Note",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "C#",
+        "Editor"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://blog.yucchiy.com/2026/12/unity7-alpha-csharp-dev-environment"
+      }
+    },
+    {
       "resourceId": "RES-WEB-0B65279E0576",
       "kind": "website",
       "title": "Ray tracing large, dynamic worlds with RT-MLAS",
@@ -5912,6 +5964,22 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://research.nvidia.com/publication/2023-05_tight-bounding-boxes-voxels-and-bricks-signed-distance-field-ray-tracer"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-0DEFA6B535E2",
+      "kind": "website",
+      "title": "MCPの認可サーバーを自前で実装して学んだ OAuth 2.1",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AIAgent"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://developers.cyberagent.co.jp/blog/archives/67779/"
       }
     },
     {
@@ -6048,6 +6116,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-1FD723A9DFC9",
+      "kind": "website",
+      "title": "【Unity】新しいSSAOの手法「CORTAO」を実装してみた",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Rendering",
+        "Shader",
+        "PostProcessing"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/numachi0622/items/12af929e6f001352bb3a"
+      }
+    },
+    {
       "resourceId": "RES-WEB-22E7B1EF5DC0",
       "kind": "website",
       "title": "Learn Verse",
@@ -6147,6 +6234,22 @@
       }
     },
     {
+      "resourceId": "RES-WEB-351A7B104C67",
+      "kind": "website",
+      "title": "漫画を描くようにデザインをしよう",
+      "category": "Idea",
+      "topics": [],
+      "tags": [
+        "UI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://note.com/noted_sloth6111/n/n19cf5a2c295c"
+      }
+    },
+    {
       "resourceId": "RES-WEB-35A6BC004999",
       "kind": "website",
       "title": "Independent Curl",
@@ -6208,6 +6311,23 @@
       }
     },
     {
+      "resourceId": "RES-WEB-3A966ECCD37B",
+      "kind": "website",
+      "title": "みんなも作ろう、自分用AIダッシュボード",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/ref3000/items/8849c4d92eedda0da2b9"
+      }
+    },
+    {
       "resourceId": "RES-WEB-3D239AA93293",
       "kind": "website",
       "title": "AIエージェントたちにUnity開発を任せたら、ボクは疑う係になった件",
@@ -6227,6 +6347,23 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/UnityJapan/ZMQN3G-2026-11-17-000520"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-3D28B8643159",
+      "kind": "website",
+      "title": "「AIを活用」を超えて、ゲーム開発を「AIが遂行」する環境を目指して",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.sumzap.co.jp/entry/from-using-ai-to-ai-driven-game-development"
       }
     },
     {
@@ -6356,6 +6493,41 @@
       }
     },
     {
+      "resourceId": "RES-WEB-495AA70E4730",
+      "kind": "website",
+      "title": "【Unity】iPhone Duo のセーフエリアとレイアウト対応について考える",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Mobile",
+        "UI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/mao_/items/c787cd60ce91e74dfb1f"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-4A13CDABC91C",
+      "kind": "website",
+      "title": "UnityYAMLに向き合う話",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AssetManagement"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/yakisabananoka/items/4ec4808dab5b7d54e7b2"
+      }
+    },
+    {
       "resourceId": "RES-WEB-4D95782E71CF",
       "kind": "website",
       "title": "第2章 RenderGraphのUnsafePassを使うべき場面",
@@ -6394,6 +6566,22 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://tech.sumzap.co.jp/entry/go-gcp-game-backend-engineering"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-51ADF39BDDC1",
+      "kind": "website",
+      "title": "AI 駆動・マルチクラウド・モノレポな Terraform のディレクトリ構成を公開します",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/jaramon/items/fe1b386a9380b5b90e7f"
       }
     },
     {
@@ -6685,6 +6873,22 @@
       }
     },
     {
+      "resourceId": "RES-WEB-62B5C88CDDCC",
+      "kind": "website",
+      "title": "dotsを活用したWrike管理を試してみた話",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/ta9mi000/items/00f07d71e4d2d312d0a7"
+      }
+    },
+    {
       "resourceId": "RES-WEB-6352A2B10C21",
       "kind": "website",
       "title": "「Vulkan」に移行した『ドラゴンクエストウォーク』、スキル演出中に60fpsに届かないフレームの割合が59%→4%に。Googleがブログ記事で解説",
@@ -6796,6 +7000,24 @@
       }
     },
     {
+      "resourceId": "RES-WEB-693C69D15732",
+      "kind": "website",
+      "title": "AIコーディングエージェントで作業ごとにモデルとエフォートを振り分ける仕組みを作る（Codex / Claude Code / Grok Build）",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI",
+        "AIAgent",
+        "LLM"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://light11.hatenadiary.com/entry/2026/12/25/130201"
+      }
+    },
+    {
       "resourceId": "RES-WEB-6AACB9BD9AC2",
       "kind": "website",
       "title": "Practical Tips for Implementing Subsurface Scattering in a Ray Tracer",
@@ -6809,6 +7031,23 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://agraphicsguynotes.com/posts/practical_tips_for_implementing_subsurface_scattering_in_a_ray_tracer/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-6E07B082CEF9",
+      "kind": "website",
+      "title": "XREAL AURAでバーチャルキャラクターと同じ空間を共有する",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://donabenabe.hatenablog.com/entry/XREALAURAwithCharacter"
       }
     },
     {
@@ -6888,6 +7127,23 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/gamemakers/57NPRG-GameMakersScramble2026_ArchivesA4"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-7600851B6763",
+      "kind": "website",
+      "title": "Unityで音声に耳で聞こえないウォーターマークを埋め込んでみる",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Audio"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/thammin/items/28c62b1ecb118d0366e5"
       }
     },
     {
@@ -7014,6 +7270,40 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-inline-raytracing/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-81E18EE3609C",
+      "kind": "website",
+      "title": "UnityのOnParticleUpdateJobScheduledで落ち葉を散らかしまくろう",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Particle"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/shiwasu/articles/50a3b0646cf8d2"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-83ABF162FB58",
+      "kind": "website",
+      "title": "C# の数式だけで作ったピアノの音でクリスマスソングを奏でる",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "C#",
+        "Audio"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://unimul-tech.hatenablog.com/entry/csharp-piano-synthesis-christmas"
       }
     },
     {
@@ -7152,6 +7442,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-8812F5ECC6C8",
+      "kind": "website",
+      "title": "Unityで作るスクリーンスペースディゾルブと粒の再集合",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "ComputeShader"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/romgameclient/articles/93a823e34b5118"
+      }
+    },
+    {
       "resourceId": "RES-WEB-8A86F13C5D7C",
       "kind": "website",
       "title": "Unity6からRenderGraphを使いこなそう！応用実装編4「SubPass/NativeRenderPassの仕組み」",
@@ -7169,6 +7478,20 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://blog.sge-coretech.com/entry/2025/05/07/142406"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-8A914302C22A",
+      "kind": "website",
+      "title": "現場で使える算術テンソル幾何",
+      "category": "Tech",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://note.com/japan_d2/n/n012cb44f62a7"
       }
     },
     {
@@ -7208,6 +7531,23 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://gamemakers.jp/article/2026_12_06_152991/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-8E71824A0BC7",
+      "kind": "website",
+      "title": "Unity エンジニアがチラ裏スクリプトこそ C#/.NET で書くべき理由",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "C#"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/matsuataru/articles/csharp_script_for_unity_engineer_adcale_2026"
       }
     },
     {
@@ -7292,6 +7632,23 @@
       }
     },
     {
+      "resourceId": "RES-WEB-9946EB04E754",
+      "kind": "website",
+      "title": "AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/iida_ryota/items/6486008c147fd56ff2b3"
+      }
+    },
+    {
       "resourceId": "RES-WEB-9B679AF13F67",
       "kind": "website",
       "title": "How to Vulkan in 2026",
@@ -7307,6 +7664,24 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.howtovulkan.com/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-9C3532F4D857",
+      "kind": "website",
+      "title": "AIでコードの手書きが減ったのでいっそ閲覧専用の軽量自作エディタを作ってみた話",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "AI",
+        "C#",
+        "Editor"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/Haru184/items/edb113a659e87804dfe6"
       }
     },
     {
@@ -7515,6 +7890,37 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://arxiv.org/abs/2611.12103"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-AC0FDD7818C6",
+      "kind": "website",
+      "title": "MySQL・PostgreSQL・TiDB・DSQL・SpannerでゲームサーバーのDBアクセスを最適化してみた",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Optimization",
+        "Performance"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/kaz2ngt/items/10deb0561b1244231300"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-AC8EFA8A9CD1",
+      "kind": "website",
+      "title": "Connect がブラウザで双方向ストリーミングに対応したので試してみた",
+      "category": "Tech",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/orange-na/items/0cf3f442920146bc0916"
       }
     },
     {
@@ -7810,6 +8216,22 @@
       }
     },
     {
+      "resourceId": "RES-WEB-C2D0B7EAF3B3",
+      "kind": "website",
+      "title": "GitHub Actionsで擬似的に実現していた「はてなブログの予約投稿」を標準機能へ移行した話",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "GitHub"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/UniMul/items/85717327ad80caee855f"
+      }
+    },
+    {
       "resourceId": "RES-WEB-C3A2C3CF5022",
       "kind": "website",
       "title": "大容量のエフェクトデータを圧縮し、リアルタイムに描画。Zibra AIに聞く「ZibraVDB」＆「ZibraGDS」の開発と活用",
@@ -7849,6 +8271,23 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/CAPCOM_RandD/51QNPV-RE2026-WEST-7"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-C53A2B2DBE63",
+      "kind": "website",
+      "title": "Unity ParticleSystemをJobSystemで操作する 調査メモ",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Particle"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/oroorokabu/articles/d088bea11a618e"
       }
     },
     {
@@ -8106,6 +8545,23 @@
       }
     },
     {
+      "resourceId": "RES-WEB-D710DC0FDDA5",
+      "kind": "website",
+      "title": "AIのコード調査や提案を自分の判断につなげる「計画書作業フロー」を考えてみた",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/reo_chocsar/items/c4c37f7cd648b6527e4b"
+      }
+    },
+    {
       "resourceId": "RES-WEB-DC5188CCCED1",
       "kind": "website",
       "title": "Unreal Engine Horde をより理解したい人・検証する人に贈る 知っておきたいポイントとTips 導入効果も一部ご紹介",
@@ -8231,6 +8687,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-E62F1C7F1FA3",
+      "kind": "website",
+      "title": "Neural Texture基礎とUnityのNTCについて",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Texture",
+        "MachineLearning",
+        "Memory"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://esprog.hatenablog.com/entry/2026/12/18/011023"
+      }
+    },
+    {
       "resourceId": "RES-WEB-E75A11A39018",
       "kind": "website",
       "title": "EAG-PT: Emission-Aware Gaussians and Path Tracing for Diffuse Indoor Scene Reconstruction and Editing",
@@ -8291,6 +8766,20 @@
       }
     },
     {
+      "resourceId": "RES-WEB-E92739A4CC84",
+      "kind": "website",
+      "title": "常に新たなものを創り続ける姿勢こそがレベルファイブの“個性”――日野 晃博氏が語るIP創造術【CEDEC+KYUSHU 2026】",
+      "category": "Idea",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_12_25_153060/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-E94A0A1533E1",
       "kind": "website",
       "title": "PS5の4K描画で約5ミリ秒のパフォーマンスを実現。Activision、CoD向けレンダリング技術「AVBOIT」の解説資料を公開",
@@ -8329,6 +8818,20 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://cyberagentgameentertainment.github.io/UnityPerformanceTuningTips2026/ja/kiyohara-takayuki-1.html"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-EB36E0B86C89",
+      "kind": "website",
+      "title": "プロジェクト管理ツール Plane を AWS にセルフホストした際のまとめ",
+      "category": "Tech",
+      "topics": [],
+      "tags": [],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/kuboshun/items/d0170bc6909d897d182e"
       }
     },
     {
@@ -8476,6 +8979,22 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://qiita.com/nigiri/items/c9cc2efee76a81fc2a0e"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-F6EA21CC2746",
+      "kind": "website",
+      "title": "キャラクターモデルの可愛いについて考える",
+      "category": "Idea",
+      "topics": [],
+      "tags": [
+        "Mesh"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/hello_5246/articles/badf0587d70ccc"
       }
     },
     {
