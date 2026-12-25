@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 406,
+  "count": 412,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5781,6 +5781,25 @@
       }
     },
     {
+      "resourceId": "RES-WEB-0235CEBE80EA",
+      "kind": "website",
+      "title": "What happens when you run a CUDA kernel",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "NVIDIA",
+        "C++",
+        "Performance",
+        "Memory"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://fergusfinn.com/blog/what-happens-when-you-run-a-gpu-kernel/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-039EE2FD1B48",
       "kind": "website",
       "title": "次世代に向けRE ENGINEをさらに進化させる「REX」プロジェクトの展望と未来 [RE:2026 2026年10月2日登壇]",
@@ -5983,6 +6002,26 @@
       }
     },
     {
+      "resourceId": "RES-WEB-0DF8FAB0313A",
+      "kind": "website",
+      "title": "Unity 6.6 Content Directories でアセット基盤を組んで分かった、うまくハマった点と課題に感じた点",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load",
+        "Memory",
+        "Build"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/watabe_h/articles/unity-content-directories-asset"
+      }
+    },
+    {
       "resourceId": "RES-WEB-0ECD9A081677",
       "kind": "website",
       "title": "Direct3D 12 第25回 DQSをComputeでキャッシュしShadowと共有する",
@@ -6044,6 +6083,25 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://light11.hatenadiary.com/entry/2026/12/03/135717"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-1827DE668E29",
+      "kind": "website",
+      "title": "Unity HLSL ハッシュとノイズの関数集 — コピペ用にまとめた自分用備忘録",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Shader",
+        "URP",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/YYYGame/items/7333b2857bf0024a972e"
       }
     },
     {
@@ -6231,6 +6289,23 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.docswell.com/s/UnityJapan/K9NP7P-2026-11-17-185028"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-3289C70B3FE3",
+      "kind": "website",
+      "title": "Go で JIT 実装することでいい感じに速くなるかを検証してみた",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Performance",
+        "Optimization"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/KatsuyaKawabe/items/4f69fa45baf5b5dab133"
       }
     },
     {
@@ -6753,6 +6828,23 @@
       }
     },
     {
+      "resourceId": "RES-WEB-5CFA191BA55A",
+      "kind": "website",
+      "title": "UnityのBGM・SE基盤を作成してみる",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Audio"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://qiita.com/mittan1330/items/23d22b023ffb7ec3c112"
+      }
+    },
+    {
       "resourceId": "RES-WEB-5D5A84C1E29A",
       "kind": "website",
       "title": "暗号技術におけるハッシュ化の解説：仕組みやアルゴリズムから実際の活用例まで",
@@ -6935,6 +7027,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://www.shader.jp/blog/graphics-samples-bindless/"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-65CE8BD4EDC6",
+      "kind": "website",
+      "title": "トゥーン調キャラクターの雨天表現",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering",
+        "Lighting"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.sumzap.co.jp/entry/toon-character-rainy-look"
       }
     },
     {

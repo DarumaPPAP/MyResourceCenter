@@ -7572,5 +7572,177 @@
     "titleProvenance": "json-ld",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3289C70B3FE3",
+    "kind": "website",
+    "title": "Go で JIT 実装することでいい感じに速くなるかを検証してみた",
+    "url": "https://qiita.com/KatsuyaKawabe/items/4f69fa45baf5b5dab133",
+    "canonicalUrl": "https://qiita.com/KatsuyaKawabe/items/4f69fa45baf5b5dab133",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Performance",
+      "Optimization"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "KatsuyaKawabe"
+    ],
+    "publishedAt": "2026-12-14",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-0DF8FAB0313A",
+    "kind": "website",
+    "title": "Unity 6.6 Content Directories でアセット基盤を組んで分かった、うまくハマった点と課題に感じた点",
+    "url": "https://zenn.dev/watabe_h/articles/unity-content-directories-asset",
+    "canonicalUrl": "https://zenn.dev/watabe_h/articles/unity-content-directories-asset",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "AssetManagement",
+      "Load",
+      "Memory",
+      "Build"
+    ],
+    "topics": [],
+    "publisher": "Zenn",
+    "authors": [
+      "わたべ"
+    ],
+    "publishedAt": "2026-12-15",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-5CFA191BA55A",
+    "kind": "website",
+    "title": "UnityのBGM・SE基盤を作成してみる",
+    "url": "https://qiita.com/mittan1330/items/23d22b023ffb7ec3c112",
+    "canonicalUrl": "https://qiita.com/mittan1330/items/23d22b023ffb7ec3c112",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Audio"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "mittan1330"
+    ],
+    "publishedAt": "2026-12-13",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-0235CEBE80EA",
+    "kind": "website",
+    "title": "What happens when you run a CUDA kernel",
+    "url": "https://fergusfinn.com/blog/what-happens-when-you-run-a-gpu-kernel/",
+    "canonicalUrl": "https://fergusfinn.com/blog/what-happens-when-you-run-a-gpu-kernel/",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "NVIDIA",
+      "C++",
+      "Performance",
+      "Memory"
+    ],
+    "topics": [],
+    "publisher": "Fergus Finn",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-06-29",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-1827DE668E29",
+    "kind": "website",
+    "title": "Unity HLSL ハッシュとノイズの関数集 — コピペ用にまとめた自分用備忘録",
+    "url": "https://qiita.com/YYYGame/items/7333b2857bf0024a972e",
+    "canonicalUrl": "https://qiita.com/YYYGame/items/7333b2857bf0024a972e",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "Shader",
+      "URP",
+      "Rendering"
+    ],
+    "topics": [],
+    "publisher": "Qiita",
+    "authors": [
+      "YYYGame"
+    ],
+    "publishedAt": "2026-12-14",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-65CE8BD4EDC6",
+    "kind": "website",
+    "title": "トゥーン調キャラクターの雨天表現",
+    "url": "https://tech.sumzap.co.jp/entry/toon-character-rainy-look",
+    "canonicalUrl": "https://tech.sumzap.co.jp/entry/toon-character-rainy-look",
+    "registeredAt": "2026-12-25",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "URP",
+      "Shader",
+      "Rendering",
+      "Lighting"
+    ],
+    "topics": [],
+    "publisher": "Sumzap Engineering Blog",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-15",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
   }
 ]

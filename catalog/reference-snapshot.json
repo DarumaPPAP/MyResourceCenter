@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-F6AA93741AA0B93C",
-  "source_revision": "sha256:47a8abc06a6174e2e43957a79ad0ed5a4b0937531acd17162f4d10fd9db21c82",
+  "snapshot_revision": "ref-D148D7F9674A16C1",
+  "source_revision": "sha256:f6574741af7612e1db65d392cad9f84bf3da72d24add88d9966e6fcc617784de",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 406,
+    "resources": 412,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 312,
+    "investigation_eligible_resources": 318,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7515,6 +7515,34 @@
       }
     },
     {
+      "resource_id": "RES-WEB-0235CEBE80EA",
+      "title": "What happens when you run a CUDA kernel",
+      "source_uri": "https://fergusfinn.com/blog/what-happens-when-you-run-a-gpu-kernel/",
+      "drive_file_id": null,
+      "publisher": "Fergus Finn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "NVIDIA",
+        "C++",
+        "Performance",
+        "Memory"
+      ],
+      "summary": "Catalog entry: What happens when you run a CUDA kernel。Tags: NVIDIA, C++, Performance, Memory",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-039EE2FD1B48",
       "title": "次世代に向けRE ENGINEをさらに進化させる「REX」プロジェクトの展望と未来 [RE:2026 2026年10月2日登壇]",
       "source_uri": "https://www.docswell.com/s/CAPCOM_RandD/56N2QW-RE2026-WEST-1",
@@ -7816,6 +7844,35 @@
       }
     },
     {
+      "resource_id": "RES-WEB-0DF8FAB0313A",
+      "title": "Unity 6.6 Content Directories でアセット基盤を組んで分かった、うまくハマった点と課題に感じた点",
+      "source_uri": "https://zenn.dev/watabe_h/articles/unity-content-directories-asset",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "AssetManagement",
+        "Load",
+        "Memory",
+        "Build"
+      ],
+      "summary": "Catalog entry: Unity 6.6 Content Directories でアセット基盤を組んで分かった、うまくハマった点と課題に感じた点。Tags: Unity, AssetManagement, Load, Memory, Build",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-0ECD9A081677",
       "title": "Direct3D 12 第25回 DQSをComputeでキャッシュしShadowと共有する",
       "source_uri": "https://www.shader.jp/blog/direct3d12-25-dual-quaternion-compute-cache/",
@@ -7889,6 +7946,34 @@
         "AIAgent"
       ],
       "summary": "Catalog entry: 【Unity】正式リリースされた公式 Unity CLI の概要、サードパーティ製CLI/MCP とどちらを使うべきか。Tags: Unity, Editor, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-1827DE668E29",
+      "title": "Unity HLSL ハッシュとノイズの関数集 — コピペ用にまとめた自分用備忘録",
+      "source_uri": "https://qiita.com/YYYGame/items/7333b2857bf0024a972e",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Shader",
+        "URP",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: Unity HLSL ハッシュとノイズの関数集 — コピペ用にまとめた自分用備忘録。Tags: Unity, Shader, URP, Rendering",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8151,6 +8236,32 @@
         "Mesh"
       ],
       "summary": "Catalog entry: 3D生成AIで、ゲームの「0→1」が変わる ― Unity制作の実例に見る「Meshy」の組み込み方。Topics: Meshy, 3D generation AI。Tags: Unity, AI, Mesh",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-3289C70B3FE3",
+      "title": "Go で JIT 実装することでいい感じに速くなるかを検証してみた",
+      "source_uri": "https://qiita.com/KatsuyaKawabe/items/4f69fa45baf5b5dab133",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Performance",
+        "Optimization"
+      ],
+      "summary": "Catalog entry: Go で JIT 実装することでいい感じに速くなるかを検証してみた。Tags: Performance, Optimization",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8897,6 +9008,32 @@
       }
     },
     {
+      "resource_id": "RES-WEB-5CFA191BA55A",
+      "title": "UnityのBGM・SE基盤を作成してみる",
+      "source_uri": "https://qiita.com/mittan1330/items/23d22b023ffb7ec3c112",
+      "drive_file_id": null,
+      "publisher": "Qiita",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "Audio"
+      ],
+      "summary": "Catalog entry: UnityのBGM・SE基盤を作成してみる。Tags: Unity, Audio",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-5D5A84C1E29A",
       "title": "暗号技術におけるハッシュ化の解説：仕組みやアルゴリズムから実際の活用例まで",
       "source_uri": "https://www.splunk.com/ja_jp/blog/security/hashing-cryptography.html",
@@ -9155,6 +9292,35 @@
       "relation_refs": [],
       "eligibility": {
         "default": true,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-65CE8BD4EDC6",
+      "title": "トゥーン調キャラクターの雨天表現",
+      "source_uri": "https://tech.sumzap.co.jp/entry/toon-character-rainy-look",
+      "drive_file_id": null,
+      "publisher": "Sumzap Engineering Blog",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "URP",
+        "Shader",
+        "Rendering",
+        "Lighting"
+      ],
+      "summary": "Catalog entry: トゥーン調キャラクターの雨天表現。Tags: Unity, URP, Shader, Rendering, Lighting",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
         "investigation": true
       }
     },
