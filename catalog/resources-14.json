@@ -7744,5 +7744,23 @@
     "titleProvenance": "json-ld",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-REPO-29611DAC95ED",
+    "kind": "repository",
+    "title": "keijiro/astra-char-motion",
+    "url": "https://github.com/keijiro/astra-char-motion",
+    "canonicalUrl": "https://github.com/keijiro/astra-char-motion",
+    "tags": [
+      "Animation",
+      "AI"
+    ],
+    "topics": [],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "registeredAt": "2026-12-26",
+    "visibility": "public-metadata"
   }
 ]
