@@ -216,6 +216,14 @@
       "origin": "site-provided",
       "sha256": "5ed54bab37fd78606f5fd4f90b66137b4922ca69de37f0839ca43a93c71114e3"
     },
+    "fergusfinn.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "d5fa4f36822bbc12b1aaa01b7aa66ba31c5811d6161e7f3cf285a9675e76a9f2"
+    },
     "gamedev.net": {
       "lastFetch": {
         "reason": "google-s2",
