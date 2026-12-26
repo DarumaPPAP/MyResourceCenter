@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 412,
+  "count": 413,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5625,6 +5625,23 @@
         "driveId": "1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs",
         "canonicalUrl": "https://drive.google.com/file/d/1rYjv2_KuwqYUyqVdO9EdtxO7OTTOxybs/view",
         "sourceStatus": "BLOCKED_TRANSPORT_SIZE_LIMIT"
+      }
+    },
+    {
+      "resourceId": "RES-REPO-29611DAC95ED",
+      "kind": "repository",
+      "title": "keijiro/astra-char-motion",
+      "category": null,
+      "topics": [],
+      "tags": [
+        "Animation",
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/keijiro/astra-char-motion"
       }
     },
     {

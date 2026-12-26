@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-D148D7F9674A16C1",
-  "source_revision": "sha256:f6574741af7612e1db65d392cad9f84bf3da72d24add88d9966e6fcc617784de",
+  "snapshot_revision": "ref-0EDDE7266FDB6957",
+  "source_revision": "sha256:6c9a506edbeb6ba69e8e52c8c9a5af9c8233222eafc3c36f153ff6fc82f6e9ac",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,7 +41,7 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 412,
+    "resources": 413,
     "default_eligible_resources": 92,
     "investigation_eligible_resources": 318,
     "collections": 12,
@@ -7287,6 +7287,32 @@
       "eligibility": {
         "default": false,
         "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-REPO-29611DAC95ED",
+      "title": "keijiro/astra-char-motion",
+      "source_uri": "https://github.com/keijiro/astra-char-motion",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "repository",
+      "topics": [],
+      "tags": [
+        "Animation",
+        "AI"
+      ],
+      "summary": "Catalog entry: keijiro/astra-char-motion。Tags: Animation, AI",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
       }
     },
     {
