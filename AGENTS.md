@@ -21,7 +21,7 @@ Document / Asset / Log / Presentation / Catalog運用では最初に .ai/skills/
 - Language未確認 = LANGUAGE_UNVERIFIED
 - English未Deploy = PENDING_JAPANESE_PRESENTATION
 
-Tool / Connector制約を理由にCanonical Storageを変更しない。
+Tool / Connector制約を理由にCanonical Storageを変更しない。個別Resourceの取得・検証が失敗した場合は、既存の権限・安全な取得経路・完了条件を維持して再試行し、依存しないResourceの処理は継続する。失敗対象は既定の状態で記録し、原典や必須Gateを代替してCompleteにしない。
 
 ## Source processing
 
