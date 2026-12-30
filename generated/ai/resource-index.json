@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 413,
+  "count": 418,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -6309,6 +6309,23 @@
       }
     },
     {
+      "resourceId": "RES-WEB-2E19471C6CDF",
+      "kind": "website",
+      "title": "パストレーシング専用のオープンソースゲームエンジン「RayEngine」、アルファ版が提供中。今週のゲーム開発関連ツールまとめ",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "RayTracing"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_12_26_155789/"
+      }
+    },
+    {
       "resourceId": "RES-WEB-3289C70B3FE3",
       "kind": "website",
       "title": "Go で JIT 実装することでいい感じに速くなるかを検証してみた",
@@ -6323,6 +6340,26 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://qiita.com/KatsuyaKawabe/items/4f69fa45baf5b5dab133"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-336B83F8A516",
+      "kind": "website",
+      "title": "1. Overview",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "NVIDIA",
+        "C++",
+        "Optimization",
+        "Performance",
+        "Memory"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html"
       }
     },
     {
@@ -6417,6 +6454,23 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://qiita.com/ref3000/items/8849c4d92eedda0da2b9"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-3B4D821946C8",
+      "kind": "website",
+      "title": "『シャドバWB』の2D演出はいかに心地よいゲーム体験を生み出すか。Cygamesの“アニメーションデザイナー”の職務を解説した「CEDEC+KYUSHU 2026」講演資料が公開",
+      "category": "Idea",
+      "topics": [],
+      "tags": [
+        "Animation",
+        "UI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://gamemakers.jp/article/2026_12_28_156137/"
       }
     },
     {
@@ -7761,6 +7815,23 @@
       }
     },
     {
+      "resourceId": "RES-WEB-962B58FE1830",
+      "kind": "website",
+      "title": "【社内イベント】13人が自作レイトレーサーを披露。「レイトレース合宿」最終発表会レポート",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "RayTracing",
+        "Rendering"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://tech.spark-creative.co.jp/entry/2026/12/28/112253"
+      }
+    },
+    {
       "resourceId": "RES-WEB-9946EB04E754",
       "kind": "website",
       "title": "AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること",
@@ -8245,6 +8316,23 @@
       "relations": [],
       "sourcePointer": {
         "canonicalUrl": "https://speakerdeck.com/mineo_matsuya/jidouka-no-saki-tesuto-jiritsuka-ni-muke-te-pptx"
+      }
+    },
+    {
+      "resourceId": "RES-WEB-B965E3117583",
+      "kind": "website",
+      "title": "Unityコンピュートシェーダー入門 #1：コンピュートシェーダーとは",
+      "category": "Tech",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "ComputeShader"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://zenn.dev/kei013144/articles/3db675afe10946"
       }
     },
     {

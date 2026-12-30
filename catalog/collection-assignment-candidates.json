@@ -60,6 +60,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-027CE0E3B1EBFB16",
+    "resourceId": "RES-WEB-336B83F8A516",
+    "collectionId": "COL-SHADER-OPTIMIZATION",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-0381B7ED281DC272",
     "resourceId": "RES-WEB-0BC83911A794",
     "collectionId": "COL-OIT",
@@ -2212,6 +2227,21 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-58A427F54B7F1934",
+    "resourceId": "RES-WEB-336B83F8A516",
+    "collectionId": "COL-MOBILE-RENDERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Optimization"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-5A5E1A0083C395B3",
     "resourceId": "RES-WEB-9FF16417CABE",
     "collectionId": "COL-UNITY-ECS",
@@ -2865,6 +2895,21 @@
         "GPUDriven",
         "GPU Driven"
       ]
+    },
+    "status": "pending-review"
+  },
+  {
+    "id": "CAN-ASSIGN-7049DF7427ADE3E8",
+    "resourceId": "RES-WEB-B965E3117583",
+    "collectionId": "COL-UNITY-ECS",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [],
+      "metadataSupport": [
+        "Unity"
+      ],
+      "titleAnchors": []
     },
     "status": "pending-review"
   },

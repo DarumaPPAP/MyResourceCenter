@@ -184,6 +184,14 @@
       "origin": "site-provided",
       "sha256": "f5913bd0bb475342674222c9fb46cd60c60bb511170866fe73f93a4d1c0c1f81"
     },
+    "docs.nvidia.com": {
+      "lastFetch": {
+        "reason": "",
+        "result": "success"
+      },
+      "origin": "site-provided",
+      "sha256": "ff82af7f92e1210baa037facd81dc733cffc84c7bcf0b9e6829dcf2181315e85"
+    },
     "donabenabe.hatenablog.com": {
       "lastFetch": {
         "reason": "",
