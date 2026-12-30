@@ -18042,6 +18042,23 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-REL-C5A539D31E0DFAB7",
+    "from": "RES-REPO-8C8D3AE87736",
+    "to": "RES-WEB-29EF45FFF612",
+    "relation": "related",
+    "reason": "two or more shared explicit metadata concepts; semantic relation requires review",
+    "evidence": [
+      {
+        "type": "metadata-match",
+        "topics": [
+          "aiagent",
+          "rendering"
+        ]
+      }
+    ],
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-REL-C5CFB095B1BB2E53",
     "from": "RES-20260904-010",
     "to": "RES-WEB-06F3D4C81456",

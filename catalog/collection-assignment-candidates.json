@@ -2777,6 +2777,24 @@
     "status": "pending-review"
   },
   {
+    "id": "CAN-ASSIGN-6C03E45D777DF7AC",
+    "resourceId": "RES-REPO-8C8D3AE87736",
+    "collectionId": "COL-AI-AGENT-ENGINEERING",
+    "confidence": "Medium",
+    "reason": "insufficient independent canonical topic corroboration",
+    "evidence": {
+      "metadataAnchors": [
+        "AIAgent",
+        "AI Agent"
+      ],
+      "metadataSupport": [
+        "AIAgent"
+      ],
+      "titleAnchors": []
+    },
+    "status": "pending-review"
+  },
+  {
     "id": "CAN-ASSIGN-6C9D646CB4748D00",
     "resourceId": "RES-WEB-9D84633F7562",
     "collectionId": "COL-SHADER-OPTIMIZATION",

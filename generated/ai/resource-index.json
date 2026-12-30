@@ -15,7 +15,7 @@
       "relations"
     ]
   },
-  "count": 418,
+  "count": 419,
   "resources": [
     {
       "resourceId": "RES-20260714-001",
@@ -5645,6 +5645,24 @@
       }
     },
     {
+      "resourceId": "RES-REPO-8C8D3AE87736",
+      "kind": "repository",
+      "title": "keijiro/exmod — Expired Modernity",
+      "category": null,
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "AIAgent",
+        "AI"
+      ],
+      "derivedSummary": null,
+      "collections": [],
+      "relations": [],
+      "sourcePointer": {
+        "canonicalUrl": "https://github.com/keijiro/exmod"
+      }
+    },
+    {
       "resourceId": "RES-REPO-A209D5DC0C35",
       "kind": "repository",
       "title": "math",
@@ -6345,7 +6363,7 @@
     {
       "resourceId": "RES-WEB-336B83F8A516",
       "kind": "website",
-      "title": "1. Overview",
+      "title": "CUDA C++ Best Practices Guide 13.5",
       "category": "Tech",
       "topics": [],
       "tags": [

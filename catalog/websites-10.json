@@ -7263,7 +7263,7 @@
   {
     "id": "RES-WEB-336B83F8A516",
     "kind": "website",
-    "title": "1. Overview",
+    "title": "CUDA C++ Best Practices Guide 13.5",
     "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
     "canonicalUrl": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
     "registeredAt": "2026-12-30",
@@ -7286,7 +7286,7 @@
     ],
     "publishedAt": "2026-12-03",
     "contentType": "documentation",
-    "titleProvenance": "article-heading",
+    "titleProvenance": "html-title",
     "titleStatus": "resolved",
     "visibility": "public-metadata"
   }

@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-BE29B9101FA3DFF3",
-  "source_revision": "sha256:18599506f6ecc8dfd427d90584088c84b915cf05c1daa64baa55502631baf6a9",
+  "snapshot_revision": "ref-8D461F67084F96DD",
+  "source_revision": "sha256:e245eee35f1840333e05f5fd8e09381c3cc3db4d7402ce68e364fd2ac2b4a0bb",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,7 +41,7 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 418,
+    "resources": 419,
     "default_eligible_resources": 92,
     "investigation_eligible_resources": 323,
     "collections": 12,
@@ -7316,6 +7316,33 @@
       }
     },
     {
+      "resource_id": "RES-REPO-8C8D3AE87736",
+      "title": "keijiro/exmod — Expired Modernity",
+      "source_uri": "https://github.com/keijiro/exmod",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "repository",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "AIAgent",
+        "AI"
+      ],
+      "summary": "Catalog entry: keijiro/exmod — Expired Modernity。Tags: Rendering, AIAgent, AI",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
+      }
+    },
+    {
       "resource_id": "RES-REPO-A209D5DC0C35",
       "title": "math",
       "source_uri": "https://github.com/openai/math",
@@ -8329,7 +8356,7 @@
     },
     {
       "resource_id": "RES-WEB-336B83F8A516",
-      "title": "1. Overview",
+      "title": "CUDA C++ Best Practices Guide 13.5",
       "source_uri": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
       "drive_file_id": null,
       "publisher": "NVIDIA",
@@ -8342,7 +8369,7 @@
         "Performance",
         "Memory"
       ],
-      "summary": "Catalog entry: 1. Overview。Tags: NVIDIA, C++, Optimization, Performance, Memory",
+      "summary": "Catalog entry: CUDA C++ Best Practices Guide 13.5。Tags: NVIDIA, C++, Optimization, Performance, Memory",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
