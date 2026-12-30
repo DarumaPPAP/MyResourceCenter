@@ -7762,5 +7762,162 @@
     "freshness": "Unknown",
     "registeredAt": "2026-12-26",
     "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-B965E3117583",
+    "kind": "website",
+    "title": "Unityコンピュートシェーダー入門 #1：コンピュートシェーダーとは",
+    "url": "https://zenn.dev/kei013144/articles/3db675afe10946",
+    "canonicalUrl": "https://zenn.dev/kei013144/articles/3db675afe10946",
+    "registeredAt": "2026-12-30",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Unity",
+      "ComputeShader"
+    ],
+    "topics": [],
+    "publisher": "Zenn",
+    "authors": [
+      "kei013144"
+    ],
+    "publishedAt": "2026-12-27",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-2E19471C6CDF",
+    "kind": "website",
+    "title": "パストレーシング専用のオープンソースゲームエンジン「RayEngine」、アルファ版が提供中。今週のゲーム開発関連ツールまとめ",
+    "url": "https://gamemakers.jp/article/2026_12_26_155789/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_12_26_155789/",
+    "registeredAt": "2026-12-30",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "Rendering",
+      "RayTracing"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-26",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-3B4D821946C8",
+    "kind": "website",
+    "title": "『シャドバWB』の2D演出はいかに心地よいゲーム体験を生み出すか。Cygamesの“アニメーションデザイナー”の職務を解説した「CEDEC+KYUSHU 2026」講演資料が公開",
+    "url": "https://gamemakers.jp/article/2026_12_28_156137/",
+    "canonicalUrl": "https://gamemakers.jp/article/2026_12_28_156137/",
+    "registeredAt": "2026-12-30",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Idea",
+    "tags": [
+      "Animation",
+      "UI"
+    ],
+    "topics": [],
+    "publisher": "ゲームメーカーズ",
+    "authors": [
+      "unknown"
+    ],
+    "publishedAt": "2026-12-28",
+    "contentType": "article",
+    "titleProvenance": "article-heading",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-962B58FE1830",
+    "kind": "website",
+    "title": "【社内イベント】13人が自作レイトレーサーを披露。「レイトレース合宿」最終発表会レポート",
+    "url": "https://tech.spark-creative.co.jp/entry/2026/12/28/112253",
+    "canonicalUrl": "https://tech.spark-creative.co.jp/entry/2026/12/28/112253",
+    "registeredAt": "2026-12-30",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "RayTracing",
+      "Rendering"
+    ],
+    "topics": [],
+    "publisher": "SPARK CREATIVE Tech Blog",
+    "authors": [
+      "広本"
+    ],
+    "publishedAt": "2026-12-28",
+    "contentType": "article",
+    "titleProvenance": "json-ld",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-WEB-336B83F8A516",
+    "kind": "website",
+    "title": "CUDA C++ Best Practices Guide 13.5",
+    "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+    "canonicalUrl": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+    "registeredAt": "2026-12-30",
+    "reviewState": "Triaged",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "category": "Tech",
+    "tags": [
+      "NVIDIA",
+      "C++",
+      "Optimization",
+      "Performance",
+      "Memory"
+    ],
+    "topics": [],
+    "publisher": "NVIDIA",
+    "authors": [
+      "NVIDIA Corporation"
+    ],
+    "publishedAt": "2026-12-03",
+    "contentType": "documentation",
+    "titleProvenance": "html-title",
+    "titleStatus": "resolved",
+    "visibility": "public-metadata"
+  },
+  {
+    "id": "RES-REPO-8C8D3AE87736",
+    "kind": "repository",
+    "title": "keijiro/exmod — Expired Modernity",
+    "url": "https://github.com/keijiro/exmod",
+    "canonicalUrl": "https://github.com/keijiro/exmod",
+    "tags": [
+      "Rendering",
+      "AIAgent",
+      "AI"
+    ],
+    "topics": [],
+    "reviewState": "Inbox",
+    "useState": "Reference",
+    "confidence": "Unverified",
+    "freshness": "Unknown",
+    "registeredAt": "2026-12-30",
+    "visibility": "public-metadata"
   }
 ]

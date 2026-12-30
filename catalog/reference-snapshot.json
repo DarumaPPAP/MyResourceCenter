@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "kind": "myresourcecenter-reference-snapshot",
-  "snapshot_revision": "ref-0EDDE7266FDB6957",
-  "source_revision": "sha256:6c9a506edbeb6ba69e8e52c8c9a5af9c8233222eafc3c36f153ff6fc82f6e9ac",
+  "snapshot_revision": "ref-8D461F67084F96DD",
+  "source_revision": "sha256:e245eee35f1840333e05f5fd8e09381c3cc3db4d7402ce68e364fd2ac2b4a0bb",
   "generated_from": [
     "catalog/resources.json + resources-*.json",
     "catalog/collections.json",
@@ -41,9 +41,9 @@
     "relation_expansion_hops": 1
   },
   "counts": {
-    "resources": 413,
+    "resources": 419,
     "default_eligible_resources": 92,
-    "investigation_eligible_resources": 318,
+    "investigation_eligible_resources": 323,
     "collections": 12,
     "relations": 23,
     "evidence_documents": 8,
@@ -7316,6 +7316,33 @@
       }
     },
     {
+      "resource_id": "RES-REPO-8C8D3AE87736",
+      "title": "keijiro/exmod — Expired Modernity",
+      "source_uri": "https://github.com/keijiro/exmod",
+      "drive_file_id": null,
+      "publisher": null,
+      "kind": "repository",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "AIAgent",
+        "AI"
+      ],
+      "summary": "Catalog entry: keijiro/exmod — Expired Modernity。Tags: Rendering, AIAgent, AI",
+      "key_facts": [],
+      "review_state": "Inbox",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": false
+      }
+    },
+    {
       "resource_id": "RES-REPO-A209D5DC0C35",
       "title": "math",
       "source_uri": "https://github.com/openai/math",
@@ -8276,6 +8303,32 @@
       }
     },
     {
+      "resource_id": "RES-WEB-2E19471C6CDF",
+      "title": "パストレーシング専用のオープンソースゲームエンジン「RayEngine」、アルファ版が提供中。今週のゲーム開発関連ツールまとめ",
+      "source_uri": "https://gamemakers.jp/article/2026_12_26_155789/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Rendering",
+        "RayTracing"
+      ],
+      "summary": "Catalog entry: パストレーシング専用のオープンソースゲームエンジン「RayEngine」、アルファ版が提供中。今週のゲーム開発関連ツールまとめ。Tags: Rendering, RayTracing",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-3289C70B3FE3",
       "title": "Go で JIT 実装することでいい感じに速くなるかを検証してみた",
       "source_uri": "https://qiita.com/KatsuyaKawabe/items/4f69fa45baf5b5dab133",
@@ -8288,6 +8341,35 @@
         "Optimization"
       ],
       "summary": "Catalog entry: Go で JIT 実装することでいい感じに速くなるかを検証してみた。Tags: Performance, Optimization",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-336B83F8A516",
+      "title": "CUDA C++ Best Practices Guide 13.5",
+      "source_uri": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+      "drive_file_id": null,
+      "publisher": "NVIDIA",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "NVIDIA",
+        "C++",
+        "Optimization",
+        "Performance",
+        "Memory"
+      ],
+      "summary": "Catalog entry: CUDA C++ Best Practices Guide 13.5。Tags: NVIDIA, C++, Optimization, Performance, Memory",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -8427,6 +8509,32 @@
         "AIAgent"
       ],
       "summary": "Catalog entry: みんなも作ろう、自分用AIダッシュボード。Tags: AI, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-3B4D821946C8",
+      "title": "『シャドバWB』の2D演出はいかに心地よいゲーム体験を生み出すか。Cygamesの“アニメーションデザイナー”の職務を解説した「CEDEC+KYUSHU 2026」講演資料が公開",
+      "source_uri": "https://gamemakers.jp/article/2026_12_28_156137/",
+      "drive_file_id": null,
+      "publisher": "ゲームメーカーズ",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Animation",
+        "UI"
+      ],
+      "summary": "Catalog entry: 『シャドバWB』の2D演出はいかに心地よいゲーム体験を生み出すか。Cygamesの“アニメーションデザイナー”の職務を解説した「CEDEC+KYUSHU 2026」講演資料が公開。Tags: Animation, UI",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",
@@ -10354,6 +10462,32 @@
       }
     },
     {
+      "resource_id": "RES-WEB-962B58FE1830",
+      "title": "【社内イベント】13人が自作レイトレーサーを披露。「レイトレース合宿」最終発表会レポート",
+      "source_uri": "https://tech.spark-creative.co.jp/entry/2026/12/28/112253",
+      "drive_file_id": null,
+      "publisher": "SPARK CREATIVE Tech Blog",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "RayTracing",
+        "Rendering"
+      ],
+      "summary": "Catalog entry: 【社内イベント】13人が自作レイトレーサーを披露。「レイトレース合宿」最終発表会レポート。Tags: RayTracing, Rendering",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
       "resource_id": "RES-WEB-9946EB04E754",
       "title": "AI時代のゲーム開発で、品質を保ちながら開発速度を最大化するためにやっていること",
       "source_uri": "https://qiita.com/iida_ryota/items/6486008c147fd56ff2b3",
@@ -11033,6 +11167,32 @@
         "AIAgent"
       ],
       "summary": "Catalog entry: テスト自動化の先、テスト自律化に向けて。Tags: AI, AIAgent",
+      "key_facts": [],
+      "review_state": "Triaged",
+      "use_state": "Reference",
+      "confidence": "Unverified",
+      "freshness": "Unknown",
+      "source_note": null,
+      "collection_ids": [],
+      "relation_refs": [],
+      "eligibility": {
+        "default": false,
+        "investigation": true
+      }
+    },
+    {
+      "resource_id": "RES-WEB-B965E3117583",
+      "title": "Unityコンピュートシェーダー入門 #1：コンピュートシェーダーとは",
+      "source_uri": "https://zenn.dev/kei013144/articles/3db675afe10946",
+      "drive_file_id": null,
+      "publisher": "Zenn",
+      "kind": "website",
+      "topics": [],
+      "tags": [
+        "Unity",
+        "ComputeShader"
+      ],
+      "summary": "Catalog entry: Unityコンピュートシェーダー入門 #1：コンピュートシェーダーとは。Tags: Unity, ComputeShader",
       "key_facts": [],
       "review_state": "Triaged",
       "use_state": "Reference",

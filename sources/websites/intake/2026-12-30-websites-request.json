@@ -1,0 +1,82 @@
+{
+  "mode": "batch-input-public-metadata",
+  "websites": [
+    {
+      "url": "https://zenn.dev/kei013144/articles/3db675afe10946",
+      "category": "Tech",
+      "tags": [
+        "Unity",
+        "ComputeShader"
+      ],
+      "publisher": "Zenn",
+      "publishedAt": "2026-12-27",
+      "authors": [
+        "kei013144"
+      ],
+      "contentType": "article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_12_26_155789/",
+      "category": "Tech",
+      "tags": [
+        "Rendering",
+        "RayTracing"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-12-26",
+      "contentType": "article"
+    },
+    {
+      "url": "https://gamemakers.jp/article/2026_12_28_156137/",
+      "category": "Idea",
+      "tags": [
+        "Animation",
+        "UI"
+      ],
+      "publisher": "ゲームメーカーズ",
+      "publishedAt": "2026-12-28",
+      "contentType": "article"
+    },
+    {
+      "url": "https://tech.spark-creative.co.jp/entry/2026/12/28/112253",
+      "category": "Tech",
+      "tags": [
+        "RayTracing",
+        "Rendering"
+      ],
+      "publisher": "SPARK CREATIVE Tech Blog",
+      "publishedAt": "2026-12-28",
+      "authors": [
+        "広本"
+      ],
+      "contentType": "article"
+    },
+    {
+      "url": "https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html",
+      "category": "Tech",
+      "tags": [
+        "NVIDIA",
+        "C++",
+        "Optimization",
+        "Performance",
+        "Memory"
+      ],
+      "publisher": "NVIDIA",
+      "publishedAt": "2026-12-03",
+      "authors": [
+        "NVIDIA Corporation"
+      ],
+      "contentType": "documentation"
+    }
+  ],
+  "pending": [
+    {
+      "url": "https://jcm266p6bn-commits.github.io/pfr3d/index.html#ch=part6_ch16",
+      "reason": "公開日を確認できないため保留"
+    },
+    {
+      "url": "https://www.rinban.com/intro/contentlist/31#el=%EB%B6%88%2C%EA%B3%B5%EA%B0%84%C2%B7SF&sk=%EC%8A%A4%ED%8C%8C%ED%81%AC%C2%B7%ED%94%8C%EB%9E%98%EC%8B%9C",
+      "reason": "公開日を確認できないため保留"
+    }
+  ]
+}
